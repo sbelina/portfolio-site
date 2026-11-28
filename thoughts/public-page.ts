@@ -7,8 +7,9 @@ import type { PublicNote } from './store'
  * navigation so they sit inside the site's IA, while the label keeps them distinct from evidence-
  * reviewed investigations: unedited thinking in progress, not portfolio claims.
  */
+/* Colours mirror the site's src/design/tokens.css (checked by tests/palette.spec.ts); this Worker deploys separately. */
 const css = `
-:root{--paper:#f3efe7;--panel:#e9e4da;--ink:#111716;--muted:#555d58;--line:#8b918a;--soft-line:#d2d1c8;--signal:#a33a0c;--focus:#734295;--serif:Georgia,'Times New Roman',serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+:root{--paper:#e6e4e0;--panel:#efeeeb;--ink:#15191b;--muted:#50565a;--line:#6c7376;--soft-line:#c9c6c1;--signal:#a3360e;--focus:#2d51a6;--serif:Georgia,'Times New Roman',serif;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 *{box-sizing:border-box}html{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}body{margin:0}
 a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem 1rem}

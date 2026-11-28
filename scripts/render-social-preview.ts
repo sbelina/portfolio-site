@@ -1,10 +1,23 @@
 import { chromium } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { palette } from './palette'
 
-/** Optional maintenance command: npx tsx scripts/render-social-preview.ts */
+/**
+ * Optional maintenance command: npx tsx scripts/render-social-preview.ts
+ * Renders public/social-preview.svg to PNG with the live palette (src/design/tokens.css) substituted into
+ * its style block and the site's own typefaces embedded, so the PNG never drifts from the design system.
+ */
+const c = palette.light
+const font = async (file: string) => `url(data:font/woff2;base64,${(await readFile(file)).toString('base64')}) format('woff2')`
+const [text, head] = await Promise.all([font('node_modules/@fontsource-variable/spline-sans/files/spline-sans-latin-wght-normal.woff2'), font('node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2')])
+const svg = (await readFile('public/social-preview.svg', 'utf8'))
+  .replace(/\.paper \{ fill: [^}]+\}/, `.paper { fill: ${c.paper} }`).replace(/\.ink \{ fill: [^}]+\}/, `.ink { fill: ${c.ink} }`)
+  .replace(/\.muted \{ fill: [^}]+\}/, `.muted { fill: ${c.muted} }`).replace(/\.signal \{ fill: [^}]+\}/, `.signal { fill: ${c.signal} }`)
+  .replace(/\.line \{ stroke: [^}]+\}/, `.line { stroke: ${c.line} }`)
 const browser = await chromium.launch(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {})
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
-  await page.setContent(`<html><head><style>body{margin:0}svg{display:block}</style></head><body>${await readFile('public/social-preview.svg', 'utf8')}</body></html>`)
+  await page.setContent(`<html><head><style>@font-face{font-family:'Spline Sans';src:${text};font-weight:300 700}@font-face{font-family:'Montserrat';src:${head};font-weight:100 900}body{margin:0}svg{display:block}</style></head><body>${svg}</body></html>`)
+  await page.evaluate(() => document.fonts.ready)
   await page.screenshot({ path: 'public/social-preview.png' })
 } finally { await browser.close() }

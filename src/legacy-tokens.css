@@ -1,0 +1,25 @@
+/*
+ * The previous edition's palette, in one place. It serves only the legacy fixtures build and the
+ * retired archive; the current edition overrides every role from src/design/tokens.css, whose
+ * selectors (html[data-edition="current"], .pc-site) are more specific than :root.
+ */
+:root {
+  color-scheme: dark;
+  --paper: #151614;
+  --panel: #1c1d1b;
+  --panel-2: #20211f;
+  --ink: #f1eee5;
+  --muted: #aaa89f;
+  --line: rgb(241 238 229 / .20);
+  --soft-line: rgb(241 238 229 / .10);
+  /* Portfolio argument, not decoration. */
+  --unresolved: #b9a3ed; /* violet — observed / evidence not yet structured */
+  --pressure: #f39185;   /* coral — friction / defect / point of change */
+  --holds: #56c7ce;      /* teal — structure / surviving evidence / what remains */
+  --focus: #f2c84b;
+  --inverse: #151614;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --reading-paper: var(--paper); --reading-panel: var(--panel); --reading-ink: var(--ink);
+  --reading-muted: var(--muted); --reading-line: rgb(241 238 229 / .22);
+  --reading-unresolved: var(--unresolved); --reading-pressure: var(--pressure); --reading-holds: var(--holds); --reading-focus: var(--focus);
+}

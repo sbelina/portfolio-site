@@ -23,11 +23,12 @@ export type Inspect =
 
 export function readPalette(element: Element): Palette {
   const css = getComputedStyle(element)
-  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
+  // Every colour comes from the design tokens on the game's surface (src/design/tokens.css).
+  const v = (name: string) => css.getPropertyValue(name).trim()
   return {
-    paper: v('--paper', '#f3efe7'), panel: v('--panel-2', '#e4ddd0'), ink: v('--ink', '#111716'), muted: v('--muted', '#555d58'),
-    line: v('--line', '#8b918a'), soft: v('--soft-line', '#d2d1c8'), accent: v('--signal-art', '#ff641c'),
-    hazard: v('--pressure', '#9c3e35'), learning: v('--holds', '#21675f'), predicted: v('--unresolved', '#714491'),
+    paper: v('--paper'), panel: v('--panel-2'), ink: v('--ink'), muted: v('--muted'),
+    line: v('--line'), soft: v('--soft-line'), accent: v('--signal-art'),
+    hazard: v('--pressure'), learning: v('--holds'), predicted: v('--unresolved'),
   }
 }
 

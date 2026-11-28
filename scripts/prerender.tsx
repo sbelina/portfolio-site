@@ -28,6 +28,7 @@ import { caseSearch } from '../src/content/search-metadata'
 import { caseLabel } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { loadApprovedProjection } from './release'
+import { palette } from './palette'
 import { plainText } from '../src/content/emphasis'
 
 const fixture = process.argv.includes('--fixtures')
@@ -44,6 +45,8 @@ const origin = siteOrigin
 // have separate scoped owner authorization; never invent manuscript approval.
 // Production reads only the owner-approved release, re-verified against exact record digests (scripts/release.ts).
 const projection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection() : await loadApprovedProjection()
+/** The browser toolbar takes the page's own ground: the paper token on current pages, the retired dark on legacy fixtures. */
+const withTheme = (html: string, current: boolean) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? palette.light.paper : palette.legacy.paper}"`)
 const escapeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029')
 const [homeTemplate, readingTemplate, foundationTemplate] = await Promise.all([readFile(path.join(output, 'index.html'), 'utf8'), readFile(path.join(output, 'reading.html'), 'utf8'), readFile(path.join(output, 'foundation.html'), 'utf8')])
 const legacyIds = new Set([...renderToString(<App />).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
@@ -58,7 +61,7 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
 const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
 if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
-const home = homeTemplate.replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
+const home = withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
   .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
   .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
   .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }))
@@ -77,7 +80,7 @@ const illustrativeEntries = fixture ? [] : inquiryProjection.entries
 const routes = [...publicStaticRoutes, ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
 if (new Set(routes).size !== routes.length || projection.aliases.some(alias => alias.kind === 'path' && routes.includes(alias.path))) throw new Error('An illustrative route collides with canonical content, an alias or a static destination')
 async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, indexable = true, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
-  const html = readingTemplate.replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))
+  const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))
     .replace('<html lang="en">', !fixture || !!data.entry?.inquirySpace ? '<html lang="en" data-edition="current">' : '<html lang="en">')
     .replace('<!--reading-html-->', () => renderToString(<ReadingPage page={data} />))
     .replace('<!--reading-data-->', () => `<script id="reading-data" type="application/json">${escapeJson(data)}</script>`)
@@ -107,7 +110,7 @@ for (const entry of projection.entries) {
 for (const entry of illustrativeEntries) await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(inquiryProjection, 'entry', false, entry.id, inquirySpacePath), illustrative: true }, `${entry.title} — synthetic illustration · Producing Curiosity`, entry.summary, entry.path, false)
 await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page not found — Producing Curiosity', 'This reading is not available.')
 for (const [kind, metadata] of Object.entries(foundationPages)) {
-  const html = foundationTemplate.replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
+  const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
     ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
     breadcrumbs([{ name: 'Home', path: '/' }, { name: metadata.title, path: metadata.path }]),
   ] }))
@@ -118,7 +121,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
 }
 // Deep-dive frame: the Worker serves it only after a password check (worker/deep-dive.ts). No private content.
 {
-  const html = foundationTemplate.replace('<!--foundation-head-->', () => seoHead({ title: 'Deep dive — Producing Curiosity', description: 'Password-protected deep dives.', indexable: false }))
+  const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: 'Deep dive — Producing Curiosity', description: 'Password-protected deep dives.', indexable: false }))
     .replace('<!--foundation-html-->', () => renderToString(<DeepDiveShell/>))
   await mkdir(path.join(output, 'deep-dive', '_shell'), { recursive: true })
   await writeFile(path.join(output, 'deep-dive', '_shell', 'index.html'), html)
@@ -126,7 +129,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
 // Owner-review shells (About, Learning) exist only in the local fixtures build.
 const proposalRoutes: string[] = []
 if (fixture) for (const [kind, metadata] of Object.entries(proposalPages)) {
-  const html = foundationTemplate.replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: false }))
+  const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: false }))
     .replace('<!--foundation-html-->', () => renderToString(<ProposalPage kind={kind as ProposalKind}/>))
   await mkdir(path.join(output, metadata.path), { recursive: true })
   await writeFile(path.join(output, metadata.path, 'index.html'), html)

@@ -59,7 +59,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-intro .question-trigger { max-width: 100%; min-height: 44px; overflow-wrap: anywhere; }
 .pc-intro .intro-hint { color: var(--muted); padding: .25rem; }
 /* The phrase keeps a clear keyboard focus ring, lighter than the site default so it reads as focus rather than a frame. */
-.pc-intro [data-dive-mode="explicit"] .question-trigger:focus-visible { outline-width: 2px; outline-offset: .45em; border-radius: 2px; }
+.pc-intro [data-dive-mode="explicit"] .question-trigger:focus-visible { outline-width: 2px; outline-offset: .45em; border-radius: var(--radius); }
 .pc-intro .skip-link { position: fixed; top: .75rem; left: 5vw; z-index: 50; padding: .5rem .75rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); }
 .pc-intro :is(.effect-resist-one,.effect-resist-two,.effect-breakthrough) .intro-source-wrap { animation: none; }
 /* Current edition: the scene sits above the question, text never fades during the dive,
@@ -173,14 +173,14 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-result-label { margin: .35rem 0 0; max-width: 34ch; }
 .pc-results a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 
-.case-status { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; border: 1px solid currentColor; border-radius: 2px; padding: .15rem .65rem; font-size: .8rem; font-weight: 600; line-height: 1.4; }
+.case-status { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; border: 1px solid currentColor; border-radius: var(--radius); padding: .15rem .65rem; font-size: .8rem; font-weight: 600; line-height: 1.4; }
 .case-status-kind { text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; }
 .case-status[data-status="proposal"] { border-style: dashed; color: var(--muted); }
 
 /* Deep dive pages (served by the Worker after a password check). */
 .deep-dive .deep-dive-login { display: grid; gap: .5rem; max-width: 22rem; margin: 1.5rem 0; }
 .deep-dive .deep-dive-login input { min-height: 44px; padding: .5rem .75rem; font: inherit; border: 1px solid var(--ink); background: transparent; color: var(--ink); }
-.deep-dive button { min-height: 44px; padding: .5rem 1rem; font: inherit; border: 1px solid var(--ink); background: var(--ink); color: var(--paper, #f3efe7); cursor: pointer; }
+.deep-dive button { min-height: 44px; padding: .5rem 1rem; font: inherit; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
 .deep-dive .deep-dive-signout button { background: transparent; color: var(--ink); margin-top: 2rem; }
 .deep-dive-error { border-left: 3px solid var(--pressure, currentColor); padding-left: .75rem; font-weight: 600; }
 .deep-dive-body { max-width: 70ch; }

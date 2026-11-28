@@ -1,6 +1,6 @@
 /* EDGE CASE: a research instrument that became a game. Uses the current-edition tokens. */
 .ps-page { --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
-html, body { margin: 0; background: var(--paper, #f3efe7); }
+html, body { margin: 0; background: var(--paper); }
 .ps-page { min-height: 100vh; min-height: 100dvh; background: var(--paper); color: var(--ink); font: 1rem/1.6 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-wrap: anywhere; }
 .ps-page :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .ps-skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--ink); color: var(--paper); z-index: 10; }

@@ -1,27 +1,13 @@
+@import './legacy-tokens.css';
 @import "./visuals/investigation-visual.css";
 @import './components/experiment-note.css';
 @import './components/public-navigation.css';
 :root {
-  font-family: 'Spline Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f1eee5;
-  background: #151614;
+  font-family: var(--font-main);
+  color: var(--ink);
+  background: var(--paper);
   font-synthesis: style; /* Spline Sans has no italic face; let the browser slant it for *label* stress. */
   text-rendering: optimizeLegibility;
-  --paper: #151614;
-  --panel: #1c1d1b;
-  --panel-2: #20211f;
-  --ink: #f1eee5;
-  --muted: #aaa89f;
-  --line: rgba(241, 238, 229, 0.20);
-  --soft-line: rgba(241, 238, 229, 0.10);
-  /* Portfolio argument, not decoration. */
-  --unresolved: #b9a3ed; /* violet — observed / evidence not yet structured */
-  --pressure: #f39185;   /* coral — friction / defect / point of change */
-  --holds: #56c7ce;      /* teal — structure / surviving evidence / what remains */
-  --focus: #f2c84b;
-  --inverse: #151614;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }

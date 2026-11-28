@@ -1,14 +1,23 @@
 /* Two families, both self-hosted under the SIL Open Font License: Spline Sans for body text, navigation and labels (--font-main); Montserrat for headlines (--font-second). */
-:root { --font-main: 'Spline Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --font-second: 'Montserrat Variable', 'Spline Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
-/* Current edition: surface-specific roles. Orange is emphasis, never evidence strength. */
+:root { --font-main: 'Spline Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; --font-second: 'Montserrat Variable', 'Spline Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Corners: square, as the deck draws them. Circles use 50%. */
+  --radius: 2px; }
+/*
+ * Colour: the Instrument palette (owner choice, 28 November 2026), measured from the owner's inspiration set.
+ * A graphite ground, one ember line for the turn, steel-cyan for measurement, grey paper (not cream) for reading.
+ * This file is the single source of colour. Everything else uses these tokens; the few places that cannot
+ * (manifest, meta theme-color, Worker pages, the field-notes Worker) are mirrors checked by tests/palette.spec.ts.
+ * Every text role is 4.5:1 or more and every line or mark role 3:1 or more on --paper, --panel and --panel-2.
+ * Orange is emphasis, never evidence strength.
+ */
 html[data-edition="current"], .pc-site, .pc-sample {
   color-scheme: light;
-  --paper: #f3efe7; --panel: #e9e4da; --panel-2: #e4ddd0;
-  --ink: #111716; --muted: #555d58; --line: #8b918a; --soft-line: #d2d1c8;
-  --signal: #a33a0c; --signal-art: #ff641c; --focus: #734295;
-  --unresolved: #714491; --pressure: #9c3e35; --holds: #21675f;
-  --inverse: #f3efe7;
-  /* Deck imagery: sage marks a check or verification (the lens). Graphics only; 3:1 or more on paper. */
+  --paper: #e6e4e0; --panel: #efeeeb; --panel-2: #dddbd6;
+  --ink: #15191b; --muted: #50565a; --line: #6c7376; --soft-line: #c9c6c1;
+  --signal: #a3360e; --signal-art: #c24a1c; --focus: #2d51a6;
+  --unresolved: #5b3fa8; --pressure: #9b2638; --holds: #1b5e6d;
+  --inverse: #e6e4e0;
+  /* Deck imagery: sage marks a check or verification (the lens). Graphics only. */
   --sage: #4b6a57;
   --serif: var(--font-second);
   --reading-paper: var(--paper); --reading-panel: var(--panel); --reading-ink: var(--ink);
@@ -18,10 +27,10 @@ html[data-edition="current"], .pc-site, .pc-sample {
 html[data-edition="current"] { background: var(--paper); color: var(--ink); }
 .pc-site[data-surface="observatory"], .pc-sample[data-surface="observatory"], .pc-night[data-surface="observatory"], .pc-interlude[data-surface="observatory"], .deep-dive-beneath[data-surface="observatory"] {
   color-scheme: dark;
-  --paper: #111716; --panel: #202925; --panel-2: #28332c;
-  --ink: #f3efe7; --muted: #b9c0b6; --line: #87978a; --soft-line: #344039;
-  --signal: #ffab7d; --signal-art: #ff641c; --focus: #e5ba72;
-  --unresolved: #c9b0ed; --pressure: #ffa89b; --holds: #8bd4c4;
-  --inverse: #111716;
+  --paper: #15191b; --panel: #1d2225; --panel-2: #252b2f;
+  --ink: #e8e6e1; --muted: #9aa3a6; --line: #6f7a7e; --soft-line: #2e363a;
+  --signal: #ff9468; --signal-art: #ea6b3f; --focus: #8fa6ff;
+  --unresolved: #a68cf0; --pressure: #ec7a85; --holds: #74b6c4;
+  --inverse: #15191b;
   --sage: #a6cbb2;
 }

@@ -7,7 +7,7 @@
 @layer pc-components {
   /* ── Related. Not equivalent. ─────────────────────────────────────────────── */
   .pc-field { display: grid; gap: var(--space-5); margin-block: var(--space-5); }
-  .pc-field-stage { position: relative; background: var(--paper); color: var(--ink); border-radius: 2px; overflow: hidden; container-type: inline-size; box-shadow: var(--elevation-2); }
+  .pc-field-stage { position: relative; background: var(--paper); color: var(--ink); border-radius: var(--radius); overflow: hidden; container-type: inline-size; box-shadow: var(--elevation-2); }
   .pc-field-sky { display: block; width: 100%; height: auto; }
   .pc-field-dust { fill: var(--line); }
   .pc-field-pattern { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 6; }
@@ -236,14 +236,14 @@
   /* ── Counting: the first-visit notice, the toast and the About section ──── */
   .pc-count-notice, .pc-count-toast { font-family: var(--font-main); box-sizing: border-box; overflow-wrap: anywhere; }
   .pc-count-notice a { color: inherit; text-underline-offset: .25em; }
-  .pc-count-notice { position: fixed; inset: auto auto var(--space-4) var(--space-4); z-index: 40; max-width: min(26rem, calc(100vw - 2rem)); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); background: var(--paper, #f3efe7); color: var(--ink, #111716); border: 1px solid var(--ink, #111716); box-shadow: var(--elevation-2); font-size: var(--step--1, .88rem); line-height: 1.5; }
+  .pc-count-notice { position: fixed; inset: auto auto var(--space-4) var(--space-4); z-index: 40; max-width: min(26rem, calc(100vw - 2rem)); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4); background: var(--paper); color: var(--ink); border: 1px solid var(--ink); box-shadow: var(--elevation-2); font-size: var(--step--1, .88rem); line-height: 1.5; }
   .pc-count-notice p { margin: 0 0 var(--space-2); }
   .pc-count-glyph { width: 2.25rem; height: 2.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
-  .pc-count-glyph circle:last-child { fill: var(--signal-art, #ff641c); stroke: none; }
+  .pc-count-glyph circle:last-child { fill: var(--signal-art); stroke: none; }
   .pc-count-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
   .pc-count-notice button, .pc-count-toast button, .pc-count-primary { min-height: 44px; padding: .35rem .9rem; font: inherit; font-weight: 600; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
-  .pc-count-notice .pc-count-primary, .pc-counting .pc-count-primary { background: var(--ink, #111716); color: var(--paper, #f3efe7); border-color: var(--ink, #111716); }
-  .pc-count-toast { position: fixed; inset: auto auto var(--space-4) 50%; transform: translateX(-50%); z-index: 41; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--ink, #111716); color: var(--paper, #f3efe7); box-shadow: var(--elevation-2); max-width: calc(100vw - 2rem); }
+  .pc-count-notice .pc-count-primary, .pc-counting .pc-count-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .pc-count-toast { position: fixed; inset: auto auto var(--space-4) 50%; transform: translateX(-50%); z-index: 41; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-4); background: var(--ink); color: var(--paper); box-shadow: var(--elevation-2); max-width: calc(100vw - 2rem); }
   .pc-counting-grid { display: grid; gap: var(--space-5); align-items: start; }
   @media (min-width: 860px) { .pc-counting-grid { grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); } }
   .pc-counting-list { display: grid; gap: var(--space-2); padding-left: 1.1rem; }
@@ -253,7 +253,7 @@
   .pc-counting-actions { margin: 0; }
   .pc-count-secondary { min-height: 44px; padding: .35rem .9rem; font: inherit; font-weight: 600; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
   .pc-count-check { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 600; cursor: pointer; }
-  .pc-count-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--signal-art, #ff641c); }
+  .pc-count-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--signal-art); }
   .pc-count-notice { position: fixed; }
   .pc-count-close { position: absolute; top: var(--space-1); right: var(--space-1); width: 44px; height: 44px; display: grid; place-items: center; border: 0 !important; background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; padding: 0 !important; min-height: 0 !important; }
   .pc-count-notice .pc-count-title { padding-right: 2.5rem; }
