@@ -183,7 +183,7 @@ Revert the merge commit on `main`; Workers Builds redeploys the previous version
   - Recognition: the strategic foresight selection.
   - Speaking, from the owner's earlier résumés: "Navigating the Digital Realm" (a company-wide conference talk), an AI Summer Camp presentation on identifying AI-generated images, and Carnegie Mellon University HCII guest speaker and mentor (2023).
 - **Contact delivery:** `/api/contact`, with its own spam defences and a limit of one message every five minutes for the whole site (KV `portfolio-site-contact`). It stays inactive until the owner sets up Email Routing and Turnstile (`CONTACT-FORM.md`).
-- **Typefaces:** Outfit (main) and Source Serif 4 (case headlines and long reading), both self-hosted under the OFL. System monospace is removed from the design and reading CSS.
+- **Typefaces:** superseded on 28 November 2026 by Spline Sans (text) and Montserrat (headlines); see AGENTS.md. (This record first listed Outfit and Source Serif 4.) System monospace is removed from the design and reading CSS.
 - **A figure per case:** each case has its own graph structure (directed path, independent axes, many-to-few mapping, no edge, path across a tree, loop with an outside check, contraction, star, merged classes). It appears on the cards and in the headline visual of each case page, named in words.
 - **AI-tell cleanup:**
   - Six of nine case headlines rewritten as single statements.

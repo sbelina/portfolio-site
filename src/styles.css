@@ -5,7 +5,7 @@
   font-family: 'Spline Sans Variable', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f1eee5;
   background: #151614;
-  font-synthesis: none;
+  font-synthesis: style; /* Spline Sans has no italic face; let the browser slant it for *label* stress. */
   text-rendering: optimizeLegibility;
   --paper: #151614;
   --panel: #1c1d1b;

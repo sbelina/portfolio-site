@@ -82,7 +82,7 @@ export function RelatedField({ pairs }: { pairs: readonly FieldPair[] }) {
         <p className="pc-field-question"><strong>{current.left}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{current.right}</strong></p>
         <p>{answers[current.slug] === 'same' ? 'That is the assumption this case study began with. ' : 'Right, and in practice they were treated as one. '}{current.explanation}</p>
         {current.changed ? <p><span className="pc-field-label">What changed:</span> {current.changed}</p> : null}
-        <p><a className="pc-text-link" href={current.href}>Read the case study <span aria-hidden="true">→</span></a></p>
+        <p><a className="pc-text-link" href={current.href}>Read the case study</a></p>
       </>}
       {complete ? <p className="pc-field-pattern-note">Six settings, one pattern: <strong>the work begins where two related things were taken for one.</strong></p> : null}
       <p className="pc-field-tools pc-cluster">{splitCount < items.length ? <button type="button" className="pc-field-quiet" onClick={splitAll}>Split them all</button> : <button type="button" className="pc-field-quiet" onClick={() => { setAnswers({}); setChosen(null) }}>Start again</button>}</p>

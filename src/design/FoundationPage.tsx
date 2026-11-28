@@ -61,7 +61,7 @@ function Practice() {
     <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
     <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
-      <dl className="pc-inquiry-list">{practiceOutputs.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.output} <a href={publicPath(item.href)}>{item.example} <span aria-hidden="true">→</span></a></dd></div>)}</dl>
+      <dl className="pc-inquiry-list">{practiceOutputs.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.output} <a href={publicPath(item.href)}>{item.example}</a></dd></div>)}</dl>
     </section>
     <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
       <p>Methods I have used in published case studies. A link shows one instance, not a formal credential in the method.</p>
@@ -72,13 +72,13 @@ function Practice() {
     <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
       <p>Continuing research interests, not established theories. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
       <ol className="pc-agenda-list">{researchAgenda.map(item => <li key={item.theme}><h3>{item.theme}</h3><p className="pc-question">{item.question}</p><p className="pc-agenda-links">{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseLabels[slug] ?? slug}</a></React.Fragment>)}</p></li>)}</ol>
-      <p><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes <span aria-hidden="true">→</span></a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments <span aria-hidden="true">→</span></a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent. <span aria-hidden="true">→</span></a></p>
+      <p><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent.</a></p>
     </section>
     <section className="pc-section" aria-labelledby="case-anatomy-title"><p className="pc-kicker">How a case is read</p><h2 id="case-anatomy-title">Every case, the same <em className="pc-accent">order</em>.</h2>
       <p>Each case study answers the same questions in the same order, so a reader can compare cases and find the limits quickly.</p>
       <AnnotatedPlate title="The parts of a case study page" caption="FIG · Artifact · the structure of every public case; schematic" parts={caseAnatomy}/>
     </section>
-    <section className="pc-section"><p className="pc-kicker">How I Know</p><h2>Keep the account inspectable.</h2><p>Separate what was observed from what is inferred, proposed, implemented, or measured. Name the source, contribution, and limitation. Treat a connection as an editorial claim that needs its own explanation—not proof of equivalence or causation.</p><a className="pc-text-link" href={publicPath('/patterns/')}>Connections: explore the distinctions →</a></section>
+    <section className="pc-section"><p className="pc-kicker">How I Know</p><h2>Keep the account inspectable.</h2><p>Separate what was observed from what is inferred, proposed, implemented, or measured. Name the source, contribution, and limitation. Treat a connection as an editorial claim that needs its own explanation—not proof of equivalence or causation.</p><a className="pc-text-link" href={publicPath('/patterns/')}>Connections: explore the distinctions</a></section>
   </>
 }
 
@@ -106,8 +106,8 @@ function Patterns() {
     <p className="pc-kicker">Explore connections</p><h1>Related. Not equivalent.</h1>
     <p className="pc-lead">A useful connection preserves the difference between the things it brings together.</p>
     <p className="pc-boundary">These are conceptual starting questions, not universal findings or a map of verified case relationships. Three link to a published case study that shows one instance.</p>
-    <div className="pc-distinction-list">{distinctions.map(item => <section key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study <span aria-hidden="true">→</span></a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
-    <section className="pc-section"><h2>What makes a connection useful?</h2><p>Name what is connected, why the distinction matters, what supports the relationship, and where it stops explaining. Keep interpretations and hypotheses visible as such.</p><p>This overview does not generate or approve graph edges between investigations.</p><a className="pc-text-link" href={publicPath('/practice/')}>Read the inquiry practice →</a></section>
+    <div className="pc-distinction-list">{distinctions.map(item => <section key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study</a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
+    <section className="pc-section"><h2>What makes a connection useful?</h2><p>Name what is connected, why the distinction matters, what supports the relationship, and where it stops explaining. Keep interpretations and hypotheses visible as such.</p><p>This overview does not generate or approve graph edges between investigations.</p><a className="pc-text-link" href={publicPath('/practice/')}>Read the inquiry practice</a></section>
   </>
 }
 
@@ -128,7 +128,7 @@ function Observatory() {
       <p className="pc-kicker">{item.kind}</p>
       <h2><a href={publicPath(item.href)} aria-label={item.experimental ? `${item.title} — experimental` : undefined}>{item.title}{item.experimental ? <span aria-hidden="true">*</span> : null}</a></h2>
       <p>{item.text}</p>
-      {'also' in item ? <p><a className="pc-text-link" href={publicPath(item.also.href)}>{item.also.label} →</a></p> : null}
+      {'also' in item ? <p><a className="pc-text-link" href={publicPath(item.also.href)}>{item.also.label}</a></p> : null}
     </li>)}</ul>
   </>
 }
@@ -139,9 +139,25 @@ function Observatory() {
  * app with the message written out, and the address stays visible for anyone without one. Nothing is
  * stored or sent from this page, so nothing here claims a message was delivered. Career history lives on About.
  */
+const turnstile = () => (window as unknown as { turnstile?: { render(el: HTMLElement, options: Record<string, unknown>): void; reset(el?: HTMLElement): void } }).turnstile
+const emailPattern = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i
+/** What to tell the visitor for each refusal the server names, so they know what to change. */
+const contactProblems: Record<string, string> = {
+  email: 'Check your email address. It needs a name, an @ and a domain, such as name@example.com.',
+  links: 'Please include at most three links.',
+  message: 'Please write at least a sentence (10 characters or more).',
+  name: 'Please add your name, on one line.',
+  organization: 'Please keep the organization on one line.',
+  'too-fast': 'That was very quick. Wait a moment, then send again.',
+  stale: 'This page has been open a long time. Reload it, then send again; copy your message first.',
+  challenge: 'The spam check didn’t finish. Send again; the check refreshes itself.',
+  send: 'The message didn’t go through. Send it again, or write to me from your own email.',
+}
+
 function Contact() {
   const [prepared, setPrepared] = useState(false)
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'wait'>('idle')
+  const [problem, setProblem] = useState('')
   const [reason, setReason] = useState<string>(contactReasons[1].value)
   const [delivery, setDelivery] = useState(false)
   const [token, setToken] = useState('')
@@ -154,8 +170,8 @@ function Contact() {
     const siteKey = contactDelivery.turnstileSiteKey
     if (!siteKey) return
     // Server delivery: load Cloudflare Turnstile only on this page, only when configured.
-    const turnstile = () => (window as unknown as { turnstile?: { render(el: HTMLElement, options: Record<string, unknown>): void } }).turnstile
-    const mount = () => { if (challenge.current && turnstile()) { turnstile()!.render(challenge.current, { sitekey: siteKey, callback: (value: string) => setToken(value), 'expired-callback': () => setToken(''), appearance: 'interaction-only' }); setDelivery(true) } }
+    // If the check itself fails, fall back to preparing an email so the visitor is never stuck.
+    const mount = () => { if (challenge.current && turnstile()) { turnstile()!.render(challenge.current, { sitekey: siteKey, callback: (value: string) => setToken(value), 'expired-callback': () => setToken(''), 'error-callback': () => { setToken(''); setDelivery(false) }, appearance: 'interaction-only' }); setDelivery(true) } }
     if (turnstile()) { mount(); return }
     const script = document.createElement('script')
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
@@ -163,6 +179,8 @@ function Contact() {
     document.head.append(script)
   }, [])
   const current = contactReasons.find(item => item.value === reason) ?? contactReasons[1]
+  /** Turnstile tokens work once: after any refusal, ask for a fresh one. */
+  const freshChallenge = () => { setToken(''); try { turnstile()?.reset(challenge.current ?? undefined) } catch { /* the widget is optional */ } }
   const fields = (form: HTMLFormElement) => { const data = new FormData(form); return (name: string) => String(data.get(name) ?? '').trim() }
   const prepareEmail = (value: (name: string) => string) => {
     const subject = `${current.label}${value('organization') ? `: ${value('organization')}` : ''}`
@@ -175,17 +193,24 @@ function Contact() {
     const value = fields(event.currentTarget)
     count('contact-send')
     if (!delivery) return prepareEmail(value)
-    setState('sending')
+    // The same field rules the server applies (worker/contact-rules.ts), so a fixable problem is named here.
+    const local = !emailPattern.test(value('email')) ? 'email' : (value('message').match(/https?:\/\/|www\./gi) ?? []).length > 3 ? 'links' : Date.now() - shown.current > 86_400_000 ? 'stale' : ''
+    if (local) { setProblem(local); setState('error'); return }
+    setState('sending'); setProblem('')
     try {
-      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason, name: value('name'), email: value('email'), organization: value('organization'), message: value('message'), website: value('website'), elapsed: Date.now() - shown.current, token }) })
+      const response = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason, name: value('name'), email: value('email'), organization: value('organization'), message: value('message'), pc_hold: value('pc_hold'), elapsed: Date.now() - shown.current, token }) })
       if (response.status === 503) { setDelivery(false); setState('idle'); return prepareEmail(value) }
-      setState(response.ok ? 'sent' : response.status === 429 ? 'wait' : 'error')
-    } catch { setState('error') }
+      if (response.ok) { setState('sent'); return }
+      const answer = await response.json().catch(() => ({})) as { error?: string }
+      freshChallenge()
+      setProblem(answer.error ?? '')
+      setState(response.status === 429 ? 'wait' : 'error')
+    } catch { freshChallenge(); setProblem(''); setState('error') }
   }
   if (state === 'sent') return <>
     <p className="pc-kicker">Contact</p><h1>Thank you. Your message is on its <em className="pc-accent">way</em>.</h1>
     <p className="pc-lead" role="status">It went straight to my inbox, and I reply to every message, usually within a few days.</p>
-    <p><a className="pc-text-link" href={publicPath('/investigations/')}>Back to the work <span aria-hidden="true">→</span></a></p>
+    <p><a className="pc-text-link" href={publicPath('/investigations/')}>Back to the work</a></p>
   </>
   return <>
     <p className="pc-kicker">Contact</p><h1>Bring me the problem that keeps <em className="pc-accent">coming back</em>.</h1>
@@ -200,16 +225,16 @@ function Contact() {
         <label><span>Organization <span className="pc-contact-optional">(optional)</span></span><input name="organization" autoComplete="organization" maxLength={150}/></label>
         <label>{current.prompt}<textarea name="message" rows={6} minLength={10} maxLength={5000} required/></label>
         {/* Left empty by people; bots that fill every field are refused (worker/contact.ts). */}
-        <p className="pc-contact-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off"/></label></p>
+        <p className="pc-contact-trap" aria-hidden="true"><label>Leave this empty<input name="pc_hold" tabIndex={-1} autoComplete="off"/></label></p>
         <div ref={challenge} className="pc-contact-challenge"/>
-        <p className="pc-contact-submit"><button type="submit" className="pc-cta-primary" disabled={state === 'sending' || (delivery && !token)}>{delivery ? (state === 'sending' ? 'Sending…' : 'Send message') : 'Prepare email'} <span aria-hidden="true">→</span></button></p>
+        <p className="pc-contact-submit"><button type="submit" className="pc-cta-primary" disabled={state === 'sending' || (delivery && !token)}>{delivery ? (state === 'sending' ? 'Sending…' : 'Send message') : 'Prepare email'}</button></p>
         <p className="pc-contact-note">{delivery ? 'Your message goes straight to my inbox. Nothing is stored on this site. A quick automated check keeps out spam.' : 'This opens your email app with your message written out, ready for you to send. Nothing is sent from this page.'}</p>
         {state === 'wait' ? <p className="pc-contact-note" role="alert">To keep spam out, the site sends one message every five minutes. Please try again in a few minutes; your text is still here.</p> : null}
-        {state === 'error' ? <p className="pc-contact-note" role="alert">That didn’t go through. Please try again in a minute, or write to me from your own email.</p> : null}
+        {state === 'error' ? <p className="pc-contact-note" role="alert">{contactProblems[problem] ?? 'That didn’t go through. Please send it again, or write to me from your own email.'}</p> : null}
         {prepared ? <p className="pc-contact-note" role="status">Your email app should have opened with the message ready to send. If it didn’t, write from your own email app instead.</p> : null}
       </form>
     </section>
-    <p className="pc-contact-elsewhere">Looking for my background first? <a href={publicPath('/about/')}>Career history and education <span aria-hidden="true">→</span></a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
+    <p className="pc-contact-elsewhere">Looking for my background first? <a href={publicPath('/about/')}>Career history and education</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
   </>
 }
 
@@ -224,7 +249,7 @@ function About() {
       <div>
         <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
         <p className="pc-about-tagline">{tagline} <span className="pc-about-areas">{practiceAreas.join(' · ')}</span></p>
-        <p><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate <span aria-hidden="true">→</span></a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies <span aria-hidden="true">→</span></a></p>
+        <p><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
       </div>
     </div>
     <section className="pc-section pc-positioning" aria-labelledby="about-approach-title">
@@ -249,7 +274,7 @@ function About() {
       <ul className="pc-speaking">{speaking.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="pc-speaking-where">{item.where}</span>{item.text ? <> {item.text}</> : null}</li>)}</ul>
       <h3>Education</h3>
       <p><strong>{education.degree}</strong>, {education.school}. {education.minors}.</p>
-      <p><a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role <span aria-hidden="true">→</span></a></p>
+      <p><a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
     </section>
     <section className="pc-section pc-storm" aria-labelledby="about-storm-title">
       <h2 id="about-storm-title">{stormWorkflow.title}</h2>
@@ -289,7 +314,7 @@ function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; 
     {enhanced ? <fieldset className="pc-surface-control"><legend>Reading surface</legend>{(['paper', 'observatory'] as const).map(value => <label key={value}><input type="radio" name="surface" value={value} checked={surface === value} onChange={() => setSurface(value)}/>{value === 'paper' ? 'Paper reading surface' : 'Observatory surface'}</label>)}</fieldset> : <p className="pc-boundary">Paper is the static baseline. An observatory sample is also available below; optional surface controls appear when JavaScript is available.</p>}
     <section className="pc-section"><h2>State has a name.</h2><p>Orange supplies emphasis. Violet, coral, and teal retain separate semantic roles, always accompanied by words.</p><ul className="pc-state-list"><li className="pc-state pc-state--unresolved">? Unresolved question</li><li className="pc-state pc-state--friction">↶ Friction / pressure</li><li className="pc-state pc-state--learning">◇ Learning / what holds</li></ul></section>
     <section className="pc-section"><h2>Useful before interaction.</h2><p>The primary explanation stays visible. Supporting context opens in place, and closing it keeps focus on the same control.</p><details className="pc-disclosure"><summary>Inspect this illustration</summary><dl className="pc-inquiry-list"><div><dt>Source</dt><dd>Constructed for this interface specimen; no project manuscript or operational data.</dd></div><div><dt>Interpretation</dt><dd>Optional detail can extend an explanation without replacing its main statement.</dd></div><div><dt>Limitation</dt><dd>Working controls do not establish improved reader comprehension.</dd></div></dl></details></section>
-    <aside className="pc-sample" data-surface="observatory" aria-label="Static observatory sample"><p className="pc-kicker">Observatory sample</p><h2>The same reading, another surface.</h2><p>Observation, interpretation, and uncertainty remain distinct when the surface changes.</p><a href={publicPath('/practice/')}>Read the inquiry practice →</a></aside>
+    <aside className="pc-sample" data-surface="observatory" aria-label="Static observatory sample"><p className="pc-kicker">Observatory sample</p><h2>The same reading, another surface.</h2><p>Observation, interpretation, and uncertainty remain distinct when the surface changes.</p><a href={publicPath('/practice/')}>Read the inquiry practice</a></aside>
     <section className="pc-section"><h2>Readable at every depth.</h2><p className="pc-type-sample">“What way of looking at this makes it appear true?”</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789 · punctuation: , . : ; — ≠ →</p><p className="pc-meta">System-font specimen / no licensed typeface claimed</p></section>
   </>
 }

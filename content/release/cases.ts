@@ -70,7 +70,7 @@ const claims: Entry = {
     figures: claimsInvestigation.figures!.map(figure => ({
       ...figure,
       evidenceIds: [caseEvidence.claims.id],
-      ...(figure.id === 'fc27c92c-bd02-4066-b346-5bd85ccc12cc' ? { unit: 'years in use across four offices', label: 'The guide, still shared by supervisors', qualifier: 'Measures distribution and continued use.' } : {}),
+      ...(figure.id === 'fc27c92c-bd02-4066-b346-5bd85ccc12cc' ? { unit: 'years in use across four offices', label: 'The guide, still shared by supervisors', qualifier: 'Measures distribution and continued use. Effectiveness was not measured.' } : {}),
     })),
     decision: {
       stakes: 'Total-loss claims could be paid before the paperwork was confirmed sufficient. Defects came back afterwards as rework for customers and staff, on claims that already looked finished, when they were harder to fix.',
@@ -136,8 +136,8 @@ const trust: Entry = {
     deepDive: true,
     interactive: 'ask-it-differently',
     figures: [
-      { id: '599f27ac-7662-4086-a133-b6498cef6921', value: '800+', unit: 'survey responses', label: 'Fieldwork, above target; the partner closed it early', basis: 'approximate', qualifier: 'Counts the responses collected.', headline: true, evidenceIds: [caseEvidence.trust.id] },
-      { id: '330d4dcd-03d0-4a55-bd40-8cbdc7eea247', value: '13', unit: 'people across four functions', label: 'Discussed the readout, two of them directors', basis: 'owner_estimate', qualifier: 'Counts who discussed the readout.', evidenceIds: [caseEvidence.trust.id] },
+      { id: '599f27ac-7662-4086-a133-b6498cef6921', value: '800+', unit: 'survey responses', label: 'Fieldwork, above target; the partner closed it early', basis: 'approximate', qualifier: 'Counts the responses collected. Representativeness and effect were not measured.', headline: true, evidenceIds: [caseEvidence.trust.id] },
+      { id: '330d4dcd-03d0-4a55-bd40-8cbdc7eea247', value: '13', unit: 'people across four functions', label: 'Discussed the readout, two of them directors', basis: 'owner_estimate', qualifier: 'Counts who discussed the readout. Adoption of each recommendation was not tracked.', evidenceIds: [caseEvidence.trust.id] },
     ],
     decision: {
       stakes: 'A single favorability score could steer strategy toward what people already accept, rather than what moves their trust.',
@@ -199,8 +199,8 @@ const ai: Entry = {
     deepDive: true,
     interactive: 'proposals-to-problems',
     figures: [
-      { id: '1792beec-01da-4351-97fe-5e149401c27c', value: '38 → 8', unit: 'proposals into challenge areas', label: 'The synthesis I led', basis: 'owner_estimate', qualifier: 'Counts the synthesis itself.', headline: true, evidenceIds: [caseEvidence.ai.id] },
-      { id: '23b210a5-05d1-4480-9cb7-b47c18a6bda6', value: '7', unit: 'teams', label: 'Teams I worked with as a lead and coach', basis: 'owner_estimate', qualifier: 'Counts the teams I worked with.', evidenceIds: [caseEvidence.ai.id] },
+      { id: '1792beec-01da-4351-97fe-5e149401c27c', value: '38 → 8', unit: 'proposals into challenge areas', label: 'The synthesis I led', basis: 'owner_estimate', qualifier: 'Counts the synthesis itself. Impact was not measured.', headline: true, evidenceIds: [caseEvidence.ai.id] },
+      { id: '23b210a5-05d1-4480-9cb7-b47c18a6bda6', value: '7', unit: 'teams', label: 'Teams I worked with as a lead and coach', basis: 'owner_estimate', qualifier: 'Counts the teams I worked with. Their outcomes were not measured.', evidenceIds: [caseEvidence.ai.id] },
     ],
     decision: {
       stakes: 'An innovation program could spread its effort across nearly forty separate requests, or focus it on the challenges they shared.',
@@ -257,9 +257,9 @@ const telematics: Entry = {
     status: { kind: 'follow_on', label: 'Taken up by marketing analytics' },
     deepDive: true,
     figures: [
-      { id: '7269df5f-4a08-4c66-ae78-3171913ae3ad', value: '~70', unit: 'SUS', label: 'App usability, five participants', basis: 'approximate', qualifier: 'A separate instrument from NPS, on its own scale.', evidenceIds: [caseEvidence.telematics.id] },
+      { id: '7269df5f-4a08-4c66-ae78-3171913ae3ad', value: '~70', unit: 'SUS', label: 'App usability, five participants', basis: 'approximate', qualifier: 'A separate instrument from NPS, on its own scale; the two cannot be compared.', evidenceIds: [caseEvidence.telematics.id] },
       { id: 'a41ece58-0294-4cd7-b2b0-26028a6c1dec', value: '~−20', unit: 'NPS', label: 'Program recommendation, the same five participants', basis: 'approximate', qualifier: 'Unstable at this sample size.', evidenceIds: [caseEvidence.telematics.id] },
-      { id: 'c0d2aaf6-5ed1-46dc-bdd2-505d55415bca', value: '~2,000', unit: 'respondents', label: 'Follow-up survey run by marketing analytics', basis: 'owner_estimate', qualifier: 'Another team’s work, separate from my recommendations.', evidenceIds: [caseEvidence.telematics.id] },
+      { id: 'c0d2aaf6-5ed1-46dc-bdd2-505d55415bca', value: '~2,000', unit: 'respondents', label: 'Follow-up survey run by marketing analytics', basis: 'owner_estimate', qualifier: 'Another team’s work, separate from my recommendations; it does not show they were adopted.', evidenceIds: [caseEvidence.telematics.id] },
     ],
     decision: {
       stakes: 'A large discount program was losing participants. Treating that as an app problem risked fixing the interface while the program’s value went unexamined.',

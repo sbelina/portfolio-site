@@ -22,7 +22,7 @@ export function LensInterlude({ compact = false }: { compact?: boolean } = {}) {
         <details className="pc-interlude-source"><summary>Source</summary>
           <p>From Pushkin’s critical notes. In Russian: <span lang="ru">«Вдохновение нужно в геометрии, как и в поэзии».</span> The English is a common translation.</p>
         </details>
-        <p><a className="pc-text-link" href={publicPath('/writing/#how-i-got-here')}>See the geometry behind it <span aria-hidden="true">→</span></a></p>
+        <p><a className="pc-text-link" href={publicPath('/writing/#how-i-got-here')}>See the geometry behind it</a></p>
       </div>
     </div>
   </section>

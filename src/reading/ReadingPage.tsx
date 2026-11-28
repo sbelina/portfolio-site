@@ -24,7 +24,11 @@ const relationWords = {
   contradicts: 'contradicts', depends_on: 'depends on', emerged_from: 'emerged from', shares_pattern: 'shares a pattern with', paired_with: 'is paired with',
 } as const
 
+/** A capability label inside a sentence: first letter lowercased, acronyms such as AI kept. */
+const inSentence = (label: string) => label.charAt(0).toLowerCase() + label.slice(1)
+
 /** Month and year only: no day dates in public. */
+
 function dateLabel(value: string | null) {
   return value ? new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(value)) : 'Not recorded'
 }
@@ -128,7 +132,7 @@ function Connections({ entry, projection }: { entry: PublicEntry; projection: Re
                 const evidence = projection.evidence.find(item => item.id === id)
                 return evidence ? <EvidenceDisclosure evidence={evidence} key={id}/> : null
               })}
-              <a className="reading-related-link" href={publicPath(other.path)}>{plainText(other.title)} <span aria-hidden="true">→</span></a>
+              <a className="reading-related-link" href={publicPath(other.path)}>{plainText(other.title)}</a>
             </li>
           )
         })}
@@ -180,12 +184,12 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         </ol>
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
-      {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span> <span aria-hidden="true">→</span></a></p> : null}
+      {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
       {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
-        <p><a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span aria-hidden="true">→</span></a> <span className="reading-deep-dive-note">Password required.</span></p>
+        <p><a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive</a> <span className="reading-deep-dive-note">Password required.</span></p>
         <p><a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent(`Deep dive access: ${plainText(entry.title)}`)}`}>Request access by email</a></p>
       </section> : null}
       <div className="reading-body">
@@ -212,8 +216,8 @@ function NextActions({ slug, related }: { slug: string; related: NonNullable<Rea
   const groups = mine.map(id => ({ id, label: capabilityLabel(id)!, cases: related.filter(item => caseCapabilities[item.slug]?.includes(id)) })).filter(group => group.cases.length)
   return <section className="reading-next" aria-labelledby="reading-next-title">
     <h2 id="reading-next-title">Where to go next</h2>
-    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label.toLowerCase()} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><Stressed text={item.title} heading/></a> <span className="reading-kicker">{caseLabel(item.slug)}</span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label.toLowerCase()} work <span aria-hidden="true">→</span></a></dd></div>)}</dl> : null}
-    <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate <span aria-hidden="true">→</span></a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question <span aria-hidden="true">→</span></a></p>
+    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {inSentence(group.label)} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><Stressed text={item.title} heading/></a> <span className="reading-kicker">{caseLabel(item.slug)}</span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {inSentence(group.label)} work</a></dd></div>)}</dl> : null}
+    <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }
 
@@ -232,7 +236,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
     {caps.length ? <p className="reading-card-capabilities"><span className="reading-card-label">Shows:</span> {caps.map(cap => cap.label).join(' · ')}</p> : null}
-    <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title)}`}>Read the case study <span aria-hidden="true">→</span></a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title)}`}>Deep dive <span className="reading-deep-dive-note">(password)</span> <span aria-hidden="true">→</span></a></> : null}</p>
+    <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title)}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title)}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
   </li>
 }
 
@@ -277,7 +281,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         </ul>
         <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
       </div> : null}
-      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that capability.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice →</a></p></div>}
+      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that capability.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {groups.length ? <section className="reading-by-capability" aria-labelledby="reading-by-capability-title">
         <h2 id="reading-by-capability-title">The work, by capability</h2>
         <dl>{groups.map(group => <div key={group.id}><dt>{group.label}</dt><dd><p>{group.text}</p><ul>{group.slugs.map(slug => { const entry = investigations.find(item => item.slug === slug)!; return <li key={slug}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a> <span className="reading-kicker">{caseLabel(slug)}</span></li> })}</ul></dd></div>)}</dl>

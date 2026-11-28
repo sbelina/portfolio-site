@@ -47,9 +47,10 @@ export async function handleContact(request: Request, env: ContactEnv, verify: t
   if (!outcome.success) return reply(400, { error: 'challenge' })
   try {
     await env.CONTACT_EMAIL.send(new EmailMessage(sender, owner, composeEmail(checked.value)))
-    await env.CONTACT_STATE?.put('last-sent', new Date().toISOString(), { expirationTtl: 300 })
   } catch {
     return reply(502, { error: 'send' })
   }
+  // Sent: a failure to record the time must not tell the visitor their message failed.
+  await env.CONTACT_STATE?.put('last-sent', new Date().toISOString(), { expirationTtl: 300 }).catch(() => undefined)
   return reply(200, { ok: true })
 }

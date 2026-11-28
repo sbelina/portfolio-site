@@ -60,7 +60,7 @@ export function AssumedObserved({block,evidence}:{block:AssumedObservedBlock;evi
   <div className="ao-layout">
    <div className="ao-board" ref={board}>
     <div className="ao-columns">
-     <section className="ao-assumptions" aria-label="Stated assumptions"><h3>Assumed <span aria-hidden="true">→</span></h3><ul>{block.assumptions.map(a=><li key={a.id}>
+     <section className="ao-assumptions" aria-label="Stated assumptions"><h3>Assumed</h3><ul>{block.assumptions.map(a=><li key={a.id}>
       <button ref={el=>{buttons.current[a.id]=el}} type="button" aria-pressed={selected===a.id} aria-controls={panelId} onClick={()=>setSelected(a.id)} className="ao-enhanced-only"><span className="ao-node" aria-hidden="true">○</span><span>{a.label}</span></button>
       <p className="ao-static-label ao-fallback-only">○ {a.label}</p>
      </li>)}</ul></section>

@@ -82,10 +82,10 @@ export const friction: Entry = {
       learn: { tags: ['Descriptive', 'Model'], note: 'It can show what was repeated and how much I did not type. It cannot show time saved across the team.' },
     },
     figures: [
-      { id: '443dbc7d-dfcc-4557-a723-b4737ab15d8c', value: '445,786', unit: 'characters not typed', label: 'My shortcut tool’s own counter, my use only', basis: 'platform_reported', qualifier: 'Counts characters the shortcuts filled in.', evidenceIds: [newCaseEvidence.friction.id] },
-      { id: 'b85bffd5-fa2f-4c9b-acce-ddadf533e298', value: '~33', unit: 'hours of typing, modeled', label: 'Those characters at 45 words a minute (five characters a word)', basis: 'approximate', qualifier: 'Models typing time only.', evidenceIds: [newCaseEvidence.friction.id] },
-      { id: 'a4b4c09c-8e4c-49da-943a-a44098b68b60', value: '~4', unit: 'working days a year', label: 'My estimate: about eight minutes a day, over a 250-day working year', basis: 'owner_estimate', qualifier: 'My own estimate of time saved, kept separate from the typing model.', evidenceIds: [newCaseEvidence.friction.id] },
-      { id: '8487977d-e83b-4173-bb5a-8eb49f636a18', value: '4', unit: 'peers adopted the workflow', label: 'The police-report purchasing workflow', basis: 'owner_estimate', qualifier: 'Adoption as reported, counted apart from the shortcut adopters.', evidenceIds: [newCaseEvidence.friction.id] },
+      { id: '443dbc7d-dfcc-4557-a723-b4737ab15d8c', value: '445,786', unit: 'characters not typed', label: 'My shortcut tool’s own counter, my use only', basis: 'platform_reported', qualifier: 'Counts characters the shortcuts filled in. Time saved is estimated separately.', evidenceIds: [newCaseEvidence.friction.id] },
+      { id: 'b85bffd5-fa2f-4c9b-acce-ddadf533e298', value: '~33', unit: 'hours of typing, modeled', label: 'Those characters at 45 words a minute (five characters a word)', basis: 'approximate', qualifier: 'Models typing time only; working time freed was not measured.', evidenceIds: [newCaseEvidence.friction.id] },
+      { id: 'a4b4c09c-8e4c-49da-943a-a44098b68b60', value: '~4', unit: 'working days a year', label: 'My estimate: about eight minutes a day, over a 250-day working year', basis: 'owner_estimate', qualifier: 'My own estimate of time saved, unmeasured, and kept separate from the typing model.', evidenceIds: [newCaseEvidence.friction.id] },
+      { id: '8487977d-e83b-4173-bb5a-8eb49f636a18', value: '4', unit: 'peers adopted the workflow', label: 'The police-report purchasing workflow', basis: 'owner_estimate', qualifier: 'Adoption as reported; use was not measured. Counted apart from the shortcut adopters.', evidenceIds: [newCaseEvidence.friction.id] },
     ],
     artifacts: [
       {
@@ -182,8 +182,8 @@ export const binder: Entry = {
       ],
     },
     figures: [
-      { id: '26c97d33-c556-4cdd-aa53-8e3a6621b3a5', value: '7', unit: 'new hires have received it', label: 'Given to every new administrative hire', basis: 'owner_estimate', qualifier: 'Counts who received it; a different group from the current team of seven.', evidenceIds: [newCaseEvidence.binder.id] },
-      { id: '9b500e03-5fe3-462b-9292-f9535cb822ee', value: '9', unit: 'sections', label: 'Organized by the tasks the work brings', basis: 'owner_estimate', qualifier: 'Describes the structure.', evidenceIds: [newCaseEvidence.binder.id] },
+      { id: '26c97d33-c556-4cdd-aa53-8e3a6621b3a5', value: '7', unit: 'new hires have received it', label: 'Given to every new administrative hire', basis: 'owner_estimate', qualifier: 'Counts who received it; use was not measured. A different group from the current team of seven.', evidenceIds: [newCaseEvidence.binder.id] },
+      { id: '9b500e03-5fe3-462b-9292-f9535cb822ee', value: '9', unit: 'sections', label: 'Organized by the tasks the work brings', basis: 'owner_estimate', qualifier: 'Describes the structure; outcomes were not measured.', evidenceIds: [newCaseEvidence.binder.id] },
     ],
     artifacts: [
       {

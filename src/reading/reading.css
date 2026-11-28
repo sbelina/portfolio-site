@@ -16,7 +16,7 @@
   --reading-pressure: #f39185;
   --reading-holds: #56c7ce;
   --reading-focus: #f2c84b;
-  font-synthesis: none;
+  font-synthesis: style; /* Spline Sans has no italic face; let the browser slant it for *label* stress. */
   text-rendering: optimizeLegibility;
 }
 * { box-sizing: border-box; }

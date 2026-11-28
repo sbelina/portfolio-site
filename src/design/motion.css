@@ -15,19 +15,7 @@
 }
 
 @layer pc-motion {
-  /* 1 · Reveal on scroll (after slides.com): sections settle into place as they enter. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      :is(.pc-main > .build-index > .pc-section, .pc-selected-list > li, .pc-results li, .pc-explore li, .reading-cards > li,
-          .investigation-decision, .investigation-question, .case-visual, .checkpoint, .pc-writing-list > li,
-          .pc-distinction-list > section, .pc-plate, .deep-dive-spread) {
-        animation: pc-settle linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 45%;
-      }
-    }
-  }
-  @keyframes pc-settle { from { transform: translateY(14px) } to { transform: none } }
+  /* 1 · No per-section entrance movement: the introduction is the site's one orchestrated moment; pages stay still. */
 
   /* B · Reading progress from the page's own scroll. Hidden where unsupported. */
   .pc-progress { display: none; }

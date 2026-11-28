@@ -89,7 +89,7 @@ export function PracticeInMotion({ example }: { example?: PracticeExample }) {
       <div className="pc-tse-text" aria-live="polite">
         <h3>{move.title}<span aria-hidden="true">.</span></h3>
         <p className="pc-tse-move">{move.text}</p>
-        {exampleText(step) ? <p className="pc-tse-example"><span className="pc-tse-label">In the {example!.label.toLowerCase()} case study:</span> <Stressed text={exampleText(step)!}/> <a href={example!.href}>Read it <span aria-hidden="true">→</span></a></p> : null}
+        {exampleText(step) ? <p className="pc-tse-example"><span className="pc-tse-label">In the {example!.label.toLowerCase()} case study:</span> <Stressed text={exampleText(step)!}/> <a href={example!.href}>Read it</a></p> : null}
         <p className="pc-tse-questions"><span className="pc-tse-label">Questions behind it:</span> {move.questions.join(' ')}</p>
       </div>
     </div>

@@ -105,7 +105,7 @@ export function ConnectionsField() {
           <h3>{label(current)}</h3>
           <p>{detail(current)}</p>
           {edges.some(edge => edge.source === current.id || edge.target === current.id) ? <><p className="pc-cfield-label">Connects to</p><ul className="pc-cfield-trace">{edges.filter(edge => edge.source === current.id || edge.target === current.id).map(edge => { const other = edge.source === current.id ? edge.target : edge.source; return <li key={other}><button type="button" onClick={() => choose(other)}>{statement(edge)}</button></li> })}</ul></> : null}
-          {destination(current) ? <p><a className="pc-text-link" href={publicPath(destination(current)!)}>Go to {current.kind === 'project' ? 'the case study' : 'its page'} <span aria-hidden="true">→</span></a></p> : null}
+          {destination(current) ? <p><a className="pc-text-link" href={publicPath(destination(current)!)}>Go to {current.kind === 'project' ? 'the case study' : 'its page'}</a></p> : null}
           <p><button type="button" className="pc-field-quiet" onClick={() => setSelected(null)}>Clear the trace</button></p>
         </> : <>
           <p className="pc-kicker">{layerNames[layer]}</p>
