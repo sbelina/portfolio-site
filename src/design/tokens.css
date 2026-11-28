@@ -24,7 +24,7 @@ html[data-edition="current"], .pc-site, .pc-sample {
   --reading-muted: var(--muted); --reading-line: var(--line); --reading-focus: var(--focus);
   --reading-unresolved: var(--unresolved); --reading-pressure: var(--pressure); --reading-holds: var(--holds); --reading-sage: var(--sage);
 }
-html[data-edition="current"] { background: var(--paper); color: var(--ink); }
+html[data-edition="current"] { background: var(--paper); color: var(--ink); font-family: var(--font-main); }
 .pc-site[data-surface="observatory"], .pc-sample[data-surface="observatory"], .pc-night[data-surface="observatory"], .pc-interlude[data-surface="observatory"], .deep-dive-beneath[data-surface="observatory"] {
   color-scheme: dark;
   --paper: #15191b; --panel: #1d2225; --panel-2: #252b2f;

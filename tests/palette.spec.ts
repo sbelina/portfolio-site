@@ -92,3 +92,15 @@ test('type and corners come from tokens in current-edition stylesheets', () => {
   expect(fonts).toEqual([])
   expect(corners).toEqual([])
 })
+
+test('pages built outside the bundle (Atlas, Je ne sais qu’a) load the site’s own font files', () => {
+  const emitted = new Set(execFileSync('ls', ['dist/assets'], { encoding: 'utf8' }).split('\n'))
+  for (const file of ['dist/lab/atlas/index.html', 'dist/lab/atlas/text/index.html', 'dist/lab/atlas/je-ne-sais-qua/index.html']) {
+    const html = read(file)
+    for (const family of ['Spline Sans Variable', 'Montserrat Variable']) expect(html, `${file}: ${family}`).toContain(`font-family: '${family}'`)
+    const urls = [...html.matchAll(/url\(\/assets\/([^)]+\.woff2)\)/g)].map(match => match[1])
+    expect(urls.length, file).toBeGreaterThanOrEqual(7)
+    for (const url of urls) expect(emitted.has(url), `${file}: ${url} is a file the build emitted`).toBe(true)
+    expect(html, file).toMatch(/<link rel="preload" href="\/assets\/spline-sans-latin-wght-normal-[^"]+\.woff2" as="font"/)
+  }
+})

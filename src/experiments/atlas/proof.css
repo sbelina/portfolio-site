@@ -48,3 +48,5 @@
 @media(prefers-reduced-motion:reduce) { .atlas-proof * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
 @media print { .atlas-map-controls > input,.atlas-map-controls > label { display:none; } details > * { display:block; } }
 @media(forced-colors:active) { .atlas-figure svg g circle { fill:Canvas; stroke:CanvasText; } .atlas-edge { stroke:CanvasText; color:CanvasText; } .atlas-figure svg text { fill:CanvasText; } }
+/* Digests read in the site face, with even-width figures, instead of the browser's monospace. */
+.atlas-proof code { font: inherit; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
