@@ -17,7 +17,7 @@
 .atlas-warning,.atlas-limit { border-left:3px solid var(--unresolved); padding:.8rem 1rem; background:var(--panel); }
 .atlas-intro { padding:1rem 0; }
 .atlas-lead { font-size:1.3rem; }
-.atlas-kicker { color:var(--signal); font:.8rem/1.5 var(--font-main);font-variant-numeric:tabular-nums; text-transform:uppercase; letter-spacing:.07em; }
+.atlas-kicker { color:var(--signal); font:.8rem/1.5 var(--font-main);font-variant-numeric:tabular-nums; }
 .atlas-proof main > section { margin:3rem 0; padding-top:1rem; border-top:1px solid var(--line); }
 .atlas-weights { display:flex; flex-wrap:wrap; gap:.5rem 2rem; }
 .atlas-map-controls > label { display:inline-block; padding:.7rem .4rem; cursor:pointer; max-width:calc(100% - 2rem); vertical-align:middle; }

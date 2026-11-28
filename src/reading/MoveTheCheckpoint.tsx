@@ -30,7 +30,7 @@ const outcome = (lens: Lens, late: boolean, problem: Problem) => late
 function Steps({ steps }: { steps: Step[] }) {
   return <ol className="checkpoint-steps">{steps.map(step => <li key={step.title} data-go={step.go || undefined} data-check={step.check || undefined}>
     <span className="checkpoint-dot" aria-hidden="true"/>
-    <span><strong>{step.title}</strong>{step.go ? <em className="checkpoint-tag">goes ahead</em> : null}{step.check ? <em className="checkpoint-tag checkpoint-tag--check">problem found here</em> : null}{step.detail ? <small>{step.detail}</small> : null}</span>
+    <span><strong>{step.title}</strong>{step.go ? <em className="checkpoint-tag">Goes ahead</em> : null}{step.check ? <em className="checkpoint-tag checkpoint-tag--check">Problem found here</em> : null}{step.detail ? <small>{step.detail}</small> : null}</span>
   </li>)}</ol>
 }
 

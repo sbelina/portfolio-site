@@ -8,7 +8,7 @@
 .experiment-lead { max-width: 41rem; font-size: 1.1rem; }
 .experiment-limitation { color: var(--muted); font-size: .9rem; max-width: 48rem; }
 .process-experiment { margin-top: 3rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0 2rem; }
-.track-label { font-size: .82rem; text-transform: uppercase; letter-spacing: .06em; }
+.track-label { font-size: .82rem; }
 .track-label span { color: var(--muted); text-transform: none; letter-spacing: 0; }
 .overview-line { display: block; width: 100%; height: 36px; overflow: visible; }
 .overview-line path { stroke: var(--muted); fill: none; }
@@ -45,7 +45,7 @@
 .motion-controls p { flex-basis: 100%; margin: 0; font-size: .85rem; color: var(--muted); }
 .work-accounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 2rem 0 3rem; }
 .work-accounts > section { border-top: 1px solid var(--line); }
-.work-accounts h3 { font-size: .9rem; text-transform: uppercase; letter-spacing: .05em; }
+.work-accounts h3 { font-size: .9rem; }
 .work-accounts h4 { margin: .4rem 0; font-size: 1.05rem; font-weight: 500; }
 .work-accounts article { margin: 1.5rem 0; }
 .work-accounts p { font-size: .92rem; }

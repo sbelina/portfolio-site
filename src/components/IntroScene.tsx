@@ -7,7 +7,7 @@ import { caseStructures } from '../design/CaseStructure'
  *   0 · the question   one point of light in a network: an outcome and its explanation, taken as one
  *   1 · notice         brackets close on the point, and it will not sit still
  *   2 · test           a lens (sage, a check) passes over it, and it splits in two, each part labelled
- *   3 · show           an orange thread joins the two; the nine published case studies light up around it,
+ *   3 · show           an orange thread joins the two; every published case study lights up around it,
  *                      each split and joined the same way and tagged with its structure, while signals
  *                      travel out along the spokes
  *
@@ -29,7 +29,7 @@ const mesh = dust.flatMap((p, i) => {
   return best > i || (best >= 0 && distance < 64 && i % 3 === 0) ? [[p, dust[best]] as const] : []
 }).filter(([p, q]) => Math.hypot(p.x - q.x, p.y - q.y) < 80 && Math.hypot(p.x - CX, p.y - CY) > 70)
 
-/** The nine published case studies, placed on an ellipse around the question. */
+/** Every published case study, placed on an ellipse around the question. */
 const cases = Object.values(caseStructures).map((structure, i, all) => {
   const angle = -Math.PI / 2 + (i + .5) * (2 * Math.PI / all.length)
   const x = Math.round(CX + Math.cos(angle) * 318), y = Math.round(CY + Math.sin(angle) * 138)
@@ -39,10 +39,10 @@ const cases = Object.values(caseStructures).map((structure, i, all) => {
 })
 
 const captions = [
-  'AN OUTCOME AND ITS EXPLANATION · TAKEN AS ONE',
-  '01 · NOTICE · SOMETHING DOESN’T ADD UP',
-  '02 · TEST · THE EXPLANATION AGAINST WHAT HAPPENED',
-  '03 · SHOW · RELATED. NOT EQUIVALENT.',
+  'An outcome and its explanation · taken as one',
+  '01 · Notice · something doesn’t add up',
+  '02 · Test · the explanation against what happened',
+  '03 · Show · Related. Not equivalent.',
 ] as const
 const tiles = ['1', '2', '3', 'dive'] as const
 
@@ -90,8 +90,8 @@ export function IntroScene({ stage }: { stage: 0 | 1 | 2 | 3 }) {
       {stage === 2 ? <g className="intro-scene-lens" key="lens"><ellipse rx="16" ry="58"/></g> : null}
       <line x1="-60" x2="60" className="intro-scene-thread"/>
       <circle r="10" className="intro-scene-gap"/>
-      <g className="intro-scene-left"><circle r="7" className="intro-scene-body"/>{stage >= 2 ? <><line x1="-5" y1="6" x2="-16" y2="20" className="intro-scene-leader"/><Tag x={-12} y={32} text="WHAT HAPPENED" width={128} anchor="end"/></> : null}</g>
-      <g className="intro-scene-right"><circle r="7" className="intro-scene-body intro-scene-body--turn"/>{stage >= 2 ? <><line x1="5" y1="-6" x2="16" y2="-20" className="intro-scene-leader"/><Tag x={12} y={-32} text="WHAT WAS ASSUMED" width={150} anchor="start" className="intro-scene-tag--turn"/></> : null}</g>
+      <g className="intro-scene-left"><circle r="7" className="intro-scene-body"/>{stage >= 2 ? <><line x1="-5" y1="6" x2="-16" y2="20" className="intro-scene-leader"/><Tag x={-12} y={32} text="What happened" width={112} anchor="end"/></> : null}</g>
+      <g className="intro-scene-right"><circle r="7" className="intro-scene-body intro-scene-body--turn"/>{stage >= 2 ? <><line x1="5" y1="-6" x2="16" y2="-20" className="intro-scene-leader"/><Tag x={12} y={-32} text="What was assumed" width={128} anchor="start" className="intro-scene-tag--turn"/></> : null}</g>
     </g>
     <text className="intro-scene-caption" x={CX} y={H - 8} textAnchor="middle">{captions[stage]}</text>
   </svg>

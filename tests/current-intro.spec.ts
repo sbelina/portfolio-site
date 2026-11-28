@@ -159,7 +159,7 @@ test('nested layers retain the visible account, native focus and reading positio
     await expect(page.locator('.pc-field-text')).toHaveAttribute('open', '')
     await expect(page.locator('.pc-field-text li')).toHaveCount(6)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await expect(page.getByText('FIG · Six case studies · each point is two related things taken for one', { exact: true })).toBeVisible()
+    await expect(page.getByText('FIG · Case studies · each point is two related things taken for one', { exact: true })).toBeVisible()
   } finally { await context.close() }
 })
 
@@ -171,14 +171,14 @@ test('the introduction is a short investigation: each step changes the drawing, 
   await expect(page.locator('.pc-intro .intro-hint').first()).toHaveText('Step 1: notice what doesn’t add up')
   await page.getByRole('button', { name: 'Begin exploring the question: how does one produce curiosity?' }).click()
   await expect(scene).toHaveAttribute('data-stage', '1')
-  await expect(scene.locator('.intro-scene-caption')).toHaveText('01 · NOTICE · SOMETHING DOESN’T ADD UP')
+  await expect(scene.locator('.intro-scene-caption')).toHaveText('01 · Notice · something doesn’t add up')
   await expect(page.locator('.pc-intro .sr-only[aria-live]')).toContainText('Noticed: something doesn’t add up.')
   await page.getByRole('button', { name: 'step 2: test the explanation' }).click()
   await expect(scene).toHaveAttribute('data-stage', '2')
   await expect(scene.locator('.intro-scene-lens')).toHaveCount(1)
   await page.getByRole('button', { name: 'step 3: show where they part' }).click()
   await expect(scene).toHaveAttribute('data-stage', '3')
-  await expect(scene.locator('.intro-scene-caption')).toHaveText('03 · SHOW · RELATED. NOT EQUIVALENT.')
+  await expect(scene.locator('.intro-scene-caption')).toHaveText('03 · Show · Related. Not equivalent.')
   // Deck palette only: the thread is the orange of the drawings, never a status colour.
   const [thread, art] = await scene.evaluate(svg => {
     const probe = document.createElement('span'); probe.style.color = 'var(--signal-art)'; svg.parentElement!.append(probe)

@@ -126,7 +126,9 @@ test('homepage structured data names Sami as a Person linked to LinkedIn, and th
 
 test('the social preview carries the current positioning, not the 6 November lead', async () => {
   const svg = await readFile('public/social-preview.svg', 'utf8')
-  for (const text of ['SAMI BELINA', 'APPLIED RESEARCH &amp; SYSTEMS STRATEGIST', 'I help organizations avoid costly', 'Test. Show. Enable.']) expect(svg).toContain(text)
+  // The visible text, in sentence case like the site's labels.
+  const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
+  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategist', 'I help organizations avoid costly solutions to misunderstood problems.', 'Test. Show. Enable.']) expect(words).toContain(text)
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain('content="Producing Curiosity by Sami Belina, Applied Research &amp; Systems Strategist.')

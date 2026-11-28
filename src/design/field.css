@@ -275,11 +275,11 @@
   .intro-scene-frame path { stroke: var(--ink); stroke-width: 1.5; }
   .intro-scene-lens ellipse { stroke: var(--sage); stroke-width: 2.5; }
   .intro-scene-leader { stroke: var(--line); stroke-width: 1; }
-  .intro-scene text { fill: var(--ink); stroke: none; font: 600 12px/1 var(--font-main); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .intro-scene text { fill: var(--ink); stroke: none; font: 600 13px/1 var(--font-main); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
   .intro-scene-tag rect { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
   .intro-scene-tag--turn rect { stroke: var(--signal-art); }
   .intro-scene-case-label text { font-weight: 500; letter-spacing: .02em; fill: var(--muted); }
-  .intro-scene .intro-scene-caption { fill: var(--muted); font-weight: 400; letter-spacing: .14em; }
+  .intro-scene .intro-scene-caption { fill: var(--muted); font-weight: 400; }
   .intro-scene-tiles rect { stroke: var(--soft-line); stroke-width: 1; fill: var(--paper); }
   .intro-scene-tiles path { stroke: var(--muted); stroke-width: 1.5; }
   .intro-scene-tiles text { fill: var(--muted); letter-spacing: 0; }
@@ -316,7 +316,7 @@
   .pc-history-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .pc-history-table { border-collapse: collapse; width: 100%; min-width: 34rem; overflow-wrap: normal; }
   .pc-history-table :is(th, td) { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); }
-  .pc-history-table thead th { font-size: var(--step--1); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pc-history-table thead th { font-size: var(--step--1); color: var(--muted); }
   .pc-history-table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .pc-recognition { list-style: none; padding: 0; margin: var(--space-2) 0 var(--space-4); max-width: 70ch; }
   .pc-recognition-year { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }

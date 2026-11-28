@@ -32,7 +32,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-main :is(h1,h2,h3) { font-family: var(--font-second); font-weight: 540; letter-spacing: -.045em; line-height: 1.1; }
 .pc-main h1 { max-width: 19ch; font-size: clamp(2.25rem, 4.8vw, 4.7rem); margin-bottom: 1.5rem; }
 .pc-main h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); margin-bottom: 1.25rem; }
-.pc-site .pc-kicker { display: block; font: 600 .75rem/1.6 var(--font-main); text-transform: uppercase; letter-spacing: .08em; color: var(--signal); margin-bottom: 1.4rem; }
+.pc-site .pc-kicker { display: block; font: 600 .85rem/1.5 var(--font-main); color: var(--signal); margin-bottom: 1.4rem; }
 .pc-lead { max-width: 44rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
 .pc-meta { color: var(--muted); font-size: .875rem; }
 .pc-hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
@@ -174,7 +174,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-results a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
 
 .case-status { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; border: 1px solid currentColor; border-radius: var(--radius); padding: .15rem .65rem; font-size: .8rem; font-weight: 600; line-height: 1.4; }
-.case-status-kind { text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; }
+.case-status-kind { font-size: .7rem; }
 .case-status[data-status="proposal"] { border-style: dashed; color: var(--muted); }
 
 /* Deep dive pages (served by the Worker after a password check). */
@@ -217,7 +217,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 
 /* Deep dives in the deck grammar (docs/design-system/DECK-FOUNDATION.md). */
 .deep-dive { max-width: none; }
-.deep-dive-kicker { margin: 0 0 .75rem; font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--signal); }
+.deep-dive-kicker { margin: 0 0 .75rem; font-size: .75rem; font-weight: 700; color: var(--signal); }
 .deep-dive h1, .deep-dive .deep-dive-headline, .deep-dive .deep-dive-hub h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
 .deep-dive h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 1rem; }
 .deep-dive-headline { font-size: clamp(2rem, 4.4vw, 3.4rem); margin: 0 0 1.75rem; position: relative; padding-bottom: .9rem; max-width: 18ch; }
@@ -236,7 +236,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .deep-dive-spread::after { bottom: -.55rem; right: -.35rem; }
 .deep-dive-top, .deep-dive-bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; }
 .deep-dive-bottom { border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1.5rem; }
-.deep-dive-field h3 { margin: 0 0 .4rem; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.deep-dive-field h3 { margin: 0 0 .4rem; font-size: .72rem; font-weight: 700; color: var(--muted); }
 .deep-dive-field p { margin: 0 0 .5rem; max-width: 60ch; }
 .deep-dive-figure { margin: 1.75rem 0 0; padding: 1rem 1.25rem; border: 1px dashed var(--line); }
 .deep-dive-figure figcaption { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .5rem; }
