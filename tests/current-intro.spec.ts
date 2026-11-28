@@ -203,3 +203,48 @@ test('after the introduction, the skip link stays out of sight until focused, an
   await replay.click()
   await expect(page.getByRole('region', { name: 'Producing Curiosity introduction' })).toBeVisible()
 })
+
+test('Back a step undoes one step at a time, never counts as a step and never dives', async ({ page }) => {
+  await page.goto(origin + '/')
+  const region = page.getByRole('region', { name: introduction })
+  const scene = page.locator('.pc-intro .intro-scene')
+  const back = page.getByRole('button', { name: 'Back a step', exact: true })
+  await expect(back).toHaveCount(0)
+  await page.getByRole('button', { name: 'Begin exploring the question: how does one produce curiosity?' }).click()
+  await page.getByRole('button', { name: 'step 2: test the explanation' }).click()
+  await page.getByRole('button', { name: 'step 3: show where they part' }).click()
+  await expect(region).toHaveAttribute('data-intro-phase', 'ready')
+  await back.click()
+  await expect(region).toHaveAttribute('data-intro-phase', 'steps')
+  await expect(scene).toHaveAttribute('data-stage', '2')
+  await expect(page.getByRole('button', { name: 'step 3: show where they part' })).toBeVisible()
+  await expect(page.locator('.pc-intro .sr-only[aria-live]')).toContainText('Back one step.')
+  await back.click()
+  await expect(scene).toHaveAttribute('data-stage', '1')
+  await back.click()
+  await expect(scene).toHaveAttribute('data-stage', '0')
+  await expect(back).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Begin exploring the question: how does one produce curiosity?' })).toBeFocused()
+  // Forward again still takes three steps, then a separate Dive.
+  await page.keyboard.press('Enter'); await page.keyboard.press('Enter'); await page.keyboard.press('Enter')
+  await expect(region).toHaveAttribute('data-intro-phase', 'ready')
+  await expect(page.getByRole('button', { name: 'Dive in to the portfolio', exact: true })).toBeVisible()
+})
+
+test('a tap on Back a step goes back and does not also reach the field as a step forward', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+  try {
+    const page = await context.newPage()
+    await page.goto(origin + '/')
+    const scene = page.locator('.pc-intro .intro-scene')
+    const tap = async (name: string) => { const box = (await page.getByRole('button', { name, exact: true }).boundingBox())!; await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2) }
+    await tap('Begin exploring the question: how does one produce curiosity?')
+    await expect(scene).toHaveAttribute('data-stage', '1')
+    await tap('step 2: test the explanation')
+    await expect(scene).toHaveAttribute('data-stage', '2')
+    await tap('Back a step')
+    await expect(scene).toHaveAttribute('data-stage', '1')
+    await page.waitForTimeout(400)
+    await expect(scene).toHaveAttribute('data-stage', '1')
+  } finally { await context.close() }
+})

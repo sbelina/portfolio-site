@@ -24,6 +24,7 @@ The drawing is `aria-hidden`; the button and the live status line carry the same
 | Step2 | One new activation | Step3; no timer advances it |
 | Step3 | One new activation | Immediately enable Dive in; retain focus on the same native button |
 | Ready | Activate Dive in | Run the900ms transition; reduced motion goes directly to main |
+| Step2, Step3 or Ready (28 November 2026, owner request) | Back a step | Undo the last step: Ready → Step3, Step3 → Step2, Step2 → the question. Optional, never required, never counts as a step, and gone once the dive starts. A tap on it never reaches the field as a step forward. Back to the question returns focus to the phrase. |
 | Any intro state, including animation | Skip | Cancel pending work and focus main |
 | Returning visitor | Replay introduction near homepage statement | Restart at step1 with all four actions required |
 

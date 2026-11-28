@@ -39,6 +39,7 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
   const explicitDive = diveMode === 'explicit'
   const STEPS = explicitDive ? CURRENT_STEPS : LEGACY_STEPS
   const shellRef = useRef<HTMLElement>(null)
+  const phraseRef = useRef<HTMLButtonElement>(null)
   const lockRef = useRef(false)
   const completedRef = useRef(0)
   const wheelReadyAtRef = useRef(0)
@@ -125,6 +126,25 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
       }, 650)
     }
   }, [clearTimers, reducedMotion, onComplete, schedule, explicitDive])
+
+  /**
+   * Back a step (current edition): undoes the last authored step so a visitor who went too fast can look
+   * again. Optional, never required, and gone once the dive starts; going back never counts as a step.
+   */
+  const back = useCallback(() => {
+    if (!explicitDive || completedRef.current < 1) return
+    const completed = --completedRef.current
+    lockRef.current = false
+    if (completed === 0) {
+      setPhase('question'); setStep(0); setEffect('idle')
+      setStatus('Back to the question. Step 1: notice what doesn’t add up.')
+      // The Back button leaves with the steps; keep focus on the phrase.
+      requestAnimationFrame(() => phraseRef.current?.focus({ preventScroll: true }))
+      return
+    }
+    setPhase('steps'); setStep(completed); setEffect(completed === 1 ? 'resist-one' : 'resist-two')
+    setStatus(`Back one step. ${CURRENT_STATUS[completed - 1]}`)
+  }, [explicitDive])
 
   useEffect(() => {
     if (phase === 'dive') return
@@ -336,6 +356,7 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
               <div className={phase === 'question' ? `question ${revealed ? 'is-revealed' : ''}` : 'step-copy'}>
                 {phase === 'question' ? <p className="intro-hint">{explicitDive ? 'Step 1: notice what doesn’t add up' : 'Step 1: question the boundaries'}</p> : null}
                 <button
+                  ref={phraseRef}
                   type="button"
                   className={phase === 'question' ? 'question-trigger' : 'question-trigger step-prompt'}
                   aria-label={phase === 'ready' ? 'Dive in to the portfolio' : phase === 'question' ? explicitDive ? 'Begin exploring the question: how does one produce curiosity?' : 'Begin exploring the question' : STEPS[step]}
@@ -349,6 +370,14 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
                   ? phase === 'ready' ? <p className="intro-hint">Three steps done. Dive in when you’re ready.</p>
                     : phase === 'question' ? <p className="intro-hint">Three steps, then dive in. Click, tap, swipe or press Enter. Skip any time.</p> : null
                   : phase === 'ready' ? <p className="intro-hint">Three steps complete. One final action to dive in. Waiting will not advance the introduction.</p> : phase !== 'dive' && effect !== 'breakthrough' ? <p className="intro-hint">One action per step. Activate the phrase, drag, or swipe. Keyboard: Enter or Space. Skip at any time.</p> : null}
+                {explicitDive && (phase === 'steps' || phase === 'ready') ? <button
+                  type="button"
+                  className="intro-back"
+                  // Its own action only: a tap here must not also reach the field, which would take a step forward.
+                  onPointerDown={event => { suppressClickRef.current = false; event.stopPropagation() }}
+                  onPointerUp={event => event.stopPropagation()}
+                  onClick={event => { event.stopPropagation(); back() }}
+                >Back a step</button> : null}
                 {phase === 'dive' && !explicitDive ? <button type="button" className="dive-arrow" aria-label="Dive into the portfolio" onClick={event => { event.stopPropagation(); dive() }}><span aria-hidden="true">↓</span></button> : null}
               </div>
             </div>

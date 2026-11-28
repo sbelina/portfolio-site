@@ -115,7 +115,7 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     await expect(field.getByRole('link', { name: /Read the case study/ })).toHaveAttribute('href', '/investigations/claims-operations/')
     await field.getByRole('button', { name: 'Split them all' }).click()
     await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(6)
-    await expect(field.locator('.pc-field-panel')).toContainText('Six settings, one pattern')
+    await expect(field.locator('.pc-field-panel')).toContainText('Different settings, one pattern')
     await expect(field.locator('.pc-field-sky')).toHaveAttribute('aria-hidden', 'true')
     expect(errors).toEqual([])
   } finally { await context.close() }
