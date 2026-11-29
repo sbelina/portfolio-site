@@ -73,6 +73,24 @@ export const engagementFormats = [
   { format: 'Teaching and training', purpose: 'Develop others’ investigative capabilities', duration: 'Variable' },
 ] as const
 
+/** Fees: no price list (owner decision, 29 November). The page recommends reaching out instead. */
+export const engagementFees = {
+  text: 'There’s no price list. Every engagement is scoped to its question, so the best first step is a conversation: tell me what you’re trying to understand, and we’ll work out together what fits.',
+  action: 'Reach out',
+} as const
+
+/**
+ * What an engagement does not include: the scope boundary a proposal needs most. Drafted on 29 November from
+ * commitments the site already makes (How I Know, the Show and Evaluate-and-transfer stages, the closing aim),
+ * for the owner's review before release.
+ */
+export const engagementLimits = [
+  { title: 'A solution picked before the problem is understood.', text: 'The investigation comes first, even when it confirms what you expected.' },
+  { title: 'Claims the evidence can’t support.', text: 'Findings separate what was measured from what was estimated and what remains uncertain.' },
+  { title: 'Dependence on me.', text: 'Whatever we build is designed for your people to own and carry forward.' },
+  { title: 'Your decisions.', text: 'I make the evidence, options and trade-offs clear; the choice stays with the people responsible for it.' },
+] as const
+
 export const takeaway = [
   'The work is designed to produce more than findings.',
   'It may produce a clearer explanation, a better research instrument, a shared strategic direction, a redesigned workflow, a knowledge resource, or a framework through which your organization can continue learning and adapting.',

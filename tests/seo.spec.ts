@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { seoHead, homeTitle, homeDescription, siteOrigin, personSchema } from '../scripts/seo'
 import { projects } from '../src/data'
 
@@ -45,6 +46,17 @@ test('production documents have one consistent metadata set and factual site sch
       ] })
     }
   }
+})
+
+test('llms.txt maps only what the sitemap already publishes, from approved content', async () => {
+  const llms = await readFile('dist/llms.txt', 'utf8')
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+  const urls = [...llms.matchAll(/\]\((https:[^)]+)\)/g)].map(match => match[1])
+  expect(urls.length).toBeGreaterThan(10)
+  for (const url of urls) expect(sitemap, url).toContain(`<loc>${url}</loc>`)
+  for (const entry of JSON.parse(await readFile('dist/public-content.json', 'utf8')).entries) expect(llms).toContain(`${siteOrigin}${entry.path}`)
+  expect(llms).toMatch(/^# Producing Curiosity: Sami Belina/)
+  expect(existsSync('dist-fixtures/llms.txt')).toBe(false)
 })
 
 test('sitemap lists only indexable canonical public documents and fixtures never contribute', async () => {

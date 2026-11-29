@@ -31,7 +31,7 @@ export const claimsCandidate: Entry = {
   updatedAt: redrafted,
   authorIds: [],
   topicIds: [],
-  contribution: 'I identified the problem without an assignment, built the evidence record, brought it to management, and led the change that moved verification before payment, aligning three departments on one definition of complete. I facilitated the administrator knowledge sessions and wrote the paperwork guide, the support training deck that trainers adapted, and early versions of the customer cover letter.',
+  contribution: 'I identified the problem without an assignment, built the evidence record, brought it to management, and led the change that moved verification before payment, aligning three departments on one definition of complete. I facilitated the administrator knowledge sessions behind the paperwork guide, a collective effort with fellow claims processors, and wrote the support training deck that trainers adapted and early versions of the customer cover letter.',
   evidenceIds: [],
   investigation: {
     schemaVersion: 1,

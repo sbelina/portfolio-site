@@ -51,7 +51,7 @@ export const careerEras: readonly Era[] = [
     setting: 'A global consumer-technology company known for its devices and its support experience',
     turn: 'I learned that support friction often starts in how knowledge is structured.',
     parts: [
-      { text: 'Spotted a recurring storm-delivery problem in support chats and built the workflow leadership shared across countries; by my estimate it cut those chats by about a third' },
+      { text: 'Spotted a recurring storm-delivery problem in support chats and built the workflow leadership shared across countries; by my estimate it cut the time spent on those chats by about a third' },
       { text: 'Audited all of a team’s metadata tags and implemented the approved standard', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Designed the attributes for a worldwide audit of who learning content represented', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Led a quarter’s learning collections for four partner audiences, on a six-month assignment' },
@@ -67,7 +67,7 @@ export const careerEras: readonly Era[] = [
     turn: 'I learned that the costliest problems were the ones explained wrong.',
     parts: [
       { text: 'Diagnosed operational failures without an assignment, and moved where verification happens', proof: { label: 'Insurance operations · process & service design', href: '/investigations/claims-operations/' } },
-      { text: 'Automated repetitive entry with tools we already had; peers and two managers adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
+      { text: 'Automated repetitive entry with tools we already had; peers, a supervisor and a manager adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
       { text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' } },
       { text: 'Designed survey measures that kept agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' } },
       { text: 'Recovered usability findings when the session audio failed', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' } },

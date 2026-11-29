@@ -13,8 +13,26 @@ The owner supplied the full Conjunction Conjecture manuscript and a review of th
 - **Capabilities** reclassified by what each case demonstrates, with a new *Facilitation and alignment* capability: see [CAPABILITY-REVIEW.md](CAPABILITY-REVIEW.md).
 - **Audit fixes:** the homepage field is labelled a *selection* of case studies; Practice links use each case's distinctive name (the setting label "Insurance operations" had appeared 13 times); the short read now comes before the contents list on every case; the homepage results show one figure per case.
 
-## Owner's call
+## Owner's decisions, later on 29 November
 
-- **The 445,786 figure.** The case calls it characters, from the shortcut tool's own counter, and the typing model divides by five. Please check in the tool whether its counter reports characters, words or expansions; if it is not characters, the figure and the ~33 hours model must change before anything else relies on them.
-- **Prices.** The review proposed starting prices. They are not published: Work with me shows formats and typical lengths only, and says scope follows from the investigation, as the review itself recommended. Say if you want any price shown (for example a free introductory conversation).
-- **Free introductory conversation.** Not stated on the site until you confirm you want to offer it.
+- **Prices:** none published. *Work with me* says there is no price list and recommends reaching out ("Reach out", to Contact). No free introductory conversation is offered on the page.
+- **AI crawlers:** training crawlers stay blocked at Cloudflare (`ClaudeBot`, `GPTBot`, `PerplexityBot`). The generated `/llms.txt` maps only what the sitemap already publishes.
+- **The 445,786 figure:** the owner asked what it was. It is the Operational automation case's AutoText counter: on 24 November, before publication, the owner confirmed the counter reports characters, which is why the case says characters and models about 33 hours rather than the draft's 20.64 days. It stays as published unless the owner finds the counter says otherwise.
+
+## Built from the Anthropic resources review
+
+See [ANTHROPIC-RESOURCES-REVIEW.md](ANTHROPIC-RESOURCES-REVIEW.md).
+
+- *Work with me*: "What an engagement doesn’t include", four boundaries drafted from commitments the site already makes, for the owner's review; and the fees note above.
+- `/llms.txt`, generated at build time from the approved projection and the page registry; a test holds it to the sitemap.
+- A cold-reader test (an AI reader with no context; a simulation, not a human observation) of *Work with me*, About and two cases. Fixed from it:
+  - Operational automation said "colleagues and two managers" adopted the shortcuts; the owner's record is the peers, a supervisor and a manager.
+  - The career thread said the storm workflow cut "those chats" by a third; the owner's estimate is chat time.
+  - The Claims contribution still said "wrote the paperwork guide"; it now credits the guide as a collective effort, as the rest of the case does.
+  - "The four offices are the whole state" now reads "These four offices are all of the offices in the state."
+  - "click counts … are not located" now reads "have not been found".
+  - *Work with me*: the entry points are introduced as starting points, not "conditions"; the six stages now explain where Test. Show. Enable. sits.
+- Left for the owner (judgement calls the reader raised): the Operational automation headline "One shortcut replaced years of retyping" may read as an overclaim next to about 33 modelled hours; About's "Described by function; the official title is on the résumé" read as evasive; the gap between the job history and a strategist's pitch is left for the reader to close; the repeated source and limitation notes crowd the case pages.
+- Field Notes tagging prompt: the note sits in its own tags, two examples fix the reply, and the owner's most-used tags are offered for reuse.
+- Silent failures: the contact form, deep-dive records and the Access check now log why they failed (never visitor data or tokens), and the scheduled sort no longer stops when the trash purge or one note fails.
+- `AGENTS.md`: superseded history moved to [DECISIONS-LOG.md](DECISIONS-LOG.md); known pitfalls added.

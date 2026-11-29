@@ -99,7 +99,7 @@ const claims: Entry = {
     statements: claimsInvestigation.statements.map(statement => ({
       ...statement,
       ...(claimsLimitations[statement.id] ? { limitation: claimsLimitations[statement.id] } : {}),
-      ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'The four offices are the whole state. Distribution and continued use, not measured effectiveness.' } : {}),
+      ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'These four offices are all of the offices in the state. Distribution and continued use, not measured effectiveness.' } : {}),
       ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I began the work unassigned and kept a log of recurring exceptions over four months.', limitation: 'A working record, not a controlled measure.' } : {}),
       evidenceIds: ['direct_observation', 'documented_outcome', 'measured_result'].includes(statement.kind) ? [caseEvidence.claims.id] : [],
     })),

@@ -16,7 +16,7 @@ import { count } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
 import { differentiator, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
-import { bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, entryPoints, practiceDimensions, takeaway } from '../content/engagement'
+import { bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, entryPoints, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
 import { conjunctionConjecture, type Essay } from '../content/essays/conjunction-conjecture'
 import { Stressed } from '../content/emphasis'
 
@@ -335,7 +335,7 @@ function WorkWithMe() {
       <ul className="pc-work-when">{bringMeIn.map(text => <li key={text}>{text}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="work-entry-title"><h2 id="work-entry-title">Where we might begin</h2>
-      <p>Four conditions that bring organizations to this work. They are starting points, not fixed packages.</p>
+      <p>Four common starting points, each named for what you need to understand. They are not fixed packages.</p>
       <div className="pc-entry-points">{entryPoints.map(point => <article key={point.id} id={point.id} className="pc-entry-point" aria-labelledby={`entry-${point.id}`}>
         <h3 id={`entry-${point.id}`}>{point.title}</h3>
         <p className="pc-entry-line">{point.line}</p>
@@ -348,7 +348,7 @@ function WorkWithMe() {
       </article>)}</div>
     </section>
     <section className="pc-section" aria-labelledby="work-how-title"><h2 id="work-how-title">How an engagement unfolds</h2>
-      <p>Test. Show. Enable. is the practice; these are its working stages. Not every engagement needs all six: some organizations need only an investigation, others continued collaboration through implementation.</p>
+      <p>The practice is Test. Show. Enable.; in an engagement those three stages sit between framing the question and handing the work over. Not every engagement needs all six: some organizations need only an investigation, others continued collaboration through implementation.</p>
       <ol className="pc-stages">{engagementStages.map(stage => <li key={stage.title}><h3>{stage.title}</h3><p>{stage.text}</p><p className="pc-stage-output"><strong>Output:</strong> {stage.output}</p></li>)}</ol>
     </section>
     <section className="pc-section" aria-labelledby="work-formats-title"><h2 id="work-formats-title">Ways to work together</h2>
@@ -359,8 +359,12 @@ function WorkWithMe() {
           <tbody>{engagementFormats.map(item => <tr key={item.format}><th scope="row">{item.format}</th><td>{item.purpose}</td><td>{item.duration}</td></tr>)}</tbody>
         </table>
       </div>
+      <p className="pc-work-fees">{engagementFees.text} <a className="pc-text-link" href={publicPath('/contact/?reason=organization')}>{engagementFees.action}</a></p>
     </section>
     <section className="pc-section" aria-labelledby="work-take-title"><h2 id="work-take-title">What you take away</h2>{takeaway.map(text => <p key={text}>{text}</p>)}</section>
+    <section className="pc-section" aria-labelledby="work-limits-title"><h2 id="work-limits-title">What an engagement doesn’t include</h2>
+      <ul className="pc-work-limits">{engagementLimits.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
+    </section>
     <section className="pc-section" aria-labelledby="work-proof-title"><h2 id="work-proof-title">The work behind the practice</h2>
       <p>Each case study shows the evidence, my part, what changed and its limits.</p>
       <p><a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a> <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a></p>

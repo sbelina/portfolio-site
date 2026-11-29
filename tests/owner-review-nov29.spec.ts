@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { caseCapabilities } from '../src/content/capabilities'
 import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
-import { entryPoints } from '../src/content/engagement'
+import { engagementLimits, entryPoints } from '../src/content/engagement'
 
 /** The owner's 29 November review: the essay, Work with me, readiness, contact, classification and audit fixes. */
 const html = (route: string) => readFile(`dist${route}index.html`, 'utf8')
@@ -34,6 +34,11 @@ test('Work with me shows four entry points backed by published cases, the stages
   for (const stage of ['Initial conversation', 'Frame the investigation', 'Test.', 'Show.', 'Enable.', 'Evaluate and transfer']) expect(body).toContain(stage)
   expect(page.match(/<tr>/g)?.length).toBe(8)
   expect(body).not.toMatch(/\$\s?\d/)
+  // No prices: a reach-out recommendation instead (owner, 29 November), and a scope boundary.
+  expect(body).toContain('There’s no price list.')
+  expect(page).toMatch(/class="pc-work-fees">[^]*?href="\/contact\/\?reason=organization">Reach out<\/a>/)
+  expect(body).toContain('What an engagement doesn’t include')
+  for (const item of engagementLimits) expect(body).toContain(item.title)
   for (const route of ['/', '/about/', '/contact/', '/investigations/claims-operations/']) expect(await html(route), route).toContain('href="/work-with-me/"')
 })
 

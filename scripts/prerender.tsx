@@ -28,6 +28,7 @@ import { caseSearch } from '../src/content/search-metadata'
 import { caseLabel } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { loadApprovedProjection } from './release'
+import { llmsText } from './llms'
 import { palette } from './palette'
 import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
 import { siteFontPreloads } from './fonts'
@@ -158,6 +159,7 @@ await writeFile(path.join(output, 'search-index.json'), JSON.stringify(projectio
 await writeFile(path.join(output, 'graph-index.json'), JSON.stringify({ nodes: projection.entries.map(({ id, path, title, kind }) => ({ id, path, title: plainText(title), kind })), edges: projection.relationships.filter(relationship => !relationship.exploration) }))
 const indexableRoutes = preview || publicBase() !== '/' ? [] : ['/', '/experiments/reveal-hidden-work/', ...Object.values(foundationPages).filter(page => page.indexable).map(page => page.path), ...(reading.entries.length ? ['/investigations/'] : []), ...projection.entries.map(entry => entry.path)]
 await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexableRoutes.map(route => { const modified = projection.entries.find(entry => entry.path === route)?.updatedAt?.slice(0, 7); return `<url><loc>${origin}${route}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>` }).join('')}</urlset>`)
+if (indexableRoutes.length) await writeFile(path.join(output, 'llms.txt'), llmsText(projection))
 await mkdir('docs/codex/generated', { recursive: true })
 if (publicBase() === '/' && !preview) await writeFile('docs/codex/generated/migration-ledger.json', JSON.stringify(migrationLedger(home), null, 2)+'\n')
 // No generic Vite shell may turn an unknown URL into a soft 200.

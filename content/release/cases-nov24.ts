@@ -71,7 +71,7 @@ export const friction: Entry = {
       implementation: 'Four peers use the purchasing workflow; six colleagues use the shortcuts. The method was presented to administrative teams in six states.',
       implications: [
         { kind: 'resource', text: 'No added software cost: built with tools already in place.' },
-        { kind: 'observed_change', text: 'Colleagues and two managers adopted the shortcuts.' },
+        { kind: 'observed_change', text: 'Four peers, a supervisor and a manager adopted the shortcuts.' },
         { kind: 'unproven', text: 'Time saved per task, error rates and savings across teams have not been measured.' },
       ],
     },
@@ -134,7 +134,7 @@ export const friction: Entry = {
       },
     ],
     statements: [
-      { id: '0d81a740-76d4-4949-930c-05c90eb85c08', section: 'investigation', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [newCaseEvidence.friction.id], text: 'I captured my desktop interactions by hand and timed the whole purchasing transaction.', limitation: 'One person’s workflow; click counts from that analysis are not located.' },
+      { id: '0d81a740-76d4-4949-930c-05c90eb85c08', section: 'investigation', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [newCaseEvidence.friction.id], text: 'I captured my desktop interactions by hand and timed the whole purchasing transaction.', limitation: 'One person’s workflow; click counts from that analysis have not been found.' },
       { id: '20a54ba7-af80-4dd7-a4a4-e00a316d3d95', section: 'consequence', kind: 'documented_outcome', contribution: 'implemented', evidenceIds: [newCaseEvidence.friction.id], text: 'Four peers adopted the purchasing workflow; they, a supervisor and a manager adopted the shortcuts.', limitation: 'Adoption as reported; how often each person uses it is not measured.' },
       { id: 'c79c010f-4a33-4680-8190-beadf61e4473', section: 'relationshipDiscovered', kind: 'practitioner_interpretation', contribution: 'identified', evidenceIds: [], text: 'Most of each entry was identical every time; the parts needing a person were few and identifiable.', limitation: 'An interpretation of one workflow.' },
     ],

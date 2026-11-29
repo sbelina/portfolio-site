@@ -113,7 +113,7 @@ type IndexRecord = { slug: string; title: string; summary?: string; kicker?: str
 async function readJson<T>(kv: KVLike, key: string): Promise<T | null> {
   const raw = await kv.get(key)
   if (!raw) return null
-  try { return JSON.parse(raw) as T } catch { return null }
+  try { return JSON.parse(raw) as T } catch { console.error(`Deep dive: stored record ${key} is not valid JSON`); return null }
 }
 
 /** The hub, on the Beneath surface: every deep dive in order, one password for all of them. */

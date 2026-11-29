@@ -13,7 +13,7 @@ public repositories the owner shared were read at these commits; nothing from th
 | `anthropics/launch-your-agent` | shallow clone, 29 Nov 2026 |
 | `anthropics/claude-code` (the repository-graph poster) | image only; used as a visual reference for the intro |
 
-Proposals below are not approved changes. Each names who decides.
+Proposals below are not approved changes. Each names who decides. The owner asked for all of them to be built the same day, keeping the crawler block; what was built is recorded in [the 29 November owner review](NOV-29-OWNER-REVIEW.md).
 
 ## Worth acting on
 

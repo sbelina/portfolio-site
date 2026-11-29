@@ -43,14 +43,16 @@ export async function handleContact(request: Request, env: ContactEnv, verify: t
   if (!checked.ok) return checked.error === 'rejected' ? reply(200, { ok: true }) : reply(400, { error: checked.error })
   const form = new FormData()
   form.append('secret', env.TURNSTILE_SECRET); form.append('response', checked.value.token); form.append('remoteip', client)
-  const outcome = await verify('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then(response => response.json() as Promise<{ success?: boolean; hostname?: string }>).catch(() => ({ success: false }))
+  const outcome = await verify('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form }).then(response => response.json() as Promise<{ success?: boolean; hostname?: string }>).catch((error: unknown) => { console.error('Contact: Turnstile check unreachable', error instanceof Error ? error.message : 'unknown'); return { success: false } })
   if (!outcome.success) return reply(400, { error: 'challenge' })
   try {
     await env.CONTACT_EMAIL.send(new EmailMessage(sender, owner, composeEmail(checked.value)))
-  } catch {
+  } catch (error) {
+    // Logged without the visitor's details, so a delivery fault is visible in the Worker's logs.
+    console.error('Contact: email send failed', error instanceof Error ? error.message : 'unknown')
     return reply(502, { error: 'send' })
   }
   // Sent: a failure to record the time must not tell the visitor their message failed.
-  await env.CONTACT_STATE?.put('last-sent', new Date().toISOString(), { expirationTtl: 300 }).catch(() => undefined)
+  await env.CONTACT_STATE?.put('last-sent', new Date().toISOString(), { expirationTtl: 300 }).catch((error: unknown) => console.warn('Contact: could not record the send time', error instanceof Error ? error.message : 'unknown'))
   return reply(200, { ok: true })
 }

@@ -9,7 +9,7 @@
  */
 import { checkSender, extractVoiceText, fallbackTitle, isDate, keywordSuggestions, localDate, parseAttachments, parseEmail, parseSuggestion, readFilter, suggestionPrompt, type Suggestion } from './lib'
 import { verifyAccess } from './access'
-import { addMedia, addSystemNote, addThought, applySuggestion, deleteMedia, deleteThought, dismissSystemNote, dueCounts, exportAll, getMedia, getPublicNote, getThought, listPublicNotes, listThoughts, publicTags, setArchived, setStatus, statusCounts, systemNotes, tagCloud, trashCount, trashedIds, trashThought, TRASH_DAYS, unsorted, untrashThought, updateThought, type Database } from './store'
+import { addMedia, addSystemNote, addThought, applySuggestion, deleteMedia, deleteThought, dismissSystemNote, dueCounts, exportAll, getMedia, getPublicNote, getThought, knownTags, listPublicNotes, listThoughts, publicTags, setArchived, setStatus, statusCounts, systemNotes, tagCloud, trashCount, trashedIds, trashThought, TRASH_DAYS, unsorted, untrashThought, updateThought, type Database } from './store'
 import { editPage, exportMarkdown, listPage, messagePage, newPage } from './page'
 import { publicListPage, publicNotFound, publicNotePage } from './public-page'
 import { isStatus, normalizeTag } from './lib'
@@ -78,7 +78,8 @@ async function readRaw(stream: ReadableStream<Uint8Array>, limit = MAX_EMAIL): P
 export async function suggest(env: Env, text: string): Promise<{ suggestion: Suggestion; origin: 'ai' | 'fallback' }> {
   if (env.AI) {
     try {
-      const result = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, { messages: suggestionPrompt(text), max_tokens: 160, temperature: 0.2 }) as { response?: unknown }
+      const tags = await knownTags(env.DB).catch((error: unknown) => { console.warn('Known tags unavailable', error instanceof Error ? error.message : 'unknown'); return [] as string[] }) // the prompt still works without them
+      const result = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, { messages: suggestionPrompt(text, tags), max_tokens: 160, temperature: 0.2 }) as { response?: unknown }
       const parsed = parseSuggestion(result?.response ?? result)
       if (parsed && parsed.tags.length) return { suggestion: parsed, origin: 'ai' }
     } catch (error) { console.warn('AI sorting unavailable', error instanceof Error ? error.message : 'unknown') }
@@ -303,7 +304,8 @@ export default {
   email: (message: EmailMessage, env: Env, ctx: Context) => receiveEmail(message, env, ctx),
   async scheduled(event: { cron?: string }, env: Env) {
     if (event.cron === WEEKLY_BACKUP_CRON) return weeklyBackup(env)
-    await purgeTrash(env)
-    for (const row of await unsorted(env.DB)) await sortThought(env, row.id, row.body)
+    // One failure must not stop the rest: a trash error still sorts, and one bad note still lets the others sort.
+    await purgeTrash(env).catch((error: unknown) => console.error('Trash purge failed', error instanceof Error ? error.message : 'unknown'))
+    for (const row of await unsorted(env.DB)) await sortThought(env, row.id, row.body).catch((error: unknown) => console.error('Sorting failed for one note', error instanceof Error ? error.message : 'unknown'))
   },
 }
