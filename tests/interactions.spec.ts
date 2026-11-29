@@ -155,6 +155,8 @@ test('conceptual drawings use the deck palette: ink, orange, sage, not the statu
     const value = getComputedStyle(probe).color; probe.remove(); return value
   }, name)
   await page.goto(`${origin}/`)
+  // The first-visit intro covers the page (which is inert beneath it) until it is skipped.
+  await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
   const [art, sage, unresolved, holds] = await Promise.all(['--signal-art', '--sage', '--unresolved', '--holds'].map(name => token(name)))
   // The field and the moving practice figure draw only in the deck's palette on their night surface.
   await page.locator('.pc-field-points button').first().click()

@@ -85,9 +85,9 @@ export const alongside = { text: 'Co-founded Vote Huntsville, a volunteer civic-
 export const careerNext = {
   title: 'Next',
   subtitle: 'Systems strategy, before the fix',
-  turn: 'Now I want to be in the room before the decision, not after it.',
+  turn: 'I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making, where understanding the problem can change the direction of the solution.',
   text: 'Investigating the assumptions and mechanisms shaping institutional outcomes, developing alternatives, and helping decision-makers change how systems work.',
-  ask: 'Bring me the problem your organization keeps paying to fix.',
+  ask: 'Bring me the problem your organization keeps paying to fix, or the discovery work you need someone to lead.',
 } as const
 
 /**

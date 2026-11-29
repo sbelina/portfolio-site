@@ -16,7 +16,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-site :is(a, button, summary, input):focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
 .pc-site ::selection { background: var(--ink); color: var(--inverse); }
 /* The skip link is for keyboard and screen-reader users: hidden until it receives focus. */
-.pc-skip { position: absolute; left: 1rem; top: .5rem; z-index: 60; display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 1rem; font-size: .9rem; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+.pc-skip { position: absolute; left: 1rem; top: .5rem; z-index: 80; display: inline-flex; align-items: center; min-height: 44px; padding: .3rem 1rem; font-size: .9rem; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
 .pc-skip:focus, .pc-skip:focus-visible { transform: none; outline: 3px solid var(--focus); outline-offset: 2px; }
 .pc-site .pc-skip, .pc-site .pc-skip:hover { color: var(--paper); }
 .pc-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem 2rem; padding: 1.25rem max(1.25rem, calc((100% - 76rem)/2)); background: var(--paper); border-block: 1px solid var(--line); }
@@ -356,3 +356,5 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
   .build-index .pc-selected-list > li:first-child > .pc-thumb { grid-row: auto; }
   .build-index .pc-cta > .pc-cta-offer--list { grid-column: 1; grid-row: auto; }
 }
+/* Essay section heads sit below the title in size, like the manuscript's own hierarchy (after .pc-main h2, same specificity). */
+.pc-essay h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.02em; margin-top: 3rem; }

@@ -61,12 +61,12 @@ export function RelatedField({ pairs }: { pairs: readonly FieldPair[] }) {
           </g>
         })}
       </svg>
-      {enhanced ? <ul className="pc-field-points" aria-label="One point per case study">{items.map((item, i) => <li key={item.slug} style={{ left: `${spots[i][0] / 8}%`, top: `${spots[i][1] / 4.4}%` }}>
+      {enhanced ? <ul className="pc-field-points" aria-label="Selected case studies, one point each">{items.map((item, i) => <li key={item.slug} style={{ left: `${spots[i][0] / 8}%`, top: `${spots[i][1] / 4.4}%` }}>
         <button type="button" aria-pressed={item.slug === chosen} onClick={() => setChosen(item.slug)}>
           <span className="pc-sr-only">{item.label}: {item.left} and {item.right}{item.slug in answers ? ', split' : ''}</span>
         </button>
       </li>)}</ul> : null}
-      <p className="pc-field-caption">FIG · Case studies · each point is two related things taken for one</p>
+      <p className="pc-field-caption">FIG · Selected case studies · each point is two related things taken for one</p>
     </div>
 
     {enhanced ? <div className="pc-field-panel" aria-live="polite">
@@ -111,7 +111,7 @@ export function FieldPreview({ pairs, href }: { pairs: readonly FieldPair[]; hre
   const items = pairs.slice(0, previewSpots.length)
   return <figure className="pc-field-preview">
     <div className="pc-field-stage pc-night" data-surface="observatory">
-      <svg viewBox="0 0 800 560" role="img" aria-label={`Case studies, each two related things taken for one: ${items.map(item => `${item.left} and ${item.right}`).join('; ')}.`} className="pc-field-sky">
+      <svg viewBox="0 0 800 560" role="img" aria-label={`Selected case studies, each two related things taken for one: ${items.map(item => `${item.left} and ${item.right}`).join('; ')}.`} className="pc-field-sky">
         {dust.map((star, i) => <circle key={i} cx={star.x} cy={star.y * 1.27} r={star.r} className="pc-field-dust"/>)}
         <path className="pc-field-pattern" d={`M${items.map((_, i) => previewSpots[i].join(' ')).join(' L')}`}/>
         {items.map((item, i) => <g key={item.slug} className="pc-field-star" data-split="" transform={`translate(${previewSpots[i][0]} ${previewSpots[i][1]})`}>
@@ -122,6 +122,6 @@ export function FieldPreview({ pairs, href }: { pairs: readonly FieldPair[]; hre
         </g>)}
       </svg>
     </div>
-    <figcaption><span className="pc-field-preview-label">Each case study began where two related things were <em>taken for one</em>.</span> <a href={href}>Split them yourself <span aria-hidden="true">↓</span></a></figcaption>
+    <figcaption><span className="pc-field-preview-label">A selection of case studies. Each began where two related things were <em>taken for one</em>.</span> <a href={href}>Split them yourself <span aria-hidden="true">↓</span></a></figcaption>
   </figure>
 }

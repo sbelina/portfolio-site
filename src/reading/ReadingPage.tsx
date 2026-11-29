@@ -1,6 +1,6 @@
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
-import { InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
+import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
 import { CaseStatus } from './CaseStatus'
 import { practiceAreas, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
@@ -173,6 +173,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           <p><Stressed text={entry.contribution!}/></p>
         </section> : null}
       </header>
+      {/* The short read comes first: a reader gets the result, the problem, my part and the evidence before the contents list. */}
+      {entry.investigation?.brief ? <CaseGlance brief={entry.investigation.brief} sources={page.projection.evidence}/> : null}
       {!fragment || entry.blocks.length > 1 ? <nav className="reading-contents" aria-label="On this page">
         <h2>In this reading</h2>
         <ol>

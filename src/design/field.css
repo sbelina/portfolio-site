@@ -400,3 +400,31 @@
   @keyframes pc-field-breathe { 50% { transform: scale(1.45); } }
   @keyframes pc-field-pattern { from { stroke-dashoffset: 400; } }
 }
+
+/* Work with me, About readiness and Field Notes essays (29 November 2026). */
+@layer pc-components {
+  .pc-work-when { display: grid; gap: var(--space-2); padding-left: 1.2rem; max-width: 62ch; }
+  .pc-entry-points { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-top: var(--space-5); }
+  .pc-entry-point { border-top: 2px solid var(--signal-art); padding-top: var(--space-4); min-width: 0; }
+  .pc-entry-point h3 { margin: 0; }
+  .pc-entry-point dl { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; }
+  .pc-entry-point dt { font-weight: 600; font-size: var(--step--1); color: var(--muted); }
+  .pc-entry-point dd { margin: var(--space-1) 0 0; }
+  .pc-entry-point dd ul { margin: 0; padding-left: 1.1rem; }
+  .pc-entry-line { margin: var(--space-1) 0 0; font-size: var(--step-1); }
+  .pc-stages { display: grid; gap: var(--space-4); padding-left: 1.4rem; max-width: 64ch; }
+  .pc-stages h3 { margin: 0; }
+  .pc-stages p { margin: var(--space-1) 0 0; }
+  .pc-stage-output { color: var(--muted); }
+  .pc-readiness { display: grid; gap: var(--space-5); max-width: 64ch; }
+  .pc-readiness dt { font-weight: 600; font-size: var(--step-1); }
+  .pc-readiness dd { margin: var(--space-2) 0 0; }
+  .pc-readiness dd p { margin: 0 0 var(--space-2); }
+  .pc-readiness-shown { color: var(--muted); }
+  .pc-essay { max-width: 66ch; }
+  .pc-essay p { line-height: 1.7; }
+  .pc-essay-subtitle { font-size: var(--step-2); margin: var(--space-2) 0 var(--space-4); }
+  .pc-essay-byline { color: var(--muted); margin-bottom: var(--space-6); }
+  .pc-essay-byline strong { color: var(--ink); }
+  .pc-essay-back { margin-top: var(--space-7); }
+}

@@ -11,7 +11,8 @@ import { plainText } from '../content/emphasis'
  * what it measures (its qualifier), so views read as access and counts read as scope, not impact.
  */
 export function ResultsStrip({ investigations }: { investigations: readonly InvestigationSummary[] }) {
-  const items = investigations.flatMap(entry => (entry.headlines ?? []).map(figure => ({ figure, entry }))).slice(0, 4)
+  // One figure per case, so the strip shows different kinds of contribution instead of two figures about one resource.
+  const items = investigations.flatMap(entry => (entry.headlines ?? []).slice(0, 1).map(figure => ({ figure, entry }))).slice(0, 4)
   if (!items.length) return null
   return <section className="pc-results" aria-labelledby="pc-results-title">
     <h2 id="pc-results-title" className="pc-kicker">What changed</h2>

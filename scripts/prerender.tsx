@@ -29,6 +29,7 @@ import { caseLabel } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { loadApprovedProjection } from './release'
 import { palette } from './palette'
+import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
 import { siteFontPreloads } from './fonts'
 import { plainText } from '../src/content/emphasis'
 
@@ -115,7 +116,9 @@ await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page 
 for (const [kind, metadata] of Object.entries(foundationPages)) {
   const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
     ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
-    breadcrumbs([{ name: 'Home', path: '/' }, { name: metadata.title, path: metadata.path }]),
+    // A Field Notes essay: an article by the author, dated as the manuscript dates itself.
+    ...(kind === 'conjunction' ? [{ '@type': 'Article', '@id': `${siteOrigin}${metadata.path}#article`, headline: conjunctionConjecture.title, alternativeHeadline: conjunctionConjecture.subtitle, description: metadata.description, url: siteOrigin + metadata.path, mainEntityOfPage: siteOrigin + metadata.path, author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateCreated: conjunctionConjecture.written, dateModified: conjunctionConjecture.revised, genre: 'Essay' }] : []),
+    breadcrumbs([{ name: 'Home', path: '/' }, ...(kind === 'conjunction' ? [{ name: 'Field Notes', path: foundationPages.writing.path }] : []), { name: metadata.title, path: metadata.path }]),
   ] }))
     .replace('data-page=""', `data-page="${kind}"`)
     .replace('<!--foundation-html-->', () => renderToString(<FoundationPage kind={kind as FoundationKind}/>))

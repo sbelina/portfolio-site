@@ -15,21 +15,25 @@ export const capabilities = [
   { id: 'responsible-ai', label: 'Responsible AI', text: 'Using AI where it helps, with human judgment kept where it matters.' },
   { id: 'knowledge-systems', label: 'Knowledge and information systems', text: 'Making knowledge findable, classifiable and carried by others.' },
   { id: 'strategic-innovation', label: 'Strategic innovation', text: 'Framing scattered ideas as shared problems an organization can choose among.' },
+  { id: 'facilitation', label: 'Facilitation and alignment', text: 'Helping groups reach a shared understanding they can decide from.' },
 ] as const
 
 export type CapabilityId = typeof capabilities[number]['id']
 
-/** Which capabilities each published case demonstrates (by case slug). */
+/**
+ * Which capabilities each published case demonstrates (by case slug), classified by what the work showed
+ * rather than the domain it sat in (owner review, 29 November 2026; rationale in docs/codex/CAPABILITY-REVIEW.md).
+ */
 export const caseCapabilities: Readonly<Record<string, readonly CapabilityId[]>> = {
   'claims-operations': ['organizational-effectiveness', 'service-design', 'knowledge-systems'],
   'brand-research': ['research-strategy', 'measurement'],
-  'enterprise-ai': ['strategic-innovation', 'responsible-ai'],
+  'enterprise-ai': ['strategic-innovation', 'research-strategy', 'facilitation', 'responsible-ai'],
   telematics: ['research-strategy', 'measurement'],
   'civic-service': ['service-design', 'knowledge-systems'],
-  'accessibility-ai': ['responsible-ai', 'measurement'],
-  'operational-friction': ['organizational-effectiveness'],
+  'accessibility-ai': ['responsible-ai', 'measurement', 'research-strategy'],
+  'operational-friction': ['organizational-effectiveness', 'service-design'],
   'knowledge-binder': ['knowledge-systems', 'organizational-effectiveness'],
-  'knowledge-publishing': ['knowledge-systems', 'measurement'],
+  'knowledge-publishing': ['knowledge-systems', 'facilitation', 'service-design', 'measurement'],
 }
 
 export const capabilityLabel = (id: string) => capabilities.find(item => item.id === id)?.label

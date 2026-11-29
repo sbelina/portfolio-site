@@ -160,7 +160,7 @@ test('nested layers retain the visible account, native focus and reading positio
     await expect(page.locator('.pc-field-text')).toHaveAttribute('open', '')
     await expect(page.locator('.pc-field-text li')).toHaveCount(6)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await expect(page.getByText('FIG · Case studies · each point is two related things taken for one', { exact: true })).toBeVisible()
+    await expect(page.getByText('FIG · Selected case studies · each point is two related things taken for one', { exact: true })).toBeVisible()
   } finally { await context.close() }
 })
 

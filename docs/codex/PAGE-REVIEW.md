@@ -13,7 +13,7 @@ The canonical structured inventory is [page-review.json](page-review.json). Keep
 | --- | --- | --- | --- | --- | --- |
 | [A Spotlight on The Bends](../../writing/review/the-bends.md) | `/notes/the-bends/` | Excerpt + context | Needs manuscript | None | Not verified |
 | [The Calculus of Syntax](../../writing/review/calculus-of-syntax.md) | `/perspective/calculus-of-syntax/` | Excerpt + context | Needs manuscript | None | Not verified |
-| [Conjunction Conjecture](../../writing/review/conjunction-conjecture.md) | `/perspective/conjunction-conjecture/` | Excerpt + context | Needs manuscript | None | Not verified |
+| [Conjunction Conjecture](../../writing/review/conjunction-conjecture.md) | `/writing/conjunction-conjecture/` | Full manuscript (29 Nov) | Published verbatim | Owner merge of PR #32 | On branch; live after merge |
 | [AI: A Tool vs. A Toy](../../writing/review/tool-vs-toy.md) | `/perspective/tool-vs-toy/` | Excerpt + context | Needs manuscript | None | Not verified |
 | [The mundane is evidence.](../../writing/review/mundane-evidence.md) | `/notes/mundane-evidence/` | Excerpt + context | Needs manuscript | None | Not verified |
 | [The Evolution of the Federal Minimum Wage](../../writing/review/archive-wage.md) | Placement to decide | Description | Needs manuscript | None | Not verified |

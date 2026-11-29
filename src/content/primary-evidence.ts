@@ -22,6 +22,12 @@ export const caseLabels: Readonly<Record<string, string>> = {
   telematics: 'Product research', 'civic-service': 'Civic engagement', 'accessibility-ai': 'AI-assisted development',
   'operational-friction': 'Insurance operations', 'knowledge-binder': 'Insurance operations', 'knowledge-publishing': 'Consumer technology',
 }
+/** Each case's distinctive name, where a setting label would repeat (three cases are in insurance operations). Owner's wording, 29 November 2026. */
+export const caseNames: Readonly<Record<string, string>> = {
+  'claims-operations': 'Claims operations', 'brand-research': 'Customer trust research', 'enterprise-ai': 'Enterprise AI innovation',
+  telematics: 'Telematics research', 'civic-service': 'Civic engagement', 'accessibility-ai': 'AI accessibility evaluation',
+  'operational-friction': 'Operational automation', 'knowledge-binder': 'Administrative knowledge architecture', 'knowledge-publishing': 'Knowledge publishing',
+}
 /** The kind of work each case shows, in the terms job descriptions use. */
 export const caseWork: Readonly<Record<string, string>> = {
   'claims-operations': 'Process & service design', 'brand-research': 'Survey & measurement design', 'enterprise-ai': 'Opportunity synthesis & facilitation',

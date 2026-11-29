@@ -35,7 +35,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
       // explore the work first, keep the one-click evidence path, then work with me; never the Atlas or Observatory.
-      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 3).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/investigations/claims-operations/', '/contact/'])
+      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 3).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/investigations/claims-operations/', '/work-with-me/'])
     } finally { await context.close() }
   }
 })

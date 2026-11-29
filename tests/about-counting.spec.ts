@@ -85,7 +85,7 @@ test('About carries the career thread in place of a résumé, with proof links a
   } finally { await context.close() }
   await page.goto(`${origin}/about/`)
   await page.getByRole('radio', { name: /Next/ }).check()
-  await expect(page.locator('.pc-career-panel')).toContainText('Bring me the problem your organization keeps paying to fix.')
+  await expect(page.locator('.pc-career-panel')).toContainText('Bring me the problem your organization keeps paying to fix, or the discovery work you need someone to lead.')
   await expect(page.locator('.pc-career-panel').getByRole('link', { name: /Start a conversation/ })).toHaveAttribute('href', '/contact/')
   await expect(page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
 })

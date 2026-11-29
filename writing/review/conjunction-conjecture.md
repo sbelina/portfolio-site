@@ -1,18 +1,18 @@
 # Conjunction Conjecture
 
-Review record for existing repository material. **Full manuscript not present.**
-This file preserves the available excerpt; it is not a reconstructed or approved full page.
+Review record. **Full manuscript received 29 November 2026** (author-supplied PDF, "Conjunction Conjecture", 5 pages, "Originally written December 2024 · Revised November 2026").
+The page reproduces it word for word (checked by `tests/owner-review-nov29.spec.ts`); approval is the owner's merge of the branch that publishes it.
 
 | Field | Value |
 | --- | --- |
 | Existing ID | `conjunction-conjecture` |
 | Existing type | Essay |
 | Source | [src/data.ts at abaa9a9](https://github.com/sbelina/portfolio-site/blob/abaa9a9aa28dfc665f8b34816559209c797114b8/src/data.ts) |
-| Material available | Excerpt and context |
-| Review status | Needs full manuscript |
-| Approval | None recorded |
+| Material available | Full manuscript (author-supplied, 29 November 2026) |
+| Review status | Manuscript published verbatim; no edits proposed |
+| Approval | Owner merge of PR #32 (the owner supplied the manuscript asking that it be published) |
 | Publication | Not verified; existing prototype references are not approval of a future standalone page |
-| Proposed route | `/perspective/conjunction-conjecture/` — subject to review |
+| Route | `/writing/conjunction-conjecture/`, inside Field Notes |
 
 ## Existing subtitle
 
@@ -44,7 +44,7 @@ A practical language note about how apparently tiny structural choices can chang
 
 ## Editorial notes
 
-Review of the full writing has not begun because the manuscript is missing from the repository.
+The manuscript is published as supplied: paragraphs, headings, italics and the closing bold line kept, no wording changed. Its text is in `src/content/essays/conjunction-conjecture.ts`; a revision is a new manuscript.
 
 Keep the original manuscript intact. Store suggested edits separately as a diff or annotated revision. Do not expand this description into prose presented as Sam's original writing.
 

@@ -91,10 +91,9 @@ export function DecisionLayer({ decision }: { decision: NonNullable<Investigatio
   </section>
 }
 
-/** Contents for the reading's table of contents, in the order the case is told. */
+/** Contents for the reading's table of contents, in the order the case is told. The short read sits above the contents, so it is not listed. */
 export function narrativeContents(narrative: Investigation) {
   return [
-    ...(narrative.brief ? [{ id: 'investigation-glance-title', title: 'The short read' }] : []),
     ...(narrative.decision ? [{ id: 'decision', title: 'The decision' }] : []),
     ...(narrative.method ? [{ id: 'method', title: 'How the evidence was gathered' }] : []),
     ...(narrative.blueprint ? [{ id: 'blueprint', title: 'Service blueprint: before and after' }] : []),
@@ -128,6 +127,7 @@ function caseLayers(narrative: Investigation) {
   return observed && interpreted && chosen ? { observed, interpreted, decided: `${chosen.option}. ${chosen.note}` } : null
 }
 
+/** The case, told in order. The page renders the short read itself, above its contents list. */
 export function InvestigationNarrative({ narrative, evidence }: { narrative: Investigation; evidence: PublicEvidence[] }) {
   const placed = new Set(fields.filter(key => narrative[key]))
   const loose = narrative.statements.filter(statement => !statement.section || !placed.has(statement.section as Field))
@@ -148,7 +148,6 @@ export function InvestigationNarrative({ narrative, evidence }: { narrative: Inv
     : null)
   const before = narrative.blueprint?.views[0], after = narrative.blueprint?.views[1]
   return <div className="investigation-narrative">
-    {narrative.brief ? <CaseGlance brief={narrative.brief} sources={evidence}/> : null}
     {/* Claims shows its change in the pinned before-and-after figure; the other cases get the same idea up front. */}
     {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
     {narrative.decision ? <DecisionLayer decision={narrative.decision}/> : null}

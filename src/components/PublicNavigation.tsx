@@ -15,6 +15,7 @@ const currentDestinations = [
   { href: '/writing/', label: 'Field Notes' },
   { href: '/lab/', label: 'Experiments' },
   { href: '/about/', label: 'About' },
+  { href: '/work-with-me/', label: 'Work with me' },
   { href: '/contact/', label: 'Contact' },
 ] as const
 
