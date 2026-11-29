@@ -134,7 +134,8 @@ test('enlarged touch readers can pan vertically without accidentally completing 
     await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 160, y: 640 }] })
     for (const y of [560, 480, 400]) await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 160, y }] })
     await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
-    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
+    // The intro is an overlay with its own scroll, so panning moves the overlay rather than the window.
+    await expect.poll(() => page.evaluate(() => Math.max(scrollY, document.querySelector('.pc-intro')?.scrollTop ?? 0))).toBeGreaterThan(0)
     await expect(page.getByRole('region', { name: introduction })).toHaveAttribute('data-intro-phase', 'question')
     await expect(page.getByRole('button', { name: 'Skip introduction', exact: true })).toBeInViewport()
     await page.getByRole('button', { name: 'Skip introduction', exact: true }).tap()

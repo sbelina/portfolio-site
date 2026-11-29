@@ -50,7 +50,8 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-layer ul { padding-left: 1.2rem; }
 .pc-replay { max-width: 100%; overflow-wrap: anywhere; color: inherit; font: inherit; background: transparent; border: 1px solid var(--line); min-height: 44px; padding: .5rem .75rem; cursor: pointer; }
 /* Current intro keeps its observatory contrast and remains readable when enlarged. */
-.pc-site.pc-intro { min-height: 0; }
+/* The intro covers the page instead of pushing it down, so the page never shifts when it appears (layout shift is a search ranking signal). */
+.pc-site.pc-intro { min-height: 0; position: fixed; inset: 0; z-index: 70; overflow-y: auto; overscroll-behavior: contain; }
 .pc-intro .intro-shell, .pc-intro .intro-stage { background: var(--paper); color: var(--ink); }
 .pc-intro .intro-shell--locked { height: auto; min-height: 100svh; overflow: visible; }
 .pc-intro .intro-stage { min-height: 100svh; height: auto; overflow-x: clip; overflow-y: visible; padding: 5rem 5vw 2rem; grid-template-columns: minmax(0,1fr); }

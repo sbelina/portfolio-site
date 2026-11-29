@@ -1,5 +1,42 @@
 # SEO / SEM review and release criteria
 
+## Audit, 29 November 2026
+
+**Scope.** The branch build (27 pages, PR #32) and the live site, checked the same day. Methods: a script over every built page (titles, descriptions, canonicals, robots, headings, Open Graph, structured data, image text, internal links, sitemap); live HTTP checks (status codes, redirects, headers, timing); Lighthouse 12.6 with mobile emulation on live and branch pages; layout shifts measured in a real browser; a public web search for the domain and the owner's name. **Not available:** Search Console or Bing Webmaster data, real-user Core Web Vitals, any ads account or keyword-volume data. No ranking, traffic or conversion figures are reported.
+
+### Findings
+
+| Priority | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| P0 (release) | Production runs an unmerged branch commit, not `main`. | Live CSS and JS match commit `2ba6e62` (28 Nov intro): its intro tiles, the scroll movement removed one commit later, the old cream palette. `main` has no font packages. Workers Builds on this branch only uploads preview versions (its GitHub check shows a preview URL), so the version was most likely promoted from the Cloudflare dashboard. | Owner to confirm. Merging PR #32 replaces it; otherwise roll back in Workers → Deployments. |
+| P1 | Layout shift on the homepage for every first-time visitor (everyone arriving from search). | CLS 1.18 measured on live in a real browser: the page painted, then the intro was inserted above it and pushed the whole page down (1.0); the web fonts then reflowed the hero (0.15–0.19). | **Fixed on the branch:** the intro is an overlay over the page; both Latin faces preload on every page. Measured CLS 0 for a first visit, a return visit and a case page; Lighthouse CLS 0. |
+| P1 | Little search visibility yet. | A web search found neither `producingcuriosity.com` nor "Sami Belina" (one engine, not Google; not proof). Bing verification file present; no Google verification seen (it may be DNS-based). | Owner: verify Google Search Console (DNS) and Bing Webmaster, submit the sitemap, request indexing of home, About and the nine case studies; link the site from LinkedIn (website and Featured), GitHub and any speaker or alumni listings. |
+| P2 | Fingerprinted assets were not cached. | Live `/assets/*` (JS, CSS, fonts) served `max-age=0, must-revalidate`: every repeat visit re-checks every file. | **Fixed:** `/assets/*` is `public, max-age=31536000, immutable` (names change when content changes). Test: `tests/http-headers.spec.ts`. |
+| P2 | Live console error (hydration #418) costs best practices (96). | Lighthouse on live. | Already fixed on the branch (100). |
+| P2 | Lighthouse SEO 92 on live. | It flags the Cloudflare-managed `Content-Signal` lines in robots.txt as unknown directives. Google ignores unknown lines; search crawling is allowed. | Keep: it is the owner's AI-training policy. Branch pages score 100. |
+| P3 | Trailing-slash redirect is temporary (307). | `/investigations/claims-operations` → 307. Set by `html_handling: force-trailing-slash`. | Low impact: canonicals and every internal link already use the slash. |
+| P3 | 11 indexable titles run past about 60 characters. | Case titles 62–69 characters, all from the ` · Sami Belina` suffix; the descriptive part comes first, so only the name is cut. | Optional: drop the suffix on case pages. |
+| P3 | Inquiries had no meta description. | Noindex page. | **Fixed.** |
+| P3 | No security headers. | Live sends none. | **Added** `nosniff` and a referrer policy. HSTS is an owner decision (Cloudflare SSL/TLS → Edge Certificates). |
+
+**Passing on the branch:** one H1 per page; unique titles and descriptions on all 17 indexable pages; canonicals absolute and matching on every indexable page; sitemap lists exactly the 17 indexable pages (nothing noindex, nothing missing); valid JSON-LD everywhere (WebSite and Person with `sameAs` LinkedIn, ProfilePage, CollectionPage, Article per case, breadcrumbs); Open Graph and Twitter cards with a per-case image on every indexable page; no images without text alternatives; no broken internal links; `lang` set; real 404; preview hosts send `X-Robots-Tag: noindex`; live responses in 0.2–0.3 s; Lighthouse accessibility, best practices and SEO 100 on the branch. Production performance on live: 99 (LCP 1.5–1.7 s).
+
+**Rename (same day).** Je ne sais qu’a is now **Inquiries** at `/lab/atlas/inquiries/`; the old address answers 301 with the query kept (`tests/inquiries-rename.spec.ts`). The page is noindex, so there is no ranking to carry over.
+
+### SEM (paid search) readiness
+
+No ads account exists or was inspected, so this is readiness only.
+
+- **Landing pages are ready in content:** the homepage states the offer in its H1 and has two actions; Contact accepts an intent (`/contact/?reason=organization`, `employment`, `research`), so ads can land on the matching form.
+- **Blocker:** the Contact form still prepares an email in the visitor's own app until Email Routing and Turnstile are set up (`docs/codex/CONTACT-FORM.md`). Paid clicks would lose people at that step. Finish delivery first.
+- **Measurement:** the site counts anonymous actions without cookies and promises no identifiers, so an ads conversion tag would contradict the privacy notice. If ads run, use UTM-tagged landing URLs and count landings by campaign in the existing counter. That adds a counted dimension and needs owner authorization.
+- **Channel fit:** the audience is hiring managers and leaders. A small brand campaign on "Sami Belina" is cheap protection once the site is indexed; topic keywords ("applied research consultant", "service design research", "systems strategist", "claims process redesign") need Keyword Planner volumes before any spend. LinkedIn is likely a better paid channel for this audience than search.
+- **Order:** indexing and Search Console first, contact delivery second, measurement agreement third, then a test budget.
+
+---
+
+## Earlier review, 24 October 2026
+
 SEO/SEM specialist review, 24 October 2026. The integration lead first reverified the published hidden-work experiment and production `e52ec03`; the owner then explicitly requested review and integration of the older development branches as well as publication. This audit separates observed implementation, recommended changes and external marketing work. It does not approve private writing or create search-performance evidence.
 
 ## Inspected baseline

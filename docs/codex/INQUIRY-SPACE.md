@@ -1,4 +1,6 @@
-# Je ne sais qu’a — bounded implementation
+# Inquiries — bounded implementation
+
+**Renamed 29 November 2026 (owner request).** The space is called **Inquiries** at `/lab/atlas/inquiries/`. Its first name, the owner’s phrase *Je ne sais qu’a* (spelling as supplied), now opens the explanation of the space on the page, marked `lang="fr"`. The former address answers 301 to the new one (worker/index.ts). The history below keeps the original name.
 
 The owner-supplied spelling is retained without inventing a French etymology. The curated route is `/lab/atlas/je-ne-sais-qua/`, within the existing experimental namespace. This is an editorial encounter outside Atlas geography, not a map region or a second content database.
 

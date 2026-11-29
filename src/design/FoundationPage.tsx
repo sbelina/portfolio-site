@@ -14,6 +14,7 @@ import { methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels } from '../content/primary-evidence'
 import { count } from '../analytics'
 import { CountingChoice } from './CountingChoice'
+import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
 import { differentiator, positioningPoints, researchPhilosophy, stormWorkflow } from '../content/about'
 
 export const foundationPages = {
@@ -22,7 +23,7 @@ export const foundationPages = {
   writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },
   about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Applied Research & Systems Strategist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
   contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
-  observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Je ne sais qu’a, Edge Case and Reveal the hidden work. Their contents are invented.', indexable: false },
+  observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Inquiries, Edge Case and Reveal the hidden work. Their contents are invented.', indexable: false },
   system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states and native disclosures.', indexable: false },
 } as const
 export type FoundationKind = keyof typeof foundationPages
@@ -113,7 +114,7 @@ function Patterns() {
 
 const observatory = [
   { href: '/lab/atlas/', title: 'Atlas of Inquiry', experimental: true, kind: 'Semantic layout', text: 'What does being nearby allow us to conclude? Six invented investigations, with the classification and calculations left inspectable.', also: { href: '/lab/atlas/text/', label: 'Read the Atlas as text' } },
-  { href: '/lab/atlas/je-ne-sais-qua/', title: 'Je ne sais qu’a', experimental: false, kind: 'Editorial space', text: 'A space for what you notice before you know what you’re looking at. Its fragments are invented illustrations.' },
+  { href: inquirySpacePath, title: inquirySpaceTitle, experimental: false, kind: 'Editorial space', text: `${inquirySpacePhrase}: a space for what you notice before you know what you’re looking at. Its fragments are invented illustrations.` },
   { href: '/lab/edge-case/', title: 'Edge Case', experimental: true, kind: 'Prototype game', text: 'Every rule has an exception. Watch how a system repeats, change what you can, and find more than one way through. Not yet tested with players.' },
   { href: '/experiments/reveal-hidden-work/', title: 'Reveal the hidden work', experimental: false, kind: 'Interaction experiment', text: 'Reveal the work beneath a simplified process. Readable with or without animation.' },
 ] as const

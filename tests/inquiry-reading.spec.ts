@@ -7,7 +7,7 @@ import {inquiryEntries,inquiryVerse} from './fixtures/inquiry-content'
 
 test('Threshold initial HTML offers four independent invitations and one complete authored pairing',async({request})=>{
  const response=await request.get(inquirySpacePath);expect(response.status()).toBe(200);const html=await response.text()
- for(const text of ['Je ne sais qu’a','INQUIRY_SPACE_FIXTURE_14NOV','Follow a curiosity','Find a connection','Try an experiment','Read the margins','Where the analogy breaks','Speculative resonance'])expect(html).toContain(text)
+ for(const text of ['Inquiries','Je ne sais qu’a','INQUIRY_SPACE_FIXTURE_14NOV','Follow a curiosity','Find a connection','Try an experiment','Read the margins','Where the analogy breaks','Speculative resonance'])expect(html).toContain(text)
  expect(html).not.toContain('PRIVATE_INQUIRY');expect(html).not.toContain('data-map-node');expect(html).not.toContain('<script')
  const live=await request.get('http://127.0.0.1:4175'+inquirySpacePath);expect(live.status()).toBe(200);expect(await live.text()).toContain(inquiryIllustrationMarker);expect(await live.text()).not.toContain('Review fixture — unpublished')
  expect((await request.get(inquirySpacePath+'unreviewed/')).status()).toBe(404)
@@ -36,7 +36,7 @@ test('an expression retains exact text without mandatory explanation, source sco
   expect(await page.locator('.reading-verse').textContent()).toBe(inquiryVerse)
   await expect(page.locator('.reading-inquiry-context')).toHaveCount(0);await expect(page.getByRole('heading',{name:'Contribution and scope'})).toHaveCount(0)
   await expect(page.getByText('Untested hypothesis',{exact:true})).toHaveCount(0)
-  await page.getByRole('link',{name:'Return to Je ne sais qu’a',exact:false}).click();await expect(page).toHaveURL(new RegExp(inquirySpacePath+'$'))
+  await page.getByRole('link',{name:'Return to Inquiries',exact:false}).click();await expect(page).toHaveURL(new RegExp(inquirySpacePath+'$'))
  }finally{await context.close()}
 })
 
@@ -89,13 +89,13 @@ test('public Atlas leads to the optional space and literal fragment reading with
  const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'})
  try{
   const page=await context.newPage();await page.goto('http://127.0.0.1:4175/lab/atlas/')
-  await page.locator('.atlas-footer').getByRole('link',{name:'Je ne sais qu’a — experimental',exact:true}).click()
+  await page.locator('.atlas-footer').getByRole('link',{name:'Inquiries — experimental',exact:true}).click()
   await expect(page.locator('.inquiry-review')).toContainText('Experimental illustration.')
   await expect(page.locator('[role="dialog"]')).toHaveCount(0)
   await page.getByRole('link',{name:'An open bracket',exact:true}).click()
   expect(await page.locator('.reading-verse').textContent()).toBe(illustrationVerse)
   await expect(page.getByRole('heading',{name:'Contribution and scope'})).toHaveCount(0)
-  await page.getByRole('link',{name:'Return to Je ne sais qu’a',exact:false}).click()
+  await page.getByRole('link',{name:'Return to Inquiries',exact:false}).click()
   const trigger=page.getByText('What might connect these fragments?',{exact:true});await trigger.focus();const before=await page.evaluate(()=>scrollY)
   await page.keyboard.press('Enter');await expect(trigger).toBeFocused();expect(await page.evaluate(()=>scrollY)).toBeCloseTo(before,0)
   await expect(page.locator('.inquiry-pairings details')).toContainText('Where the analogy breaks')

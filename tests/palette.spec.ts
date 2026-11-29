@@ -93,9 +93,9 @@ test('type and corners come from tokens in current-edition stylesheets', () => {
   expect(corners).toEqual([])
 })
 
-test('pages built outside the bundle (Atlas, Je ne sais qu’a) load the site’s own font files', () => {
+test('pages built outside the bundle (Atlas, Inquiries) load the site’s own font files', () => {
   const emitted = new Set(execFileSync('ls', ['dist/assets'], { encoding: 'utf8' }).split('\n'))
-  for (const file of ['dist/lab/atlas/index.html', 'dist/lab/atlas/text/index.html', 'dist/lab/atlas/je-ne-sais-qua/index.html']) {
+  for (const file of ['dist/lab/atlas/index.html', 'dist/lab/atlas/text/index.html', 'dist/lab/atlas/inquiries/index.html']) {
     const html = read(file)
     for (const family of ['Spline Sans Variable', 'Montserrat Variable']) expect(html, `${file}: ${family}`).toContain(`font-family: '${family}'`)
     const urls = [...html.matchAll(/url\(\/assets\/([^)]+\.woff2)\)/g)].map(match => match[1])

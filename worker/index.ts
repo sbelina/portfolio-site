@@ -1,6 +1,7 @@
 import { handleDeepDive, type DeepDiveEnv } from './deep-dive'
 import { handleCount, type CountStore } from './count'
 import { handleContact, type ContactEnv } from './contact'
+import { inquirySpaceFormerPath, inquirySpacePath } from '../src/inquiry-space/paths'
 
 /**
  * The site is static assets. This Worker runs first only for /deep-dive/*, /api/count, /api/contact and the retired /builds/*
@@ -13,6 +14,8 @@ export default {
     if (pathname === '/api/contact') return handleContact(request, env)
     if (pathname === '/deep-dive' || pathname.startsWith('/deep-dive/')) return handleDeepDive(request, env)
     if (pathname === '/builds' || pathname.startsWith('/builds/')) return retiredBuild(request)
+    // The Inquiries space was first published as Je ne sais qu’a; its old address moves permanently.
+    if (pathname === inquirySpaceFormerPath.slice(0, -1) || pathname.startsWith(inquirySpaceFormerPath)) return Response.redirect(new URL(inquirySpacePath + new URL(request.url).search, request.url).toString(), 301)
     return env.ASSETS.fetch(request)
   },
 }

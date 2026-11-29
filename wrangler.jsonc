@@ -13,7 +13,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "force-trailing-slash",
-    "run_worker_first": ["/deep-dive", "/deep-dive/*", "/builds", "/builds/*", "/api/count", "/api/contact"]
+    "run_worker_first": ["/deep-dive", "/deep-dive/*", "/builds", "/builds/*", "/api/count", "/api/contact", "/lab/atlas/je-ne-sais-qua", "/lab/atlas/je-ne-sais-qua/*"]
   },
   // Private deep-dive store (namespace "portfolio-site-deep-dive", created 23 November 2026).
   // Holds rendered deep dives only; never commit their text. Still closed until both secrets exist.

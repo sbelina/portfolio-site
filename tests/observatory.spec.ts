@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 
 // Observatory hub.
 const production = 'http://127.0.0.1:4175'
-const members = ['/lab/atlas/', '/lab/atlas/text/', '/lab/atlas/je-ne-sais-qua/', '/lab/edge-case/', '/experiments/reveal-hidden-work/']
+const members = ['/lab/atlas/', '/lab/atlas/text/', '/lab/atlas/inquiries/', '/lab/edge-case/', '/experiments/reveal-hidden-work/']
 
 test('hub lists every experiment with native links, labels and no JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })

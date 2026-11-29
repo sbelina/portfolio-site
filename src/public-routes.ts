@@ -1,2 +1,5 @@
+import { inquirySpaceFormerPath, inquirySpacePath } from './inquiry-space/paths'
 /** Static destinations own their URLs before any authored slug or alias. */
-export const publicStaticRoutes = ['/', '/investigations/', '/patterns/', '/practice/', '/writing/', '/system/', '/experiments/reveal-hidden-work/', '/lab/', '/lab/atlas/', '/lab/atlas/text/', '/lab/atlas/je-ne-sais-qua/', '/lab/edge-case/'] as const
+export const publicStaticRoutes = ['/', '/investigations/', '/patterns/', '/practice/', '/writing/', '/system/', '/experiments/reveal-hidden-work/', '/lab/', '/lab/atlas/', '/lab/atlas/text/', inquirySpacePath, '/lab/edge-case/'] as const
+/** Former addresses that now redirect (worker/index.ts); reserved so no authored slug can take them. */
+export const redirectedRoutes = [inquirySpaceFormerPath] as const

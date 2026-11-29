@@ -29,6 +29,7 @@ import { caseLabel } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { loadApprovedProjection } from './release'
 import { palette } from './palette'
+import { siteFontPreloads } from './fonts'
 import { plainText } from '../src/content/emphasis'
 
 const fixture = process.argv.includes('--fixtures')
@@ -45,8 +46,10 @@ const origin = siteOrigin
 // have separate scoped owner authorization; never invent manuscript approval.
 // Production reads only the owner-approved release, re-verified against exact record digests (scripts/release.ts).
 const projection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection() : await loadApprovedProjection()
-/** The browser toolbar takes the page's own ground: the paper token on current pages, the retired dark on legacy fixtures. */
-const withTheme = (html: string, current: boolean) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? palette.light.paper : palette.legacy.paper}"`)
+/** Preloading the two main faces lets text paint in its final font, so it does not reflow when the font arrives. */
+const fontPreloads = (await siteFontPreloads(output)).map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('')
+/** Every page's head: the browser toolbar takes the page's own ground (paper on current pages, the retired dark on legacy fixtures), and the main faces preload. */
+const withTheme = (html: string, current: boolean) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? palette.light.paper : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
 const escapeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029')
 const [homeTemplate, readingTemplate, foundationTemplate] = await Promise.all([readFile(path.join(output, 'index.html'), 'utf8'), readFile(path.join(output, 'reading.html'), 'utf8'), readFile(path.join(output, 'foundation.html'), 'utf8')])
 const legacyIds = new Set([...renderToString(<App />).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
