@@ -12,7 +12,7 @@ import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Stressed } from '../content/emphasis'
-import { caseLabel } from '../content/primary-evidence'
+import { caseLabel, caseVerbs } from '../content/primary-evidence'
 import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
@@ -208,8 +208,16 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   )
 }
 
+/** A case title with its first verb as the one orange accent, in place of the title's own accent word. */
+function VerbFirst({ title, verb }: { title: string; verb?: string }) {
+  const text = plainText(title)
+  const at = verb ? text.indexOf(verb) : -1
+  if (at < 0) return <Stressed text={title} heading/>
+  return <>{text.slice(0, at)}<em className="pc-accent">{verb}</em>{text.slice(at + verb!.length)}</>
+}
+
 /**
- * After a case: more work showing the same capabilities, the method,
+ * After a case: more work showing the same capabilities, each with what became of it, the method,
  * and a way to discuss a similar question. Grouped by shared capability, which is a classification,
  * not a claim that the cases influenced each other.
  */
@@ -218,7 +226,7 @@ function NextActions({ slug, related }: { slug: string; related: NonNullable<Rea
   const groups = mine.map(id => ({ id, label: capabilityLabel(id)!, cases: related.filter(item => caseCapabilities[item.slug]?.includes(id)) })).filter(group => group.cases.length)
   return <section className="reading-next" aria-labelledby="reading-next-title">
     <h2 id="reading-next-title">Where to go next</h2>
-    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {inSentence(group.label)} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><Stressed text={item.title} heading/></a> <span className="reading-kicker">{caseLabel(item.slug)}</span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {inSentence(group.label)} work</a></dd></div>)}</dl> : null}
+    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {inSentence(group.label)} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a>{item.status ? <> <CaseStatus status={item.status}/></> : null} <span className="reading-kicker">{caseLabel(item.slug)}</span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {inSentence(group.label)} work</a></dd></div>)}</dl> : null}
     <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }

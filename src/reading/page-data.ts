@@ -24,7 +24,7 @@ export type ReadingPageData = {
   /** Explicit build context; private entry previews need not expose a collection. */
   inquirySpacePath?: string
   /** Other published case studies (title, path, slug) for capability-based "more work like this" links. Not relationships. */
-  related?: { path: string; title: string; slug: string }[]
+  related?: { path: string; title: string; slug: string; status?: NonNullable<PublicEntry['investigation']>['status'] }[]
 }
 const metadata = ({ id, kind, path, slug, title, summary, investigation }: PublicEntry): LinkedEntry => ({ id, kind, path, slug, title, summary, ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation ? { thumb: { composition: investigation.composition, left: investigation.visual.left, right: investigation.visual.right } } : {}) })
 
@@ -42,7 +42,7 @@ export function readingPageData(projection: PublicProjection, kind: ReadingPageD
   const assetIds = new Set([...evidence.flatMap(item => item.assetIds), ...entry.blocks.flatMap(block => block.type === 'image' ? [block.assetId] : [])])
   return {
     kind, fixture, entry: structuredClone(entry), ...(inquirySpacePath ? { inquirySpacePath } : {}),
-    ...(!fixture && entry.kind === 'investigation' ? { related: projection.entries.filter(item => item.kind === 'investigation' && item.id !== entry.id && item.slug).map(item => ({ path: item.path, title: item.title, slug: item.slug! })) } : {}),
+    ...(!fixture && entry.kind === 'investigation' ? { related: projection.entries.filter(item => item.kind === 'investigation' && item.id !== entry.id && item.slug).map(item => ({ path: item.path, title: item.title, slug: item.slug!, ...(item.investigation?.status ? { status: item.investigation.status } : {}) })) } : {}),
     projection: {
       entries: projection.entries.filter(item => linkedIds.has(item.id)).map(({ id, path, title }) => ({ id, path, title })),
       relationships: structuredClone(relationships), evidence: structuredClone(evidence),

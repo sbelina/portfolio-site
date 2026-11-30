@@ -71,6 +71,16 @@ The homepage H1 is the model: “I help organizations **avoid** ==costly solutio
 
 Never a second colour, and never an underline: underlines stay for links. Each emphasis is a different kind, so none relies on colour alone. This replaces the 23 November rule (cost in bold ink, problem in orange); see the [decisions log](../codex/DECISIONS-LOG.md).
 
+### Where to go next (owner direction, 30 November)
+
+At the end of a case, each listed case leads with its **first verb in orange**, in place of the title's own accent word (`caseVerbs` in `src/content/primary-evidence.ts`). Beside it, the outcome tag looks different by kind, and always says its kind in words:
+
+| Outcome | Look |
+|---|---|
+| In use, recurring (it still holds) | teal, filled dot or ring |
+| Adopted, led to further work, recognized (it happened) | ink, square, arrow or diamond |
+| Proposal | muted, dashed |
+
 ### Who the headlines are for (23 November)
 
 The designed-for reader is a hiring leader or institutional decision-maker skimming for 10 to 60 seconds. They scan headings, bold text and numbers for:

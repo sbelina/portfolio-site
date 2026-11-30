@@ -28,6 +28,15 @@ export const caseNames: Readonly<Record<string, string>> = {
   telematics: 'Telematics research', 'civic-service': 'Civic engagement', 'accessibility-ai': 'AI accessibility evaluation',
   'operational-friction': 'Operational automation', 'knowledge-binder': 'Administrative knowledge architecture', 'knowledge-publishing': 'Knowledge publishing',
 }
+/**
+ * The first finite verb of each approved case title, exactly as it appears there. In "Where to go next" this verb
+ * carries the orange accent instead of the title's own accent word (owner direction, 30 November). A test checks
+ * that each still occurs in its title, so a retitled case cannot silently lose it.
+ */
+export const caseVerbs: Readonly<Record<string, string>> = {
+  'claims-operations': 'means', 'brand-research': 'kept', 'enterprise-ai': 'came down', telematics: 'worked', 'civic-service': 'reorganized',
+  'accessibility-ai': 'left', 'operational-friction': 'replaced', 'knowledge-binder': 'became', 'knowledge-publishing': 're-tagged',
+}
 /** The kind of work each case shows, in the terms job descriptions use. */
 export const caseWork: Readonly<Record<string, string>> = {
   'claims-operations': 'Process & service design', 'brand-research': 'Survey & measurement design', 'enterprise-ai': 'Opportunity synthesis & facilitation',

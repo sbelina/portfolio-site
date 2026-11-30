@@ -181,7 +181,19 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 
 .case-status { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; border: 1px solid currentColor; border-radius: var(--radius); padding: .15rem .65rem; font-size: .8rem; font-weight: 600; line-height: 1.4; }
 .case-status-kind { font-size: .7rem; }
+/*
+ * What became of the work looks different by kind (owner direction, 30 November), never by colour alone: the
+ * word names it, and a mark gives each kind its own shape. Work that still holds (in use, recurring) is teal;
+ * finished outcomes (adopted, led on, recognized) stay in ink; a proposal is muted and dashed.
+ */
+.case-status::before { content: ''; flex: none; align-self: center; inline-size: .6em; block-size: .6em; background: currentColor; }
+.case-status:is([data-status="in_use"], [data-status="recurring"]) { color: var(--holds); }
+.case-status[data-status="in_use"]::before { border-radius: 50%; }
+.case-status[data-status="recurring"]::before { background: none; border: 2px solid currentColor; border-radius: 50%; }
+.case-status[data-status="follow_on"]::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.case-status[data-status="recognized"]::before { transform: rotate(45deg) scale(.8); }
 .case-status[data-status="proposal"] { border-style: dashed; color: var(--muted); }
+.case-status[data-status="proposal"]::before { background: none; border: 1px dashed currentColor; border-radius: 50%; }
 
 /* Deep dive pages (served by the Worker after a password check). */
 .deep-dive .deep-dive-login { display: grid; gap: .5rem; max-width: 22rem; margin: 1.5rem 0; }
