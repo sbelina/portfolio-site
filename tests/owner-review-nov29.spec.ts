@@ -63,7 +63,7 @@ test('cases are classified by what they demonstrate', () => {
 
 test('audit fixes: a selection, distinctive Practice links, short read first, one homepage figure per case', async () => {
   const home = await html('/')
-  expect(home).toContain('FIG · Selected case studies')
+  expect(home).toContain('FIG · Case studies')
   const practiceLinks = [...(await html('/practice/')).matchAll(/<a [^>]*>([^<]*)<\/a>/g)].map(match => match[1])
   expect(practiceLinks.filter(label => label === 'Insurance operations')).toEqual([])
   for (const slug of Object.keys(caseCapabilities)) {

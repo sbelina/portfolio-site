@@ -142,7 +142,7 @@ test('the pattern field sits after the cases, with every case distinction as tex
     const headings = await page.locator('main h2').allInnerTexts()
     expect(headings.indexOf('Related. Not equivalent.')).toBeGreaterThan(headings.indexOf('Three problems, and what changed.'))
     const pairs = page.getByRole('list', { name: "Each case study's distinction" }).getByRole('link')
-    await expect(pairs).toHaveCount(6)
+    await expect(pairs).toHaveCount(9)
     await expect(pairs.first()).toHaveAccessibleName('Delivered is not Verified')
   } finally { await context.close() }
 })

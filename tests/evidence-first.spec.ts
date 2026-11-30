@@ -109,10 +109,10 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     const page = await staticContext.newPage()
     await page.goto(`${origin}/`)
     // At rest every point is already split and every pair is listed as text.
-    await expect(page.locator('.pc-field .pc-field-star[data-split]')).toHaveCount(6)
-    await expect(page.locator('.pc-field-text li')).toHaveCount(6)
-    // The hero shows the same six pairs as a picture with a text alternative, linked to the field.
-    await expect(page.locator('.pc-hero .pc-field-preview svg')).toHaveAttribute('aria-label', /Delivered and Verified/)
+    await expect(page.locator('.pc-field .pc-field-star[data-split]')).toHaveCount(9)
+    await expect(page.locator('.pc-field-text li')).toHaveCount(9)
+    // The hero shows the same nine pairs as a picture with a text alternative, linked to the field.
+    await expect(page.locator('.pc-hero .pc-field-preview svg.pc-field-sky')).toHaveAttribute('aria-label', /Delivered and Verified/)
     await expect(page.locator('.pc-hero').getByRole('link', { name: 'Work with me' })).toHaveAttribute('href', '/work-with-me/')
     await expect(page.locator('.pc-field-points')).toHaveCount(0)
   } finally { await staticContext.close() }
@@ -133,7 +133,7 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(1)
     await expect(field.getByRole('link', { name: /Read the case study/ })).toHaveAttribute('href', '/investigations/claims-operations/')
     await field.getByRole('button', { name: 'Split them all' }).click()
-    await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(6)
+    await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(9)
     await expect(field.locator('.pc-field-panel')).toContainText('Different settings, one pattern')
     await expect(field.locator('.pc-field-sky')).toHaveAttribute('aria-hidden', 'true')
     expect(errors).toEqual([])

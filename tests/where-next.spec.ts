@@ -39,8 +39,8 @@ test('each listed case leads with its verb in orange, shows its outcome, and dro
 test('outcomes differ by kind in colour and in shape, and still say their kind in words', async ({ page }) => {
   await page.goto(`${origin}/investigations/operational-friction/`)
   const look = (kind: string) => page.locator(`.reading-next .case-status[data-status="${kind}"]`).first().evaluate(element => {
-    const mark = getComputedStyle(element, '::before')
-    return { color: getComputedStyle(element).color, shape: [mark.borderRadius, mark.clipPath, mark.transform, mark.backgroundColor, mark.borderTopStyle].join('|'), text: element.textContent }
+    const mark = element.querySelector('.outcome-mark')!
+    return { color: getComputedStyle(element).color, shape: mark.innerHTML, markColor: getComputedStyle(mark).color, text: element.textContent }
   })
   const token = (name: string) => page.locator('main').evaluate((element, name) => { const probe = document.createElement('span'); probe.style.color = `var(${name})`; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value }, name)
   const [holds, ink] = await Promise.all([token('--holds'), token('--ink')])
@@ -50,6 +50,37 @@ test('outcomes differ by kind in colour and in shape, and still say their kind i
   for (const [kind, value] of Object.entries(looks)) {
     expect(value.color, kind).toBe(['in_use', 'recurring'].includes(kind) ? holds : kind === 'proposal' ? value.color : ink)
     expect(value.text!.trim().length, kind).toBeGreaterThan(3)
+    expect(value.markColor, kind).toBe(value.color)
   }
   expect(new Set(Object.values(looks).map(value => value.shape)).size).toBe(kinds.length)
+})
+
+test('the homepage field shows every case, each far end in its outcome’s shape, with a key in words', async () => {
+  const entries = await approved()
+  const home = await readFile('dist/index.html', 'utf8')
+  const preview = home.slice(home.indexOf('class="pc-field-preview"'), home.indexOf('</figure>', home.indexOf('class="pc-field-preview"')))
+  const outcomes = [...preview.matchAll(/class="pc-field-outcome" data-status="([a-z_]+)"/g)].map(match => match[1])
+  expect(outcomes).toHaveLength(entries.length)
+  expect(outcomes.sort()).toEqual(entries.map(entry => entry.investigation!.status!.kind).sort())
+  // Every kind shown has its word in the key, and the picture's description says each outcome.
+  for (const kind of new Set(outcomes)) expect(preview, kind).toMatch(new RegExp(`<li data-status="${kind}">`))
+  expect(preview).toMatch(/aria-label="Case studies, each two related things taken for one, with what became of the work: Delivered and Verified \(in use\);/)
+  // The interactive field below draws the same nine.
+  const field = home.slice(home.indexOf('class="pc-field"'), home.indexOf('pc-field-text'))
+  expect([...field.matchAll(/class="pc-field-outcome"/g)]).toHaveLength(entries.length)
+})
+
+test('case pages no longer end with the generic Evidence and provenance list', async () => {
+  for (const entry of await approved()) {
+    const page = await readFile(`dist${entry.path}index.html`, 'utf8')
+    expect(page, entry.slug).not.toContain('Evidence and provenance')
+    expect(page, entry.slug).not.toContain('class="reading-extra-evidence"')
+  }
+})
+
+test('Knowledge publishing tells the owner’s account: reporting tags, their variants, and a rule-based system', async () => {
+  const page = (await readFile('dist/investigations/knowledge-publishing/index.html', 'utf8')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  for (const fact of ['internal reports were built on metadata tags', 'q1_2020 and as q1, 2020', 'names of quarterly projects and published collections', 'rules for what is tagged, how, when and why']) expect(page).toContain(fact)
+  expect(page).not.toContain('organized for the people publishing it')
+  expect(page).not.toContain('Tagged for publishing')
 })

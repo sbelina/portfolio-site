@@ -78,7 +78,7 @@ function Practice() {
     <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
       <p>Continuing research interests, not established theories. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
       <ol className="pc-agenda-list">{researchAgenda.map(item => <li key={item.theme}><h3>{item.theme}</h3><p className="pc-question">{item.question}</p><p className="pc-agenda-links">{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</p></li>)}</ol>
-      <p><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent.</a></p>
+      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent.</a></p>
     </section>
     <section className="pc-section" aria-labelledby="case-anatomy-title"><p className="pc-kicker">How a case is read</p><h2 id="case-anatomy-title">Every case, the same <em className="pc-accent">order</em>.</h2>
       <p>Each case study answers the same questions in the same order, so a reader can compare cases and find the limits quickly.</p>
@@ -256,7 +256,7 @@ function About() {
       <div>
         <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
         <p className="pc-about-tagline">{tagline} <span className="pc-about-areas">{practiceAreas.join(' · ')}</span></p>
-        <p><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
+        <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
       </div>
     </div>
     <section className="pc-section pc-positioning" aria-labelledby="about-approach-title">
@@ -273,7 +273,7 @@ function About() {
       <h2 id="about-lead-title">What I’m ready to lead</h2>
       <p>{readiness.intro}</p>
       <dl className="pc-readiness">{readiness.items.map(item => <div key={item.area}><dt>{item.area}</dt><dd><p>{item.text}</p><p className="pc-readiness-shown">{item.shown} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}</a></p></dd></div>)}</dl>
-      <p><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a> <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
+      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a> <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
     </section>
     <CareerThread/>
     <section className="pc-section pc-history" aria-labelledby="about-history-title">
@@ -367,7 +367,7 @@ function WorkWithMe() {
     </section>
     <section className="pc-section" aria-labelledby="work-proof-title"><h2 id="work-proof-title">The work behind the practice</h2>
       <p>Each case study shows the evidence, my part, what changed and its limits.</p>
-      <p><a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a> <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a></p>
+      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a> <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a></p>
     </section>
     <section className="pc-section" aria-labelledby="work-dimensions-title"><h2 id="work-dimensions-title">Where the practice is going</h2>
       <p>Three connected dimensions. Consulting brings me consequential institutional questions; research develops new ways of investigating them; teaching carries those capabilities beyond my direct involvement.</p>

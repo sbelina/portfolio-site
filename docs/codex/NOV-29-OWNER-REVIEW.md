@@ -36,3 +36,12 @@ See [ANTHROPIC-RESOURCES-REVIEW.md](ANTHROPIC-RESOURCES-REVIEW.md).
 - Field Notes tagging prompt: the note sits in its own tags, two examples fix the reply, and the owner's most-used tags are offered for reuse.
 - Silent failures: the contact form, deep-dive records and the Access check now log why they failed (never visitor data or tokens), and the scheduled sort no longer stops when the trash purge or one note fails.
 - `AGENTS.md`: superseded history moved to [DECISIONS-LOG.md](DECISIONS-LOG.md); known pitfalls added.
+
+## 30 November, owner directions
+
+- **Homepage H1:** **avoid** bold, *costly solutions* orange, *misunderstood problems* in Montserrat's own italic (preloaded on the homepage). Social image re-rendered. Pattern recorded in the deck foundation.
+- **Where to go next:** each listed case leads with its first verb in orange (`caseVerbs`); its outcome tag looks different by kind (shared `OutcomeShape`: dot, ring, square, arrow, diamond, dashed ring; teal for what still holds), and its setting is muted beneath.
+- **Homepage field and its hero picture:** all nine cases (the layout had been dropping the three newest); each far end takes its outcome's shape, with a key in words; labels carry a ground-coloured outline so the dotted pattern never runs through them.
+- **Link rows** on About, Contact, Field Notes and Work with me are spaced.
+- **Evidence and provenance** removed from case pages (owner: not useful). Evidence still appears in each case's How I know.
+- **Knowledge publishing corrected** to the owner's account: the tags served internal reporting, and adding a report had to include all connected content; the same quarter appeared as q1_2020 and as q1, 2020, beside tags naming quarterly projects and published collections; Sami was asked to review them and design a system that condensed them and supported growth through patterns and rules for what is tagged, how, when and why. The representation audit and the collections are unchanged. **For owner review:** the new title ("Reporting tags, condensed into *rules* the team could grow."), the pair (Same quarter ≠ Same tag) and the interpretation sentence are drafted from that account.

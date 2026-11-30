@@ -147,6 +147,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const inquiry = entry.inquirySpace
   const showContribution = !poetry && !fragment
   const extraEvidence = page.projection.evidence.filter(evidence => entry.evidenceIds.includes(evidence.id) && !entry.blocks.some(block => block.type === 'evidence' && block.evidenceId === evidence.id))
+  // Case pages carry their evidence in How I know; the generic provenance list added nothing there (owner, 30 November).
+  const showExtraEvidence = !poetry && !entry.investigation && extraEvidence.length > 0
   return (
     <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`}>
       <nav className="reading-breadcrumbs" aria-label="Breadcrumb">
@@ -181,7 +183,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           {showContribution ? <li><a href="#contribution">Contribution and scope</a></li> : null}
           {entry.investigation ? narrativeContents(entry.investigation).map(item => <li key={item.id}><a href={`#${item.id}`}>{item.title}</a></li>) : null}
           {entry.blocks.map((block, index) => <li key={block.id}><a href={`#${blockAnchor(block, entry)}`}>{blockLabel(block, index, page.projection)}</a></li>)}
-          {!poetry && extraEvidence.length ? <li><a href="#evidence">Evidence and provenance</a></li> : null}
+          {showExtraEvidence ? <li><a href="#evidence">Evidence and provenance</a></li> : null}
           {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections">Explained connections</a></li> : null}
         </ol>
       </nav> : null}
@@ -200,7 +202,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       {inquiry && [inquiry.origin, inquiry.observation, inquiry.possibleExplanations, inquiry.competingInterpretations, inquiry.unresolvedQuestion].some(value => value?.trim()) ? <details className="reading-inquiry-context"><summary>Read the surrounding thought</summary><dl>{([
         ['Origin', inquiry.origin], ['What caught attention', inquiry.observation], ['Possible explanations', inquiry.possibleExplanations], ['Other interpretations', inquiry.competingInterpretations], ['What remains open', inquiry.unresolvedQuestion],
       ] as const).filter(([, value]) => value?.trim()).map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details> : null}
-      {!poetry && extraEvidence.length ? <section id="evidence" className="reading-extra-evidence"><h2>Evidence and provenance</h2>{extraEvidence.map(evidence => <EvidenceDisclosure evidence={evidence} key={evidence.id} />)}</section> : null}
+      {showExtraEvidence ? <section id="evidence" className="reading-extra-evidence"><h2>Evidence and provenance</h2>{extraEvidence.map(evidence => <EvidenceDisclosure evidence={evidence} key={evidence.id} />)}</section> : null}
       <Connections entry={entry} projection={page.projection} />
       {page.related && entry.slug ? <NextActions slug={entry.slug} related={page.related}/> : null}
       <p className="reading-back">{inquiry && page.inquirySpacePath ? <a href={publicPath(page.inquirySpacePath)}>← Return to {inquirySpaceTitle}</a> : <a href={publicPath("/investigations/")}>← All case studies</a>}</p>

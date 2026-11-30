@@ -52,7 +52,7 @@ export const careerEras: readonly Era[] = [
     turn: 'I learned that support friction often starts in how knowledge is structured.',
     parts: [
       { text: 'Spotted a recurring storm-delivery problem in support chats and built the workflow leadership shared across countries; by my estimate it cut the time spent on those chats by about a third' },
-      { text: 'Audited all of a team’s metadata tags and implemented the approved standard', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
+      { text: 'Reviewed the tags a team’s reporting depended on and designed a condensed, rule-based system for them', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Designed the attributes for a worldwide audit of who learning content represented', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Led a quarter’s learning collections for four partner audiences, on a six-month assignment' },
       { text: 'Curated a Black History Month schedule of daily team presentations, and suggested the sign-language meeting room that became a regular gathering' },

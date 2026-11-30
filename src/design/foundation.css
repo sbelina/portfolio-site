@@ -183,17 +183,17 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .case-status-kind { font-size: .7rem; }
 /*
  * What became of the work looks different by kind (owner direction, 30 November), never by colour alone: the
- * word names it, and a mark gives each kind its own shape. Work that still holds (in use, recurring) is teal;
- * finished outcomes (adopted, led on, recognized) stay in ink; a proposal is muted and dashed.
+ * word names it, and OutcomeShape (src/reading/CaseStatus.tsx) gives each kind its own mark. Work that still
+ * holds (in use, recurring) is teal; finished outcomes stay in the surrounding colour; a proposal is muted and dashed.
  */
-.case-status::before { content: ''; flex: none; align-self: center; inline-size: .6em; block-size: .6em; background: currentColor; }
+.outcome-mark { flex: none; align-self: center; inline-size: .8em; block-size: .8em; overflow: visible; }
 .case-status:is([data-status="in_use"], [data-status="recurring"]) { color: var(--holds); }
-.case-status[data-status="in_use"]::before { border-radius: 50%; }
-.case-status[data-status="recurring"]::before { background: none; border: 2px solid currentColor; border-radius: 50%; }
-.case-status[data-status="follow_on"]::before { clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.case-status[data-status="recognized"]::before { transform: rotate(45deg) scale(.8); }
 .case-status[data-status="proposal"] { border-style: dashed; color: var(--muted); }
-.case-status[data-status="proposal"]::before { background: none; border: 1px dashed currentColor; border-radius: 50%; }
+/* The key under the homepage field: the same marks, in the field's colours. */
+.outcome-key { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); font-size: var(--step--1); color: var(--muted); }
+.outcome-key li { display: inline-flex; align-items: center; gap: .4em; }
+.outcome-key .outcome-mark { color: var(--signal-art); }
+.outcome-key :is([data-status="in_use"], [data-status="recurring"]) .outcome-mark { color: var(--holds); }
 
 /* Deep dive pages (served by the Worker after a password check). */
 .deep-dive .deep-dive-login { display: grid; gap: .5rem; max-width: 22rem; margin: 1.5rem 0; }
