@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Producing Curiosity — Sami Belina, Organizational Effectiveness &amp; Applied Research</title>
-  <desc id="description">I find why operations break down and make the fix stick. Increasing understanding, effectiveness, and adaptability in complex systems. Process improvement, knowledge systems and research-informed change. Test. Show. Enable. Temporary typographic asterisk pending final owner artwork.</desc>
+  <title id="title">Producing Curiosity — Sami Belina, Applied Research &amp; Systems Strategist</title>
+  <desc id="description">I help organizations avoid costly solutions to misunderstood problems. Increasing understanding, effectiveness, and adaptability in complex systems. Applied research, service design and stakeholder engagement. Test. Show. Enable. Temporary typographic asterisk pending final owner artwork.</desc>
   <!-- Colours mirror src/design/tokens.css (tests/palette.spec.ts); scripts/render-social-preview.ts renders the PNG with the live tokens and the site's fonts. -->
   <style>
     .paper { fill: #e6e4e0 } .ink { fill: #15191b } .muted { fill: #50565a } .signal { fill: #a3360e } .line { stroke: #6c7376 }
@@ -9,17 +9,18 @@
   <rect class="paper" width="1200" height="630"/>
   <g class="ink">
     <text x="70" y="100" font-size="36" font-weight="600"><tspan class="signal">*</tspan> Producing Curiosity</text>
-    <text x="70" y="160" font-size="20"><tspan class="ink">Sami Belina</tspan><tspan class="muted"> · Organizational Effectiveness &amp; Applied Research</tspan></text>
+    <text x="70" y="160" font-size="20"><tspan class="ink">Sami Belina</tspan><tspan class="muted"> · Applied Research &amp; Systems Strategist</tspan></text>
     <g class="head" font-size="44" font-weight="500" letter-spacing="-1">
-      <text class="head" x="70" y="256">I <tspan font-weight="700">find</tspan> why <tspan font-style="italic">operations break down</tspan></text>
-      <text class="head" x="70" y="316">and make the fix <tspan class="signal">stick</tspan>.</text>
+      <text class="head" x="70" y="236">I help organizations <tspan font-weight="700">avoid</tspan> <tspan class="signal">costly</tspan></text>
+      <text class="head" x="70" y="292"><tspan class="signal">solutions</tspan> to <tspan font-style="italic">misunderstood</tspan></text>
+      <text class="head" x="70" y="348"><tspan font-style="italic">problems</tspan>.</text>
     </g>
     <g class="muted" font-size="24">
       <text x="70" y="420">Increasing understanding, effectiveness, and adaptability</text>
       <text x="70" y="452">in complex systems.</text>
     </g>
     <path class="line" d="M70 505H1130"/>
-    <text class="muted" x="70" y="560" font-size="22">Process improvement · Knowledge systems · Research-informed change</text>
+    <text class="muted" x="70" y="560" font-size="22">Applied research · Service design · Stakeholder engagement</text>
     <text x="1130" y="560" font-size="24" text-anchor="end">Test. Show. Enable.</text>
   </g>
 </svg>

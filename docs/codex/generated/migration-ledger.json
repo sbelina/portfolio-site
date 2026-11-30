@@ -229,30 +229,6 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "function-operational-improvement",
-      "destination": "/#function-operational-improvement",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "function-organizational-enablement",
-      "destination": "/#function-organizational-enablement",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "function-knowledge-information",
-      "destination": "/#function-knowledge-information",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "function-research-evaluation",
-      "destination": "/#function-research-evaluation",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
       "id": "pc-pattern-title",
       "destination": "/#pc-pattern-title",
       "source": "new reading gateway/bootstrap",

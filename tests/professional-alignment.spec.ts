@@ -9,12 +9,12 @@ const origin = 'http://127.0.0.1:4175'
 
 test('identity is consistent across the homepage, title and description', async () => {
   // identity and the line under it.
-  expect(professionalIdentity).toBe('Organizational Effectiveness & Applied Research')
+  expect(professionalIdentity).toBe('Applied Research & Systems Strategist')
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
-  expect(practiceAreas).toEqual(['Process improvement', 'Knowledge systems', 'Research-informed change'])
+  expect(practiceAreas).toEqual(['Applied research', 'Service design', 'Stakeholder engagement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription.toLowerCase()).toContain('organizational effectiveness and applied research')
-  expect(homeDescription).toContain('operations break down')
+  expect(homeDescription.toLowerCase()).toContain('applied research and systems strategist')
+  expect(homeDescription).toContain('misunderstood problems')
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)
@@ -50,10 +50,7 @@ test('selected investigations show what changed, and the public and deep-dive ve
     await expect(item).not.toContainText('At stake:')
     await expect(item).toContainText('What changed:')
     await expect(item.getByRole('link', { name: /Public version/ })).toHaveAttribute('href', `/investigations/${slug}/`)
-    // A deep dive is offered only where one exists; the operational cases featured now have none yet.
-    const deepDive = JSON.parse(await readFile('dist/public-content.json', 'utf8')).entries.find((entry: { slug: string }) => entry.slug === slug).investigation.deepDive
-    if (deepDive) await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveAttribute('href', `/deep-dive/${slug}/`)
-    else await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveCount(0)
+    await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveAttribute('href', `/deep-dive/${slug}/`)
   }
   // No link anywhere on the homepage reaches a retired build.
   expect(await page.locator('a[href*="/builds/"]').count()).toBe(0)
@@ -131,10 +128,10 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Organizational Effectiveness &amp; Applied Research', 'I find why operations break down and make the fix stick.', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategist', 'I help organizations avoid costly solutions to misunderstood problems.', 'Test. Show. Enable.']) expect(words).toContain(text)
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('content="Producing Curiosity by Sami Belina, Organizational Effectiveness &amp; Applied Research.')
+  expect(home).toContain('content="Producing Curiosity by Sami Belina, Applied Research &amp; Systems Strategist.')
   const png = await readFile('dist/social-preview.png')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })

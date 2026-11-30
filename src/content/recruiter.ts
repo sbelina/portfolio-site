@@ -2,25 +2,21 @@
  * Capability-based identity
  * so visitors arriving from LinkedIn or the résumé see the same terms. It describes the
  * work, not a formal employment title; formal titles stay with each investigation's role.
- * Owner positioning, 30 November: what employers hire for first (organizational effectiveness), then how
- * (applied research). It supersedes "Applied Research & Systems Strategist".
  */
-export const professionalIdentity = 'Organizational Effectiveness & Applied Research'
-/** The three practice areas under the homepage headline, kept consistent across the homepage, title and metadata. */
-export const practiceAreas = ['Process improvement', 'Knowledge systems', 'Research-informed change'] as const
+export const professionalIdentity = 'Applied Research & Systems Strategist'
+/** The LinkedIn headline's specialties, kept consistent across the homepage, title and metadata. */
+export const practiceAreas = ['Applied research', 'Service design', 'Stakeholder engagement'] as const
 /** The line under the identity. */
 export const tagline = 'Increasing understanding, effectiveness, and adaptability in complex systems.'
 
 /**
- * Homepage headline (owner positioning, 30 November, from the new résumé): diagnosis and sustainment in one
- * sentence. It supersedes "I help organizations avoid costly solutions to misunderstood problems." Emphasis
- * follows the owner's pattern of the same day: the action in bold, the problem in italics, the turn in orange.
+ * Homepage headline: lead with the
+ * institutional value. It supersedes "I diagnose gaps in understanding and design the conditions that
+ * empower leaders to make informed decisions." The accent word carries the turn.
  */
-export const homeHeadline = { lead: 'I ', action: 'find', bridge: ' why ', problem: 'operations break down', middle: ' and make the fix ', turn: 'stick', end: '.' } as const
-/** The homepage lead under the headline. */
-export const homeLead = 'I investigate the conditions behind recurring organizational problems, translate evidence into practical solutions, and equip teams to implement and sustain improvements.'
-/** The narrative the résumé, LinkedIn and this portfolio share (owner, 30 November). */
-export const unifyingNarrative = 'I improve how organizations work by investigating underlying problems, developing practical solutions and enabling people to implement and sustain change.'
+/** Two emphases, two meanings: the cost to avoid in bold ink, the turn in orange. */
+/** Owner pattern, 30 November: the action in bold, the cost in orange (the turn), the problem in italics. */
+export const homeHeadline = { lead: 'I help organizations ', action: 'avoid', bridge: ' ', cost: 'costly solutions', middle: ' to ', problem: 'misunderstood problems', end: '.' } as const
 /** What the work makes possible for an institution: positioning, not a measured saving. */
 export const valueLine = 'My work helps institutions determine what needs to change, what existing resources can accomplish, and where further investment is justified.'
 export const possibilities = [
@@ -33,7 +29,7 @@ export const ctaOffer = [
   { title: 'A tested explanation', text: 'of what is driving the outcome, and which responses the evidence supports.' },
   { title: 'A change people can carry', text: 'guides, training and decisions your team owns after I leave.' },
 ] as const
-export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.action}${homeHeadline.bridge}${homeHeadline.problem}${homeHeadline.middle}${homeHeadline.turn}${homeHeadline.end}`
+export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.action}${homeHeadline.bridge}${homeHeadline.cost}${homeHeadline.middle}${homeHeadline.problem}${homeHeadline.end}`
 
 /** Public contact actions repeated on the homepage. */
 export const recruiterContact = {

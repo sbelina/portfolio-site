@@ -38,18 +38,14 @@ export const professionalCapabilities = [
 ] as const
 
 /**
- * What Sami is ready to contribute (owner positioning, 30 November 2026), replacing "What I’m ready to lead":
- * responsibilities an employer can assign now. Each area links only to published cases that show it; none
- * implies a formal title Sami has not held.
+ * What Sami is ready to lead next (owner review, 29 November 2026). Each example is taken from the approved
+ * case text; none implies a formal title Sami has not held.
  */
 export const readiness = {
-  title: 'What I’m ready to contribute',
-  intro: 'Work an organization can assign me now. Each area is already shown in the published case studies.',
+  intro: 'These are the responsibilities I am prepared to take on next. Each is already part of the published work.',
   items: [
-    { area: 'Operational improvement', text: 'Investigating recurring process failures, identifying underlying causes and developing practical improvements across organizational functions.', shown: ['claims-operations', 'operational-friction'] },
-    { area: 'Change implementation', text: 'Helping teams establish shared procedures, communicate changes, develop supporting resources and sustain adoption.', shown: ['claims-operations', 'knowledge-binder'] },
-    { area: 'Knowledge management', text: 'Designing information and learning systems that make institutional knowledge accessible, actionable and easier to maintain.', shown: ['knowledge-binder', 'knowledge-publishing'] },
-    { area: 'Research-informed decision-making', text: 'Developing research, evaluation and measurement approaches that help organizations understand problems, assess alternatives and make informed decisions.', shown: ['brand-research', 'telematics', 'accessibility-ai'] },
-    { area: 'Cross-functional innovation', text: 'Helping teams synthesize complex information, define shared challenges and translate emerging technologies into useful organizational applications.', shown: ['enterprise-ai'] },
+    { area: 'Complex discovery initiatives', text: 'Framing an uncertain field of ideas or problems so an organization can choose among them.', shown: 'I led the synthesis of 38 AI proposals into eight shared challenge areas, walked it through with innovation leadership, and was a lead and coach for seven teams in the sprint.', slug: 'enterprise-ai' },
+    { area: 'Cross-functional research programs', text: 'Designing research several functions can rely on, and carrying its findings beyond the team that asked.', shown: 'I co-built a perception-mapping framework with marketing and analytics leads and separated agreement from trust influence in a survey of more than 800 responses; 13 people across four functions discussed the readout.', slug: 'brand-research' },
+    { area: 'Strategic problem framing', text: 'Recognizing when the question being asked is the wrong one, and building the evidence to change it.', shown: 'Without an assignment, I built the evidence record, brought it to management and led the change that aligned three departments on one definition of complete.', slug: 'claims-operations' },
   ],
 } as const

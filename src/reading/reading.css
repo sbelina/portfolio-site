@@ -326,9 +326,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-filter-status { margin: .75rem 0 0; color: var(--reading-muted); }
 .reading-by-capability, .reading-next { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--reading-line); }
 .reading-by-capability dl, .reading-next-groups { display: grid; gap: 1.25rem; margin: 1rem 0; }
-.reading-function { margin-top: 2rem; }
-.reading-function h3 { margin: 0; }
-.reading-function-text { margin: .25rem 0 0; color: var(--reading-muted); }
 .reading-by-capability dt, .reading-next-groups dt { font-weight: 700; }
 .reading-by-capability dd, .reading-next-groups dd { margin: .25rem 0 0; }
 .reading-by-capability dd p { margin: 0 0 .35rem; color: var(--reading-muted); }
