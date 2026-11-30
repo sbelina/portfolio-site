@@ -46,8 +46,17 @@ export const caseWork: Readonly<Record<string, string>> = {
 /** "Setting · kind of work", for card labels. */
 export const caseLabel = (slug?: string) => slug && caseLabels[slug] ? [caseLabels[slug], caseWork[slug]].filter(Boolean).join(' · ') : undefined
 
-/** The homepage's three selected investigations: Claims, trust research, enterprise AI. */
-export const selectedSlugs = ['claims-operations', 'brand-research', 'enterprise-ai'] as const
+/**
+ * Presentation order (owner positioning, 30 November): operational depth first, then research, information
+ * and innovation. Lists of cases follow it; the approved release keeps its own order.
+ */
+export const caseOrder = ['claims-operations', 'knowledge-binder', 'operational-friction', 'brand-research', 'knowledge-publishing', 'enterprise-ai', 'telematics', 'accessibility-ai', 'civic-service'] as const
+const caseRank = (slug?: string) => { const index = slug ? (caseOrder as readonly string[]).indexOf(slug) : -1; return index < 0 ? caseOrder.length : index }
+/** Any list of cases in presentation order; anything unlisted keeps its place after them. */
+export const byCaseOrder = <T extends { slug?: string }>(items: readonly T[]) => [...items].sort((a, b) => caseRank(a.slug) - caseRank(b.slug))
+
+/** The homepage's three featured investigations, operational depth first: claims verification, the binder, automation. */
+export const selectedSlugs = ['claims-operations', 'knowledge-binder', 'operational-friction'] as const
 
 /** Selected cases in priority order, from the approved projection only. Unapproved cases never appear. */
 export function selectedInvestigations(investigations: readonly InvestigationSummary[]) {

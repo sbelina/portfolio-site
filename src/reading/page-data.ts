@@ -2,6 +2,7 @@
 import { diagramEvidenceIds } from '../content/assumed-observed'
 import type { PublicEntry, PublicProjection } from '../content/model'
 import { renderBlocks } from './render-blocks'
+import { byCaseOrder } from '../content/primary-evidence'
 
 export type LinkedEntry = Pick<PublicEntry, 'id' | 'path' | 'title'> & Partial<Pick<PublicEntry, 'kind' | 'summary' | 'slug'>> & { status?: NonNullable<NonNullable<PublicEntry['investigation']>['status']>; stakes?: string; deepDive?: boolean; brief?: NonNullable<NonNullable<PublicEntry['investigation']>['brief']>; thumb?: { composition: NonNullable<PublicEntry['investigation']>['composition']; left: string; right: string } }
 export type ReadingContext = {
@@ -31,7 +32,7 @@ const metadata = ({ id, kind, path, slug, title, summary, investigation }: Publi
 export function readingPageData(projection: PublicProjection, kind: ReadingPageData['kind'], fixture: boolean, entryId?: string, inquirySpacePath?: string): ReadingPageData {
   const empty: ReadingContext = { entries: [], relationships: [], evidence: [], assets: [] }
   if (kind === 'not-found') return { kind, fixture, projection: empty, renderedMarkdown: {} }
-  if (kind === 'collection') return { kind, fixture, projection: { ...empty, entries: projection.entries.filter(entry => entry.kind === 'investigation' || entry.kind === 'pattern').map(metadata) }, renderedMarkdown: {} }
+  if (kind === 'collection') return { kind, fixture, projection: { ...empty, entries: byCaseOrder(projection.entries.filter(entry => entry.kind === 'investigation' || entry.kind === 'pattern')).map(metadata) }, renderedMarkdown: {} }
   const entry = projection.entries.find(item => item.id === entryId)
   if (!entry) throw new Error('Reading entry is not in the selected public projection')
   const relationships = projection.relationships.filter(item => item.fromId === entry.id || item.toId === entry.id)
@@ -42,7 +43,7 @@ export function readingPageData(projection: PublicProjection, kind: ReadingPageD
   const assetIds = new Set([...evidence.flatMap(item => item.assetIds), ...entry.blocks.flatMap(block => block.type === 'image' ? [block.assetId] : [])])
   return {
     kind, fixture, entry: structuredClone(entry), ...(inquirySpacePath ? { inquirySpacePath } : {}),
-    ...(!fixture && entry.kind === 'investigation' ? { related: projection.entries.filter(item => item.kind === 'investigation' && item.id !== entry.id && item.slug).map(item => ({ path: item.path, title: item.title, slug: item.slug!, ...(item.investigation?.status ? { status: item.investigation.status } : {}) })) } : {}),
+    ...(!fixture && entry.kind === 'investigation' ? { related: byCaseOrder(projection.entries.filter(item => item.kind === 'investigation' && item.id !== entry.id && item.slug)).map(item => ({ path: item.path, title: item.title, slug: item.slug!, ...(item.investigation?.status ? { status: item.investigation.status } : {}) })) } : {}),
     projection: {
       entries: projection.entries.filter(item => linkedIds.has(item.id)).map(({ id, path, title }) => ({ id, path, title })),
       relationships: structuredClone(relationships), evidence: structuredClone(evidence),

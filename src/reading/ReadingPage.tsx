@@ -12,8 +12,8 @@ import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Stressed } from '../content/emphasis'
-import { caseLabel, caseVerbs } from '../content/primary-evidence'
-import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, workHref } from '../content/capabilities'
+import { byCaseOrder, caseLabel, caseVerbs } from '../content/primary-evidence'
+import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, demonstratedFunctions, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
 
@@ -279,6 +279,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   const investigations = projection.entries.filter(entry => entry.kind === 'investigation')
   const patterns = projection.entries.filter(entry => entry.kind === 'pattern')
   const groups = fixture ? [] : demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const functions = fixture ? [] : demonstratedFunctions(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const filter = useCapabilityFilter(groups.map(group => group.id))
   const shown = filter.active ? investigations.filter(entry => entry.slug && caseCapabilities[entry.slug]?.includes(filter.active as never)) : investigations
   const activeLabel = filter.active ? capabilityLabel(filter.active) : undefined
@@ -296,7 +297,9 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
       {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that capability.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {groups.length ? <section className="reading-by-capability" aria-labelledby="reading-by-capability-title">
         <h2 id="reading-by-capability-title">The work, by capability</h2>
-        <dl>{groups.map(group => <div key={group.id}><dt>{group.label}</dt><dd><p>{group.text}</p><ul>{group.slugs.map(slug => { const entry = investigations.find(item => item.slug === slug)!; return <li key={slug}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a> <span className="reading-kicker">{caseLabel(slug)}</span></li> })}</ul></dd></div>)}</dl>
+        {/* Grouped under the four professional functions (owner positioning, 30 November). */}
+        {functions.map(fn => <div key={fn.id} className="reading-function"><h3>{fn.label}</h3><p className="reading-function-text">{fn.text}</p>
+        <dl>{fn.groups.map(group => <div key={group.id}><dt>{group.label}</dt><dd><p>{group.text}</p><ul>{byCaseOrder(group.slugs.map(slug => ({ slug }))).map(({ slug }) => { const entry = investigations.find(item => item.slug === slug)!; return <li key={slug}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a> <span className="reading-kicker">{caseLabel(slug)}</span></li> })}</ul></dd></div>)}</dl></div>)}
       </section> : null}
       {patterns.length ? <section className="reading-patterns" aria-labelledby="reading-patterns-title"><p className="reading-kicker">Connected interpretation</p><h2 id="reading-patterns-title">Patterns to investigate</h2><ul>{patterns.map(entry => <li key={entry.id}><a href={publicPath(entry.path)}>{entry.title}</a><p>{entry.summary}</p></li>)}</ul></section> : null}
     </>

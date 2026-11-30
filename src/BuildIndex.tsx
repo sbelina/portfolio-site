@@ -5,10 +5,10 @@ import { FieldPreview, RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
 import { HomeIntroduction, useHomeIntroduction } from './components/HomeIntroduction'
-import { caseLabel, caseLabels, primaryEvidenceHref, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
+import { byCaseOrder, caseLabel, caseLabels, primaryEvidenceHref, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
-import { ctaOffer, engagementPaths, homeHeadline, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
-import { demonstratedCapabilities, workHref } from './content/capabilities'
+import { ctaOffer, engagementPaths, homeHeadline, homeLead, practiceAreas, professionalIdentity, recruiterContact } from './content/recruiter'
+import { demonstratedCapabilities, demonstratedFunctions, workHref } from './content/capabilities'
 import { CaseStatus } from './reading/CaseStatus'
 import { ResultsStrip } from './design/ResultsStrip'
 import { LensInterlude } from './design/LensInterlude'
@@ -27,11 +27,14 @@ const explore = [
  * practice, places to explore, a compact interlude and the call to action. Legacy fragments land on
  * their current pages; retired builds are never linked.
  */
-export default function BuildIndex({ investigations = [] }: { investigations?: readonly InvestigationSummary[] }) {
+export default function BuildIndex({ investigations: approved = [] }: { investigations?: readonly InvestigationSummary[] }) {
+  // Every list on the homepage follows the presentation order: operational depth first.
+  const investigations = byCaseOrder(approved)
   const introduction = useHomeIntroduction()
   const evidenceHref = primaryEvidenceHref(investigations)
   const selected = selectedInvestigations(investigations)
   const capabilityGroups = demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const functionGroups = demonstratedFunctions(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
   // Test. Show. Enable. walked through the first selected case, in its own approved words.
   const lead = selected.find(entry => entry.brief && entry.visual && entry.slug)
@@ -55,9 +58,9 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <section className="pc-hero" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <h1 id="index-title">{homeHeadline.lead}<strong className="pc-weight">{homeHeadline.action}</strong>{homeHeadline.bridge}<em className="pc-accent">{homeHeadline.cost}</em>{homeHeadline.middle}<em>{homeHeadline.problem}</em>{homeHeadline.end}</h1>
-          <p className="pc-tagline">{tagline}</p>
-          <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
+          <h1 id="index-title">{homeHeadline.lead}<strong className="pc-weight">{homeHeadline.action}</strong>{homeHeadline.bridge}<em>{homeHeadline.problem}</em>{homeHeadline.middle}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</h1>
+          <p className="pc-tagline">{practiceAreas.join(' · ')}</p>
+          <p className="pc-lead">{homeLead}</p>
           <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore the work</a> <a className="pc-text-link" href={publicPath(evidenceHref)}>{evidenceHref === '/investigations/' ? 'See the case studies' : 'Read the insurance operations case study'}</a> <a className="pc-text-link" href={publicPath('/work-with-me/')}>Work with me</a>{recruiterContact.resumeHref ? <> <a className="pc-text-link pc-secondary-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a></> : null}</p>
         </div>
         {pairs.length ? <FieldPreview pairs={pairs} href="#pc-pattern-title"/> : null}
@@ -80,7 +83,11 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
       {capabilityGroups.length ? <section className="pc-section pc-capabilities" aria-labelledby="pc-capabilities-title">
         <div className="pc-section-heading"><h2 id="pc-capabilities-title">Find the work by <em className="pc-accent">capability</em>.</h2></div>
-        <ul className="pc-capability-list">{capabilityGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-capability-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
+        {/* Four professional functions, each with the capabilities that published cases demonstrate. */}
+        <div className="pc-functions">{functionGroups.map(fn => <section key={fn.id} className="pc-function" aria-labelledby={`function-${fn.id}`}>
+          <h3 id={`function-${fn.id}`}>{fn.label}</h3><p className="pc-function-text">{fn.text}</p>
+          <ul className="pc-capability-list">{fn.groups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-capability-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
+        </section>)}</div>
       </section> : null}
       </div>
       <div className="pc-band pc-band--thinking">

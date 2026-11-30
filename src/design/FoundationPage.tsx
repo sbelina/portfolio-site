@@ -270,9 +270,9 @@ function About() {
       <dl className="pc-positioning-list">{professionalCapabilities.map(item => <div key={item.role}><dt>{item.role}</dt><dd>{item.text}</dd></div>)}</dl>
     </section>
     <section className="pc-section" aria-labelledby="about-lead-title">
-      <h2 id="about-lead-title">What I’m ready to lead</h2>
+      <h2 id="about-lead-title">{readiness.title}</h2>
       <p>{readiness.intro}</p>
-      <dl className="pc-readiness">{readiness.items.map(item => <div key={item.area}><dt>{item.area}</dt><dd><p>{item.text}</p><p className="pc-readiness-shown">{item.shown} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}</a></p></dd></div>)}</dl>
+      <dl className="pc-readiness">{readiness.items.map(item => <div key={item.area}><dt>{item.area}</dt><dd><p>{item.text}</p><p className="pc-readiness-shown">Shown in {item.shown.map((slug, index) => <React.Fragment key={slug}>{index ? (index === item.shown.length - 1 ? ' and ' : ', ') : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug]}</a></React.Fragment>)}.</p></dd></div>)}</dl>
       <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a> <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
     </section>
     <CareerThread/>

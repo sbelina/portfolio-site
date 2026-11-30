@@ -9,13 +9,14 @@
  */
 export const capabilities = [
   { id: 'organizational-effectiveness', label: 'Organizational effectiveness', text: 'Diagnosing why work goes wrong, and redesigning where checks and effort sit.' },
-  { id: 'research-strategy', label: 'Research strategy', text: 'Deciding what to ask, of whom, and what an answer can and cannot support.' },
   { id: 'service-design', label: 'Service design', text: 'Designing services around how people move through them.' },
-  { id: 'measurement', label: 'Measurement and evaluation', text: 'Making sure a measure answers the question it is used for.' },
-  { id: 'responsible-ai', label: 'Responsible AI', text: 'Using AI where it helps, with human judgment kept where it matters.' },
-  { id: 'knowledge-systems', label: 'Knowledge and information systems', text: 'Making knowledge findable, classifiable and carried by others.' },
-  { id: 'strategic-innovation', label: 'Strategic innovation', text: 'Framing scattered ideas as shared problems an organization can choose among.' },
+  { id: 'change-enablement', label: 'Change implementation and adoption', text: 'Helping teams adopt a change and keep it: procedures, training and resources people carry.' },
   { id: 'facilitation', label: 'Facilitation and alignment', text: 'Helping groups reach a shared understanding they can decide from.' },
+  { id: 'knowledge-systems', label: 'Knowledge and information systems', text: 'Making knowledge findable, classifiable and carried by others.' },
+  { id: 'research-strategy', label: 'Research strategy', text: 'Deciding what to ask, of whom, and what an answer can and cannot support.' },
+  { id: 'measurement', label: 'Measurement and evaluation', text: 'Making sure a measure answers the question it is used for.' },
+  { id: 'strategic-innovation', label: 'Strategic innovation', text: 'Framing scattered ideas as shared problems an organization can choose among.' },
+  { id: 'responsible-ai', label: 'Responsible AI', text: 'Using AI where it helps, with human judgment kept where it matters.' },
 ] as const
 
 export type CapabilityId = typeof capabilities[number]['id']
@@ -25,16 +26,27 @@ export type CapabilityId = typeof capabilities[number]['id']
  * rather than the domain it sat in (owner review, 29 November 2026; rationale in docs/codex/CAPABILITY-REVIEW.md).
  */
 export const caseCapabilities: Readonly<Record<string, readonly CapabilityId[]>> = {
-  'claims-operations': ['organizational-effectiveness', 'service-design', 'knowledge-systems'],
+  'claims-operations': ['organizational-effectiveness', 'service-design', 'change-enablement', 'knowledge-systems'],
   'brand-research': ['research-strategy', 'measurement'],
   'enterprise-ai': ['strategic-innovation', 'research-strategy', 'facilitation', 'responsible-ai'],
   telematics: ['research-strategy', 'measurement'],
   'civic-service': ['service-design', 'knowledge-systems'],
   'accessibility-ai': ['responsible-ai', 'measurement', 'research-strategy'],
-  'operational-friction': ['organizational-effectiveness', 'service-design'],
-  'knowledge-binder': ['knowledge-systems', 'organizational-effectiveness'],
+  'operational-friction': ['organizational-effectiveness', 'service-design', 'change-enablement'],
+  'knowledge-binder': ['knowledge-systems', 'organizational-effectiveness', 'change-enablement'],
   'knowledge-publishing': ['knowledge-systems', 'facilitation', 'service-design', 'measurement'],
 }
+
+/**
+ * Four professional functions above the capabilities (owner positioning, 30 November): what an employer can
+ * assign. Each capability belongs to exactly one; the capabilities stay for detailed exploration.
+ */
+export const professionalFunctions = [
+  { id: 'operational-improvement', label: 'Operational improvement', text: 'Process analysis, service design, workflow optimization and quality improvement.', capabilities: ['organizational-effectiveness', 'service-design'] },
+  { id: 'organizational-enablement', label: 'Organizational enablement', text: 'Implementation, facilitation, adoption and employee development.', capabilities: ['change-enablement', 'facilitation'] },
+  { id: 'knowledge-information', label: 'Knowledge & information systems', text: 'Knowledge management, information architecture and content governance.', capabilities: ['knowledge-systems'] },
+  { id: 'research-evaluation', label: 'Research & evaluation', text: 'Applied research, evidence synthesis, measurement and responsible innovation.', capabilities: ['research-strategy', 'measurement', 'strategic-innovation', 'responsible-ai'] },
+] as const satisfies readonly { id: string; label: string; text: string; capabilities: readonly CapabilityId[] }[]
 
 export const capabilityLabel = (id: string) => capabilities.find(item => item.id === id)?.label
 export const capabilitiesOf = (slug?: string) => (slug ? caseCapabilities[slug] ?? [] : []).map(id => capabilities.find(item => item.id === id)!).filter(Boolean)
@@ -44,6 +56,11 @@ export const demonstratedCapabilities = (slugs: readonly string[]) => capabiliti
   .filter(capability => capability.slugs.length > 0)
 /** The Work collection, filtered by one capability. */
 export const workHref = (id?: string) => id ? `/investigations/?capability=${id}` : '/investigations/'
+/** The functions, each with only its capabilities that published cases demonstrate; empty functions are left out. */
+export const demonstratedFunctions = (slugs: readonly string[]) => {
+  const shown = demonstratedCapabilities(slugs)
+  return professionalFunctions.map(fn => ({ ...fn, groups: shown.filter(group => (fn.capabilities as readonly string[]).includes(group.id)) })).filter(fn => fn.groups.length)
+}
 
 /**
  * Methods inventory (Practice): each method links only to cases whose public text shows it.

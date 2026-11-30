@@ -71,15 +71,23 @@ For documentation-only changes, validate paths, internal links, fences, factual 
 
 Superseded headlines and earlier positioning are kept in the [decisions log](docs/codex/DECISIONS-LOG.md); they no longer govern.
 
-Owner decision, 23 November: the homepage H1 is **“I help organizations avoid costly solutions to *misunderstood* problems.”** Owner pattern, 30 November: **avoid** in bold, *costly solutions* in orange (the turn), *misunderstood problems* in italics (Montserrat's own italic; see the deck foundation). The same decision retired the public archive (old `/builds/*` addresses answer 410; private copy in KV), published six case versions through the trusted release loader (`scripts/release.ts`; the owner approves by merging), and moved the full Pushkin geometry to Field Notes (`/writing/`). See [the consolidation record](docs/codex/NOV-23-CONSOLIDATION.md).
+Owner positioning, 30 November (from the owner's new résumé and positioning review): the portfolio establishes credibility through demonstrated contributions; the résumé (immediate job fit) and LinkedIn (discoverability) are the owner's to maintain. The shared narrative: “I improve how organizations work by investigating underlying problems, developing practical solutions and enabling people to implement and sustain change.”
 
-- **Title:** *Applied Research & Systems Strategist*.
-- **Line under it:** “Increasing understanding, effectiveness, and adaptability in complex systems.”
-- **Lead paragraph:** “I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover overlooked problems, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.”
-- **Kept as an alternative lead:** “I help institutions uncover what their systems overlook, redesign the conditions shaping human and organizational performance, and build the capacity to make better decisions in complex and changing environments.”
+- **Identity:** *Organizational Effectiveness & Applied Research* (`professionalIdentity`).
+- **Homepage H1:** **“I find why operations break down and make the fix stick.”** Owner emphasis pattern: the action (**find**) in bold, the problem (*operations break down*) in Montserrat's own italic, the turn (*stick*) in orange.
+- **Line under it:** “Process improvement · Knowledge systems · Research-informed change” (`practiceAreas`).
+- **Homepage lead:** “I investigate the conditions behind recurring organizational problems, translate evidence into practical solutions, and equip teams to implement and sustain improvements.”
+- **Order:** cases are listed operational-first (`caseOrder`); the homepage features claims verification, the binder and operational automation; claims leads with its sustained-use figure (2+ years), not page views.
+- **Capabilities** sit under four professional functions: Operational improvement, Organizational enablement, Knowledge & information systems, Research & evaluation.
+- **About** says what Sami is ready to contribute (operational improvement, change implementation, knowledge management, research-informed decision-making, cross-functional innovation), each linked to cases that show it.
+- **Protected from becoming commercial:** Test. Show. Enable.; Related. Not equivalent.; How I Know; the Atlas of Inquiry; Field Notes; the experiments; the research philosophy and evidence standards. Employment positioning does not consume the independent intellectual practice. Employers stay unnamed on the portfolio.
+
+Kept from 23 November: the retired public archive (old `/builds/*` addresses answer 410; private copy in KV), six case versions published through the trusted release loader (`scripts/release.ts`; the owner approves by merging), and the Pushkin geometry in Field Notes (`/writing/`). See [the consolidation record](docs/codex/NOV-23-CONSOLIDATION.md).
+
+- **Kept as an alternative lead (23 November):** “I help institutions uncover what their systems overlook, redesign the conditions shaping human and organizational performance, and build the capacity to make better decisions in complex and changing environments.”
 - Collective agency remains a guiding purpose, not a headline or a demonstrated outcome.
 
-Owner positioning, 25 November (updated the same day; published on About in `src/content/about.ts`). Title, line and lead are unchanged from 23 November. Added:
+Owner positioning, 25 November (published on About in `src/content/about.ts`; still current there):
 - **Research philosophy:** “My work begins where existing explanations become insufficient. I investigate what prevailing assumptions, measurements, and systems may obscure, translating evidence into opportunities for more effective decisions, organizational change, and human flourishing.”
 - **What I investigate:** the relationships between organizational assumptions, information, human behavior, and operating conditions. **What I change:** how institutions interpret evidence, define problems, make decisions, and design their systems. **What institutions gain:** more accurate understanding, greater operational effectiveness, reduced organizational and human costs, and stronger capacity to adapt. The broader portfolio narrative should establish all three.
 - **Core differentiator** (filler removed at the owner's request): “I research people within systems, and I investigate and redesign the systems through which institutions understand people, interpret evidence, and act.”

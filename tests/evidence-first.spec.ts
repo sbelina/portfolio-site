@@ -6,8 +6,8 @@ import { digestRecord } from '../src/content/projection'
 
 const origin = 'http://127.0.0.1:4175'
 // lead with the institutional value.
-const h1 = 'I help organizations avoid costly solutions to misunderstood problems.'
-const h1Markup = 'I help organizations <strong class="pc-weight">avoid</strong> <em class="pc-accent">costly solutions</em> to <em>misunderstood problems</em>.'
+const h1 = 'I find why operations break down and make the fix stick.'
+const h1Markup = 'I <strong class="pc-weight">find</strong> why <em>operations break down</em> and make the fix <em class="pc-accent">stick</em>.'
 const claimsPath = '/investigations/claims-operations/'
 const candidateCanary = 'CLAIMS_CANDIDATE_UNAPPROVED_16NOV'
 const entry = (id: string, slug: string) => ({ id, slug, path: `/investigations/${slug}/`, title: slug, summary: `${slug} summary` })
@@ -20,7 +20,7 @@ test('the evidence path prefers approved Claims, then any approved investigation
   expect(primaryEvidenceHref([])).toBe('/investigations/')
 })
 
-test('the H1 follows the owner’s pattern: the action bold, the cost orange, the problem in a real italic', async ({ page }) => {
+test('the H1 follows the owner’s pattern: the action bold, the problem in a real italic, the turn orange', async ({ page }) => {
   await page.goto(`${origin}/`)
   await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
   const h1 = page.locator('#index-title')
@@ -28,11 +28,11 @@ test('the H1 follows the owner’s pattern: the action bold, the cost orange, th
   const ink = await h1.evaluate(element => getComputedStyle(element).color)
   const signal = await h1.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
   const action = await style('strong'), cost = await style('em.pc-accent'), problem = await style('em:not(.pc-accent)')
-  expect(await h1.locator('strong').textContent()).toBe('avoid')
+  expect(await h1.locator('strong').textContent()).toBe('find')
   expect(action.weight).toBeGreaterThanOrEqual(700); expect(action.color).toBe(ink); expect(action.style).toBe('normal')
-  expect(await h1.locator('em.pc-accent').textContent()).toBe('costly solutions')
+  expect(await h1.locator('em.pc-accent').textContent()).toBe('stick')
   expect(cost.color).toBe(signal); expect(cost.style).toBe('normal')
-  expect(await h1.locator('em:not(.pc-accent)').textContent()).toBe('misunderstood problems')
+  expect(await h1.locator('em:not(.pc-accent)').textContent()).toBe('operations break down')
   expect(problem.style).toBe('italic'); expect(problem.color).toBe(ink)
   // Montserrat's own italic is loaded (preloaded on the homepage), not a slanted copy of the upright face.
   expect(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some(face => face.family.includes('Montserrat') && face.style === 'italic' && face.status === 'loaded') })).toBe(true)

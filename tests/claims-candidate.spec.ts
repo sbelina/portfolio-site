@@ -50,10 +50,11 @@ test('candidate wording uses only rounded estimates, withholds rework figures an
   expect(text).toContain('neither is shown and they are never compared')
   const figures = claimsCandidate.investigation!.figures ?? []
   // The guide's views are counted by the platform: exact, labelled as platform-reported.
-  expect(figures.map(figure => `${figure.value} ${figure.unit}`)).toEqual(['835 views by 113 people since it was posted', '2+ years in use across four offices'])
+  // Sustained use leads (owner positioning, 30 November); the views are access, not effectiveness.
+  expect(figures.map(figure => `${figure.value} ${figure.unit}`)).toEqual(['2+ years in use across four offices', '835 views by 113 people since it was posted'])
   for (const figure of figures) expect(figure.value).not.toMatch(/\d{4,}|\d[.,]\d/)
-  expect(figures.map(figure => figure.basis)).toEqual(['platform_reported', 'owner_estimate'])
-  expect(figures[1].value).toMatch(/^\d+\+$/)
+  expect(figures.map(figure => figure.basis)).toEqual(['owner_estimate', 'platform_reported'])
+  expect(figures[0].value).toMatch(/^\d+\+$/)
   expect(claimsCandidate.investigation!.notOwned).toContain('I didn’t own the decision')
 })
 

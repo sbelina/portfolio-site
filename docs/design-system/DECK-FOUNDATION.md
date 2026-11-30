@@ -63,10 +63,10 @@ Every headline is two short lines. The first states the familiar reading (the la
 
 ### Three emphases in a headline (owner pattern, 30 November)
 
-The homepage H1 is the model: “I help organizations **avoid** ==costly solutions== to *misunderstood problems*.”
+The homepage H1 is the model: “I **find** why *operations break down* and make the fix ==stick==.” (30 November; the first model was “I help organizations **avoid** ==costly solutions== to *misunderstood problems*.”)
 
 - **The action is bold**, in ink at a heavier weight (`<strong class="pc-weight">`).
-- **The cost is orange**: it carries the turn (`<em class="pc-accent">`), and stays the headline's one orange phrase.
+- **The turn is orange** (`<em class="pc-accent">`): the cost, or the outcome, that the sentence turns on. It stays the headline's one orange phrase.
 - **The problem is in italics** (a plain `<em>`), set in Montserrat's own italic, not a slanted copy of the upright face.
 
 Never a second colour, and never an underline: underlines stay for links. Each emphasis is a different kind, so none relies on colour alone. This replaces the 23 November rule (cost in bold ink, problem in orange); see the [decisions log](../codex/DECISIONS-LOG.md).

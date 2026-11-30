@@ -42,10 +42,12 @@ test('Work with me shows four entry points backed by published cases, the stages
   for (const route of ['/', '/about/', '/contact/', '/investigations/claims-operations/']) expect(await html(route), route).toContain('href="/work-with-me/"')
 })
 
-test('About names the five capabilities, what Sami is ready to lead, and the new closing line', async () => {
+test('About names the five capabilities, what Sami is ready to contribute, and the new closing line', async () => {
   const body = text(await html('/about/'))
   for (const role of ['Organizational diagnostician', 'Research strategist', 'Information systems designer', 'Strategic facilitator', 'Independent intellectual practitioner']) expect(body).toContain(role)
-  for (const area of ['Complex discovery initiatives', 'Cross-functional research programs', 'Strategic problem framing']) expect(body).toContain(area)
+  expect(body).toContain('What I’m ready to contribute')
+  for (const area of ['Operational improvement', 'Change implementation', 'Knowledge management', 'Research-informed decision-making', 'Cross-functional innovation']) expect(body).toContain(area)
+  expect(body).not.toContain('What I’m ready to lead')
   expect(body).toContain('I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making')
   expect(body).not.toContain('in the room before the decision')
 })
