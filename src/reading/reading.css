@@ -330,7 +330,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-by-capability dd, .reading-next-groups dd { margin: .25rem 0 0; }
 .reading-by-capability dd p { margin: 0 0 .35rem; color: var(--reading-muted); }
 .reading-by-capability ul, .reading-next-groups ul { margin: .25rem 0 .5rem; padding-left: 1.1rem; }
-.reading-next-groups li + li { margin-top: .4rem; }
+.reading-next-groups li + li { margin-top: .6rem; }
+/* Under each listed case: its outcome, then its setting, muted so the verb stays the one orange word. */
+.reading-next-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin-top: .3rem; }
+.reading-next-setting { color: var(--reading-muted); font-size: .85rem; }
 .reading-next-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
 /* A case's own structure figure inside the headline visual. Scoped and unlayered so the visual's generic stroke rules don't recolor it. */

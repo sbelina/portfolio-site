@@ -30,6 +30,9 @@ test('each listed case leads with its verb in orange, shows its outcome, and dro
     const status = entries.find(entry => entry.slug === slug)!.investigation!.status!
     expect(rest, slug).toContain(`data-status="${status.kind}"`)
     expect(rest, slug).toContain(status.label)
+    // The setting is muted: the verb stays the item's one orange word.
+    expect(rest, slug).toContain('class="reading-next-setting"')
+    expect(rest, slug).not.toMatch(/pc-accent|reading-kicker/)
   }
 })
 
