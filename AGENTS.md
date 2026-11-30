@@ -71,7 +71,7 @@ For documentation-only changes, validate paths, internal links, fences, factual 
 
 Superseded headlines and earlier positioning are kept in the [decisions log](docs/codex/DECISIONS-LOG.md); they no longer govern.
 
-Owner decision, 23 November: the homepage H1 is **“I help organizations avoid costly solutions to *misunderstood* problems.”** It is emphasized two ways: *costly solutions* in heavier ink and *misunderstood problems* in orange (see the deck foundation). The same decision retired the public archive (old `/builds/*` addresses answer 410; private copy in KV), published six case versions through the trusted release loader (`scripts/release.ts`; the owner approves by merging), and moved the full Pushkin geometry to Field Notes (`/writing/`). See [the consolidation record](docs/codex/NOV-23-CONSOLIDATION.md).
+Owner decision, 23 November: the homepage H1 is **“I help organizations avoid costly solutions to *misunderstood* problems.”** Owner pattern, 30 November: **avoid** in bold, *costly solutions* in orange (the turn), *misunderstood problems* in italics (Montserrat's own italic; see the deck foundation). The same decision retired the public archive (old `/builds/*` addresses answer 410; private copy in KV), published six case versions through the trusted release loader (`scripts/release.ts`; the owner approves by merging), and moved the full Pushkin geometry to Field Notes (`/writing/`). See [the consolidation record](docs/codex/NOV-23-CONSOLIDATION.md).
 
 - **Title:** *Applied Research & Systems Strategist*.
 - **Line under it:** “Increasing understanding, effectiveness, and adaptability in complex systems.”

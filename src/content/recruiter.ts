@@ -15,7 +15,8 @@ export const tagline = 'Increasing understanding, effectiveness, and adaptabilit
  * empower leaders to make informed decisions." The accent word carries the turn.
  */
 /** Two emphases, two meanings: the cost to avoid in bold ink, the turn in orange. */
-export const homeHeadline = { lead: 'I help organizations avoid ', cost: 'costly solutions', middle: ' to ', accent: 'misunderstood problems', end: '.' } as const
+/** Owner pattern, 30 November: the action in bold, the cost in orange (the turn), the problem in italics. */
+export const homeHeadline = { lead: 'I help organizations ', action: 'avoid', bridge: ' ', cost: 'costly solutions', middle: ' to ', problem: 'misunderstood problems', end: '.' } as const
 /** What the work makes possible for an institution: positioning, not a measured saving. */
 export const valueLine = 'My work helps institutions determine what needs to change, what existing resources can accomplish, and where further investment is justified.'
 export const possibilities = [
@@ -28,7 +29,7 @@ export const ctaOffer = [
   { title: 'A tested explanation', text: 'of what is driving the outcome, and which responses the evidence supports.' },
   { title: 'A change people can carry', text: 'guides, training and decisions your team owns after I leave.' },
 ] as const
-export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.cost}${homeHeadline.middle}${homeHeadline.accent}${homeHeadline.end}`
+export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.action}${homeHeadline.bridge}${homeHeadline.cost}${homeHeadline.middle}${homeHeadline.problem}${homeHeadline.end}`
 
 /** Public contact actions repeated on the homepage. */
 export const recruiterContact = {

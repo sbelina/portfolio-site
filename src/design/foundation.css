@@ -1,5 +1,7 @@
 @import '@fontsource-variable/spline-sans/index.css';
 @import '@fontsource-variable/montserrat/index.css';
+/* Montserrat's own italic, for italic stress in headlines (the homepage H1's problem phrase). */
+@import '@fontsource-variable/montserrat/wght-italic.css';
 @import './tokens.css';
 @import './system.css';
 @import './motion.css';
@@ -266,7 +268,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 
 /* The accent word that carries a headline's turn (DECK-FOUNDATION §1). Still <em> for assistive tech and print. */
 .pc-accent { font-style: normal; color: var(--signal); }
-/* The second headline emphasis: the cost, in ink at a heavier weight. Never orange, never underlined. */
+/* A headline's bold emphasis (the homepage H1's action): ink at a heavier weight. Never orange, never underlined. */
 .pc-main :is(h1, h2, h3) .pc-weight { font-weight: 720; color: inherit; }
 
 /* Institutional value homepage. */

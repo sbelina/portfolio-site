@@ -2,6 +2,8 @@
 
 Status: **proposal for owner review. Nothing on the site has changed.** The H1 and case titles stay as approved until the owner chooses.
 
+**Owner decision, 30 November, for the H1:** three kinds of emphasis, each on its own phrase: **avoid** in bold, *costly solutions* in orange, *misunderstood problems* in italics. Proposal 1 below (one emphasis) is declined for the H1; the pattern is recorded in [the deck foundation](../design-system/DECK-FOUNDATION.md). The other proposals still await the owner.
+
 ## What the authorities advise
 
 - **Use emphasis rarely, and one kind at a time.** Butterick, *Practical Typography*: use bold or italic as little as possible, and treat them as mutually exclusive, because overuse "leaves you nowhere to go when you need to emphasize a word" ([bold or italic](https://practicaltypography.com/bold-or-italic.html), [summary of key rules](https://practicaltypography.com/summary-of-key-rules.html)). Headings need only subtle emphasis ([headings](https://practicaltypography.com/headings.html)).

@@ -31,7 +31,7 @@ import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
 import { palette } from './palette'
 import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
-import { siteFontPreloads } from './fonts'
+import { headlineItalicPreload, siteFontPreloads } from './fonts'
 import { plainText } from '../src/content/emphasis'
 
 const fixture = process.argv.includes('--fixtures')
@@ -66,7 +66,8 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
 const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
 if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
-const home = withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
+const italicPreload = fixture ? '' : `<link rel="preload" href="${await headlineItalicPreload(output)}" as="font" type="font/woff2" crossorigin>`
+const home = withTheme(homeTemplate, !fixture).replace('</head>', `${italicPreload}</head>`).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
   .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
   .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
   .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }))

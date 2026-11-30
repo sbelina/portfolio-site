@@ -9,6 +9,10 @@ still apply. The wording is kept as recorded, put in the past tense where needed
 - **23 November, earlier the same day** (superseded later that day): the H1 was “I diagnose gaps in understanding and design the conditions that empower leaders to make *informed* decisions.” It adopted the final Trust deck’s cover statement with “leaders” in place of “people”, because anyone can be a leader. *Informed* was the accent word. It superseded the 16 November H1 below.
 - **16 November** (superseded): pending owner review, the [evidence-first review branch](NOV-16-EVIDENCE-FIRST-REVIEW.md) proposes the homepage H1 **“I turn gaps in understanding into evidence leaders can act on.”** and a direct evidence path. If merged, it supersedes the lead sentence below for the homepage; collective agency remains a guiding purpose, not a headline or a demonstrated outcome.
 
+## Headline emphasis
+
+- **23 November** (superseded by the owner's pattern of 30 November): A headline keeps one accent: the orange turn. When it also names a cost or a stake, that phrase may take a second emphasis of a different kind: **heavier weight in ink**, never a second colour and never an underline. The homepage H1 is the model: “I help organizations avoid **costly solutions** to *misunderstood problems*.” Here the cost is in bold ink and the turn is in orange.
+
 ## Positioning, 25 November
 
 - Earlier the same day (reference only): expertise in making complex, consequential problems intelligible through specialized inquiry; the ambition to use mathematical, computational, philosophical and human-centered methods on the relationships between information, behavior and institutional outcomes; recognizing when an institution asks the wrong question, measures the wrong thing or intervenes at the wrong point.
