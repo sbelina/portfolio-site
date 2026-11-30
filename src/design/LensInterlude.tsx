@@ -9,7 +9,7 @@ import { A, B, C, D, centre, constructionSteps, freehandPath, radius, rightAngle
  * is aria-hidden. It encodes no data.
  */
 export function LensInterlude({ compact = false }: { compact?: boolean } = {}) {
-  // Homepage (owner decision, 23 November): the quote, compact, above the call to action. The geometry lives in Field Notes.
+  // Homepage: the quote, compact, above the call to action. The geometry lives in Field Notes.
   if (compact) return <section className="pc-interlude pc-interlude--compact" data-surface="observatory" aria-labelledby="pc-interlude-title">
     <div className="pc-interlude-inner">
       <div className="pc-interlude-copy">
@@ -22,7 +22,7 @@ export function LensInterlude({ compact = false }: { compact?: boolean } = {}) {
         <details className="pc-interlude-source"><summary>Source</summary>
           <p>From Pushkin’s critical notes. In Russian: <span lang="ru">«Вдохновение нужно в геометрии, как и в поэзии».</span> The English is a common translation.</p>
         </details>
-        <p><a className="pc-text-link" href={publicPath('/writing/#how-i-got-here')}>See the geometry behind it <span aria-hidden="true">→</span></a></p>
+        <p><a className="pc-text-link" href={publicPath('/writing/#how-i-got-here')}>See the geometry behind it</a></p>
       </div>
     </div>
   </section>

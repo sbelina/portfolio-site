@@ -1,4 +1,5 @@
 import { publicPath } from '../public-path'
+import { inquirySpacePath } from '../inquiry-space/paths'
 import React from 'react'
 
 const legacyDestinations = [
@@ -14,14 +15,15 @@ const currentDestinations = [
   { href: '/writing/', label: 'Field Notes' },
   { href: '/lab/', label: 'Experiments' },
   { href: '/about/', label: 'About' },
+  { href: '/work-with-me/', label: 'Work with me' },
   { href: '/contact/', label: 'Contact' },
 ] as const
 
 /** Pages that belong to the Experiments section (the Observatory, renamed in the menu 24 November); its menu link marks them aria-current="true". */
-export const observatoryMembers = ['/lab/atlas/', '/lab/atlas/text/', '/lab/atlas/je-ne-sais-qua/', '/lab/edge-case/', '/experiments/reveal-hidden-work/'] as const
+export const observatoryMembers = ['/lab/atlas/', '/lab/atlas/text/', inquirySpacePath, '/lab/edge-case/', '/experiments/reveal-hidden-work/'] as const
 const currentState = (href: string, currentPath?: string) => href === currentPath ? 'page' as const
   : href === '/lab/' && currentPath && (observatoryMembers as readonly string[]).includes(currentPath) ? 'true' as const
-  // Connections belongs to Practice in the menu (23 November): five items, no Connections link of its own.
+  // Connections belongs to Practice in the menu: five items, no Connections link of its own.
   : href === '/practice/' && currentPath === '/patterns/' ? 'true' as const : undefined
 
 /** Native links remain available without hydration, including on unavailable URLs. */

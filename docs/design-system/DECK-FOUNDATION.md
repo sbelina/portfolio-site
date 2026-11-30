@@ -61,9 +61,25 @@ Every headline is two short lines. The first states the familiar reading (the la
 4. In a subhead, accent the verbs of action (“so leaders can **decide** … teams can put it into **practice**”).
 5. In markup, the accent is `<em>` (Markdown `*word*`), styled in the accent colour at the headline’s weight. Its meaning never relies on colour alone, because the word is still emphasized for screen readers and in print.
 
-### A second emphasis in a headline (owner direction, 23 November)
+### Three emphases in a headline (owner pattern, 30 November)
 
-A headline keeps one accent: the orange turn. When it also names a cost or a stake, that phrase may take a second emphasis of a different kind: **heavier weight in ink**, never a second colour and never an underline. The homepage H1 is the model: “I help organizations avoid **costly solutions** to *misunderstood problems*.” Here the cost is in bold ink and the turn is in orange.
+The homepage H1 is the model: “I help organizations **avoid** ==costly solutions== to *misunderstood problems*.”
+
+- **The action is bold**, in ink at a heavier weight (`<strong class="pc-weight">`).
+- **The cost is orange**: it carries the turn (`<em class="pc-accent">`), and stays the headline's one orange phrase.
+- **The problem is in italics** (a plain `<em>`), set in Montserrat's own italic, not a slanted copy of the upright face.
+
+Never a second colour, and never an underline: underlines stay for links. Each emphasis is a different kind, so none relies on colour alone. This replaces the 23 November rule (cost in bold ink, problem in orange); see the [decisions log](../codex/DECISIONS-LOG.md).
+
+### Where to go next (owner direction, 30 November)
+
+At the end of a case, each listed case leads with its **first verb in orange**, in place of the title's own accent word (`caseVerbs` in `src/content/primary-evidence.ts`). Beside it, the outcome tag looks different by kind, and always says its kind in words:
+
+| Outcome | Look |
+|---|---|
+| In use, recurring (it still holds) | teal, filled dot or ring |
+| Adopted, led to further work, recognized (it happened) | ink, square, arrow or diamond |
+| Proposal | muted, dashed |
 
 ### Who the headlines are for (23 November)
 

@@ -23,7 +23,7 @@ function Banner() {
   </div>
 }
 
-/* The About shell was superseded by the published About page (24 November 2026). */
+/* The About shell was superseded by the published About page. */
 
 const learningCase = ['Audience and their starting understanding', 'Intended capability or learning objective', 'Activity or resource design', 'Participant interaction', 'Feedback and evaluation', 'Observed use', 'Limitation or unresolved question'] as const
 const inquiryActivity = ['Examine an initially plausible claim.', 'Identify the assumptions it depends on.', 'Compare at least two interpretations.', 'Define the evidence that would distinguish them.', 'Revise the original question.'] as const
@@ -41,7 +41,7 @@ function Learning() {
     </section>
     <section className="pc-section" aria-labelledby="learning-methods"><p className="pc-kicker">2 · Transferable methods</p><h2 id="learning-methods">Methods that carry across settings</h2>
       <p>Question framing, cognitive load, interpretation, systems mapping, creative problem solving, accessible information design, and examining competing explanations.</p>
-      <p><a href={publicPath('/practice/')}>How these appear in the inquiry practice →</a></p>
+      <p><a href={publicPath('/practice/')}>How these appear in the inquiry practice</a></p>
     </section>
     <section className="pc-section" aria-labelledby="learning-prospective"><p className="pc-kicker">3 · Prospective educational research</p><h2 id="learning-prospective">Questions not yet tested</h2>
       <p>How critical thinking, inquiry, epistemic reasoning and learner independence develop, and how they could be assessed. These are directions of interest, not evidence of effectiveness with any group of learners.</p>

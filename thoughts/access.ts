@@ -46,7 +46,9 @@ export async function verifyAccess(token: string | null, config: AccessConfig, n
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify'])
     const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, base64UrlBytes(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`))
     return valid ? claims.email.toLowerCase() : undefined
-  } catch {
+  } catch (error) {
+    // Still fails closed; the log says why (for example, the Access keys could not be fetched), never the token.
+    console.warn('Access check failed', error instanceof Error ? error.message : 'unknown')
     return undefined
   }
 }

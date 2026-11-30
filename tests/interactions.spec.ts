@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import path from 'node:path'
 
-// Interactions and system layer (owner decision, 23 November 2026): no Tailwind; plain CSS with
+// Interactions and system layer: no Tailwind; plain CSS with
 // layers, tokens and a handful of utilities; every effect reads completely without it.
 const origin = 'http://127.0.0.1:4175'
 const claims = `${origin}/investigations/claims-operations/`
@@ -142,7 +142,7 @@ test('the pattern field sits after the cases, with every case distinction as tex
     const headings = await page.locator('main h2').allInnerTexts()
     expect(headings.indexOf('Related. Not equivalent.')).toBeGreaterThan(headings.indexOf('Three problems, and what changed.'))
     const pairs = page.getByRole('list', { name: "Each case study's distinction" }).getByRole('link')
-    await expect(pairs).toHaveCount(6)
+    await expect(pairs).toHaveCount(9)
     await expect(pairs.first()).toHaveAccessibleName('Delivered is not Verified')
   } finally { await context.close() }
 })
@@ -155,6 +155,8 @@ test('conceptual drawings use the deck palette: ink, orange, sage, not the statu
     const value = getComputedStyle(probe).color; probe.remove(); return value
   }, name)
   await page.goto(`${origin}/`)
+  // The first-visit intro covers the page (which is inert beneath it) until it is skipped.
+  await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
   const [art, sage, unresolved, holds] = await Promise.all(['--signal-art', '--sage', '--unresolved', '--holds'].map(name => token(name)))
   // The field and the moving practice figure draw only in the deck's palette on their night surface.
   await page.locator('.pc-field-points button').first().click()
@@ -166,7 +168,8 @@ test('conceptual drawings use the deck palette: ink, orange, sage, not the statu
   expect(await stroke('.pc-strand-lens')).toBe(await token('--sage', '.pc-strand'))
   void sage
   await page.goto(claims)
-  for (const selector of ['.investigation-visual svg path', '.investigation-visual .visual-friction']) expect([unresolved, holds]).not.toContain(await stroke(selector))
+  // Each case draws its own structure; its lines use ink and orange, never the status colours.
+  for (const selector of ['.investigation-visual svg path', '.investigation-visual__structure .pc-legend-thread']) expect([unresolved, holds]).not.toContain(await stroke(selector))
   expect(await page.locator('.investigation-visual').evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe('rgb(21, 21, 27)')
   await page.goto(`${origin}/writing/`)
   expect(await stroke('.pc-interlude-geometry')).not.toBe(holds)

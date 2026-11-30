@@ -12,7 +12,7 @@ const lenses: Record<Lens, { label: string; question: string; early: string; lat
   },
   everyday: {
     label: 'Everyday terms', question: 'The next step goes ahead when', early: 'It is marked sent', late: 'The receiver confirms it works',
-    steps: [{ title: 'Work is handed off', detail: 'A form, a file, a request' }, { title: 'Marked as sent', detail: 'The status says done' }, { title: 'Receiver checks it', detail: 'Can they actually use it?', check: true }, { title: 'Case closed' }],
+    steps: [{ title: 'Work is handed off', detail: 'A form, a file, a request' }, { title: 'Marked as sent', detail: 'The status says done' }, { title: 'Receiver checks it', detail: 'Can they use it?', check: true }, { title: 'Case closed' }],
     go: { title: 'Next step goes ahead', detail: 'Approval, payment, launch', go: true }, who: 'the person who sent it',
   },
 }
@@ -30,7 +30,7 @@ const outcome = (lens: Lens, late: boolean, problem: Problem) => late
 function Steps({ steps }: { steps: Step[] }) {
   return <ol className="checkpoint-steps">{steps.map(step => <li key={step.title} data-go={step.go || undefined} data-check={step.check || undefined}>
     <span className="checkpoint-dot" aria-hidden="true"/>
-    <span><strong>{step.title}</strong>{step.go ? <em className="checkpoint-tag">goes ahead</em> : null}{step.check ? <em className="checkpoint-tag checkpoint-tag--check">problem found here</em> : null}{step.detail ? <small>{step.detail}</small> : null}</span>
+    <span><strong>{step.title}</strong>{step.go ? <em className="checkpoint-tag">Goes ahead</em> : null}{step.check ? <em className="checkpoint-tag checkpoint-tag--check">Problem found here</em> : null}{step.detail ? <small>{step.detail}</small> : null}</span>
   </li>)}</ol>
 }
 

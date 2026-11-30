@@ -8,10 +8,10 @@ const legacyCases = ['claims-operations', 'brand-research', 'enterprise-ai', 'do
 test('review candidate keeps legacy identities while removing misleading public claims', async () => {
   expect(projects.map(project => project.id)).toEqual(legacyCases)
   for (const id of legacyCases) expect(graphNodes.find(node => node.id === id)?.href).toBe(`#${id}`)
-  // The retired archive held the previous thesis; the current edition publishes only approved cases (23 November).
+  // The retired archive held the previous thesis; the current edition publishes only approved cases.
   void thesis
   const current = await readFile('dist/index.html', 'utf8')
-  expect(current).toContain('I help organizations avoid <strong class="pc-weight">costly solutions</strong> to <em class="pc-accent">misunderstood problems</em>.')
+  expect(current).toContain('I help organizations <strong class="pc-weight">avoid</strong> <em class="pc-accent">costly solutions</em> to <em>misunderstood problems</em>.')
   expect(current).toContain('Test. Show. Enable.')
   const everything = (await Promise.all(['dist/index.html', 'dist/public-content.json', 'dist/investigations/index.html'].map(file => readFile(file, 'utf8')))).join('\n')
   for (const withdrawn of ['18% → 7.6%', 'PASS → FAIL', 'agent was adopted', 'research recovery method for claims']) expect(everything).not.toContain(withdrawn)

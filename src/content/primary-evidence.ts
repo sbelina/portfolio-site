@@ -14,13 +14,28 @@ export type InvestigationSummary = {
 }
 
 /**
- * How readers find work (owner direction, 23 November): by the setting they recognize and the kind of work
+ * How readers find work: by the setting they recognize and the kind of work
  * they hire for, not by internal shorthand. "Claims" alone read as claims-as-assertions on an evidence site.
  */
 export const caseLabels: Readonly<Record<string, string>> = {
   'claims-operations': 'Insurance operations', 'brand-research': 'Customer research', 'enterprise-ai': 'Enterprise innovation',
   telematics: 'Product research', 'civic-service': 'Civic engagement', 'accessibility-ai': 'AI-assisted development',
   'operational-friction': 'Insurance operations', 'knowledge-binder': 'Insurance operations', 'knowledge-publishing': 'Consumer technology',
+}
+/** Each case's distinctive name, where a setting label would repeat (three cases are in insurance operations). Owner's wording, 29 November 2026. */
+export const caseNames: Readonly<Record<string, string>> = {
+  'claims-operations': 'Claims operations', 'brand-research': 'Customer trust research', 'enterprise-ai': 'Enterprise AI innovation',
+  telematics: 'Telematics research', 'civic-service': 'Civic engagement', 'accessibility-ai': 'AI accessibility evaluation',
+  'operational-friction': 'Operational automation', 'knowledge-binder': 'Administrative knowledge architecture', 'knowledge-publishing': 'Knowledge publishing',
+}
+/**
+ * The first finite verb of each approved case title, exactly as it appears there. In "Where to go next" this verb
+ * carries the orange accent instead of the title's own accent word (owner direction, 30 November). A test checks
+ * that each still occurs in its title, so a retitled case cannot silently lose it.
+ */
+export const caseVerbs: Readonly<Record<string, string>> = {
+  'claims-operations': 'means', 'brand-research': 'kept', 'enterprise-ai': 'came down', telematics: 'worked', 'civic-service': 'reorganized',
+  'accessibility-ai': 'left', 'operational-friction': 'replaced', 'knowledge-binder': 'became', 'knowledge-publishing': 'condensed',
 }
 /** The kind of work each case shows, in the terms job descriptions use. */
 export const caseWork: Readonly<Record<string, string>> = {
@@ -31,7 +46,7 @@ export const caseWork: Readonly<Record<string, string>> = {
 /** "Setting · kind of work", for card labels. */
 export const caseLabel = (slug?: string) => slug && caseLabels[slug] ? [caseLabels[slug], caseWork[slug]].filter(Boolean).join(' · ') : undefined
 
-/** The homepage's three selected investigations (owner priority): Claims, trust research, enterprise AI. */
+/** The homepage's three selected investigations: Claims, trust research, enterprise AI. */
 export const selectedSlugs = ['claims-operations', 'brand-research', 'enterprise-ai'] as const
 
 /** Selected cases in priority order, from the approved projection only. Unapproved cases never appear. */

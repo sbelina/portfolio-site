@@ -21,7 +21,7 @@ test('old homepage links land on the current page for the same thing', async ({ 
     await page.goto(`${origin}/#${fragment}`)
     await expect(page).toHaveURL(`${origin}${destination}`)
   }
-  // The "section from the previous site" list was removed (owner, 23 November); old links redirect instead.
+  // The "section from the previous site" list was removed; old links redirect instead.
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
@@ -83,7 +83,7 @@ test('Field Notes keeps the writing from the previous edition, without date call
   for (const id of ['the-bends', 'calculus-of-syntax', 'conjunction-conjecture', 'tool-vs-toy', 'mundane-evidence', 'archive-wage', 'archive-left']) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1)
   await expect(page.locator('#earlier-work')).not.toContainText(/\b20\d{2}\b/)
   const navigation = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link')
-  await expect(navigation).toHaveText(['Work', 'Practice', 'Field Notes', 'Experiments*', 'About', 'Contact'])
+  await expect(navigation).toHaveText(['Work', 'Practice', 'Field Notes', 'Experiments*', 'About', 'Work with me', 'Contact'])
 })
 
 test('readers find the work by the words they use: Work, case studies, setting and kind of work', async ({ page, request }) => {
@@ -93,7 +93,7 @@ test('readers find the work by the words they use: Work, case studies, setting a
     expect(response.headers().location).toMatch(/\/investigations\/$/)
   }
   await page.goto(`${origin}/investigations/`)
-  await expect(page).toHaveTitle('Case studies — Producing Curiosity')
+  await expect(page).toHaveTitle('Case studies in applied research and systems strategy · Sami Belina')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Case studies')
   await expect(page.locator('.reading-cards .reading-kicker').first()).toHaveText('Insurance operations · Process & service design')
   // "Claims" alone reads as claims-as-assertions on an evidence site; it never labels the work.

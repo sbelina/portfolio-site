@@ -5,9 +5,9 @@ import { forbiddenPublicMarkers } from '../scripts/audit-public'
 import { digestRecord } from '../src/content/projection'
 
 const origin = 'http://127.0.0.1:4175'
-// Owner decision, 23 November (second): lead with the institutional value.
+// lead with the institutional value.
 const h1 = 'I help organizations avoid costly solutions to misunderstood problems.'
-const h1Markup = 'I help organizations avoid <strong class="pc-weight">costly solutions</strong> to <em class="pc-accent">misunderstood problems</em>.'
+const h1Markup = 'I help organizations <strong class="pc-weight">avoid</strong> <em class="pc-accent">costly solutions</em> to <em>misunderstood problems</em>.'
 const claimsPath = '/investigations/claims-operations/'
 const candidateCanary = 'CLAIMS_CANDIDATE_UNAPPROVED_16NOV'
 const entry = (id: string, slug: string) => ({ id, slug, path: `/investigations/${slug}/`, title: slug, summary: `${slug} summary` })
@@ -20,6 +20,25 @@ test('the evidence path prefers approved Claims, then any approved investigation
   expect(primaryEvidenceHref([])).toBe('/investigations/')
 })
 
+test('the H1 follows the owner’s pattern: the action bold, the cost orange, the problem in a real italic', async ({ page }) => {
+  await page.goto(`${origin}/`)
+  await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
+  const h1 = page.locator('#index-title')
+  const style = (selector: string) => h1.locator(selector).evaluate(element => { const css = getComputedStyle(element); return { weight: Number(css.fontWeight), style: css.fontStyle, color: css.color } })
+  const ink = await h1.evaluate(element => getComputedStyle(element).color)
+  const signal = await h1.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
+  const action = await style('strong'), cost = await style('em.pc-accent'), problem = await style('em:not(.pc-accent)')
+  expect(await h1.locator('strong').textContent()).toBe('avoid')
+  expect(action.weight).toBeGreaterThanOrEqual(700); expect(action.color).toBe(ink); expect(action.style).toBe('normal')
+  expect(await h1.locator('em.pc-accent').textContent()).toBe('costly solutions')
+  expect(cost.color).toBe(signal); expect(cost.style).toBe('normal')
+  expect(await h1.locator('em:not(.pc-accent)').textContent()).toBe('misunderstood problems')
+  expect(problem.style).toBe('italic'); expect(problem.color).toBe(ink)
+  // Montserrat's own italic is loaded (preloaded on the homepage), not a slanted copy of the upright face.
+  expect(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some(face => face.family.includes('Montserrat') && face.style === 'italic' && face.status === 'loaded') })).toBe(true)
+  expect(await readFile('dist/index.html', 'utf8')).toMatch(/<link rel="preload" href="\/assets\/montserrat-latin-wght-italic-[^"]+\.woff2" as="font"/)
+})
+
 test('production home leads with institutional value and a one-click path to a real investigation', async () => {
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(h1Markup)
@@ -30,7 +49,7 @@ test('production home leads with institutional value and a one-click path to a r
   expect(home.toLowerCase()).not.toContain('collective agency')
   for (const kept of ['Test. Show. Enable.', 'Related. Not equivalent.', 'How I Know']) expect(home).toContain(kept)
   // One call to action, written for a decision-maker, with a primary action to the Contact page.
-  // The primary action sits in the hero and again at the end (owner, 24 November: a call to action near the top).
+  // The primary action sits in the hero and again at the end.
   expect(home.match(/class="pc-cta-primary"/g)).toHaveLength(2)
   expect(home).toContain('href="/contact/"')
   expect(home).toContain('href="mailto:hello@sbelina.com"')
@@ -90,11 +109,11 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     const page = await staticContext.newPage()
     await page.goto(`${origin}/`)
     // At rest every point is already split and every pair is listed as text.
-    await expect(page.locator('.pc-field .pc-field-star[data-split]')).toHaveCount(6)
-    await expect(page.locator('.pc-field-text li')).toHaveCount(6)
-    // The hero shows the same six pairs as a picture with a text alternative, linked to the field.
-    await expect(page.locator('.pc-hero .pc-field-preview svg')).toHaveAttribute('aria-label', /Delivered and Verified/)
-    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Start a conversation' })).toHaveAttribute('href', '/contact/')
+    await expect(page.locator('.pc-field .pc-field-star[data-split]')).toHaveCount(9)
+    await expect(page.locator('.pc-field-text li')).toHaveCount(9)
+    // The hero shows the same nine pairs as a picture with a text alternative, linked to the field.
+    await expect(page.locator('.pc-hero .pc-field-preview svg.pc-field-sky')).toHaveAttribute('aria-label', /Delivered and Verified/)
+    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Work with me' })).toHaveAttribute('href', '/work-with-me/')
     await expect(page.locator('.pc-field-points')).toHaveCount(0)
   } finally { await staticContext.close() }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
@@ -114,8 +133,8 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(1)
     await expect(field.getByRole('link', { name: /Read the case study/ })).toHaveAttribute('href', '/investigations/claims-operations/')
     await field.getByRole('button', { name: 'Split them all' }).click()
-    await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(6)
-    await expect(field.locator('.pc-field-panel')).toContainText('Six settings, one pattern')
+    await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(9)
+    await expect(field.locator('.pc-field-panel')).toContainText('Different settings, one pattern')
     await expect(field.locator('.pc-field-sky')).toHaveAttribute('aria-hidden', 'true')
     expect(errors).toEqual([])
   } finally { await context.close() }

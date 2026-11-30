@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { seoHead, homeTitle, homeDescription, siteOrigin, personSchema } from '../scripts/seo'
 import { projects } from '../src/data'
 
@@ -38,7 +39,7 @@ test('production documents have one consistent metadata set and factual site sch
       expect(html).toContain(homeTitle.replaceAll('&', '&amp;'))
       expect(html).toContain(homeDescription)
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)![1])
-      // The site and the person it is about (19 November): public, owner-supplied facts only.
+      // The site and the person it is about: public, owner-supplied facts only.
       expect(schema).toEqual({ '@context': 'https://schema.org', '@graph': [
         { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Producing Curiosity', url: `${siteOrigin}/`, description: homeDescription, inLanguage: 'en', author: { '@id': personSchema['@id'] }, publisher: { '@id': personSchema['@id'] } },
         personSchema,
@@ -47,9 +48,20 @@ test('production documents have one consistent metadata set and factual site sch
   }
 })
 
+test('llms.txt maps only what the sitemap already publishes, from approved content', async () => {
+  const llms = await readFile('dist/llms.txt', 'utf8')
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+  const urls = [...llms.matchAll(/\]\((https:[^)]+)\)/g)].map(match => match[1])
+  expect(urls.length).toBeGreaterThan(10)
+  for (const url of urls) expect(sitemap, url).toContain(`<loc>${url}</loc>`)
+  for (const entry of JSON.parse(await readFile('dist/public-content.json', 'utf8')).entries) expect(llms).toContain(`${siteOrigin}${entry.path}`)
+  expect(llms).toMatch(/^# Producing Curiosity: Sami Belina/)
+  expect(existsSync('dist-fixtures/llms.txt')).toBe(false)
+})
+
 test('sitemap lists only indexable canonical public documents and fixtures never contribute', async () => {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])).toEqual([`${siteOrigin}/`, `${siteOrigin}/experiments/reveal-hidden-work/`, `${siteOrigin}/practice/`, `${siteOrigin}/patterns/`, `${siteOrigin}/writing/`, `${siteOrigin}/about/`, `${siteOrigin}/contact/`, `${siteOrigin}/investigations/`, ...['claims-operations', 'brand-research', 'enterprise-ai', 'telematics', 'civic-service', 'accessibility-ai', 'operational-friction', 'knowledge-binder', 'knowledge-publishing'].map(slug => `${siteOrigin}/investigations/${slug}/`)])
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])).toEqual([`${siteOrigin}/`, `${siteOrigin}/experiments/reveal-hidden-work/`, `${siteOrigin}/practice/`, `${siteOrigin}/patterns/`, `${siteOrigin}/writing/`, `${siteOrigin}/about/`, `${siteOrigin}/work-with-me/`, `${siteOrigin}/writing/conjunction-conjecture/`, `${siteOrigin}/contact/`, `${siteOrigin}/investigations/`, ...['claims-operations', 'brand-research', 'enterprise-ai', 'telematics', 'civic-service', 'accessibility-ai', 'operational-friction', 'knowledge-binder', 'knowledge-publishing'].map(slug => `${siteOrigin}/investigations/${slug}/`)])
   expect(await readFile('dist-fixtures/sitemap.xml', 'utf8')).not.toContain('<loc>')
   const manifest = JSON.parse(await readFile('dist-fixtures/route-manifest.json', 'utf8'))
   for (const route of manifest.routes) {

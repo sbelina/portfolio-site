@@ -2,6 +2,8 @@ Current owner-authorized release, 14 November: [Atlas of Inquiry* navigation and
 
 # Codex context: start here
 
+Branch work, 26 November: [master directive PC-2026-11-25 implementation report](PC-2026-11-25-IMPLEMENTATION.md), covering capability discovery, Work filters, homepage orientation, Contact reasons, career history, the methods inventory and research agenda, the hydration fix, and the owner-decision register. Live only after the owner merges.
+
 Released 17 November at the owner's request: [evidence-first homepage and Claims publication candidate](NOV-16-EVIDENCE-FIRST-REVIEW.md). The homepage changes are live; the Claims candidate stays unpublished until the authenticated review process approves its exact wording.
 
 Private tool, 17 November: [text-to-archive Thoughts page and public field notes](THOUGHT-CAPTURE.md). It runs as its own Worker (`producing-curiosity-thoughts`). Only notes the owner marks public appear at `/field-notes/`.
@@ -27,6 +29,8 @@ The owner adopted the [new blueprint and system kit](../design-system/ADOPTION.m
 ## Current integrated release
 
 See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SEO/SEM audit](SEO-SEM-AUDIT.md), and [independent integration review](INTEGRATED-RELEASE-REVIEW.md). These distinguish production-safe public behavior, fixture-only reading demonstrations, local authenticated writing, and remaining hosted CMS dependencies. Earlier handoff/proposal and task records remain historical context.
+
+The [29 November owner review](NOV-29-OWNER-REVIEW.md) records the essay, *Work with me*, readiness and audit fixes. [Capability review](CAPABILITY-REVIEW.md) explains the case reclassification. [Anthropic resources review](ANTHROPIC-RESOURCES-REVIEW.md) records which public Anthropic skills and plugins help this project; it contains proposals, not approved changes.
 
 The [navigation release and copy-editing setup](NAVIGATION-AND-EDITING.md) records the shared menus, condensing index header, current article-publication blockers, and agent-confirmed editing direction. It does not claim universal CMS editing or new manuscript approval.
 

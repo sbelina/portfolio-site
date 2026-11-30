@@ -1,5 +1,5 @@
 /**
- * Password-protected deep dives (owner direction, 22 November 2026).
+ * Password-protected deep dives.
  *
  * Every case has a public version in the static site. A longer "deep dive" lives in private
  * Cloudflare KV storage, never in this public repository, and is served only here, after a
@@ -87,7 +87,7 @@ async function page(env: DeepDiveEnv, request: Request, title: string, body: str
 
 const notOpen = () => `<p class="pc-kicker">Deep dive</p><h1>Deep dives are not open yet.</h1>
 <p>Every case study has a public version that answers four questions: what was the problem, how I knew, what I did, and what changed.</p>
-<p><a href="/investigations/">Read the public investigations <span aria-hidden="true">→</span></a></p>
+<p><a href="/investigations/">Read the public investigations</a></p>
 <p>To ask about a longer version, email <a href="mailto:${contactEmail}">${contactEmail}</a>.</p>`
 
 function loginForm(next: string, failed: boolean) {
@@ -113,7 +113,7 @@ type IndexRecord = { slug: string; title: string; summary?: string; kicker?: str
 async function readJson<T>(kv: KVLike, key: string): Promise<T | null> {
   const raw = await kv.get(key)
   if (!raw) return null
-  try { return JSON.parse(raw) as T } catch { return null }
+  try { return JSON.parse(raw) as T } catch { console.error(`Deep dive: stored record ${key} is not valid JSON`); return null }
 }
 
 /** The hub, on the Beneath surface: every deep dive in order, one password for all of them. */
@@ -129,7 +129,7 @@ function hub(index: IndexRecord) {
 <h1>The longer <em>version</em>.</h1>
 <p class="deep-dive-lede">Each deep dive is the full account behind a public case study: the first view, what held, my role, who did what, and what changed. One password opens all of them.</p>
 ${index.length ? `<ol class="deep-dive-hub">${items}</ol>` : '<p>No deep dives have been uploaded yet.</p>'}
-${index[0] ? `<p class="deep-dive-next"><a href="/deep-dive/${escapeHtml(index[0].slug)}/"><em>Where did it start?</em> <span aria-hidden="true">→</span></a></p>` : ''}
+${index[0] ? `<p class="deep-dive-next"><a href="/deep-dive/${escapeHtml(index[0].slug)}/"><em>Where did it start?</em></a></p>` : ''}
 ${signOut}
 </div>`
 }
@@ -155,7 +155,7 @@ function spreads(slug: string, record: Extract<CaseRecord, { schema: 2 }>, index
   <footer class="deep-dive-footer">
     ${part.tradeoff ? `<div class="deep-dive-tradeoff"><span>— Trade-off:</span> ${part.tradeoff.replace(/^<p>|<\/p>$/g, '')}</div>` : ''}
     ${part.limits ? `<div class="deep-dive-tradeoff deep-dive-limits"><span>— Limits:</span> ${part.limits.replace(/^<p>|<\/p>$/g, '')}</div>` : ''}
-    <a class="deep-dive-onward" href="${nextHref}"><em>${escapeHtml(nextText)}</em> <span aria-hidden="true">→</span></a>
+    <a class="deep-dive-onward" href="${nextHref}"><em>${escapeHtml(nextText)}</em></a>
     <span class="deep-dive-count">${String(i + 1).padStart(2, '0')} / ${String(record.parts.length).padStart(2, '0')}</span>
   </footer>
 </section>`

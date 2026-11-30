@@ -102,8 +102,8 @@ test('real inquiry and pairing forms persist privately; stale writes and anonymo
     expect(response.headers()['cache-control']).toBe('private, no-store')
   }
   const protectedHtml = await (await owner.request.get(base + previewPath)).text()
-  expect(protectedHtml).toContain('href="https://producingcuriosity.com/lab/atlas/je-ne-sais-qua/"')
-  expect(protectedHtml).not.toContain(`href="/preview/${candidate.digest}/lab/atlas/je-ne-sais-qua/"`)
+  expect(protectedHtml).toContain('href="https://producingcuriosity.com/lab/atlas/inquiries/"')
+  expect(protectedHtml).not.toContain(`href="/preview/${candidate.digest}/lab/atlas/inquiries/"`)
   const nojs = await browser.newContext({ storageState: await owner.storageState(), javaScriptEnabled: false, reducedMotion: 'reduce', viewport: { width: 320, height: 800 } })
   const reading = await nojs.newPage()
   await reading.goto(base + previewPath)

@@ -1,22 +1,13 @@
+@import '../legacy-tokens.css';
 @import "../visuals/investigation-visual.css";
 @import '../visuals/assumed-observed.css';
 @import '../components/experiment-note.css';
 @import '../components/public-navigation.css';
 :root {
-  color-scheme: dark;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #151614;
-  color: #f1eee5;
-  --reading-paper: #151614;
-  --reading-panel: #1c1d1b;
-  --reading-ink: #f1eee5;
-  --reading-muted: #aaa89f;
-  --reading-line: rgba(241, 238, 229, .22);
-  --reading-unresolved: #b9a3ed;
-  --reading-pressure: #f39185;
-  --reading-holds: #56c7ce;
-  --reading-focus: #f2c84b;
-  font-synthesis: none;
+  font-family: var(--font-main);
+  background: var(--reading-paper);
+  color: var(--reading-ink);
+  font-synthesis: style; /* Spline Sans has no italic face; let the browser slant it for *label* stress. */
   text-rendering: optimizeLegibility;
 }
 * { box-sizing: border-box; }
@@ -33,8 +24,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-fixture p { margin: .5rem 0 0; }
 #reading-main { max-width: 54rem; margin: 0 auto; padding: clamp(2.5rem, 6vw, 5rem) 0 5rem; }
 #reading-main:focus { outline: none; }
-.reading-kicker { color: var(--reading-unresolved); font-size: .76rem; font-weight: 650; line-height: 1.5; text-transform: uppercase; letter-spacing: .12em; }
-.reading-entry-header h1, .reading-collection-header h1, .reading-not-found h1 { margin: 1rem 0 1.5rem; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: clamp(2.4rem, 6.5vw, 5.1rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 520; }
+.reading-kicker { color: var(--reading-unresolved); font-size: .85rem; font-weight: 650; line-height: 1.5; }
+.reading-entry-header h1, .reading-collection-header h1, .reading-not-found h1 { margin: 1rem 0 1.5rem; font-family: var(--font-second); font-size: clamp(2.4rem, 6.5vw, 5.1rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 520; }
 .reading-summary { max-width: 46rem; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.6; }
 .reading-breadcrumbs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.5rem; font-size: .85rem; line-height: 1.6; color: var(--reading-muted); }
 .reading-breadcrumbs [aria-current="page"] { color: var(--reading-ink); }
@@ -76,7 +67,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-connections > p:not(.reading-kicker) { color: var(--reading-muted); }
 .reading-connections ul, .reading-cards, .reading-patterns ul { list-style: none; margin: 1.5rem 0; padding: 0; }
 .reading-connections li { padding: 1.25rem 1.5rem; margin-top: 1rem; border: 1px solid var(--reading-line); }
-.reading-relation-type { color: var(--reading-holds); font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; }
+.reading-relation-type { color: var(--reading-holds); font-size: .75rem; font-weight: 650; }
 .reading-relation-statement { font-size: .9rem; }
 .reading-related-link { display: inline-block; min-height: 44px; padding-top: .4rem; font-weight: 650; }
 .reading-back { margin-top: 3rem; }
@@ -106,13 +97,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 }
 
 /* Verse remains literal text. Soft wrapping changes presentation, never the source. */
-.reading-verse { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.2em; line-height: 1.9; max-width: 100%; margin: 0; }
+.reading-verse { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 4; font-family: var(--font-second); font-size: 1.2em; line-height: 1.9; max-width: 100%; margin: 0; }
 .reading-article--poetry .reading-body { max-width: 46rem; }
 
 /* A fragment keeps its authored body separate from optional surrounding thought. */
 .reading-article--fragment { max-width: 48rem; margin-inline: auto; }
 .reading-article--fragment .reading-entry-header { padding-bottom: 1rem; }
-.reading-inquiry-prompt { font-family: Georgia, serif; font-size: 1.4rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.reading-inquiry-prompt { font-family: var(--font-second); font-size: 1.4rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
 .reading-inquiry-mode { color: var(--reading-unresolved); }
 .reading-inquiry-context { margin: 2rem 0; border-block: 1px solid var(--reading-line); padding-block: .5rem; }
 .reading-inquiry-context summary { cursor: pointer; min-height: 44px; padding: .65rem 0; font-weight: 600; }
@@ -132,9 +123,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .evidence-note { min-width: 0; }
 .evidence-note summary { cursor: pointer; min-width: 0; display: flex; gap: .5rem; align-items: baseline; min-height: 44px; padding: .55rem 0; list-style: none; font-size: .92rem; }
 .evidence-note summary::-webkit-details-marker { display: none; }
-.evidence-note summary::before { content: '+'; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--reading-muted); flex: none; width: 1ch; }
+.evidence-note summary::before { content: '+'; font-family: var(--font-main); color: var(--reading-muted); flex: none; width: 1ch; }
 .evidence-note[open] summary::before { content: '−'; }
-.evidence-kind { flex: none; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-muted); }
+.evidence-kind { flex: none; font-size: .72rem; font-weight: 600; color: var(--reading-muted); }
 .evidence-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .evidence-note[open] .evidence-text { white-space: normal; overflow: visible; }
 .evidence-detail { margin: 0 0 .6rem 1.5rem; font-size: .88rem; color: var(--reading-muted); }
@@ -142,9 +133,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .evidence-note details { margin: 0 0 .6rem 1.5rem; font-size: .88rem; }
 
 /* Move the checkpoint (conceptual, explorable). */
-.checkpoint { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); border-radius: 4px; }
+.checkpoint { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); border-radius: var(--radius); }
 .checkpoint h2 { margin-top: 0; }
-.checkpoint-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--reading-muted); }
+.checkpoint-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; color: var(--reading-muted); }
 .checkpoint-controls { display: grid; gap: .5rem; margin: 1rem 0; }
 .checkpoint-controls fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .checkpoint-controls legend { padding: 0; margin-bottom: .1rem; font-size: .8rem; color: var(--reading-muted); }
@@ -157,8 +148,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .checkpoint-dot { flex: none; width: .75rem; height: .75rem; margin-top: .35rem; border-radius: 50%; border: 2px solid var(--reading-muted); }
 .checkpoint-steps li[data-go] .checkpoint-dot { background: currentColor; border-color: currentColor; }
 .checkpoint-steps li[data-check] .checkpoint-dot { border-style: dashed; }
-.checkpoint-tag { justify-self: start; font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin: 0; padding: .05rem .4rem; border: 1px solid currentColor; border-radius: 3px; }
-.checkpoint-result { margin: 1rem 0 0; padding: .85rem 1rem; border-left: 4px solid currentColor; background: var(--reading-panel, rgba(0,0,0,.04)); }
+.checkpoint-tag { justify-self: start; font-style: normal; font-size: .72rem; font-weight: 600; margin: 0; padding: .05rem .4rem; border: 1px solid currentColor; border-radius: var(--radius); }
+.checkpoint-result { margin: 1rem 0 0; padding: .85rem 1rem; border-left: 4px solid currentColor; background: var(--reading-panel); }
 .checkpoint-result[data-good="true"]::before { content: '✓ '; }
 .checkpoint-result[data-good="false"]::before { content: '⚠ '; }
 .checkpoint-static { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-top: 1rem; }
@@ -166,12 +157,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .checkpoint-note { margin: 1rem 0 0; font-size: .85rem; color: var(--reading-muted); }
 @media (prefers-reduced-motion: reduce) { .evidence-note summary, .checkpoint * { transition: none !important; } }
 
-/* Four-question case layout (20 November): result first, caveats in How I know. */
-/* The short read (owner reference, 24 November): a short orange rule and a spaced label, then four numbered
+/* Four-question case layout: result first, caveats in How I know. */
+/* The short read: a short orange rule and a spaced label, then four numbered
    points: an orange number, a bold title, and the line beneath in a quieter tone, with room between them. */
 .investigation-glance.pc-short-read { margin-block: 2rem 3rem; padding: 0; border: 0; }
-.pc-short-read-title { display: flex; align-items: center; gap: 1.5rem; margin: 0 0 2rem; font-size: .9rem !important; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--reading-muted); }
-.pc-short-read-rule { display: block; width: 4.5rem; height: 3px; background: var(--signal-art, #ff641c); flex-shrink: 0; }
+.pc-short-read-title { display: flex; align-items: center; gap: 1.5rem; margin: 0 0 2rem; font-size: .9rem !important; font-weight: 700; color: var(--reading-muted); }
+.pc-short-read-rule { display: block; width: 4.5rem; height: 3px; background: var(--signal-art); flex-shrink: 0; }
 .pc-short-read-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; }
 .pc-short-read-list li { margin: 0; }
 .pc-short-read-list h3 { display: flex; align-items: baseline; gap: .9rem; margin: 0 0 .6rem; font-size: 1.25rem !important; font-weight: 650; letter-spacing: -.01em; color: var(--reading-ink); }
@@ -184,7 +175,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 
 /* Service blueprint (case artifact; data-only, before/after). */
 .blueprint { margin: 2.5rem 0; padding-top: 1rem; border-top: 1px solid var(--reading-line); }
-.blueprint-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--reading-muted); }
+.blueprint-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; color: var(--reading-muted); }
 .blueprint-switch { display: none; border: 0; padding: 0; margin: 1rem 0; gap: 1.25rem; }
 .blueprint-switch legend { font-weight: 600; margin-right: .75rem; float: left; }
 .blueprint-switch label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-right: 1.25rem; }
@@ -207,7 +198,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .blueprint td p:last-child { margin-bottom: 0; }
 .blueprint td p[data-mark="failure"] { border-left: 3px solid var(--signal, var(--reading-pressure)); padding-left: .45rem; }
 .blueprint td p[data-mark="change"] { border-left: 3px solid var(--reading-sage, var(--reading-holds)); padding-left: .45rem; }
-.blueprint-line td { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--reading-muted); border-style: dashed none; padding: .2rem .6rem; }
+.blueprint-line td { font-size: .72rem; font-weight: 600; color: var(--reading-muted); border-style: dashed none; padding: .2rem .6rem; }
 .blueprint-step { display: inline-block; min-width: 1.4em; font-variant-numeric: tabular-nums; color: var(--reading-muted); }
 .blueprint-symbol { font-weight: 700; }
 .blueprint-symbol[data-mark="failure"], .blueprint td p[data-mark="failure"] .blueprint-symbol { color: var(--signal, var(--reading-pressure)); }
@@ -215,13 +206,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .blueprint-key { list-style: none; padding: 0; margin: .5rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .88rem; }
 .blueprint-provenance { font-size: .88rem; color: var(--reading-muted); max-width: 65ch; }
 .blueprint-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.blueprint-note { display: block; margin-top: .3rem; font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-holds); }
+.blueprint-note { display: block; margin-top: .3rem; font-style: normal; font-size: .72rem; font-weight: 600; color: var(--reading-holds); }
 .blueprint-view[data-view="before"] .blueprint-note { color: var(--reading-pressure); }
 .blueprint-stages { list-style: none; padding: 0; margin: .75rem 0 1rem; display: none; }
 .blueprint-stages > li { border-top: 1px solid var(--reading-line); padding: .75rem 0; }
 .blueprint-stages h4 { margin: 0 0 .5rem; font-size: 1rem; }
 .blueprint-stages dl { margin: 0; display: grid; gap: .6rem; }
-.blueprint-stages dt { font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-muted); }
+.blueprint-stages dt { font-size: .75rem; font-weight: 600; color: var(--reading-muted); }
 .blueprint-stages dd { margin: .2rem 0 0; }
 .blueprint-stages dd[data-mark="failure"] { border-left: 3px solid var(--reading-pressure); padding-left: .45rem; }
 .blueprint-stages dd[data-mark="change"] { border-left: 3px solid var(--reading-holds); padding-left: .45rem; }
@@ -231,9 +222,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .blueprint-shift { font-weight: 600; max-width: 65ch; border-left: 3px solid var(--reading-holds); padding-left: .75rem; }
 .blueprint thead th:first-child { color: var(--reading-muted); font-weight: 600; }
 
-.case-status { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; border: 1px solid currentColor; border-radius: 999px; padding: .15rem .65rem; font-size: .8rem; font-weight: 600; line-height: 1.4; }
-.case-status-kind { text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; }
-.case-status[data-status="proposal"] { border-style: dashed; color: var(--reading-muted); }
+/* .case-status lives in design/foundation.css, which every page loads. */
 .reading-card-status, .reading-case-status { margin: .25rem 0 .5rem; }
 .reading-case-status-label { font-size: .85rem; color: var(--reading-muted); margin-right: .35rem; }
 .reading-deep-dive { margin: 3rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); }
@@ -241,23 +230,23 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-deep-dive a { display: inline-flex; align-items: center; min-height: 44px; }
 .reading-deep-dive-note { color: var(--reading-muted); font-size: .9rem; margin-left: .5rem; }
 
-/* Institutional decision layer (23 November): stakes, options, ownership, implications. */
+/* Institutional decision layer: stakes, options, ownership, implications. */
 .investigation-decision { margin-block: 2rem; padding-block: 1rem 1.25rem; border-block: 1px solid var(--reading-line); }
 .investigation-decision h3 { font-size: 1rem; margin: 1.25rem 0 .5rem; }
 .investigation-decision-facts { display: grid; gap: .75rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin: 0; }
 .investigation-decision-facts > div { min-width: 0; }
-.investigation-decision-facts dt { font-size: .78rem; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--reading-muted); }
+.investigation-decision-facts dt { font-size: .78rem; font-weight: 650; color: var(--reading-muted); }
 .investigation-decision-facts dd { margin: .15rem 0 0; }
 .investigation-options, .investigation-implications { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-.investigation-options li, .investigation-implications li { padding: .55rem .75rem; border: 1px solid var(--reading-line); border-radius: 4px; overflow-wrap: anywhere; }
-.investigation-option-status, .investigation-implication-kind { display: inline-block; margin-right: .35rem; padding: 0 .4rem; border: 1px solid currentColor; border-radius: 3px; font-size: .72rem; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.investigation-options li, .investigation-implications li { padding: .55rem .75rem; border: 1px solid var(--reading-line); border-radius: var(--radius); overflow-wrap: anywhere; }
+.investigation-option-status, .investigation-implication-kind { display: inline-block; margin-right: .35rem; padding: 0 .4rem; border: 1px solid currentColor; border-radius: var(--radius); font-size: .72rem; font-weight: 650; }
 .investigation-options li[data-status="chosen"] { border-left: 4px solid currentColor; }
 .investigation-implications li[data-kind="unproven"] .investigation-implication-kind { border-style: dashed; }
 
 /* Case visuals: readable without JavaScript, switchable after hydration. */
-.case-visual { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); border-radius: 4px; }
+.case-visual { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); border-radius: var(--radius); }
 .case-visual h2 { margin-top: 0; }
-.case-visual-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--reading-muted); }
+.case-visual-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; color: var(--reading-muted); }
 .case-visual-controls { border: 0; padding: 0; margin: 1rem 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .case-visual-controls legend { padding: 0; font-size: .8rem; color: var(--reading-muted); }
 .case-visual-controls input { accent-color: var(--reading-ink); width: 1.1rem; height: 1.1rem; }
@@ -269,13 +258,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .case-visual-card[data-question="influence"] { border-left-style: double; }
 .case-visual-wording { font-style: italic; margin: 0 0 .75rem; }
 .case-visual-card dl { margin: 0; display: grid; gap: .5rem; }
-.case-visual-card dt { font-size: .78rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--reading-muted); }
+.case-visual-card dt { font-size: .78rem; font-weight: 650; color: var(--reading-muted); }
 .case-visual-card dd { margin: 0; }
 .case-visual-caption { margin: 1rem 0 0; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-muted); }
 .case-dots { list-style: none; margin: 0; padding: 0; }
 .case-dots--scattered { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 26rem; }
 .case-dots--grouped { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
-.case-dots--grouped li { padding: .5rem .6rem; border: 1px solid var(--reading-line); border-radius: 4px; display: grid; gap: .35rem; }
+.case-dots--grouped li { padding: .5rem .6rem; border: 1px solid var(--reading-line); border-radius: var(--radius); display: grid; gap: .35rem; }
 .case-group-label { font-size: .78rem; font-weight: 650; }
 .case-group-dots { display: flex; flex-wrap: wrap; gap: .3rem; }
 .case-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
@@ -285,40 +274,71 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-card-label { font-weight: 650; }
 .reading-card-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .reading-card-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
-.reading-version-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 1rem 0; padding: .6rem .85rem; border: 1px solid var(--reading-line); border-radius: 4px; }
+.reading-version-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 1rem 0; padding: .6rem .85rem; border: 1px solid var(--reading-line); border-radius: var(--radius); }
 .reading-version-current { color: var(--reading-muted); }
 .reading-version-switch a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
 .case-visual-count { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
 .case-visual-count .pc-count { font-size: 2.5rem; font-weight: 700; line-height: 1; }
 
-/* Case-header visual in the deck palette (23 November): paper panel, ink lines, orange for the turn or friction,
+/* Case-header visual in the deck palette: paper panel, ink lines, orange for the turn or friction,
    sage for the check. The legacy dark-violet styling stays for the fixtures edition only. */
-.pc-reading .investigation-visual { background: var(--reading-panel); border-color: var(--reading-line); color: var(--reading-ink); }
 .pc-reading .investigation-visual svg { stroke: var(--reading-ink); }
-.pc-reading .investigation-visual svg circle { fill: var(--reading-panel); }
 .pc-reading .investigation-visual .visual-friction { stroke: var(--signal); }
 .pc-reading .investigation-visual .visual-learning { stroke: var(--reading-sage); }
-.pc-reading .investigation-visual figcaption span { color: var(--reading-muted); }
 /* The legacy narrative list and section spacing must not reach the new figures. */
 .investigation-narrative :is(.pc-method, .pc-dial, .pc-layers, .pc-legend, .pc-pin) li { margin: 0; }
 .investigation-narrative :is(.pc-method-row, .pc-method) { margin-block: 0; }
 .investigation-narrative .pc-method { margin-block: 2rem; }
 .investigation-narrative .pc-dial { margin-block: 2rem; }
 
-/* Working artifacts (owner approval, November 2026): provenance first, real tables, steps named in words. */
+/* Working artifacts: provenance first, real tables, steps named in words. */
 .case-artifacts { margin-block: 3rem; }
 .case-artifact { margin: 2.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--reading-line); }
 .case-artifact h3 { margin: .25rem 0 .75rem; }
-.case-artifact-label { margin: 0; font: 600 .78rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; color: var(--reading-muted); }
+.case-artifact-label { margin: 0; font: 600 .78rem/1.5 var(--font-main); letter-spacing: .04em; color: var(--reading-muted); }
 .case-artifact-scroll { overflow-x: auto; max-width: 100%; }
 .case-artifact-scroll:focus-visible { outline: 3px solid var(--reading-focus); outline-offset: 2px; }
 .case-artifact table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .95rem; overflow-wrap: normal; }
 .case-artifact th, .case-artifact td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--reading-line); }
-.case-artifact thead th { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--reading-muted); }
+.case-artifact thead th { font-size: .8rem; color: var(--reading-muted); }
 .case-artifact tbody th { font-weight: 600; }
-.case-artifact-steps { list-style: none; margin: 1rem 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--signal-art, #ff641c); }
+.case-artifact-steps { list-style: none; margin: 1rem 0; padding: 0 0 0 1.25rem; border-left: 2px solid var(--signal-art); }
 .case-artifact-steps li { display: grid; gap: .15rem; padding: 0 0 1.1rem; }
-.case-artifact-by { font: 600 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--reading-muted); }
+.case-artifact-by { font: 600 .72rem/1.4 var(--font-main); color: var(--reading-muted); }
 .case-artifact-steps li[data-by="me"] .case-artifact-by { color: inherit; font-weight: 800; }
 .case-artifact-note { margin-top: .75rem; font-size: .9rem; color: var(--reading-muted); max-width: 70ch; }
 @media (max-width: 40rem) { .case-artifact table { min-width: 34rem; font-size: .9rem; } }
+
+/* Work collection and case next steps: capability filter, card brief, by-capability index. */
+.reading-card-brief { margin: .75rem 0; display: grid; gap: .5rem; }
+.reading-card-brief div { display: grid; gap: .1rem; }
+.reading-card-brief dt { font-size: .78rem; font-weight: 700; color: var(--reading-muted); }
+.reading-card-brief dd { margin: 0; }
+.reading-card-capabilities { margin: .5rem 0; font-size: .85rem; color: var(--reading-muted); }
+.reading-filter { margin: 1.5rem 0 2rem; }
+.reading-filter-label { margin: 0 0 .5rem; font-weight: 700; }
+.reading-filter-optional { font-weight: 400; color: var(--reading-muted); }
+.reading-filter ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
+.reading-filter button, .reading-filter-reset { min-height: 44px; padding: .4rem .85rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--reading-line); border-radius: 0; cursor: pointer; }
+.reading-filter button[aria-pressed="true"] { background: var(--reading-ink); color: var(--reading-paper); border-color: var(--reading-ink); font-weight: 700; }
+.reading-filter button:focus-visible, .reading-filter-reset:focus-visible { outline: 3px solid var(--reading-focus); outline-offset: 2px; }
+.reading-filter-count { font-variant-numeric: tabular-nums; opacity: .75; }
+.reading-filter-status { margin: .75rem 0 0; color: var(--reading-muted); }
+.reading-by-capability, .reading-next { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--reading-line); }
+.reading-by-capability dl, .reading-next-groups { display: grid; gap: 1.25rem; margin: 1rem 0; }
+.reading-by-capability dt, .reading-next-groups dt { font-weight: 700; }
+.reading-by-capability dd, .reading-next-groups dd { margin: .25rem 0 0; }
+.reading-by-capability dd p { margin: 0 0 .35rem; color: var(--reading-muted); }
+.reading-by-capability ul, .reading-next-groups ul { margin: .25rem 0 .5rem; padding-left: 1.1rem; }
+.reading-next-groups li + li { margin-top: .6rem; }
+/* Under each listed case: its outcome, then its setting, muted so the verb stays the one orange word. */
+.reading-next-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin-top: .3rem; }
+.reading-next-setting { color: var(--reading-muted); font-size: .85rem; }
+.reading-next-actions { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+/* A case's own structure figure inside the headline visual. Scoped and unlayered so the visual's generic stroke rules don't recolor it. */
+.investigation-visual svg.investigation-visual__structure { max-width: 30rem; max-height: 10rem; margin: .75rem auto; }
+.pc-reading .investigation-visual svg.investigation-visual__structure circle.pc-struct-node, .investigation-visual svg.investigation-visual__structure .pc-struct-node { fill: var(--reading-ink); stroke: none; }
+.investigation-visual__structure .pc-legend-ink { fill: none; stroke: var(--reading-ink); stroke-width: .7; }
+.investigation-visual__structure .pc-legend-thread { fill: none; stroke: var(--signal-art); stroke-width: 1.4; }
+.pc-reading .investigation-visual svg.investigation-visual__structure circle.pc-legend-turn, .investigation-visual__structure circle.pc-legend-turn { fill: var(--reading-paper); stroke: var(--signal-art); stroke-width: 1.2; }

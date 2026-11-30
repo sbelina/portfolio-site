@@ -1,8 +1,10 @@
 import { chromium } from '@playwright/test'
+import { palette } from './palette'
 
 /**
  * Optional maintenance command: npx tsx scripts/render-icons.ts
- * TEMPORARY icons from the typographic placeholder mark (same as favicon.svg).
+ * TEMPORARY icons from the typographic placeholder mark (same as favicon.svg), in the palette read from
+ * src/design/tokens.css.
  * Replace when the owner-supplied asterisk artwork is final. Full-bleed and
  * opaque: iOS applies its own corner mask to home-screen icons.
  */
@@ -11,9 +13,9 @@ try {
   for (const [file, size] of [['public/apple-touch-icon.png', 180], ['public/icon-192.png', 192], ['public/icon-512.png', 512]] as const) {
     const page = await browser.newPage({ viewport: { width: size, height: size }, deviceScaleFactor: 1 })
     await page.setContent(`<html><head><style>html,body{margin:0}canvas{display:block}</style></head><body><canvas width="${size}" height="${size}"></canvas></body></html>`)
-    await page.evaluate((size) => {
+    await page.evaluate(([size, paper, signal]) => {
       const ctx = document.querySelector('canvas')!.getContext('2d')!
-      ctx.fillStyle = '#f3efe7'
+      ctx.fillStyle = paper
       ctx.fillRect(0, 0, size, size)
       ctx.font = `${Math.round(size * 1.15)}px Georgia, serif`
       // Centre the glyph's measured ink, which varies by font, in the square.
@@ -25,9 +27,9 @@ try {
       const n = ctx.measureText('*')
       const x = size / 2 - (n.actualBoundingBoxRight - n.actualBoundingBoxLeft) / 2
       const y = size / 2 + (n.actualBoundingBoxAscent - n.actualBoundingBoxDescent) / 2
-      ctx.fillStyle = '#a33a0c'
+      ctx.fillStyle = signal
       ctx.fillText('*', x, y)
-    }, size)
+    }, [size, palette.light.paper, palette.light.signal] as const)
     await page.screenshot({ path: file })
     await page.close()
   }

@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-// Observatory hub (16 November IA decision; docs/codex/NOV-16-DIRECTION-AUDIT.md).
+// Observatory hub.
 const production = 'http://127.0.0.1:4175'
-const members = ['/lab/atlas/', '/lab/atlas/text/', '/lab/atlas/je-ne-sais-qua/', '/lab/edge-case/', '/experiments/reveal-hidden-work/']
+const members = ['/lab/atlas/', '/lab/atlas/text/', '/lab/atlas/inquiries/', '/lab/edge-case/', '/experiments/reveal-hidden-work/']
 
 test('hub lists every experiment with native links, labels and no JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
@@ -38,7 +38,7 @@ test('every observatory page marks its section in the primary menu', async ({ pa
 
 test('game page offers global navigation and a way back to the hub', async ({ page }) => {
   await page.goto(`${production}/lab/edge-case/`)
-  await expect(page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link')).toHaveCount(6)
+  await expect(page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link')).toHaveCount(7)
   await page.getByRole('link', { name: '← Experiments' }).click()
   await expect(page).toHaveURL(`${production}/lab/`)
 })

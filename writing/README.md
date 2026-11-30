@@ -10,7 +10,7 @@ Open a piece below, or use the [complete page review list](../docs/codex/PAGE-RE
 | --- | --- | --- |
 | [A Spotlight on The Bends](review/the-bends.md) | Excerpt + context | Locate full manuscript |
 | [The Calculus of Syntax](review/calculus-of-syntax.md) | Excerpt + context | Locate full manuscript |
-| [Conjunction Conjecture](review/conjunction-conjecture.md) | Excerpt + context | Locate full manuscript |
+| [Conjunction Conjecture](review/conjunction-conjecture.md) | Full manuscript (29 Nov 2026) | Published verbatim at `/writing/conjunction-conjecture/` on merge |
 | [AI: A Tool vs. A Toy](review/tool-vs-toy.md) | Excerpt + context | Locate full manuscript |
 | [The mundane is evidence.](review/mundane-evidence.md) | Excerpt + context | Locate full manuscript |
 | [The Evolution of the Federal Minimum Wage](review/archive-wage.md) | Archive description | Locate full manuscript |

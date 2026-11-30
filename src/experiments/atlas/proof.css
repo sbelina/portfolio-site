@@ -1,4 +1,4 @@
-.atlas-proof { max-width:78rem; margin:auto; padding:clamp(1rem,4vw,3rem); font:1.05rem/1.65 system-ui,sans-serif; overflow-wrap:anywhere; }
+.atlas-proof { max-width:78rem; margin:auto; padding:clamp(1rem,4vw,3rem); font:1.05rem/1.65 var(--font-main); overflow-wrap:anywhere; }
 .atlas-proof * { box-sizing:border-box; }
 .atlas-proof a { color:inherit; text-underline-offset:.2em; overflow-wrap:anywhere; }
 .atlas-proof :is(a,summary,input):focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
@@ -17,7 +17,7 @@
 .atlas-warning,.atlas-limit { border-left:3px solid var(--unresolved); padding:.8rem 1rem; background:var(--panel); }
 .atlas-intro { padding:1rem 0; }
 .atlas-lead { font-size:1.3rem; }
-.atlas-kicker { color:var(--signal); font:.8rem/1.5 monospace; text-transform:uppercase; letter-spacing:.07em; }
+.atlas-kicker { color:var(--signal); font:.8rem/1.5 var(--font-main);font-variant-numeric:tabular-nums; }
 .atlas-proof main > section { margin:3rem 0; padding-top:1rem; border-top:1px solid var(--line); }
 .atlas-weights { display:flex; flex-wrap:wrap; gap:.5rem 2rem; }
 .atlas-map-controls > label { display:inline-block; padding:.7rem .4rem; cursor:pointer; max-width:calc(100% - 2rem); vertical-align:middle; }
@@ -48,3 +48,5 @@
 @media(prefers-reduced-motion:reduce) { .atlas-proof * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
 @media print { .atlas-map-controls > input,.atlas-map-controls > label { display:none; } details > * { display:block; } }
 @media(forced-colors:active) { .atlas-figure svg g circle { fill:Canvas; stroke:CanvasText; } .atlas-edge { stroke:CanvasText; color:CanvasText; } .atlas-figure svg text { fill:CanvasText; } }
+/* Digests read in the site face, with even-width figures, instead of the browser's monospace. */
+.atlas-proof code { font: inherit; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

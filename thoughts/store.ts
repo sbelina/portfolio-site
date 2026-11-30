@@ -205,6 +205,12 @@ export async function deleteThought(db: Database, id: string): Promise<string[]>
   return results.map(row => row.key)
 }
 
+/** The owner's most-used tags, offered to the tagging model so it reuses them. */
+export async function knownTags(db: Database, limit = 60): Promise<string[]> {
+  const { results } = await db.prepare('SELECT g.tag AS tag, COUNT(*) AS count FROM thought_tags g JOIN thoughts t ON t.id = g.thought_id WHERE t.deleted_at IS NULL GROUP BY g.tag ORDER BY count DESC, g.tag LIMIT ?').bind(limit).all<{ tag: string; count: number }>()
+  return results.map(row => row.tag)
+}
+
 export async function unsorted(db: Database, limit = 20) {
   const { results } = await db.prepare('SELECT id, body FROM thoughts WHERE sorted = 0 AND deleted_at IS NULL ORDER BY created_at LIMIT ?').bind(limit).all<{ id: string; body: string }>()
   return results

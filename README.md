@@ -17,7 +17,7 @@ Sami Belina's applied human systems research and strategy portfolio and field jo
 | `/patterns/` | Connections: **Related. Not equivalent.**, as conceptual distinctions. |
 | `/lab/` | Observatory\*: a hub for the experiments below. Their contents are invented or illustrative; `noindex`. |
 | `/lab/atlas/`, `/lab/atlas/text/` | Atlas of Inquiry\*: a semantic layout of six invented investigations, with a complete text account. |
-| `/lab/atlas/je-ne-sais-qua/` | Je ne sais qu’a: an editorial space with invented fragments. |
+| `/lab/atlas/inquiries/` | Inquiries: an editorial space with invented fragments, described by the owner’s phrase *Je ne sais qu’a*. The former address `/lab/atlas/je-ne-sais-qua/` redirects here (301). |
 | `/lab/edge-case/` | Edge Case\*: an original prototype puzzle game ([record](docs/codex/EDGE-CASE-PROTOTYPE.md), [mechanics spec](tests/EDGE-CASE-MECHANICS.md)). |
 | `/experiments/reveal-hidden-work/` | Illustrative hidden-work experiment. |
 | `/system/` | Design-system specimen (`noindex`). |

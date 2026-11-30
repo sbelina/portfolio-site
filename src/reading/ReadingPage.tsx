@@ -1,6 +1,6 @@
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
-import { InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
+import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
 import { CaseStatus } from './CaseStatus'
 import { practiceAreas, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
@@ -12,7 +12,8 @@ import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Stressed } from '../content/emphasis'
-import { caseLabel } from '../content/primary-evidence'
+import { caseLabel, caseVerbs } from '../content/primary-evidence'
+import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
 
@@ -23,7 +24,11 @@ const relationWords = {
   contradicts: 'contradicts', depends_on: 'depends on', emerged_from: 'emerged from', shares_pattern: 'shares a pattern with', paired_with: 'is paired with',
 } as const
 
-/** Month and year only (owner direction, 24 November): no day dates in public. */
+/** A capability label inside a sentence: first letter lowercased, acronyms such as AI kept. */
+const inSentence = (label: string) => label.charAt(0).toLowerCase() + label.slice(1)
+
+/** Month and year only: no day dates in public. */
+
 function dateLabel(value: string | null) {
   return value ? new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(value)) : 'Not recorded'
 }
@@ -127,7 +132,7 @@ function Connections({ entry, projection }: { entry: PublicEntry; projection: Re
                 const evidence = projection.evidence.find(item => item.id === id)
                 return evidence ? <EvidenceDisclosure evidence={evidence} key={id}/> : null
               })}
-              <a className="reading-related-link" href={publicPath(other.path)}>{plainText(other.title)} <span aria-hidden="true">→</span></a>
+              <a className="reading-related-link" href={publicPath(other.path)}>{plainText(other.title)}</a>
             </li>
           )
         })}
@@ -142,6 +147,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const inquiry = entry.inquirySpace
   const showContribution = !poetry && !fragment
   const extraEvidence = page.projection.evidence.filter(evidence => entry.evidenceIds.includes(evidence.id) && !entry.blocks.some(block => block.type === 'evidence' && block.evidenceId === evidence.id))
+  // Case pages carry their evidence in How I know; the generic provenance list added nothing there (owner, 30 November).
+  const showExtraEvidence = !poetry && !entry.investigation && extraEvidence.length > 0
   return (
     <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`}>
       <nav className="reading-breadcrumbs" aria-label="Breadcrumb">
@@ -155,7 +162,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></h1>
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
-        {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} /> : null}
+        {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null}
         <dl className="reading-metadata">
           <div><dt>{page.fixture ? 'Fixture revision date' : page.illustrative ? 'Illustration revision date' : page.candidate ? 'Candidate drafted' : 'Created'}</dt><dd><time dateTime={entry.createdAt ?? undefined}>{dateLabel(entry.createdAt)}</time></dd></div>
           {entry.updatedAt !== entry.createdAt ? <div><dt>Updated</dt><dd><time dateTime={entry.updatedAt ?? undefined}>{dateLabel(entry.updatedAt)}</time></dd></div> : null}
@@ -168,23 +175,25 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           <p><Stressed text={entry.contribution!}/></p>
         </section> : null}
       </header>
+      {/* The short read comes first: a reader gets the result, the problem, my part and the evidence before the contents list. */}
+      {entry.investigation?.brief ? <CaseGlance brief={entry.investigation.brief} sources={page.projection.evidence}/> : null}
       {!fragment || entry.blocks.length > 1 ? <nav className="reading-contents" aria-label="On this page">
         <h2>In this reading</h2>
         <ol>
           {showContribution ? <li><a href="#contribution">Contribution and scope</a></li> : null}
           {entry.investigation ? narrativeContents(entry.investigation).map(item => <li key={item.id}><a href={`#${item.id}`}>{item.title}</a></li>) : null}
           {entry.blocks.map((block, index) => <li key={block.id}><a href={`#${blockAnchor(block, entry)}`}>{blockLabel(block, index, page.projection)}</a></li>)}
-          {!poetry && extraEvidence.length ? <li><a href="#evidence">Evidence and provenance</a></li> : null}
+          {showExtraEvidence ? <li><a href="#evidence">Evidence and provenance</a></li> : null}
           {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections">Explained connections</a></li> : null}
         </ol>
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
-      {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span> <span aria-hidden="true">→</span></a></p> : null}
+      {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
       {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
-        <p><a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span aria-hidden="true">→</span></a> <span className="reading-deep-dive-note">Password required.</span></p>
+        <p><a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive</a> <span className="reading-deep-dive-note">Password required.</span></p>
         <p><a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent(`Deep dive access: ${plainText(entry.title)}`)}`}>Request access by email</a></p>
       </section> : null}
       <div className="reading-body">
@@ -193,20 +202,102 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       {inquiry && [inquiry.origin, inquiry.observation, inquiry.possibleExplanations, inquiry.competingInterpretations, inquiry.unresolvedQuestion].some(value => value?.trim()) ? <details className="reading-inquiry-context"><summary>Read the surrounding thought</summary><dl>{([
         ['Origin', inquiry.origin], ['What caught attention', inquiry.observation], ['Possible explanations', inquiry.possibleExplanations], ['Other interpretations', inquiry.competingInterpretations], ['What remains open', inquiry.unresolvedQuestion],
       ] as const).filter(([, value]) => value?.trim()).map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></details> : null}
-      {!poetry && extraEvidence.length ? <section id="evidence" className="reading-extra-evidence"><h2>Evidence and provenance</h2>{extraEvidence.map(evidence => <EvidenceDisclosure evidence={evidence} key={evidence.id} />)}</section> : null}
+      {showExtraEvidence ? <section id="evidence" className="reading-extra-evidence"><h2>Evidence and provenance</h2>{extraEvidence.map(evidence => <EvidenceDisclosure evidence={evidence} key={evidence.id} />)}</section> : null}
       <Connections entry={entry} projection={page.projection} />
+      {page.related && entry.slug ? <NextActions slug={entry.slug} related={page.related}/> : null}
       <p className="reading-back">{inquiry && page.inquirySpacePath ? <a href={publicPath(page.inquirySpacePath)}>← Return to {inquirySpaceTitle}</a> : <a href={publicPath("/investigations/")}>← All case studies</a>}</p>
     </article>
   )
 }
 
+/** A case title with its first verb as the one orange accent, in place of the title's own accent word. */
+function VerbFirst({ title, verb }: { title: string; verb?: string }) {
+  const text = plainText(title)
+  const at = verb ? text.indexOf(verb) : -1
+  if (at < 0) return <Stressed text={title} heading/>
+  return <>{text.slice(0, at)}<em className="pc-accent">{verb}</em>{text.slice(at + verb!.length)}</>
+}
+
+/**
+ * After a case: more work showing the same capabilities, each with what became of it, the method,
+ * and a way to discuss a similar question. Grouped by shared capability, which is a classification,
+ * not a claim that the cases influenced each other.
+ */
+function NextActions({ slug, related }: { slug: string; related: NonNullable<ReadingPageData['related']> }) {
+  const mine = caseCapabilities[slug] ?? []
+  const groups = mine.map(id => ({ id, label: capabilityLabel(id)!, cases: related.filter(item => caseCapabilities[item.slug]?.includes(id)) })).filter(group => group.cases.length)
+  return <section className="reading-next" aria-labelledby="reading-next-title">
+    <h2 id="reading-next-title">Where to go next</h2>
+    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {inSentence(group.label)} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {inSentence(group.label)} work</a></dd></div>)}</dl> : null}
+    <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
+  </section>
+}
+
+/** One case card, in the directive's order: setting, title, problem, my part, what changed, capabilities. */
+function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entries'][number]; fixture: boolean; candidate: boolean }) {
+  const brief = entry.brief
+  const caps = fixture ? [] : capabilitiesOf(entry.slug)
+  return <li data-capabilities={caps.map(cap => cap.id).join(' ')}>
+    {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
+    <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
+    <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h2>
+    {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/></p> : null}
+    {brief ? <dl className="reading-card-brief">
+      <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
+      <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
+      <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
+    </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
+    {caps.length ? <p className="reading-card-capabilities"><span className="reading-card-label">Shows:</span> {caps.map(cap => cap.label).join(' · ')}</p> : null}
+    <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title)}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title)}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
+  </li>
+}
+
+/**
+ * Optional capability filter: every case shows by default and without
+ * JavaScript; the filter appears once the page is interactive, keeps its state in the address
+ * (?capability=…), announces the result count, and always offers All work.
+ */
+function useCapabilityFilter(available: readonly string[]) {
+  const [enhanced, setEnhanced] = React.useState(false)
+  const [active, setActive] = React.useState<string | null>(null)
+  React.useEffect(() => {
+    setEnhanced(true)
+    const read = () => { const value = new URLSearchParams(location.search).get('capability'); setActive(value && available.includes(value) ? value : null) }
+    read(); addEventListener('popstate', read)
+    return () => removeEventListener('popstate', read)
+  }, [available.join(' ')])
+  const choose = (value: string | null) => {
+    setActive(value)
+    const url = new URL(location.href)
+    if (value) url.searchParams.set('capability', value); else url.searchParams.delete('capability')
+    history.pushState(null, '', url)
+  }
+  return { enhanced, active, choose }
+}
+
 function Collection({ projection, fixture, candidate = false }: { projection: ReadingContext; fixture: boolean; candidate?: boolean }) {
   const investigations = projection.entries.filter(entry => entry.kind === 'investigation')
   const patterns = projection.entries.filter(entry => entry.kind === 'pattern')
+  const groups = fixture ? [] : demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const filter = useCapabilityFilter(groups.map(group => group.id))
+  const shown = filter.active ? investigations.filter(entry => entry.slug && caseCapabilities[entry.slug]?.includes(filter.active as never)) : investigations
+  const activeLabel = filter.active ? capabilityLabel(filter.active) : undefined
   return (
     <>
-      <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : practiceAreas.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.</p></header>
-      {investigations.length ? <ul className="reading-cards">{investigations.map(entry => <li key={entry.id}>{entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)}/> : null}<p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p><h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h2>{entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/></p> : null}{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p><p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Public version: ${plainText(entry.title)}`}>Public version <span aria-hidden="true">→</span></a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title)}`}>Deep dive <span className="reading-deep-dive-note">(password)</span> <span aria-hidden="true">→</span></a></> : null}</p></li>)}</ul> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice →</a></p></div>}
+      <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : practiceAreas.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
+      {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
+        <p id="reading-filter-label" className="reading-filter-label">Show work by capability <span className="reading-filter-optional">(optional)</span></p>
+        <ul>
+          <li><button type="button" aria-pressed={!filter.active} onClick={() => filter.choose(null)}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
+          {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={() => filter.choose(group.id)}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
+        </ul>
+        <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
+      </div> : null}
+      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that capability.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
+      {groups.length ? <section className="reading-by-capability" aria-labelledby="reading-by-capability-title">
+        <h2 id="reading-by-capability-title">The work, by capability</h2>
+        <dl>{groups.map(group => <div key={group.id}><dt>{group.label}</dt><dd><p>{group.text}</p><ul>{group.slugs.map(slug => { const entry = investigations.find(item => item.slug === slug)!; return <li key={slug}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a> <span className="reading-kicker">{caseLabel(slug)}</span></li> })}</ul></dd></div>)}</dl>
+      </section> : null}
       {patterns.length ? <section className="reading-patterns" aria-labelledby="reading-patterns-title"><p className="reading-kicker">Connected interpretation</p><h2 id="reading-patterns-title">Patterns to investigate</h2><ul>{patterns.map(entry => <li key={entry.id}><a href={publicPath(entry.path)}>{entry.title}</a><p>{entry.summary}</p></li>)}</ul></section> : null}
     </>
   )

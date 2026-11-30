@@ -6,7 +6,7 @@ import { FigureLegend } from './CaseFigures'
 import { count } from '../analytics'
 
 /**
- * The career thread (owner direction, 24 November 2026), in the deck's drawing vocabulary: one orange
+ * The career thread, in the deck's drawing vocabulary: one orange
  * thread through the eras, proof as ink points along it, and the next step as an open ring. Choosing an
  * era draws the thread up to it and shows the turn, what I owned and the proof already on the site.
  * Without JavaScript every era is listed in full, and the drawing is at rest.
@@ -43,7 +43,7 @@ function EraBody({ era }: { era: Era }) {
     <p className="pc-career-setting">{era.setting}{era.pending ? <span className="pc-career-pending"> · context being written</span> : null}</p>
     <p className="pc-career-turn">{era.turn}</p>
     <p className="pc-career-label">What I owned</p>
-    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.text}>{part.text}{part.proof ? <> <a href={publicPath(part.proof.href)}><span className="pc-sr-only">Proof: </span>{part.proof.label} <span aria-hidden="true">→</span></a></> : null}</li>)}</ul>
+    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.text}>{part.text}{part.proof ? <> <a href={publicPath(part.proof.href)}><span className="pc-sr-only">Proof: </span>{part.proof.label}</a></> : null}</li>)}</ul>
   </>
 }
 
@@ -52,7 +52,7 @@ function NextBody() {
     <p className="pc-career-turn">{careerNext.turn}</p>
     <p>{careerNext.text}</p>
     <p className="pc-career-ask"><strong>{careerNext.ask}</strong></p>
-    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation <span aria-hidden="true">→</span></a> <a href={resumeRequest} data-count="resume-request">Request the full résumé</a></p>
+    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={resumeRequest} data-count="resume-request">Request the full résumé</a></p>
   </>
 }
 
@@ -79,6 +79,6 @@ export function CareerThread() {
       {careerEras.map(era => <li key={era.id}><p className="pc-kicker">{era.years}</p><h3>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h3><EraBody era={era}/></li>)}
       <li><p className="pc-kicker">Next</p><h3>{careerNext.title} <span className="pc-career-sub">{careerNext.subtitle}</span></h3><NextBody/></li>
     </ol>}
-    <p className="pc-career-alongside"><span className="pc-career-label">Alongside:</span> {alongside.text}. <a href={publicPath(alongside.proof.href)}>{alongside.proof.label} <span aria-hidden="true">→</span></a></p>
+    <p className="pc-career-alongside"><span className="pc-career-label">Alongside:</span> {alongside.text}. <a href={publicPath(alongside.proof.href)}>{alongside.proof.label}</a></p>
   </section>
 }

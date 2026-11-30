@@ -49,7 +49,7 @@ test('candidate wording uses only rounded estimates, withholds rework figures an
   expect(text).not.toContain('IAA')
   expect(text).toContain('neither is shown and they are never compared')
   const figures = claimsCandidate.investigation!.figures ?? []
-  // The guide's views are counted by the platform (owner confirmed, November 2026): exact, labelled as platform-reported.
+  // The guide's views are counted by the platform: exact, labelled as platform-reported.
   expect(figures.map(figure => `${figure.value} ${figure.unit}`)).toEqual(['835 views by 113 people since it was posted', '2+ years in use across four offices'])
   for (const figure of figures) expect(figure.value).not.toMatch(/\d{4,}|\d[.,]\d/)
   expect(figures.map(figure => figure.basis)).toEqual(['platform_reported', 'owner_estimate'])
@@ -85,17 +85,20 @@ test('figures cannot be published without selected evidence, even in an otherwis
 test('a case reads result first: at a glance, the four questions, what I would do differently, then How I know', async () => {
   const { renderToStaticMarkup } = await import('react-dom/server')
   const React = await import('react')
-  const { InvestigationNarrative, narrativeContents } = await import('../src/reading/InvestigationNarrative')
+  const { CaseGlance, InvestigationNarrative, narrativeContents } = await import('../src/reading/InvestigationNarrative')
   const narrative = claimsCandidate.investigation!
   const html = renderToStaticMarkup(React.createElement(InvestigationNarrative, { narrative, evidence: [] }))
   const headings = [...html.matchAll(/<h2[^>]*>(.*?)<\/h2>/g)].map(match => match[1].replace(/<[^>]+>/g, ''))
-  const order = ['The short read', 'Figures', 'What was the problem', 'How I knew', 'What I did', 'What changed', 'What I’d do differently', 'How I know']
+  const order = ['Figures', 'What was the problem', 'How I knew', 'What I did', 'What changed', 'What I’d do differently', 'How I know']
   expect(headings.filter(heading => order.includes(heading))).toEqual(order)
-  // The short read opens with the result, not the method or the caveats: 01 What changed.
-  expect(html.match(/class="pc-short-read-list"><li><h3>(.*?)<\/h3>/)![1].replace(/<[^>]+>/g, '').trim()).toBe('01 What changed')
+  // The short read is the page's first section, before the contents list (owner review, 29 November), and opens
+  // with the result, not the method or the caveats: 01 What changed.
+  const glance = renderToStaticMarkup(React.createElement(CaseGlance, { brief: narrative.brief! }))
+  expect(glance).toContain('The short read')
+  expect(glance.match(/class="pc-short-read-list"><li><h3>(.*?)<\/h3>/)![1].replace(/<[^>]+>/g, '').trim()).toBe('01 What changed')
   // Caveats sit inside How I know, after What changed.
   for (const caveat of ['What I didn’t own', 'How this was measured', 'Limitations']) expect(html.indexOf(`<h3>${caveat}</h3>`)).toBeGreaterThan(html.indexOf('>What changed</h2>'))
-  expect(narrativeContents(narrative).map(item => item.title)).toEqual(['The short read', 'Service blueprint: before and after', 'What was the problem', 'How I knew', 'What I did', 'What changed', 'What I’d do differently', 'How I know'])
+  expect(narrativeContents(narrative).map(item => item.title)).toEqual(['Service blueprint: before and after', 'What was the problem', 'How I knew', 'What I did', 'What changed', 'What I’d do differently', 'How I know'])
   expect(narrative.differently).toMatch(/^I would /)
 })
 
@@ -139,7 +142,7 @@ test('status tags and headline figures refuse date call-outs, and the strip show
   const dated = structuredClone(narrative)
   dated.figures![0] = { ...dated.figures![0], label: 'Views by November 2026' }
   expect(investigationSchema.safeParse(dated).success).toBe(false)
-  // Renders: nothing without approved headlines; otherwise each figure links to its case, with no hedge label (owner, 23 November).
+  // Renders: nothing without approved headlines; otherwise each figure links to its case, with no hedge label.
   const { renderToStaticMarkup } = await import('react-dom/server')
   const React = await import('react')
   const { ResultsStrip } = await import('../src/design/ResultsStrip')
@@ -147,7 +150,9 @@ test('status tags and headline figures refuse date call-outs, and the strip show
   const headlines = narrative.figures!.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier }))
   const html = renderToStaticMarkup(React.createElement(ResultsStrip, { investigations: [{ id: claimsCandidate.id, path: '/investigations/claims-operations/', title: claimsCandidate.title, summary: claimsCandidate.summary, headlines }] }))
   expect(html).toContain('What changed')
-  for (const figure of headlines) expect(html).toContain(figure.value)
+  // One figure per case on the homepage, so the strip does not repeat the case's own figures (owner review, 29 November).
+  expect(html).toContain(headlines[0].value)
+  for (const figure of headlines.slice(1)) expect(html).not.toContain(figure.value)
   expect(html).not.toContain('my estimate')
   expect(html).toContain('href="/investigations/claims-operations/"')
   // Production shows the strip only for approved headline figures, each linked to its case.
@@ -157,7 +162,7 @@ test('status tags and headline figures refuse date call-outs, and the strip show
   for (const value of [...strip.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1].replaceAll('&gt;', '>'))) expect(approved).toContain(value)
 })
 
-test('owner correction, 24 November: collective guide credit and the real onboarding chronology', async () => {
+test('claims credits the guide collectively and gives the real onboarding chronology', async () => {
   const projection = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
   const claims = projection.entries.find((entry: { slug: string }) => entry.slug === 'claims-operations')
   const text = JSON.stringify(claims)
@@ -168,7 +173,7 @@ test('owner correction, 24 November: collective guide credit and the real onboar
   expect(text).toContain('Supervisors continue to share the guide across all four offices')
 })
 
-test('owner correction, 24 November: the grant was publicly awarded to United Women of Color; co-signing was an offer', async () => {
+test('civic: the grant was publicly awarded to United Women of Color; co-signing was an offer', async () => {
   const projection = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
   const civic = JSON.stringify(projection.entries.find((entry: { slug: string }) => entry.slug === 'civic-service'))
   expect(civic).not.toMatch(/co-signed|Grant co-signed and awarded/)

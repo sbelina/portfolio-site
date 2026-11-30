@@ -1,5 +1,5 @@
 /*
- * System layer (owner decision, 23 November 2026: no Tailwind; adopt its good habits in plain CSS).
+ * System layer.
  *
  * New code lives in cascade layers. Existing component CSS stays unlayered, and unlayered rules beat
  * layered ones, so nothing here can override a component that already renders. Migrate a component
@@ -36,13 +36,13 @@
     --signal-11: color-mix(in oklch, var(--signal) 70%, var(--ink));
     --signal-12: color-mix(in oklch, var(--signal) 45%, var(--ink));
     --signal-veil: oklch(from var(--signal) l c h / .5);
-    /* Layered shadows from one warm hue (after Josh Comeau and Maxime Heckel). */
-    --shadow-color: 32deg 18% 35%;
+    /* Layered shadows from one cool graphite hue, matching the palette (after Josh Comeau and Maxime Heckel). */
+    --shadow-color: 200deg 10% 30%;
     --elevation-1: 0 .5px .5px hsl(var(--shadow-color) / .18), 0 1px 1px hsl(var(--shadow-color) / .14);
     --elevation-2: 0 1px 1px hsl(var(--shadow-color) / .11), 0 2px 2px hsl(var(--shadow-color) / .11), 0 4px 4px hsl(var(--shadow-color) / .11), 0 8px 8px hsl(var(--shadow-color) / .11);
     --ease-out: cubic-bezier(.215, .61, .355, 1);
   }
-  .pc-site[data-surface="observatory"], .pc-interlude[data-surface="observatory"], .pc-night[data-surface="observatory"], .deep-dive-beneath[data-surface="observatory"] { --shadow-color: 160deg 20% 2%; }
+  .pc-site[data-surface="observatory"], .pc-interlude[data-surface="observatory"], .pc-night[data-surface="observatory"], .deep-dive-beneath[data-surface="observatory"] { --shadow-color: 200deg 15% 2%; }
 }
 
 @layer pc-utilities {
