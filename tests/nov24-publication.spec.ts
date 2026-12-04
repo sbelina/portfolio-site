@@ -33,7 +33,12 @@ test('nothing the evidence registry withholds is published', async () => {
   // Unverified or superseded figures.
   for (const withheld of ['88%', '20.64', '40%', 'turnout increased', '20,000 residents', '8% of']) expect(all).not.toContain(withheld)
   // Generalized by exact assignment figures and internal names.
-  for (const exact of ['240', '10,000', '73 partner', '3%', '100+', 'SEED', 'Quip', 'Apple']) expect(all).not.toContain(exact)
+  for (const exact of ['240', '3%', '100+', 'SEED', 'Quip', 'Apple']) expect(all).not.toContain(exact)
+  // Program size: cleared by the owner on 4 December 2026, shown once, on its own case, as scope.
+  const publishing = text(await page('knowledge-publishing'))
+  expect(publishing).toContain('sellers across 73 partner organizations')
+  expect(publishing).toContain('reach, use, and learning were not measured')
+  expect(all.split('10,000').length - 1).toBe(1)
   // The typing model is the corrected one (characters ÷ 5).
   expect(all).toContain('4.13')
   expect(all).toContain('445,786')

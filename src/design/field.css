@@ -451,4 +451,8 @@
   .pc-essay-byline { color: var(--muted); margin-bottom: var(--space-6); }
   .pc-essay-byline strong { color: var(--ink); }
   .pc-essay-back { margin-top: var(--space-7); }
+  /* The practice's premise (owner, 4 December 2026): a principle, so it is set in Montserrat's italic (deck §2), above the practice's name. */
+  .pc-premise { margin: 0 0 var(--space-4); max-width: 32ch; font: italic 500 var(--step-1)/1.3 var(--font-second); color: var(--ink); }
+  /* Wider screens give the premise room; on a phone it stays clearly smaller than the practice's name. */
+  @media (min-width: 48rem) { .pc-premise { font-size: var(--step-2); } }
 }

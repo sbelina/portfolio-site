@@ -25,7 +25,6 @@ const relationWords = {
 } as const
 
 /** A capability label inside a sentence: first letter lowercased, acronyms such as AI kept. */
-const inSentence = (label: string) => label.charAt(0).toLowerCase() + label.slice(1)
 
 /** Month and year only: no day dates in public. */
 
@@ -227,7 +226,7 @@ function NextActions({ slug, related }: { slug: string; related: NonNullable<Rea
   const groups = mine.map(id => ({ id, label: capabilityLabel(id)!, cases: related.filter(item => caseCapabilities[item.slug]?.includes(id)) })).filter(group => group.cases.length)
   return <section className="reading-next" aria-labelledby="reading-next-title">
     <h2 id="reading-next-title">Where to go next</h2>
-    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {inSentence(group.label)} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {inSentence(group.label)} work</a></dd></div>)}</dl> : null}
+    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label} work</a></dd></div>)}</dl> : null}
     <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }

@@ -5,7 +5,8 @@ import { publicPath } from '../public-path'
 import { LensInterlude } from './LensInterlude'
 import { AnnotatedPlate, StrandLine } from './Interactions'
 import { archiveItems, writings } from '../content/writing'
-import { contactDelivery, contactReasons, ctaOffer, positioning, practiceAreas, professionalIdentity, recruiterContact, tagline, withheld } from '../content/recruiter'
+import { aboutHeadline, contactDelivery, contactReasons, ctaOffer, instrumentLine, positioning, practiceAreas, professionalIdentity, recruiterContact, tagline, withheld } from '../content/recruiter'
+import { ActionVerb, Emphasized } from './Emphasis'
 import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
 import { CareerThread } from './CareerThread'
@@ -62,7 +63,9 @@ const caseAnatomy = [
 
 function Practice() {
   return <>
-    <p className="pc-kicker">The practice</p><h1>Test. Show. Enable.</h1>
+    <p className="pc-kicker">The practice</p>
+    <p className="pc-premise">{`${instrumentLine}.`}</p>
+    <h1>Test. Show. Enable.</h1>
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
     <PracticeInMotion example={{ label: 'Insurance operations', href: publicPath('/investigations/claims-operations/'), left: 'Delivered', right: 'Verified', test: 'Paperwork could be marked delivered, and payment released, before anyone confirmed it was sufficient.', show: 'A delivery status records a handoff. Verification checks that the paperwork is sufficient.', enable: 'Payment now waits for verification, so problems are found before a claim looks finished. The guides and training have been used statewide, across all four offices, for 2+ years, and every quarter’s new hires learn from them.' }}/>
     <section className="pc-section"><h2>Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
@@ -71,18 +74,18 @@ function Practice() {
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Each move leaves something a team can use.</h2>
       <dl className="pc-inquiry-list">{practiceOutputs.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.output} <a href={publicPath(item.href)}>{item.example}</a></dd></div>)}</dl>
     </section>
-    <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
+    <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the work that shows it.</h2>
       <p>Methods I have used in published case studies. A link shows one instance of the method in use.</p>
       {methodFamilies.map(family => <section key={family.family} aria-labelledby={`methods-${family.family.split(' ')[0].toLowerCase()}`}><h3 id={`methods-${family.family.split(' ')[0].toLowerCase()}`}>{family.family}</h3>
         <dl className="pc-method-inventory">{family.methods.map(item => <div key={item.method}><dt>{item.method}</dt><dd>{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</dd></div>)}</dl>
       </section>)}
     </section>
-    <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
+    <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep returning to.</h2>
       <p>Open research interests, still being tested. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
       <ol className="pc-agenda-list">{researchAgenda.map(item => <li key={item.theme}><h3>{item.theme}</h3><p className="pc-question">{item.question}</p><p className="pc-agenda-links">{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</p></li>)}</ol>
       <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent.</a></p>
     </section>
-    <section className="pc-section" aria-labelledby="case-anatomy-title"><p className="pc-kicker">How a case is read</p><h2 id="case-anatomy-title">Every case, the same <em className="pc-accent">order</em>.</h2>
+    <section className="pc-section" aria-labelledby="case-anatomy-title"><p className="pc-kicker">How a case is read</p><h2 id="case-anatomy-title">Every case, the same order.</h2>
       <p>Each case study answers the same questions in the same order, so a reader can compare cases and find the limits quickly.</p>
       <AnnotatedPlate title="The parts of a case study page" caption="FIG · Artifact · the structure of every public case; schematic" parts={caseAnatomy}/>
     </section>
@@ -278,7 +281,7 @@ function About() {
   const { portrait } = recruiterContact
   return <>
     <p className="pc-kicker">About · Sami Belina · {professionalIdentity}</p>
-    <h1>I investigate why outcomes and their <em className="pc-accent">explanations</em> part ways.</h1>
+    <h1><Emphasized parts={aboutHeadline}/></h1>
     <div className="pc-about-intro">
       {portrait ? <figure className="pc-portrait"><img src={publicPath(portrait.src)} alt={portrait.alt} width={portrait.width} height={portrait.height}/></figure> : null}
       <div>
@@ -289,7 +292,7 @@ function About() {
       </div>
     </div>
     <section className="pc-section pc-positioning" aria-labelledby="about-approach-title">
-      <h2 id="about-approach-title">Where my work <em className="pc-accent">begins</em></h2>
+      <h2 id="about-approach-title">Where my work begins</h2>
       <p className="pc-positioning-philosophy">{researchPhilosophy}</p>
       <dl className="pc-positioning-list">{positioningPoints.map(point => <div key={point.term}><dt>{point.term}</dt><dd>{point.detail}</dd></div>)}</dl>
       <p className="pc-positioning-differentiator">{differentiator.lead} <strong>{differentiator.turn}</strong></p>
@@ -336,7 +339,7 @@ function About() {
 /** Field Notes: the writing preserved from the previous edition, now in the current one. Full texts are not published yet. */
 function Writing() {
   return <>
-    <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
+    <p className="pc-kicker">Field Notes</p><h1>Questions <em className="pc-accent">still</em> being worked out.</h1>
     <p className="pc-lead">Essays, notes, and earlier work: the thinking behind the case studies, kept separate from them.</p>
     <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The others are descriptions and excerpts; their full texts will be published here once they are recovered from their originals, and nothing is reconstructed from summaries.</p>
     <LensInterlude/>
@@ -354,10 +357,10 @@ function WorkWithMe() {
   const caseLink = (slug: string) => <a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a>
   return <>
     <p className="pc-kicker">{engagementIntro.kicker}</p>
-    <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
+    <h1><Emphasized parts={engagementIntro.headline}/></h1>
     <p className="pc-lead">{engagementIntro.text}</p>
     <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=employment')}>Discuss a role on your team</a> <a className="pc-text-link" href={publicPath('/contact/?reason=organization')}>Discuss an independent engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a></p>
-    <section className="pc-section" aria-labelledby="work-together-title"><h2 id="work-together-title">{accomplishTogether.title}</h2>
+    <section className="pc-section" aria-labelledby="work-together-title"><h2 id="work-together-title"><ActionVerb text={accomplishTogether.title} verb={accomplishTogether.verb}/></h2>
       <p>{accomplishTogether.intro}</p>
       <ol className="pc-stages">{accomplishTogether.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
     </section>
@@ -405,7 +408,7 @@ function WorkWithMe() {
       <dl className="pc-positioning-list">{practiceDimensions.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text} {item.form}</dd></div>)}</dl>
       <p>{engagementClose.aim}</p>
     </section>
-    <section className="pc-section" aria-labelledby="work-close-title"><h2 id="work-close-title">{engagementClose.title}</h2>
+    <section className="pc-section" aria-labelledby="work-close-title"><h2 id="work-close-title"><ActionVerb text={engagementClose.title} verb={engagementClose.verb}/></h2>
       <p>{engagementClose.text}</p>
       <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Start a conversation</a> <a className="pc-text-link" href={publicPath('/contact/?reason=teaching')}>Teaching or speaking</a> <a className="pc-text-link" href={publicPath('/contact/?reason=research')}>Research collaboration</a></p>
     </section>
@@ -416,7 +419,7 @@ function WorkWithMe() {
 function TechnicalCase() {
   return <article className="pc-technical" aria-labelledby="technical-title">
     <p className="pc-kicker">Technical case · {technicalCase.capability}</p>
-    <h1 id="technical-title">Building technology that expands human <em className="pc-accent">inquiry</em>.</h1>
+    <h1 id="technical-title"><Emphasized parts={technicalCase.titleParts}/></h1>
     <p className="pc-lead">{technicalCase.headline}</p>
     <p className="pc-selected-distinction"><strong>{technicalCase.distinction.left}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{technicalCase.distinction.right}</strong></p>
     <p><span className="pc-selected-label">My part:</span> {technicalCase.part}</p>

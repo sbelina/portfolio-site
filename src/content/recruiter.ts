@@ -45,6 +45,16 @@ export const ctaOffer = [
   { title: 'A change people can carry', text: 'guides, training, and decisions your team owns after I leave.' },
 ] as const
 export const homeHeadlineText = homeHeadline.map(part => part.text).join('')
+/**
+ * The About headline (owner, 4 December 2026): how the author describes the inquiry behind the work. Same
+ * grammar as the homepage: the action in bold, the turn in orange, the subject in italics.
+ */
+export const aboutHeadline = [
+  { text: 'I ' }, { text: 'investigate', kind: 'bold' }, { text: ' what else is ' }, { text: 'possible', kind: 'turn' },
+  { text: ' through understanding ' }, { text: 'what already exists', kind: 'italic' }, { text: '.' },
+] as const satisfies readonly { text: string; kind?: 'bold' | 'italic' | 'turn' }[]
+/** The premise of the practice (owner, 4 December 2026). It opens Practice and names the Atlas in the technical case. */
+export const instrumentLine = 'Understanding as an instrument of discovery'
 
 /** Public contact actions repeated on the homepage. */
 export const recruiterContact = {

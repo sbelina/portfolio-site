@@ -8,7 +8,10 @@ export const technicalCase = {
   path: '/building-producing-curiosity/',
   capability: 'Technology development',
   headline: 'Build and evaluate tools that expand how people investigate and understand relationships.',
+  /** The headline's verb of action, orange where the case is listed as work. */
+  verb: 'Build and evaluate',
   title: 'Building technology that expands human inquiry',
+  titleParts: [{ text: 'Building', kind: 'bold' }, { text: ' technology that ' }, { text: 'expands', kind: 'turn' }, { text: ' human inquiry.' }],
   distinction: { left: 'A representation', right: 'the reality it represents' },
   part: 'I set the questions, requirements, and architecture, direct an AI-assisted development practice, and review, test, and accept every change.',
   evidence: 'A working site, its experiments, and more than 1,000 automated checks run before each release.',
@@ -66,9 +69,9 @@ export const technicalSections = [
     ],
   },
   {
-    id: 'atlas', title: 'The Atlas of Inquiry: a map that shows its distortions',
+    id: 'atlas', title: 'The Atlas of Inquiry: understanding as an instrument of discovery',
     paragraphs: [
-      'The Atlas places cases on a map by how alike they are. Each pair of cases is scored by hand on five dimensions (question, mechanism, methods, scale, and setting) with a written rationale. A weighted dissimilarity is computed from those scores, and a deterministic, multi-start metric multidimensional scaling (SMACOF) finds positions whose distances fit them as closely as it can.',
+      'The Atlas turns what is already understood about a set of cases into a map that suggests where to look next, and it shows where that map distorts. It places cases by how alike they are. Each pair of cases is scored by hand on five dimensions (question, mechanism, methods, scale, and setting) with a written rationale. A weighted dissimilarity is computed from those scores, and a deterministic, multi-start metric multidimensional scaling (SMACOF) finds positions whose distances fit them as closely as it can.',
       'The fit is reported as stress, and residuals show where the map distorts. If any comparison is missing, the layout refuses to draw rather than treating unknown as similar or different. The cases are invented, and nearness on the map establishes neither truth, cause nor equivalence: it shows a scored judgment, inspectably.',
     ],
   },

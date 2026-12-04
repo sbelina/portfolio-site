@@ -18,7 +18,7 @@
 - Employer, client and product names stay out unless the owner decides otherwise.
 - *Snapshot* would identify the employer that the Claims case keeps unnamed, so this draft says “a usage-based insurance app”.
 - *Vote Huntsville* is already public on the previous edition.
-- The *Apple* result is listed without the name until its context and naming are confirmed.
+- One employer’s result is listed without the employer’s name until its context and naming are confirmed.
 
 **What I’d do differently.** Each case has a **proposed** line, written from that case’s stated limits. The owner should replace it with their own words or approve it. It is a reflection, not a finding.
 

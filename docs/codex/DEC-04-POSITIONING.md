@@ -68,7 +68,7 @@ Contribution boundaries, impact classifications and limits stay on each case pag
 | 38 → 8; seven sprint teams | Shown (*Strategic output*, *Facilitation*); approved. |
 | Four offices; 2+ years | Shown separately (*Organizational reach*, *Sustainment*); approved. Neither claims effectiveness. |
 | One of 12 from 66,000+ | Shown (*Recognition*); approved in the career history. |
-| ~10,000 channel sellers | **Not shown.** The private record marks it “publish after clearance” (R-APL-01). |
+| ~10,000 channel sellers | **Shown once, on the Knowledge publishing case,** as the program’s size in 2021: about 10,000 sellers across 73 partner organizations. The owner cleared it on 4 December 2026. It is labelled as scope; reach, use, and learning were not measured. The employer stays unnamed. |
 | 12 UX research studies | **Not shown.** No record found. |
 | Employer names | **Not shown.** Employers stay described until the owner approves naming them. |
 | Increased responsibility at the consumer-technology company | Only what is approved: “selected for Creative” and the six-month publishing assignment. No management authority is implied. |
@@ -109,12 +109,26 @@ The wording lives once, in `withheld` (`src/content/recruiter.ts`), and is used 
 
 **House style.** The serial (Oxford) comma now applies to every list of three or more in page copy, case content, metadata, the social image and documentation. About 210 lists were corrected; the verbatim essay and the retired archive were left as they are. The rule is recorded in `AGENTS.md` and the deck foundation. No automated test enforces it: a pattern check cannot tell a list from a clause reliably, so it remains an editorial check.
 
+## Owner follow-up, 4 December (later): headlines, two lines, and the seller figure
+
+**Correction.** The owner clarified that “directive, intentional, and strategic” referred to the **formatting of the headlines**; the deferrals had not missed the mark. The deferral pattern above stays, since the owner is content with it while confidentiality is protected. The headline work below answers the actual request.
+
+**Headlines.** Every heading on the public pages was audited against the deck foundation. Orange sat on generic nouns in section labels (“Selected *work*.”, “Evidence of my *work*.”, “Find the work by *capability*.”), so it stopped marking a turn; labels carried full stops as if they were claims; and the action, bold in the homepage H1, was emphasized nowhere else. The fix is one meaning per treatment (recorded in [the deck foundation](../design-system/DECK-FOUNDATION.md), “One meaning per treatment”): statement headlines use the owner’s three emphases, case titles keep one orange turn, directive subheads and the six selected-work headlines lead with an orange verb, and labels carry no emphasis. The “Where to go next” group labels keep each capability’s own capitals (“More Business & Commercial Strategy work”).
+
+**The two lines** (owner approved the proposed placement):
+- About’s H1: “I **investigate** what else is ==possible== through understanding *what already exists*.” It replaces “I investigate why outcomes and their explanations part ways.”
+- Practice opens with the premise, in italics above *Test. Show. Enable.*: “Understanding as an instrument of discovery.”
+- The technical case’s Atlas section is titled “The Atlas of Inquiry: understanding as an instrument of discovery”; its first sentence says how the map turns what is understood into where to look next.
+Both lines live once, in `src/content/recruiter.ts` (`aboutHeadline`, `instrumentLine`). The homepage headline and the employment pathway are unchanged.
+
+**Seller figure.** Cleared by the owner (“a five year old figure”). Shown once, on the Knowledge publishing case, as the program’s size in 2021, labelled as scope; see the evidence reconciliation above. A sweep of the built pages and the repository found no employer name on any public page; one review document that named the employer beside a result was generalized. Deep dives remain in private storage only.
+
 ## Outstanding owner decisions
 
 1. ~~Naming employers.~~ Decided 4 December: employers stay unnamed.
 2. ~~Publishing a public résumé.~~ Decided 4 December: the résumé is sent on request through Contact.
-3. Clearing the ~10,000-seller program scope for publication. Recommendation: if cleared, show it once, on the Knowledge publishing case, as *program scope* (“about 10,000 sellers across 73 partner organizations”), never as reach or learning. Until then it stays private.
-4. The headline emphasis (**easier**, *people and technology*, *each other’s* in orange) and the six capability labels and plain headlines, which are editorial framings.
+3. ~~Clearing the ~10,000-seller program scope.~~ Cleared 4 December; shown once on the Knowledge publishing case as program scope.
+4. Review of the headline formatting on the preview (one meaning per treatment), and of the six capability labels and plain headlines, which are editorial framings.
 5. Production deployment: merging the pull request.
 
 ## Future development (not built)

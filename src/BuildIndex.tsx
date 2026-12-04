@@ -16,6 +16,7 @@ import { CaseStatus } from './reading/CaseStatus'
 import { LensInterlude } from './design/LensInterlude'
 import { plainText, Stressed } from './content/emphasis'
 import { CaseThumb } from './design/CaseFigures'
+import { ActionVerb, Emphasized, leadVerb } from './design/Emphasis'
 
 const explore = [
   { href: '/patterns/', kicker: 'Connections', title: 'Related. Not equivalent.', text: 'Distinctions that change how a problem is understood.' },
@@ -57,7 +58,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <section className="pc-hero" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <h1 id="index-title">{homeHeadline.map((part, index) => 'kind' in part ? part.kind === 'bold' ? <strong key={index} className="pc-weight">{part.text}</strong> : part.kind === 'turn' ? <em key={index} className="pc-accent">{part.text}</em> : <em key={index}>{part.text}</em> : <React.Fragment key={index}>{part.text}</React.Fragment>)}</h1>
+          <h1 id="index-title"><Emphasized parts={homeHeadline}/></h1>
           <p className="pc-lead">{tagline}</p>
           <p className="pc-tagline">{practiceAreas.join(' · ')}</p>
           <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore my work</a> <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref ?? withheld.resume.href)} data-count="resume-request">{recruiterContact.resumeHref ? 'View my résumé (PDF)' : withheld.resume.action}</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Career history</a></p>
@@ -67,12 +68,12 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       {/* Spacing follows meaning: the figures and the case studies are one band. */}
       <div className="pc-band pc-band--evidence">
       {selected.length ? <section className="pc-section pc-selected" aria-labelledby="pc-selected-title">
-        <div className="pc-section-heading"><h2 id="pc-selected-title">Selected <em className="pc-accent">work</em>.</h2></div>
+        <div className="pc-section-heading"><h2 id="pc-selected-title">Selected work</h2></div>
         <p className="pc-selected-intro">Research, strategy, technology, and organizational work. Each card names the capability, what someone was trying to accomplish, and the distinction the work turned on.</p>
         <ol className="pc-selected-list">{selected.map(entry => { const framing = entry.slug ? caseFraming[entry.slug] : undefined; return <li key={entry.id}>
           {entry.visual && entry.composition ? <CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/> : null}
           <p className="pc-selected-domain">{framing?.capability ?? caseLabel(entry.slug)}</p>
-          <h3 style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}>{framing ? framing.headline : <Stressed text={entry.title} heading/>}</a></h3>
+          <h3 style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}>{framing ? <ActionVerb text={framing.headline} verb={leadVerb(framing.headline)}/> : <Stressed text={entry.title} heading/>}</a></h3>
           {/* The distinction is the third layer; the thumbnail already captions it, so it is written out only without one. */}
           {entry.visual && !entry.composition ? <p className="pc-selected-distinction"><strong>{plainText(entry.visual.left)}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{plainText(entry.visual.right)}</strong></p> : null}
           {entry.brief ? <p><span className="pc-selected-label">My part:</span> <Stressed text={entry.brief.call}/></p> : <p><Stressed text={entry.summary}/></p>}
@@ -81,7 +82,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         </li> })}
           <li className="pc-selected-technical">
             <p className="pc-selected-domain">{technicalCase.capability}</p>
-            <h3><a href={publicPath(technicalCase.path)}>{technicalCase.headline}</a></h3>
+            <h3><a href={publicPath(technicalCase.path)}><ActionVerb text={technicalCase.headline} verb={technicalCase.verb}/></a></h3>
             <p className="pc-selected-distinction"><strong>{technicalCase.distinction.left}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{technicalCase.distinction.right}</strong></p>
             <p><span className="pc-selected-label">My part:</span> {technicalCase.part}</p>
             <p className="pc-selected-evidence">{technicalCase.evidence}</p>
@@ -92,7 +93,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
       <EvidenceOfWork/>
       {capabilityGroups.length ? <section className="pc-section pc-capabilities" aria-labelledby="pc-capabilities-title">
-        <div className="pc-section-heading"><h2 id="pc-capabilities-title">Find the work by <em className="pc-accent">capability</em>.</h2></div>
+        <div className="pc-section-heading"><h2 id="pc-capabilities-title"><ActionVerb text="Find the work by capability." verb="Find"/></h2></div>
         <ul className="pc-capability-list">{capabilityGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-capability-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
       </section> : null}
       </div>
@@ -133,7 +134,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       </div>
       <LensInterlude compact/>
       <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
-        <h2 id="contact-title">What could we accomplish on your <em className="pc-accent">team</em>?</h2>
+        <h2 id="contact-title"><ActionVerb text="What could we accomplish on your team?" verb="accomplish"/></h2>
         <p className="pc-cta-lead">{accomplishTogether.intro} I’m looking for a role where research, strategy, and technology meet, and I’m open to independent engagements and collaborations.</p>
         <ul className="pc-cta-offer pc-cta-offer--list">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
         <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a><span>{path.text}</span></li>)}</ul>

@@ -71,6 +71,20 @@ The homepage H1 is the model: “I make it **easier** for *people and technology
 
 Never a second colour, and never an underline: underlines stay for links. Each emphasis is a different kind, so none relies on colour alone. This replaces the 23 November rule (cost in bold ink, problem in orange); see the [decisions log](../codex/DECISIONS-LOG.md).
 
+### One meaning per treatment, everywhere (owner request, 4 December)
+
+The owner asked for headline formatting that is “directive, intentional, and strategic”. An audit of every heading on the public pages found the site had drifted from rules 2 and 4 above: orange sat on generic nouns at the end of section labels (“Selected **work**.”, “Evidence of my **work**.”, “Find the work by **capability**.”, “Questions I keep **returning** to.”), so the colour stopped marking a turn and diluted the homepage H1’s real one; labels carried full stops as if they were claims; and the action, which the owner’s H1 model sets in bold, was emphasized nowhere else. The rule now applied (`src/design/Emphasis.tsx`, checked by `tests/headline-emphasis.spec.ts`):
+
+| Headline kind | Treatment | Examples |
+|---|---|---|
+| A page’s statement headline (homepage, About, Work with me, the technical case) | the owner’s three emphases: the action bold, the subject italic, the turn orange, using only the roles the sentence has | I **investigate** what else is ==possible== through understanding *what already exists*. |
+| A case title | one orange word for the turn (§1) | Reporting tags, condensed into ==rules== the team could grow. |
+| A directive subhead, and each listed case | the verb of action in orange (rule 4; the 30 November list direction) | ==Understand== what influences customer trust. · What could we ==accomplish== on your team? |
+| A label (a section name) | no emphasis, no full stop | Selected work · Evidence of my work · Where my work begins |
+| A principle | Montserrat’s italic, set apart | *Understanding as an instrument of discovery.* (opens Practice) |
+
+Directive: the emphasis lands on what is done. Intentional: each treatment means one thing, and nothing is emphasized for decoration. Strategic: the actions a hiring leader skims for (the six selected-work headlines, the collaboration invitations) carry the accent, and labels stay quiet. The protected signatures keep their own forms.
+
 ### Where to go next (owner direction, 30 November)
 
 At the end of a case, each listed case leads with its **first verb in orange**, in place of the title's own accent word (`caseVerbs` in `src/content/primary-evidence.ts`). Beside it, the outcome tag looks different by kind, and always says its kind in words:

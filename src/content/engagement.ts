@@ -5,10 +5,10 @@
  */
 export const engagementIntro = {
   kicker: 'Work with me',
-  lead: 'Understanding changes what becomes',
-  accent: 'possible',
+  /** The owner's line (29 November); formatting by the headline grammar: the action in bold, the turn in orange. */
+  headline: [{ text: 'Understanding ' }, { text: 'changes', kind: 'bold' }, { text: ' what becomes ' }, { text: 'possible', kind: 'turn' }, { text: '.' }],
   text: 'I work with organizations facing complex questions, persistent challenges, and emerging opportunities. My practice brings together applied research, systems strategy, information design, and collaborative inquiry to help institutions understand the conditions shaping their outcomes, and determine what to do about them.',
-} as const
+} as const satisfies { kicker: string; headline: readonly { text: string; kind?: 'bold' | 'italic' | 'turn' }[]; text: string }
 
 /**
  * What we could accomplish together (owner directive, 4 December 2026): written so a hiring manager can
@@ -16,6 +16,8 @@ export const engagementIntro = {
  */
 export const accomplishTogether = {
   title: 'What we could accomplish together',
+  /** The verb of action, orange in the heading (a directive subhead). */
+  verb: 'accomplish',
   intro: 'My first priority is understanding what your team is trying to achieve, what it already knows, and where my capabilities can make the greatest contribution.',
   steps: [
     { title: 'Understand the opportunity.', text: 'Learn the business, engage with the people closest to the work, and identify the questions that matter to current priorities.' },
@@ -120,6 +122,7 @@ export const practiceDimensions = [
 
 export const engagementClose = {
   title: 'Build understanding before committing to a solution.',
+  verb: 'Build',
   text: 'Whether you have a clearly defined challenge or only a sense that something isn’t working as it should, we can begin with a conversation about what you’re trying to understand, what you’ve already tried, and what would become possible if you understood it better.',
   aim: 'My engagements should leave organizations better equipped to discover answers for themselves, not only with better answers.',
 } as const

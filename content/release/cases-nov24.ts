@@ -233,7 +233,7 @@ export const knowledge: Entry = {
     consequence: 'The team **kept the condensed tag spreadsheet** as its reference, the representation findings were the task force’s to act on, a version of the registration flyer I revised with the team’s feedback shipped, and the four collections launched.',
     differently: 'Write down how each audit attribute was defined and check that two people rate it the same way.',
     notOwned: 'The team approved every metadata change and set audiences with me. The program, its partners, and the task force’s conclusions belonged to others. It was a six-month assignment.',
-    measurement: 'Nothing here was measured as an outcome. Audit counts and program size are kept private and described in general terms.',
+    measurement: 'Nothing here was measured as an outcome. Audit counts are kept private and described in general terms. Program size is the program’s own approximate count from 2021.',
     limitations: 'Findings describe the assessed content only, while analysis was still under way. No codebook or reliability check exists. Program size describes scope; it does not measure reach or learning.',
     brief: {
       tension: 'Reports depended on tags, and the tags had grown by habit: one quarter in several spellings, beside project and collection names.',
@@ -259,6 +259,9 @@ export const knowledge: Entry = {
         { kind: 'unproven', text: 'Any effect on sellers’ search, learning, or sales was not measured.' },
       ],
     },
+    figures: [
+      { id: '6f9ab123-f5e0-4d44-988c-4689df42a6eb', value: '~10,000', unit: 'sellers across 73 partner organizations', label: 'The size of the sales program the content served, in 2021', basis: 'approximate', qualifier: 'Describes the program’s scope; reach, use, and learning were not measured.', evidenceIds: [newCaseEvidence.knowledge.id] },
+    ],
     method: {
       how: { tags: ['Content audit', 'Metadata export', 'Attribute design', 'Assessment'], note: 'An audit with two colleagues, a full tag export, and a scenario audit with attributes I developed.' },
       when: { tags: ['Six-month assignment'], note: 'Audits first, then the next quarter’s collections.' },

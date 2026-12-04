@@ -42,7 +42,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
 
 test('selected work shows each case in three layers, my part, and the case and deep dive side by side', async ({ page }) => {
   await page.goto(`${origin}/`)
-  const section = page.getByRole('region', { name: 'Selected work.' })
+  const section = page.getByRole('region', { name: 'Selected work' })
   const items = section.getByRole('listitem')
   await expect(items).toHaveCount(selectedSlugs.length + 1)
   for (const [index, slug] of selectedSlugs.entries()) {

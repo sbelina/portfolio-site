@@ -9,7 +9,7 @@ import { evidenceOfWork } from '../content/primary-evidence'
  */
 export function EvidenceOfWork() {
   return <section className="pc-section pc-evidence-work" aria-labelledby="pc-evidence-work-title">
-    <h2 id="pc-evidence-work-title">Evidence of my <em className="pc-accent">work</em>.</h2>
+    <h2 id="pc-evidence-work-title">Evidence of my work</h2>
     <ul className="pc-evidence-list">{evidenceOfWork.map(item => <li key={`${item.value}-${item.kind}`}>
       <a href={publicPath('slug' in item ? `/investigations/${item.slug}/` : item.href)}>
         <span className="pc-evidence-kind">{item.kind}</span>
