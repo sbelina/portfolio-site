@@ -41,17 +41,17 @@ export const friction: Entry = {
   evidenceIds: [newCaseEvidence.friction.id],
   investigation: {
     schemaVersion: 1, composition: 'revision',
-    visual: { left: 'Typed by hand', right: 'Typed once', explanation: 'Repeating the same entry is a design problem, not a diligence problem.' },
+    visual: { left: 'Typed by hand', right: 'Typed once', explanation: 'Repeated entry comes from how the work is designed, so asking people to be more careful would not remove it.' },
     observedCondition: 'The same details were typed, field by field, many times a day: request letters, standard replies, and the forms for purchasing police reports.',
-    workingExplanation: 'My interpretation: the time went into **repetition the tools could carry**, not into the decisions that needed a person.',
+    workingExplanation: 'My interpretation: the time went into **repetition the tools could carry**; the decisions that needed a person were a small part of each entry.',
     investigation: 'I captured my own desktop interactions by hand while doing the work, then split the police-report purchase into its steps: the request, the purchase, the claim note, the upload, and closing the task. I timed the whole transaction, then tested the automated version across ten tasks.',
     relationshipDiscovered: '==Repetition ≠ judgment.== Most of each entry was **identical every time**; only the payment-security inputs and a few choices needed a person.',
     response: 'With text-expansion tools we already had, one shortcut now fills a form field by field. The two payment-security inputs and three dropdown choices stay with the person, and every form is reviewed before it is sent. I trained colleagues and shared the method with other administrative teams.',
     consequence: 'Four peers adopted the purchasing workflow. They, a supervisor, and a manager adopted the text shortcuts. My own shortcut counter recorded **445,786 characters** I did not have to type.',
     differently: 'Keep the raw timings in one place from the first test, so the result can be shown with its evidence.',
     notOwned: 'I did not own the forms, the purchasing system, or the security rules; the automation works within them. Adopting it was each person’s choice.',
-    measurement: 'The character count is the shortcut tool’s own counter, for my use only. Hours of typing are a model, not measured time saved. The four working days a year are my estimate (about eight minutes a day × 250 days ÷ 8 hours), not a measurement. Task timings exist but are not yet compiled, so no percentage is shown.',
-    limitations: 'Typing time is not freed working time: entering shortcuts, reviewing, and keeping templates current are not subtracted. Sharing the method with teams in six states is dissemination, not adoption, and no savings are extrapolated.',
+    measurement: 'The character count is the shortcut tool’s own counter, for my use only. Hours of typing are modeled; time saved was not measured. The four working days a year are my estimate (about eight minutes a day × 250 days ÷ 8 hours). Task timings exist but are not yet compiled, so no percentage is shown.',
+    limitations: 'Typing time is not freed working time: entering shortcuts, reviewing, and keeping templates current are not subtracted. Sharing the method with teams in six states counts as dissemination only; adoption there is unknown, and no savings are extrapolated.',
     brief: {
       tension: 'The same details were typed by hand, field by field, many times a day.',
       call: 'I decomposed the work, automated the repetitive entry with existing tools, kept security inputs and judgment calls with people, and shared the method.',
@@ -90,7 +90,7 @@ export const friction: Entry = {
     artifacts: [
       {
         id: 'automation-framework', title: 'How the automation was found and kept honest',
-        label: 'FIG · Retrospective synthesis · a model of the practice, not a historical protocol',
+        label: 'FIG · Retrospective synthesis · a model of the practice, drawn afterwards',
         steps: [
           { title: 'Observe', text: 'Captured my own desktop interactions by hand while doing the work.', by: 'me' },
           { title: 'Decompose', text: 'Split the purchase into request, purchase, claim note, upload, and closing the task.', by: 'me' },
@@ -104,7 +104,7 @@ export const friction: Entry = {
       },
       {
         id: 'typing-model', title: 'Typing time, modeled at five speeds',
-        label: 'FIG · Model, not measurement · 445,786 characters ÷ 5 characters a word ÷ typing speed ÷ 480 minutes a day',
+        label: 'FIG · Model · 445,786 characters ÷ 5 characters a word ÷ typing speed ÷ 480 minutes a day',
         table: { columns: ['Typing speed', 'Eight-hour days', 'Hours'], rows: [
           ['40 words a minute', '4.64', '37.1'], ['45 words a minute', '4.13', '33.0'], ['50 words a minute', '3.71', '29.7'], ['60 words a minute', '3.10', '24.8'], ['70 words a minute', '2.65', '21.2'],
         ] },
@@ -112,7 +112,7 @@ export const friction: Entry = {
       },
       {
         id: 'who-does-what', title: 'What the shortcut fills, and what stays with the person',
-        label: 'FIG · Structure of the automation · categories, not the employer’s form',
+        label: 'FIG · Structure of the automation · categories only; the employer’s form stays private',
         table: { columns: ['Part of the form', 'Handled by', 'Why'], rows: [
           ['Stable request details and standard notes', 'The shortcut', 'Identical every time'],
           ['Moving from field to field', 'The shortcut', 'The order never changes'],
@@ -129,7 +129,7 @@ export const friction: Entry = {
         table: { columns: ['Scope', 'Who', 'What it shows'], rows: [
           ['The purchasing workflow', 'Four peers', 'Adoption, as reported'],
           ['The text shortcuts', 'Those four, a supervisor, and a manager', 'Adoption, as reported'],
-          ['Shown to other teams', 'Administrative teams in six states', 'Dissemination, not adoption'],
+          ['Shown to other teams', 'Administrative teams in six states', 'Dissemination only'],
         ] },
       },
     ],
@@ -157,7 +157,7 @@ export const binder: Entry = {
     response: 'I designed a shared digital binder in nine sections that follow the work: incoming requests, documents, processes, assignments, supplies, support for new hires, and events, plus office pages and frequently asked questions. The team reviewed it, then we revised it together.',
     consequence: 'It is **given to every new administrative hire**, and the team keeps it current.',
     differently: 'Date every page and record who owns it, so the binder shows what is current at a glance.',
-    notOwned: 'The team reviews and improves it; it is a shared resource, not mine alone. The procedures it describes belong to the organization.',
+    notOwned: 'The team reviews and improves it; it is a shared resource. The procedures it describes belong to the organization.',
     measurement: 'Nothing was measured. Seven new hires have received it; whether each used it, or learned faster, is not known.',
     limitations: 'Providing a resource is not proof it was used. The seven hires are a different group from the current team of seven, and the two are never combined.',
     brief: {
@@ -191,7 +191,7 @@ export const binder: Entry = {
         label: 'FIG · Retrospective model · source types from my account · structure only',
         steps: [
           { title: 'Six kinds of source', text: 'Emails, printed legacy resources, internal training pages, documents, spreadsheets, and claim-note templates.', by: 'others' },
-          { title: 'Synthesis', text: 'Sorted by the task each answers, not by where it came from.', by: 'me' },
+          { title: 'Synthesis', text: 'Sorted by the task each answers.', by: 'me' },
           { title: 'One shared digital file, nine sections', text: 'Requests, documents, processes, assignments, supplies, new-hire support, events, office pages, questions.', by: 'me' },
           { title: 'Reviewed with the team', by: 'shared' },
           { title: 'Revised together, kept current', by: 'shared' },
@@ -211,7 +211,7 @@ export const binder: Entry = {
     ],
     statements: [
       { id: 'd292284a-6f08-4f2c-9af5-4411a8b8479d', section: 'response', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [newCaseEvidence.binder.id], text: 'I originated and designed the binder from six kinds of source; the team reviewed and revised it with me.', limitation: 'A shared resource; content contributions are the team’s too.' },
-      { id: '4c4660b3-ebc7-46f9-a03f-07b48cfb947c', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [newCaseEvidence.binder.id], text: 'Every new administrative hire receives the binder; seven have so far.', limitation: 'Distribution, not use or effect.' },
+      { id: '4c4660b3-ebc7-46f9-a03f-07b48cfb947c', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [newCaseEvidence.binder.id], text: 'Every new administrative hire receives the binder; seven have so far.', limitation: 'Counts distribution; use and effect were not observed.' },
     ],
   },
 }
@@ -232,9 +232,9 @@ export const knowledge: Entry = {
     response: 'I designed a system that condensed what was there and supported growth: patterns to recognize, and rules for what is tagged, how, when, and why. I implemented the approved metadata changes and reconnected older content to the updated reporting categories. We retired outdated resources and created or updated what was missing. The next quarter, I was asked to lead the learning collections: I wrote the content, structured the collections, developed the quiz set, and curated polls, in four versions for four kinds of partner.',
     consequence: 'The team **kept the condensed tag spreadsheet** as its reference, the representation findings were the task force’s to act on, a version of the registration flyer I revised with the team’s feedback shipped, and the four collections launched.',
     differently: 'Write down how each audit attribute was defined and check that two people rate it the same way.',
-    notOwned: 'The team approved every metadata change and set audiences with me. The program, its partners, and the task force’s conclusions belonged to others. It was a six-month assignment, not a permanent role.',
+    notOwned: 'The team approved every metadata change and set audiences with me. The program, its partners, and the task force’s conclusions belonged to others. It was a six-month assignment.',
     measurement: 'Nothing here was measured as an outcome. Audit counts and program size are kept private and described in general terms.',
-    limitations: 'Findings describe the assessed content only, while analysis was still under way. No codebook or reliability check exists. Program size is scope, not reach or learning.',
+    limitations: 'Findings describe the assessed content only, while analysis was still under way. No codebook or reliability check exists. Program size describes scope; it does not measure reach or learning.',
     brief: {
       tension: 'Reports depended on tags, and the tags had grown by habit: one quarter in several spellings, beside project and collection names.',
       call: 'I reviewed every tag and designed a condensed system with rules for what is tagged, how, when, and why; designed the representation audit’s attributes; and led the next quarter’s collections.',
@@ -262,7 +262,7 @@ export const knowledge: Entry = {
     method: {
       how: { tags: ['Content audit', 'Metadata export', 'Attribute design', 'Assessment'], note: 'An audit with two colleagues, a full tag export, and a scenario audit with attributes I developed.' },
       when: { tags: ['Six-month assignment'], note: 'Audits first, then the next quarter’s collections.' },
-      who: { tags: ['The content library', 'Customer scenarios', 'Partner audiences'], note: 'Content, not people, was assessed; no traits were inferred about real individuals.' },
+      who: { tags: ['The content library', 'Customer scenarios', 'Partner audiences'], note: 'Only content was assessed; no traits were inferred about real individuals.' },
       learn: { tags: ['Descriptive', 'Within the assessed scope'], note: 'It could show what the library held and lacked. It could not show effects on sellers.' },
     },
     artifacts: [
@@ -281,7 +281,7 @@ export const knowledge: Entry = {
       },
       {
         id: 'legacy-mapping', title: 'Old tags to current categories, without losing history',
-        label: 'FIG · Synthetic example · invented tags · shows the method, not the team’s classifications',
+        label: 'FIG · Synthetic example · invented tags that show the method',
         table: { columns: ['Old tag', 'Problem', 'Current category', 'History kept by'], rows: [
           ['promo-fall', 'Season-specific; expires', 'Campaign → Seasonal', 'The old tag kept as an alias'],
           ['Promo_Fall, promo fall', 'Duplicate spellings', 'Merged into the line above', 'A merge log'],
@@ -317,7 +317,7 @@ export const knowledge: Entry = {
       },
       {
         id: 'four-audiences', title: 'From finishing someone else’s quarter to leading the next',
-        label: 'FIG · Retrospective · responsibilities compared · a six-month assignment, not a promotion',
+        label: 'FIG · Retrospective · responsibilities compared · a six-month assignment',
         table: { columns: ['Responsibility', 'First two weeks', 'Next quarter'], rows: [
           ['Quizzes', 'Finalized the quizzes the previous participant drafted for the quarter under way', 'Developed the quiz set; curated polls'],
           ['Content', '—', 'Wrote it'],
@@ -351,7 +351,7 @@ type Artifacts = NonNullable<NonNullable<Entry['investigation']>['artifacts']>
 export const claimsArtifacts: Artifacts = [
   {
     id: 'knowledge-transfer', title: 'How the guide travelled',
-    label: 'FIG · Retrospective trace · each step marked by who acted · a sequence, not proof of cause',
+    label: 'FIG · Retrospective trace · each step marked by who acted · the order of events, which does not establish cause',
     steps: [
       { title: 'Exceptions traced case by case', text: 'Including payments already cashed when problems surfaced.', by: 'me' },
       { title: 'A guide built from administrators’ knowledge', text: 'I facilitated the sessions; the guide was a collective effort with fellow claims processors.', by: 'shared' },
@@ -361,7 +361,7 @@ export const claimsArtifacts: Artifacts = [
       { title: 'Onboarding, within weeks', text: 'I led the administrative part in my office until a reorganization moved it to my supervisor; I still present and answer questions.', by: 'shared' },
       { title: 'Two years on', text: 'Supervisors still share it across all four offices; opened 835 times by 113 people.', by: 'others' },
     ],
-    note: 'Not claimed: statewide or continuous onboarding ownership, supervisory authority, or measured effects on rework or payment time. Views are access, not use.',
+    note: 'Not claimed: statewide or continuous onboarding ownership, supervisory authority, or measured effects on rework or payment time. Views count access; use was not measured.',
   },
   {
     id: 'three-resources', title: 'The guide, the roadshow, and onboarding',
@@ -390,7 +390,7 @@ export const claimsArtifacts: Artifacts = [
 export const trustArtifacts: Artifacts = [
   {
     id: 'two-measures', title: 'What each measure can and cannot support',
-    label: 'FIG · Retrospective · item wording is a neutral example, not the instrument',
+    label: 'FIG · Retrospective · item wording is a neutral example; the survey instrument is not shown',
     table: { columns: ['Measure', 'Example item (invented)', 'Supports', 'Cannot support'], rows: [
       ['Agreement', '“The company is easy to reach.” Agree to disagree', 'Which attributes people accept as true', 'Whether the attribute matters to their trust'],
       ['Reported trust influence', '“How much does being easy to reach affect your trust?” None to a great deal', 'Which attributes people say shape trust', 'A causal effect on trust or behavior'],
@@ -399,7 +399,7 @@ export const trustArtifacts: Artifacts = [
   },
   {
     id: 'recommendations', title: 'What became of each recommendation',
-    label: 'FIG · Retrospective register · unknown means not recorded, not rejected',
+    label: 'FIG · Retrospective register · “unknown” means no record survives',
     table: { columns: ['Recommendation', 'Status'], rows: [
       ['Ask agreement and trust influence separately', 'Adopted in the fielded survey'],
       ['Include detractors as a distinct group', 'Not adopted'],
@@ -414,7 +414,7 @@ export const trustArtifacts: Artifacts = [
 export const civicArtifacts: Artifacts = [
   {
     id: 'registration-paths', title: 'Two paths to the state’s registration service',
-    label: 'FIG · Retrospective reconstruction · the destination is the state’s service, not Vote Huntsville’s',
+    label: 'FIG · Retrospective reconstruction · the destination is the state’s own service',
     table: { columns: ['Step', 'On your own', 'With a volunteer'], rows: [
       ['Start', 'A shirt, flyer, or yard sign with a QR code', 'A volunteer at an event or a home visit'],
       ['Device', 'Your own phone', 'Your phone or the volunteer’s'],
@@ -439,13 +439,13 @@ export const civicArtifacts: Artifacts = [
   },
   {
     id: 'barriers', title: 'What residents ran into, and what we did',
-    label: 'FIG · Retrospective synthesis · intended benefits, not measured effects',
+    label: 'FIG · Retrospective synthesis · intended benefits, unmeasured',
     table: { columns: ['Barrier', 'Response', 'What the record shows'], rows: [
       ['Information scattered across offices', 'One local, plain-language answer source', 'Distributed; use not measured'],
       ['Hard to reach the official service', 'QR codes and direct links to the state’s application', 'No conversion data'],
-      ['Unsure of procedures, such as absentee voting or restoring rights', 'Guides, a phone line, and assisted help', 'Activity, not effect'],
+      ['Unsure of procedures, such as absentee voting or restoring rights', 'Guides, a phone line, and assisted help', 'Activity only'],
       ['Little reliable candidate information', 'A candidate questionnaire, published', 'Done'],
-      ['Getting to the polls', 'Rides coordinated', 'Activity, not effect'],
+      ['Getting to the polls', 'Rides coordinated', 'Activity only'],
       ['Can’t navigate it alone', 'Volunteer-assisted registration and home visits', 'Assistance is not a completed registration'],
     ] },
   },
@@ -483,14 +483,14 @@ export const accessibilityArtifacts: Artifacts = [
   },
   {
     id: 'sketch-to-build', title: 'From the sketch to the build',
-    label: 'FIG · Retrospective comparison · fidelity to the sketch, not usability',
+    label: 'FIG · Retrospective comparison · fidelity to the sketch; usability untested',
     table: { columns: ['In the sketch', 'In the build'], rows: [
       ['A menu, top left', 'Present'],
       ['A light and dark mode toggle, top right', 'Present'],
       ['A label saying Focus or Break for the current mode', 'Present'],
       ['A pull-up drawer of earlier sessions', 'Present'],
     ] },
-    note: 'One prototype. Matching the sketch says the prompt was followed, not that people could use it easily.',
+    note: 'One prototype. Matching the sketch shows the prompt was followed; whether people could use it easily was not tested.',
   },
   {
     id: 'who-did-what', title: 'Who did what',

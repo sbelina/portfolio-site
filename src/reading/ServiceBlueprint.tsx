@@ -2,7 +2,6 @@ import React from 'react'
 import type { Blueprint } from '../content/investigation'
 
 const markLabel = { failure: 'Failure point', change: 'Changed' } as const
-const markSymbol = { failure: '⚠\uFE0E', change: '✦' } as const
 
 function View({ blueprint, view }: { blueprint: Blueprint; view: Blueprint['views'][number] }) {
   const titleId = `blueprint-${view.id}-title`
@@ -17,7 +16,7 @@ function View({ blueprint, view }: { blueprint: Blueprint; view: Blueprint['view
           <tr data-lane={lane.id}>
             <th scope="row">{lane.label}</th>
             {view.stages.map(stage => <td key={stage.label}>{stage.cells.filter(cell => cell.lane === lane.id).map(cell =>
-              <p key={cell.text} data-mark={cell.mark}>{cell.mark ? <><span aria-hidden="true" className="blueprint-symbol">{markSymbol[cell.mark]}</span> <strong>{markLabel[cell.mark]}:</strong> </> : null}{cell.text}</p>)}</td>)}
+              <p key={cell.text} data-mark={cell.mark}>{cell.mark ? <><span aria-hidden="true" className="blueprint-symbol" data-mark={cell.mark}/> <strong>{markLabel[cell.mark]}:</strong> </> : null}{cell.text}</p>)}</td>)}
           </tr>
           {lane.lineAfter ? <tr className="blueprint-line"><td colSpan={view.stages.length + 1}>{lane.lineAfter}</td></tr> : null}
         </React.Fragment>)}</tbody>
@@ -27,7 +26,7 @@ function View({ blueprint, view }: { blueprint: Blueprint; view: Blueprint['view
       <h4><span className="blueprint-step">{index + 1}</span> {stage.label}{stage.note ? <em className="blueprint-note">{stage.note}</em> : null}</h4>
       <dl>{blueprint.lanes.filter(lane => stage.cells.some(cell => cell.lane === lane.id)).map(lane => <div key={lane.id} data-lane={lane.id}>
         <dt>{lane.label}</dt>
-        {stage.cells.filter(cell => cell.lane === lane.id).map(cell => <dd key={cell.text} data-mark={cell.mark}>{cell.mark ? <><span aria-hidden="true" className="blueprint-symbol">{markSymbol[cell.mark]}</span> <strong>{markLabel[cell.mark]}:</strong> </> : null}{cell.text}</dd>)}
+        {stage.cells.filter(cell => cell.lane === lane.id).map(cell => <dd key={cell.text} data-mark={cell.mark}>{cell.mark ? <><span aria-hidden="true" className="blueprint-symbol" data-mark={cell.mark}/> <strong>{markLabel[cell.mark]}:</strong> </> : null}{cell.text}</dd>)}
       </div>)}</dl>
     </li>)}</ol>
   </div>
@@ -46,8 +45,8 @@ export function ServiceBlueprint({ blueprint }: { blueprint: Blueprint }) {
     <p>{blueprint.caption}</p>
     {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
     <ul className="blueprint-key" aria-label="Key">
-      <li><span aria-hidden="true" className="blueprint-symbol" data-mark="failure">{markSymbol.failure}</span> Failure point: where a problem could enter or surface</li>
-      <li><span aria-hidden="true" className="blueprint-symbol" data-mark="change">{markSymbol.change}</span> Changed: what is different after</li>
+      <li><span aria-hidden="true" className="blueprint-symbol" data-mark="failure"/> Failure point: where a problem could enter or surface</li>
+      <li><span aria-hidden="true" className="blueprint-symbol" data-mark="change"/> Changed: what is different after</li>
     </ul>
     <fieldset className="blueprint-switch"><legend>Show</legend>
       {blueprint.views.map(view => <label key={view.id}><input type="radio" name="blueprint-view" value={view.id} defaultChecked={view.id === 'after'}/> {view.label}</label>)}

@@ -8,11 +8,11 @@
  * mastery of the whole field.
  */
 export const capabilities = [
-  { id: 'research-insights', label: 'Research & Insights', text: 'Framing the questions that matter, designing research and measures, and interpreting evidence for decisions.' },
+  { id: 'research-insights', label: 'Research & Insights', text: 'Designing surveys, interviews, and usability studies, and reporting what their evidence supports.' },
   { id: 'business-strategy', label: 'Business & Commercial Strategy', text: 'Assessing opportunities and alternatives, and connecting evidence to commercial and strategic decisions.' },
-  { id: 'technology-innovation', label: 'Technology & Innovation', text: 'Evaluating, prototyping, and automating with technology, with human judgment kept where it matters.' },
-  { id: 'organizational-performance', label: 'Organizational Performance', text: 'Diagnosing how work breaks down, and redesigning where checks, effort, and responsibility sit.' },
-  { id: 'knowledge-enablement', label: 'Knowledge & Enablement', text: 'Making knowledge findable, teachable, and carried by others, so improvements last.' },
+  { id: 'technology-innovation', label: 'Technology & Innovation', text: 'Testing what AI tools do in practice, and automating repetitive work while people keep the judgment calls.' },
+  { id: 'organizational-performance', label: 'Organizational Performance', text: 'Finding where a process lets problems through, and moving the check to where it catches them.' },
+  { id: 'knowledge-enablement', label: 'Knowledge & Enablement', text: 'Turning what experienced staff know into guides and training that others keep using.' },
 ] as const
 
 export type CapabilityId = typeof capabilities[number]['id']

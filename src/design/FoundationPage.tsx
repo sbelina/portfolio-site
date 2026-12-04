@@ -66,19 +66,19 @@ function Practice() {
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
     <PracticeInMotion example={{ label: 'Insurance operations', href: publicPath('/investigations/claims-operations/'), left: 'Delivered', right: 'Verified', test: 'Paperwork could be marked delivered, and payment released, before anyone confirmed it was sufficient.', show: 'A delivery status records a handoff. Verification checks that the paperwork is sufficient.', enable: 'Payment now waits for verification, so problems are found before a claim looks finished. The guides and training have been used statewide, across all four offices, for 2+ years, and every quarter’s new hires learn from them.' }}/>
     <section className="pc-section"><h2>Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
-    <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
-    <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
-    <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
+    <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>The order is flexible. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
+    <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands"/>
+    <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Each move leaves something a team can use.</h2>
       <dl className="pc-inquiry-list">{practiceOutputs.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.output} <a href={publicPath(item.href)}>{item.example}</a></dd></div>)}</dl>
     </section>
     <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
-      <p>Methods I have used in published case studies. A link shows one instance, not a formal credential in the method.</p>
+      <p>Methods I have used in published case studies. A link shows one instance of the method in use.</p>
       {methodFamilies.map(family => <section key={family.family} aria-labelledby={`methods-${family.family.split(' ')[0].toLowerCase()}`}><h3 id={`methods-${family.family.split(' ')[0].toLowerCase()}`}>{family.family}</h3>
         <dl className="pc-method-inventory">{family.methods.map(item => <div key={item.method}><dt>{item.method}</dt><dd>{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</dd></div>)}</dl>
       </section>)}
     </section>
     <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
-      <p>Continuing research interests, not established theories. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
+      <p>Open research interests, still being tested. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
       <ol className="pc-agenda-list">{researchAgenda.map(item => <li key={item.theme}><h3>{item.theme}</h3><p className="pc-question">{item.question}</p><p className="pc-agenda-links">{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</p></li>)}</ol>
       <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent.</a></p>
     </section>
@@ -86,14 +86,14 @@ function Practice() {
       <p>Each case study answers the same questions in the same order, so a reader can compare cases and find the limits quickly.</p>
       <AnnotatedPlate title="The parts of a case study page" caption="FIG · Artifact · the structure of every public case; schematic" parts={caseAnatomy}/>
     </section>
-    <section className="pc-section"><p className="pc-kicker">How I Know</p><h2>Keep the account inspectable.</h2><p>Separate what was observed from what is inferred, proposed, implemented, or measured. Name the source, contribution, and limitation. Treat a connection as an editorial claim that needs its own explanation—not proof of equivalence or causation.</p><a className="pc-text-link" href={publicPath('/patterns/')}>Connections: explore the distinctions</a></section>
+    <section className="pc-section"><p className="pc-kicker">How I Know</p><h2>Keep the account inspectable.</h2><p>Separate what was observed from what is inferred, proposed, implemented, or measured. Name the source, contribution, and limitation. Treat a connection as an editorial claim that needs its own explanation; a connection alone proves neither equivalence nor cause.</p><a className="pc-text-link" href={publicPath('/patterns/')}>Connections: explore the distinctions</a></section>
   </>
 }
 
 const conceptual = 'Conceptual distinction. No case relationship is asserted here.'
-const caseRelated = 'Related to a published case study, which shows one instance. The distinction itself is conceptual, not a general finding.'
+const caseRelated = 'Related to a published case study, which shows one instance. The distinction itself is conceptual and has been tested only in that case.'
 const distinctions = [
-  { title: 'Delivered ≠ verified', connection: 'Both describe the end of a handoff.', difference: 'A delivered status records that something arrived. It does not establish that anyone checked it was sufficient and ready for the next step.', case: '/investigations/claims-operations/', evidence: caseRelated, limits: 'A delivered item can also be verified; the distinction only matters where the two are assumed to coincide.', question: 'What does this status establish—and what does it leave unverified?' },
+  { title: 'Delivered ≠ verified', connection: 'Both describe the end of a handoff.', difference: 'A delivered status records that something arrived. It does not establish that anyone checked it was sufficient and ready for the next step.', case: '/investigations/claims-operations/', evidence: caseRelated, limits: 'A delivered item can also be verified; the distinction only matters where the two are assumed to coincide.', question: 'What does this status establish, and what does it leave unverified?' },
   { title: 'Agreement ≠ trust', connection: 'Both are responses to the same statement about an organization.', difference: 'Agreeing that an attribute is true is a different question from reporting that the attribute influences trust.', case: '/investigations/brand-research/', evidence: caseRelated, limits: 'Neither answer, alone, identifies what produces trust or shows that trust changed.', question: 'Are we asking about agreement, or about its reported influence on trust?' },
   { title: 'Automation ≠ judgment', connection: 'Both are ways of checking work.', difference: 'An automated check tests a defined condition. A person can notice a question the check was never written to ask.', case: '/investigations/accessibility-ai/', evidence: caseRelated, limits: 'This is not a claim that either is generally better; they answer different questions.', question: 'Which question did the check answer, and which questions remain?' },
   { title: 'Usability ≠ retention', connection: 'Both are read as signs that a service works for people.', difference: 'A usability score describes an experience during a task. Whether people keep using a service is a separate behaviour over time.', evidence: conceptual, limits: 'A score taken during a task does not observe behaviour over time.', question: 'What would we need to observe to know whether people stay?' },
@@ -113,7 +113,7 @@ function Patterns() {
   return <>
     <p className="pc-kicker">Explore connections</p><h1>Related. Not equivalent.</h1>
     <p className="pc-lead">A useful connection preserves the difference between the things it brings together.</p>
-    <p className="pc-boundary">These are conceptual starting questions, not universal findings or a map of verified case relationships. Three link to a published case study that shows one instance.</p>
+    <p className="pc-boundary">These are conceptual starting questions; none has been verified across cases. Three link to a published case study that shows one instance.</p>
     <div className="pc-distinction-list">{distinctions.map(item => <section key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence, and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study</a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
     <section className="pc-section"><h2>What makes a connection useful?</h2><p>Name what is connected, why the distinction matters, what supports the relationship, and where it stops explaining. Keep interpretations and hypotheses visible as such.</p><p>This overview does not generate or approve graph edges between investigations.</p><a className="pc-text-link" href={publicPath('/practice/')}>Read the inquiry practice</a></section>
   </>
@@ -237,7 +237,7 @@ function Contact() {
   </>
   return <>
     <p className="pc-kicker">Contact</p><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
-    <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p>
+    <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation. I reply to every message.</p>
     <p><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a></p>
     <ul className="pc-cta-offer">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
     <section className="pc-contact-form-section" aria-labelledby="contact-form-title">
@@ -383,7 +383,7 @@ function WorkWithMe() {
       <ol className="pc-stages">{engagementStages.map(stage => <li key={stage.title}><h3>{stage.title}</h3><p>{stage.text}</p><p className="pc-stage-output"><strong>Output:</strong> {stage.output}</p></li>)}</ol>
     </section>
     <section className="pc-section" aria-labelledby="work-formats-title"><h2 id="work-formats-title">Ways to work together</h2>
-      <p>The same practice, sized to the question. Lengths are typical, not commitments; the complexity of the investigation sets its scope.</p>
+      <p>The same practice, sized to the question. Lengths are typical; the complexity of the investigation sets the scope.</p>
       <div className="pc-history-scroll" role="region" aria-labelledby="work-formats-title" tabIndex={0}>
         <table className="pc-history-table">
           <thead><tr><th scope="col">Format</th><th scope="col">Typical purpose</th><th scope="col">Typical length</th></tr></thead>

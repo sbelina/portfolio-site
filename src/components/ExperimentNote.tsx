@@ -23,7 +23,7 @@ export function ExperimentNote({ atlasProof = false, inquirySpace = false }: { a
         <ul className="experiment-note__list">
           <li><a href={publicPath('/lab/atlas/')}>Atlas of Inquiry*</a>. Does an inspectable geography add useful understanding beyond the same material as a text index? Six invented investigations, placed by an explicit rubric.</li>
           <li><a href={publicPath(inquirySpacePath)}>{inquirySpaceTitle}*</a>: invented fragments that invite a question before an explanation.</li>
-          <li><a href={publicPath('/lab/edge-case/')}>Edge Case*</a>: a prototype game about noticing, testing, and revising a rule. Not yet playable with a screen reader alone.</li>
+          <li><a href={publicPath('/lab/edge-case/')}>Edge Case*</a>: a prototype game in which you work out the rule a system follows. Playing it currently requires sight.</li>
           <li><a href={publicPath('/experiments/reveal-hidden-work/')}>Reveal the hidden work</a>: a simple process that opens to show the work beneath it. Illustrative.</li>
         </ul>
         <p>The asterisk marks an experiment. <a href={publicPath('/lab/')}>The Observatory</a> lists them all.</p>

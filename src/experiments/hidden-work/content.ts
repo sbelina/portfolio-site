@@ -17,7 +17,7 @@ export const hiddenWork: ProcessExperiment = {
   question: 'What disappears when a process looks simple?',
   provenance: {
     status: 'illustrative',
-    description: 'An invented request-and-review process, made for this interaction experiment. These are illustrative relationships, not observations from a real organization.',
+    description: 'An invented request-and-review process, made for this interaction experiment. These relationships are illustrative; no real organization is described.',
     limitation: 'Sequence and placement are categorical. Lines do not measure time, effort, frequency, or causal strength. Revealing extra steps does not establish that any real process contains them.',
   },
   stages: [{ id: 'request', label: 'Request' }, { id: 'review', label: 'Review' }, { id: 'complete', label: 'Complete' }],
@@ -31,7 +31,7 @@ export const hiddenWork: ProcessExperiment = {
     { id: 'request-clarify', from: 'request', to: 'clarify', kind: 'clarification', explanation: 'The request label conceals the work of clarifying the question.' },
     { id: 'review-context', from: 'review', to: 'context', kind: 'clarification', explanation: 'The review label conceals the search for missing context.' },
     { id: 'context-return', from: 'context', to: 'return', kind: 'rework', explanation: 'Missing context leads to a return for clarification in this invented sequence.' },
-    { id: 'return-clarify', from: 'return', to: 'clarify', kind: 'rework', explanation: 'The return reconnects the review to the original question. This is an illustrative loop, not a documented causal finding.' },
+    { id: 'return-clarify', from: 'return', to: 'clarify', kind: 'rework', explanation: 'The return reconnects the review to the original question. The loop is illustrative and documents no causal finding.' },
     { id: 'complete-receipt', from: 'complete', to: 'receipt', kind: 'verification', explanation: 'The complete label conceals a check on what the next person received.' },
   ],
 }

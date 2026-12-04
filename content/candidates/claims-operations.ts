@@ -64,7 +64,7 @@ export const claimsCandidate: Entry = {
     blueprint: {
       title: 'Pay, then verify. Verify, then pay.',
       caption: 'The same total-loss paperwork, before and after. The difference is when the paperwork is verified relative to payment, and what now helps people get it right.',
-      provenance: 'Reconstructed for this portfolio from project notes and my portfolio deck; it was not drawn at the time. A simplified documented process: roles are generic, no partner is named, and it shows where problems could enter and surface, not how often they happened.',
+      provenance: 'Reconstructed for this portfolio from project notes and my portfolio deck; it was not drawn at the time. A simplified documented process: roles are generic, no partner is named, and it shows where problems could enter and surface; how often they happened was not recorded.',
       shift: 'What moved: before, payment came first and verification after it, sometimes after the claim closed. After, verification comes first and payment waits for it.',
       lanes: [
         { id: 'customer', label: 'Customer', lineAfter: 'Line of interaction' },
@@ -105,7 +105,7 @@ export const claimsCandidate: Entry = {
         },
         {
           id: 'after', label: 'After: verify → pay',
-          summary: '“Complete” now means verified. Adjusters verify the paperwork before paying, the salvage partner checks it when something is uncertain, and payment goes out once the vehicle is picked up. Trade-off: customers wait before payment, not after closing.',
+          summary: '“Complete” now means verified. Adjusters verify the paperwork before paying, the salvage partner checks it when something is uncertain, and payment goes out once the vehicle is picked up. Trade-off: customers now wait earlier, before payment is released.',
           stages: [
             { label: 'Total loss', cells: [
               { lane: 'customer', text: 'Learns the vehicle is a total loss.' },
@@ -123,7 +123,7 @@ export const claimsCandidate: Entry = {
             ] },
             { label: 'Paid once picked up', note: 'Payment waits for verification', cells: [
               { lane: 'team', mark: 'change', text: 'Payment goes out once the paperwork is verified and the vehicle is picked up.' },
-              { lane: 'customer', text: 'Waits before payment, not after closing.' },
+              { lane: 'customer', text: 'The wait now comes before payment.' },
             ] },
           ],
         },
@@ -142,7 +142,7 @@ export const claimsCandidate: Entry = {
       { id: '41e8eff7-7faa-4350-8ba8-827721641966', section: 'response', kind: 'direct_observation', contribution: 'implemented', evidenceIds: [], text: 'The paperwork guide, support training deck, and onboarding program are distinct resources for different audiences.', limitation: 'Source pending. The reach of one is never combined with another.' },
       { id: '22229e3b-c7e6-4193-8855-b09427098bdd', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [], text: 'Trainers teach from a deck built from my training deck.', limitation: 'Source pending. Use is not effectiveness.' },
       { id: 'f3a8f704-380a-45f6-a9b7-2ced77765186', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [], text: 'Supervisors continue to share the guide across four offices, more than two years after it was posted.', limitation: 'Distribution and continued use, not measured effectiveness.' },
-      { id: 'd3279eeb-0fe7-467a-8b6e-47436d8a0f65', section: 'consequence', kind: 'hypothesis', contribution: 'designed_or_facilitated', evidenceIds: [], text: 'Making practitioner knowledge shareable may reduce reliance on a few experienced individuals.', limitation: 'Not measured; an open question, not a finding.' },
+      { id: 'd3279eeb-0fe7-467a-8b6e-47436d8a0f65', section: 'consequence', kind: 'hypothesis', contribution: 'designed_or_facilitated', evidenceIds: [], text: 'Making practitioner knowledge shareable may reduce reliance on a few experienced individuals.', limitation: 'Not measured; it remains an open question.' },
     ],
   },
   blocks: [

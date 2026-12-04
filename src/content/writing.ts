@@ -56,7 +56,7 @@ export const writings: Writing[] = [
     title: 'AI: A Tool vs. A Toy',
     subtitle: 'Purpose changes what becomes discoverable.',
     excerpt: 'Toys invite interaction, stimulate creativity, and foster learning through exploration.',
-    context: 'An early essay asking what changes when AI is approached not only as an instrument for output, but also as a medium for experimentation and discovery.',
+    context: 'An early essay on approaching AI as a medium for experimentation and discovery as well as an instrument for output.',
     tags: ['ai', 'curiosity', 'experimentation', 'play', 'governance'],
   },
   {

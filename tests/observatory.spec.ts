@@ -15,7 +15,7 @@ test('hub lists every experiment with native links, labels and no JavaScript', a
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Experiments*')
     await expect(page.getByText('The experiments below are invented or illustrative', { exact: false })).toBeVisible()
     // The layered connections field reads as text without JavaScript, every association a sentence.
-    const field = page.getByRole('region', { name: 'Follow the relationship, not the category.' })
+    const field = page.getByRole('region', { name: 'Follow a relationship from one piece of work to the next.' })
     await expect(field.locator('.pc-cfield-text')).toHaveAttribute('open', '')
     await expect(field.locator('.pc-cfield-list')).toContainText('#systems contains #operations')
     const index = page.locator('.pc-observatory-index')

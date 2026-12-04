@@ -40,7 +40,7 @@ export const careerEras: readonly Era[] = [
       { text: 'Designed a summer-long arts program for ages 4 to 17, and restored a kiln to teach ceramics' },
       { text: 'Introduced wireframes and mockups across a design department, and restructured how its work was filed' },
       { text: 'Handled the bulk of repairs during a battery-replacement program, as a front-line technical lead' },
-      { text: 'Made accessibility part of the build, not a review at the end', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
+      { text: 'Made accessibility part of the build from the start', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
     ],
   },
   {

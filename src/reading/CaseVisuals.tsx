@@ -50,7 +50,7 @@ export function AskItDifferently() {
       <fieldset className="case-visual-controls"><legend>Which question?</legend>{(Object.keys(questions) as QuestionKey[]).map(key => <label key={key}><input type="radio" name="ask-differently" checked={current === key} onChange={() => setCurrent(key)}/>{questions[key].label}</label>)}</fieldset>
       <div aria-live="polite"><QuestionCard id={current}/></div>
     </> : <div className="case-visual-pair"><QuestionCard id="agreement"/><QuestionCard id="influence"/></div>}
-    <p className="case-visual-caption">FIG · Conceptual illustration · example wording, not the survey instrument; shows no results</p>
+    <p className="case-visual-caption">FIG · Conceptual illustration · example wording; the real instrument and results are not shown</p>
   </section>
 }
 

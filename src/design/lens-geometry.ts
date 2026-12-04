@@ -40,7 +40,7 @@ export const constructionSteps: readonly { text: string; source: string }[] = [
   { text: 'The angle at C is a right angle, because triangle ACB stands on a diameter.', source: 'Thales; Book III, Proposition 31' },
   { text: `OA and OC are both radii and meet at a right angle, so AC = r√2 ≈ ${oneDecimal(measures.AC)}. BC is the same.`, source: 'Book I, Proposition 47' },
   { text: `Check: AC² + BC² = ${grouped(measures.ACsquared)} + ${grouped(measures.BCsquared)} = ${grouped(measures.ACsquared + measures.BCsquared)} = AB².`, source: 'Book I, Proposition 47' },
-  { text: 'The freehand line is drawn by hand, not computed. It is placed to pass through C: the construction fixes where they meet; the freehand finds its own way there.', source: 'The metaphor' },
+  { text: 'The freehand line is drawn by hand. It is placed to pass through C: the construction fixes where they meet; the freehand finds its own way there.', source: 'The metaphor' },
 ]
 
 /** A freehand-looking cubic path whose middle point is exactly C. */

@@ -115,7 +115,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           <div className="pc-fold-body">
             <PracticeInMotion example={example}/>
             <p className="pc-how-i-know"><strong>How I Know</strong> is the commitment behind every case study: it separates evidence, interpretation, contribution, implementation, and measured outcomes, and says what remains open.</p>
-            <p className="pc-purpose">The longer aim is to widen what people and communities can understand, question, imagine, and shape. That is an intention behind the work, not a measured result of it.</p>
+            <p className="pc-purpose">The longer aim is to widen what people and communities can understand, question, imagine, and shape. That is the intention behind the work; I have not measured it.</p>
             <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a>
           </div>
         </details>

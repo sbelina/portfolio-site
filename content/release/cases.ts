@@ -42,8 +42,8 @@ const base = (id: string, slug: string, createdAt: string) => ({
 
 /** Limitations for the inherited Claims statements, now that the owner's account is the attached evidence. */
 const claimsLimitations: Record<string, string> = {
-  'ed50dcf8-47c0-4ddd-af83-b910c458ad12': 'Describes the earlier process, not every claim.',
-  '3fb07550-5e1f-4326-b8dd-b01b62502d25': 'A ranking from the error log review, not a measured frequency.',
+  'ed50dcf8-47c0-4ddd-af83-b910c458ad12': 'Describes the earlier process in general; individual claims varied.',
+  '3fb07550-5e1f-4326-b8dd-b01b62502d25': 'A ranking from the error log review; frequency was not measured.',
   '9fa22fd6-7311-4b3f-b078-159e33f558a2': 'Leadership made the decision; who decides sufficiency and who releases payment did not change.',
   'df37a6b3-f276-4fc5-81b5-026de7435747': 'Taking part is not evidence of learning.',
   '41e8eff7-7faa-4350-8ba8-827721641966': 'The reach of one resource is never combined with another.',
@@ -99,8 +99,8 @@ const claims: Entry = {
     statements: claimsInvestigation.statements.map(statement => ({
       ...statement,
       ...(claimsLimitations[statement.id] ? { limitation: claimsLimitations[statement.id] } : {}),
-      ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'These four offices are all of the offices in the state. Distribution and continued use, not measured effectiveness.' } : {}),
-      ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I began the work unassigned and kept a log of recurring exceptions over four months.', limitation: 'A working record, not a controlled measure.' } : {}),
+      ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'These four offices are all of the offices in the state. This shows distribution and continued use; effectiveness was not measured.' } : {}),
+      ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I began the work unassigned and kept a log of recurring exceptions over four months.', limitation: 'A working record kept during the job, without controls.' } : {}),
       evidenceIds: ['direct_observation', 'documented_outcome', 'measured_result'].includes(statement.kind) ? [caseEvidence.claims.id] : [],
     })),
   },
@@ -123,8 +123,8 @@ const trust: Entry = {
     consequence: 'The adopted survey measures agreement and trust influence separately. The readout was discussed by 13 people across four functions, two of them directors. A year later it is **still cited in strategy briefs**. It narrowed plans toward life stages, away from weak scenarios, and a marketing lead’s follow-up took up drivers and proof points.',
     differently: 'Include detractors from the start. Distrust can reveal what retains, repairs, and grows trust.',
     notOwned: 'The external research partner conducted and synthesized the interviews and fielded the survey. Marketing and analytics leads co-built the framework and owned the decisions that followed.',
-    measurement: 'Fieldwork reached 800+ responses, above target, and the partner closed it early. The measures are self-report, not causal.',
-    limitations: 'Proposals are recommendations, not completed outcomes. The full framework was not implemented, and detractors were championed but not sampled. No revenue, retention, or trust increase is claimed.',
+    measurement: 'Fieldwork reached 800+ responses, above target, and the partner closed it early. The measures are self-reported and cannot show cause.',
+    limitations: 'Proposals are recommendations. The full framework was not implemented, and detractors were championed but not sampled. No revenue, retention, or trust increase is claimed.',
     artifacts: trustArtifacts,
     brief: {
       tension: 'Trust was treated as one attitude, how favorably people rate the company, although agreeing with an attribute does not mean it shapes trust.',
@@ -143,7 +143,7 @@ const trust: Entry = {
       stakes: 'A single favorability score could steer strategy toward what people already accept, rather than what moves their trust.',
       prevailing: 'Trust is one attitude: how favorably people rate the company.',
       alternatives: [
-        { option: 'One trust score', status: 'not_chosen', note: 'It shows how much, not why or for whom.' },
+        { option: 'One trust score', status: 'not_chosen', note: 'A single score measures how much; it cannot show why or for whom.' },
         { option: 'Measure agreement and trust influence separately', status: 'chosen', note: 'Both asked and reported separately in the adopted survey.' },
         { option: 'A perception-mapping framework', status: 'recommended', note: 'One of three designs I proposed, co-built with two marketing and analytics leads. The full framework was not implemented; a later follow-up took up drivers and proof points.' },
         { option: 'Include detractors as a distinct group', status: 'recommended', note: 'Not adopted.' },
@@ -164,8 +164,8 @@ const trust: Entry = {
     },
     statements: [
       { id: '0e5d8098-297b-4fe9-b2a1-5362db15d04f', section: 'investigation', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.trust.id], text: 'I set the general-to-specific interview sequence that the final guide followed.', limitation: 'The partner conducted the interviews.' },
-      { id: 'b54030f9-6a8d-4003-a61b-96bd9f14c3a4', section: 'consequence', kind: 'documented_outcome', contribution: 'influenced', evidenceIds: [caseEvidence.trust.id], text: 'A year later, the readout is still cited in strategy briefs.', limitation: 'Citation is use, not evidence of effect.' },
-      { id: 'a1cdac77-09ec-490c-8701-949e585a68b2', section: 'relationshipDiscovered', kind: 'practitioner_interpretation', contribution: 'identified', evidenceIds: [], text: 'Agreement and reported influence on trust answer different questions.', limitation: 'An interpretation about measurement, not a finding about what produces trust.' },
+      { id: 'b54030f9-6a8d-4003-a61b-96bd9f14c3a4', section: 'consequence', kind: 'documented_outcome', contribution: 'influenced', evidenceIds: [caseEvidence.trust.id], text: 'A year later, the readout is still cited in strategy briefs.', limitation: 'Citation shows use; effect was not measured.' },
+      { id: 'a1cdac77-09ec-490c-8701-949e585a68b2', section: 'relationshipDiscovered', kind: 'practitioner_interpretation', contribution: 'identified', evidenceIds: [], text: 'Agreement and reported influence on trust answer different questions.', limitation: 'My interpretation of how to measure trust; it does not identify what produces trust.' },
     ],
   },
 }
@@ -223,7 +223,7 @@ const ai: Entry = {
       learn: { tags: ['Synthesis', 'Grouping'], note: 'It could organize the requests into shared challenges. It could not show which would succeed, or any business impact.' },
     },
     statements: [
-      { id: '620fa637-dd52-47f3-8ae0-19e75f918ca9', section: 'investigation', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.ai.id], text: 'I synthesized 38 proposals into eight challenge areas, checking AI-assisted groupings by hand.', limitation: 'The grouping is my interpretation, not a count of distinct needs.' },
+      { id: '620fa637-dd52-47f3-8ae0-19e75f918ca9', section: 'investigation', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.ai.id], text: 'I synthesized 38 proposals into eight challenge areas, checking AI-assisted groupings by hand.', limitation: 'The grouping is my interpretation; it does not count distinct needs.' },
       { id: '04ccc97b-8007-406f-b6f5-b7d8283b6c48', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [caseEvidence.ai.id], text: 'The innovation team chose to run the sprint every year after the first one.', limitation: 'A program decision; it does not show my synthesis caused it.' },
     ],
   },
@@ -247,7 +247,7 @@ const telematics: Entry = {
     differently: 'Agree a backup and consent process for recordings before the sessions run, so recovery is never the method.',
     notOwned: 'Others conducted the sessions. The marketing analytics team designed and ran the follow-up, and product decisions were not mine.',
     measurement: 'Both scores come from the same five participants and are approximate. An NPS from five people is especially unstable.',
-    limitations: 'Five participants is a small sample, and the two instruments are not one scale or a causal story. Nothing here establishes why people left. The follow-up shows the research travelled, not that my recommendations were adopted. It described current users only; a future-state view would have let the teams design for what the app and program did not yet offer.',
+    limitations: 'Five participants is a small sample, and the two instruments are not one scale or a causal story. Nothing here establishes why people left. The follow-up shows the research travelled; whether my recommendations were adopted is unknown. It described current users only; a future-state view would have let the teams design for what the app and program did not yet offer.',
     brief: {
       tension: 'A large discount program was losing participants, and the session audio meant to explain why was unreliable.',
       call: 'I recovered findings from on-screen behavior, kept the usability and recommendation scores apart, and took the report beyond the app team.',
@@ -265,7 +265,7 @@ const telematics: Entry = {
       stakes: 'A large discount program was losing participants. Treating that as an app problem risked fixing the interface while the program’s value went unexamined.',
       prevailing: 'Update the application.',
       alternatives: [
-        { option: 'Update the app only', status: 'considered', note: 'It addresses the interface findings, not the program’s value.' },
+        { option: 'Update the app only', status: 'considered', note: 'It addresses the interface findings and leaves the program’s value untested.' },
         { option: 'Examine the program with marketing analytics', status: 'recommended', note: 'I took the report to that team, and they ran a follow-up survey.' },
       ],
       ownership: 'Marketing analytics decided the follow-up’s scope. Product teams owned changes to the app.',
@@ -283,7 +283,7 @@ const telematics: Entry = {
     },
     statements: [
       { id: '308e9680-09d1-43fe-b372-eec1deef1d03', section: 'investigation', kind: 'direct_observation', contribution: 'identified', evidenceIds: [caseEvidence.telematics.id], text: 'With the audio unreliable, I recovered findings from on-screen behavior.', limitation: 'The sessions were conducted by others; the method is described in the deep dive.' },
-      { id: '94e0af76-25b0-430b-b5fb-5f88a4a5d865', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [caseEvidence.telematics.id], text: 'After I took the report to marketing analytics, that team ran a follow-up survey of about 2,000 respondents.', limitation: 'Sequence, not proof that my recommendations were adopted.' },
+      { id: '94e0af76-25b0-430b-b5fb-5f88a4a5d865', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [caseEvidence.telematics.id], text: 'After I took the report to marketing analytics, that team ran a follow-up survey of about 2,000 respondents.', limitation: 'The order of events is documented; adoption of my recommendations is not.' },
     ],
   },
 }
@@ -298,7 +298,7 @@ const civic: Entry = {
     schemaVersion: 1, composition: 'comparison',
     visual: { left: 'Organized by office', right: 'Asked by step', explanation: 'Complete information is not the same as usable information.' },
     observedCondition: 'Voting information was organized *by office* and service category, while residents’ questions followed *the practical steps* they faced.',
-    workingExplanation: 'My interpretation: complete information can still be hard to use when it is sorted the way institutions are organized, not the way questions arise.',
+    workingExplanation: 'My interpretation: complete information can still be hard to use when it is sorted by the offices that publish it while questions arrive step by step.',
     investigation: 'We gathered residents’ questions door to door, on phone calls, on social media, through other organizations, at voter-registration events, and in conversations among the volunteers, and compared them with how official information was organized.',
     relationshipDiscovered: '==Voting categories ≠ residents’ questions.== One question could depend on **several offices**.',
     response: 'With the other directors and volunteers, I helped build one shared, plain-language answer source used across channels: social media, the website, email, a phone line, events, and print, including QR yard signs and T-shirts.',
@@ -342,7 +342,7 @@ const civic: Entry = {
     },
     statements: [
       { id: 'cd8ac815-e589-442b-8466-3a23780b05ed', section: 'investigation', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.civic.id], text: 'We gathered residents’ questions door to door, by phone, online, through partner organizations, and at events.', limitation: 'A shared volunteer effort.' },
-      { id: '7c9bb18d-0ce9-46c1-8332-d36f87484c3e', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [caseEvidence.civic.id], text: 'The $20,000 grant Vote Huntsville was offered the chance to co-sign was publicly awarded to United Women of Color.', limitation: 'Recognition of a partnership, not of one person. Formal co-signatory status and funding allocation are not documented here.' },
+      { id: '7c9bb18d-0ce9-46c1-8332-d36f87484c3e', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [caseEvidence.civic.id], text: 'The $20,000 grant Vote Huntsville was offered the chance to co-sign was publicly awarded to United Women of Color.', limitation: 'The recognition went to the partnership as a whole. Formal co-signatory status and funding allocation are not documented here.' },
     ],
   },
 }
@@ -365,7 +365,7 @@ const accessibility: Entry = {
     differently: 'Include people with the relevant visual differences in the review, instead of relying on simulation alone.',
     notOwned: 'A developer conducted the human review. The separate initiative, and its decisions, belong to others.',
     measurement: 'Nothing was measured. One simulated review is not a user test.',
-    limitations: 'One simulation is not proof of user failure or a standards violation, and the agent did not fail. The archived repository is a security precaution, not adoption. Earlier, repeatable checking is an intended benefit, not a measured saving.',
+    limitations: 'One simulation is not proof of user failure or a standards violation, and the agent did not fail. Archiving the repository was a security precaution and says nothing about adoption. Earlier, repeatable checking is an intended benefit; no saving was measured.',
     artifacts: accessibilityArtifacts,
     brief: {
       tension: 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?',
@@ -385,19 +385,19 @@ const accessibility: Entry = {
       ownership: 'The separate initiative and its decisions belong to others. A developer conducted the review.',
       implementation: 'The experiment informed a separate initiative already under way.',
       implications: [
-        { kind: 'resource', text: 'Earlier, repeatable checking could reduce later remediation. This is an intended benefit, not a measured one.' },
+        { kind: 'resource', text: 'Earlier, repeatable checking could reduce later remediation. This is an intended benefit and was not measured.' },
         { kind: 'unproven', text: 'No production deployment or measured saving is claimed.' },
       ],
     },
     method: {
       how: { tags: ['Prototype experiment', 'Deliberate removal', 'Agent check', 'Planned human review'], note: 'Accessibility code was removed on purpose to test the agent; a separate human review was planned.' },
       when: { tags: ['One experiment'], note: 'A single prototype, iterated between two agents.' },
-      who: { tags: ['Coding agent', 'Accessibility agent', 'One developer reviewer'], note: 'The review used simulated deuteranopia, not people with that vision.' },
+      who: { tags: ['Coding agent', 'Accessibility agent', 'One developer reviewer'], note: 'The review simulated deuteranopia; no one with that vision took part.' },
       learn: { tags: ['Test of a check', 'Simulation'], note: 'It could show the agent restoring removed code, and raise a visual question. It could not show user failure or a standards violation.' },
     },
     statements: [
       { id: 'd41ba4f0-7c7b-482d-bb94-7272375d2868', section: 'relationshipDiscovered', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.accessibility.id], text: 'The accessibility agent detected and restored code removed on purpose.', limitation: 'One prototype; not a general claim about the agent.' },
-      { id: '5d674066-e70e-42fc-9a2d-dc80f50a6bda', section: 'relationshipDiscovered', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.accessibility.id], text: 'A planned human review under simulated deuteranopia flagged that two labelled states might be hard to tell apart.', limitation: 'A simulation, not a test with people.' },
+      { id: '5d674066-e70e-42fc-9a2d-dc80f50a6bda', section: 'relationshipDiscovered', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [caseEvidence.accessibility.id], text: 'A planned human review under simulated deuteranopia flagged that two labelled states might be hard to tell apart.', limitation: 'A simulation; no one was tested.' },
     ],
   },
 }

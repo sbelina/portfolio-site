@@ -64,7 +64,7 @@ test('selected work shows each case in three layers, my part, and the case and d
 
 test('the purpose is stated as an intention, never as a result', async ({ page }) => {
   await page.goto(`${origin}/`)
-  await expect(page.locator('.pc-purpose')).toHaveText(/longer aim .* an intention behind the work, not a measured result of it\./)
+  await expect(page.locator('.pc-purpose')).toHaveText(/longer aim .* the intention behind the work; I have not measured it\./)
 })
 
 test('contact stays reachable; no résumé is linked until one is approved', async ({ page }) => {

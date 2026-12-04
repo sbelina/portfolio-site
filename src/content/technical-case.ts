@@ -45,7 +45,7 @@ export const technicalSections = [
   {
     id: 'evidence', title: 'An information model for evidence',
     items: [
-      'Case content is structured, not free text: stable identities, typed statements, figures that say what they count and how they were obtained, and outcome statuses. Schemas validate it at build time.',
+      'Case content is structured: stable identities, typed statements, figures that say what they count and how they were obtained, and outcome statuses. Schemas validate it at build time.',
       'A release loader publishes only an approved projection of that content. I approve a release by merging it; an audit fails the build if test fixtures or private material would reach the public site.',
       'Tests check that published figures exist in the approved records, so a number cannot drift into the site on its own.',
     ],
@@ -66,7 +66,7 @@ export const technicalSections = [
     ],
   },
   {
-    id: 'atlas', title: 'The Atlas of Inquiry: a representation, not the reality',
+    id: 'atlas', title: 'The Atlas of Inquiry: a map that shows its distortions',
     paragraphs: [
       'The Atlas places cases on a map by how alike they are. Each pair of cases is scored by hand on five dimensions (question, mechanism, methods, scale, and setting) with a written rationale. A weighted dissimilarity is computed from those scores, and a deterministic, multi-start metric multidimensional scaling (SMACOF) finds positions whose distances fit them as closely as it can.',
       'The fit is reported as stress, and residuals show where the map distorts. If any comparison is missing, the layout refuses to draw rather than treating unknown as similar or different. The cases are invented, and nearness on the map establishes neither truth, cause nor equivalence: it shows a scored judgment, inspectably.',
@@ -76,7 +76,7 @@ export const technicalSections = [
     id: 'limits', title: 'What this does not show',
     items: [
       'Automated checks do not establish full WCAG conformance; manual screen-reader and device testing is incomplete.',
-      'The Atlas and Inquiries are experiments on invented material, not findings.',
+      'The Atlas and Inquiries are experiments on invented material; they report no findings.',
       'Opt-in counting undercounts visits by design, so the site has no reliable traffic figures.',
     ],
   },

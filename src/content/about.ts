@@ -24,7 +24,7 @@ export const stormWorkflow = {
     { title: 'Flag and note the shipment', text: 'Mark it as related to the issue and leave notes, so the next person sees the history.' },
   ],
   outcome: 'Team leadership distributed the workflow across the United States, Canada, and beyond. By my estimate it cut the time of those chats by about a third.',
-  label: 'FIG · Reconstructed from memory · the original wasn’t saved · the time saved is my estimate, not a measurement',
+  label: 'FIG · Reconstructed from memory · the original wasn’t saved · the time saved is my estimate',
   why: 'It is the earliest version of a pattern in my later work: notice the condition that keeps coming back, then build the shared response once.',
 } as const
 

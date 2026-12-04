@@ -62,6 +62,6 @@ export function MoveTheCheckpoint() {
       <div><h3>{lenses.claims.early}</h3><Steps steps={order('claims', false)}/><p className="checkpoint-result" data-good="false">{outcome('claims', false, 'missing').text}</p></div>
       <div><h3>{lenses.claims.late}</h3><Steps steps={order('claims', true)}/><p className="checkpoint-result" data-good="true">{outcome('claims', true, 'missing').text}</p></div>
     </div>}
-    <p className="checkpoint-note">Conceptual illustration, not measured data. In this case, missing details were the most common problem, by my account.</p>
+    <p className="checkpoint-note">Conceptual illustration. In this case, missing details were the most common problem, by my account.</p>
   </section>
 }
