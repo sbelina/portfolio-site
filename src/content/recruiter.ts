@@ -68,4 +68,5 @@ export const contactReasons = [
  * sends through /api/contact; without one it prepares an email in the visitor's app. Set the key only after
  * Email Routing and the Worker's TURNSTILE_SECRET are in place (docs/codex/CONTACT-FORM.md).
  */
-export const contactDelivery = { turnstileSiteKey: null as string | null }
+/** The owner's Turnstile widget "Contact form" for producingcuriosity.com (added 4 December 2026). */
+export const contactDelivery = { turnstileSiteKey: '0x4AAAAAAGe7B7i5ZPwkU7sL' as string | null }

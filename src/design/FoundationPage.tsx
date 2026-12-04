@@ -12,7 +12,7 @@ import { CareerThread } from './CareerThread'
 import { careerHistory, education, recognition, speaking } from '../content/career'
 import { methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
-import { count } from '../analytics'
+import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
 import { differentiator, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
@@ -157,11 +157,22 @@ const contactProblems: Record<string, string> = {
   'too-fast': 'That was very quick. Wait a moment, then send again.',
   stale: 'This page has been open a long time. Reload it, then send again; copy your message first.',
   challenge: 'The spam check didn’t finish. Send again; the check refreshes itself.',
-  send: 'The message didn’t go through. Send it again, or write to me from your own email.',
+  send: 'The message didn’t go through. Send it again, or write to me directly at the address below.',
+}
+
+/**
+ * Copies text to the clipboard; if the browser refuses, the text stays visible on the page to select by hand.
+ * Used so a visitor whose email app does not open is never stuck (owner, 30 November).
+ */
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = () => { try { navigator.clipboard.writeText(text).then(() => setCopied(true), () => setCopied(false)) } catch { setCopied(false) } }
+  return <button type="button" className="pc-copy" onClick={copy} aria-live="polite">{copied ? 'Copied' : label}</button>
 }
 
 function Contact() {
   const [prepared, setPrepared] = useState(false)
+  const [draft, setDraft] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'wait'>('idle')
   const [problem, setProblem] = useState('')
   const [reason, setReason] = useState<string>(contactReasons[1].value)
@@ -174,7 +185,9 @@ function Contact() {
     if (value && contactReasons.some(item => item.value === value)) setReason(value)
     shown.current = Date.now()
     const siteKey = contactDelivery.turnstileSiteKey
-    if (!siteKey) return
+    // The widget is registered to the live hostname and the server accepts only live origins, so previews
+    // and local builds keep the dependable Prepare email path.
+    if (!siteKey || !isLive()) return
     // Server delivery: load Cloudflare Turnstile only on this page, only when configured.
     // If the check itself fails, fall back to preparing an email so the visitor is never stuck.
     const mount = () => { if (challenge.current && turnstile()) { turnstile()!.render(challenge.current, { sitekey: siteKey, callback: (value: string) => setToken(value), 'expired-callback': () => setToken(''), 'error-callback': () => { setToken(''); setDelivery(false) }, appearance: 'interaction-only' }); setDelivery(true) } }
@@ -191,6 +204,7 @@ function Contact() {
   const prepareEmail = (value: (name: string) => string) => {
     const subject = `${current.label}${value('organization') ? `: ${value('organization')}` : ''}`
     const body = [`Name: ${value('name')}`, `Email: ${value('email')}`, `Organization: ${value('organization')}`, `Reason: ${current.label}`, '', value('message')].join('\n')
+    setDraft(`To: ${recruiterContact.email}\nSubject: ${subject}\n\n${body}`)
     location.href = `mailto:${recruiterContact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setPrepared(true)
   }
@@ -238,7 +252,9 @@ function Contact() {
         <p className="pc-contact-note">{delivery ? 'Your message goes straight to my inbox. Nothing is stored on this site. A quick automated check keeps out spam.' : 'This opens your email app with your message written out, ready for you to send. Nothing is sent from this page.'}</p>
         {state === 'wait' ? <p className="pc-contact-note" role="alert">To keep spam out, the site sends one message every five minutes. Please try again in a few minutes; your text is still here.</p> : null}
         {state === 'error' ? <p className="pc-contact-note" role="alert">{contactProblems[problem] ?? 'That didn’t go through. Please send it again, or write to me from your own email.'}</p> : null}
-        {prepared ? <p className="pc-contact-note" role="status">Your email app should have opened with the message ready to send. If it didn’t, write from your own email app instead.</p> : null}
+        {prepared ? <div className="pc-contact-prepared" role="status"><p className="pc-contact-note">Your email app should have opened with the message ready to send. If it didn’t, copy the message and send it to <strong>{recruiterContact.email}</strong> from any email account.</p>{draft ? <CopyButton text={draft} label="Copy message"/> : null}</div> : null}
+        {/* The address in plain text, so no visitor depends on an email app opening. */}
+        <p className="pc-contact-direct">Prefer your own email? Write to <a href={`mailto:${recruiterContact.email}`}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
       </form>
     </section>
     <p className="pc-contact-elsewhere">Looking for my background first? <a href={publicPath('/about/')}>Career history and education</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>

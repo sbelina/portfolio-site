@@ -121,6 +121,12 @@
   .pc-contact-optional { font-weight: 400; color: var(--muted); }
   .pc-contact-note { color: var(--muted); font-size: var(--step--1); }
   .pc-contact-submit { margin: 0; }
+  /* The fallback when the email app does not open: the address as text, and the prepared message to copy. */
+  .pc-contact-direct, .pc-contact-prepared { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0; }
+  .pc-contact-direct a { overflow-wrap: anywhere; }
+  .pc-contact-prepared .pc-contact-note { margin: 0; flex-basis: 100%; }
+  .pc-contact-form .pc-copy { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: var(--step--1); }
+  .pc-contact-form .pc-copy:hover { border-color: var(--ink); }
   /* ── Observatory: the layered connections field ─────────────────────────── */
   .pc-cfield { margin-block: var(--space-6); }
   .pc-cfield-layers { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); border: 0; padding: 0; margin: var(--space-4) 0; min-width: 0; }

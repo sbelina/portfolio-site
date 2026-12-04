@@ -20,6 +20,8 @@ Spam defences:
 
 Until setup is complete, `/api/contact` answers 503 and the form keeps its current behaviour: **Prepare email** opens the visitor's own email app. The button always says which one will happen.
 
+So that no visitor is stuck when their email app doesn't open (common on work laptops), the page always shows the address as text with a **Copy address** button, and after **Prepare email** a **Copy message** button copies the prepared message for any email account (30 November). Because the address is now visible text, the Scrape Shield step below matters more.
+
 ## Owner setup (Cloudflare dashboard, about 10 minutes)
 
 1. **Email Routing**:
