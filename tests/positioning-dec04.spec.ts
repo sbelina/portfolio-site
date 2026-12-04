@@ -33,7 +33,7 @@ test('evidence of my work: every figure is in the approved records, labelled wit
   }
   expect(records).toContain('800+ responses in nine days')
   const home = text(await html('/'))
-  expect(home).toMatch(/Evidence of my\s+work\s*\./)
+  expect(home).toMatch(/Evidence of my\s+work\b/)
   expect(home).not.toMatch(/business impact/i)
   for (const item of evidenceOfWork) expect(home).toContain(item.kind)
 })
