@@ -86,7 +86,7 @@ export function ConnectionsField() {
   return <section className="pc-cfield" aria-labelledby="pc-cfield-title">
     <p className="pc-kicker">Connections field · layered</p>
     <h2 id="pc-cfield-title">Follow the relationship, not the category.</h2>
-    <p>The work, the thinking behind it and the earlier work it grew from, in three layers. Choose a point to trace what it connects to. <strong>These are associations I drew, not evidence of cause.</strong></p>
+    <p>The work, the thinking behind it, and the earlier work it grew from, in three layers. Choose a point to trace what it connects to. <strong>These are associations I drew, not evidence of cause.</strong></p>
     {enhanced ? <>
       <fieldset className="pc-cfield-layers"><legend className="pc-sr-only">Layers shown</legend>{(Object.keys(layerNames) as Layer[]).map(value => <label key={value}><input type="radio" name="pc-cfield-layer" checked={layer === value} onChange={() => { setLayer(value); setSelected(null); count('cfield-layer', value) }}/>{layerNames[value]}</label>)}</fieldset>
       <div className="pc-cfield-grid">

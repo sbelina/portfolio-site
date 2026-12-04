@@ -7,7 +7,7 @@ The owner's *Master Development Directive* repositions Producing Curiosity as th
 - **One positioning system** (`positioning` in `src/content/recruiter.ts`) now feeds the homepage, About, page titles, descriptions, structured data, `llms.txt` and the social image. The employment-facing identity is *Business & Technology Strategist*; *Applied Research & Systems Strategist* remains the name of the broader practice.
 - **The homepage** opens with “I make it easier for people and technology to improve each other’s work.”, then:
   - the supporting statement and the two domains;
-  - two actions: *Explore my work*, and *Career history and résumé*;
+  - three actions: *Explore my work*, *Request my résumé*, and *Career history*;
   - six selected pieces of work in three layers;
   - six classified figures under *Evidence of my work*;
   - the five categories;
@@ -93,11 +93,27 @@ Desktop and phone screenshots were inspected for:
 
 Practice, Field Notes, the Atlas and individual case pages were not re-inspected, because their layouts did not change. Manual screen-reader and real-device testing was not done.
 
+## Owner follow-up, 4 December: withheld material and house style
+
+The owner confirmed that employers stay unnamed and that the résumé is available on request, and asked for every deferral to read as *directive, intentional and strategic*.
+
+**Diagnosis.** The earlier copy led with what was missing ("Employers are described rather than named on this site"), gave no reason, and tucked the request into a `mailto:` link that does nothing without an email app. It read as an apology.
+
+**Pattern.** Every withheld item now follows four steps:
+1. Lead with the action (*Request my résumé*, *Request access*).
+2. Say what the reader gets (*Employers, titles, and dates are on my résumé.*).
+3. Give the reason as a choice (*I keep employers unnamed here, so confidential material stays protected and the work is read on its own terms.*).
+4. Route the request through Contact with its own reason (`/contact/?reason=resume`, `/contact/?reason=access`), so it arrives with context and works without an email app.
+
+The wording lives once, in `withheld` (`src/content/recruiter.ts`), and is used on Home, About, the career thread and every case page with a deep dive. Contact reasons are one list (`src/content/contact-reasons.ts`) shared by the form and the server; this also fixed the server rejecting *Technology collaboration*. `tests/positioning-dec04.spec.ts` checks that every offered reason is accepted and that the pattern appears on each page.
+
+**House style.** The serial (Oxford) comma now applies to every list of three or more in page copy, case content, metadata, the social image and documentation. About 210 lists were corrected; the verbatim essay and the retired archive were left as they are. The rule is recorded in `AGENTS.md` and the deck foundation. No automated test enforces it: a pattern check cannot tell a list from a clause reliably, so it remains an editorial check.
+
 ## Outstanding owner decisions
 
-1. Naming employers (the directive's Apple and Progressive sections are written without names).
-2. Publishing a public résumé. Until then, *Career history and résumé* leads to the history and a request link.
-3. Clearing the ~10,000-seller program scope for publication.
+1. ~~Naming employers.~~ Decided 4 December: employers stay unnamed.
+2. ~~Publishing a public résumé.~~ Decided 4 December: the résumé is sent on request through Contact.
+3. Clearing the ~10,000-seller program scope for publication. Recommendation: if cleared, show it once, on the Knowledge publishing case, as *program scope* (“about 10,000 sellers across 73 partner organizations”), never as reach or learning. Until then it stays private.
 4. The headline emphasis (**easier**, *people and technology*, *each other’s* in orange) and the six capability labels and plain headlines, which are editorial framings.
 5. Production deployment: merging the pull request.
 

@@ -53,8 +53,8 @@ export function AssumedObserved({block,evidence}:{block:AssumedObservedBlock;evi
  </>
  return <figure className="ao" data-enhanced={enhanced} aria-labelledby={prefix+'-title'} onKeyDown={event=>{if(event.key==='Escape'&&selected){event.stopPropagation();close()}}}>
   <figcaption><p className="ao-eyebrow">Inspect the reasoning</p><h2 id={prefix+'-title'}>{block.title}</h2><p>{block.question}</p></figcaption>
-  <p className="ao-instructions ao-enhanced-only">Select one assumption. Its evidence, explanation and limitations appear alongside it. Positions stay fixed.</p>
-  <p className="ao-fallback-only">Open an assumption below for its source, explained relationships and limitations. No graph interaction is required.</p>
+  <p className="ao-instructions ao-enhanced-only">Select one assumption. Its evidence, explanation, and limitations appear alongside it. Positions stay fixed.</p>
+  <p className="ao-fallback-only">Open an assumption below for its source, explained relationships, and limitations. No graph interaction is required.</p>
   <ul className="ao-legend" aria-label="Relationship line styles"><li>━ Documented</li><li>┄ Interpretation</li><li>··· Hypothesis</li></ul>
   <p className="ao-status" role="status" aria-live="polite">{selected?`Selected: ${block.assumptions.find(a=>a.id===selected)?.label??''} ${active.length} explained ${active.length===1?'connection':'connections'} available in the adjacent explanation.`:'No assumption selected.'}</p>
   <div className="ao-layout">
@@ -67,7 +67,7 @@ export function AssumedObserved({block,evidence}:{block:AssumedObservedBlock;evi
      <section className="ao-observations" aria-label="Observed evidence"><h3>Observed</h3><ul>{block.observations.map(o=><li ref={el=>{observations.current[o.id]=el}} key={o.id} data-active={active.some(c=>c.observationId===o.id)}><span className="ao-node" aria-hidden="true">◇</span><span>{o.label}<small>{active.some(c=>c.observationId===o.id)?'Connected to selection':'Evidence record'}</small></span></li>)}</ul></section>
     </div>
     <svg className="ao-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="Connections between assumptions and observations. Line length carries no numerical meaning.">
-     <title>Assumed → observed relationships</title><desc>Solid means documented; dashed means interpretation; dotted means hypothesis. The text explanation contains the same relationships and evidence. Geometry does not encode strength, distance or time.</desc>
+     <title>Assumed → observed relationships</title><desc>Solid means documented; dashed means interpretation; dotted means hypothesis. The text explanation contains the same relationships and evidence. Geometry does not encode strength, distance, or time.</desc>
      {block.connections.map(c=>{
       const from=anchors[c.assumptionId],to=anchors[c.observationId]
       if(!from||!to)return null

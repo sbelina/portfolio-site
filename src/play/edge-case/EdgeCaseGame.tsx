@@ -463,7 +463,7 @@ export function EdgeCaseGame() {
     if (revealRef.current === on) return
     revealRef.current = on
     setRevealing(on)
-    if (on) setAnnouncement('Revealing the system: routes, turns and timing.')
+    if (on) setAnnouncement('Revealing the system: routes, turns, and timing.')
     paint()
   }, [paint])
 
@@ -570,7 +570,7 @@ export function EdgeCaseGame() {
   const count = discoveries.filter(d => saved.discovered.includes(d.id)).length
   // The message rail (§13, M5): one line at a time, never over the arena.
   // M5: what you just did (Inspect, Reveal) answers first; then what the game noticed (discovery, hint, intro).
-  const rail = inspected && screen === 'playing' ? { kind: 'Inspect', text: inspected } : revealing && screen === 'playing' ? { kind: 'Reveal', text: `Time slowed to ¼. Routes, turns and timing. Complete: ${hud.taken} of ${game.current.required} samples.` } : notice ? { kind: 'Discovery', text: notice } : tipVisible && hintText && screen === 'playing' ? { kind: `Hint ${hintLevel}`, text: hintText } : hint && screen === 'playing' ? { kind: level.code, text: level.hint } : null
+  const rail = inspected && screen === 'playing' ? { kind: 'Inspect', text: inspected } : revealing && screen === 'playing' ? { kind: 'Reveal', text: `Time slowed to ¼. Routes, turns, and timing. Complete: ${hud.taken} of ${game.current.required} samples.` } : notice ? { kind: 'Discovery', text: notice } : tipVisible && hintText && screen === 'playing' ? { kind: `Hint ${hintLevel}`, text: hintText } : hint && screen === 'playing' ? { kind: level.code, text: level.hint } : null
 
   const entrance = (
     <div className="ec-entrance">
@@ -784,7 +784,7 @@ function HowToPlay() {
         <div><dt>Reveal</dt><dd>Pinch in and hold, or hold Space</dd></div>
         <div><dt>Inspect</dt><dd>Tap or click anything</dd></div>
         <div><dt>Turn a junction</dt><dd>Keep moving into one of its arms; a ring fills, then it turns the way you push</dd></div>
-        <div><dt>Menu</dt><dd>Escape, P or the menu button; arrows move through it, Escape goes back</dd></div>
+        <div><dt>Menu</dt><dd>Escape, P, or the menu button; arrows move through it, Escape goes back</dd></div>
         <div><dt>Restart</dt><dd>R, or Restart level in the menu</dd></div>
       </dl>
       <Legend/>

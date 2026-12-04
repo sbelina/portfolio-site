@@ -17,6 +17,6 @@ export function EvidenceOfWork() {
         <span className="pc-evidence-label">{item.label}</span>
       </a>
     </li>)}</ul>
-    <p className="pc-evidence-note">Each figure says what it counts: scale, output, reach, sustained use or recognition. None is a measure of revenue or return.</p>
+    <p className="pc-evidence-note">Each figure says what it counts: scale, output, reach, sustained use, or recognition. None is a measure of revenue or return.</p>
   </section>
 }

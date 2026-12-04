@@ -23,7 +23,7 @@ export const stormWorkflow = {
     { title: 'Set expectations', text: 'Explain the storm and the delay, and when to chat back in for advanced order support if it hasn’t arrived by the expected date.' },
     { title: 'Flag and note the shipment', text: 'Mark it as related to the issue and leave notes, so the next person sees the history.' },
   ],
-  outcome: 'Team leadership distributed the workflow across the United States, Canada and beyond. By my estimate it cut the time of those chats by about a third.',
+  outcome: 'Team leadership distributed the workflow across the United States, Canada, and beyond. By my estimate it cut the time of those chats by about a third.',
   label: 'FIG · Reconstructed from memory · the original wasn’t saved · the time saved is my estimate, not a measurement',
   why: 'It is the earliest version of a pattern in my later work: notice the condition that keeps coming back, then build the shared response once.',
 } as const
@@ -32,7 +32,7 @@ export const stormWorkflow = {
 export const professionalCapabilities = [
   { role: 'Organizational diagnostician', text: 'Identifies the mechanisms underlying recurring institutional problems.' },
   { role: 'Research strategist', text: 'Determines what needs to be investigated and what evidence can establish.' },
-  { role: 'Information systems designer', text: 'Redesigns how knowledge is structured, transmitted and made actionable.' },
+  { role: 'Information systems designer', text: 'Redesigns how knowledge is structured, transmitted, and made actionable.' },
   { role: 'Strategic facilitator', text: 'Helps groups develop shared understanding and make informed decisions.' },
   { role: 'Independent intellectual practitioner', text: 'Develops continuing questions beyond the immediate demands of assigned projects.' },
 ] as const
@@ -46,9 +46,9 @@ export const contributionAreas = {
   title: 'Where I can contribute',
   intro: 'Four kinds of contribution, each already shown in the published work.',
   items: [
-    { area: 'Research & business insights', text: 'Focused investigations, interpreted evidence, strategic implications and recommendations.', shown: ['brand-research', 'telematics', 'accessibility-ai'] },
-    { area: 'Opportunity assessment & strategy', text: 'Problem framing, emerging opportunities, comparative evaluation and prioritization.', shown: ['enterprise-ai', 'claims-operations'] },
-    { area: 'Technology innovation & enablement', text: 'Technology evaluation, experimentation, development, automation and adoption.', shown: ['accessibility-ai', 'operational-friction'], also: { label: 'Building technology that expands human inquiry', href: '/building-producing-curiosity/' } },
-    { area: 'Organizational performance & capability', text: 'Workflow improvement, knowledge systems, learning, implementation and sustained development.', shown: ['claims-operations', 'knowledge-binder', 'knowledge-publishing'] },
+    { area: 'Research & business insights', text: 'Focused investigations, interpreted evidence, strategic implications, and recommendations.', shown: ['brand-research', 'telematics', 'accessibility-ai'] },
+    { area: 'Opportunity assessment & strategy', text: 'Problem framing, emerging opportunities, comparative evaluation, and prioritization.', shown: ['enterprise-ai', 'claims-operations'] },
+    { area: 'Technology innovation & enablement', text: 'Technology evaluation, experimentation, development, automation, and adoption.', shown: ['accessibility-ai', 'operational-friction'], also: { label: 'Building technology that expands human inquiry', href: '/building-producing-curiosity/' } },
+    { area: 'Organizational performance & capability', text: 'Workflow improvement, knowledge systems, learning, implementation, and sustained development.', shown: ['claims-operations', 'knowledge-binder', 'knowledge-publishing'] },
   ],
 } as const

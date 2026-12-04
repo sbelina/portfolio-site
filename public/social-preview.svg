@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
   <title id="title">Producing Curiosity — Sami Belina, Business &amp; Technology Strategist</title>
-  <desc id="description">I make it easier for people and technology to improve each other’s work. Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working. Research and insights, innovation and enablement. Test. Show. Enable. Temporary typographic asterisk pending final owner artwork.</desc>
+  <desc id="description">I make it easier for people and technology to improve each other’s work. Turning research, human understanding, and technological capabilities into better business decisions, innovations, and ways of working. Research and insights, innovation and enablement. Test. Show. Enable. Temporary typographic asterisk pending final owner artwork.</desc>
   <!-- Colours mirror src/design/tokens.css (tests/palette.spec.ts); scripts/render-social-preview.ts renders the PNG with the live tokens and the site's fonts. -->
   <style>
     .paper { fill: #e6e4e0 } .ink { fill: #15191b } .muted { fill: #50565a } .signal { fill: #a3360e } .line { stroke: #6c7376 }
@@ -16,8 +16,8 @@
       <text class="head" x="70" y="366">work.</text>
     </g>
     <g class="muted" font-size="24">
-      <text x="70" y="430">Turning research, human understanding and technological capabilities</text>
-      <text x="70" y="462">into better business decisions, innovations and ways of working.</text>
+      <text x="70" y="430">Turning research, human understanding, and technological capabilities</text>
+      <text x="70" y="462">into better business decisions, innovations, and ways of working.</text>
     </g>
     <path class="line" d="M70 505H1130"/>
     <text class="muted" x="70" y="560" font-size="22">Research &amp; Insights · Innovation &amp; Enablement</text>

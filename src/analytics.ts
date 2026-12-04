@@ -50,7 +50,7 @@ export function showCountingNotice() {
   const no = browserSaysNo()
   notice.innerHTML = `<svg class="pc-count-glyph" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="15"/><path d="M8 20H32"/><circle cx="20" cy="20" r="4"/></svg>
     <div class="pc-count-copy"><p class="pc-count-title"><strong>${no ? 'Nothing is counted for you.' : 'May I count which parts of this site you use?'}</strong></p>
-    <p>${no ? 'Your browser asks sites not to track, so this site sends nothing.' : 'Only with your agreement: which case studies, figures and pieces you open, so I learn what produces curiosity. Never who you are: no cookies, no IDs, no IP addresses. Saying no is completely fine. (Cloudflare, which hosts the site, counts visits and countries for everyone, also without cookies.)'} <a href="/about/#counting">What’s counted</a></p>
+    <p>${no ? 'Your browser asks sites not to track, so this site sends nothing.' : 'Only with your agreement: which case studies, figures, and pieces you open, so I learn what produces curiosity. Never who you are: no cookies, no IDs, no IP addresses. Saying no is completely fine. (Cloudflare, which hosts the site, counts visits and countries for everyone, also without cookies.)'} <a href="/about/#counting">What’s counted</a></p>
     ${no ? '' : '<label class="pc-count-check"><input type="checkbox"> Count my visits anonymously</label>'}
     <p class="pc-count-actions"></p></div>`
   const actions = notice.querySelector('.pc-count-actions')!

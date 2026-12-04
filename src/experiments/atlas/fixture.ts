@@ -49,7 +49,7 @@ export const fixture = validateFixture({
     {id:'fixture-green-card',title:'Green card',
       observation:'An invented materials card is green. A facilitator asks whether the kit contains its adapter.',
       interpretation:'The status color and physical readiness are different accounts of the kit.',
-      limitation:'The script contains a question, not a verified missing adapter, delay or performance result.',
+      limitation:'The script contains a question, not a verified missing adapter, delay, or performance result.',
       sourcePassage:'Fictional script: “Kit card: green. Facilitator: Does this kit contain its adapter?”',
       profile:{question:['limits-of-signals'],mechanism:['proxy-assumption'],methods:['record-comparison'],scale:['encounter'],setting:['materials']}},
     {id:'fixture-shared-name',title:'Shared name',
@@ -78,7 +78,7 @@ export const fixture = validateFixture({
       profile:{question:['conditions-of-action'],mechanism:['category-mismatch'],methods:['record-comparison'],scale:['coordination'],setting:['materials']}},
   ],
   relationships:[
-    {id:'fixture-signals-comparison',fromId:'fixture-opened-notice',toId:'fixture-quiet-session',type:'shares-question',directional:false,status:'interpreted',rationale:'Both ask what a recorded signal can establish about understanding.',difference:'An opened message and silence in a session are different observations, not interchangeable measures.',boundary:'No common cause, comprehension level or effect is established.'},
+    {id:'fixture-signals-comparison',fromId:'fixture-opened-notice',toId:'fixture-quiet-session',type:'shares-question',directional:false,status:'interpreted',rationale:'Both ask what a recorded signal can establish about understanding.',difference:'An opened message and silence in a session are different observations, not interchangeable measures.',boundary:'No common cause, comprehension level, or effect is established.'},
     {id:'fixture-status-comparison',fromId:'fixture-green-card',toId:'fixture-changed-rule',type:'shares-question',directional:false,status:'interpreted',rationale:'Both invite inspection of what an administrative representation leaves unverified.',difference:'One concerns a kit status; the other records preparation of an instruction.',boundary:'This is an analogy about inquiry, not a shared finding or operational mechanism.'},
     {id:'fixture-card-dependency',fromId:'fixture-changed-rule',toId:'fixture-repeated-request',type:'informed',directional:true,status:'documented',rationale:'The fictional record explicitly identifies the changed rule as an input to writing the request card used in the later account.',difference:'Preparing the instruction and receiving a request are distinct activities.',boundary:'The arrow indicates a documented preparation dependency only; it does not assert that the rule caused the request.',sourcePassage:'Fictional script: “The organizer used the changed rule to write the request card. The same card was used for a later request asking which checklist applied.”'},
     {id:'fixture-unresolved-comparison',fromId:'fixture-shared-name',toId:'fixture-green-card',type:'may-contrast',directional:false,status:'proposed',rationale:'A shared label might be worth comparing with a status label.',difference:'The accounts concern different kinds of language and contain no shared observed mechanism.',boundary:'Excluded from drawn connections. A common word is insufficient to establish a meaningful relationship.'},

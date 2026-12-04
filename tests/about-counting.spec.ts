@@ -32,7 +32,7 @@ test('counting is opt-in: tick, then Agree; Disagree or the close button means n
   await page.goto(`${origin}/about/`)
   const card = page.locator('#counting')
   await expect(card.locator('.pc-counting-status')).toHaveText('You haven’t chosen yet, so nothing is counted.')
-  await expect(card).toContainText('Cloudflare, which hosts this site, counts visits, pages and the country')
+  await expect(card).toContainText('Cloudflare, which hosts this site, counts visits, pages, and the country')
   // The notice: Agree only works once the box is ticked.
   await page.evaluate(() => (window as Window & { pcShowCountingNotice?: () => void }).pcShowCountingNotice?.())
   const notice = page.getByRole('complementary', { name: 'What this site counts' })
@@ -86,7 +86,7 @@ test('About carries the career thread in place of a résumé, with proof links a
   } finally { await context.close() }
   await page.goto(`${origin}/about/`)
   await page.getByRole('radio', { name: /Next/ }).check()
-  await expect(page.locator('.pc-career-panel')).toContainText('Bring me the question your team is working on, or a role where research, strategy and technology meet.')
+  await expect(page.locator('.pc-career-panel')).toContainText('Bring me the question your team is working on, or a role where research, strategy, and technology meet.')
   await expect(page.locator('.pc-career-panel').getByRole('link', { name: /Start a conversation/ })).toHaveAttribute('href', '/contact/')
   await expect(page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
 })

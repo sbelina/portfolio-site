@@ -10,7 +10,7 @@ const origin = 'http://127.0.0.1:4175'
 test('identity is consistent across the homepage, title and description', async () => {
   // identity and the line under it.
   expect(professionalIdentity).toBe('Business & Technology Strategist')
-  expect(tagline).toBe('Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working.')
+  expect(tagline).toBe('Turning research, human understanding, and technological capabilities into better business decisions, innovations, and ways of working.')
   expect(practiceAreas).toEqual(['Research & Insights', 'Innovation & Enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
   expect(homeDescription.toLowerCase()).toContain('business and technology strategist')

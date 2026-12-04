@@ -368,7 +368,7 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
                 </button>
                 {explicitDive
                   ? phase === 'ready' ? <p className="intro-hint">Three steps done. Dive in when you’re ready.</p>
-                    : phase === 'question' ? <p className="intro-hint">Three steps, then dive in. Click, tap, swipe or press Enter. Skip any time.</p> : null
+                    : phase === 'question' ? <p className="intro-hint">Three steps, then dive in. Click, tap, swipe, or press Enter. Skip any time.</p> : null
                   : phase === 'ready' ? <p className="intro-hint">Three steps complete. One final action to dive in. Waiting will not advance the introduction.</p> : phase !== 'dive' && effect !== 'breakthrough' ? <p className="intro-hint">One action per step. Activate the phrase, drag, or swipe. Keyboard: Enter or Space. Skip at any time.</p> : null}
                 {explicitDive && (phase === 'steps' || phase === 'ready') ? <button
                   type="button"

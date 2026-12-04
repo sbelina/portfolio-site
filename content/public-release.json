@@ -4,54 +4,54 @@
   "note": "Prepared for owner review. This approval takes effect only when the owner merges the pull request that adds it to main; an agent never merges it on its own. Any change to an approved record stops the build until a new release is prepared and approved.",
   "manifest": {
     "schemaVersion": 1,
-    "releaseId": "ecea2d02-32ae-411d-8ad7-268f17ea71cb",
-    "applicationRevision": "2a947d694e94d2d01e644ea6f4d444b18dc012c5",
-    "contentRevision": "07d2a4ea594f33fdff6dd8946a49edb90d4fc014",
+    "releaseId": "db63501e-d516-434d-b521-4bbfc34f56ff",
+    "applicationRevision": "22d73aaa79371f12939f33e019cc0e54fc58e8aa",
+    "contentRevision": "22d73aaa79371f12939f33e019cc0e54fc58e8aa",
     "entries": [
       {
         "id": "6c2f9e3e-23c0-4362-ada4-7d18a6ed998a",
         "revision": 3,
-        "digest": "7033d0f285e338b5da2ad3b6eaedfcaf949a4dbdf2b826dbcca14d9dbb75a762"
+        "digest": "3ccec5ca3ff6b02a2206fb248f5eeb1fffe1c10b6a9f0b4ce5679168ea83c6c0"
       },
       {
         "id": "4c5ececa-e308-4a31-9566-b3cd2fc7a0b2",
         "revision": 1,
-        "digest": "d96986ff681d993a037c255563605fae1f7e7fec93fcd4a10e171095e82d5fbd"
+        "digest": "6fa2aba85832a935f7eb1f73eaa529927aa8935dd780deb95d4ee06fa20ad80c"
       },
       {
         "id": "8a218cf2-1ad6-461a-af6e-3f7ccadd9429",
         "revision": 1,
-        "digest": "1198cb38556c7d69364b2ef2abb0e117c9f4f09f112ab12ce50a5a8bd7c06465"
+        "digest": "9118a45c6ba80d76872a3d9630a7170f6c751990c8ffa833dd1a8a0b3ab3b4dc"
       },
       {
         "id": "1bb43e26-f27a-4493-b16f-e68682838023",
         "revision": 1,
-        "digest": "86bc57905885b14d438630483d3507248b0a492118d15315574ebf2c90151832"
+        "digest": "5e427a687a0b76dacb0b700d63bc470d925f0b4f305874769e1faf9bb5a9ff38"
       },
       {
         "id": "873dde95-923f-41a0-bd19-55041eb4aae1",
         "revision": 1,
-        "digest": "7028929b9e324497944c68996948350a0e46b0f7ce18915ae8198998418fa066"
+        "digest": "1357bd4f4d2b380b8268194a2ca25108665f5235e17ee90323452d1ac88d609e"
       },
       {
         "id": "36e61934-b32a-4b04-a9c2-d6f99b73b5a2",
         "revision": 1,
-        "digest": "6849c440c05aab1f6c8eab9e1b2198e7185c039cb90785d3ff44add72567c889"
+        "digest": "8f8aa2487d537899e4ffa710b630576a1c4f339e7eb06539f607835c0761df1e"
       },
       {
         "id": "4b9bd07b-87ba-4040-a2d6-82f904b9d59a",
         "revision": 1,
-        "digest": "32924b2461047b697041656661a4bc80c9d79820e0f382e80b33d88306fd8e8c"
+        "digest": "22311d0468086dfcaf34ad6ef9f38f3b5a72983cc673157d2c8553c3d834cbf5"
       },
       {
         "id": "53b25756-4072-4d5d-a495-9b5173474084",
         "revision": 1,
-        "digest": "f10f6bbfb1195d26e538251a190a391961c34f5314f1dd45c91f49471e001ba8"
+        "digest": "72207b6aada7ae75aa7b752d01174b5bb621e33b8d125a8451b42340c1c04b3b"
       },
       {
         "id": "cab071fd-fbb8-4b7e-9a62-460d754a16da",
         "revision": 1,
-        "digest": "953b7e105bc22c8ab0dacffb70c14229d5608b935dece2c8f39beb7804f210ab"
+        "digest": "ffa25adfc5ffe2fd8308f8ed771404a8fdd24e5e3ac6c7d0694a8fbdf28f553d"
       }
     ],
     "relationships": [],
@@ -59,55 +59,55 @@
       {
         "id": "bbe7912c-5fab-4fee-8491-ad17b75ecaa6",
         "revision": 1,
-        "digest": "60315d93106ffa9de59cc5702732a9907ae2fd65b6f3956ba3e721c6b10489eb"
+        "digest": "3f20e0867f456de575d7c81a7a857500f0c2727ae6bc1bfd91c9d213b7b16c45"
       },
       {
         "id": "226615be-b54f-4f3a-a3f9-61ceb2ff09b6",
         "revision": 1,
-        "digest": "9ce9ba77473014a34c71db640801a3e11b05989c4d77ad12fc46be3f8b82f4d9"
+        "digest": "92ce3b60af099d93599a13286cdcf895bc3232126511acd48c7039a43e6efae7"
       },
       {
         "id": "e9018f2c-bb53-48b8-9ed0-1d899606427f",
         "revision": 1,
-        "digest": "b44fb02487e31e42af3f192a764fab8d8129c5487e0ed3e89d131725928b8f6f"
+        "digest": "c8628cd3c7348334264f330ff29b382021b94187add0b4aae713aafb44b8ae8c"
       },
       {
         "id": "61b0ec9b-4905-4e9b-8924-a6f57bd48e1f",
         "revision": 1,
-        "digest": "a8924a02579ff64f7bf1d04638c63ebc6fe048329ee4525ee5adad25692c8994"
+        "digest": "f348a40bf4b40f5993c0c65c37936595193219db5aa4e84914f1d8ce35387d52"
       },
       {
         "id": "5d9df463-5711-470d-94a1-839960a22ce4",
         "revision": 1,
-        "digest": "b6a5d121c439f2d93adb6a5a7b12eff4e297a70002dd5ed4ce905ba46a0e951c"
+        "digest": "d39358d49f0204ec102057e6ec7f1d4d4aaa0c8da91177a71697ee6eed7ba1bf"
       },
       {
         "id": "3d35db3f-f6f1-4d54-8eae-bacc1b78d0ab",
         "revision": 1,
-        "digest": "2a48385314bf95d7b22c8672511ff99f187b2edb2a21063c15e9cddc307ada29"
+        "digest": "4ac56ab2f90d55dc72df00c1cdb56797f1f681a3d543f0b02e4b7b04cf8c891d"
       },
       {
         "id": "9afb5150-a45f-42fa-b169-a2debb79d020",
         "revision": 1,
-        "digest": "e74f3eee4c6857d2cdb23e140862693bb5cd6527a267daebd19e5a927cec9340"
+        "digest": "133ac9c08322ccdff32ff18cfb97ed254a297a91ab0dfc6356918ed798c854a5"
       },
       {
         "id": "70945299-c9ac-4f09-bdc8-d73e68231d93",
         "revision": 1,
-        "digest": "80ba99a4dd11c1c5acf7da3b39ce4174263d5aa63e6eea404f21a67aafc30192"
+        "digest": "99eefe07a2af6476b1efe8ad8513c8e70d0e53cf3766554bc542e25c68e3bbcc"
       },
       {
         "id": "234c7525-456e-4aa9-aae3-8e4bcda9a918",
         "revision": 1,
-        "digest": "09fa92a13d760cda08fe9de8ec7e794c6fcd009921eb95701063f7ed944df298"
+        "digest": "99488e2588111d1efdd375f9e238894767ead8c70230b4b900160969e5a38a3b"
       }
     ],
     "assets": [],
     "aliases": []
   },
   "approval": {
-    "candidateDigest": "2ebabcc49b92db3f4014fe4b55690a883cd6bbc6986efc8f08ad3710e1ac1d4a",
+    "candidateDigest": "1ebc28b2e6c26035945685feb32d1929cbd881071e2b7587c98af1d52e267d9d",
     "approvedBy": "Sami Belina, by merging the pull request that adds this release to main",
-    "approvedAt": "2026-12-04T15:37:39.822Z"
+    "approvedAt": "2026-12-04T15:44:27.023Z"
   }
 }

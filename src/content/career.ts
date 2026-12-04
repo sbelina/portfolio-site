@@ -32,11 +32,11 @@ export const careerEras: readonly Era[] = [
     id: 'foundations',
     years: '2011–2019',
     title: 'Foundations',
-    subtitle: 'Design, code and access',
+    subtitle: 'Design, code, and access',
     setting: 'A design degree (2011–2016), with roles at a web-hosting company serving small businesses (2012–2013), a summer camp (2015–2016), a web design firm (2017–2018) and an authorized device-repair provider (2018–2019)',
     turn: 'I learned that working and usable are separate tests.',
     parts: [
-      { text: 'Consulted small-business owners on hosting, websites and being found in search' },
+      { text: 'Consulted small-business owners on hosting, websites, and being found in search' },
       { text: 'Designed a summer-long arts program for ages 4 to 17, and restored a kiln to teach ceramics' },
       { text: 'Introduced wireframes and mockups across a design department, and restructured how its work was filed' },
       { text: 'Handled the bulk of repairs during a battery-replacement program, as a front-line technical lead' },
@@ -67,7 +67,7 @@ export const careerEras: readonly Era[] = [
     turn: 'I learned that the costliest problems were the ones explained wrong.',
     parts: [
       { text: 'Diagnosed operational failures without an assignment, and moved where verification happens', proof: { label: 'Insurance operations · process & service design', href: '/investigations/claims-operations/' } },
-      { text: 'Automated repetitive entry with tools we already had; peers, a supervisor and a manager adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
+      { text: 'Automated repetitive entry with tools we already had; peers, a supervisor, and a manager adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
       { text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' } },
       { text: 'Designed survey measures that kept agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' } },
       { text: 'Recovered usability findings when the session audio failed', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' } },
@@ -87,7 +87,7 @@ export const careerNext = {
   subtitle: 'Systems strategy, before the fix',
   turn: 'I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making, where understanding the problem can change the direction of the solution.',
   text: 'Investigating the assumptions and mechanisms shaping institutional outcomes, developing alternatives, and helping decision-makers change how systems work.',
-  ask: 'Bring me the question your team is working on, or a role where research, strategy and technology meet.',
+  ask: 'Bring me the question your team is working on, or a role where research, strategy, and technology meet.',
 } as const
 
 /**
@@ -97,8 +97,8 @@ export const careerNext = {
  * at the owner's preference; the official title appears on the résumé, which is available on request.
  */
 export const careerHistory = [
-  { years: 'Ongoing', role: 'Producing Curiosity (independent practice)', setting: 'This site, its experiments and writing', adds: 'Technology development with AI assistance, information design and experimental inquiry, as an Applied Research & Systems Strategist.' },
-  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Official title on my résumé.', adds: 'Investigation, research design and recommendations inside a large enterprise, alongside enterprise innovation and AI evaluation.' },
+  { years: 'Ongoing', role: 'Producing Curiosity (independent practice)', setting: 'This site, its experiments, and writing', adds: 'Technology development with AI assistance, information design, and experimental inquiry, as an Applied Research & Systems Strategist.' },
+  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Official title on my résumé.', adds: 'Investigation, research design, and recommendations inside a large enterprise, alongside enterprise innovation and AI evaluation.' },
   { years: '2021', role: 'Publishing Specialist (six-month contract loan-in)', setting: 'Sales enablement, a global consumer-technology company', adds: 'Commercial enablement for different partner audiences, and governance of the information reports depend on.' },
   { years: '2020–2021', role: 'Service Chat Specialist', setting: 'Remote customer support, the same company', adds: 'Recurring patterns in service conversations, traced upstream and turned into a reusable response.' },
   { years: '2019–2021', role: 'Product Zone Specialist; selected for Creative', setting: 'Retail, the same company', adds: 'Customer-facing product guidance, where people decide what to buy and learn to use it.' },
@@ -122,7 +122,7 @@ export const recognition = [
 
 /** Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional. */
 export const speaking: readonly { title: string; where: string; text?: string }[] = [
-  { title: 'Navigating the Digital Realm', where: 'Company-wide conference talk', text: 'Inclusive design, accessibility and innovation.' },
+  { title: 'Navigating the Digital Realm', where: 'Company-wide conference talk', text: 'Inclusive design, accessibility, and innovation.' },
   { title: 'Designing for What Isn’t Said', where: 'Inclusive design talk' },
   { title: 'Inclusive UI language', where: 'World Usability Day', text: 'Co-built and co-facilitated the day’s section on inclusive interface language.' },
   { title: 'Identifying AI-generated images', where: 'AI Summer Camp presentation', text: 'How to recognize generated images, and what that means for working with AI.' },

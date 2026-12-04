@@ -30,7 +30,7 @@ export function CountingChoice() {
           <li><strong>Counted, only if you agree:</strong> the page, the action (for example, “split a point” or “opened a case study”) and the day.</li>
           <li><strong>Never kept:</strong> cookies, IDs, IP addresses, your browser’s details, what you type, or your path through the site.</li>
           <li><strong>Never counted:</strong> until you agree, when you say no, or when your browser sends Do Not Track or Global Privacy Control.</li>
-          <li><strong>Also, for every visitor:</strong> Cloudflare, which hosts this site, counts visits, pages and the country they come from with its Web Analytics. It uses no cookies and does not identify you. This choice does not change it.</li>
+          <li><strong>Also, for every visitor:</strong> Cloudflare, which hosts this site, counts visits, pages, and the country they come from with its Web Analytics. It uses no cookies and does not identify you. This choice does not change it.</li>
         </ul>
         <p>Saying no is completely fine. Your choice is remembered in this browser only, and you can change it here at any time.</p>
       </div>

@@ -33,10 +33,10 @@ function Learning() {
   return <>
     <Banner/>
     <p className="pc-kicker">Learning &amp; facilitation</p><h1>Designing conditions for other people’s understanding</h1>
-    <p className="pc-lead">Three different kinds of material, kept apart so that experience, method and aspiration are not mistaken for one another.</p>
+    <p className="pc-lead">Three different kinds of material, kept apart so that experience, method, and aspiration are not mistaken for one another.</p>
     <section className="pc-section" aria-labelledby="learning-demonstrated"><p className="pc-kicker">1 · Demonstrated practice</p><h2 id="learning-demonstrated">What has been done</h2>
-      <p>Candidate: facilitation, workshop design, training resources and knowledge transfer from existing professional work. Each needs a source; nothing here says who delivered every session.</p>
-      <Pending>Choose one substantiated case, preferably the Claims knowledge-development work or a documented workshop, and supply sanitized artifacts. It stays unpublished until its wording, sources and rights are approved.</Pending>
+      <p>Candidate: facilitation, workshop design, training resources, and knowledge transfer from existing professional work. Each needs a source; nothing here says who delivered every session.</p>
+      <Pending>Choose one substantiated case, preferably the Claims knowledge-development work or a documented workshop, and supply sanitized artifacts. It stays unpublished until its wording, sources, and rights are approved.</Pending>
       <h3>Each learning-design case shows</h3><ol>{learningCase.map(item => <li key={item}>{item}</li>)}</ol>
     </section>
     <section className="pc-section" aria-labelledby="learning-methods"><p className="pc-kicker">2 · Transferable methods</p><h2 id="learning-methods">Methods that carry across settings</h2>
@@ -44,7 +44,7 @@ function Learning() {
       <p><a href={publicPath('/practice/')}>How these appear in the inquiry practice</a></p>
     </section>
     <section className="pc-section" aria-labelledby="learning-prospective"><p className="pc-kicker">3 · Prospective educational research</p><h2 id="learning-prospective">Questions not yet tested</h2>
-      <p>How critical thinking, inquiry, epistemic reasoning and learner independence develop, and how they could be assessed. These are directions of interest, not evidence of effectiveness with any group of learners.</p>
+      <p>How critical thinking, inquiry, epistemic reasoning, and learner independence develop, and how they could be assessed. These are directions of interest, not evidence of effectiveness with any group of learners.</p>
       <h3>Proposed experience: How do we know what we know?</h3>
       <p><strong>Untested concept.</strong> No sessions have been run; there is no participant feedback or learning result.</p>
       <ol>{inquiryActivity.map(step => <li key={step}>{step}</li>)}</ol>

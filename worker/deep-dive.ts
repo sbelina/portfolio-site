@@ -92,7 +92,7 @@ const notOpen = () => `<p class="pc-kicker">Deep dive</p><h1>Deep dives are not 
 
 function loginForm(next: string, failed: boolean) {
   return `<p class="pc-kicker">Deep dive · password required</p><h1>Open the deep dive</h1>
-<p>The deep dive is the longer version of a case study, with the process, working artifacts and sources in more detail. Every case study’s public version stays open to everyone.</p>
+<p>The deep dive is the longer version of a case study, with the process, working artifacts, and sources in more detail. Every case study’s public version stays open to everyone.</p>
 ${failed ? '<p class="deep-dive-error" role="alert">That password did not work. Check it and try again, or ask for access below.</p>' : ''}
 <form class="deep-dive-login" method="post" action="/deep-dive/login">
   <input type="hidden" name="next" value="${escapeHtml(next)}">

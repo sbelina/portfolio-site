@@ -45,7 +45,7 @@ test('the capability filter is optional, keyboard operable, announces its count 
 
 test('the homepage orients first: identity, tagline, explore and work-with-me actions, capabilities and three pathways', async () => {
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working.')
+  expect(home).toContain('Turning research, human understanding, and technological capabilities into better business decisions, innovations, and ways of working.')
   expect(home).toMatch(/href="\/investigations\/"[^>]*>Explore my work/)
   expect(home).toContain('>Work with me')
   for (const capability of capabilities) expect(home).toContain(`href="/investigations/?capability=${capability.id}"`)

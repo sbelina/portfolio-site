@@ -12,5 +12,5 @@ export const caseSearch: Readonly<Record<string, { title: string; description: s
   'accessibility-ai': { title: 'AI-assisted development and accessibility evaluation', description: 'An experiment pairing a coding agent with an accessibility agent and human review: what automated checks settled, and what they did not.' },
   'operational-friction': { title: 'Operational automation: removing repetitive data entry', description: 'An operational automation case study: automating repetitive entry with existing tools while keeping security inputs and judgment with people.' },
   'knowledge-binder': { title: 'Knowledge management: one shared training binder', description: 'A knowledge architecture case study: turning six kinds of scattered source into one shared digital binder every new administrator receives.' },
-  'knowledge-publishing': { title: 'Content governance, metadata and learning design', description: 'A content governance case study: auditing a team’s metadata tags, designing a representation audit, and leading learning collections for four audiences.' },
+  'knowledge-publishing': { title: 'Content governance, metadata, and learning design', description: 'A content governance case study: auditing a team’s metadata tags, designing a representation audit, and leading learning collections for four audiences.' },
 }

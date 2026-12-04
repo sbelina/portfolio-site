@@ -22,16 +22,16 @@ import { conjunctionConjecture, type Essay } from '../content/essays/conjunction
 import { Stressed } from '../content/emphasis'
 
 export const foundationPages = {
-  practice: { path: '/practice/', title: 'Research methods and practice', description: 'Test. Show. Enable. A flexible inquiry practice for examining explanations, evidence and useful action.', indexable: true },
+  practice: { path: '/practice/', title: 'Research methods and practice', description: 'Test. Show. Enable. A flexible inquiry practice for examining explanations, evidence, and useful action.', indexable: true },
   patterns: { path: '/patterns/', title: 'Related. Not equivalent.', description: 'Conceptual distinctions and questions for exploring how explanations change. Case-supported connections remain subject to evidence review.', indexable: true },
-  writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },
+  writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays, and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },
   about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Applied Research & Systems Strategist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
-  work: { path: '/work-with-me/', title: 'Work with me', description: 'Work with Sami Belina: organizational diagnosis, research strategy, strategic discovery and knowledge enablement, and how an engagement unfolds.', indexable: true },
-  conjunction: { path: '/writing/conjunction-conjecture/', title: 'Conjunction Conjecture', description: 'An essay by Sami Belina on how small words such as and, or, but, because and even though shape what a question invites people to say.', indexable: true },
-  technical: { path: technicalCase.path, title: technicalCase.title, description: 'How Sami Belina builds and evaluates technology for inquiry: architecture, an evidence information model, AI-assisted development under human judgment, testing, privacy and the Atlas of Inquiry.', indexable: true },
+  work: { path: '/work-with-me/', title: 'Work with me', description: 'Work with Sami Belina: organizational diagnosis, research strategy, strategic discovery, and knowledge enablement, and how an engagement unfolds.', indexable: true },
+  conjunction: { path: '/writing/conjunction-conjecture/', title: 'Conjunction Conjecture', description: 'An essay by Sami Belina on how small words such as and, or, but, because, and even though shape what a question invites people to say.', indexable: true },
+  technical: { path: technicalCase.path, title: technicalCase.title, description: 'How Sami Belina builds and evaluates technology for inquiry: architecture, an evidence information model, AI-assisted development under human judgment, testing, privacy, and the Atlas of Inquiry.', indexable: true },
   contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
-  observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Inquiries, Edge Case and Reveal the hidden work. Their contents are invented.', indexable: false },
-  system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states and native disclosures.', indexable: false },
+  observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Inquiries, Edge Case, and Reveal the hidden work. Their contents are invented.', indexable: false },
+  system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states, and native disclosures.', indexable: false },
 } as const
 export type FoundationKind = keyof typeof foundationPages
 
@@ -47,13 +47,13 @@ const inquiry = [
 /** Each move's output, with an example from a published investigation. */
 const practiceOutputs = [
   { move: 'Test', output: 'A better explanation of what is causing the problem, tested against the record.', example: 'Insurance operations: the errors were real, but when they were found was the problem.', href: '/investigations/claims-operations/' },
-  { move: 'Show', output: 'The evidence, alternatives and uncertainty laid out so a decision-maker can weigh them.', example: 'Customer research: agreement and trust influence, measured and reported separately.', href: '/investigations/brand-research/' },
+  { move: 'Show', output: 'The evidence, alternatives, and uncertainty laid out so a decision-maker can weigh them.', example: 'Customer research: agreement and trust influence, measured and reported separately.', href: '/investigations/brand-research/' },
   { move: 'Enable', output: 'A change people can carry out and keep using: a checkpoint, a resource, a format.', example: 'Insurance operations: guides and training built from administrators’ knowledge, in use statewide.', href: '/investigations/claims-operations/' },
 ] as const
 
 /** The anatomy of a public case page, for the annotated plate on Practice. Structural, with no case claims. */
 const caseAnatomy = [
-  { pin: 'At a glance', note: 'What changed, first.', detail: ' The result, then the problem, what I did and how I knew.' },
+  { pin: 'At a glance', note: 'What changed, first.', detail: ' The result, then the problem, what I did, and how I knew.' },
   { pin: 'The decision', note: 'What was at stake.', detail: ' The explanation people held, the options and what became of each, and who decided.' },
   { pin: 'Observed, interpreted, decided', note: 'How I Know, in layers.', detail: ' What was seen, what it was taken to mean, and what was chosen, kept apart.' },
   { pin: 'The four questions', note: 'The full account.', detail: ' What was the problem, how I knew, what I did, what changed.' },
@@ -114,7 +114,7 @@ function Patterns() {
     <p className="pc-kicker">Explore connections</p><h1>Related. Not equivalent.</h1>
     <p className="pc-lead">A useful connection preserves the difference between the things it brings together.</p>
     <p className="pc-boundary">These are conceptual starting questions, not universal findings or a map of verified case relationships. Three link to a published case study that shows one instance.</p>
-    <div className="pc-distinction-list">{distinctions.map(item => <section key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study</a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
+    <div className="pc-distinction-list">{distinctions.map(item => <section key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence, and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study</a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
     <section className="pc-section"><h2>What makes a connection useful?</h2><p>Name what is connected, why the distinction matters, what supports the relationship, and where it stops explaining. Keep interpretations and hypotheses visible as such.</p><p>This overview does not generate or approve graph edges between investigations.</p><a className="pc-text-link" href={publicPath('/practice/')}>Read the inquiry practice</a></section>
   </>
 }
@@ -138,7 +138,7 @@ function Observatory() {
       <p>{item.text}</p>
       {'also' in item ? <p><a className="pc-text-link" href={publicPath(item.also.href)}>{item.also.label}</a></p> : null}
     </li>)}</ul>
-    <p className="pc-boundary">How these are built, tested and kept honest about what they show: <a className="pc-text-link" href={publicPath(technicalCase.path)}>{technicalCase.title}</a>.</p>
+    <p className="pc-boundary">How these are built, tested, and kept honest about what they show: <a className="pc-text-link" href={publicPath(technicalCase.path)}>{technicalCase.title}</a>.</p>
   </>
 }
 
@@ -337,7 +337,7 @@ function About() {
 function Writing() {
   return <>
     <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
-    <p className="pc-lead">Essays, notes and earlier work: the thinking behind the case studies, kept separate from them.</p>
+    <p className="pc-lead">Essays, notes, and earlier work: the thinking behind the case studies, kept separate from them.</p>
     <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The others are descriptions and excerpts; their full texts will be published here once they are recovered from their originals, and nothing is reconstructed from summaries.</p>
     <LensInterlude/>
     <section className="pc-section" aria-labelledby="writing-notes-title"><h2 id="writing-notes-title">Field notes and essays</h2>
@@ -397,7 +397,7 @@ function WorkWithMe() {
       <ul className="pc-work-limits">{engagementLimits.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="work-proof-title"><h2 id="work-proof-title">The work behind the practice</h2>
-      <p>Each case study shows the evidence, my part, what changed and its limits.</p>
+      <p>Each case study shows the evidence, my part, what changed, and its limits.</p>
       <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a> <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a></p>
     </section>
     <section className="pc-section" aria-labelledby="work-dimensions-title"><h2 id="work-dimensions-title">Where the practice is going</h2>

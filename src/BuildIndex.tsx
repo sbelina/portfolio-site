@@ -19,7 +19,7 @@ import { CaseThumb } from './design/CaseFigures'
 
 const explore = [
   { href: '/patterns/', kicker: 'Connections', title: 'Related. Not equivalent.', text: 'Distinctions that change how a problem is understood.' },
-  { href: '/writing/', kicker: 'Field Notes', title: 'Writing and questions', text: 'Essays, notes and ideas still being worked out.' },
+  { href: '/writing/', kicker: 'Field Notes', title: 'Writing and questions', text: 'Essays, notes, and ideas still being worked out.' },
   { href: '/lab/', kicker: 'Experiments*', title: 'The Observatory', text: 'Interactive ways of exploring questions. Optional, and invented.' },
   { href: '/lab/edge-case/', kicker: 'Experiments* · game', title: 'Edge Case', text: 'A prototype game about the limits of apparent rules.' },
 ] as const
@@ -68,7 +68,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <div className="pc-band pc-band--evidence">
       {selected.length ? <section className="pc-section pc-selected" aria-labelledby="pc-selected-title">
         <div className="pc-section-heading"><h2 id="pc-selected-title">Selected <em className="pc-accent">work</em>.</h2></div>
-        <p className="pc-selected-intro">Research, strategy, technology and organizational work. Each card names the capability, what someone was trying to accomplish, and the distinction the work turned on.</p>
+        <p className="pc-selected-intro">Research, strategy, technology, and organizational work. Each card names the capability, what someone was trying to accomplish, and the distinction the work turned on.</p>
         <ol className="pc-selected-list">{selected.map(entry => { const framing = entry.slug ? caseFraming[entry.slug] : undefined; return <li key={entry.id}>
           {entry.visual && entry.composition ? <CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/> : null}
           <p className="pc-selected-domain">{framing?.capability ?? caseLabel(entry.slug)}</p>
@@ -114,7 +114,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           </summary>
           <div className="pc-fold-body">
             <PracticeInMotion example={example}/>
-            <p className="pc-how-i-know"><strong>How I Know</strong> is the commitment behind every case study: it separates evidence, interpretation, contribution, implementation and measured outcomes, and says what remains open.</p>
+            <p className="pc-how-i-know"><strong>How I Know</strong> is the commitment behind every case study: it separates evidence, interpretation, contribution, implementation, and measured outcomes, and says what remains open.</p>
             <p className="pc-purpose">The longer aim is to widen what people and communities can understand, question, imagine, and shape. That is an intention behind the work, not a measured result of it.</p>
             <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a>
           </div>
@@ -122,7 +122,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         <details className="pc-fold" id="explore-fold" data-count="explore-open">
           <summary>
             <svg className="pc-fold-glyph" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M8 30L24 12L40 26L56 8" className="pc-legend-ink" strokeDasharray="2 4"/>{[[8, 30], [24, 12], [40, 26]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" className="pc-legend-ink"/>)}<circle cx="56" cy="8" r="3.5" className="pc-legend-turn"/></svg>
-            <span className="pc-fold-text"><h2 id="pc-explore-title">Connections, writing and experiments</h2><span className="pc-fold-teaser">The distinctions behind the work, Field Notes, the experiments and a prototype game.</span></span>
+            <span className="pc-fold-text"><h2 id="pc-explore-title">Connections, writing, and experiments</h2><span className="pc-fold-teaser">The distinctions behind the work, Field Notes, the experiments, and a prototype game.</span></span>
             <span className="pc-fold-icon" aria-hidden="true"/>
           </summary>
           <nav className="pc-fold-body pc-explore" aria-labelledby="pc-explore-title">
@@ -134,11 +134,11 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <LensInterlude compact/>
       <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
         <h2 id="contact-title">What could we accomplish on your <em className="pc-accent">team</em>?</h2>
-        <p className="pc-cta-lead">{accomplishTogether.intro} I’m looking for a role where research, strategy and technology meet, and I’m open to independent engagements and collaborations.</p>
+        <p className="pc-cta-lead">{accomplishTogether.intro} I’m looking for a role where research, strategy, and technology meet, and I’m open to independent engagements and collaborations.</p>
         <ul className="pc-cta-offer pc-cta-offer--list">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
         <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a><span>{path.text}</span></li>)}</ul>
         <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="cta-end">Start a conversation</a> <a href={`mailto:${recruiterContact.email}`}>Email {recruiterContact.email}</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
-        <p className="pc-cta-proof">Worked in research and insights, commercial enablement, enterprise innovation, AI evaluation, operations, civic information and independent technology development.</p>
+        <p className="pc-cta-proof">Worked in research and insights, commercial enablement, enterprise innovation, AI evaluation, operations, civic information, and independent technology development.</p>
       </section>
     </div>
   </CurrentShell></>

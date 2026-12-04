@@ -25,7 +25,7 @@ export function EdgeCasePage({ homeHref = publicPath('/'), navigation = true }: 
           <h3>Controls</h3>
           <dl className="ps-controls-list">
             <div><dt>Move</dt><dd>Arrow keys or WASD; on touch screens, touch anywhere and drag (a pad appears under your thumb)</dd></div>
-            <div><dt>Reveal</dt><dd>Pinch in and hold, or hold Space: routes, turns and timing appear until you let go</dd></div>
+            <div><dt>Reveal</dt><dd>Pinch in and hold, or hold Space: routes, turns, and timing appear until you let go</dd></div>
             <div><dt>Inspect</dt><dd>Tap or click anything to learn what it does</dd></div>
             <div><dt>Turn a junction</dt><dd>Keep moving into one of its arms; a ring fills, then it turns</dd></div>
             <div><dt>Menu</dt><dd>Escape or P, or the menu button. Arrow keys move through it; Escape goes back</dd></div>
@@ -42,11 +42,11 @@ export function EdgeCasePage({ homeHref = publicPath('/'), navigation = true }: 
           </ul>
           <p>Some things are not explained here. Every one of them follows the same rules, and none is needed to finish a level. The System index records operations and discoveries as you find them.</p>
           <p>If you are stuck, hints appear after a while, or ask for one from the pause menu. The Field log keeps a snapshot of every outcome, including the ones that end early, and your personal standings: best time, fewest actions, and how many different ways through you have found. Records stay on your device.</p>
-          <p>Settings include the touch control, theme, sound, reduced motion, game speed, always-visible paths and bolder lines.</p>
+          <p>Settings include the touch control, theme, sound, reduced motion, game speed, always-visible paths, and bolder lines.</p>
         </section>
         <section className="ps-about" aria-labelledby="about-heading">
           <h2 id="about-heading">About this prototype</h2>
-          <p>An original game in development, inspired by the timing and pattern-reading of classic arcade navigation games. It is meant to reward noticing, testing and revising: what the game tells you is a description of the system, and not always the whole of it. It has three test levels (000–010) and has not yet been tested with players.</p>
+          <p>An original game in development, inspired by the timing and pattern-reading of classic arcade navigation games. It is meant to reward noticing, testing, and revising: what the game tells you is a description of the system, and not always the whole of it. It has three test levels (000–010) and has not yet been tested with players.</p>
           <p>Known limits: it is a real-time game and is not yet playable with a screen reader alone.</p>
         </section>
       </main>

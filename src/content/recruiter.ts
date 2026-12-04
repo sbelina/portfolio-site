@@ -12,16 +12,16 @@ export const positioning = {
   /** The conceptual foundation, in the author's words. */
   central: 'I know people, and I know technology. My expertise is making it easier for each to improve the work of the other.',
   governing: 'Making it easier for people and technology to improve the work of each other.',
-  commercial: 'Turning human understanding and technological capabilities into better business decisions, innovations and ways of working.',
-  extended: 'I investigate complex business questions, identify overlooked opportunities, interpret evidence and develop practical responses that improve the relationship between human capabilities, technological capabilities and organizational objectives.',
+  commercial: 'Turning human understanding and technological capabilities into better business decisions, innovations, and ways of working.',
+  extended: 'I investigate complex business questions, identify overlooked opportunities, interpret evidence, and develop practical responses that improve the relationship between human capabilities, technological capabilities, and organizational objectives.',
   methods: ['Research', 'strategic analysis', 'design', 'experimentation', 'facilitation', 'development', 'enablement'],
-  value: 'Improved business decisions, operational performance, innovation, adoption, organizational learning and adaptability.',
+  value: 'Improved business decisions, operational performance, innovation, adoption, organizational learning, and adaptability.',
 } as const
 export const professionalIdentity = positioning.title
 /** The professional domains, kept consistent across the homepage, title and metadata. */
 export const practiceAreas = positioning.domains
 /** The supporting statement under the homepage headline. */
-export const tagline = 'Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working.'
+export const tagline = 'Turning research, human understanding, and technological capabilities into better business decisions, innovations, and ways of working.'
 
 /**
  * Homepage headline (owner directive, 4 December): the reciprocal proposition. It supersedes "I help
@@ -42,7 +42,7 @@ export const possibilities = [
 /** What an organization gets from working with me: an offer, not a measured result. */
 export const ctaOffer = [
   { title: 'A tested explanation', text: 'of what is driving the outcome, and which responses the evidence supports.' },
-  { title: 'A change people can carry', text: 'guides, training and decisions your team owns after I leave.' },
+  { title: 'A change people can carry', text: 'guides, training, and decisions your team owns after I leave.' },
 ] as const
 export const homeHeadlineText = homeHeadline.map(part => part.text).join('')
 
@@ -64,7 +64,7 @@ export const recruiterContact = {
  * matching reason selected. Possibilities to discuss, not fixed offerings, prices or promised outcomes.
  */
 export const engagementPaths = [
-  { reason: 'employment', title: 'A role on your team', text: 'Research, strategy and technology work inside an existing team.' },
+  { reason: 'employment', title: 'A role on your team', text: 'Research, strategy, and technology work inside an existing team.' },
   { reason: 'organization', title: 'An independent engagement', text: 'A question to investigate, an opportunity to assess, or a capability to build.' },
   { reason: 'technology', title: 'Technology or research collaboration', text: 'Something to build or investigate together, or an invitation to teach or speak.' },
 ] as const

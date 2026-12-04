@@ -51,8 +51,8 @@ function page(title: string, description: string, content: string, indexable: bo
 }
 
 const notesHeader = `<p class="kicker">Field notes</p><h1>Thinking in progress.</h1>
-<p class="lead">Short notes, questions and half-formed connections, published as they occur.</p>
-<p class="boundary">These notes are unedited and unreviewed. A note is not a finding: for evidence, contribution and limits, read the <a href="/investigations/">investigations</a>.</p>`
+<p class="lead">Short notes, questions, and half-formed connections, published as they occur.</p>
+<p class="boundary">These notes are unedited and unreviewed. A note is not a finding: for evidence, contribution, and limits, read the <a href="/investigations/">investigations</a>.</p>`
 
 export function publicListPage(input: { notes: PublicNote[]; tags: { tag: string; count: number }[]; tag?: string; origin: string; indexable: boolean }) {
   const { notes, tags, tag } = input

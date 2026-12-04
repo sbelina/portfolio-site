@@ -10,9 +10,9 @@
 export const capabilities = [
   { id: 'research-insights', label: 'Research & Insights', text: 'Framing the questions that matter, designing research and measures, and interpreting evidence for decisions.' },
   { id: 'business-strategy', label: 'Business & Commercial Strategy', text: 'Assessing opportunities and alternatives, and connecting evidence to commercial and strategic decisions.' },
-  { id: 'technology-innovation', label: 'Technology & Innovation', text: 'Evaluating, prototyping and automating with technology, with human judgment kept where it matters.' },
-  { id: 'organizational-performance', label: 'Organizational Performance', text: 'Diagnosing how work breaks down, and redesigning where checks, effort and responsibility sit.' },
-  { id: 'knowledge-enablement', label: 'Knowledge & Enablement', text: 'Making knowledge findable, teachable and carried by others, so improvements last.' },
+  { id: 'technology-innovation', label: 'Technology & Innovation', text: 'Evaluating, prototyping, and automating with technology, with human judgment kept where it matters.' },
+  { id: 'organizational-performance', label: 'Organizational Performance', text: 'Diagnosing how work breaks down, and redesigning where checks, effort, and responsibility sit.' },
+  { id: 'knowledge-enablement', label: 'Knowledge & Enablement', text: 'Making knowledge findable, teachable, and carried by others, so improvements last.' },
 ] as const
 
 export type CapabilityId = typeof capabilities[number]['id']
@@ -86,7 +86,7 @@ export const methodFamilies = [
 /** Research agenda (Practice): continuing interests, not established theories. */
 export const researchAgenda = [
   { theme: 'Measurement and representation', question: 'When do organizational indicators fail to represent the conditions they are meant to describe?', slugs: ['brand-research', 'telematics', 'knowledge-publishing'] },
-  { theme: 'Information and interpretation', question: 'How do language, categories and information structures shape what people and institutions understand?', slugs: ['civic-service', 'knowledge-publishing', 'claims-operations'] },
+  { theme: 'Information and interpretation', question: 'How do language, categories, and information structures shape what people and institutions understand?', slugs: ['civic-service', 'knowledge-publishing', 'claims-operations'] },
   { theme: 'Human judgment and artificial intelligence', question: 'Which parts of interpretation can be delegated to computational systems, and which need situated human judgment?', slugs: ['accessibility-ai', 'enterprise-ai'] },
   { theme: 'Organizational knowledge and adaptation', question: 'How does knowledge reach the people who decide, and how does it stay usable over time?', slugs: ['claims-operations', 'knowledge-binder', 'operational-friction'] },
 ] as const

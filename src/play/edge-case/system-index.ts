@@ -10,7 +10,7 @@ export const operations: Operation[] = [
   { id: 'move', symbol: '↑↓←→', name: 'MOVE', text: 'Navigate the arena.' },
   { id: 'shift', symbol: '↻', name: 'TURN', text: 'Push against an arm of a junction and hold. It turns the way you push, either way, and whatever sits in its pockets turns with it.' },
   { id: 'trace', symbol: '◎', name: 'TRACE', text: 'After a restart, your previous route stays on the map.' },
-  { id: 'reveal', symbol: '◉', name: 'REVEAL', text: 'Pinch in and hold (or hold Space) to see every route, turn and rhythm. Release to hide. Time keeps running.' },
+  { id: 'reveal', symbol: '◉', name: 'REVEAL', text: 'Pinch in and hold (or hold Space) to see every route, turn, and rhythm. Release to hide. Time keeps running.' },
   { id: 'inspect', symbol: '⌕', name: 'INSPECT', text: 'Tap or click anything to learn what it does.' },
   { id: 'reroute', symbol: '◇', name: 'RE:ROUTE', discovery: 'reroute', text: 'A tracer carried by a junction leaves on whatever track it lands on.', clue: 'Junctions do not check what they carry.' },
   { id: 'pivot', symbol: '‖', name: 'PIVOT', discovery: 'pivot', text: 'Some junctions carry nothing. They change which way things may pass.', clue: 'Not every junction looks like one.' },

@@ -36,7 +36,7 @@ test('keyboard Atlas entry through the Observatory and native Back preserve acce
   const link=page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:label,exact:true})
   await link.focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(new RegExp(hub+'$'))
   await page.getByRole('link',{name:atlasLabel,exact:true}).focus();await page.keyboard.press('Enter');await expect(page).toHaveURL(new RegExp(atlas+'$'))
-  await expect(page.locator('.atlas-warning')).toContainText('Every case, source passage, tag and connection below is invented')
+  await expect(page.locator('.atlas-warning')).toContainText('Every case, source passage, tag, and connection below is invented')
   await expect(page.getByRole('region',{name:'Producing Curiosity introduction'})).toHaveCount(0)
   await page.locator('[data-pair] summary').first().focus();await page.keyboard.press('Enter')
   await expect(page.locator('[data-pair]').first()).toHaveAttribute('open','')

@@ -105,7 +105,11 @@ Text formatting carries the emphasis a speaker would give. Use it sparingly: at 
 | **A label or spoken stress** | `*the app needed updating*` | A word people used, or one stressed when said aloud. Italics | “Complete” now means *verified* |
 | **A link** | a real link | Underlined. **Underlines belong to links only**; never underline for emphasis | — |
 
-`src/content/emphasis.tsx` renders these marks safely (no HTML passes through) and strips them from titles, metadata and search. Orange in body text still needs a contrast check on each surface.
+`src/content/emphasis.tsx` renders these marks safely (no HTML passes through) and strips them from titles, metadata, and search. Orange in body text still needs a contrast check on each surface.
+
+### Punctuation (house style, owner direction, 4 December 2026)
+
+Every list of three or more takes the serial (Oxford) comma: *research, strategy, and technology*; *how, when, and why*. It applies to page copy, case content, metadata, alt text, the social image and documentation. Verbatim essays, direct quotations and the retired archive keep their original punctuation.
 
 ## 2. The case grammar (one case, one spread)
 
