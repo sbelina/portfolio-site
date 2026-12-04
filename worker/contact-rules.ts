@@ -1,3 +1,4 @@
+import { contactReasons as reasons } from '../src/content/contact-reasons'
 /**
  * Contact form rules (worker/contact.ts): validation and the email text, kept free of Workers-only
  * imports so they can be tested directly.
@@ -5,10 +6,8 @@
 export const owner = 'hello@sbelina.com'
 export const sender = 'contact@producingcuriosity.com'
 export const origins = new Set(['https://producingcuriosity.com', 'https://www.producingcuriosity.com'])
-export const contactReasons: Record<string, string> = {
-  employment: 'Employment or leadership opportunity', organization: 'Organizational inquiry', research: 'Research collaboration',
-  teaching: 'Teaching or speaking', other: 'Something else', resume: 'Résumé request',
-}
+/** The reasons the server accepts: the same list the Contact form offers (src/content/contact-reasons.ts). */
+export const contactReasons: Record<string, string> = Object.fromEntries(reasons.map(item => [item.value, item.label]))
 
 export const reply = (status: number, body: Record<string, unknown>) => new Response(JSON.stringify(body), {
   status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff' },

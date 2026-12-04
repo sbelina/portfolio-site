@@ -5,7 +5,7 @@ import { publicPath } from '../public-path'
 import { LensInterlude } from './LensInterlude'
 import { AnnotatedPlate, StrandLine } from './Interactions'
 import { archiveItems, writings } from '../content/writing'
-import { contactDelivery, contactReasons, ctaOffer, positioning, practiceAreas, professionalIdentity, recruiterContact, tagline } from '../content/recruiter'
+import { contactDelivery, contactReasons, ctaOffer, positioning, practiceAreas, professionalIdentity, recruiterContact, tagline, withheld } from '../content/recruiter'
 import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
 import { CareerThread } from './CareerThread'
@@ -178,7 +178,7 @@ function Contact() {
   const [draft, setDraft] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'wait'>('idle')
   const [problem, setProblem] = useState('')
-  const [reason, setReason] = useState<string>(contactReasons[1].value)
+  const [reason, setReason] = useState<string>('employment')
   const [delivery, setDelivery] = useState(false)
   const [token, setToken] = useState('')
   const shown = useRef(Date.now())
@@ -200,7 +200,7 @@ function Contact() {
     script.async = true; script.onload = mount
     document.head.append(script)
   }, [])
-  const current = contactReasons.find(item => item.value === reason) ?? contactReasons[1]
+  const current = contactReasons.find(item => item.value === reason) ?? contactReasons[0]
   /** Turnstile tokens work once: after any refusal, ask for a fresh one. */
   const freshChallenge = () => { setToken(''); try { turnstile()?.reset(challenge.current ?? undefined) } catch { /* the widget is optional */ } }
   const fields = (form: HTMLFormElement) => { const data = new FormData(form); return (name: string) => String(data.get(name) ?? '').trim() }
@@ -303,7 +303,8 @@ function About() {
     <CareerThread/>
     <section className="pc-section pc-history" aria-labelledby="about-history-title">
       <h2 id="about-history-title">Career history</h2>
-      <p>Each role added a capability the next one used: commercial, technical, human-centered and investigative. Employers are described rather than named on this site. <a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`}>Request the résumé</a> for names, dates and titles.</p>
+      <p>Each role added a capability the next one used: commercial, technical, human-centered, and investigative.</p>
+      <p className="pc-withheld"><strong>{withheld.resume.gets}</strong> {withheld.resume.why} <a className="pc-text-link" href={publicPath(withheld.resume.href)} data-count="resume-request">{withheld.resume.action}</a></p>
       <div className="pc-history-scroll" role="region" aria-labelledby="about-history-title" tabIndex={0}>
         <table className="pc-history-table">
           <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting</th><th scope="col">What it added</th></tr></thead>

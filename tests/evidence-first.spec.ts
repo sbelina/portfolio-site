@@ -93,7 +93,7 @@ test('one click reaches the work and the career history from the first screen, b
       // Owner directive, 4 December: the work first, then the career history and résumé.
       const action = page.locator('.pc-hero').getByRole('link', { name: 'Explore my work' })
       await expect(action).toHaveAttribute('href', '/investigations/')
-      const career = page.locator('.pc-hero').getByRole('link', { name: 'Career history and résumé' })
+      const career = page.locator('.pc-hero').getByRole('link', { name: 'Request my résumé' })
       for (const link of [action, career]) { const bounds = await link.boundingBox(); expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height) }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width)
       await action.focus()
@@ -114,7 +114,8 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     await expect(page.locator('.pc-field-text li')).toHaveCount(9)
     // The hero shows the same nine pairs as a picture with a text alternative, linked to the field.
     await expect(page.locator('.pc-hero .pc-field-preview svg.pc-field-sky')).toHaveAttribute('aria-label', /Delivered and Verified/)
-    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Career history and résumé' })).toHaveAttribute('href', '/about/#about-history-title')
+    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Request my résumé' })).toHaveAttribute('href', '/contact/?reason=resume')
+    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Career history', exact: true })).toHaveAttribute('href', '/about/#about-history-title')
     await expect(page.locator('.pc-field-points')).toHaveCount(0)
   } finally { await staticContext.close() }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })

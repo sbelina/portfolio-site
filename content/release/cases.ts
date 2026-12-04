@@ -19,9 +19,9 @@ const evidence = (id: string, subject: string): Evidence => ({
   schemaVersion: 1, id, revision: 1, visibility: 'public', reviewState: 'approved',
   title: `Project records and notes: ${subject}`,
   source: 'Sami Belina’s project records, notes and deliverables',
-  locator: 'Client and partner records are confidential',
+  locator: 'Summarized from confidential client and partner records',
   observedAt: reviewed, role: 'supports',
-  limitations: 'Figures are rounded. Client and partner records are confidential.',
+  limitations: 'Figures are rounded. Summarized from confidential client and partner records, which stay protected.',
   assetIds: [], rights: 'cleared', redaction: 'not-required', kind: 'observation',
 })
 

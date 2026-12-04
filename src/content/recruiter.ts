@@ -69,15 +69,18 @@ export const engagementPaths = [
   { reason: 'technology', title: 'Technology or research collaboration', text: 'Something to build or investigate together, or an invitation to teach or speak.' },
 ] as const
 
-/** Reasons for contact, with the prompt each one asks (Contact form). */
-export const contactReasons = [
-  { value: 'employment', label: 'Employment or leadership opportunity', prompt: 'Tell me about the role or initiative.' },
-  { value: 'organization', label: 'Organizational inquiry', prompt: 'What is your organization trying to understand or change?' },
-  { value: 'research', label: 'Research collaboration', prompt: 'What question or area of inquiry brings you here?' },
-  { value: 'technology', label: 'Technology collaboration', prompt: 'What are you building, or what would you like to build together?' },
-  { value: 'teaching', label: 'Teaching or speaking', prompt: 'What would you like to explore together?' },
-  { value: 'other', label: 'Something else', prompt: 'What would you like to talk about?' },
-] as const
+/** Reasons for contact: one list shared with the server (src/content/contact-reasons.ts). */
+export { contactReasons } from './contact-reasons'
+
+/**
+ * What the site withholds, and how to get it (owner, 4 December): lead with the action, say what the reader
+ * gets, and give the reason as a choice. Requests go through Contact, so they arrive with their context and
+ * work without an email app. One source, so the wording never drifts between pages.
+ */
+export const withheld = {
+  resume: { action: 'Request my résumé', href: '/contact/?reason=resume', gets: 'Employers, titles, and dates are on my résumé.', why: 'I keep employers unnamed here, so confidential material stays protected and the work is read on its own terms.' },
+  deepDive: { action: 'Request access', href: '/contact/?reason=access', gets: 'The deep dive has the process, working artifacts, and sources.', why: 'It is password-protected because it draws on confidential material.' },
+} as const
 
 /**
  * Contact delivery. With a Turnstile site key (public, not a secret) the form

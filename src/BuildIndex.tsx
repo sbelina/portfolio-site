@@ -10,7 +10,7 @@ import { technicalCase } from './content/technical-case'
 import { accomplishTogether } from './content/engagement'
 import { EvidenceOfWork } from './design/EvidenceOfWork'
 import { legacyFragments } from './content/legacy-fragments'
-import { ctaOffer, engagementPaths, homeHeadline, practiceAreas, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
+import { ctaOffer, engagementPaths, homeHeadline, practiceAreas, professionalIdentity, recruiterContact, tagline, withheld } from './content/recruiter'
 import { demonstratedCapabilities, workHref } from './content/capabilities'
 import { CaseStatus } from './reading/CaseStatus'
 import { LensInterlude } from './design/LensInterlude'
@@ -60,7 +60,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           <h1 id="index-title">{homeHeadline.map((part, index) => 'kind' in part ? part.kind === 'bold' ? <strong key={index} className="pc-weight">{part.text}</strong> : part.kind === 'turn' ? <em key={index} className="pc-accent">{part.text}</em> : <em key={index}>{part.text}</em> : <React.Fragment key={index}>{part.text}</React.Fragment>)}</h1>
           <p className="pc-lead">{tagline}</p>
           <p className="pc-tagline">{practiceAreas.join(' · ')}</p>
-          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore my work</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>{recruiterContact.resumeHref ? 'Career history' : 'Career history and résumé'}</a>{recruiterContact.resumeHref ? <> <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View résumé (PDF)</a></> : null}</p>
+          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore my work</a> <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref ?? withheld.resume.href)} data-count="resume-request">{recruiterContact.resumeHref ? 'View my résumé (PDF)' : withheld.resume.action}</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Career history</a></p>
         </div>
         {pairs.length ? <FieldPreview pairs={pairs} href="#pc-pattern-title"/> : null}
       </section>

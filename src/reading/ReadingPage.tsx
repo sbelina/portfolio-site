@@ -2,7 +2,7 @@ import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
 import { CaseStatus } from './CaseStatus'
-import { practiceAreas, recruiterContact } from '../content/recruiter'
+import { practiceAreas, withheld } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { PublicNavigation } from '../components/PublicNavigation'
@@ -192,9 +192,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
-        <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
-        <p><a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive</a> <span className="reading-deep-dive-note">Password required.</span></p>
-        <p><a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent(`Deep dive access: ${plainText(entry.title)}`)}`}>Request access by email</a></p>
+        <p><strong>{withheld.deepDive.gets}</strong> {withheld.deepDive.why}</p>
+        <p className="reading-next-actions"><a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive</a> <a href={publicPath(withheld.deepDive.href)}>{withheld.deepDive.action}</a></p>
       </section> : null}
       <div className="reading-body">
         {entry.blocks.map(block => <section className={`reading-block reading-block--${block.type}`} id={blockAnchor(block, entry)} key={block.id}><ContentBlock block={block} page={page} /></section>)}

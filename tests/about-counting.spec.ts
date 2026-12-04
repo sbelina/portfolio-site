@@ -76,7 +76,8 @@ test('About carries the career thread in place of a résumé, with proof links a
     const thread = plain.getByRole('region', { name: 'From interfaces to the systems behind them.' })
     await expect(thread.locator('.pc-career-static > li')).toHaveCount(4)
     for (const href of await thread.locator('a[href^="/investigations/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href')!))])) expect((await plain.request.get(`${origin}${href}`)).status(), href).toBe(200)
-    await expect(thread.getByRole('link', { name: 'Request the full résumé' }).first()).toHaveAttribute('href', /^mailto:[^?]+\?subject=R%C3%A9sum%C3%A9%20request$/)
+    // Résumé requests go through Contact with their own reason, so they work without an email app.
+    await expect(thread.getByRole('link', { name: 'Request my résumé' }).first()).toHaveAttribute('href', '/contact/?reason=resume')
     await plain.goto(`${origin}/contact/`)
     await expect(plain.locator('.pc-contact-form')).toBeVisible()
     // career history lives on About; Contact links there instead of repeating it.

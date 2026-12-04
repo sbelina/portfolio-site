@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { alongside, careerEras, careerNext, type Era } from '../content/career'
-import { recruiterContact } from '../content/recruiter'
+import { withheld } from '../content/recruiter'
 import { publicPath } from '../public-path'
 import { FigureLegend } from './CaseFigures'
 import { count } from '../analytics'
@@ -12,7 +12,6 @@ import { count } from '../analytics'
  * Without JavaScript every era is listed in full, and the drawing is at rest.
  */
 const stops = [110, 340, 570, 850] as const
-const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`
 
 function Drawing({ active }: { active: number | null }) {
   const reach = active === null ? stops[3] : stops[active]
@@ -52,7 +51,7 @@ function NextBody() {
     <p className="pc-career-turn">{careerNext.turn}</p>
     <p>{careerNext.text}</p>
     <p className="pc-career-ask"><strong>{careerNext.ask}</strong></p>
-    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={resumeRequest} data-count="resume-request">Request the full résumé</a></p>
+    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={publicPath(withheld.resume.href)} data-count="resume-request">{withheld.resume.action}</a></p>
   </>
 }
 
@@ -65,7 +64,7 @@ export function CareerThread() {
   return <section className="pc-career" aria-labelledby="pc-career-title">
     <p className="pc-kicker">The thread</p>
     <h2 id="pc-career-title">From interfaces to the <em className="pc-accent">systems</em> behind them.</h2>
-    <p className="pc-career-lead">Each stage changed what I looked for next. In place of a résumé: the turns, what I owned, and the proof already on this site. <a href={resumeRequest} data-count="resume-request">Request the full résumé</a>.</p>
+    <p className="pc-career-lead">Each stage changed what I looked for next. Here: the turns, what I owned, and the proof already on this site. {withheld.resume.gets} <a href={publicPath(withheld.resume.href)} data-count="resume-request">{withheld.resume.action}</a>.</p>
     <div className="pc-career-figure pc-night" data-surface="observatory"><Drawing active={enhanced ? active : null}/></div>
     {legend}
     {enhanced ? <>

@@ -98,7 +98,7 @@ export const careerNext = {
  */
 export const careerHistory = [
   { years: 'Ongoing', role: 'Producing Curiosity (independent practice)', setting: 'This site, its experiments and writing', adds: 'Technology development with AI assistance, information design and experimental inquiry, as an Applied Research & Systems Strategist.' },
-  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Described by function; the official title is on the résumé.', adds: 'Investigation, research design and recommendations inside a large enterprise, alongside enterprise innovation and AI evaluation.' },
+  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Official title on my résumé.', adds: 'Investigation, research design and recommendations inside a large enterprise, alongside enterprise innovation and AI evaluation.' },
   { years: '2021', role: 'Publishing Specialist (six-month contract loan-in)', setting: 'Sales enablement, a global consumer-technology company', adds: 'Commercial enablement for different partner audiences, and governance of the information reports depend on.' },
   { years: '2020–2021', role: 'Service Chat Specialist', setting: 'Remote customer support, the same company', adds: 'Recurring patterns in service conversations, traced upstream and turned into a reusable response.' },
   { years: '2019–2021', role: 'Product Zone Specialist; selected for Creative', setting: 'Retail, the same company', adds: 'Customer-facing product guidance, where people decide what to buy and learn to use it.' },

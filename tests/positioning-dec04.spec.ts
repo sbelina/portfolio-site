@@ -74,3 +74,21 @@ test('About shows what each role added and where I can contribute; Work with me 
   expect(work.indexOf('href="/contact/?reason=employment"')).toBeLessThan(work.indexOf('href="/contact/?reason=organization"'))
   expect(text(await html('/contact/'))).toContain('Technology collaboration')
 })
+
+test('every reason the form offers is one the server accepts', async () => {
+  const { contactReasons: offered } = await import('../src/content/recruiter')
+  const { contactReasons: accepted } = await import('../worker/contact-rules')
+  for (const reason of offered) expect(accepted[reason.value], reason.value).toBe(reason.label)
+})
+
+test('what the site withholds leads with the action, says what you get, and gives the reason as a choice', async () => {
+  const { withheld } = await import('../src/content/recruiter')
+  const home = await html('/'), about = await html('/about/')
+  for (const page of [home, about]) expect(page).toContain(`href="${withheld.resume.href}"`)
+  expect(text(about)).toContain(withheld.resume.gets)
+  expect(text(about)).toContain(withheld.resume.why)
+  const claims = await html('/investigations/claims-operations/')
+  expect(claims).toContain(`href="${withheld.deepDive.href}"`)
+  expect(text(claims)).toContain(withheld.deepDive.gets)
+  for (const page of [home, about, claims]) expect(text(page)).not.toMatch(/described rather than named|available on request|Request access by email/)
+})

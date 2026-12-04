@@ -30,12 +30,12 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       const identity = page.locator('.pc-hero .pc-identity')
       await expect(identity).toContainText('Sami Belina')
       await expect(identity).toContainText(professionalIdentity)
-      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'Career history and résumé' })]) {
+      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'Request my résumé' })]) {
         const box = (await target.boundingBox())!
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
       // Explore the work first, then the career history and résumé (owner directive, 4 December); never the Atlas or Observatory.
-      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 2).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/about/#about-history-title'])
+      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 3).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/contact/?reason=resume', '/about/#about-history-title'])
     } finally { await context.close() }
   }
 })
