@@ -6,8 +6,8 @@ import { digestRecord } from '../src/content/projection'
 
 const origin = 'http://127.0.0.1:4175'
 // lead with the institutional value.
-const h1 = 'I help organizations avoid costly solutions to misunderstood problems.'
-const h1Markup = 'I help organizations <strong class="pc-weight">avoid</strong> <em class="pc-accent">costly solutions</em> to <em>misunderstood problems</em>.'
+const h1 = 'I make it easier for people and technology to improve each other’s work.'
+const h1Markup = 'I make it <strong class="pc-weight">easier</strong> for <em>people and technology</em> to improve <em class="pc-accent">each other’s</em> work.'
 const claimsPath = '/investigations/claims-operations/'
 const candidateCanary = 'CLAIMS_CANDIDATE_UNAPPROVED_16NOV'
 const entry = (id: string, slug: string) => ({ id, slug, path: `/investigations/${slug}/`, title: slug, summary: `${slug} summary` })
@@ -20,7 +20,7 @@ test('the evidence path prefers approved Claims, then any approved investigation
   expect(primaryEvidenceHref([])).toBe('/investigations/')
 })
 
-test('the H1 follows the owner’s pattern: the action bold, the cost orange, the problem in a real italic', async ({ page }) => {
+test('the H1 follows the owner’s pattern: the action bold, the subject in a real italic, the turn orange', async ({ page }) => {
   await page.goto(`${origin}/`)
   await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
   const h1 = page.locator('#index-title')
@@ -28,11 +28,11 @@ test('the H1 follows the owner’s pattern: the action bold, the cost orange, th
   const ink = await h1.evaluate(element => getComputedStyle(element).color)
   const signal = await h1.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
   const action = await style('strong'), cost = await style('em.pc-accent'), problem = await style('em:not(.pc-accent)')
-  expect(await h1.locator('strong').textContent()).toBe('avoid')
+  expect(await h1.locator('strong').textContent()).toBe('easier')
   expect(action.weight).toBeGreaterThanOrEqual(700); expect(action.color).toBe(ink); expect(action.style).toBe('normal')
-  expect(await h1.locator('em.pc-accent').textContent()).toBe('costly solutions')
+  expect(await h1.locator('em.pc-accent').textContent()).toBe('each other’s')
   expect(cost.color).toBe(signal); expect(cost.style).toBe('normal')
-  expect(await h1.locator('em:not(.pc-accent)').textContent()).toBe('misunderstood problems')
+  expect(await h1.locator('em:not(.pc-accent)').textContent()).toBe('people and technology')
   expect(problem.style).toBe('italic'); expect(problem.color).toBe(ink)
   // Montserrat's own italic is loaded (preloaded on the homepage), not a slanted copy of the upright face.
   expect(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some(face => face.family.includes('Montserrat') && face.style === 'italic' && face.status === 'loaded') })).toBe(true)
@@ -83,22 +83,23 @@ test('the release is bound to exact digests, and the unapproved candidate stays 
   expect(await readFile('dist/public-content.json', 'utf8')).not.toContain(candidateCanary)
 })
 
-test('one click reaches the Claims investigation from the first screen, by keyboard, without JavaScript', async ({ browser }) => {
+test('one click reaches the work and the career history from the first screen, by keyboard, without JavaScript', async ({ browser }) => {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
     const context = await browser.newContext({ viewport, javaScriptEnabled: false, reducedMotion: 'reduce' })
     try {
       const page = await context.newPage()
       await page.goto(`${origin}/`)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
-      const action = page.locator('.pc-hero').getByRole('link', { name: 'Read the insurance operations case study' })
-      await expect(action).toHaveAttribute('href', claimsPath)
-      const bounds = await action.boundingBox()
-      expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height)
+      // Owner directive, 4 December: the work first, then the career history and résumé.
+      const action = page.locator('.pc-hero').getByRole('link', { name: 'Explore my work' })
+      await expect(action).toHaveAttribute('href', '/investigations/')
+      const career = page.locator('.pc-hero').getByRole('link', { name: 'Career history and résumé' })
+      for (const link of [action, career]) { const bounds = await link.boundingBox(); expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height) }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(viewport.width)
       await action.focus()
       await page.keyboard.press('Enter')
-      await expect(page).toHaveURL(`${origin}${claimsPath}`)
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('“Complete” now means verified.')
+      await expect(page).toHaveURL(`${origin}/investigations/`)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Case studies')
     } finally { await context.close() }
   }
 })
@@ -113,7 +114,7 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     await expect(page.locator('.pc-field-text li')).toHaveCount(9)
     // The hero shows the same nine pairs as a picture with a text alternative, linked to the field.
     await expect(page.locator('.pc-hero .pc-field-preview svg.pc-field-sky')).toHaveAttribute('aria-label', /Delivered and Verified/)
-    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Work with me' })).toHaveAttribute('href', '/work-with-me/')
+    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Career history and résumé' })).toHaveAttribute('href', '/about/#about-history-title')
     await expect(page.locator('.pc-field-points')).toHaveCount(0)
   } finally { await staticContext.close() }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })

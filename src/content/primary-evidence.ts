@@ -46,8 +46,43 @@ export const caseWork: Readonly<Record<string, string>> = {
 /** "Setting · kind of work", for card labels. */
 export const caseLabel = (slug?: string) => slug && caseLabels[slug] ? [caseLabels[slug], caseWork[slug]].filter(Boolean).join(' · ') : undefined
 
-/** The homepage's three selected investigations: Claims, trust research, enterprise AI. */
-export const selectedSlugs = ['claims-operations', 'brand-research', 'enterprise-ai'] as const
+/**
+ * Three-layer naming (owner directive, 4 December 2026): a professionally recognizable capability label and a
+ * plain-language headline saying what someone was trying to accomplish. The third layer is each case's own
+ * approved distinction (its visual pair). These are editorial framings, not historical titles: every case keeps
+ * its canonical title on its own page.
+ */
+export const caseFraming: Readonly<Record<string, { capability: string; headline: string }>> = {
+  'brand-research': { capability: 'Research & brand strategy', headline: 'Understand what influences customer trust.' },
+  'enterprise-ai': { capability: 'AI opportunity assessment', headline: 'Find the shared opportunities in competing AI proposals.' },
+  'knowledge-publishing': { capability: 'Commercial enablement & information governance', headline: 'Equip different sales partners for different needs.' },
+  'claims-operations': { capability: 'Operational decision criteria', headline: 'Find documentation problems before releasing payment.' },
+  'accessibility-ai': { capability: 'AI evaluation', headline: 'Discover what automated accessibility checks miss.' },
+  telematics: { capability: 'Product research & evaluation', headline: 'Understand what usability can and cannot explain about the customer experience.' },
+  'operational-friction': { capability: 'Workflow automation', headline: 'Enter recurring information once instead of repeatedly.' },
+  'knowledge-binder': { capability: 'Knowledge management', headline: 'Give employees a dependable place to learn how work gets done.' },
+  'civic-service': { capability: 'Service & information design', headline: 'Organize public information around what residents need to accomplish.' },
+}
+
+/**
+ * The homepage's selected work (owner directive, 4 December): research judgment, commercial understanding,
+ * technological competence and organizational implementation, balanced so no single setting defines the work.
+ * The independent technical case is added beside these on the homepage.
+ */
+export const selectedSlugs = ['brand-research', 'enterprise-ai', 'knowledge-publishing', 'claims-operations', 'accessibility-ai'] as const
+
+/**
+ * Evidence of my work: each figure says what it counts, and none is a financial return. Every value is taken
+ * from approved case figures, statements or the career history; tests/positioning-dec04.spec.ts checks that.
+ */
+export const evidenceOfWork = [
+  { value: '800+', label: 'survey responses in nine days, for trust research I co-designed', kind: 'Research scale', slug: 'brand-research' },
+  { value: '38 → 8', label: 'AI proposals synthesized into shared challenge areas', kind: 'Strategic output', slug: 'enterprise-ai' },
+  { value: '7', label: 'innovation sprint teams I worked with as a lead and coach', kind: 'Facilitation', slug: 'enterprise-ai' },
+  { value: '4', label: 'offices where supervisors share the paperwork guide', kind: 'Organizational reach', slug: 'claims-operations' },
+  { value: '2+ years', label: 'of continued use since the guide was posted', kind: 'Sustainment', slug: 'claims-operations' },
+  { value: '1 of 12', label: 'selected from more than 66,000 employees for a strategic foresight program', kind: 'Recognition', href: '/about/#about-history-title' },
+] as const
 
 /** Selected cases in priority order, from the approved projection only. Unapproved cases never appear. */
 export function selectedInvestigations(investigations: readonly InvestigationSummary[]) {

@@ -211,14 +211,14 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-results-title",
-      "destination": "/#pc-results-title",
+      "id": "pc-selected-title",
+      "destination": "/#pc-selected-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-selected-title",
-      "destination": "/#pc-selected-title",
+      "id": "pc-evidence-work-title",
+      "destination": "/#pc-evidence-work-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },

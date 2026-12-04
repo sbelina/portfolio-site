@@ -8,33 +8,41 @@
  * mastery of the whole field.
  */
 export const capabilities = [
-  { id: 'organizational-effectiveness', label: 'Organizational effectiveness', text: 'Diagnosing why work goes wrong, and redesigning where checks and effort sit.' },
-  { id: 'research-strategy', label: 'Research strategy', text: 'Deciding what to ask, of whom, and what an answer can and cannot support.' },
-  { id: 'service-design', label: 'Service design', text: 'Designing services around how people move through them.' },
-  { id: 'measurement', label: 'Measurement and evaluation', text: 'Making sure a measure answers the question it is used for.' },
-  { id: 'responsible-ai', label: 'Responsible AI', text: 'Using AI where it helps, with human judgment kept where it matters.' },
-  { id: 'knowledge-systems', label: 'Knowledge and information systems', text: 'Making knowledge findable, classifiable and carried by others.' },
-  { id: 'strategic-innovation', label: 'Strategic innovation', text: 'Framing scattered ideas as shared problems an organization can choose among.' },
-  { id: 'facilitation', label: 'Facilitation and alignment', text: 'Helping groups reach a shared understanding they can decide from.' },
+  { id: 'research-insights', label: 'Research & Insights', text: 'Framing the questions that matter, designing research and measures, and interpreting evidence for decisions.' },
+  { id: 'business-strategy', label: 'Business & Commercial Strategy', text: 'Assessing opportunities and alternatives, and connecting evidence to commercial and strategic decisions.' },
+  { id: 'technology-innovation', label: 'Technology & Innovation', text: 'Evaluating, prototyping and automating with technology, with human judgment kept where it matters.' },
+  { id: 'organizational-performance', label: 'Organizational Performance', text: 'Diagnosing how work breaks down, and redesigning where checks, effort and responsibility sit.' },
+  { id: 'knowledge-enablement', label: 'Knowledge & Enablement', text: 'Making knowledge findable, teachable and carried by others, so improvements last.' },
 ] as const
 
 export type CapabilityId = typeof capabilities[number]['id']
 
 /**
- * Which capabilities each published case demonstrates (by case slug), classified by what the work showed
- * rather than the domain it sat in (owner review, 29 November 2026; rationale in docs/codex/CAPABILITY-REVIEW.md).
+ * Which categories each published case demonstrates (by case slug). Owner directive, 4 December 2026: five
+ * professional categories replace the eight earlier capabilities, and a case sits in every category its
+ * public evidence supports. Rationale in docs/codex/CAPABILITY-REVIEW.md.
  */
 export const caseCapabilities: Readonly<Record<string, readonly CapabilityId[]>> = {
-  'claims-operations': ['organizational-effectiveness', 'service-design', 'knowledge-systems'],
-  'brand-research': ['research-strategy', 'measurement'],
-  'enterprise-ai': ['strategic-innovation', 'research-strategy', 'facilitation', 'responsible-ai'],
-  telematics: ['research-strategy', 'measurement'],
-  'civic-service': ['service-design', 'knowledge-systems'],
-  'accessibility-ai': ['responsible-ai', 'measurement', 'research-strategy'],
-  'operational-friction': ['organizational-effectiveness', 'service-design'],
-  'knowledge-binder': ['knowledge-systems', 'organizational-effectiveness'],
-  'knowledge-publishing': ['knowledge-systems', 'facilitation', 'service-design', 'measurement'],
+  'brand-research': ['research-insights', 'business-strategy'],
+  'enterprise-ai': ['business-strategy', 'technology-innovation', 'research-insights'],
+  'knowledge-publishing': ['business-strategy', 'knowledge-enablement', 'research-insights'],
+  'claims-operations': ['organizational-performance', 'knowledge-enablement'],
+  'accessibility-ai': ['technology-innovation', 'research-insights'],
+  telematics: ['research-insights', 'business-strategy', 'technology-innovation'],
+  'operational-friction': ['organizational-performance', 'technology-innovation'],
+  'knowledge-binder': ['knowledge-enablement', 'organizational-performance'],
+  'civic-service': ['organizational-performance', 'knowledge-enablement'],
 }
+
+/** Earlier capability ids still found in shared links (?capability=…), mapped to the category that replaced them. */
+export const capabilityAliases: Readonly<Record<string, CapabilityId>> = {
+  'organizational-effectiveness': 'organizational-performance', 'service-design': 'organizational-performance',
+  'research-strategy': 'research-insights', measurement: 'research-insights',
+  'strategic-innovation': 'business-strategy', 'responsible-ai': 'technology-innovation',
+  'knowledge-systems': 'knowledge-enablement', facilitation: 'knowledge-enablement',
+}
+/** A capability id from a link, current or earlier, as a current id (or null). */
+export const resolveCapability = (value: string | null) => !value ? null : (capabilities.some(item => item.id === value) ? value as CapabilityId : capabilityAliases[value] ?? null)
 
 export const capabilityLabel = (id: string) => capabilities.find(item => item.id === id)?.label
 export const capabilitiesOf = (slug?: string) => (slug ? caseCapabilities[slug] ?? [] : []).map(id => capabilities.find(item => item.id === id)!).filter(Boolean)

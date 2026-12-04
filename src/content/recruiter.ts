@@ -1,22 +1,37 @@
 /**
- * Capability-based identity
- * so visitors arriving from LinkedIn or the résumé see the same terms. It describes the
- * work, not a formal employment title; formal titles stay with each investigation's role.
+ * The canonical positioning system (owner directive, 4 December 2026). One source for the homepage, About,
+ * metadata and the social image; no page repeats every part. It describes the work, not a formal employment
+ * title; formal titles stay with each role in the career history.
  */
-export const professionalIdentity = 'Applied Research & Systems Strategist'
-/** The LinkedIn headline's specialties, kept consistent across the homepage, title and metadata. */
-export const practiceAreas = ['Applied research', 'Service design', 'Stakeholder engagement'] as const
-/** The line under the identity. */
-export const tagline = 'Increasing understanding, effectiveness, and adaptability in complex systems.'
+export const positioning = {
+  /** The employment-facing identity. */
+  title: 'Business & Technology Strategist',
+  /** The author's broader intellectual practice: still accurate, now secondary. */
+  practice: 'Applied Research & Systems Strategist',
+  domains: ['Research & Insights', 'Innovation & Enablement'],
+  /** The conceptual foundation, in the author's words. */
+  central: 'I know people, and I know technology. My expertise is making it easier for each to improve the work of the other.',
+  governing: 'Making it easier for people and technology to improve the work of each other.',
+  commercial: 'Turning human understanding and technological capabilities into better business decisions, innovations and ways of working.',
+  extended: 'I investigate complex business questions, identify overlooked opportunities, interpret evidence and develop practical responses that improve the relationship between human capabilities, technological capabilities and organizational objectives.',
+  methods: ['Research', 'strategic analysis', 'design', 'experimentation', 'facilitation', 'development', 'enablement'],
+  value: 'Improved business decisions, operational performance, innovation, adoption, organizational learning and adaptability.',
+} as const
+export const professionalIdentity = positioning.title
+/** The professional domains, kept consistent across the homepage, title and metadata. */
+export const practiceAreas = positioning.domains
+/** The supporting statement under the homepage headline. */
+export const tagline = 'Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working.'
 
 /**
- * Homepage headline: lead with the
- * institutional value. It supersedes "I diagnose gaps in understanding and design the conditions that
- * empower leaders to make informed decisions." The accent word carries the turn.
+ * Homepage headline (owner directive, 4 December): the reciprocal proposition. It supersedes "I help
+ * organizations avoid costly solutions to misunderstood problems." Emphasis follows the owner's pattern of
+ * 30 November: the action in bold, the subject in italics, the turn in orange (here, the reciprocity).
  */
-/** Two emphases, two meanings: the cost to avoid in bold ink, the turn in orange. */
-/** Owner pattern, 30 November: the action in bold, the cost in orange (the turn), the problem in italics. */
-export const homeHeadline = { lead: 'I help organizations ', action: 'avoid', bridge: ' ', cost: 'costly solutions', middle: ' to ', problem: 'misunderstood problems', end: '.' } as const
+export const homeHeadline = [
+  { text: 'I make it ' }, { text: 'easier', kind: 'bold' }, { text: ' for ' }, { text: 'people and technology', kind: 'italic' },
+  { text: ' to improve ' }, { text: 'each other’s', kind: 'turn' }, { text: ' work.' },
+] as const satisfies readonly { text: string; kind?: 'bold' | 'italic' | 'turn' }[]
 /** What the work makes possible for an institution: positioning, not a measured saving. */
 export const valueLine = 'My work helps institutions determine what needs to change, what existing resources can accomplish, and where further investment is justified.'
 export const possibilities = [
@@ -29,7 +44,7 @@ export const ctaOffer = [
   { title: 'A tested explanation', text: 'of what is driving the outcome, and which responses the evidence supports.' },
   { title: 'A change people can carry', text: 'guides, training and decisions your team owns after I leave.' },
 ] as const
-export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.action}${homeHeadline.bridge}${homeHeadline.cost}${homeHeadline.middle}${homeHeadline.problem}${homeHeadline.end}`
+export const homeHeadlineText = homeHeadline.map(part => part.text).join('')
 
 /** Public contact actions repeated on the homepage. */
 export const recruiterContact = {
@@ -49,9 +64,9 @@ export const recruiterContact = {
  * matching reason selected. Possibilities to discuss, not fixed offerings, prices or promised outcomes.
  */
 export const engagementPaths = [
-  { reason: 'employment', title: 'Employment and research leadership', text: 'A role or initiative where investigating the problem comes before choosing the fix.' },
-  { reason: 'organization', title: 'An organizational challenge', text: 'A problem that keeps coming back, competing explanations, or a measure you no longer trust.' },
-  { reason: 'research', title: 'Research, teaching or collaboration', text: 'A question worth investigating together, or a conversation to teach or speak.' },
+  { reason: 'employment', title: 'A role on your team', text: 'Research, strategy and technology work inside an existing team.' },
+  { reason: 'organization', title: 'An independent engagement', text: 'A question to investigate, an opportunity to assess, or a capability to build.' },
+  { reason: 'technology', title: 'Technology or research collaboration', text: 'Something to build or investigate together, or an invitation to teach or speak.' },
 ] as const
 
 /** Reasons for contact, with the prompt each one asks (Contact form). */
@@ -59,6 +74,7 @@ export const contactReasons = [
   { value: 'employment', label: 'Employment or leadership opportunity', prompt: 'Tell me about the role or initiative.' },
   { value: 'organization', label: 'Organizational inquiry', prompt: 'What is your organization trying to understand or change?' },
   { value: 'research', label: 'Research collaboration', prompt: 'What question or area of inquiry brings you here?' },
+  { value: 'technology', label: 'Technology collaboration', prompt: 'What are you building, or what would you like to build together?' },
   { value: 'teaching', label: 'Teaching or speaking', prompt: 'What would you like to explore together?' },
   { value: 'other', label: 'Something else', prompt: 'What would you like to talk about?' },
 ] as const

@@ -13,7 +13,7 @@ import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Stressed } from '../content/emphasis'
 import { caseLabel, caseVerbs } from '../content/primary-evidence'
-import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, workHref } from '../content/capabilities'
+import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, resolveCapability, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
 
@@ -262,7 +262,8 @@ function useCapabilityFilter(available: readonly string[]) {
   const [active, setActive] = React.useState<string | null>(null)
   React.useEffect(() => {
     setEnhanced(true)
-    const read = () => { const value = new URLSearchParams(location.search).get('capability'); setActive(value && available.includes(value) ? value : null) }
+    // Links shared before 4 December name an earlier capability; it maps to the category that replaced it.
+    const read = () => { const value = resolveCapability(new URLSearchParams(location.search).get('capability')); setActive(value && available.includes(value) ? value : null) }
     read(); addEventListener('popstate', read)
     return () => removeEventListener('popstate', read)
   }, [available.join(' ')])

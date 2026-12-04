@@ -285,7 +285,6 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 
 /* Institutional value homepage. */
 .pc-hero-action { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.pc-secondary-link { color: var(--muted); }
 .pc-selected-list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .pc-selected-list li { border-top: 1px solid var(--line); padding-top: 1rem; min-width: 0; }
 .pc-selected-list h3 { font-size: 1.25rem; line-height: 1.35; margin: .5rem 0; overflow-wrap: anywhere; }
@@ -294,7 +293,6 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-selected-label { font-weight: 600; }
 .pc-selected-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .5rem 0 0; }
 .pc-selected-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
-.pc-selected-note { color: var(--muted); font-size: .85em; }
 .pc-how-i-know { max-width: 60ch; }
 .pc-explore ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); }
 .pc-explore li { min-width: 0; }
@@ -347,7 +345,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .build-index .pc-section-heading { margin-bottom: 1.5rem; }
 .pc-main .pc-lead, .pc-main .pc-cta-lead, .pc-main .pc-pattern-lead { font-size: 1.25rem; line-height: 1.55; }
 .pc-main .pc-selected-list p { font-size: 1rem; line-height: 1.6; }
-.pc-main :is(.pc-selected-note, .pc-cta-proof, .pc-result-label, .pc-pattern-why, .pc-field-caption, .pc-legend, .pc-ba-caption, .pc-dial-caption, .pc-method-tags, .case-status) { font-size: .875rem; }
+.pc-main :is(.pc-cta-proof, .pc-result-label, .pc-pattern-why, .pc-field-caption, .pc-legend, .pc-ba-caption, .pc-dial-caption, .pc-method-tags, .case-status) { font-size: .875rem; }
 .pc-main .pc-results a { font-size: .875rem; }
 /* Case studies: one featured, the others beside it, not three equal columns. */
 .build-index .pc-selected-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
@@ -357,6 +355,12 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .build-index .pc-selected-list > li { padding-top: 1.25rem; }
 .build-index .pc-selected-list > li > * + * { margin-top: .75rem; }
 .pc-selected-domain { margin: 0; color: var(--muted); font-size: .875rem; }
+/* Selected work, three layers (owner directive, 4 December): capability, plain headline, the distinction. */
+.pc-selected-intro { max-width: 62ch; color: var(--muted); margin: .5rem 0 0; }
+.pc-selected-distinction { margin: 0; }
+.pc-selected-evidence { color: var(--muted); }
+.build-index .pc-selected-list > li.pc-selected-technical { grid-column: 1 / -1; }
+.pc-hero-copy .pc-tagline { margin-bottom: 1.25rem; }
 /* The call to action: the argument on one side, what you get on the other. */
 .build-index .pc-cta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: start; }
 .build-index .pc-cta > :not(.pc-cta-offer) { grid-column: 1; }

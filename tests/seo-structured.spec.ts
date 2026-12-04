@@ -28,7 +28,7 @@ test('About is a profile page for the same person; the collection lists every ca
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
   expect(sitemap.match(/<lastmod>\d{4}-\d{2}<\/lastmod>/g)).toHaveLength(Object.keys(caseSearch).length)
   const home = graph(await readFile('dist/index.html', 'utf8'))
-  expect(home.find(node => node['@type'] === 'Person').disambiguatingDescription).toContain('redesign the systems through which institutions understand people')
+  expect(home.find(node => node['@type'] === 'Person').disambiguatingDescription).toContain('I know people, and I know technology.')
 })
 
 test('password-protected and unindexed pages carry no structured data', async () => {

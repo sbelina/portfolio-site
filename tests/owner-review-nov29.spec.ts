@@ -45,7 +45,8 @@ test('Work with me shows four entry points backed by published cases, the stages
 test('About names the five capabilities, what Sami is ready to lead, and the new closing line', async () => {
   const body = text(await html('/about/'))
   for (const role of ['Organizational diagnostician', 'Research strategist', 'Information systems designer', 'Strategic facilitator', 'Independent intellectual practitioner']) expect(body).toContain(role)
-  for (const area of ['Complex discovery initiatives', 'Cross-functional research programs', 'Strategic problem framing']) expect(body).toContain(area)
+  // 4 December: the four contribution areas replace “What I’m ready to lead”.
+  for (const area of ['Where I can contribute', 'Research & business insights', 'Opportunity assessment & strategy', 'Technology innovation & enablement', 'Organizational performance & capability']) expect(body).toContain(area)
   expect(body).toContain('I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making')
   expect(body).not.toContain('in the room before the decision')
 })
@@ -57,8 +58,8 @@ test('Contact invites every kind of engagement, not only a recurring problem', a
 })
 
 test('cases are classified by what they demonstrate', () => {
-  expect(caseCapabilities['enterprise-ai']).toEqual(expect.arrayContaining(['research-strategy', 'facilitation']))
-  expect(caseCapabilities['operational-friction']).toContain('service-design')
+  expect(caseCapabilities['enterprise-ai']).toEqual(expect.arrayContaining(['business-strategy', 'technology-innovation']))
+  expect(caseCapabilities['operational-friction']).toEqual(expect.arrayContaining(['organizational-performance', 'technology-innovation']))
 })
 
 test('audit fixes: a selection, distinctive Practice links, short read first, one homepage figure per case', async () => {

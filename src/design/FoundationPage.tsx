@@ -5,18 +5,19 @@ import { publicPath } from '../public-path'
 import { LensInterlude } from './LensInterlude'
 import { AnnotatedPlate, StrandLine } from './Interactions'
 import { archiveItems, writings } from '../content/writing'
-import { contactDelivery, contactReasons, ctaOffer, practiceAreas, recruiterContact, tagline } from '../content/recruiter'
+import { contactDelivery, contactReasons, ctaOffer, positioning, practiceAreas, professionalIdentity, recruiterContact, tagline } from '../content/recruiter'
 import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
 import { CareerThread } from './CareerThread'
 import { careerHistory, education, recognition, speaking } from '../content/career'
 import { methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
+import { technicalCase, technicalSections } from '../content/technical-case'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
-import { differentiator, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
-import { bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, entryPoints, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
+import { contributionAreas, differentiator, positioningPoints, professionalCapabilities, researchPhilosophy, stormWorkflow } from '../content/about'
+import { accomplishTogether, bringMeIn, engagementClose, engagementFees, engagementFormats, engagementIntro, engagementLimits, engagementStages, entryPoints, practiceDimensions, takeaway } from '../content/engagement'
 import { conjunctionConjecture, type Essay } from '../content/essays/conjunction-conjecture'
 import { Stressed } from '../content/emphasis'
 
@@ -27,6 +28,7 @@ export const foundationPages = {
   about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Applied Research & Systems Strategist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
   work: { path: '/work-with-me/', title: 'Work with me', description: 'Work with Sami Belina: organizational diagnosis, research strategy, strategic discovery and knowledge enablement, and how an engagement unfolds.', indexable: true },
   conjunction: { path: '/writing/conjunction-conjecture/', title: 'Conjunction Conjecture', description: 'An essay by Sami Belina on how small words such as and, or, but, because and even though shape what a question invites people to say.', indexable: true },
+  technical: { path: technicalCase.path, title: technicalCase.title, description: 'How Sami Belina builds and evaluates technology for inquiry: architecture, an evidence information model, AI-assisted development under human judgment, testing, privacy and the Atlas of Inquiry.', indexable: true },
   contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
   observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Inquiries, Edge Case and Reveal the hidden work. Their contents are invented.', indexable: false },
   system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states and native disclosures.', indexable: false },
@@ -136,6 +138,7 @@ function Observatory() {
       <p>{item.text}</p>
       {'also' in item ? <p><a className="pc-text-link" href={publicPath(item.also.href)}>{item.also.label}</a></p> : null}
     </li>)}</ul>
+    <p className="pc-boundary">How these are built, tested and kept honest about what they show: <a className="pc-text-link" href={publicPath(technicalCase.path)}>{technicalCase.title}</a>.</p>
   </>
 }
 
@@ -261,15 +264,25 @@ function Contact() {
   </>
 }
 
+/** Where I can contribute: four areas, each linked to the published cases that show it (About and Work with me). */
+function ContributionAreas({ id }: { id: string }) {
+  return <section className="pc-section" aria-labelledby={id}>
+    <h2 id={id}>{contributionAreas.title}</h2>
+    <p>{contributionAreas.intro}</p>
+    <dl className="pc-readiness">{contributionAreas.items.map(item => <div key={item.area}><dt>{item.area}</dt><dd><p>{item.text}</p><p className="pc-readiness-shown">Shown in {item.shown.map((slug, index) => <React.Fragment key={slug}>{index ? (index === item.shown.length - 1 && !('also' in item) ? ' and ' : ', ') : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug]}</a></React.Fragment>)}{'also' in item ? <> and <a href={publicPath(item.also.href)}>{item.also.label}</a></> : null}.</p></dd></div>)}</dl>
+  </section>
+}
+
 /** About: the portrait, the thread in place of a résumé, and what the site counts. */
 function About() {
   const { portrait } = recruiterContact
   return <>
-    <p className="pc-kicker">About · Sami Belina</p>
+    <p className="pc-kicker">About · Sami Belina · {professionalIdentity}</p>
     <h1>I investigate why outcomes and their <em className="pc-accent">explanations</em> part ways.</h1>
     <div className="pc-about-intro">
       {portrait ? <figure className="pc-portrait"><img src={publicPath(portrait.src)} alt={portrait.alt} width={portrait.width} height={portrait.height}/></figure> : null}
       <div>
+        <p className="pc-lead pc-about-central">{positioning.central}</p>
         <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
         <p className="pc-about-tagline">{tagline} <span className="pc-about-areas">{practiceAreas.join(' · ')}</span></p>
         <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
@@ -285,20 +298,16 @@ function About() {
       <h2 id="about-capabilities-title">Five overlapping capabilities</h2>
       <dl className="pc-positioning-list">{professionalCapabilities.map(item => <div key={item.role}><dt>{item.role}</dt><dd>{item.text}</dd></div>)}</dl>
     </section>
-    <section className="pc-section" aria-labelledby="about-lead-title">
-      <h2 id="about-lead-title">What I’m ready to lead</h2>
-      <p>{readiness.intro}</p>
-      <dl className="pc-readiness">{readiness.items.map(item => <div key={item.area}><dt>{item.area}</dt><dd><p>{item.text}</p><p className="pc-readiness-shown">{item.shown} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}</a></p></dd></div>)}</dl>
-      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a> <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
-    </section>
+    <ContributionAreas id="about-lead-title"/>
+    <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a className="pc-text-link" href={publicPath('/work-with-me/')}>How we could work together</a></p>
     <CareerThread/>
     <section className="pc-section pc-history" aria-labelledby="about-history-title">
       <h2 id="about-history-title">Career history</h2>
-      <p>Employers are described rather than named on this site. <a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`}>Request the résumé</a> for names, dates and titles.</p>
+      <p>Each role added a capability the next one used: commercial, technical, human-centered and investigative. Employers are described rather than named on this site. <a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`}>Request the résumé</a> for names, dates and titles.</p>
       <div className="pc-history-scroll" role="region" aria-labelledby="about-history-title" tabIndex={0}>
         <table className="pc-history-table">
-          <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting</th></tr></thead>
-          <tbody>{careerHistory.map(item => <tr key={item.role}><td>{item.years}</td><th scope="row">{item.role}{'note' in item ? <span className="pc-history-note">{item.note}</span> : null}</th><td>{item.setting}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting</th><th scope="col">What it added</th></tr></thead>
+          <tbody>{careerHistory.map(item => <tr key={item.role}><td>{item.years}</td><th scope="row">{item.role}{'note' in item ? <span className="pc-history-note">{item.note}</span> : null}</th><td>{item.setting}</td><td>{item.adds}</td></tr>)}</tbody>
         </table>
       </div>
       <h3>Recognition</h3>
@@ -346,8 +355,13 @@ function WorkWithMe() {
     <p className="pc-kicker">{engagementIntro.kicker}</p>
     <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
     <p className="pc-lead">{engagementIntro.text}</p>
-    <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Discuss an engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a></p>
-    <section className="pc-section" aria-labelledby="work-when-title"><h2 id="work-when-title">When to bring me in</h2>
+    <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=employment')}>Discuss a role on your team</a> <a className="pc-text-link" href={publicPath('/contact/?reason=organization')}>Discuss an independent engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a></p>
+    <section className="pc-section" aria-labelledby="work-together-title"><h2 id="work-together-title">{accomplishTogether.title}</h2>
+      <p>{accomplishTogether.intro}</p>
+      <ol className="pc-stages">{accomplishTogether.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+    </section>
+    <ContributionAreas id="work-contribute-title"/>
+    <section className="pc-section" aria-labelledby="work-when-title"><h2 id="work-when-title">For an independent engagement: when to bring me in</h2>
       <ul className="pc-work-when">{bringMeIn.map(text => <li key={text}>{text}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="work-entry-title"><h2 id="work-entry-title">Where we might begin</h2>
@@ -397,6 +411,23 @@ function WorkWithMe() {
   </>
 }
 
+/** The independent technical case: the site itself as evidence, written from the repository. */
+function TechnicalCase() {
+  return <article className="pc-technical" aria-labelledby="technical-title">
+    <p className="pc-kicker">Technical case · {technicalCase.capability}</p>
+    <h1 id="technical-title">Building technology that expands human <em className="pc-accent">inquiry</em>.</h1>
+    <p className="pc-lead">{technicalCase.headline}</p>
+    <p className="pc-selected-distinction"><strong>{technicalCase.distinction.left}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{technicalCase.distinction.right}</strong></p>
+    <p><span className="pc-selected-label">My part:</span> {technicalCase.part}</p>
+    {technicalSections.map(section => <section key={section.id} className="pc-section" aria-labelledby={`technical-${section.id}`}>
+      <h2 id={`technical-${section.id}`}>{section.title}</h2>
+      {'paragraphs' in section ? section.paragraphs.map(text => <p key={text}>{text}</p>) : null}
+      {'items' in section ? <ul className="pc-technical-list">{section.items.map(text => <li key={text}>{text}</li>)}</ul> : null}
+    </section>)}
+    <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/lab/atlas/')}>Open the Atlas of Inquiry</a> <a className="pc-text-link" href={publicPath('/lab/')}>All experiments</a> <a className="pc-text-link" href={publicPath('/contact/?reason=technology')}>Discuss a technology collaboration</a></p>
+  </article>
+}
+
 /** A Field Notes essay, published word for word from the author's manuscript. */
 function EssayPage({ essay }: { essay: Essay & { path: string } }) {
   const month = (value: string) => new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}-01T00:00:00Z`))
@@ -429,6 +460,6 @@ export function FoundationPage({ kind }: { kind: FoundationKind }) {
   useEffect(() => setEnhanced(true), [])
   return <CurrentShell route={foundationPages[kind].path} surface={surface}><div className={`pc-document pc-document--${kind}`}>
     <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>
-    {kind === 'practice' ? <Practice/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+    {kind === 'practice' ? <Practice/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'technical' ? <TechnicalCase/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell>
 }

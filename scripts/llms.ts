@@ -8,7 +8,7 @@ import { foundationPages } from '../src/design/FoundationPage'
 import { plainText } from '../src/content/emphasis'
 import type { PublicProjection } from '../src/content/model'
 import { differentiator } from '../src/content/about'
-import { professionalIdentity, tagline } from '../src/content/recruiter'
+import { positioning, professionalIdentity, tagline } from '../src/content/recruiter'
 import { homeDescription, siteOrigin } from './seo'
 
 export function llmsText(projection: PublicProjection) {
@@ -18,7 +18,7 @@ export function llmsText(projection: PublicProjection) {
     '',
     `> ${homeDescription}`,
     '',
-    `${tagline} ${differentiator.lead} ${differentiator.turn} The practice is Test. Show. Enable.`,
+    `${positioning.central} ${tagline} ${differentiator.lead} ${differentiator.turn} The practice is Test. Show. Enable.`,
     '',
     'Each case study separates what was measured from what was estimated, names Sami’s own part and the work of others, and states its limits. Employers are not named.',
     '',

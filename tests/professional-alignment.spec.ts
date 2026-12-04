@@ -2,19 +2,19 @@ import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { homeTitle, homeDescription, personSchema, siteOrigin } from '../scripts/seo'
 import { practiceAreas, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
-import { selectedSlugs } from '../src/content/primary-evidence'
+import { caseFraming, selectedSlugs } from '../src/content/primary-evidence'
 
 // 19 November professional alignment (docs/codex/NOV-19-PROFESSIONAL-ALIGNMENT.md).
 const origin = 'http://127.0.0.1:4175'
 
 test('identity is consistent across the homepage, title and description', async () => {
   // identity and the line under it.
-  expect(professionalIdentity).toBe('Applied Research & Systems Strategist')
-  expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
-  expect(practiceAreas).toEqual(['Applied research', 'Service design', 'Stakeholder engagement'])
+  expect(professionalIdentity).toBe('Business & Technology Strategist')
+  expect(tagline).toBe('Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working.')
+  expect(practiceAreas).toEqual(['Research & Insights', 'Innovation & Enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription.toLowerCase()).toContain('applied research and systems strategist')
-  expect(homeDescription).toContain('misunderstood problems')
+  expect(homeDescription.toLowerCase()).toContain('business and technology strategist')
+  expect(homeDescription).toContain('people and technology')
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)
@@ -30,27 +30,33 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       const identity = page.locator('.pc-hero .pc-identity')
       await expect(identity).toContainText('Sami Belina')
       await expect(identity).toContainText(professionalIdentity)
-      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'Read the insurance operations case study' })]) {
+      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'Career history and résumé' })]) {
         const box = (await target.boundingBox())!
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
-      // explore the work first, keep the one-click evidence path, then work with me; never the Atlas or Observatory.
-      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 3).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/investigations/claims-operations/', '/work-with-me/'])
+      // Explore the work first, then the career history and résumé (owner directive, 4 December); never the Atlas or Observatory.
+      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 2).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/about/#about-history-title'])
     } finally { await context.close() }
   }
 })
 
-test('selected investigations show what changed, and the public and deep-dive versions side by side', async ({ page }) => {
+test('selected work shows each case in three layers, my part, and the case and deep dive side by side', async ({ page }) => {
   await page.goto(`${origin}/`)
-  const section = page.getByRole('region', { name: 'Three problems, and what changed.' })
+  const section = page.getByRole('region', { name: 'Selected work.' })
   const items = section.getByRole('listitem')
-  await expect(items).toHaveCount(3)
+  await expect(items).toHaveCount(selectedSlugs.length + 1)
   for (const [index, slug] of selectedSlugs.entries()) {
     const item = items.nth(index)
     await expect(item).not.toContainText('At stake:')
-    await expect(item).toContainText('What changed:')
-    await expect(item.getByRole('link', { name: /Public version/ })).toHaveAttribute('href', `/investigations/${slug}/`)
-    await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveAttribute('href', `/deep-dive/${slug}/`)
+    // Three layers and my part (owner directive, 4 December): capability, plain headline, the distinction.
+    await expect(item.locator('.pc-selected-domain')).toHaveText(caseFraming[slug].capability)
+    await expect(item.getByRole('heading', { level: 3 })).toHaveText(caseFraming[slug].headline)
+    await expect(item).toContainText('My part:')
+    await expect(item.getByRole('link', { name: 'Read the case study' })).toHaveAttribute('href', `/investigations/${slug}/`)
+    // A deep dive is offered only where one exists.
+    const deepDive = JSON.parse(await readFile('dist/public-content.json', 'utf8')).entries.find((entry: { slug: string }) => entry.slug === slug).investigation.deepDive
+    if (deepDive) await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveAttribute('href', `/deep-dive/${slug}/`)
+    else await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveCount(0)
   }
   // No link anywhere on the homepage reaches a retired build.
   expect(await page.locator('a[href*="/builds/"]').count()).toBe(0)
@@ -128,10 +134,10 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategist', 'I help organizations avoid costly solutions to misunderstood problems.', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Business &amp; Technology Strategist', 'I make it easier for people and technology to improve each other’s work.', 'Test. Show. Enable.']) expect(words).toContain(text)
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('content="Producing Curiosity by Sami Belina, Applied Research &amp; Systems Strategist.')
+  expect(home).toContain('content="Producing Curiosity by Sami Belina, Business &amp; Technology Strategist.')
   const png = await readFile('dist/social-preview.png')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })
@@ -144,7 +150,7 @@ test('the compact "How I got here" interlude sits at the base of the homepage, a
     const headings = await page.locator('main h2').allInnerTexts()
     const lens = headings.findIndex(text => /how i got here/i.test(text))
     expect(lens).toBeGreaterThan(headings.indexOf('Test. Show. Enable.'))
-    expect(lens).toBeLessThan(headings.indexOf('Before the next costly fix, understand the problem.'))
+    expect(lens).toBeLessThan(headings.indexOf('What could we accomplish on your team?'))
     const interlude = page.getByRole('region', { name: 'How I got here' })
     await expect(interlude.locator('blockquote')).toHaveText('Inspiration is needed in geometry, just as much as in poetry.')
     await expect(interlude.locator('.pc-interlude-quote figcaption')).toHaveText('— Alexander Pushkin')

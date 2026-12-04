@@ -112,7 +112,7 @@ test('each case title shares one view-transition name between its card and its p
   await page.goto(claims)
   expect(name(await page.locator('#reading-title').getAttribute('style'))).toBe('case-claims-operations')
   await page.goto(`${origin}/`)
-  expect(name(await page.locator('.pc-selected-list h3').first().getAttribute('style'))).toBe('case-claims-operations')
+  expect(name(await page.locator('.pc-selected-list h3').first().getAttribute('style'))).toBe('case-brand-research')
 })
 
 test('verbal stress: orange turn, bold finding, italic label; never an underline outside links', async ({ page }) => {

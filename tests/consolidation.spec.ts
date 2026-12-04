@@ -98,7 +98,7 @@ test('readers find the work by the words they use: Work, case studies, setting a
   await expect(page.locator('.reading-cards .reading-kicker').first()).toHaveText('Insurance operations · Process & service design')
   // "Claims" alone reads as claims-as-assertions on an evidence site; it never labels the work.
   await page.goto(`${origin}/`)
-  await expect(page.locator('.pc-selected-domain').first()).toHaveText('Insurance operations · Process & service design')
+  await expect(page.locator('.pc-selected-domain').first()).toHaveText('Research & brand strategy')
   await expect(page.locator('.pc-selected-domain, .pc-pattern-pairs .pc-kicker, .pc-hero a')).not.toContainText(['Claims'])
 })
 

@@ -1,0 +1,113 @@
+# Positioning, 4 December 2026: implementation record
+
+The owner's *Master Development Directive* repositions Producing Curiosity as the portfolio of a **Business & Technology Strategist** whose expertise is making it easier for people and technology to improve each other's work. This records what was built on branch `claude/jolly-turing-noyo4q`, what was proposed but not built, and what needs the owner. Nothing here is deployed until the owner approves the merge.
+
+## Executive summary
+
+- **One positioning system** (`positioning` in `src/content/recruiter.ts`) now feeds the homepage, About, page titles, descriptions, structured data, `llms.txt` and the social image. The employment-facing identity is *Business & Technology Strategist*; *Applied Research & Systems Strategist* remains the name of the broader practice.
+- **The homepage** opens with “I make it easier for people and technology to improve each other’s work.”, then:
+  - the supporting statement and the two domains;
+  - two actions: *Explore my work*, and *Career history and résumé*;
+  - six selected pieces of work in three layers;
+  - six classified figures under *Evidence of my work*;
+  - the five categories;
+  - the existing practice and inquiry sections;
+  - an employment-first invitation.
+- **Evidence stays governed.** Every figure shown is already approved; two figures in the directive are held back (below).
+- **A technical case**, *Building technology that expands human inquiry* (`/building-producing-curiosity/`), documents the site as technology work, written from the repository.
+
+## Repository changes
+
+| Area | Files |
+|---|---|
+| Positioning | `src/content/recruiter.ts` (positioning system, headline segments, contact pathways), `scripts/seo.ts`, `scripts/llms.ts`, `public/social-preview.svg` and `.png` |
+| Homepage | `src/BuildIndex.tsx`, new `src/design/EvidenceOfWork.tsx`, `src/design/foundation.css`, `src/design/field.css` |
+| Work | `src/content/primary-evidence.ts` (`caseFraming`, `selectedSlugs`, `evidenceOfWork`), `src/content/capabilities.ts` (five categories, aliases), `src/reading/ReadingPage.tsx` (alias resolution) |
+| About, Work with me | `src/content/about.ts` (`contributionAreas`), `src/content/career.ts` (what each role added; employment-first ask), `src/content/engagement.ts` (`accomplishTogether`), `src/design/FoundationPage.tsx` |
+| Technical case | new `src/content/technical-case.ts`; page and Experiments link in `src/design/FoundationPage.tsx` |
+| Tests | new `tests/positioning-dec04.spec.ts`; expectations updated in 13 existing specs to the new positioning |
+| Records | `AGENTS.md`, `docs/codex/DECISIONS-LOG.md`, `docs/codex/CAPABILITY-REVIEW.md`, `docs/design-system/DECK-FOUNDATION.md` |
+
+**Architectural decisions:**
+- **Changed in place.** Existing data and components were extended (`InvestigationSummary`, the selected-work list, the capability registry, the career table), not duplicated.
+- **The case release is unchanged:** framing is editorial metadata beside each case, and every case keeps its canonical title.
+- **No new dependencies.**
+
+## Page by page
+
+| Page | Before | Now |
+|---|---|---|
+| Home | Applied Research & Systems Strategist; “avoid costly solutions to misunderstood problems”; three operational cases | Business & Technology Strategist; the reciprocal headline; six balanced pieces of work in three layers; *Evidence of my work*; employment-first close |
+| Case index | Eight capabilities | Five categories, multi-membership; earlier filter links still resolve |
+| About | “What I’m ready to lead” | The author's central statement opens the page; *Where I can contribute* (four areas, each linked to cases); a *What it added* column across the career history, including the independent practice |
+| Work with me | Consulting-first | Opens with *What we could accomplish together*; the contribution areas; then the independent-engagement material; *Discuss a role* is the first action |
+| Contact | Five reasons | Adds *Technology collaboration*; employment stays first |
+| Technical case | (none) | New, indexed, linked from the homepage, About and Experiments |
+
+## Project inventory
+
+| Case | Capability label | Plain headline | Distinction | Categories |
+|---|---|---|---|---|
+| Customer trust research | Research & brand strategy | Understand what influences customer trust. | Agreement ≠ Trust influence | Research; Strategy |
+| Enterprise AI innovation | AI opportunity assessment | Find the shared opportunities in competing AI proposals. | 38 proposals ≠ 8 challenge areas | Strategy; Technology; Research |
+| Knowledge publishing | Commercial enablement & information governance | Equip different sales partners for different needs. | Same quarter ≠ Same tag | Strategy; Knowledge; Research |
+| Claims operations | Operational decision criteria | Find documentation problems before releasing payment. | Delivered ≠ Verified | Performance; Knowledge |
+| AI accessibility evaluation | AI evaluation | Discover what automated accessibility checks miss. | Checks passed ≠ Question settled | Technology; Research |
+| Telematics research | Product research & evaluation | Understand what usability can and cannot explain about the customer experience. | A usable app ≠ A recommended program | Research; Strategy; Technology |
+| Operational automation | Workflow automation | Enter recurring information once instead of repeatedly. | Typed by hand ≠ Typed once | Performance; Technology |
+| Administrative knowledge architecture | Knowledge management | Give employees a dependable place to learn how work gets done. | Scattered sources ≠ One place to look | Knowledge; Performance |
+| Civic engagement | Service & information design | Organize public information around what residents need to accomplish. | Organized by office ≠ Asked by step | Performance; Knowledge |
+
+Contribution boundaries, impact classifications and limits stay on each case page, unchanged.
+
+## Evidence reconciliation
+
+| Figure or claim | Treatment |
+|---|---|
+| 800+ responses in nine days | Shown (*Research scale*); approved in the trust case. |
+| 38 → 8; seven sprint teams | Shown (*Strategic output*, *Facilitation*); approved. |
+| Four offices; 2+ years | Shown separately (*Organizational reach*, *Sustainment*); approved. Neither claims effectiveness. |
+| One of 12 from 66,000+ | Shown (*Recognition*); approved in the career history. |
+| ~10,000 channel sellers | **Not shown.** The private record marks it “publish after clearance” (R-APL-01). |
+| 12 UX research studies | **Not shown.** No record found. |
+| Employer names | **Not shown.** Employers stay described until the owner approves naming them. |
+| Increased responsibility at the consumer-technology company | Only what is approved: “selected for Creative” and the six-month publishing assignment. No management authority is implied. |
+| Revenue, productivity or ROI | None claimed anywhere. |
+
+## Reference analysis
+
+The reference site (bmanndesign.com) could not be reached from the build environment: the host does not resolve there. The work follows the directive's stated principles (recognizable tasks, consequential decisions, visible individual contribution, résumé access) without the reference. Allowing that host in the environment would permit a later comparison.
+
+## Technical verification
+
+Recorded with the commit that carries this file; see the pull request for the run of every suite (main, Atlas, studio, inquiry studio, Field Notes), `npm run build` and `npm run check:deploy`.
+
+## Visual verification
+
+Desktop and phone screenshots were inspected for:
+- the homepage hero;
+- selected work and *Evidence of my work*;
+- the About career history;
+- Work with me;
+- the technical case.
+
+Practice, Field Notes, the Atlas and individual case pages were not re-inspected, because their layouts did not change. Manual screen-reader and real-device testing was not done.
+
+## Outstanding owner decisions
+
+1. Naming employers (the directive's Apple and Progressive sections are written without names).
+2. Publishing a public résumé. Until then, *Career history and résumé* leads to the history and a request link.
+3. Clearing the ~10,000-seller program scope for publication.
+4. The headline emphasis (**easier**, *people and technology*, *each other’s* in orange) and the six capability labels and plain headlines, which are editorial framings.
+5. Production deployment: merging the pull request.
+
+## Future development (not built)
+
+The directive's future deliverables need real investigations first and are not drafted as completed work:
+- an executive decision brief;
+- a market opportunity assessment;
+- a technology adoption assessment;
+- an industry outlook;
+- a comparative technology evaluation.
+
+The case model already carries the fields these would need: figures with basis, decisions, alternatives, limits.

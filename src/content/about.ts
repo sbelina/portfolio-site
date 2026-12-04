@@ -38,14 +38,17 @@ export const professionalCapabilities = [
 ] as const
 
 /**
- * What Sami is ready to lead next (owner review, 29 November 2026). Each example is taken from the approved
- * case text; none implies a formal title Sami has not held.
+ * Where Sami can contribute (owner directive, 4 December 2026), replacing "What I’m ready to lead" of
+ * 29 November. Four contribution areas, each substantiated only by published cases; shown on About and on
+ * Work with me, so it is written once. None implies a formal title Sami has not held.
  */
-export const readiness = {
-  intro: 'These are the responsibilities I am prepared to take on next. Each is already part of the published work.',
+export const contributionAreas = {
+  title: 'Where I can contribute',
+  intro: 'Four kinds of contribution, each already shown in the published work.',
   items: [
-    { area: 'Complex discovery initiatives', text: 'Framing an uncertain field of ideas or problems so an organization can choose among them.', shown: 'I led the synthesis of 38 AI proposals into eight shared challenge areas, walked it through with innovation leadership, and was a lead and coach for seven teams in the sprint.', slug: 'enterprise-ai' },
-    { area: 'Cross-functional research programs', text: 'Designing research several functions can rely on, and carrying its findings beyond the team that asked.', shown: 'I co-built a perception-mapping framework with marketing and analytics leads and separated agreement from trust influence in a survey of more than 800 responses; 13 people across four functions discussed the readout.', slug: 'brand-research' },
-    { area: 'Strategic problem framing', text: 'Recognizing when the question being asked is the wrong one, and building the evidence to change it.', shown: 'Without an assignment, I built the evidence record, brought it to management and led the change that aligned three departments on one definition of complete.', slug: 'claims-operations' },
+    { area: 'Research & business insights', text: 'Focused investigations, interpreted evidence, strategic implications and recommendations.', shown: ['brand-research', 'telematics', 'accessibility-ai'] },
+    { area: 'Opportunity assessment & strategy', text: 'Problem framing, emerging opportunities, comparative evaluation and prioritization.', shown: ['enterprise-ai', 'claims-operations'] },
+    { area: 'Technology innovation & enablement', text: 'Technology evaluation, experimentation, development, automation and adoption.', shown: ['accessibility-ai', 'operational-friction'], also: { label: 'Building technology that expands human inquiry', href: '/building-producing-curiosity/' } },
+    { area: 'Organizational performance & capability', text: 'Workflow improvement, knowledge systems, learning, implementation and sustained development.', shown: ['claims-operations', 'knowledge-binder', 'knowledge-publishing'] },
   ],
 } as const

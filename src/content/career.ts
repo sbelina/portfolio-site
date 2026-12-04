@@ -87,7 +87,7 @@ export const careerNext = {
   subtitle: 'Systems strategy, before the fix',
   turn: 'I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making, where understanding the problem can change the direction of the solution.',
   text: 'Investigating the assumptions and mechanisms shaping institutional outcomes, developing alternatives, and helping decision-makers change how systems work.',
-  ask: 'Bring me the problem your organization keeps paying to fix, or the discovery work you need someone to lead.',
+  ask: 'Bring me the question your team is working on, or a role where research, strategy and technology meet.',
 } as const
 
 /**
@@ -97,15 +97,16 @@ export const careerNext = {
  * at the owner's preference; the official title appears on the résumé, which is available on request.
  */
 export const careerHistory = [
-  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Described by function; the official title is on the résumé.' },
-  { years: '2021', role: 'Publishing Specialist (six-month contract loan-in)', setting: 'Sales enablement, a global consumer-technology company' },
-  { years: '2020–2021', role: 'Service Chat Specialist', setting: 'Remote customer support, the same company' },
-  { years: '2019–2021', role: 'Product Zone Specialist; selected for Creative', setting: 'Retail, the same company' },
-  { years: '2020–', role: 'Co-founder; Creative Director & Technical Lead', setting: 'Vote Huntsville, a volunteer civic-information nonprofit' },
-  { years: '2018–2019', role: 'Certified Technical Expert', setting: 'An authorized device-repair provider' },
-  { years: '2017–2018', role: 'UX Designer', setting: 'A web design firm' },
-  { years: '2015–2016', role: 'Arts & Crafts Director, Creative Director, Unit Leader, Ropes Facilitator', setting: 'A summer camp (titles held at different points)' },
-  { years: '2012–2013', role: 'Small Business Consultant', setting: 'A web-hosting and domain company' },
+  { years: 'Ongoing', role: 'Producing Curiosity (independent practice)', setting: 'This site, its experiments and writing', adds: 'Technology development with AI assistance, information design and experimental inquiry, as an Applied Research & Systems Strategist.' },
+  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Described by function; the official title is on the résumé.', adds: 'Investigation, research design and recommendations inside a large enterprise, alongside enterprise innovation and AI evaluation.' },
+  { years: '2021', role: 'Publishing Specialist (six-month contract loan-in)', setting: 'Sales enablement, a global consumer-technology company', adds: 'Commercial enablement for different partner audiences, and governance of the information reports depend on.' },
+  { years: '2020–2021', role: 'Service Chat Specialist', setting: 'Remote customer support, the same company', adds: 'Recurring patterns in service conversations, traced upstream and turned into a reusable response.' },
+  { years: '2019–2021', role: 'Product Zone Specialist; selected for Creative', setting: 'Retail, the same company', adds: 'Customer-facing product guidance, where people decide what to buy and learn to use it.' },
+  { years: '2020–', role: 'Co-founder; Creative Director & Technical Lead', setting: 'Vote Huntsville, a volunteer civic-information nonprofit', adds: 'Public information organized around what residents need to do, with a volunteer team.' },
+  { years: '2018–2019', role: 'Certified Technical Expert', setting: 'An authorized device-repair provider', adds: 'Technical systems and service operations at volume, as a front-line technical lead.' },
+  { years: '2017–2018', role: 'UX Designer', setting: 'A web design firm', adds: 'Design practice: wireframes and mockups introduced across a design department.' },
+  { years: '2015–2016', role: 'Arts & Crafts Director, Creative Director, Unit Leader, Ropes Facilitator', setting: 'A summer camp (titles held at different points)', adds: 'Program design and facilitation for groups aged 4 to 17.' },
+  { years: '2012–2013', role: 'Small Business Consultant', setting: 'A web-hosting and domain company', adds: 'Matching small-business needs to technology products and services.' },
 ] as const
 
 /** Education, from the owner's résumés; listed as the owner's directive gives it. */

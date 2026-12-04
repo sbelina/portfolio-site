@@ -63,7 +63,7 @@ Every headline is two short lines. The first states the familiar reading (the la
 
 ### Three emphases in a headline (owner pattern, 30 November)
 
-The homepage H1 is the model: “I help organizations **avoid** ==costly solutions== to *misunderstood problems*.”
+The homepage H1 is the model: “I make it **easier** for *people and technology* to improve ==each other’s== work.” (4 December; earlier models: “I help organizations **avoid** ==costly solutions== to *misunderstood problems*.” and, on 30 November, the problem in italics.)
 
 - **The action is bold**, in ink at a heavier weight (`<strong class="pc-weight">`).
 - **The cost is orange**: it carries the turn (`<em class="pc-accent">`), and stays the headline's one orange phrase.

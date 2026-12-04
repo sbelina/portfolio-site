@@ -30,7 +30,7 @@ The owner adopted the [new blueprint and system kit](../design-system/ADOPTION.m
 
 See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SEO/SEM audit](SEO-SEM-AUDIT.md), and [independent integration review](INTEGRATED-RELEASE-REVIEW.md). These distinguish production-safe public behavior, fixture-only reading demonstrations, local authenticated writing, and remaining hosted CMS dependencies. Earlier handoff/proposal and task records remain historical context.
 
-The [29 November owner review](NOV-29-OWNER-REVIEW.md) records the essay, *Work with me*, readiness and audit fixes. [Capability review](CAPABILITY-REVIEW.md) explains the case reclassification. [Anthropic resources review](ANTHROPIC-RESOURCES-REVIEW.md) records which public Anthropic skills and plugins help this project; it contains proposals, not approved changes.
+The [4 December positioning record](DEC-04-POSITIONING.md) implements the owner's *Master Development Directive* (Business & Technology Strategist) and lists what still needs the owner. The [29 November owner review](NOV-29-OWNER-REVIEW.md) records the essay, *Work with me*, readiness and audit fixes. [Capability review](CAPABILITY-REVIEW.md) explains the case reclassification. [Anthropic resources review](ANTHROPIC-RESOURCES-REVIEW.md) records which public Anthropic skills and plugins help this project; it contains proposals, not approved changes.
 
 The [navigation release and copy-editing setup](NAVIGATION-AND-EDITING.md) records the shared menus, condensing index header, current article-publication blockers, and agent-confirmed editing direction. It does not claim universal CMS editing or new manuscript approval.
 

@@ -10,6 +10,20 @@ export const engagementIntro = {
   text: 'I work with organizations facing complex questions, persistent challenges and emerging opportunities. My practice brings together applied research, systems strategy, information design and collaborative inquiry to help institutions understand the conditions shaping their outcomes, and determine what to do about them.',
 } as const
 
+/**
+ * What we could accomplish together (owner directive, 4 December 2026): written so a hiring manager can
+ * imagine Sami inside their team as readily as a client can. No timelines, guarantees or predetermined fixes.
+ */
+export const accomplishTogether = {
+  title: 'What we could accomplish together',
+  intro: 'My first priority is understanding what your team is trying to achieve, what it already knows and where my capabilities can make the greatest contribution.',
+  steps: [
+    { title: 'Understand the opportunity.', text: 'Learn the business, engage with the people closest to the work and identify the questions that matter to current priorities.' },
+    { title: 'Develop useful intelligence.', text: 'Examine evidence, conduct appropriate research, evaluate technological possibilities and communicate business implications.' },
+    { title: 'Turn understanding into capability.', text: 'Work with the team to develop, evaluate or implement appropriate responses and establish resources that support continued improvement.' },
+  ],
+} as const
+
 export const bringMeIn = [
   'When a problem keeps returning despite previous interventions.',
   'When available information does not adequately explain what is happening.',

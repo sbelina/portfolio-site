@@ -5,12 +5,14 @@ import { FieldPreview, RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
 import { HomeIntroduction, useHomeIntroduction } from './components/HomeIntroduction'
-import { caseLabel, caseLabels, primaryEvidenceHref, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
+import { caseFraming, caseLabel, caseLabels, primaryEvidenceHref, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
+import { technicalCase } from './content/technical-case'
+import { accomplishTogether } from './content/engagement'
+import { EvidenceOfWork } from './design/EvidenceOfWork'
 import { legacyFragments } from './content/legacy-fragments'
-import { ctaOffer, engagementPaths, homeHeadline, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
+import { ctaOffer, engagementPaths, homeHeadline, practiceAreas, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedCapabilities, workHref } from './content/capabilities'
 import { CaseStatus } from './reading/CaseStatus'
-import { ResultsStrip } from './design/ResultsStrip'
 import { LensInterlude } from './design/LensInterlude'
 import { plainText, Stressed } from './content/emphasis'
 import { CaseThumb } from './design/CaseFigures'
@@ -55,29 +57,40 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <section className="pc-hero" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <h1 id="index-title">{homeHeadline.lead}<strong className="pc-weight">{homeHeadline.action}</strong>{homeHeadline.bridge}<em className="pc-accent">{homeHeadline.cost}</em>{homeHeadline.middle}<em>{homeHeadline.problem}</em>{homeHeadline.end}</h1>
-          <p className="pc-tagline">{tagline}</p>
-          <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
-          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore the work</a> <a className="pc-text-link" href={publicPath(evidenceHref)}>{evidenceHref === '/investigations/' ? 'See the case studies' : 'Read the insurance operations case study'}</a> <a className="pc-text-link" href={publicPath('/work-with-me/')}>Work with me</a>{recruiterContact.resumeHref ? <> <a className="pc-text-link pc-secondary-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a></> : null}</p>
+          <h1 id="index-title">{homeHeadline.map((part, index) => 'kind' in part ? part.kind === 'bold' ? <strong key={index} className="pc-weight">{part.text}</strong> : part.kind === 'turn' ? <em key={index} className="pc-accent">{part.text}</em> : <em key={index}>{part.text}</em> : <React.Fragment key={index}>{part.text}</React.Fragment>)}</h1>
+          <p className="pc-lead">{tagline}</p>
+          <p className="pc-tagline">{practiceAreas.join(' · ')}</p>
+          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore my work</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>{recruiterContact.resumeHref ? 'Career history' : 'Career history and résumé'}</a>{recruiterContact.resumeHref ? <> <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View résumé (PDF)</a></> : null}</p>
         </div>
         {pairs.length ? <FieldPreview pairs={pairs} href="#pc-pattern-title"/> : null}
       </section>
       {/* Spacing follows meaning: the figures and the case studies are one band. */}
       <div className="pc-band pc-band--evidence">
-      <ResultsStrip investigations={investigations}/>
       {selected.length ? <section className="pc-section pc-selected" aria-labelledby="pc-selected-title">
-        <div className="pc-section-heading"><h2 id="pc-selected-title">Three problems, and what <em className="pc-accent">changed</em>.</h2></div>
-        <ol className="pc-selected-list">{selected.map(entry => <li key={entry.id}>
+        <div className="pc-section-heading"><h2 id="pc-selected-title">Selected <em className="pc-accent">work</em>.</h2></div>
+        <p className="pc-selected-intro">Research, strategy, technology and organizational work. Each card names the capability, what someone was trying to accomplish, and the distinction the work turned on.</p>
+        <ol className="pc-selected-list">{selected.map(entry => { const framing = entry.slug ? caseFraming[entry.slug] : undefined; return <li key={entry.id}>
           {entry.visual && entry.composition ? <CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/> : null}
-          {caseLabel(entry.slug) ? <p className="pc-selected-domain">{caseLabel(entry.slug)}</p> : null}
+          <p className="pc-selected-domain">{framing?.capability ?? caseLabel(entry.slug)}</p>
+          <h3 style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}>{framing ? framing.headline : <Stressed text={entry.title} heading/>}</a></h3>
+          {/* The distinction is the third layer; the thumbnail already captions it, so it is written out only without one. */}
+          {entry.visual && !entry.composition ? <p className="pc-selected-distinction"><strong>{plainText(entry.visual.left)}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{plainText(entry.visual.right)}</strong></p> : null}
+          {entry.brief ? <p><span className="pc-selected-label">My part:</span> <Stressed text={entry.brief.call}/></p> : <p><Stressed text={entry.summary}/></p>}
           {entry.status ? <p className="pc-selected-status"><CaseStatus status={entry.status}/></p> : null}
-          <h3 style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h3>
-          {entry.brief ? <p><span className="pc-selected-label">What changed:</span> <Stressed text={entry.brief.result}/></p> : <p><Stressed text={entry.summary}/></p>}
-          <p className="pc-selected-links"><a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Public version</a>{entry.deepDive && entry.slug ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} data-count="deep-dive-open" data-count-detail={entry.slug}>Deep dive <span className="pc-selected-note">(password)</span></a></> : null}</p>
-        </li>)}</ol>
+          <p className="pc-selected-links"><a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Read the case study</a>{entry.deepDive && entry.slug ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} data-count="deep-dive-open" data-count-detail={entry.slug}>Deep dive</a></> : null}</p>
+        </li> })}
+          <li className="pc-selected-technical">
+            <p className="pc-selected-domain">{technicalCase.capability}</p>
+            <h3><a href={publicPath(technicalCase.path)}>{technicalCase.headline}</a></h3>
+            <p className="pc-selected-distinction"><strong>{technicalCase.distinction.left}</strong> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{technicalCase.distinction.right}</strong></p>
+            <p><span className="pc-selected-label">My part:</span> {technicalCase.part}</p>
+            <p className="pc-selected-evidence">{technicalCase.evidence}</p>
+            <p className="pc-selected-links"><a href={publicPath(technicalCase.path)}>Read the technical case</a></p>
+          </li>
+        </ol>
         <a className="pc-text-link" href={publicPath('/investigations/')}>All case studies</a>
-        <p className="pc-cta-band"><strong>Seeing the same pattern in your organization?</strong> <a href={publicPath('/contact/?reason=organization')} data-count="cta-band">Let’s talk about it</a></p>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
+      <EvidenceOfWork/>
       {capabilityGroups.length ? <section className="pc-section pc-capabilities" aria-labelledby="pc-capabilities-title">
         <div className="pc-section-heading"><h2 id="pc-capabilities-title">Find the work by <em className="pc-accent">capability</em>.</h2></div>
         <ul className="pc-capability-list">{capabilityGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-capability-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
@@ -120,12 +133,12 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       </div>
       <LensInterlude compact/>
       <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
-        <h2 id="contact-title">Before the next costly fix, understand the <em className="pc-accent">problem</em>.</h2>
-        <p className="pc-cta-lead">If your organization keeps spending on a problem that keeps coming back, <strong>I’m who you call</strong>. I find what is driving it, show which responses the evidence supports, and leave your team able to act on it.</p>
+        <h2 id="contact-title">What could we accomplish on your <em className="pc-accent">team</em>?</h2>
+        <p className="pc-cta-lead">{accomplishTogether.intro} I’m looking for a role where research, strategy and technology meet, and I’m open to independent engagements and collaborations.</p>
         <ul className="pc-cta-offer pc-cta-offer--list">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
         <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a><span>{path.text}</span></li>)}</ul>
         <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="cta-end">Start a conversation</a> <a href={`mailto:${recruiterContact.email}`}>Email {recruiterContact.email}</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
-        <p className="pc-cta-proof">Worked in insurance operations, customer research, enterprise innovation, product research, civic engagement and AI-assisted development.</p>
+        <p className="pc-cta-proof">Worked in research and insights, commercial enablement, enterprise innovation, AI evaluation, operations, civic information and independent technology development.</p>
       </section>
     </div>
   </CurrentShell></>

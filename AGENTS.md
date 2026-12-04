@@ -71,15 +71,20 @@ For documentation-only changes, validate paths, internal links, fences, factual 
 
 Superseded headlines and earlier positioning are kept in the [decisions log](docs/codex/DECISIONS-LOG.md); they no longer govern.
 
-Owner decision, 23 November: the homepage H1 is **“I help organizations avoid costly solutions to *misunderstood* problems.”** Owner pattern, 30 November: **avoid** in bold, *costly solutions* in orange (the turn), *misunderstood problems* in italics (Montserrat's own italic; see the deck foundation). The same decision retired the public archive (old `/builds/*` addresses answer 410; private copy in KV), published six case versions through the trusted release loader (`scripts/release.ts`; the owner approves by merging), and moved the full Pushkin geometry to Field Notes (`/writing/`). See [the consolidation record](docs/codex/NOV-23-CONSOLIDATION.md).
+Owner directive, 4 December 2026 (*Master Development Directive*; implementation record in [DEC-04-POSITIONING.md](docs/codex/DEC-04-POSITIONING.md)). One positioning system lives in `src/content/recruiter.ts` (`positioning`); no page repeats all of it.
 
-- **Title:** *Applied Research & Systems Strategist*.
-- **Line under it:** “Increasing understanding, effectiveness, and adaptability in complex systems.”
-- **Lead paragraph:** “I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover overlooked problems, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.”
-- **Kept as an alternative lead:** “I help institutions uncover what their systems overlook, redesign the conditions shaping human and organizational performance, and build the capacity to make better decisions in complex and changing environments.”
+- **Identity:** *Business & Technology Strategist* (employment-facing). *Applied Research & Systems Strategist* stays the accurate name for the broader intellectual practice.
+- **Central statement (the author's words):** “I know people, and I know technology. My expertise is making it easier for each to improve the work of the other.” The relationship is reciprocal; do not reduce it to adoption, usability, efficiency or change management.
+- **Homepage H1:** **“I make it easier for people and technology to improve each other’s work.”** Owner emphasis pattern: the action (**easier**) bold, the subject (*people and technology*) in Montserrat's italic, the turn (*each other’s*) orange.
+- **Supporting statement:** “Turning research, human understanding and technological capabilities into better business decisions, innovations and ways of working.” **Domains:** Research & Insights · Innovation & Enablement.
+- **Work:** three-layer naming (capability label, plain headline, the case's own distinction: `caseFraming`); five categories (Research & Insights, Business & Commercial Strategy, Technology & Innovation, Organizational Performance, Knowledge & Enablement), with earlier `?capability=` links resolved; figures shown as *Evidence of my work*, each labelled with what it counts, never as impact.
+- **Employment is a first-class pathway:** the hero leads to the work and the career history; Work with me opens with “What we could accomplish together”; Contact names employment first.
+- **Protected:** Test. Show. Enable.; Related. Not equivalent.; How I Know; Notice → Frame → Model → Test → Interrogate → Revise; the Atlas of Inquiry; Field Notes; the experiments. Employment positioning does not consume them. The experiments under `/lab/` stay out of search; the technical case lives at `/building-producing-curiosity/`.
+- Employers stay unnamed on the portfolio until the owner approves naming them.
+
 - Collective agency remains a guiding purpose, not a headline or a demonstrated outcome.
 
-Owner positioning, 25 November (updated the same day; published on About in `src/content/about.ts`). Title, line and lead are unchanged from 23 November. Added:
+Owner positioning, 25 November (published on About in `src/content/about.ts`; still current there):
 - **Research philosophy:** “My work begins where existing explanations become insufficient. I investigate what prevailing assumptions, measurements, and systems may obscure, translating evidence into opportunities for more effective decisions, organizational change, and human flourishing.”
 - **What I investigate:** the relationships between organizational assumptions, information, human behavior, and operating conditions. **What I change:** how institutions interpret evidence, define problems, make decisions, and design their systems. **What institutions gain:** more accurate understanding, greater operational effectiveness, reduced organizational and human costs, and stronger capacity to adapt. The broader portfolio narrative should establish all three.
 - **Core differentiator** (filler removed at the owner's request): “I research people within systems, and I investigate and redesign the systems through which institutions understand people, interpret evidence, and act.”

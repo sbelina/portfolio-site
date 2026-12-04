@@ -22,7 +22,7 @@ test('default production output contains no local fixtures or private drafts', a
   await expect(access('dist/studio/index.html')).rejects.toThrow()
   await expect(access('dist/api/workspace')).rejects.toThrow()
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('I help organizations <strong class="pc-weight">avoid</strong> <em class="pc-accent">costly solutions</em> to <em>misunderstood problems</em>.')
+  expect(home).toContain('I make it <strong class="pc-weight">easier</strong> for <em>people and technology</em> to improve <em class="pc-accent">each other’s</em> work.')
   expect(home).toContain('Test. Show. Enable.')
   expect(home).not.toContain('I swim upstream toward the problem.')
 })
