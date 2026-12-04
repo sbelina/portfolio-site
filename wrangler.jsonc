@@ -23,9 +23,10 @@
   // binding added in the dashboard. The dataset is created on first write.
   "analytics_engine_datasets": [{ "binding": "COUNTS", "dataset": "producing_curiosity_counts" }],
   // Contact form (worker/contact.ts). Per-client limit: 3 submissions a minute; CONTACT_STATE (KV namespace
-  // "portfolio-site-contact") holds only the time of the last message, so the site sends one per five minutes. The email binding is added
-  // only after the owner turns on Email Routing for this domain and verifies hello@sbelina.com, because a
-  // deploy with a send_email binding fails until then. Until it exists, /api/contact answers 503 and the
-  // form prepares an email in the visitor's own app instead.
+  // "portfolio-site-contact") holds only the time of the last message, so the site sends one per five minutes.
+  // The email binding needs Email Routing on for this domain with hello@sbelina.com verified (owner setup,
+  // docs/codex/CONTACT-FORM.md); without it a deploy fails, and without TURNSTILE_SECRET /api/contact answers
+  // 503 and the form prepares an email in the visitor's own app instead.
+  "send_email": [{ "name": "CONTACT_EMAIL", "destination_address": "hello@sbelina.com" }],
   "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } }]
 }

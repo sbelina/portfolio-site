@@ -12,7 +12,7 @@ import { CareerThread } from './CareerThread'
 import { careerHistory, education, recognition, speaking } from '../content/career'
 import { methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
-import { count } from '../analytics'
+import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
 import { differentiator, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
@@ -185,7 +185,9 @@ function Contact() {
     if (value && contactReasons.some(item => item.value === value)) setReason(value)
     shown.current = Date.now()
     const siteKey = contactDelivery.turnstileSiteKey
-    if (!siteKey) return
+    // The widget is registered to the live hostname and the server accepts only live origins, so previews
+    // and local builds keep the dependable Prepare email path.
+    if (!siteKey || !isLive()) return
     // Server delivery: load Cloudflare Turnstile only on this page, only when configured.
     // If the check itself fails, fall back to preparing an email so the visitor is never stuck.
     const mount = () => { if (challenge.current && turnstile()) { turnstile()!.render(challenge.current, { sitekey: siteKey, callback: (value: string) => setToken(value), 'expired-callback': () => setToken(''), 'error-callback': () => { setToken(''); setDelivery(false) }, appearance: 'interaction-only' }); setDelivery(true) } }

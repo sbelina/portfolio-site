@@ -37,3 +37,12 @@ test('after Prepare email, the message can be copied for any email account', asy
   }
   await expect(page.locator('.pc-contact-direct').getByRole('button', { name: 'Copy address' })).toBeVisible()
 })
+
+test('server delivery is wired: the owner’s site key, the email binding, and Turnstile only on the live site', async () => {
+  const { contactDelivery } = await import('../src/content/recruiter')
+  expect(contactDelivery.turnstileSiteKey).toMatch(/^0x4[A-Za-z0-9_-]{20,}$/)
+  const config = await readFile('wrangler.jsonc', 'utf8')
+  expect(config).toContain('"send_email": [{ "name": "CONTACT_EMAIL", "destination_address": "hello@sbelina.com" }]')
+  const source = await readFile('src/design/FoundationPage.tsx', 'utf8')
+  expect(source).toContain('if (!siteKey || !isLive()) return')
+})
