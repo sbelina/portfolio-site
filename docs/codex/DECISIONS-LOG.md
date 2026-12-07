@@ -6,6 +6,7 @@ still apply. The wording is kept as recorded, put in the past tense where needed
 
 ## Homepage headline
 
+- **23 November** (superseded on 7 December by the [applied research amendment](DEC-07-APPLIED-RESEARCH-AMENDMENT.md)): the H1 was **“I help organizations avoid costly solutions to *misunderstood* problems.”** Owner pattern, 30 November: **avoid** in bold, *costly solutions* in orange (the turn), *misunderstood problems* in italics. The sentence is kept as the organizational-benefit statement in the engagement narrative.
 - **23 November, earlier the same day** (superseded later that day): the H1 was “I diagnose gaps in understanding and design the conditions that empower leaders to make *informed* decisions.” It adopted the final Trust deck’s cover statement with “leaders” in place of “people”, because anyone can be a leader. *Informed* was the accent word. It superseded the 16 November H1 below.
 - **16 November** (superseded): pending owner review, the [evidence-first review branch](NOV-16-EVIDENCE-FIRST-REVIEW.md) proposes the homepage H1 **“I turn gaps in understanding into evidence leaders can act on.”** and a direct evidence path. If merged, it supersedes the lead sentence below for the homepage; collective agency remains a guiding purpose, not a headline or a demonstrated outcome.
 
@@ -25,3 +26,26 @@ A positioning review proposed recasting the portfolio for business operations: i
 
 - Before 28 November: Outfit, Source Serif 4 and Brandon Grotesque were earlier choices, superseded by Spline Sans
   and Montserrat.
+
+## Lead paragraph, 23 November
+
+Superseded as the homepage's supporting text on 7 December by the value proposition in the [applied research amendment](DEC-07-APPLIED-RESEARCH-AMENDMENT.md).
+
+- **Lead paragraph:** “I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover overlooked problems, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.”
+- **Kept then as an alternative lead:** “I help institutions uncover what their systems overlook, redesign the conditions shaping human and organizational performance, and build the capacity to make better decisions in complex and changing environments.”
+
+## Capabilities, 29 November
+
+Superseded on 7 December by five practice areas ([migration](CAPABILITY-REVIEW.md#five-practice-areas-7-december-2026)). The eight capabilities were Organizational effectiveness, Research strategy, Service design, Measurement and evaluation, Responsible AI, Knowledge and information systems, Strategic innovation, and Facilitation and alignment. Their ids stay as aliases. About's “Five overlapping capabilities” (Organizational diagnostician, Research strategist, Information systems designer, Strategic facilitator, Independent intellectual practitioner) stopped being a separate classification at the same time; their descriptions fold into the practice areas and About's narrative.
+
+## Unreleased positioning, 4 December
+
+The owner's *Master Development Directive* of 4 December was built on branch `claude/jolly-turing-noyo4q` and never reached main. On 7 December the owner chose that the applied research amendment supersedes its positioning before release:
+
+- the identity *Business & Technology Strategist* (with *Applied Research & Systems Strategist* kept then as the name of the broader practice);
+- the homepage H1 “I make it easier for people and technology to improve each other’s work.” and its supporting statement “Turning research, human understanding, and technological capabilities into better business decisions, innovations, and ways of working.”;
+- the domains Research & Insights · Innovation & Enablement;
+- five work categories: Research & Insights, Business & Commercial Strategy, Technology & Innovation, Organizational Performance, and Knowledge & Enablement (their ids are aliased);
+- six featured cases.
+
+Kept from that branch, arriving with the second pull request: the serial comma house style, the AI-pattern audit, the headline grammar, the wording for withheld material, the knowledge-publishing seller figure, the technical case, the professional history on About, and the employment pathway. The author's central statement (“I know people, and I know technology. My expertise is making it easier for each to improve the work of the other.”) is proposed to stay on About, pending the owner's confirmation.

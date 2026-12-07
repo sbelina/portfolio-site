@@ -133,6 +133,8 @@ The owner supplied a final Trust case: *Designing Better Questions About Trust*,
 
 ## 5. Vote Huntsville — civic access and multichannel service design
 
+> **7 December:** the 20,000+ figure is removed from use, and the registrations figure is withheld. See [the amendment](../DEC-07-APPLIED-RESEARCH-AMENDMENT.md#5-vote-huntsville-pr-2). The draft below is kept as written.
+
 - **What changed:** Vote Huntsville was asked to co-sign a $20K grant. The latest owner brief reports reaching 20,000+ residents.
 - **The problem:** Voting information was organized by office and service category, while residents’ questions followed the practical steps they faced.
 - **What I did:**
