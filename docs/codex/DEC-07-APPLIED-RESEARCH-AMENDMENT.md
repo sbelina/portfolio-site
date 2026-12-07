@@ -301,6 +301,25 @@ Each PR reports the following:
 
 Tests change only where a decision supersedes what they assert. They are never deleted to get a pass.
 
+## 15. One record, many representations (owner, 7 December)
+
+The owner accepted the governance review's corrections and added three requirements:
+
+- **Evidence strength governs wording; it does not shrink the contribution.** Collaboration does not negate leadership. Wording says which part Sami played: originating, designing, facilitating, implementing, maintaining, or approving. It does not fall back on weaker language such as “supported” or “participated”.
+- **The private evidence registry is the single source of factual truth.** The website, résumés, LinkedIn, work samples, and interview preparation are representations of that record, not separately maintained narratives. A fact changes in the registry first.
+- **Retrospective work samples demonstrate investigative capability.** They do not try to recreate historical corporate deliverables.
+
+The rules that follow:
+
+- **Registry.** It is private and stays outside this repository: a gitignored local workbook, and later a privately controlled Google Sheet if the owner moves it there. Each investigation records its context, methods, Sami's contribution, collaborators and decision authorities, typed outcomes, measures and their definitions, sources and verification status, limits, disclosure class, résumé wording, public wording, interview notes, practice areas, and revision history.
+  - Outcomes keep their type: measured, observed, reported, derived, estimated, projected, intended, or unmeasured.
+  - A claim without a record stays in the registry as an open evidence question. It is not deleted, and it is not presented as fact.
+  - Copies kept in external storage carry no proprietary employer material and no sensitive operational information.
+- **One identity.** *Applied Research & Systems Strategist* appears on every material. Résumé variants are capability groupings, not identities: *Applied research & insights*, *Strategy & organizational effectiveness*, and *Process & experience improvement*. *Business & Technology Strategist* is retired from every material, not only the site (§1). The five practice areas organize the evidence; they are not identities either.
+- **Résumés.** Each is built from approved registry wording. A variant changes selection, order, emphasis, and vocabulary, never the facts. Each résumé stands on its own without the portfolio. The public résumé link stays disabled (`resumeHref: null` in `src/content/recruiter.ts`); the résumé is available on request.
+- **Work samples.** Each is labelled “written in 2026 using contemporaneous records and retrospective analysis.” Samples show methods and reasoning. They contain no internal documents, proprietary workflows, sensitive operational data, or employer-specific implementation details. Each gets a confidentiality review against the employer's policies before it is shared outside, and none is published or distributed without the owner's authorization.
+- **Release.** Unresolved claims are not published. Employers stay unnamed on the portfolio (§6). Nothing merges or publishes without the owner's authorization (§13).
+
 ## Owner checks outstanding
 
 1. Bold **investigate** in the homepage H1 (§2).
