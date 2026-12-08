@@ -1,0 +1,109 @@
+# Owner decisions, 8 December 2026
+
+The owner's answers to the five decisions in directive [PC-2026-12-08 rev B](PC-2026-12-08-RECRUITMENT-DIRECTIVE.md) (§2.2), given in the working session on 8 December 2026 after the owner sent the directive with “Run it publish it let's do it”. The owner's words are quoted as given. Where an answer departs from the directive's recommendation, the answer governs. These are editorial decisions, not factual corrections: approving a headline or title verifies no claim.
+
+## Live strings before these decisions
+
+Read from `main` (95f89f0) and from producingcuriosity.com on 8 December; the two matched.
+
+| Element | Live text |
+| --- | --- |
+| Identity | Sami Belina · Applied Research & Systems Strategist |
+| H1 | I help organizations avoid costly solutions to misunderstood problems. |
+| Tagline | Increasing understanding, effectiveness, and adaptability in complex systems. |
+| Lead | I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover overlooked problems, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change. |
+| Guiding principles | Neither the locked foundational principle nor “I investigate what else is possible through understanding what already exists” appears on the public site. |
+
+The 7 December H1 and identity line were recorded in governance (PR #34) but never shipped.
+
+## Decisions
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| Identity | **Human-Centered Research & Evaluation Specialist** replaces *Applied Research & Systems Strategist* on the site and as the master résumé's identity. | Approved; not yet implemented |
+| D1 | H1: **“Conditions before blame: I help organizations catch problems ==early== and fix the real cause.”** Line under it: **“Shown in four investigations: claims operations, brand trust, civic participation, and AI accessibility.”** The homepage lead stays as it is. | Approved; not yet implemented; glance test (directive §12) not yet run |
+| D2 | The locked foundational principle is primary. “I investigate what else is possible through understanding what already exists” goes on About, with the owner's practice and purpose sentences. | Approved; not yet implemented |
+| D3 | The intro is a piece of the Observatory, not an opener. | Approved; implemented in PR #35 (awaiting the owner's merge) |
+| D4 | “Human in the lead” in the AI accessibility descriptor and body; the case explains how it differs from “human-in-the-loop” and links to an in-depth piece. Claude drafts the piece; it publishes only after the owner approves it. | Approved; piece not yet drafted |
+| D5 | Résumés by request through the existing Contact flow; the public résumé link stays disabled. | Approved; no change needed |
+
+### Identity
+
+The directive (§2.1) lists *Applied Research & Systems Strategist* as owner-locked on 24 November, and the 7 December amendment kept it. The owner reopened it on 8 December. They first offered “Complex Systems Analyst” in their own text, then asked for a title in common use:
+
+> Offer something recruiters and hiring managers in industries, fields, institutions, and organizations I intend to join use.
+
+From four candidates matched to the roles in the owner's private opportunity review (evaluation practices, human-centered design research, and research or analyst roles in consulting and insurance), the owner asked to mix *Research & Evaluation Specialist* and *Applied Researcher & Evaluator*, then answered “I bang research and elf lol specialist with the human option”. That answer was garbled in transcription. It was read back as Applied Research + Evaluation Specialist + human-centered, and the owner chose **Human-Centered Research & Evaluation Specialist** from the versions offered.
+
+It remains the one identity (7 December, §15); résumé variants stay capability groupings. It describes the work, not a formal employment title. Formal titles stay with each investigation's role.
+
+### D1: the headline
+
+Offered the current H1 and the directive's candidate, the owner chose neither and wrote their own source text:
+
+> Make this into a named outcome the visitor gains: Complex Systems Analyst I specialize in recognizing early signals of systemic dysfunction, investigating their underlying causes, and designing interventions that prevent friction, overwhelm, and chaos. My practice brings together applied research, human behavior, information science, process design, technology strategy, and organizational change. My guiding principle: I investigate what else is possible through understanding what already exists. My professional purpose is to increase the effectiveness and adaptability of systems while strengthening the agency of the people within them.
+
+On the drafts that followed, the owner said: “This feels like jargon… early is not meant to be all caps” (the capitals had only marked the orange word), then “One and two are closest but don't give the why me or what value this offers”. They then asked: “What does research show works-what's advised?”
+
+The advice given, from the directive's own §14 sources and two NN/g guidelines:
+
+- Recruiters screening résumés spent more time on job titles than on any other element (Ladders, 2018). The title carries the role, so the H1 need not.
+- Scanners often see only a heading's first two words, so put the information-carrying words first ([NN/g](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/)).
+- Say what you do and why you're different; a line that would work as well for a competitor fails ([NN/g](https://www.nngroup.com/articles/top-ten-guidelines-for-homepage-usability/)).
+- Credibility comes from what people notice and can interpret (Fogg, 2003), so the proof sits right under the claim.
+- Simple layouts that look like their category make the best first impression (Lindgaard et al., 2006; Tuch et al., 2012).
+
+The owner chose the version that leads with the approach (“Approach first”). Checked against the directive's H1 acceptance criteria (§3.1):
+
+1. **Outcome for the visitor:** problems caught early and the real cause fixed.
+2. **Specific:** “Conditions before blame” carries the foundational principle, which a generic consultancy headline doesn't.
+3. **Organizational and community value:** the H1 names organizations; the kept lead names people's ability to make informed decisions.
+4. **No “actually”.**
+5. **One accent:** *early* is the orange turn, in normal case. Its plain text is the sentence above without markers.
+6. **Glance test:** not yet run; the D1 headline returns to the owner if it repeatedly fails task 1.
+
+“I help organizations avoid costly solutions to misunderstood problems” stays as a supporting benefit, as the directive asks, not as another hero.
+
+### D2: the principles
+
+> It can be part of the about page
+
+Then, asked where the practice and purpose sentences should go: **All on About**. The homepage lead stays as it is.
+
+- **Primary, locked:** “Before questioning people's decisions, investigate the conditions under which they're made.” It opens Practice's philosophical section (directive §6). Its first appearance on the site comes in the presentation PR.
+- **On About, in the owner's words:** the guiding principle “I investigate what else is possible through understanding what already exists.”, the practice sentence “My practice brings together applied research, human behavior, information science, process design, technology strategy, and organizational change.”, and the purpose sentence “My professional purpose is to increase the effectiveness and adaptability of systems while strengthening the agency of the people within them.” Collective agency stays a purpose, not a demonstrated outcome.
+
+### D3: the intro
+
+> Move the intro into the observatory
+>
+> The intro is a piece of the observatory- not an opener
+
+Implemented in PR #35: every page opens on its own content, and `/lab/` starts the sequence by choice ([states](../INTRO-STATES.md)).
+
+### D4: the AI accessibility term
+
+> Human in the lead and explain the difference with a link to an in depth remote of what the term is
+
+(“remote” is read as a write-up.) Asked who writes it: **I draft, you approve**. The draft is a proposal: it uses only the case's approved material, it is marked as AI-assisted, and nothing publishes until the owner approves the definition and the wording. Until then the descriptor reads “Experimental technology assessment and human-in-the-lead evaluation”, and the case explains the difference without a link.
+
+### D5: the résumé
+
+**By request only.** The existing request flow stays; the public résumé link stays disabled until a separately sanitized résumé is approved.
+
+## Still open
+
+- **The specialization sentence.** The owner's “I specialize in recognizing early signals of systemic dysfunction…” is the source of the H1. Whether it also appears on About word for word was not decided.
+- **The four professional functions.** The directive puts them in the homepage lead (§3.1, §6). The owner kept the current lead, which doesn't name them. The presentation PR proposes where they appear (the case descriptors at least) for the owner to confirm.
+- **The glance test** (§12, task 1) for the new H1 and title.
+
+## Sequence
+
+Directive §10, each pull request based on the previous merged state; the owner merges each one:
+
+1. Governance (this record).
+2. 2a, evidence corrections.
+3. 2b, professional presentation: this is where these decisions reach the site.
+4. Discovery.
+5. Supporting evidence and deliverables.
+6. Integrated validation.

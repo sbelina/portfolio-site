@@ -49,3 +49,12 @@ The owner's *Master Development Directive* of 4 December was built on branch `cl
 - six featured cases.
 
 Kept from that branch, arriving with the second pull request: the serial comma house style, the AI-pattern audit, the headline grammar, the wording for withheld material, the knowledge-publishing seller figure, the technical case, the professional history on About, and the employment pathway. The author's central statement (“I know people, and I know technology. My expertise is making it easier for each to improve the work of the other.”) is proposed to stay on About, pending the owner's confirmation.
+
+## Identity and headline, 7–8 December
+
+Superseded on 8 December by the [owner's decisions on directive PC-2026-12-08](DEC-08-OWNER-DECISIONS.md). Neither was ever on the public site.
+
+- **Identity, 24 November to 8 December:** *Applied Research & Systems Strategist*, locked on 24 November and kept by the 7 December amendment. The owner reopened it for a title recruiters and hiring managers use: *Human-Centered Research & Evaluation Specialist*.
+- **H1, 7 December:** “I investigate what else is possible through understanding what already exists.”, with *possible* as the orange turn and *already exists* as the italic grounding phrase. It is now the guiding principle on About.
+- **Featured investigations, 7 December:** heading “Four investigations, four ways in.”, with Vote Huntsville allowed to lead. The directive's order (Claims, Vote Huntsville, Brand trust, AI accessibility) and heading “Selected investigations” replace it.
+- **Pull-request sequence, 7 December:** governance; positioning and civic flagship; research discoverability; supporting investigations and deliverables; integrated validation. Replaced by the directive's six steps (§10).
