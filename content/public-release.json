@@ -4,14 +4,14 @@
   "note": "Prepared for owner review. This approval takes effect only when the owner merges the pull request that adds it to main; an agent never merges it on its own. Any change to an approved record stops the build until a new release is prepared and approved.",
   "manifest": {
     "schemaVersion": 1,
-    "releaseId": "8bcba42d-3f4e-4695-8f0a-ed1b68efaf7a",
-    "applicationRevision": "9202cfabfec39414e3d384f7906c2a3f0e82ab85",
-    "contentRevision": "9202cfabfec39414e3d384f7906c2a3f0e82ab85",
+    "releaseId": "589f4d66-a3b8-48da-a617-730e0613212d",
+    "applicationRevision": "cc9d89d441c5cf0e2d5ae59678279cafd9dd9747",
+    "contentRevision": "cc9d89d441c5cf0e2d5ae59678279cafd9dd9747",
     "entries": [
       {
         "id": "6c2f9e3e-23c0-4362-ada4-7d18a6ed998a",
         "revision": 3,
-        "digest": "db5afe24a2fbd9fd4fc1034c5c484ccda7c4673b429bacfcc7650447c2fd9e29"
+        "digest": "0562d9376f131214aead4cad39e9721fb5e3a382ba77a0a7792165ec806d86f1"
       },
       {
         "id": "4c5ececa-e308-4a31-9566-b3cd2fc7a0b2",
@@ -41,7 +41,7 @@
       {
         "id": "4b9bd07b-87ba-4040-a2d6-82f904b9d59a",
         "revision": 1,
-        "digest": "e228320bdef905bb31e7215ad9469e13f710b7308bcc317180dd9d8af10fef30"
+        "digest": "e2834acc2f69037c9494bf4038c6dd79b5dc177f573d9306f49145cca2119ce7"
       },
       {
         "id": "53b25756-4072-4d5d-a495-9b5173474084",
@@ -51,7 +51,7 @@
       {
         "id": "cab071fd-fbb8-4b7e-9a62-460d754a16da",
         "revision": 1,
-        "digest": "3b34aac58fadd1fdd03fb5c09b20456430ec6b50051ef1715c26b55b2039f31f"
+        "digest": "bf2e1cb645364bb4eacea9e33cc68b29138800f38297e6fb620384b665071340"
       }
     ],
     "relationships": [],
@@ -106,8 +106,8 @@
     "aliases": []
   },
   "approval": {
-    "candidateDigest": "ff97e11a245c31c8a7fe66627f916b8230288b00e5521dde3b1a45c915776d12",
+    "candidateDigest": "fdff65c42c48e5bd90b965333fb2b2523cf49bec37fee4ab8d9a0005a3d0f42d",
     "approvedBy": "Sami Belina, by merging the pull request that adds this release to main",
-    "approvedAt": "2026-12-08T16:39:57.556Z"
+    "approvedAt": "2026-12-08T19:36:35.008Z"
   }
 }
