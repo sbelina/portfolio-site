@@ -48,6 +48,12 @@ test('nothing the evidence registry withholds is published', async () => {
   expect(all).toContain('A process team built the later national version')
   // No unsupported rule-based tag system.
   expect(all).not.toMatch(/rule-based|rules for what is tagged/)
+  // Owner, 8 December: guide views return rounded down and dated; the tagging account is the reasoning presented to the team.
+  expect(all).toMatch(/850\+\s+views since it was posted, as of December 2026/)
+  expect(all).toContain('presented it to the team')
+  // The automation headline says what was automated and who adopted it; the template file itself is never published.
+  expect(all).toContain('Retyping the same forms')
+  expect(all).toContain('a copy of the template file')
 })
 
 test('the career thread links the new cases as proof', async () => {

@@ -88,7 +88,7 @@ const claims: Entry = {
         { kind: 'unproven', text: 'Any change in rework volume, payment time or cost has not been measured. Two rework observations have different scopes and are never compared.' },
       ],
     },
-    measurement: 'Nothing here was measured in a controlled way. The years in use are my estimate; the guide’s view count is withheld until its window and definitions are confirmed. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
+    measurement: 'Nothing here was measured in a controlled way. The guide’s views are the document platform’s lifetime count, rounded down, as of December 2026; the years in use are my estimate. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
     artifacts: claimsArtifacts,
     method: {
       how: { tags: ['Exception log', 'Walk-throughs', 'Knowledge sessions'], note: 'I logged recurring exceptions, then walked the process with each group the handoff touched.' },

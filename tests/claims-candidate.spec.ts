@@ -49,10 +49,10 @@ test('candidate wording uses only rounded estimates, withholds rework figures an
   expect(text).not.toContain('IAA')
   expect(text).toContain('neither is shown and they are never compared')
   const figures = claimsCandidate.investigation!.figures ?? []
-  // The guide's view count is withheld until its window and definitions are confirmed (directive PC-2026-12-08).
-  expect(figures.map(figure => `${figure.value} ${figure.unit}`)).toEqual(['2+ years in use across four offices'])
+  // Years in use leads; the guide's views follow, rounded down with an as-of date (directive PC-2026-12-08; owner, 8 December).
+  expect(figures.map(figure => `${figure.value} ${figure.unit}`)).toEqual(['2+ years in use across four offices', '850+ views since it was posted, as of December 2026'])
   for (const figure of figures) expect(figure.value).not.toMatch(/\d{4,}|\d[.,]\d/)
-  expect(figures.map(figure => figure.basis)).toEqual(['owner_estimate'])
+  expect(figures.map(figure => figure.basis)).toEqual(['owner_estimate', 'platform_reported'])
   expect(figures[0].value).toMatch(/^\d+\+$/)
   expect(claimsCandidate.investigation!.notOwned).toContain('I didn’t own the decision')
 })

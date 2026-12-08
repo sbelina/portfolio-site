@@ -3,7 +3,7 @@
  * and go live"), drawn from the private evidence registry. Only items the registry marks publishable are
  * here. Withheld: the 88% timing and the eight-minutes-a-day estimate (no records yet); the shortcut counter's
  * figure and the typing model and time estimates built on it (its unit is unconfirmed; directive PC-2026-12-08,
- * 8 December); the Claims guide's view count (window and definitions unconfirmed); every exact figure
+ * 8 December); the Claims guide's exact view count (published rounded down, with its date); every exact figure
  * from the consumer-technology assignment (generalized
  * counts for Vote Huntsville (no single definition), original materials that still need co-founders' and
  * photographed people's permission, and every employer screenshot (never used).
@@ -37,9 +37,9 @@ const base = (id: string, slug: string) => ({
 
 export const friction: Entry = {
   ...base('4b9bd07b-87ba-4040-a2d6-82f904b9d59a', 'operational-friction'),
-  title: 'One shortcut replaced years of ==retyping==.',
-  summary: 'Administrative work repeated the same entries, field by field, every day. I captured the work by hand, automated the repetitive parts with tools we already had, kept the security inputs and judgment calls with people, and shared the method until others adopted it.',
-  contribution: 'I observed and decomposed the work, built the automation with existing tools, tested it, and trained and shared it. Four peers adopted the purchasing workflow; they, a supervisor and a manager adopted the text shortcuts.',
+  title: 'Retyping the same forms, ==automated==, then adopted by peers and managers.',
+  summary: 'Administrative work repeated the same entries, field by field, every day. I captured the work by hand, automated the repetitive parts with tools we already had, and kept the security inputs and judgment calls with people. Then I made it easy to pick up: a presentation with a worked example, and a copy of the template file that colleagues could import, start from and build their own on.',
+  contribution: 'I observed and decomposed the work, built the automation with existing tools, tested it, and trained colleagues, handing over a presentation and a template file they could import and build on. Four peers adopted the purchasing workflow; they, a supervisor and a manager adopted the text shortcuts.',
   evidenceIds: [newCaseEvidence.friction.id],
   investigation: {
     schemaVersion: 1, composition: 'revision',
@@ -48,7 +48,7 @@ export const friction: Entry = {
     workingExplanation: 'My interpretation: the time went into **repetition the tools could carry**, not into the decisions that needed a person.',
     investigation: 'I captured my own desktop interactions by hand while doing the work, then split the police-report purchase into its steps: the request, the purchase, the claim note, the upload and closing the task. I timed the whole transaction, then tested the automated version across ten tasks.',
     relationshipDiscovered: '==Repetition ≠ judgment.== Most of each entry was **identical every time**; only the payment-security inputs and a few choices needed a person.',
-    response: 'With text-expansion tools we already had, one shortcut now fills a form field by field. The two payment-security inputs and three dropdown choices stay with the person, and every form is reviewed before it is sent. I trained colleagues and shared the method with other administrative teams.',
+    response: 'With text-expansion tools we already had, one shortcut now fills a form field by field. The two payment-security inputs and three dropdown choices stay with the person, and every form is reviewed before it is sent. I trained colleagues and presented the method to other administrative teams as a story with a worked example, with a copy of the template file to import, start from and adapt to their own forms.',
     consequence: 'Four peers adopted the purchasing workflow. They, a supervisor and a manager **adopted the text shortcuts**.',
     differently: 'Keep the raw timings in one place from the first test, so the result can be shown with its evidence.',
     notOwned: 'I did not own the forms, the purchasing system or the security rules; the automation works within them. Adopting it was each person’s choice.',
@@ -56,7 +56,7 @@ export const friction: Entry = {
     limitations: 'Typing avoided is not freed working time: entering shortcuts, reviewing forms and keeping templates current all take time. Sharing the method with teams in six states is dissemination, not adoption, and no savings are extrapolated.',
     brief: {
       tension: 'The same details were typed by hand, field by field, many times a day.',
-      call: 'I decomposed the work, automated the repetitive entry with existing tools, kept security inputs and judgment calls with people, and shared the method.',
+      call: 'I decomposed the work, automated the repetitive entry with existing tools, kept security inputs and judgment calls with people, and handed it over as a presentation and a template file others could import and build on.',
       result: 'Four peers adopted the purchasing workflow, and six people use the shortcuts.',
       evidence: 'Hand-captured desktop interactions, a timed breakdown of the transaction, and a ten-task test.',
     },
@@ -69,7 +69,7 @@ export const friction: Entry = {
         { option: 'Buy new software', status: 'not_chosen', note: 'Not needed: the tools we had could expand text and move between fields.' },
         { option: 'Automate the repetition, keep judgment with people', status: 'chosen', note: 'Security inputs, dropdown choices and a final review stay manual.' },
       ],
-      ownership: 'I built and shared the method. Each colleague chose whether to adopt it. The forms and security rules belong to others.',
+      ownership: 'I built the method and the starter template file. Each colleague chose whether to adopt it and how to adapt it. The forms and security rules belong to others.',
       implementation: 'Four peers use the purchasing workflow; six colleagues use the shortcuts. The method was presented to administrative teams in six states.',
       implications: [
         { kind: 'resource', text: 'No added software cost: built with tools already in place.' },
@@ -97,7 +97,7 @@ export const friction: Entry = {
           { title: 'Assess fit', text: 'Repetitive navigation and entry automated; payment-security inputs and dropdown choices kept with the person.', by: 'me' },
           { title: 'Redesign', text: 'Text expansion with field-to-field navigation, using tools already in place.', by: 'me' },
           { title: 'Validate', text: 'A comparative test across ten tasks. The timings are being compiled.', by: 'open' },
-          { title: 'Transfer', text: 'Trained peers; shared with administrative teams in six states.', by: 'shared' },
+          { title: 'Transfer', text: 'Trained peers; presented to administrative teams in six states, with a template file to import and build on.', by: 'shared' },
         ],
         note: 'Validation can send the work back to observation when a step does not hold.',
       },
@@ -211,7 +211,7 @@ export const knowledge: Entry = {
   ...base('cab071fd-fbb8-4b7e-9a62-460d754a16da', 'knowledge-publishing'),
   title: 'Reporting tags, ==condensed== into one reference the team kept.',
   summary: 'On a six-month assignment publishing sales learning content, I reviewed the tags the team’s internal reporting depended on and condensed them into one reference the team kept and maintained. I also designed the attributes for a worldwide audit of who the content represented, and led the next quarter’s learning collections for four audiences.',
-  contribution: 'I was asked to review the team’s reporting tags and come up with a system for them: I condensed what was there into one reference and implemented the approved changes. With colleagues I audited the content library; I developed the representation audit’s attributes, finalized and then developed quiz sets, and led the next quarter’s collections. The team approved changes and set audiences with me.',
+  contribution: 'I was asked to review the team’s reporting tags and come up with a system for them: I condensed what was there into one reference, wrote up and presented the reasoning behind it to the team, and implemented the approved changes. With colleagues I audited the content library; I developed the representation audit’s attributes, finalized and then developed quiz sets, and led the next quarter’s collections. The team approved changes and set audiences with me.',
   evidenceIds: [newCaseEvidence.knowledge.id],
   investigation: {
     schemaVersion: 1, composition: 'network',
@@ -220,7 +220,7 @@ export const knowledge: Entry = {
     workingExplanation: 'My interpretation: tags that read as **the same** to people are **different** to a report, so completeness depended on everyone tagging the same way, and nothing said what that way was.',
     investigation: 'I reviewed **all** of the team’s metadata tags from a spreadsheet the team exported: variant spellings of the same period, and tags naming quarterly projects and published collections. I condensed them into a reference. Separately, with two colleagues I audited the team’s library of digital sales resources, and for a worldwide audit of customer scenarios I pulled content by six tags, removed duplicates and developed the attributes the team would assess.',
     relationshipDiscovered: '==Same quarter ≠ same tag.== A report matches spellings, not meanings. The scenario audit found a second gap, **published ≠ representative**: few resources showed visible disabilities; nonvisible and cognitive disabilities were **not represented**; some combinations of people were missing from business scenarios.',
-    response: 'I condensed what was there into one tag reference. I implemented the approved metadata changes and reconnected older content to the updated reporting categories. We retired outdated resources and created or updated what was missing. The next quarter, I was asked to lead the learning collections: I wrote the content, structured the collections, developed the quiz set and curated polls, in four versions for four kinds of partner.',
+    response: 'I condensed what was there into one tag reference, then wrote up the reasoning behind each decision and presented it to the team, where we discussed related data governance, including file-naming conventions. I implemented the approved metadata changes and reconnected older content to the updated reporting categories. We retired outdated resources and created or updated what was missing. The next quarter, I was asked to lead the learning collections: I wrote the content, structured the collections, developed the quiz set and curated polls, in four versions for four kinds of partner.',
     consequence: 'The team **kept the condensed tag spreadsheet** as its reference, the representation findings were the task force’s to act on, a version of the registration flyer I revised with the team’s feedback shipped, and the four collections launched.',
     differently: 'Write down how each audit attribute was defined and check that two people rate it the same way.',
     notOwned: 'The team approved every metadata change and set audiences with me. The program, its partners and the task force’s conclusions belonged to others. It was a six-month assignment, not a permanent role.',
@@ -265,6 +265,7 @@ export const knowledge: Entry = {
           { title: 'Inventory', text: 'The team exported every tag in use; I copied the spreadsheet to condense it.', by: 'shared' },
           { title: 'Review', text: 'Variant spellings of the same period, tags naming projects and collections, and ambiguous tags.', by: 'me' },
           { title: 'Condense', text: 'Variants of the same tag brought together into one reference.', by: 'me' },
+          { title: 'Explain', text: 'Wrote up and presented the reasoning behind the decisions; the team discussed data governance and file naming with me.', by: 'shared' },
           { title: 'Approve', text: 'The team approved the changes.', by: 'others' },
           { title: 'Implement', text: 'I applied the approved changes and reconnected older content to the updated reporting categories.', by: 'me' },
           { title: 'Maintain', text: 'The team kept the condensed spreadsheet as its reference.', by: 'others' },
@@ -350,9 +351,9 @@ export const claimsArtifacts: Artifacts = [
       { title: 'Posted for everyone', text: 'A colleague posted it to the shared library.', by: 'others' },
       { title: 'The roadshow', text: 'I originated, organized and delivered presentations to other teams, including one a manager over two branches invited.', by: 'me' },
       { title: 'Onboarding, within weeks', text: 'I led the administrative part in my office until a reorganization moved it to my supervisor; I still present and answer questions.', by: 'shared' },
-      { title: 'Two years on', text: 'Supervisors still share it across all four offices.', by: 'others' },
+      { title: 'Two years on', text: 'Supervisors still share it across all four offices; opened 850+ times as of December 2026.', by: 'others' },
     ],
-    note: 'Not claimed: statewide or continuous onboarding ownership, supervisory authority, or measured effects on rework or payment time.',
+    note: 'Not claimed: statewide or continuous onboarding ownership, supervisory authority, or measured effects on rework or payment time. Views are access, not use.',
   },
   {
     id: 'three-resources', title: 'The guide, the roadshow and onboarding',
