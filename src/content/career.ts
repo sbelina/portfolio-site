@@ -19,6 +19,8 @@ export type Era = {
   subtitle: string
   /** The organization, described rather than named. */
   setting: string
+  /** The field, in two or three words, for the homepage's career line. */
+  sector: string
   /** The turn: what I learned that changed what I did next. */
   turn: string
   /** What I owned, in active verbs. Each part links to proof already on the site, where proof exists. */
@@ -33,6 +35,7 @@ export const careerEras: readonly Era[] = [
     years: '2011–2019',
     title: 'Foundations',
     subtitle: 'Design, code and access',
+    sector: 'design, web and technical roles',
     setting: 'A design degree (2011–2016), with roles at a web-hosting company serving small businesses (2012–2013), a summer camp (2015–2016), a web design firm (2017–2018) and an authorized device-repair provider (2018–2019)',
     turn: 'I learned that working and usable are separate tests.',
     parts: [
@@ -48,6 +51,7 @@ export const careerEras: readonly Era[] = [
     years: '2019–2022',
     title: 'Information systems',
     subtitle: 'Knowledge that has to travel',
+    sector: 'consumer technology',
     setting: 'A global consumer-technology company known for its devices and its support experience',
     turn: 'I learned that support friction often starts in how knowledge is structured.',
     parts: [
@@ -63,6 +67,7 @@ export const careerEras: readonly Era[] = [
     years: '2022–2026',
     title: 'Enterprise investigation',
     subtitle: 'Explanations that cost money',
+    sector: 'auto insurance',
     setting: 'One of the largest U.S. auto insurers, known for usage-based pricing',
     turn: 'I learned that the costliest problems were the ones explained wrong.',
     parts: [
@@ -79,7 +84,7 @@ export const careerEras: readonly Era[] = [
 ] as const
 
 /** Alongside the eras, without dates: volunteer work that is itself a published case study. */
-export const alongside = { text: 'Co-founded Vote Huntsville, a volunteer civic-information effort', proof: { label: 'Civic engagement · service & content design', href: '/investigations/civic-service/' } } as const
+export const alongside = { years: '2020', text: 'Co-founded Vote Huntsville, a volunteer civic-information effort', proof: { label: 'Civic engagement · service & content design', href: '/investigations/civic-service/' } } as const
 
 /** The next step is the signal, and the call to action. */
 export const careerNext = {

@@ -44,7 +44,7 @@ test('the capability filter is optional, keyboard operable, announces its count 
 test('the homepage orients first: identity, tagline, explore and work-with-me actions, capabilities and three pathways', async () => {
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain('Increasing understanding, effectiveness, and adaptability in complex systems.')
-  expect(home).toMatch(/href="\/investigations\/"[^>]*>Explore the work/)
+  expect(home).toMatch(/href="\/investigations\/"[^>]*>See the case studies/)
   expect(home).toContain('>Work with me')
   for (const capability of capabilities) expect(home).toContain(`href="/investigations/?capability=${capability.id}"`)
   for (const reason of ['employment', 'organization', 'research']) expect(home).toContain(`href="/contact/?reason=${reason}"`)
@@ -72,7 +72,8 @@ test('About gives titles as held, education, and a résumé request, without nam
   for (const role of ['Publishing Specialist (six-month contract loan-in)', 'Service Chat Specialist', 'UX Designer', 'Small Business Consultant']) expect(about).toContain(role)
   expect(about).toContain('BA, Interdisciplinary Design')
   expect(about).toContain('Iowa State University')
-  expect(about).toContain('Request the résumé')
+  // The résumé is by request through Contact (owner, 8 December: D5).
+  expect(about).toContain('<a href="/contact/?reason=employment">Request my résumé</a>')
   expect(about).toContain('one of 12, from more than 66,000 employees')
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })

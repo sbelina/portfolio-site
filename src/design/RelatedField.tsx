@@ -109,30 +109,3 @@ export function RelatedField({ pairs }: { pairs: readonly FieldPair[] }) {
   </div>
 }
 
-/**
- * The hero's visual: the same
- * case studies, all nine, already split, at rest. It is a picture, not a control; its link leads to the
- * interactive field further down, and every pair is also given there as text.
- */
-/** A taller, two-column layout for the narrow hero column, so every label has room: nine cases, zigzagging down. */
-const previewSpots: readonly (readonly [number, number])[] = [[210, 80], [570, 158], [230, 252], [580, 330], [210, 424], [570, 502], [230, 596], [580, 674], [210, 768]]
-const previewHeight = 830
-
-export function FieldPreview({ pairs, href }: { pairs: readonly FieldPair[]; href: string }) {
-  const items = pairs.slice(0, previewSpots.length)
-  return <figure className="pc-field-preview">
-    <div className="pc-field-stage pc-night" data-surface="observatory">
-      <svg viewBox={`0 0 800 ${previewHeight}`} role="img" aria-label={`Case studies, each two related things taken for one, with what became of the work: ${items.map(item => `${item.left} and ${item.right}${outcomeWords(item.outcome)}`).join('; ')}.`} className="pc-field-sky">
-        {dust.map((star, i) => <circle key={i} cx={star.x} cy={star.y * previewHeight / 440} r={star.r} className="pc-field-dust"/>)}
-        <path className="pc-field-pattern" d={`M${items.map((_, i) => previewSpots[i].join(' ')).join(' L')}`}/>
-        {items.map((item, i) => <g key={item.slug} className="pc-field-star" data-split="" transform={`translate(${previewSpots[i][0]} ${previewSpots[i][1]})`}>
-          <line x1={-split} x2={split} y1="0" y2="0" className="pc-field-thread"/>
-          <circle r="8" className="pc-field-gap"/>
-          <g className="pc-field-left"><circle r="5" className="pc-field-body"/><text y="30" textAnchor="middle">{item.left}</text></g>
-          <g className="pc-field-right"><OutcomeEnd kind={item.outcome} scale={1.4}/><text y="-18" textAnchor="middle">{item.right}</text></g>
-        </g>)}
-      </svg>
-    </div>
-    <figcaption><span className="pc-field-preview-label">Every case study here began where two related things were <em>taken for one</em>. The far end shows what became of the work.</span> <a href={href}>Split them yourself <span aria-hidden="true">↓</span></a><OutcomeKey kinds={kindsOf(items)}/></figcaption>
-  </figure>
-}

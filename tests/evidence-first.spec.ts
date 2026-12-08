@@ -1,41 +1,25 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { claimsInvestigationId, primaryEvidenceHref } from '../src/content/primary-evidence'
 import { forbiddenPublicMarkers } from '../scripts/audit-public'
 import { digestRecord } from '../src/content/projection'
 
 const origin = 'http://127.0.0.1:4175'
-// lead with the institutional value.
-const h1 = 'I help organizations avoid costly solutions to misunderstood problems.'
-const h1Markup = 'I help organizations <strong class="pc-weight">avoid</strong> <em class="pc-accent">costly solutions</em> to <em>misunderstood problems</em>.'
+// The owner's D1 headline (8 December): one orange turn, "early", in normal case.
+const h1 = 'Conditions before blame: I help organizations catch problems early and fix the real cause.'
+const h1Markup = 'Conditions before blame: I help organizations catch problems <em class="pc-accent">early</em> and fix the real cause.'
 const claimsPath = '/investigations/claims-operations/'
 const candidateCanary = 'CLAIMS_CANDIDATE_UNAPPROVED_16NOV'
-const entry = (id: string, slug: string) => ({ id, slug, path: `/investigations/${slug}/`, title: slug, summary: `${slug} summary` })
 
-test('the evidence path prefers approved Claims, then any approved investigation, then the collection', () => {
-  const other = entry('00000000-0000-4000-8000-000000000001', 'other-case')
-  const claims = entry(claimsInvestigationId, 'claims-operations')
-  expect(primaryEvidenceHref([other, claims])).toBe(claims.path)
-  expect(primaryEvidenceHref([other])).toBe(other.path)
-  expect(primaryEvidenceHref([])).toBe('/investigations/')
-})
-
-test('the H1 follows the owner’s pattern: the action bold, the cost orange, the problem in a real italic', async ({ page }) => {
+test('the H1 carries one turn, "early", in orange and in normal case, with nothing else stressed', async ({ page }) => {
   await page.goto(`${origin}/`)
-  const h1 = page.locator('#index-title')
-  const style = (selector: string) => h1.locator(selector).evaluate(element => { const css = getComputedStyle(element); return { weight: Number(css.fontWeight), style: css.fontStyle, color: css.color } })
-  const ink = await h1.evaluate(element => getComputedStyle(element).color)
-  const signal = await h1.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
-  const action = await style('strong'), cost = await style('em.pc-accent'), problem = await style('em:not(.pc-accent)')
-  expect(await h1.locator('strong').textContent()).toBe('avoid')
-  expect(action.weight).toBeGreaterThanOrEqual(700); expect(action.color).toBe(ink); expect(action.style).toBe('normal')
-  expect(await h1.locator('em.pc-accent').textContent()).toBe('costly solutions')
-  expect(cost.color).toBe(signal); expect(cost.style).toBe('normal')
-  expect(await h1.locator('em:not(.pc-accent)').textContent()).toBe('misunderstood problems')
-  expect(problem.style).toBe('italic'); expect(problem.color).toBe(ink)
-  // Montserrat's own italic is loaded (preloaded on the homepage), not a slanted copy of the upright face.
-  expect(await page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some(face => face.family.includes('Montserrat') && face.style === 'italic' && face.status === 'loaded') })).toBe(true)
-  expect(await readFile('dist/index.html', 'utf8')).toMatch(/<link rel="preload" href="\/assets\/montserrat-latin-wght-italic-[^"]+\.woff2" as="font"/)
+  const heading = page.locator('#index-title')
+  await expect(heading).toHaveText(h1)
+  const signal = await heading.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
+  await expect(heading.locator('em.pc-accent')).toHaveText('early')
+  const turn = await heading.locator('em.pc-accent').evaluate(element => { const css = getComputedStyle(element); return { color: css.color, style: css.fontStyle, transform: css.textTransform } })
+  expect(turn).toEqual({ color: signal, style: 'normal', transform: 'none' })
+  await expect(heading.locator('strong, em:not(.pc-accent)')).toHaveCount(0)
+  expect(await readFile('dist/index.html', 'utf8')).toContain(h1Markup)
 })
 
 test('production home leads with institutional value and a one-click path to a real investigation', async () => {
@@ -46,7 +30,9 @@ test('production home leads with institutional value and a one-click path to a r
   expect(home).not.toContain('/builds/')
   expect(home).toContain(`href="${claimsPath}"`)
   expect(home.toLowerCase()).not.toContain('collective agency')
-  for (const kept of ['Test. Show. Enable.', 'Related. Not equivalent.', 'How I Know']) expect(home).toContain(kept)
+  // Read as text: the signature heading marks its turn with an accent element.
+  const homeText = home.replace(/<[^>]+>/g, '')
+  for (const kept of ['Test. Show. Enable.', 'Related. Not equivalent.', 'How I Know']) expect(homeText).toContain(kept)
   // One call to action, written for a decision-maker, with a primary action to the Contact page.
   // The primary action sits in the hero and again at the end.
   expect(home.match(/class="pc-cta-primary"/g)).toHaveLength(2)
@@ -89,7 +75,8 @@ test('one click reaches the Claims investigation from the first screen, by keybo
       const page = await context.newPage()
       await page.goto(`${origin}/`)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1)
-      const action = page.locator('.pc-hero').getByRole('link', { name: 'Read the insurance operations case study' })
+      // The proof under the H1 names each investigation it rests on; the first is Claims.
+      const action = page.locator('.pc-hero .pc-hero-proof').getByRole('link', { name: 'claims operations' })
       await expect(action).toHaveAttribute('href', claimsPath)
       const bounds = await action.boundingBox()
       expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height)
@@ -110,9 +97,9 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     // At rest every point is already split and every pair is listed as text.
     await expect(page.locator('.pc-field .pc-field-star[data-split]')).toHaveCount(9)
     await expect(page.locator('.pc-field-text li')).toHaveCount(9)
-    // The hero shows the same nine pairs as a picture with a text alternative, linked to the field.
-    await expect(page.locator('.pc-hero .pc-field-preview svg.pc-field-sky')).toHaveAttribute('aria-label', /Delivered and Verified/)
-    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Work with me' })).toHaveAttribute('href', '/work-with-me/')
+    // The framework is presented once, below the evidence: the hero carries no picture of the field (directive §3.2).
+    await expect(page.locator('.pc-hero .pc-field-sky')).toHaveCount(0)
+    await expect(page.locator('.pc-hero').getByRole('link', { name: 'Contact me' })).toHaveAttribute('href', '/contact/')
     await expect(page.locator('.pc-field-points')).toHaveCount(0)
   } finally { await staticContext.close() }
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })

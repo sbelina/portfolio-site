@@ -1,13 +1,13 @@
 import { publicPath, publicBase } from '../src/public-path'
-import { practiceAreas, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { homeHeadlineText, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
 import { differentiator } from '../src/content/about'
 /** Build-only metadata for the same public documents visitors can read. */
 export const siteOrigin = 'https://producingcuriosity.com'
 export const siteName = 'Producing Curiosity'
 export const homeTitle = `Sami Belina — ${professionalIdentity}`
 /** Kept under ~155 characters so search results show it whole. */
-export const homeDescription = 'Sami Belina, applied research and systems strategist: I help organizations avoid costly solutions to misunderstood problems.'
-const imageAlt = 'Producing Curiosity by Sami Belina, Applied Research & Systems Strategist. I help organizations avoid costly solutions to misunderstood problems. Test. Show. Enable.'
+export const homeDescription = `Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`
+const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} Test. Show. Enable.`
 const personId = `${siteOrigin}/#sami-belina`
 /**
  * Who the site is about, for search engines: name, the LinkedIn identity, the profile it
@@ -17,7 +17,7 @@ const personId = `${siteOrigin}/#sami-belina`
 export const personSchema = {
   '@type': 'Person', '@id': personId, name: 'Sami Belina', url: `${siteOrigin}/`,
   jobTitle: professionalIdentity, description: tagline, disambiguatingDescription: `${differentiator.lead} ${differentiator.turn}`, sameAs: [recruiterContact.linkedin],
-  knowsAbout: [...practiceAreas, 'Research strategy', 'Organizational effectiveness', 'Innovation strategy', 'Human systems research', 'Process improvement', 'Knowledge management', 'Survey and measurement design', 'Information architecture', 'Content governance'],
+  knowsAbout: [...professionalFunctions, 'Process and program evaluation', 'Human-centered research', 'Research strategy', 'Organizational effectiveness', 'Innovation strategy', 'Human systems research', 'Knowledge management', 'Survey and measurement design', 'Information architecture', 'Content governance'],
 }
 export const escapeAttribute = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 

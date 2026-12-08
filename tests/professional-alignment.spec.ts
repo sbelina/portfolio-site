@@ -1,20 +1,19 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { homeTitle, homeDescription, personSchema, siteOrigin } from '../scripts/seo'
-import { practiceAreas, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
-import { selectedSlugs } from '../src/content/primary-evidence'
+import { homeHeadlineText, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { caseNames, selectedSlugs } from '../src/content/primary-evidence'
 
 // 19 November professional alignment (docs/codex/NOV-19-PROFESSIONAL-ALIGNMENT.md).
 const origin = 'http://127.0.0.1:4175'
 
 test('identity is consistent across the homepage, title and description', async () => {
-  // identity and the line under it.
-  expect(professionalIdentity).toBe('Applied Research & Systems Strategist')
+  // The identity and the line under it (owner, 8 December), and the four functions (directive §6).
+  expect(professionalIdentity).toBe('Human-Centered Research & Evaluation Specialist')
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
-  expect(practiceAreas).toEqual(['Applied research', 'Service design', 'Stakeholder engagement'])
+  expect(professionalFunctions).toEqual(['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription.toLowerCase()).toContain('applied research and systems strategist')
-  expect(homeDescription).toContain('misunderstood problems')
+  expect(homeDescription).toBe(`Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`)
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)
@@ -30,30 +29,68 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       const identity = page.locator('.pc-hero .pc-identity')
       await expect(identity).toContainText('Sami Belina')
       await expect(identity).toContainText(professionalIdentity)
-      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'Read the insurance operations case study' })]) {
+      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'See the case studies' })]) {
         const box = (await target.boundingBox())!
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
-      // explore the work first, keep the one-click evidence path, then work with me; never the Atlas or Observatory.
-      expect(await page.locator('.pc-hero a').evaluateAll(links => links.slice(0, 3).map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/investigations/claims-operations/', '/work-with-me/'])
+      // The proof names the four investigations; then one action group: the Work collection, the résumé by request
+      // through Contact (D5), and Contact. Never the Atlas or Observatory.
+      expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
+      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
+      expect(await page.locator('.pc-hero a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
 })
 
-test('selected investigations show what changed, and the public and deep-dive versions side by side', async ({ page }) => {
+test('four selected investigations, each led by its professional descriptor, with status, evidence and a descriptive link', async ({ page }) => {
   await page.goto(`${origin}/`)
-  const section = page.getByRole('region', { name: 'Three problems, and what changed.' })
-  const items = section.getByRole('listitem')
-  await expect(items).toHaveCount(3)
+  const section = page.getByRole('region', { name: 'Selected investigations' })
+  // An unordered list in editorial order: Claims, Vote Huntsville, brand trust, AI accessibility (directive §5).
+  expect(selectedSlugs).toEqual(['claims-operations', 'civic-service', 'brand-research', 'accessibility-ai'])
+  await expect(section.locator('ul.pc-selected-list > li')).toHaveCount(4)
+  await expect(section.getByRole('heading', { level: 3 })).toHaveText(['Claims process evaluation, redesign and change enablement', 'Civic infrastructure and human-centered institutional design', 'Research and measurement design informing enterprise strategy', 'Experimental technology assessment and human-in-the-lead evaluation'])
   for (const [index, slug] of selectedSlugs.entries()) {
-    const item = items.nth(index)
-    await expect(item).not.toContainText('At stake:')
-    await expect(item).toContainText('What changed:')
-    await expect(item.getByRole('link', { name: /Public version/ })).toHaveAttribute('href', `/investigations/${slug}/`)
-    await expect(item.getByRole('link', { name: /Deep dive/ })).toHaveAttribute('href', `/deep-dive/${slug}/`)
+    const item = section.locator('ul.pc-selected-list > li').nth(index)
+    // Descriptor, distinctive title, summary, status with its evidence marker, then the link: no bare "Read more".
+    await expect(item.locator('.pc-selected-title')).toHaveCount(1)
+    await expect(item.locator('.case-status')).toHaveCount(1)
+    await expect(item.locator('.case-evidence')).toContainText(/^Evidence: (documented|my account|projected, not yet observed)$/)
+    await expect(item.getByRole('link', { name: `Read the case study: ${caseNames[slug]}` })).toHaveAttribute('href', `/investigations/${slug}/`)
+    // Case-card summaries are at most two sentences (directive §4).
+    expect((await item.locator('.pc-selected-title + p').innerText()).split(/[.!?](?:\s|$)/).filter(Boolean).length).toBeLessThanOrEqual(2)
   }
+  // The Vote Huntsville outcome is a public record; the others are my account.
+  await expect(section.locator('.case-evidence')).toHaveText(['Evidence: my account', 'Evidence: documented', 'Evidence: my account', 'Evidence: my account'])
+  // The all-case path stays, with its count.
+  await expect(section.getByRole('link', { name: /^See all \d+ case studies$/ })).toHaveAttribute('href', '/investigations/')
   // No link anywhere on the homepage reaches a retired build.
   expect(await page.locator('a[href*="/builds/"]').count()).toBe(0)
+})
+
+test('the homepage follows the directive’s order and budget: one classification, one hero and one closing action group', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  try {
+    const page = await context.newPage()
+    await page.goto(`${origin}/`)
+    const headings = await page.locator('main h2').allInnerTexts()
+    const at = (text: string) => headings.findIndex(heading => heading.replace(/\s+/g, ' ').trim() === text)
+    const order = ['Selected investigations', 'Find the work by capability.', 'The domain changes; the investigative practice remains.', 'Related. Not equivalent.', 'Test. Show. Enable.', 'Before the next costly fix, understand the problem.']
+    for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
+    // Each framework appears once, below the professional evidence.
+    expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)
+    expect(headings.filter(text => /Related\. Not equivalent\./.test(text))).toHaveLength(1)
+    // One primary action in the hero and one in the closing group; no mid-page call to action.
+    await expect(page.locator('.pc-cta-primary')).toHaveCount(2)
+    await expect(page.locator('.pc-cta-band, .pc-results, .pc-cta-proof')).toHaveCount(0)
+    // The functions are carried by the descriptors, never as a component of their own (directive §3.1).
+    await expect(page.locator('.pc-functions, .pc-function-list')).toHaveCount(0)
+    // The supporting benefit is in the closing narrative, not a second headline.
+    await expect(page.locator('.pc-cta-lead')).toContainText('I help organizations avoid costly solutions to misunderstood problems.')
+    await expect(page.getByRole('heading', { name: /avoid costly solutions/ })).toHaveCount(0)
+    // Career continuity, from the same record as About, newest first.
+    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2011–2019', '2020'])
+    await expect(page.locator('.pc-career-brief').getByRole('link', { name: 'Career history, education and recognition' })).toHaveAttribute('href', '/about/#about-history-title')
+  } finally { await context.close() }
 })
 
 test('the purpose is stated as an intention, never as a result', async ({ page }) => {
@@ -128,10 +165,11 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategist', 'I help organizations avoid costly solutions to misunderstood problems.', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Human-Centered Research &amp; Evaluation Specialist', 'Conditions before blame: I help organizations catch problems early and fix the real cause.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
+  expect(words).not.toContain('Applied Research &amp; Systems Strategist')
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('content="Producing Curiosity by Sami Belina, Applied Research &amp; Systems Strategist.')
+  expect(home).toContain('content="Producing Curiosity by Sami Belina, Human-Centered Research &amp; Evaluation Specialist. Conditions before blame:')
   const png = await readFile('dist/social-preview.png')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })

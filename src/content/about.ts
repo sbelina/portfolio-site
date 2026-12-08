@@ -4,6 +4,20 @@
  * in the first person. The storm workflow is reconstructed from the owner's account: the original was not
  * saved, and the time saved is the owner's estimate, not a measurement.
  */
+/** The locked foundational principle (directive PC-2026-12-08 §2.1, D2): primary; it opens Practice's philosophical section. */
+export const foundationalPrinciple = 'Before questioning people’s decisions, investigate the conditions under which they’re made.'
+
+/**
+ * The owner's own statements for About, word for word (8 December 2026: D2, and "1- yes" for the specialization
+ * sentence). The purpose is an intention: collective agency is never presented as a demonstrated outcome.
+ */
+export const ownerStatements = {
+  specialization: 'I specialize in recognizing early signals of systemic dysfunction, investigating their underlying causes, and designing interventions that prevent friction, overwhelm, and chaos.',
+  practice: 'My practice brings together applied research, human behavior, information science, process design, technology strategy, and organizational change.',
+  guidingPrinciple: 'I investigate what else is possible through understanding what already exists.',
+  purpose: 'My professional purpose is to increase the effectiveness and adaptability of systems while strengthening the agency of the people within them.',
+} as const
+
 export const researchPhilosophy = 'My work begins where existing explanations become insufficient. I investigate what prevailing assumptions, measurements, and systems may obscure, translating evidence into opportunities for more effective decisions, organizational change, and human flourishing.'
 
 export const positioningPoints = [

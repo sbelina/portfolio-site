@@ -170,15 +170,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 360px) { .pc-hero .pc-identity { letter-spacing: .04em; } }
 
-/* Results strip (homepage) and case status tags, 22 November. */
-.pc-results { margin: 0 0 3rem; border-block: 1px solid var(--line); padding-block: 1.25rem 1.5rem; }
-.pc-results h2 { margin: 0 0 1rem; }
-.pc-results ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.5rem 2rem; }
-.pc-results li { min-width: 0; }
-.pc-result-value { margin: 0; font-size: 1rem; }
-.pc-result-value strong { display: block; font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
-.pc-result-label { margin: .35rem 0 0; max-width: 34ch; }
-.pc-results a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+/* Case status tags, 22 November. */
 
 .case-status { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .45rem; border: 1px solid currentColor; border-radius: var(--radius); padding: .15rem .65rem; font-size: .8rem; font-weight: 600; line-height: 1.4; }
 .case-status-kind { font-size: .7rem; }
@@ -281,21 +273,16 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 
 /* The accent word that carries a headline's turn (DECK-FOUNDATION §1). Still <em> for assistive tech and print. */
 .pc-accent { font-style: normal; color: var(--signal); }
-/* A headline's bold emphasis (the homepage H1's action): ink at a heavier weight. Never orange, never underlined. */
-.pc-main :is(h1, h2, h3) .pc-weight { font-weight: 720; color: inherit; }
 
 /* Institutional value homepage. */
 .pc-hero-action { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.pc-secondary-link { color: var(--muted); }
 .pc-selected-list { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .pc-selected-list li { border-top: 1px solid var(--line); padding-top: 1rem; min-width: 0; }
 .pc-selected-list h3 { font-size: 1.25rem; line-height: 1.35; margin: .5rem 0; overflow-wrap: anywhere; }
 .pc-selected-list h3 a { text-underline-offset: .2em; }
 .pc-selected-status { margin: 0; }
-.pc-selected-label { font-weight: 600; }
 .pc-selected-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .5rem 0 0; }
 .pc-selected-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
-.pc-selected-note { color: var(--muted); font-size: .85em; }
 .pc-how-i-know { max-width: 60ch; }
 .pc-explore ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-block: 1px solid var(--line); }
 .pc-explore li { min-width: 0; }
@@ -322,12 +309,9 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
   .pc-explore li + li { border-left: 0; border-top: 1px solid var(--line); }
   .pc-explore li + li a { padding-left: 0; }
 }
-/* The hero is text only: the illustration moved to the pattern section, after the cases. */
-@media (min-width: 761px) { .pc-hero:has(.pc-field-preview) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
+/* The hero is text only: the framework's illustration sits once, below the professional evidence (directive §3.2). */
 .pc-hero-action { align-items: center; }
 .pc-pattern-pairs .pc-kicker { margin: 0; }
-
-.pc-selected-list .pc-selected-domain { margin: 0 0 .35rem; }
 
 /* The primary call to action keeps paper-on-ink text over the legacy link colour (unlayered on purpose). */
 .pc-main a.pc-cta-primary, a.pc-cta-primary, a.pc-cta-primary:visited, button.pc-cta-primary { color: var(--paper); text-decoration: none; }
@@ -339,37 +323,33 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
  * .875rem small · 1rem body · 1.25rem lead · headings · display. Unlayered to replace the legacy rules.
  */
 .build-index > .pc-band { margin-block: clamp(3.5rem, 8vw, 7rem); }
-.build-index > .pc-band > :is(.pc-section, .pc-results) { margin: 0; padding-top: 0; border-top: 0; border-block: 0; }
-.build-index > .pc-band > :is(.pc-section, .pc-results, section, a, p) + :is(.pc-section, .pc-results, section) { margin-top: clamp(3rem, 5vw, 4.5rem); }
+.build-index > .pc-band > .pc-section { margin: 0; padding-top: 0; border-top: 0; border-block: 0; }
+.build-index > .pc-band > :is(.pc-section, section, a, p) + :is(.pc-section, section) { margin-top: clamp(3rem, 5vw, 4.5rem); }
 .build-index .pc-pattern > .pc-text-link { margin-top: 1.5rem; }
 .build-index > .pc-band--thinking { border-top: 1px solid var(--line); padding-top: clamp(3rem, 6vw, 5rem); }
 .build-index > .pc-hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 3vw, 2rem); }
-.build-index .pc-results { padding: 0; }
 .build-index .pc-section-heading { margin-bottom: 1.5rem; }
 .pc-main .pc-lead, .pc-main .pc-cta-lead, .pc-main .pc-pattern-lead { font-size: 1.25rem; line-height: 1.55; }
+/* On phones the hero lead steps down under the H1, and the hero starts closer to the header, so the first screen keeps the evidence path. */
+@media (max-width: 540px) {
+  .pc-main .pc-hero .pc-lead { font-size: 1.0625rem; line-height: 1.55; }
+  .build-index > .pc-hero { padding-top: 1.5rem; }
+  .pc-hero .pc-identity { margin-bottom: .75rem; }
+}
 .pc-main .pc-selected-list p { font-size: 1rem; line-height: 1.6; }
-.pc-main :is(.pc-selected-note, .pc-cta-proof, .pc-result-label, .pc-pattern-why, .pc-field-caption, .pc-legend, .pc-ba-caption, .pc-dial-caption, .pc-method-tags, .case-status) { font-size: .875rem; }
-.pc-main .pc-results a { font-size: .875rem; }
-/* Case studies: one featured, the others beside it, not three equal columns. */
+.pc-main :is(.pc-pattern-why, .pc-field-caption, .pc-legend, .pc-ba-caption, .pc-dial-caption, .pc-method-tags, .case-status) { font-size: .875rem; }
+/* Selected investigations: four equal entry points in editorial order, none featured above the others (directive §5). */
 .build-index .pc-selected-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 3rem; }
-.build-index .pc-selected-list > li:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .5rem 3rem; align-items: start; padding-top: 1.5rem; }
-.build-index .pc-selected-list > li:first-child > .pc-thumb { grid-row: 1 / span 8; align-self: start; }
-.build-index .pc-selected-list > li:first-child h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); }
 .build-index .pc-selected-list > li { padding-top: 1.25rem; }
 .build-index .pc-selected-list > li > * + * { margin-top: .75rem; }
-.pc-selected-domain { margin: 0; color: var(--muted); font-size: .875rem; }
-/* The call to action: the argument on one side, what you get on the other. */
+/* The call to action: the argument and the actions on one side, the ways to work together on the other. */
 .build-index .pc-cta { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: start; }
-.build-index .pc-cta > :not(.pc-cta-offer) { grid-column: 1; }
-.build-index .pc-cta > .pc-cta-offer--list { grid-column: 2; grid-row: 1 / span 5; display: block; margin: 0; }
-.pc-cta-offer--list li { border-top: 1px solid var(--line); padding: 1rem 0; }
-.pc-cta-offer--list li:last-child { border-bottom: 1px solid var(--line); }
+.build-index .pc-cta > :not(.pc-pathways) { grid-column: 1; }
+.build-index .pc-cta > .pc-pathways { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
 .pc-about-tagline { color: var(--muted); }
-.pc-about-areas { display: block; font-size: .875rem; }
 @media (max-width: 860px) {
-  .build-index .pc-selected-list, .build-index .pc-selected-list > li:first-child, .build-index .pc-cta { grid-template-columns: minmax(0, 1fr); }
-  .build-index .pc-selected-list > li:first-child > .pc-thumb { grid-row: auto; }
-  .build-index .pc-cta > .pc-cta-offer--list { grid-column: 1; grid-row: auto; }
+  .build-index .pc-selected-list, .build-index .pc-cta { grid-template-columns: minmax(0, 1fr); }
+  .build-index .pc-cta > .pc-pathways { grid-column: 1; grid-row: auto; }
 }
 /* Essay section heads sit below the title in size, like the manuscript's own hierarchy (after .pc-main h2, same specificity). */
 .pc-essay h2 { font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -.02em; margin-top: 3rem; }

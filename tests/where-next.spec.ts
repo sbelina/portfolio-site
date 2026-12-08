@@ -58,16 +58,14 @@ test('outcomes differ by kind in colour and in shape, and still say their kind i
 test('the homepage field shows every case, each far end in its outcome’s shape, with a key in words', async () => {
   const entries = await approved()
   const home = await readFile('dist/index.html', 'utf8')
-  const preview = home.slice(home.indexOf('class="pc-field-preview"'), home.indexOf('</figure>', home.indexOf('class="pc-field-preview"')))
-  const outcomes = [...preview.matchAll(/class="pc-field-outcome" data-status="([a-z_]+)"/g)].map(match => match[1])
+  // The field is drawn once, below the professional evidence; the hero carries no preview of it (directive §3.2).
+  expect(home).not.toContain('class="pc-field-preview"')
+  const field = home.slice(home.indexOf('class="pc-field"'), home.indexOf('pc-field-text'))
+  const outcomes = [...field.matchAll(/class="pc-field-outcome" data-status="([a-z_]+)"/g)].map(match => match[1])
   expect(outcomes).toHaveLength(entries.length)
   expect(outcomes.sort()).toEqual(entries.map(entry => entry.investigation!.status!.kind).sort())
-  // Every kind shown has its word in the key, and the picture's description says each outcome.
-  for (const kind of new Set(outcomes)) expect(preview, kind).toMatch(new RegExp(`<li data-status="${kind}">`))
-  expect(preview).toMatch(/aria-label="Case studies, each two related things taken for one, with what became of the work: Delivered and Verified \(in use\);/)
-  // The interactive field below draws the same nine.
-  const field = home.slice(home.indexOf('class="pc-field"'), home.indexOf('pc-field-text'))
-  expect([...field.matchAll(/class="pc-field-outcome"/g)]).toHaveLength(entries.length)
+  // Every kind shown has its word in the key.
+  for (const kind of new Set(outcomes)) expect(field, kind).toMatch(new RegExp(`<li data-status="${kind}">`))
 })
 
 test('case pages no longer end with the generic Evidence and provenance list', async () => {

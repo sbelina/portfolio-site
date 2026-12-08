@@ -71,7 +71,9 @@ test('audit fixes: a selection, distinctive Practice links, short read first, on
     const shortRead = page.indexOf('investigation-glance-title'), contents = page.indexOf('In this reading')
     if (shortRead > 0) expect(shortRead, slug).toBeLessThan(contents)
   }
-  const strip = home.slice(home.indexOf('pc-results'), home.indexOf('</section>', home.indexOf('pc-results')))
-  const cases = [...strip.matchAll(/href="\/investigations\/([a-z-]+)\/"/g)].map(match => match[1])
+  // Each selected investigation is linked once from its card.
+  const selected = home.slice(home.indexOf('class="pc-selected-list"'), home.indexOf('</ul>', home.indexOf('class="pc-selected-list"')))
+  const cases = [...selected.matchAll(/href="\/investigations\/([a-z-]+)\/"/g)].map(match => match[1])
+  expect(cases).toHaveLength(4)
   expect(new Set(cases).size).toBe(cases.length)
 })

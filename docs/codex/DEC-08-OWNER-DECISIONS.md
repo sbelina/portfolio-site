@@ -20,11 +20,11 @@ The 7 December H1 and identity line were recorded in governance (PR #34) but nev
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| Identity | **Human-Centered Research & Evaluation Specialist** replaces *Applied Research & Systems Strategist* on the site and as the master résumé's identity. | Approved; not yet implemented |
-| D1 | H1: **“Conditions before blame: I help organizations catch problems ==early== and fix the real cause.”** Line under it: **“Shown in four investigations: claims operations, brand trust, civic participation, and AI accessibility.”** The homepage lead stays as it is. | Approved; not yet implemented; glance test (directive §12) not yet run |
-| D2 | The locked foundational principle is primary. “I investigate what else is possible through understanding what already exists” goes on About, with the owner's practice and purpose sentences. | Approved; not yet implemented |
-| D3 | The intro is a piece of the Observatory, not an opener. | Approved; implemented in PR #35 (awaiting the owner's merge) |
-| D4 | “Human in the lead” in the AI accessibility descriptor and body; the case explains how it differs from “human-in-the-loop” and links to an in-depth piece. Claude drafts the piece; it publishes only after the owner approves it. | Approved; piece not yet drafted |
+| Identity | **Human-Centered Research & Evaluation Specialist** replaces *Applied Research & Systems Strategist* on the site and as the master résumé's identity. | Approved; implemented in the presentation PR (2b, awaiting the owner's merge) |
+| D1 | H1: **“Conditions before blame: I help organizations catch problems ==early== and fix the real cause.”** Line under it: **“Shown in four investigations: claims operations, brand trust, civic participation, and AI accessibility.”** The homepage lead stays as it is. | Approved; implemented in 2b; glance test (directive §12) not yet run |
+| D2 | The locked foundational principle is primary. “I investigate what else is possible through understanding what already exists” goes on About, with the owner's practice and purpose sentences. | Approved; implemented in 2b |
+| D3 | The intro is a piece of the Observatory, not an opener. | Approved; implemented in PR #35 (merged and live) |
+| D4 | “Human in the lead” in the AI accessibility descriptor and body; the case explains how it differs from “human-in-the-loop” and links to an in-depth piece. Claude drafts the piece; it publishes only after the owner approves it. | Approved; descriptor and body implemented in 2b; piece not yet drafted |
 | D5 | Résumés by request through the existing Contact flow; the public résumé link stays disabled. | Approved; no change needed |
 
 ### Identity
@@ -99,11 +99,20 @@ The owner's answers on 8 December, after the evidence corrections (#37) were liv
 - **Tagging.** Asked whether conventions for what is tagged were written down and used, the owner answered: "Written and presented decision making behind the work to the team and discussed related work of data governance and conventional file naming". The case adds that account: the reasoning was written up and presented to the team, and related data governance, including file-naming conventions, was discussed. A rule-based system or rules the team adopted are still not claimed.
 - **Automation headline.** The owner chose "Retyping the same forms, *automated*, then adopted by peers and managers.", "with a focus on showing how the job templates can be made easier and empowering the org to build on their own with a powerful story and example in the form of a presentation and templates copy of the autotext csv file to import and begin". The case's summary, response and transfer step now describe the presentation with a worked example and the template file colleagues could import and build on. The template file itself is not published: it holds the employer's form content. Whether others built their own templates was not recorded, so it is offered as the purpose, not as an outcome.
 
+## Placed in 2b
+
+- **The specialization sentence.** Asked whether it also appears on About word for word, the owner answered “1- yes”. It opens About's new section, with the practice sentence, the guiding principle and the purpose sentence, all verbatim.
+- **The four professional functions.** Asked where they should appear, the owner answered “2- determine the best visibility and strategy for them”. Since the kept lead doesn't name them, they go where a reader looking for a role match reads, and never as one more list on the homepage:
+  - in the case descriptors, the heading a scanner reads first, in each case's own terms: “Claims process evaluation, redesign and change enablement”, “Experimental technology assessment and human-in-the-lead evaluation”, “Research and measurement design informing enterprise strategy”;
+  - as the Work collection's kicker;
+  - first in the Person structured data's `knowsAbout`;
+  - on the social preview image, under the H1.
+
 ## Still open
 
-- **The specialization sentence.** The owner's “I specialize in recognizing early signals of systemic dysfunction…” is the source of the H1. Whether it also appears on About word for word was not decided.
-- **The four professional functions.** The directive puts them in the homepage lead (§3.1, §6). The owner kept the current lead, which doesn't name them. The presentation PR proposes where they appear (the case descriptors at least) for the owner to confirm.
-- **The glance test** (§12, task 1) for the new H1 and title.
+- **The glance test** (§12, task 1) for the new H1 and title: the test link is with the owner; no replies have been scored.
+- **The candidate questionnaire.** The private registry rates “a candidate questionnaire” as résumé-tier (C-VH-16; Sami's own part to confirm). The Vote Huntsville case already lists it in its barriers table (“A candidate questionnaire, published”), published before the registry existed. 2b leaves the table as it was and doesn't add it to the new *Decision* infrastructure. The owner decides whether the row stays.
+- **The “human in the lead” piece** (D4): drafted separately for the owner's approval; the case links to it only once it is approved.
 
 ## Sequence
 

@@ -60,7 +60,7 @@ export const friction: Entry = {
       result: 'Four peers adopted the purchasing workflow, and six people use the shortcuts.',
       evidence: 'Hand-captured desktop interactions, a timed breakdown of the transaction, and a ten-task test.',
     },
-    status: { kind: 'adopted', label: 'Adopted by peers and managers' },
+    status: { kind: 'adopted', label: 'Adopted by peers and managers', evidence: 'practitioner_reported' },
     decision: {
       stakes: 'Time spent retyping the same entries is time not spent on the cases that need judgment, and every manual entry is a chance for a typo.',
       prevailing: 'Data entry takes as long as it takes; care means typing it yourself.',
@@ -157,7 +157,7 @@ export const binder: Entry = {
       result: 'Every new administrative hire receives it, and the team keeps it current.',
       evidence: 'The sources I gathered, the binder’s structure, and the record of who has received it.',
     },
-    status: { kind: 'in_use', label: 'Given to every new hire' },
+    status: { kind: 'in_use', label: 'Given to every new hire', evidence: 'practitioner_reported' },
     decision: {
       stakes: 'Each new person rebuilt the same knowledge from scattered sources, and each version could differ.',
       prevailing: 'The information is out there; new people will pick it up.',
@@ -232,7 +232,7 @@ export const knowledge: Entry = {
       result: 'The team kept the tag reference, a revised registration flyer shipped, and four audience-specific collections launched.',
       evidence: 'The tag export and the reference I condensed from it, the library audit with two colleagues, the scenario audit I designed, and the published collections.',
     },
-    status: { kind: 'adopted', label: 'Tag reference kept by the team' },
+    status: { kind: 'adopted', label: 'Tag reference kept by the team', evidence: 'practitioner_reported' },
     decision: {
       stakes: 'A report built on one spelling of a tag could leave out connected content filed under another, and content that left people out would keep doing so.',
       prevailing: 'If it is tagged, the report will find it, and if it is published, it speaks to everyone.',
