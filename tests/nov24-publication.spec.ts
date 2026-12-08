@@ -6,7 +6,8 @@ const page = (slug: string) => readFile(`dist/investigations/${slug}/index.html`
 const text = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
 
 test('the three new cases are published with working artifacts and no deep-dive link', async () => {
-  for (const [slug, count] of [['operational-friction', 4], ['knowledge-binder', 2], ['knowledge-publishing', 6]] as const) {
+  // Operational friction has three: the typing model is withheld with the counter figure it was built on (PC-2026-12-08).
+  for (const [slug, count] of [['operational-friction', 3], ['knowledge-binder', 2], ['knowledge-publishing', 6]] as const) {
     const html = await page(slug)
     expect(html).toContain('id="artifacts"')
     expect(html.match(/class="case-artifact"/g)).toHaveLength(count)
@@ -29,7 +30,7 @@ test('artifact tables are real tables with header scopes; steps name who acted i
 })
 
 test('nothing the evidence registry withholds is published', async () => {
-  const all = text((await Promise.all(['operational-friction', 'knowledge-binder', 'knowledge-publishing', 'civic-service', 'claims-operations', 'accessibility-ai'].map(page))).join(' '))
+  const all = text((await Promise.all(['operational-friction', 'knowledge-binder', 'knowledge-publishing', 'civic-service', 'claims-operations', 'accessibility-ai', 'brand-research'].map(page))).join(' '))
   // Unverified or superseded figures.
   for (const withheld of ['88%', '20.64', '40%', 'turnout increased', '20,000 residents', '8% of']) expect(all).not.toContain(withheld)
   // Generalized by exact assignment figures and internal names.
