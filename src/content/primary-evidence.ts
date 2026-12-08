@@ -35,7 +35,7 @@ export const caseNames: Readonly<Record<string, string>> = {
  */
 export const caseVerbs: Readonly<Record<string, string>> = {
   'claims-operations': 'means', 'brand-research': 'kept', 'enterprise-ai': 'came down', telematics: 'worked', 'civic-service': 'reorganized',
-  'accessibility-ai': 'left', 'operational-friction': 'replaced', 'knowledge-binder': 'became', 'knowledge-publishing': 'condensed',
+  'accessibility-ai': 'left', 'operational-friction': 'automated', 'knowledge-binder': 'became', 'knowledge-publishing': 'condensed',
 }
 /** The kind of work each case shows, in the terms job descriptions use. */
 export const caseWork: Readonly<Record<string, string>> = {

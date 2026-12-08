@@ -91,6 +91,14 @@ Implemented in PR #35: every page opens on its own content, and `/lab/` starts t
 
 **By request only.** The existing request flow stays; the public résumé link stays disabled until a separately sanitized résumé is approved.
 
+## After 2a: figures, tagging and the automation headline
+
+The owner's answers on 8 December, after the evidence corrections (#37) were live:
+
+- **Guide views.** "guide-view count is at 855 as of today" (8 December 2026). The count is published rounded down and dated, as the directive requires for internal figures: *850+ views since it was posted, as of December 2026*. The exact count stays in the private registry. *2+ years in use across four offices* stays the Claims result on the homepage, because it measures continued use, while views measure access.
+- **Tagging.** Asked whether conventions for what is tagged were written down and used, the owner answered: "Written and presented decision making behind the work to the team and discussed related work of data governance and conventional file naming". The case adds that account: the reasoning was written up and presented to the team, and related data governance, including file-naming conventions, was discussed. A rule-based system or rules the team adopted are still not claimed.
+- **Automation headline.** The owner chose "Retyping the same forms, *automated*, then adopted by peers and managers.", "with a focus on showing how the job templates can be made easier and empowering the org to build on their own with a powerful story and example in the form of a presentation and templates copy of the autotext csv file to import and begin". The case's summary, response and transfer step now describe the presentation with a worked example and the template file colleagues could import and build on. The template file itself is not published: it holds the employer's form content. Whether others built their own templates was not recorded, so it is offered as the purpose, not as an outcome.
+
 ## Still open
 
 - **The specialization sentence.** The owner's “I specialize in recognizing early signals of systemic dysfunction…” is the source of the H1. Whether it also appears on About word for word was not decided.

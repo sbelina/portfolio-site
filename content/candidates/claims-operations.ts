@@ -59,6 +59,7 @@ export const claimsCandidate: Entry = {
     measurement: 'Nothing here was measured in a controlled way. The guide’s views are counted by the document platform; the years in use are my estimate. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
     figures: [
       { id: 'fc27c92c-bd02-4066-b346-5bd85ccc12cc', value: '2+', unit: 'years in use across four offices', label: 'Guides and training in continued use (owner-reported)', basis: 'owner_estimate', qualifier: 'Measures continued use. Effectiveness was not measured.', headline: true, evidenceIds: [] },
+      { id: 'bdf2bbe1-ba80-477f-9b3e-82542a2c03b9', value: '850+', unit: 'views since it was posted, as of December 2026', label: 'Paperwork guide views, counted by the document platform; it is still being opened', basis: 'platform_reported', qualifier: 'Lifetime views as the platform reports them, rounded down. Views measure access; use and effect were not measured.', evidenceIds: [] },
     ],
     blueprint: {
       title: 'Pay, then verify. Verify, then pay.',
