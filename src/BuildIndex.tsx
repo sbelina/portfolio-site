@@ -4,7 +4,6 @@ import { PracticeInMotion } from './design/PracticeInMotion'
 import { FieldPreview, RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
-import { HomeIntroduction, useHomeIntroduction } from './components/HomeIntroduction'
 import { caseLabel, caseLabels, primaryEvidenceHref, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { ctaOffer, engagementPaths, homeHeadline, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
@@ -28,7 +27,6 @@ const explore = [
  * their current pages; retired builds are never linked.
  */
 export default function BuildIndex({ investigations = [] }: { investigations?: readonly InvestigationSummary[] }) {
-  const introduction = useHomeIntroduction()
   const evidenceHref = primaryEvidenceHref(investigations)
   const selected = selectedInvestigations(investigations)
   const capabilityGroups = demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
@@ -50,7 +48,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
     window.addEventListener('hashchange', followLegacyFragment)
     return () => { window.removeEventListener('hashchange', followLegacyFragment); window.removeEventListener('hashchange', openTarget) }
   }, [])
-  return <>{introduction.visible ? <HomeIntroduction replayKey={introduction.replayKey} complete={introduction.complete}/> : null}<CurrentShell route="/" covered={introduction.visible} onSkipIntro={introduction.visible ? introduction.complete : undefined} onReplayIntro={introduction.ready ? introduction.replay : undefined}>
+  return <><CurrentShell route="/">
     <div className="build-index">
       <section className="pc-hero" aria-labelledby="index-title">
         <div className="pc-hero-copy">

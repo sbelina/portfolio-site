@@ -2,7 +2,11 @@
 
 Current owner correction, 9 November 2026: **three step actions plus a separate Dive action**, four total. The initial question is step1; there is no extra Start gate. Each next phrase becomes actionable immediately. After step3 the intro waits indefinitely at **Dive in**. Only activating Dive starts the transition; waiting, wheel inertia, a held key or a generic field click cannot supply that fourth action. Skip remains available. The historical variant below remains in the immutable archive and legacy fixtures.
 
-## Current edition — explicit Dive
+## Current edition — a piece of the Observatory
+
+**8 December 2026 (owner): “The intro is a piece of the observatory- not an opener.”** The sequence moved off the homepage. It is listed on the Observatory (`/lab/`) as *How does one produce curiosity?* and starts only when a visitor activates **Start the sequence**. No page opens it on arrival, nothing is remembered between visits, and the homepage footer no longer offers a replay. Its steps, Dive, Back a step and Skip are unchanged. Closing it (Dive in, Skip, the skip link, or an error) returns focus to **Start the sequence**. Without JavaScript the list item shows the three steps as text and no start control. The piece's base styles are in `src/components/intro.css` (loaded through `foundation.css`, token colours only); `src/styles.css` keeps the retired edition's copy for the legacy fixtures.
+
+## Explicit Dive
 
 **28 November 2026: tightened, with more splash.** Progress tiles (1 · 2 · 3 · dive) sit above the drawing; the instruction appears once, at the start; the phrase's keyboard focus ring is lighter (2px). The drawing borrows from network-graph posters: faint links in the field, pill labels with leader lines, travelling signals, all in the deck palette and decorative.
 
@@ -23,12 +27,12 @@ The drawing is `aria-hidden`; the button and the live status line carry the same
 | Question / step1 | Activate the whole phrase, native keyboard action, click/tap or supported gesture | Step2; no timer advances it |
 | Step2 | One new activation | Step3; no timer advances it |
 | Step3 | One new activation | Immediately enable Dive in; retain focus on the same native button |
-| Ready | Activate Dive in | Run the900ms transition; reduced motion goes directly to main |
+| Ready | Activate Dive in | Run the 900ms transition, then close the piece and focus **Start the sequence**; reduced motion closes it directly |
 | Step2, Step3 or Ready (28 November 2026, owner request) | Back a step | Undo the last step: Ready → Step3, Step3 → Step2, Step2 → the question. Optional, never required, never counts as a step, and gone once the dive starts. A tap on it never reaches the field as a step forward. Back to the question returns focus to the phrase. |
-| Any intro state, including animation | Skip | Cancel pending work and focus main |
-| Returning visitor | Replay introduction near homepage statement | Restart at step1 with all four actions required |
+| Any intro state, including animation | Skip | Cancel pending work, close the piece and focus **Start the sequence** |
+| Closed | Start the sequence (Observatory) | Start at step1 with all four actions required, every time |
 
-The first presentation uses the existing browser-local visit marker; fragments, direct reading routes, Back/Forward restoration, denied storage and reduced-motion first visits bypass it. Replay remains available. Server/first-client markup is deterministic and keeps useful reading in the HTML. An error boundary recovers to main. Intro colors inherit the current observatory surface; paper tokens are not used on a dark stage.
+Until 8 December the sequence opened on a first homepage visit, remembered by a browser-local marker. It now starts only from the Observatory, so it needs no marker and no bypass rules. Server/first-client markup is deterministic and keeps useful reading in the HTML. An error boundary closes the piece and returns focus to its start control. Intro colors inherit the current observatory surface; paper tokens are not used on a dark stage.
 
 On narrow/short screens, vertical touch panning reads enlarged content rather than advancing it; sideways swipes, phrase taps and keyboard controls remain alternatives. Primary controls stay still while decorative echoes communicate resistance/breakthrough. Skip stays fixed and reachable. Optional practice/illustration disclosures have native semantics, require no JavaScript and never change intro progress.
 

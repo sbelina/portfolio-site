@@ -8,6 +8,7 @@ import { archiveItems, writings } from '../content/writing'
 import { contactDelivery, contactReasons, ctaOffer, practiceAreas, recruiterContact, tagline } from '../content/recruiter'
 import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
+import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
 import { careerHistory, education, recognition, speaking } from '../content/career'
 import { methodFamilies, researchAgenda } from '../content/capabilities'
@@ -124,13 +125,32 @@ const observatory = [
   { href: '/experiments/reveal-hidden-work/', title: 'Reveal the hidden work', experimental: false, kind: 'Interaction experiment', text: 'Reveal the work beneath a simplified process. Readable with or without animation.' },
 ] as const
 
-function Observatory() {
+/**
+ * The introduction is one of the Observatory's pieces, not the site's opener (owner, 8 December 2026). A
+ * visitor starts it by choice; its three steps and Dive keep their rules (docs/INTRO-STATES.md). The
+ * sequence is also written out, so it reads without JavaScript or motion.
+ */
+function IntroductionPiece({ enhanced, start }: { enhanced: boolean; start: () => void }) {
+  return <li className="pc-observatory-piece">
+    <p className="pc-kicker">Interactive sequence</p>
+    <h2 id="intro-piece-title">How does one produce curiosity?</h2>
+    <p>Three steps and a dive: notice what doesn’t add up, test the explanation, and show where the two part. Each step waits for you.</p>
+    {enhanced ? <p><button type="button" className="pc-piece-start" onClick={start}>Start the sequence</button></p> : null}
+    <details className="pc-layer"><summary>Read the sequence as text</summary><ol>
+      <li>Notice what doesn’t add up: an outcome and its explanation, taken as one.</li>
+      <li>Test the explanation: the explanation and what happened come apart.</li>
+      <li>Show where they part: related, not equivalent.</li>
+    </ol></details>
+  </li>
+}
+
+function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: () => void }) {
   return <>
     <p className="pc-kicker">The Observatory · experimental</p><h1>Experiments<span aria-hidden="true">*</span></h1>
     <p className="pc-lead">A separate place for curiosity to operate: experiments that test ways of exploring questions and connections.</p>
     <p className="pc-boundary">The experiments below are invented or illustrative, and none of them is needed to read the rest of the site. The asterisk marks an experiment. The connections field maps my own work and writing.</p>
     <ConnectionsField/>
-    <ul className="pc-observatory-index">{observatory.map(item => <li key={item.href}>
+    <ul className="pc-observatory-index"><IntroductionPiece enhanced={enhanced} start={startIntro}/>{observatory.map(item => <li key={item.href}>
       <p className="pc-kicker">{item.kind}</p>
       <h2><a href={publicPath(item.href)} aria-label={item.experimental ? `${item.title} — experimental` : undefined}>{item.title}{item.experimental ? <span aria-hidden="true">*</span> : null}</a></h2>
       <p>{item.text}</p>
@@ -426,9 +446,11 @@ function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; 
 export function FoundationPage({ kind }: { kind: FoundationKind }) {
   const [enhanced, setEnhanced] = useState(false)
   const [surface, setSurface] = useState<'paper' | 'observatory'>('paper')
+  const piece = useIntroPiece()
   useEffect(() => setEnhanced(true), [])
-  return <CurrentShell route={foundationPages[kind].path} surface={surface}><div className={`pc-document pc-document--${kind}`}>
+  const openPiece = kind === 'observatory' && piece.visible
+  return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
     <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>
-    {kind === 'practice' ? <Practice/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
-  </div></CurrentShell>
+    {kind === 'practice' ? <Practice/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+  </div></CurrentShell></>
 }
