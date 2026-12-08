@@ -78,9 +78,10 @@ test('case pages no longer end with the generic Evidence and provenance list', a
   }
 })
 
-test('Knowledge publishing tells the owner’s account: reporting tags, their variants, and a rule-based system', async () => {
+test('Knowledge publishing tells the recorded account: reporting tags, their variants, and a condensed reference, with no rule-based system', async () => {
   const page = (await readFile('dist/investigations/knowledge-publishing/index.html', 'utf8')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-  for (const fact of ['internal reports were built on metadata tags', 'q1_2020 and as q1, 2020', 'names of quarterly projects and published collections', 'rules for what is tagged, how, when and why']) expect(page).toContain(fact)
+  for (const fact of ['internal reports were built on metadata tags', 'q1_2020 and as q1, 2020', 'names of quarterly projects and published collections', 'condensed them into one reference the team kept and maintained']) expect(page).toContain(fact)
+  expect(page).not.toMatch(/rule-based|rules for what is tagged/)
   expect(page).not.toContain('organized for the people publishing it')
   expect(page).not.toContain('Tagged for publishing')
 })

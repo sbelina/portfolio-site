@@ -52,7 +52,7 @@ export const careerEras: readonly Era[] = [
     turn: 'I learned that support friction often starts in how knowledge is structured.',
     parts: [
       { text: 'Spotted a recurring storm-delivery problem in support chats and built the workflow leadership shared across countries; by my estimate it cut the time spent on those chats by about a third' },
-      { text: 'Reviewed the tags a team’s reporting depended on and designed a condensed, rule-based system for them', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
+      { text: 'Audited the tags a team’s reporting depended on and condensed them into a structure the team kept and maintained', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Designed the attributes for a worldwide audit of who learning content represented', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Led a quarter’s learning collections for four partner audiences, on a six-month assignment' },
       { text: 'Curated a Black History Month schedule of daily team presentations, and suggested the sign-language meeting room that became a regular gathering' },
@@ -101,7 +101,7 @@ export const careerHistory = [
   { years: '2021', role: 'Publishing Specialist (six-month contract loan-in)', setting: 'Sales enablement, a global consumer-technology company' },
   { years: '2020–2021', role: 'Service Chat Specialist', setting: 'Remote customer support, the same company' },
   { years: '2019–2021', role: 'Product Zone Specialist; selected for Creative', setting: 'Retail, the same company' },
-  { years: '2020–', role: 'Co-founder; Creative Director & Technical Lead', setting: 'Vote Huntsville, a volunteer civic-information nonprofit' },
+  { years: '2020', role: 'Co-founder; Creative Director & Technical Lead (May–December)', setting: 'Vote Huntsville, a volunteer civic-information nonprofit', note: 'Active leadership in 2020; later consultation on request is separate.' },
   { years: '2018–2019', role: 'Certified Technical Expert', setting: 'An authorized device-repair provider' },
   { years: '2017–2018', role: 'UX Designer', setting: 'A web design firm' },
   { years: '2015–2016', role: 'Arts & Crafts Director, Creative Director, Unit Leader, Ropes Facilitator', setting: 'A summer camp (titles held at different points)' },

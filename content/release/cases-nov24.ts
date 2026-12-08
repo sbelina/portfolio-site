@@ -1,7 +1,9 @@
 /**
  * Cases and working artifacts approved by the owner in November 2026 ("I approve: make sure we got it all
  * and go live"), drawn from the private evidence registry. Only items the registry marks publishable are
- * here. Withheld: the 88% timing and the eight-minutes-a-day estimate (no records yet), every exact figure
+ * here. Withheld: the 88% timing and the eight-minutes-a-day estimate (no records yet); the shortcut counter's
+ * figure and the typing model and time estimates built on it (its unit is unconfirmed; directive PC-2026-12-08,
+ * 8 December); the Claims guide's view count (window and definitions unconfirmed); every exact figure
  * from the consumer-technology assignment (generalized
  * counts for Vote Huntsville (no single definition), original materials that still need co-founders' and
  * photographed people's permission, and every employer screenshot (never used).
@@ -47,16 +49,16 @@ export const friction: Entry = {
     investigation: 'I captured my own desktop interactions by hand while doing the work, then split the police-report purchase into its steps: the request, the purchase, the claim note, the upload and closing the task. I timed the whole transaction, then tested the automated version across ten tasks.',
     relationshipDiscovered: '==Repetition ≠ judgment.== Most of each entry was **identical every time**; only the payment-security inputs and a few choices needed a person.',
     response: 'With text-expansion tools we already had, one shortcut now fills a form field by field. The two payment-security inputs and three dropdown choices stay with the person, and every form is reviewed before it is sent. I trained colleagues and shared the method with other administrative teams.',
-    consequence: 'Four peers adopted the purchasing workflow. They, a supervisor and a manager adopted the text shortcuts. My own shortcut counter recorded **445,786 characters** I did not have to type.',
+    consequence: 'Four peers adopted the purchasing workflow. They, a supervisor and a manager **adopted the text shortcuts**.',
     differently: 'Keep the raw timings in one place from the first test, so the result can be shown with its evidence.',
     notOwned: 'I did not own the forms, the purchasing system or the security rules; the automation works within them. Adopting it was each person’s choice.',
-    measurement: 'The character count is the shortcut tool’s own counter, for my use only. Hours of typing are a model, not measured time saved. The four working days a year are my estimate (about eight minutes a day × 250 days ÷ 8 hours), not a measurement. Task timings exist but are not yet compiled, so no percentage is shown.',
-    limitations: 'Typing time is not freed working time: entering shortcuts, reviewing and keeping templates current are not subtracted. Sharing the method with teams in six states is dissemination, not adoption, and no savings are extrapolated.',
+    measurement: 'The shortcut tool kept its own counter, for my use only. Its figure is withheld until the counter’s unit is checked against the original, and no time saved is inferred from it. Task timings exist but are not yet compiled, so no percentage is shown.',
+    limitations: 'Typing avoided is not freed working time: entering shortcuts, reviewing forms and keeping templates current all take time. Sharing the method with teams in six states is dissemination, not adoption, and no savings are extrapolated.',
     brief: {
       tension: 'The same details were typed by hand, field by field, many times a day.',
       call: 'I decomposed the work, automated the repetitive entry with existing tools, kept security inputs and judgment calls with people, and shared the method.',
-      result: 'Four peers adopted the purchasing workflow, six people use the shortcuts, and my counter recorded 445,786 characters not typed.',
-      evidence: 'Hand-captured desktop interactions, a timed breakdown of the transaction, a ten-task test, and the shortcut tool’s counter.',
+      result: 'Four peers adopted the purchasing workflow, and six people use the shortcuts.',
+      evidence: 'Hand-captured desktop interactions, a timed breakdown of the transaction, and a ten-task test.',
     },
     status: { kind: 'adopted', label: 'Adopted by peers and managers' },
     decision: {
@@ -76,15 +78,12 @@ export const friction: Entry = {
       ],
     },
     method: {
-      how: { tags: ['Hand-captured interactions', 'Task decomposition', 'Timed test', 'Tool counter'], note: 'I recorded my own steps, timed the whole transaction, then tested the automated version.' },
-      when: { tags: ['Ongoing use', 'Counter over 2+ years'], note: 'The counter ran from my first shortcut onward.' },
-      who: { tags: ['My own work', 'Four peers', 'A supervisor and a manager'], note: 'The counter covers my use only.' },
-      learn: { tags: ['Descriptive', 'Model'], note: 'It can show what was repeated and how much I did not type. It cannot show time saved across the team.' },
+      how: { tags: ['Hand-captured interactions', 'Task decomposition', 'Timed test'], note: 'I recorded my own steps, timed the whole transaction, then tested the automated version.' },
+      when: { tags: ['During the work', 'Ongoing use'], note: 'Built and tested while doing the work; the shortcuts stayed in use.' },
+      who: { tags: ['My own work', 'Four peers', 'A supervisor and a manager'], note: 'Adoption as reported; use was not measured.' },
+      learn: { tags: ['Descriptive', 'Model'], note: 'It can show what was repeated and who adopted the method. It cannot show time saved.' },
     },
     figures: [
-      { id: '443dbc7d-dfcc-4557-a723-b4737ab15d8c', value: '445,786', unit: 'characters not typed', label: 'My shortcut tool’s own counter, my use only', basis: 'platform_reported', qualifier: 'Counts characters the shortcuts filled in. Time saved is estimated separately.', evidenceIds: [newCaseEvidence.friction.id] },
-      { id: 'b85bffd5-fa2f-4c9b-acce-ddadf533e298', value: '~33', unit: 'hours of typing, modeled', label: 'Those characters at 45 words a minute (five characters a word)', basis: 'approximate', qualifier: 'Models typing time only; working time freed was not measured.', evidenceIds: [newCaseEvidence.friction.id] },
-      { id: 'a4b4c09c-8e4c-49da-943a-a44098b68b60', value: '~4', unit: 'working days a year', label: 'My estimate: about eight minutes a day, over a 250-day working year', basis: 'owner_estimate', qualifier: 'My own estimate of time saved, unmeasured, and kept separate from the typing model.', evidenceIds: [newCaseEvidence.friction.id] },
       { id: '8487977d-e83b-4173-bb5a-8eb49f636a18', value: '4', unit: 'peers adopted the workflow', label: 'The police-report purchasing workflow', basis: 'owner_estimate', qualifier: 'Adoption as reported; use was not measured. Counted apart from the shortcut adopters.', evidenceIds: [newCaseEvidence.friction.id] },
     ],
     artifacts: [
@@ -101,14 +100,6 @@ export const friction: Entry = {
           { title: 'Transfer', text: 'Trained peers; shared with administrative teams in six states.', by: 'shared' },
         ],
         note: 'Validation can send the work back to observation when a step does not hold.',
-      },
-      {
-        id: 'typing-model', title: 'Typing time, modeled at five speeds',
-        label: 'FIG · Model, not measurement · 445,786 characters ÷ 5 characters a word ÷ typing speed ÷ 480 minutes a day',
-        table: { columns: ['Typing speed', 'Eight-hour days', 'Hours'], rows: [
-          ['40 words a minute', '4.64', '37.1'], ['45 words a minute', '4.13', '33.0'], ['50 words a minute', '3.71', '29.7'], ['60 words a minute', '3.10', '24.8'], ['70 words a minute', '2.65', '21.2'],
-        ] },
-        note: 'An earlier chart of mine divided characters by words a minute and overstated these about fivefold. These are corrected. Shortcut entry, review and template upkeep are not subtracted.',
       },
       {
         id: 'who-does-what', title: 'What the shortcut fills, and what stays with the person',
@@ -218,9 +209,9 @@ export const binder: Entry = {
 
 export const knowledge: Entry = {
   ...base('cab071fd-fbb8-4b7e-9a62-460d754a16da', 'knowledge-publishing'),
-  title: 'Reporting tags, condensed into ==rules== the team could grow.',
-  summary: 'On a six-month assignment publishing sales learning content, I reviewed the tags the team’s internal reporting depended on and designed a system that condensed them and set rules for what is tagged, how, when and why. I also designed the attributes for a worldwide audit of who the content represented, and led the next quarter’s learning collections for four audiences.',
-  contribution: 'I was asked to review the team’s reporting tags and come up with a system for them: I condensed what was there, set rules for what is tagged, how, when and why, and implemented the approved changes. With colleagues I audited the content library; I developed the representation audit’s attributes, finalized and then developed quiz sets, and led the next quarter’s collections. The team approved changes and set audiences with me.',
+  title: 'Reporting tags, ==condensed== into one reference the team kept.',
+  summary: 'On a six-month assignment publishing sales learning content, I reviewed the tags the team’s internal reporting depended on and condensed them into one reference the team kept and maintained. I also designed the attributes for a worldwide audit of who the content represented, and led the next quarter’s learning collections for four audiences.',
+  contribution: 'I was asked to review the team’s reporting tags and come up with a system for them: I condensed what was there into one reference and implemented the approved changes. With colleagues I audited the content library; I developed the representation audit’s attributes, finalized and then developed quiz sets, and led the next quarter’s collections. The team approved changes and set audiences with me.',
   evidenceIds: [newCaseEvidence.knowledge.id],
   investigation: {
     schemaVersion: 1, composition: 'network',
@@ -229,7 +220,7 @@ export const knowledge: Entry = {
     workingExplanation: 'My interpretation: tags that read as **the same** to people are **different** to a report, so completeness depended on everyone tagging the same way, and nothing said what that way was.',
     investigation: 'I reviewed **all** of the team’s metadata tags from a spreadsheet the team exported: variant spellings of the same period, and tags naming quarterly projects and published collections. I condensed them into a reference. Separately, with two colleagues I audited the team’s library of digital sales resources, and for a worldwide audit of customer scenarios I pulled content by six tags, removed duplicates and developed the attributes the team would assess.',
     relationshipDiscovered: '==Same quarter ≠ same tag.== A report matches spellings, not meanings. The scenario audit found a second gap, **published ≠ representative**: few resources showed visible disabilities; nonvisible and cognitive disabilities were **not represented**; some combinations of people were missing from business scenarios.',
-    response: 'I designed a system that condensed what was there and supported growth: patterns to recognize, and rules for what is tagged, how, when and why. I implemented the approved metadata changes and reconnected older content to the updated reporting categories. We retired outdated resources and created or updated what was missing. The next quarter, I was asked to lead the learning collections: I wrote the content, structured the collections, developed the quiz set and curated polls, in four versions for four kinds of partner.',
+    response: 'I condensed what was there into one tag reference. I implemented the approved metadata changes and reconnected older content to the updated reporting categories. We retired outdated resources and created or updated what was missing. The next quarter, I was asked to lead the learning collections: I wrote the content, structured the collections, developed the quiz set and curated polls, in four versions for four kinds of partner.',
     consequence: 'The team **kept the condensed tag spreadsheet** as its reference, the representation findings were the task force’s to act on, a version of the registration flyer I revised with the team’s feedback shipped, and the four collections launched.',
     differently: 'Write down how each audit attribute was defined and check that two people rate it the same way.',
     notOwned: 'The team approved every metadata change and set audiences with me. The program, its partners and the task force’s conclusions belonged to others. It was a six-month assignment, not a permanent role.',
@@ -237,7 +228,7 @@ export const knowledge: Entry = {
     limitations: 'Findings describe the assessed content only, while analysis was still under way. No codebook or reliability check exists. Program size is scope, not reach or learning.',
     brief: {
       tension: 'Reports depended on tags, and the tags had grown by habit: one quarter in several spellings, beside project and collection names.',
-      call: 'I reviewed every tag and designed a condensed system with rules for what is tagged, how, when and why; designed the representation audit’s attributes; and led the next quarter’s collections.',
+      call: 'I reviewed every tag and condensed them into one reference; designed the representation audit’s attributes; and led the next quarter’s collections.',
       result: 'The team kept the tag reference, a revised registration flyer shipped, and four audience-specific collections launched.',
       evidence: 'The tag export and the reference I condensed from it, the library audit with two colleagues, the scenario audit I designed, and the published collections.',
     },
@@ -247,14 +238,14 @@ export const knowledge: Entry = {
       prevailing: 'If it is tagged, the report will find it, and if it is published, it speaks to everyone.',
       alternatives: [
         { option: 'Keep tagging as before', status: 'not_chosen', note: 'Variant spellings and project and collection names stayed in use as tags.' },
-        { option: 'A condensed tag system with rules for new tags, applied after approval', status: 'chosen', note: 'The team approved the changes; I implemented them.' },
+        { option: 'A condensed tag reference, applied after approval', status: 'chosen', note: 'The team approved the changes; I implemented them.' },
         { option: 'Assess representation with defined attributes', status: 'chosen', note: 'I developed the attributes; the team assessed the content.' },
         { option: 'One collection for every partner', status: 'not_chosen', note: 'Partners’ needs differed, so the collection was built in four versions.' },
       ],
       ownership: 'The team approved metadata changes and owned the program. The task force owned the representation findings. I designed, audited, implemented and led the collections.',
       implementation: 'The tag reference became the team’s; older content was reconnected to updated reporting categories; four collections launched.',
       implications: [
-        { kind: 'resource', text: 'One maintained tag reference, with rules for adding tags, instead of tags added by habit.' },
+        { kind: 'resource', text: 'One maintained tag reference instead of tags added by habit.' },
         { kind: 'observed_change', text: 'Outdated resources were retired and missing ones created or updated.' },
         { kind: 'unproven', text: 'Any effect on sellers’ search, learning or sales was not measured.' },
       ],
@@ -269,11 +260,11 @@ export const knowledge: Entry = {
       {
         id: 'metadata-governance', title: 'From a tag inventory to a kept reference',
         label: 'FIG · Retrospective · the team’s tags, in general terms',
-        intro: 'Two measurements, kept apart: **all** of the team’s tags were reviewed for the new system, and **six** were used to pull content for the representation audit.',
+        intro: 'Two measurements, kept apart: **all** of the team’s tags were reviewed for the condensed reference, and **six** were used to pull content for the representation audit.',
         steps: [
           { title: 'Inventory', text: 'The team exported every tag in use; I copied the spreadsheet to condense it.', by: 'shared' },
           { title: 'Review', text: 'Variant spellings of the same period, tags naming projects and collections, and ambiguous tags.', by: 'me' },
-          { title: 'Design', text: 'Patterns to recognize, and rules for what is tagged, how, when and why.', by: 'me' },
+          { title: 'Condense', text: 'Variants of the same tag brought together into one reference.', by: 'me' },
           { title: 'Approve', text: 'The team approved the changes.', by: 'others' },
           { title: 'Implement', text: 'I applied the approved changes and reconnected older content to the updated reporting categories.', by: 'me' },
           { title: 'Maintain', text: 'The team kept the condensed spreadsheet as its reference.', by: 'others' },
@@ -359,9 +350,9 @@ export const claimsArtifacts: Artifacts = [
       { title: 'Posted for everyone', text: 'A colleague posted it to the shared library.', by: 'others' },
       { title: 'The roadshow', text: 'I originated, organized and delivered presentations to other teams, including one a manager over two branches invited.', by: 'me' },
       { title: 'Onboarding, within weeks', text: 'I led the administrative part in my office until a reorganization moved it to my supervisor; I still present and answer questions.', by: 'shared' },
-      { title: 'Two years on', text: 'Supervisors still share it across all four offices; opened 835 times by 113 people.', by: 'others' },
+      { title: 'Two years on', text: 'Supervisors still share it across all four offices.', by: 'others' },
     ],
-    note: 'Not claimed: statewide or continuous onboarding ownership, supervisory authority, or measured effects on rework or payment time. Views are access, not use.',
+    note: 'Not claimed: statewide or continuous onboarding ownership, supervisory authority, or measured effects on rework or payment time.',
   },
   {
     id: 'three-resources', title: 'The guide, the roadshow and onboarding',

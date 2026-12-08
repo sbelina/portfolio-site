@@ -88,7 +88,7 @@ const claims: Entry = {
         { kind: 'unproven', text: 'Any change in rework volume, payment time or cost has not been measured. Two rework observations have different scopes and are never compared.' },
       ],
     },
-    measurement: 'Nothing here was measured in a controlled way. The guide’s views are counted by the document platform; the years in use are my estimate. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
+    measurement: 'Nothing here was measured in a controlled way. The years in use are my estimate; the guide’s view count is withheld until its window and definitions are confirmed. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
     artifacts: claimsArtifacts,
     method: {
       how: { tags: ['Exception log', 'Walk-throughs', 'Knowledge sessions'], note: 'I logged recurring exceptions, then walked the process with each group the handoff touched.' },
@@ -145,7 +145,7 @@ const trust: Entry = {
       alternatives: [
         { option: 'One trust score', status: 'not_chosen', note: 'It shows how much, not why or for whom.' },
         { option: 'Measure agreement and trust influence separately', status: 'chosen', note: 'Both asked and reported separately in the adopted survey.' },
-        { option: 'A perception-mapping framework', status: 'recommended', note: 'One of three designs I proposed, co-built with two marketing and analytics leads. The full framework was not implemented; a later follow-up took up drivers and proof points.' },
+        { option: 'A perception-mapping framework', status: 'recommended', note: 'One of three designs. I proposed this one and co-built it with two marketing and analytics leads. The full framework was not implemented; a later follow-up, a separate deliverable by others, took up drivers and proof points.' },
         { option: 'Include detractors as a distinct group', status: 'recommended', note: 'Not adopted.' },
       ],
       ownership: 'Marketing and analytics leads owned the study and its use. The research partner ran the fieldwork. I set the interview sequence and designed the measurement split.',
@@ -305,9 +305,9 @@ const civic: Entry = {
     consequence: 'About two months after we formed, Vote Huntsville was offered the chance to co-sign a $20,000 grant and to help define what Vote Gone Viral could be. **The grant was publicly awarded to United Women of Color**, whose program Vote Gone Viral is, and Vote Huntsville took part in the campaign.',
     differently: 'Define reach and track it per channel from the start, so “residents reached” has one clear meaning.',
     notOwned: 'Vote Huntsville was a shared volunteer effort; no one, including the directors, was paid. The grant was a partnership’s work.',
-    measurement: 'Vote Huntsville reported reaching 16,000 people in its own Facebook and Instagram posts. How reach was counted is not recorded, so the figure is shown as the organization reported it.',
+    measurement: 'Vote Huntsville reported reaching about 16,000 people in its own Facebook and Instagram posts. It is an estimate based on population and flyer distribution, not a count of unique verified contacts, so it is shown as the organization reported it.',
     figures: [
-      { id: '05067af2-5326-4c65-a7c3-ab6292ad6e55', value: '16,000', unit: 'people reached, as Vote Huntsville reported', label: 'Reported in the organization’s own Facebook and Instagram posts', basis: 'approximate', qualifier: 'The organization’s own public figure; its counting method is unrecorded. Most were reached before the grant.', evidenceIds: [caseEvidence.civic.id] },
+      { id: '05067af2-5326-4c65-a7c3-ab6292ad6e55', value: '16,000', unit: 'people reached, as Vote Huntsville reported', label: 'Reported in the organization’s own Facebook and Instagram posts', basis: 'approximate', qualifier: 'The organization’s own estimate, based on population and flyer distribution; not a count of unique verified contacts. Most were reached before the grant.', evidenceIds: [caseEvidence.civic.id] },
     ],
     limitations: 'No effect on turnout or policy is claimed. The grant’s award is not credited to one person.',
     artifacts: civicArtifacts,
@@ -331,7 +331,7 @@ const civic: Entry = {
       implications: [
         { kind: 'resource', text: 'One answer source maintained once and reused across channels, by volunteers.' },
         { kind: 'observed_change', text: 'Vote Huntsville was offered the chance to co-sign a $20,000 grant, which was publicly awarded to United Women of Color.' },
-        { kind: 'unproven', text: 'The 16,000 is the organization’s own report. No turnout or policy effect is claimed.' },
+        { kind: 'unproven', text: 'The 16,000 is the organization’s own estimate, not a count of verified contacts. No turnout or policy effect is claimed.' },
       ],
     },
     method: {

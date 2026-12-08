@@ -6,7 +6,8 @@ const page = (slug: string) => readFile(`dist/investigations/${slug}/index.html`
 const text = (html: string) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ')
 
 test('the three new cases are published with working artifacts and no deep-dive link', async () => {
-  for (const [slug, count] of [['operational-friction', 4], ['knowledge-binder', 2], ['knowledge-publishing', 6]] as const) {
+  // Operational friction has three: the typing model is withheld with the counter figure it was built on (PC-2026-12-08).
+  for (const [slug, count] of [['operational-friction', 3], ['knowledge-binder', 2], ['knowledge-publishing', 6]] as const) {
     const html = await page(slug)
     expect(html).toContain('id="artifacts"')
     expect(html.match(/class="case-artifact"/g)).toHaveLength(count)
@@ -29,17 +30,24 @@ test('artifact tables are real tables with header scopes; steps name who acted i
 })
 
 test('nothing the evidence registry withholds is published', async () => {
-  const all = text((await Promise.all(['operational-friction', 'knowledge-binder', 'knowledge-publishing', 'civic-service', 'claims-operations', 'accessibility-ai'].map(page))).join(' '))
+  const all = text((await Promise.all(['operational-friction', 'knowledge-binder', 'knowledge-publishing', 'civic-service', 'claims-operations', 'accessibility-ai', 'brand-research'].map(page))).join(' '))
   // Unverified or superseded figures.
   for (const withheld of ['88%', '20.64', '40%', 'turnout increased', '20,000 residents', '8% of']) expect(all).not.toContain(withheld)
   // Generalized by exact assignment figures and internal names.
   for (const exact of ['240', '10,000', '73 partner', '3%', '100+', 'SEED', 'Quip', 'Apple']) expect(all).not.toContain(exact)
-  // The typing model is the corrected one (characters ÷ 5).
-  expect(all).toContain('4.13')
-  expect(all).toContain('445,786')
-  // the time-saved estimate as days a year; reach as the organization reported it.
-  expect(all).toContain('working days a year')
+  // Directive PC-2026-12-08: the shortcut counter's unit is unconfirmed, so its figure, the typing model built on it
+  // and any time-saved estimate are withheld; so is the Claims guide's view count (window and definitions unconfirmed).
+  for (const withheld of ['445,786', '445786', '4.13', '33.0', 'working days a year', 'eight minutes', 'characters not typed', '835', '113 people']) expect(all).not.toContain(withheld)
+  expect(all).toContain('withheld until the counter’s unit is checked')
+  // Reach is the organization's own estimate, not a count of contacts.
   expect(all).toContain('as Vote Huntsville reported')
+  expect(all).toContain('not a count of unique verified contacts')
+  // Attribution precision: one of three designs, not three of mine; the national cover letter is a process team's.
+  expect(all).not.toContain('three designs I proposed')
+  expect(all).toContain('I proposed this one and co-built it')
+  expect(all).toContain('A process team built the later national version')
+  // No unsupported rule-based tag system.
+  expect(all).not.toMatch(/rule-based|rules for what is tagged/)
 })
 
 test('the career thread links the new cases as proof', async () => {
