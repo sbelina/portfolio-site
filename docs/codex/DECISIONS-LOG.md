@@ -4,6 +4,10 @@ Superseded owner decisions, moved out of `AGENTS.md` on 29 November 2026 so that
 still apply. The wording is kept as recorded, put in the past tense where needed. Nothing here governs current work; where an entry and
 `AGENTS.md` differ, `AGENTS.md` wins.
 
+## First-visit introduction
+
+- **9 November to 8 December** (superseded on 8 December by the owner: “Move the intro into the observatory” and “The intro is a piece of the observatory- not an opener”): the authored introduction covered the homepage on a first visit, remembered the visit in browser storage, was bypassed by fragments, Back/Forward, reduced motion and denied storage, and could be replayed from the homepage footer. It now lives on the Observatory as a piece a visitor starts by choice ([states](../INTRO-STATES.md)). This also settles D3 of the 8 December recruitment directive: the hero is perceivable without completing anything.
+
 ## Homepage headline
 
 - **23 November** (superseded on 7 December by the [applied research amendment](DEC-07-APPLIED-RESEARCH-AMENDMENT.md)): the H1 was **“I help organizations avoid costly solutions to *misunderstood* problems.”** Owner pattern, 30 November: **avoid** in bold, *costly solutions* in orange (the turn), *misunderstood problems* in italics. The sentence is kept as the organizational-benefit statement in the engagement narrative.

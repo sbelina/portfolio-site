@@ -22,7 +22,6 @@ test('the evidence path prefers approved Claims, then any approved investigation
 
 test('the H1 follows the owner’s pattern: the action bold, the cost orange, the problem in a real italic', async ({ page }) => {
   await page.goto(`${origin}/`)
-  await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
   const h1 = page.locator('#index-title')
   const style = (selector: string) => h1.locator(selector).evaluate(element => { const css = getComputedStyle(element); return { weight: Number(css.fontWeight), style: css.fontStyle, color: css.color } })
   const ink = await h1.evaluate(element => getComputedStyle(element).color)

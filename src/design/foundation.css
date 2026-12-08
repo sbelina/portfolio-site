@@ -8,6 +8,7 @@
 @import './field.css';
 @import '../components/public-navigation.css';
 @import '../components/experiment-note.css';
+@import '../components/intro.css';
 
 html[data-edition="current"] { scroll-behavior: auto; scroll-padding-top: calc(var(--site-header-height, 0px) + 1rem); }
 html[data-edition="current"] body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
@@ -50,8 +51,8 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-layer > summary { min-height: 44px; padding-block: .5rem; cursor: pointer; font-weight: 550; }
 .pc-layer > :not(summary) { margin-top: 1rem; }
 .pc-layer ul { padding-left: 1.2rem; }
-.pc-replay { max-width: 100%; overflow-wrap: anywhere; color: inherit; font: inherit; background: transparent; border: 1px solid var(--line); min-height: 44px; padding: .5rem .75rem; cursor: pointer; }
-/* Current intro keeps its observatory contrast and remains readable when enlarged. */
+.pc-piece-start { max-width: 100%; overflow-wrap: anywhere; color: inherit; font: inherit; background: transparent; border: 1px solid var(--line); min-height: 44px; padding: .5rem .75rem; cursor: pointer; }
+/* The intro piece keeps its observatory contrast and remains readable when enlarged. */
 /* The intro covers the page instead of pushing it down, so the page never shifts when it appears (layout shift is a search ranking signal). */
 .pc-site.pc-intro { min-height: 0; position: fixed; inset: 0; z-index: 70; overflow-y: auto; overscroll-behavior: contain; }
 .pc-intro .intro-shell, .pc-intro .intro-stage { background: var(--paper); color: var(--ink); }

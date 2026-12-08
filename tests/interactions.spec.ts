@@ -13,7 +13,7 @@ test('every class in the current-edition stylesheets is used somewhere (no dead 
   // Classes assembled at runtime, e.g. `effect-${effect}` or `pc-document--${kind}`.
   const dynamicPrefixes = [...sources.matchAll(/([a-z][\w-]*-)\$\{/g)].map(match => match[1])
   const unused = new Set<string>()
-  for (const file of ['src/design/foundation.css', 'src/design/system.css', 'src/design/motion.css', 'src/design/field.css', 'src/design/tokens.css', 'src/reading/reading.css']) {
+  for (const file of ['src/design/foundation.css', 'src/design/system.css', 'src/design/motion.css', 'src/design/field.css', 'src/design/tokens.css', 'src/reading/reading.css', 'src/components/intro.css']) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     for (const [, name] of css.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
       const literal = new RegExp(`(^|[^\\w-])${name.replace(/-/g, '\\-')}($|[^\\w-])`).test(sources)
@@ -155,8 +155,6 @@ test('conceptual drawings use the deck palette: ink, orange, sage, not the statu
     const value = getComputedStyle(probe).color; probe.remove(); return value
   }, name)
   await page.goto(`${origin}/`)
-  // The first-visit intro covers the page (which is inert beneath it) until it is skipped.
-  await page.getByRole('button', { name: 'Skip introduction', exact: true }).click()
   const [art, sage, unresolved, holds] = await Promise.all(['--signal-art', '--sage', '--unresolved', '--holds'].map(name => token(name)))
   // The field and the moving practice figure draw only in the deck's palette on their night surface.
   await page.locator('.pc-field-points button').first().click()
