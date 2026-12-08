@@ -58,7 +58,6 @@ export const claimsCandidate: Entry = {
     notOwned: 'I didn’t own the decision: management chose to change the review timing. The salvage partner decides whether paperwork is sufficient, adjusters release payment, trainers deliver the training, and a process team built the later national letter.',
     measurement: 'Nothing here was measured in a controlled way. The guide’s views are counted by the document platform; the years in use are my estimate. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
     figures: [
-      { id: 'bdf2bbe1-ba80-477f-9b3e-82542a2c03b9', value: '835', unit: 'views by 113 people since it was posted', label: 'Paperwork guide views, counted by the document platform; it is still being opened', basis: 'platform_reported', qualifier: 'Lifetime views and distinct viewers, as the platform reports them. Views measure access; use and effect were not measured.', headline: true, evidenceIds: [] },
       { id: 'fc27c92c-bd02-4066-b346-5bd85ccc12cc', value: '2+', unit: 'years in use across four offices', label: 'Guides and training in continued use (owner-reported)', basis: 'owner_estimate', qualifier: 'Measures continued use. Effectiveness was not measured.', headline: true, evidenceIds: [] },
     ],
     blueprint: {
@@ -109,7 +108,7 @@ export const claimsCandidate: Entry = {
           stages: [
             { label: 'Total loss', cells: [
               { lane: 'customer', text: 'Learns the vehicle is a total loss.' },
-              { lane: 'frontstage', mark: 'change', text: 'A redesigned cover letter asks the customer to make fewer decisions. (My early versions; a later national version is a process team’s work.)' },
+              { lane: 'frontstage', mark: 'change', text: 'A redesigned cover letter asks the customer to make fewer decisions. (I wrote versions 1–3. A process team built the later national version, modelled on them.)' },
             ] },
             { label: 'Photo reviewed', note: 'Verification moved upstream', cells: [
               { lane: 'customer', text: 'Completes the paperwork and sends a photo of it.' },
