@@ -32,7 +32,7 @@
   .pc-intro .intro-tone--unresolved .intro-source { color: var(--unresolved); }
   .pc-intro .intro-tone--pressure .intro-source { color: var(--ink); }
   .pc-intro .intro-tone--holds .intro-source { color: var(--holds); }
-  .pc-intro .question-mark { position: relative; display: inline-grid; place-items: center; width: 1.22em; height: 1.22em; margin-left: .08em; padding: 0; color: inherit; background: transparent; border: 0; border-radius: 999px; }
+  .pc-intro .question-mark { position: relative; display: inline-grid; place-items: center; width: 1.22em; height: 1.22em; margin-left: .08em; padding: 0; color: inherit; background: transparent; border: 0; border-radius: 50%; }
   .pc-intro .question-mark::before { content: ''; position: absolute; inset: -.13em; border: 1px solid color-mix(in srgb, var(--unresolved) 58%, transparent); border-radius: inherit; }
   .pc-intro .depth-field { position: absolute; inset: 2%; z-index: 0; }
   .pc-intro .dive-passage { position: absolute; z-index: 2; left: 50%; top: 50%; width: clamp(90px, 12vw, 180px); height: 8px; border-block: 1px solid var(--holds); opacity: calc(1 - var(--dive-progress)); transform: translate(-50%, -50%) scale(calc(1 + var(--dive-progress) * 34)); pointer-events: none; }
