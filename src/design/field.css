@@ -173,14 +173,14 @@
   .pc-fold > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   .pc-fold-glyph { width: 4rem; height: auto; fill: none; }
   .pc-fold-text { display: grid; gap: var(--space-1); }
-  .pc-fold-text h2 { margin: 0; font-size: var(--step-2); line-height: 1.15; }
+  .pc-fold-text :is(h2, h3) { margin: 0; font-size: var(--step-2); line-height: 1.15; }
   .pc-fold-teaser { color: var(--muted); max-width: 60ch; }
   .pc-fold-icon { position: relative; width: 1.5rem; height: 1.5rem; }
   .pc-fold-icon::before, .pc-fold-icon::after { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; margin-top: -1px; background: var(--ink); }
   .pc-fold-icon::after { transform: rotate(90deg); }
   .pc-fold[open] .pc-fold-icon::after { transform: rotate(0deg); }
   .pc-fold-body { padding: 0 var(--space-5) var(--space-5); border-top: 1px solid var(--soft-line); }
-  .pc-fold .pc-explore { padding-top: var(--space-4); }
+  .pc-fold :is(.pc-explore, .pc-pattern-lead) { padding-top: var(--space-4); }
   @media (max-width: 540px) { .pc-fold > summary { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-4); } .pc-fold-glyph { display: none; } .pc-fold-body { padding-inline: var(--space-4); } }
   /* ── Before and after, near the top of a case ───────────────────────────── */
   .pc-ba { margin-block: var(--space-6); }
@@ -260,10 +260,22 @@
   .pc-count-close { position: absolute; top: var(--space-1); right: var(--space-1); width: 44px; height: 44px; display: grid; place-items: center; border: 0 !important; background: transparent; color: inherit; font-size: 1.1rem; cursor: pointer; padding: 0 !important; min-height: 0 !important; }
   .pc-count-notice .pc-count-title { padding-right: 2.5rem; }
   .pc-count-notice button:disabled { opacity: .45; cursor: not-allowed; }
+  /* ── The cosmos (src/design/Cosmos.tsx): rings of points and links stacked on one centre. Motion in motion.css. ── */
+  .pc-cosmos { position: absolute; z-index: -1; pointer-events: none; aspect-ratio: 1; translate: -50% -50%; }
+  .pc-cosmos-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+  .pc-cosmos-orbit { stroke: var(--soft-line); stroke-width: 1.5; stroke-dasharray: 2 9; }
+  .pc-cosmos-link { stroke: var(--line); stroke-opacity: .42; stroke-width: 1; }
+  .pc-cosmos-star { fill: var(--line); }
+  .pc-cosmos-star--bright { fill: var(--ink); }
+  .pc-cosmos-star--measure { fill: var(--holds); }
+  .pc-cosmos-orbit--turn { stroke: var(--signal-art); stroke-width: 2.5; stroke-dasharray: 5 7; }
+  .pc-cosmos-turn { fill: var(--signal-art); }
+  /* Behind the introduction: centred on the question's point (196 of the scene's 420 units), wide enough to fill the stage. */
+  .intro-cosmos { left: 50%; top: 46.7%; width: max(150%, 64rem); }
+  .depth-field--scene { isolation: isolate; }
+
   /* ── The introduction's scene (current edition) ──────────────────────────── */
   .intro-scene { display: block; width: 100%; height: auto; overflow: visible; fill: none; }
-  .intro-scene-dust { fill: var(--line); }
-  .intro-scene-mesh line { stroke: var(--soft-line); stroke-width: .75; }
   .intro-scene-halo { stroke: var(--soft-line); }
   .intro-scene-focus { stroke: var(--signal-art); stroke-width: 1.5; stroke-dasharray: 3 4; }
   .intro-scene-body { fill: var(--ink); }
@@ -309,9 +321,6 @@
   /* Selected investigations (directive §5): the professional descriptor is the heading; the distinctive title follows it. */
   .pc-selected-title { font-family: var(--font-second); font-weight: 600; font-size: var(--step-1); line-height: 1.3; margin: 0; overflow-wrap: anywhere; }
   .pc-selected-status { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
-  /* The evidence marker: how the status is known, in words, quieter than the status itself. */
-  .case-evidence { font-size: var(--step--1); color: var(--muted); }
-  .case-evidence-term { font-weight: 650; }
   /* Career continuity on the homepage: years in a fixed column, then the era in one sentence. */
   .pc-career-brief-list { list-style: none; padding: 0; margin: 0 0 var(--space-4); display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 75ch; }
   .pc-career-brief-list li { display: grid; gap: var(--space-1) var(--space-5); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
@@ -353,6 +362,15 @@
   @media (min-width: 760px) { :is(.pc-area-list, .pc-path-list) li { grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-5); align-items: baseline; } }
   :is(.pc-area-list, .pc-path-list) a { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; min-height: 44px; }
   .pc-area-count { font-size: var(--step--1); color: var(--muted); font-weight: 400; }
+  /* What each practice area delivers (owner, 9 December: capabilities and deliverables), from the engagement record. */
+  .pc-area-delivers { display: block; color: var(--muted); }
+  /* On the homepage the five areas sit in a grid: the capability, then what it delivers. */
+  .pc-area-list.pc-area-grid { max-width: none; border-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 var(--space-6); }
+  .pc-area-list.pc-area-grid li { grid-template-columns: minmax(0, 1fr); align-content: start; border-top: 1px solid var(--line); border-bottom: 0; }
+  .pc-area-delivers em { font-style: normal; font-weight: 650; color: var(--ink); }
+  /* The two paths sit inside Selected investigations, after the four cases. */
+  .pc-paths { margin-block: var(--space-7) var(--space-5); }
+  .pc-paths h3 { margin: 0; font-size: var(--step-1); }
   .pc-pathways { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-3); max-width: 60ch; }
   .pc-pathways li { display: grid; gap: var(--space-1); }
   .pc-pathways a { display: inline-flex; min-height: 44px; align-items: center; }

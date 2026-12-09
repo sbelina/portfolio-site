@@ -168,6 +168,8 @@ test('nested layers retain the visible account, native focus and reading positio
     await expect(page.locator('.pc-field-text')).toHaveAttribute('open', '')
     await expect(page.locator('.pc-field-text li')).toHaveCount(9)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    // The field is folded under the practice and independent inquiry (owner, 9 December); it opens without JavaScript.
+    await page.locator('#pattern-fold > summary').tap()
     await expect(page.getByText('FIG · Case studies · each point is two related things taken for one; its far end shows what became of the work', { exact: true })).toBeVisible()
     // The Observatory's piece reads as text without JavaScript, and offers no control that can't work.
     await page.goto(origin + '/lab/')

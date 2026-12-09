@@ -1,6 +1,7 @@
 import React from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { IntroScene } from './IntroScene'
+import { Cosmos } from '../design/Cosmos'
 
 /** Legacy wording: the automatic-dive edition kept for fixtures. */
 const LEGACY_STEPS = [
@@ -383,7 +384,7 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
             </div>
           </div>
 
-          {explicitDive ? <div className="depth-field depth-field--scene" aria-hidden="true"><IntroScene stage={phase === 'question' ? 0 : phase === 'steps' ? (step as 1 | 2) : 3}/></div> : <div className="depth-field" aria-hidden="true">
+          {explicitDive ? <div className="depth-field depth-field--scene" aria-hidden="true"><Cosmos className="intro-cosmos"/><IntroScene stage={phase === 'question' ? 0 : phase === 'steps' ? (step as 1 | 2) : 3}/></div> : <div className="depth-field" aria-hidden="true">
             <span className="depth-ring depth-ring--one" />
             <span className="depth-ring depth-ring--two" />
             <span className="depth-ring depth-ring--three" />

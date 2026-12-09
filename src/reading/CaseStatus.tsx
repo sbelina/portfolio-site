@@ -46,14 +46,3 @@ export function OutcomeKey({ kinds }: { kinds: readonly OutcomeKind[] }) {
   if (!shown.length) return null
   return <ul className="outcome-key" aria-label="What became of the work">{shown.map(kind => <li key={kind} data-status={kind}><Mark kind={kind}/>{statusKindLabels[kind]}</li>)}</ul>
 }
-
-export type StatusEvidence = NonNullable<CaseStatusValue['evidence']>
-/** How a status is known, in plain words (directive PC-2026-12-08 §4): noticed and interpretable where the card is read. */
-export const statusEvidenceLabels: Record<StatusEvidence, string> = {
-  documented: 'documented', practitioner_reported: 'my account', projected: 'projected, not yet observed',
-}
-
-/** The compact evidence marker beside a status tag: words, never colour alone. */
-export function EvidenceMarker({ evidence }: { evidence: StatusEvidence }) {
-  return <span className="case-evidence" data-evidence={evidence}><span className="case-evidence-term">Evidence:</span> {statusEvidenceLabels[evidence]}</span>
-}

@@ -77,7 +77,7 @@ test('Vote Huntsville is revised as civic infrastructure, with its dates, and no
   await expect(heading.locator('em.pc-accent')).toHaveText('access')
   await expect(page.locator('.reading-descriptor')).toHaveText('Civic infrastructure and human-centered institutional design')
   await expect(page.locator('.reading-kicker').first()).toHaveText('Case study · Civic engagement')
-  await expect(page.locator('.reading-case-status .case-evidence')).toHaveText('Evidence: documented')
+  await expect(page.locator('.reading-case-status')).not.toContainText('Evidence:')
 })
 
 test('each flagship case states its descriptor and how its status is known; the descriptor never replaces the title', async () => {
@@ -91,11 +91,11 @@ test('each flagship case states its descriptor and how its status is known; the 
   }
 })
 
-test('every case status says how it is known, on every Work card (directive §11)', async ({ page }) => {
+test('every case status records how it is known; no card prints an evidence marker (owner, 9 December)', async ({ page }) => {
   const cases = (await entries()).filter(entry => entry.investigation)
   for (const entry of cases) expect(entry.investigation!.status?.evidence, entry.slug).toMatch(/^(documented|practitioner_reported|projected)$/)
   await page.goto(`${origin}/investigations/`)
   const cards = page.locator('.reading-cards > li')
   await expect(cards).toHaveCount(cases.length)
-  for (const card of await cards.all()) await expect(card.locator('.reading-card-status .case-evidence')).toHaveText(/^Evidence: (documented|my account|projected, not yet observed)$/)
+  for (const card of await cards.all()) await expect(card).not.toContainText('Evidence:')
 })

@@ -108,6 +108,8 @@ test('Related. Not equivalent. is a field to explore: predict, then split, with 
     const errors: string[] = []
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(`${origin}/`)
+    // The field sits in the homepage's Related. Not equivalent. fold (owner feedback, 9 December).
+    await page.locator('#pattern-fold > summary').click()
     const field = page.locator('.pc-field')
     await expect(field.locator('.pc-field-star[data-split]')).toHaveCount(0)
     const point = field.getByRole('button', { name: /Insurance operations: Delivered and Verified/ })

@@ -247,8 +247,8 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-pattern-title",
-      "destination": "/#pc-pattern-title",
+      "id": "pc-folds-title",
+      "destination": "/#pc-folds-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -265,6 +265,18 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "pattern-fold",
+      "destination": "/#pattern-fold",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-pattern-title",
+      "destination": "/#pc-pattern-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "explore-fold",
       "destination": "/#explore-fold",
       "source": "new reading gateway/bootstrap",
@@ -273,12 +285,6 @@
     {
       "id": "pc-explore-title",
       "destination": "/#pc-explore-title",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "pc-interlude-title",
-      "destination": "/#pc-interlude-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },

@@ -29,6 +29,15 @@
 - **Practice:** the three moves as six connected stages (contextual inquiry and framing; mixed-method research; opportunity synthesis and design; feasibility and viability; implementation and adoption; evaluation and learning), each linked to a case that shows it. It replaces the three-row outputs list.
 - **Work page description:** the eight retired capabilities replaced by the two paths.
 
+## Owner feedback, 9 December (on the preview)
+
+The owner reviewed the preview and asked for four changes: “the intro got way toned back”, then “it was more swirling”; “the swirling cosmos would be great as a hero background”; “‘Evidence: my account’ appears to be on every case — remove it, it does nothing”; and “the homepage still feels way too long”, with a recommended order and six questions a portfolio answers.
+
+- **Why the intro felt toned back.** Its sequence and code were unchanged since 28 November, and production matched the preview. Two things around it had changed. On 8 December it moved off the homepage, so its Dive no longer lands on the dark field that used to open the homepage. On 24 November the current edition had switched off the earlier rippling and echo effects.
+- **The cosmos** (`src/design/Cosmos.tsx`): a deterministic field of points and faint links on three spiral arms, cut into four rings. Each ring turns at its own speed, the inner fastest (48 s to 168 s a turn), so the field swirls; on the homepage an ember point and its dashed orbit turn at the centre (16 s). It sits behind every step of the intro on the Observatory (replacing the scene's static dust) and behind the homepage hero, now a full-width observatory band. Decorative and `aria-hidden`; the resting state is the complete drawing; it turns only under `@supports (rotate: 1turn)` and `prefers-reduced-motion: no-preference`. Only whole layers rotate, so the browser composites the motion without redrawing. On desktop it fades out before the words; on phones it takes a short strip above them.
+- **Evidence marker removed** from case pages, Work cards and the homepage cards. How each status is known stays in the case record (`status.evidence`), every case keeps its sourcing note, and no published status is projected, so nothing projected now reads as observed.
+- **Homepage, in the owner's order:** (1) identity, value and contact over the cosmos; (2) selected investigations, the largest section, with the two paths after the four cases; (3) *Capabilities and deliverables*: each practice area with what it delivers, from the engagement record; (4) professional experience; (5) *Practice and independent inquiry*: Test. Show. Enable., Related. Not equivalent. and Writing and experiments as three folds; (6) next steps. Locked copy is unchanged. Measured at the build: 9,037 → 6,864 px at 375 wide, 6,381 → 4,667 px at 1440.
+
 ## Evidence corrections
 
 - **Trust case:** Sami *helped design* the survey and designed its measurement split; the interview sequence and the co-built perception mapping stay Sami's contributions. The decision, method and response sections now agree.
@@ -67,6 +76,10 @@ Local preview, never deployed: `PC_CANDIDATE_MODULE=private/drafts/cases/staged-
 | Work: the two paths above the collection | The retired capabilities in the Work description |
 | Practice: three more rows (six stages) | The three-row outputs list it replaces |
 | About: assignments under each employment | Three separate consumer-technology rows merged into one; the estimate in the career line; the unconfirmed title |
+| Homepage hero: the cosmos behind the words (owner, 9 December) | The intro scene's static dust and links, which the cosmos replaces |
+| Homepage: a *Delivers* line for each practice area | Each area's description on the homepage (it stays on Work); the separate paths section, now three lines inside Selected investigations |
+| Homepage: one fold for Related. Not equivalent. | The open field section; the compact “How I got here” quote band (its full version stays in Field Notes) |
+| — | The “Evidence: …” marker on case pages, Work cards and homepage cards; case thumbnails on the homepage at phone width (they stay on Work and case pages) |
 
 ## Open owner decisions
 

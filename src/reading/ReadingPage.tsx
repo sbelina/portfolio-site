@@ -1,7 +1,7 @@
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
-import { CaseStatus, EvidenceMarker } from './CaseStatus'
+import { CaseStatus } from './CaseStatus'
 import { professionalFunctions, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
@@ -189,7 +189,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections">Explained connections</a></li> : null}
         </ol>
       </nav> : null}
-      {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/>{entry.investigation.status.evidence ? <> <EvidenceMarker evidence={entry.investigation.status.evidence}/></> : null}</p> : null}
+      {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
       {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
@@ -258,7 +258,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
     {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h2>
-    {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/>{entry.status.evidence ? <> <EvidenceMarker evidence={entry.status.evidence}/></> : null}</p> : null}
+    {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/></p> : null}
     {brief ? <dl className="reading-card-brief">
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>

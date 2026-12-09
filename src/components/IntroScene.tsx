@@ -11,23 +11,13 @@ import { caseStructures } from '../design/CaseStructure'
  *                      each split and joined the same way and tagged with its structure, while signals
  *                      travel out along the spokes
  *
+ * The swirling field of points behind it is the shared cosmos (src/design/Cosmos.tsx), placed by IntroExperience.
+ *
  * Decorative (aria-hidden): the live status line and the step button say the same in words. Movement only;
  * text never fades. Positions are composition, not data; spokes show one way of looking applied to each case,
  * never a relationship between cases.
  */
 const W = 800, H = 420, CX = 400, CY = 196
-
-/** Deterministic dust, so server and client draw the same field. */
-const dust = Array.from({ length: 110 }, (_, index) => {
-  const a = Math.sin(index * 33.17) * 15731.743, b = Math.sin(index * 71.9) * 7853.11
-  return { x: Math.round((a - Math.floor(a)) * W), y: Math.round(26 + (b - Math.floor(b)) * 330), r: index % 9 === 0 ? 1.5 : .75 }
-})
-/** Faint links between near neighbours: the network the question sits in. */
-const mesh = dust.flatMap((p, i) => {
-  let best = -1, distance = Infinity
-  dust.forEach((q, j) => { if (j !== i) { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < distance) { distance = d; best = j } } })
-  return best > i || (best >= 0 && distance < 64 && i % 3 === 0) ? [[p, dust[best]] as const] : []
-}).filter(([p, q]) => Math.hypot(p.x - q.x, p.y - q.y) < 80 && Math.hypot(p.x - CX, p.y - CY) > 70)
 
 /** Every published case study, placed on an ellipse around the question. */
 const cases = Object.values(caseStructures).map((structure, i, all) => {
@@ -57,9 +47,6 @@ function Tag({ x, y, text, width, anchor, className = '' }: { x: number; y: numb
 
 export function IntroScene({ stage }: { stage: 0 | 1 | 2 | 3 }) {
   return <svg className="intro-scene" data-stage={stage} viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
-    <g className="intro-scene-mesh">{mesh.map(([p, q], i) => <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y}/>)}</g>
-    {dust.map((star, i) => <circle key={i} cx={star.x} cy={star.y} r={star.r} className="intro-scene-dust"/>)}
-
     {/* Progress: three steps, then dive. */}
     <g className="intro-scene-tiles" transform={`translate(${CX - 58} 0)`}>
       {tiles.map((tile, i) => <g key={tile} transform={`translate(${i * 30} 4)`} className={i < stage ? 'is-done' : i === stage ? 'is-current' : ''}>

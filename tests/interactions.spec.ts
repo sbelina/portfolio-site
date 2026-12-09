@@ -36,8 +36,9 @@ test('new code sits in cascade layers, so it cannot override existing components
 
 test('derived tokens resolve on paper and observatory surfaces', async ({ page }) => {
   await page.goto(`${origin}/`)
-  const paper = await page.locator('.pc-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
-  const dark = await page.locator('.pc-interlude').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
+  // The homepage hero is an observatory band (owner, 9 December); the sections under it are paper.
+  const paper = await page.locator('.pc-selected').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
+  const dark = await page.locator('.pc-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
   expect(paper).toContain('color-mix')
   expect(dark).toContain('color-mix')
   // The same token resolves differently on the dark surface, because it derives from that surface's own colors.
@@ -92,6 +93,7 @@ test('reduced motion: no running animations, no progress bar, a paused travellin
     expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0)
     // The homepage field and practice figure hold still too, and offer no walk-through.
     await page.goto(`${origin}/`)
+    await page.locator('#pattern-fold > summary').click()
     await page.locator('.pc-field-points button').first().click()
     await page.getByRole('button', { name: 'Not the same' }).click()
     expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0)
@@ -141,8 +143,10 @@ test('the pattern field sits after the cases, with every case distinction as tex
     const page = await context.newPage()
     await page.goto(`${origin}/`)
     await expect(page.locator('.pc-hero .pc-field')).toHaveCount(0)
-    const headings = await page.locator('main h2').allInnerTexts()
+    const headings = await page.locator('main :is(h2, h3)').allInnerTexts()
     expect(headings.indexOf('Related. Not equivalent.')).toBeGreaterThan(headings.indexOf('Selected investigations'))
+    // Folded under the practice and independent inquiry (owner, 9 December); native details open without JavaScript.
+    await page.locator('#pattern-fold > summary').click()
     const pairs = page.getByRole('list', { name: "Each case study's distinction" }).getByRole('link')
     await expect(pairs).toHaveCount(9)
     await expect(pairs.first()).toHaveAccessibleName('Delivered is not Verified')
@@ -157,6 +161,8 @@ test('conceptual drawings use the deck palette: ink, orange, sage, not the statu
     const value = getComputedStyle(probe).color; probe.remove(); return value
   }, name)
   await page.goto(`${origin}/`)
+  await page.locator('#pattern-fold > summary').click()
+  await page.locator('#practice-fold > summary').click()
   const [art, sage, unresolved, holds] = await Promise.all(['--signal-art', '--sage', '--unresolved', '--holds'].map(name => token(name)))
   // The field and the moving practice figure draw only in the deck's palette on their night surface.
   await page.locator('.pc-field-points button').first().click()
