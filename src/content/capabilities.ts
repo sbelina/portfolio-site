@@ -67,6 +67,24 @@ export const demonstratedAreas = (slugs: readonly string[]) => practiceAreas
 export const workHref = (id?: string) => id ? `/investigations/?area=${id}` : '/investigations/'
 
 /**
+ * Two curated paths through the work (evidence directive, 9 December; D02): reading orders over the canonical
+ * cases, each answering a question a reader brings, not a second classification. They link the existing case
+ * routes and duplicate no case body. A path lists only published cases, so its count follows the approved
+ * release: a staged case joins a path only once the owner approves it. The ids are stable anchors on Work.
+ */
+export const workPaths = [
+  { id: 'research-design-strategy', label: 'Research & design strategy', question: 'Framing an unclear question, designing the research, and turning findings and opportunities into options people can decide on.', slugs: ['brand-research', 'enterprise-ai', 'accessibility-ai', 'telematics', 'civic-service'] },
+  { id: 'process-transformation', label: 'Business process & transformation', question: 'Tracing a recurring problem to its cause, then putting a change in place that people keep using.', slugs: ['claims-operations', 'operational-friction', 'knowledge-binder', 'knowledge-publishing'] },
+] as const
+
+/** The paths with only the given published slugs, in path order; a path with no published case is left out. */
+export const publishedPaths = (slugs: readonly string[]) => workPaths
+  .map(path => ({ ...path, slugs: path.slugs.filter(slug => slugs.includes(slug)) }))
+  .filter(path => path.slugs.length > 0)
+/** A path's anchor on the Work collection: a plain link that works without JavaScript. */
+export const pathHref = (id: string) => `/investigations/#${id}`
+
+/**
  * Methods inventory (Practice): each method links only to cases whose public text shows it, and each case links
  * back to its methods by the stable id (the anchor on Practice is `method-<id>`). Families follow the directive;
  * no method claims a formal credential.

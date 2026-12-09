@@ -7,7 +7,7 @@ import { publicPath } from './public-path'
 import { caseLabel, caseLabels, caseNames, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
-import { demonstratedAreas, workHref } from './content/capabilities'
+import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
 import { CaseStatus, EvidenceMarker } from './reading/CaseStatus'
 import { LensInterlude } from './design/LensInterlude'
@@ -29,6 +29,7 @@ const explore = [
 export default function BuildIndex({ investigations = [] }: { investigations?: readonly InvestigationSummary[] }) {
   const selected = selectedInvestigations(investigations)
   const areaGroups = demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
   // Test. Show. Enable. is always shown on the Claims case, by name, never by the order of the selected work.
   const claims = investigations.find(entry => entry.slug === 'claims-operations' && entry.brief && entry.visual)
@@ -56,8 +57,8 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           <h1 id="index-title">{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</h1>
           <p className="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
           <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
-          {/* One action group: the Work collection first, then the résumé by request (D5) and contact. */}
-          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
+          {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé by request (D5) and contact. */}
+          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
         </div>
       </section>
       {/* Spacing follows meaning: the professional work, the work by practice area and the career are one band. */}
@@ -75,6 +76,11 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         </li>)}</ul>
         <a className="pc-text-link" href={publicPath('/investigations/')}>See all {investigations.length} case studies</a>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
+      {/* Two curated paths, then the practice areas (evidence directive, 9 December; D02): plain links to anchors on Work. */}
+      {paths.length ? <section className="pc-section pc-paths" aria-labelledby="pc-paths-title">
+        <div className="pc-section-heading"><h2 id="pc-paths-title">Two <em className="pc-accent">paths</em> through the work.</h2></div>
+        <ul className="pc-path-list">{paths.map(path => <li key={path.id}><a href={publicPath(pathHref(path.id))}><strong>{path.label}</strong> <span className="pc-area-count">{path.slugs.length} case studies</span></a><span>{path.question}</span></li>)}</ul>
+      </section> : null}
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
         <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
         <div className="pc-section-heading"><h2 id="pc-areas-title">Find the work by practice <em className="pc-accent">area</em>.</h2></div>

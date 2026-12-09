@@ -52,6 +52,8 @@ test('one collection and one area list: no second capability list on Work, About
   for (const slug of published) expect(work.match(new RegExp(`href="/investigations/${slug}/"`, 'g'))?.length, slug).toBeGreaterThanOrEqual(1)
   const home = await html('/')
   expect(home.match(/class="pc-area-list"/g)).toHaveLength(1)
+  // The two curated paths (9 December) are reading orders, not a second classification: their own list.
+  expect(home.match(/class="pc-path-list"/g)).toHaveLength(1)
   expect(home).not.toContain('?capability=')
   const about = await html('/about/')
   expect(about).not.toContain('Five overlapping capabilities')

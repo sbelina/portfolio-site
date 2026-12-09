@@ -332,11 +332,23 @@
   @media (min-width: 640px) { .reading-scope > div { grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; } }
   .reading-scope dt { font-weight: 650; }
   .reading-scope dd { margin: 0; }
+  /* A move with more than one stage (Practice): every description stays in the second column. */
+  .pc-inquiry-list dd { grid-column: 2; }
+  .reading-paths { margin: var(--space-5) 0 var(--space-4); }
+  .reading-paths h2 { margin: 0 0 var(--space-3); font-size: var(--step-1); }
+  .reading-paths-list { display: grid; gap: var(--space-4); }
+  @media (min-width: 760px) { .reading-paths-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } }
+  .reading-path { border-top: 1px solid var(--line); padding-top: var(--space-3); scroll-margin-top: var(--space-5); }
+  .reading-path h3 { margin: 0; font-size: var(--step-0); }
+  .reading-path p { margin: var(--space-1) 0 var(--space-2); font-size: var(--step--1); color: var(--muted); }
+  .reading-path ol { margin: 0; padding-left: 1.4rem; display: grid; gap: var(--space-1); }
+  .reading-path a { display: inline-block; min-height: 44px; padding-block: var(--space-1); }
+  .reading-path-work { font-size: var(--step--1); color: var(--muted); }
   .reading-descriptor { margin: var(--space-3) 0 0; font-weight: 650; font-size: var(--step-0); max-width: 60ch; }
-  .pc-area-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 75ch; }
-  .pc-area-list li { display: grid; gap: var(--space-1); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
-  @media (min-width: 760px) { .pc-area-list li { grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-5); align-items: baseline; } }
-  .pc-area-list a { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; min-height: 44px; }
+  :is(.pc-area-list, .pc-path-list) { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 75ch; }
+  :is(.pc-area-list, .pc-path-list) li { display: grid; gap: var(--space-1); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { :is(.pc-area-list, .pc-path-list) li { grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-5); align-items: baseline; } }
+  :is(.pc-area-list, .pc-path-list) a { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; min-height: 44px; }
   .pc-area-count { font-size: var(--step--1); color: var(--muted); font-weight: 400; }
   .pc-pathways { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-3); max-width: 60ch; }
   .pc-pathways li { display: grid; gap: var(--space-1); }
@@ -354,6 +366,8 @@
   .pc-speaking { padding-left: 1.25rem; margin: var(--space-2) 0 var(--space-4); max-width: 70ch; display: grid; gap: var(--space-2); }
   .pc-speaking-where { display: block; font-size: var(--step--1); color: var(--muted); }
   .pc-history-note { display: block; font-weight: 400; font-size: var(--step--1); color: var(--muted); }
+  .pc-history-assignments { margin: var(--space-2) 0 0; padding-left: 1.1rem; display: grid; gap: var(--space-1); font-size: var(--step--1); }
+  .pc-history-when { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   .pc-method-inventory { display: grid; gap: 0; margin: var(--space-3) 0 var(--space-5); max-width: 75ch; border-top: 1px solid var(--line); }
   .pc-method-inventory > div { display: grid; gap: var(--space-1); padding-block: var(--space-2); border-bottom: 1px solid var(--line); }

@@ -12,8 +12,8 @@ import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
-import { caseLabel, caseLabels, caseVerbs } from '../content/primary-evidence'
-import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, resolveArea, workHref } from '../content/capabilities'
+import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork } from '../content/primary-evidence'
+import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
 
@@ -309,12 +309,23 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   const investigations = projection.entries.filter(entry => entry.kind === 'investigation')
   const patterns = projection.entries.filter(entry => entry.kind === 'pattern')
   const groups = fixture ? [] : demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const paths = fixture ? [] : publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const bySlug = new Map(investigations.map(entry => [entry.slug, entry]))
   const filter = useAreaFilter(groups.map(group => group.id))
   const shown = filter.active ? investigations.filter(entry => entry.slug && caseAreas[entry.slug]?.includes(filter.active as never)) : investigations
   const activeLabel = filter.active ? areaLabel(filter.active) : undefined
   return (
     <>
       <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : professionalFunctions.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
+      {/* Two curated paths (evidence directive, 9 December; D02): plain anchored links to the canonical cases, read without JavaScript. */}
+      {paths.length ? <section className="reading-paths" aria-labelledby="reading-paths-title">
+        <h2 id="reading-paths-title">Two paths through the work</h2>
+        <div className="reading-paths-list">{paths.map(path => <section key={path.id} id={path.id} className="reading-path" aria-labelledby={`${path.id}-title`}>
+          <h3 id={`${path.id}-title`}>{path.label}</h3>
+          <p>{path.question}</p>
+          <ol>{path.slugs.map(slug => { const entry = bySlug.get(slug)!; return <li key={slug}><a href={publicPath(entry.path)}>{caseNames[slug] ?? plainText(entry.title)}</a>{caseWork[slug] && caseWork[slug] !== caseNames[slug] ? <span className="reading-path-work"> · {caseWork[slug]}</span> : null}</li> })}</ol>
+        </section>)}</div>
+      </section> : null}
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
         <p id="reading-filter-label" className="reading-filter-label">Show work by practice area <span className="reading-filter-optional">(optional)</span></p>
         <ul>

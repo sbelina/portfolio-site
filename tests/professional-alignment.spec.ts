@@ -36,7 +36,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       // The proof names the four investigations; then one action group: the Work collection, the résumé by request
       // through Contact (D5), and Contact. Never the Atlas or Observatory.
       expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
-      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
+      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Professional experience', '/about/#about-history-title'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
       expect(await page.locator('.pc-hero a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
@@ -74,7 +74,7 @@ test('the homepage follows the directive’s order and budget: one classificatio
     await page.goto(`${origin}/`)
     const headings = await page.locator('main h2').allInnerTexts()
     const at = (text: string) => headings.findIndex(heading => heading.replace(/\s+/g, ' ').trim() === text)
-    const order = ['Selected investigations', 'Find the work by practice area.', 'The domain changes; the investigative practice remains.', 'Related. Not equivalent.', 'Test. Show. Enable.', 'Before the next costly fix, understand the problem.']
+    const order = ['Selected investigations', 'Two paths through the work.', 'Find the work by practice area.', 'The domain changes; the investigative practice remains.', 'Related. Not equivalent.', 'Test. Show. Enable.', 'Before the next costly fix, understand the problem.']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
     // Each framework appears once, below the professional evidence.
     expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)
@@ -88,7 +88,7 @@ test('the homepage follows the directive’s order and budget: one classificatio
     await expect(page.locator('.pc-cta-lead')).toContainText('I help organizations avoid costly solutions to misunderstood problems.')
     await expect(page.getByRole('heading', { name: /avoid costly solutions/ })).toHaveCount(0)
     // Career continuity, from the same record as About, newest first.
-    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2011–2019', '2020'])
+    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2012–2019', '2020'])
     await expect(page.locator('.pc-career-brief').getByRole('link', { name: 'Career history, education and recognition' })).toHaveAttribute('href', '/about/#about-history-title')
   } finally { await context.close() }
 })
