@@ -5,8 +5,8 @@ import { digestRecord } from '../src/content/projection'
 
 const origin = 'http://127.0.0.1:4175'
 // The owner's D1 headline (8 December): one orange turn, "early", in normal case.
-const h1 = 'Conditions before blame: I help organizations catch problems early and fix the real cause.'
-const h1Markup = 'Conditions before blame: I help organizations catch problems <em class="pc-accent">early</em> and fix the real cause.'
+const h1 = 'I help organizations catch problems early and fix the real cause.'
+const h1Markup = 'I help organizations catch problems <em class="pc-accent">early</em> and fix the real cause.'
 const claimsPath = '/investigations/claims-operations/'
 const candidateCanary = 'CLAIMS_CANDIDATE_UNAPPROVED_16NOV'
 
