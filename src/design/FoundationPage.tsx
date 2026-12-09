@@ -11,13 +11,13 @@ import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
 import { careerHistory, education, recognition, speaking } from '../content/career'
-import { methodFamilies, researchAgenda } from '../content/capabilities'
+import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
-import { differentiator, foundationalPrinciple, ownerStatements, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
-import { bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, entryPoints, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
+import { continuingQuestions, differentiator, foundationalPrinciple, ownerStatements, positioningPoints, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
+import { areaStartingPoints, bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
 import { conjunctionConjecture, type Essay } from '../content/essays/conjunction-conjecture'
 import { Stressed } from '../content/emphasis'
 
@@ -64,28 +64,29 @@ function Practice() {
     <p className="pc-kicker">The practice</p><h1>Test. Show. Enable.</h1>
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
     <PracticeInMotion example={{ label: 'Insurance operations', href: publicPath('/investigations/claims-operations/'), left: 'Delivered', right: 'Verified', test: 'Paperwork could be marked delivered, and payment released, before anyone confirmed it was sufficient.', show: 'A delivery status records a handoff. Verification checks that the paperwork is sufficient.', enable: 'Payment now waits for verification, so problems are found before a claim looks finished. The guides and training have been used statewide, across all four offices, for 2+ years, and every quarter’s new hires learn from them.' }}/>
-    <section className="pc-section" aria-labelledby="practice-philosophy-title"><figure className="pc-principle"><blockquote><p>{foundationalPrinciple}</p></blockquote><figcaption>The foundational principle</figcaption></figure><h2 id="practice-philosophy-title">Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
-    <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
-    <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
+    {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
       <dl className="pc-inquiry-list">{practiceOutputs.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.output} <a href={publicPath(item.href)}>{item.example}</a></dd></div>)}</dl>
     </section>
     <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
       <p>Methods I have used in published case studies. A link shows one instance, not a formal credential in the method.</p>
       {methodFamilies.map(family => <section key={family.family} aria-labelledby={`methods-${family.family.split(' ')[0].toLowerCase()}`}><h3 id={`methods-${family.family.split(' ')[0].toLowerCase()}`}>{family.family}</h3>
-        <dl className="pc-method-inventory">{family.methods.map(item => <div key={item.method}><dt>{item.method}</dt><dd>{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</dd></div>)}</dl>
+        <dl className="pc-method-inventory">{family.methods.map(item => <div key={item.id} id={`method-${item.id}`}><dt>{item.method}</dt><dd>{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</dd></div>)}</dl>
       </section>)}
-    </section>
-    <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
-      <p>Continuing research interests, not established theories. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
-      <ol className="pc-agenda-list">{researchAgenda.map(item => <li key={item.theme}><h3>{item.theme}</h3><p className="pc-question">{item.question}</p><p className="pc-agenda-links">{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</p></li>)}</ol>
-      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/writing/')}>Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>Related. Not equivalent.</a></p>
     </section>
     <section className="pc-section" aria-labelledby="case-anatomy-title"><p className="pc-kicker">How a case is read</p><h2 id="case-anatomy-title">Every case, the same <em className="pc-accent">order</em>.</h2>
       <p>Each case study answers the same questions in the same order, so a reader can compare cases and find the limits quickly.</p>
       <AnnotatedPlate title="The parts of a case study page" caption="FIG · Artifact · the structure of every public case; schematic" parts={caseAnatomy}/>
     </section>
     <section className="pc-section"><p className="pc-kicker">How I Know</p><h2>Keep the account inspectable.</h2><p>Separate what was observed from what is inferred, proposed, implemented, or measured. Name the source, contribution, and limitation. Treat a connection as an editorial claim that needs its own explanation—not proof of equivalence or causation.</p><a className="pc-text-link" href={publicPath('/patterns/')}>Connections: explore the distinctions</a></section>
+    <section className="pc-section" aria-labelledby="practice-philosophy-title"><figure className="pc-principle"><blockquote><p>{foundationalPrinciple}</p></blockquote><figcaption>The foundational principle</figcaption></figure><h2 id="practice-philosophy-title">Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
+    <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
+    <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
+    <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
+      <p>Continuing research interests, not established theories. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
+      <ol className="pc-agenda-list">{researchAgenda.map(item => <li key={item.theme}><h3>{item.theme}</h3><p className="pc-question">{item.question}</p><p className="pc-agenda-links">{item.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ' · ' : null}<a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a></React.Fragment>)}</p></li>)}</ol>
+      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/writing/')}>Writing: Field Notes</a> <a className="pc-text-link" href={publicPath('/lab/')}>Interactive studies: Experiments</a> <a className="pc-text-link" href={publicPath('/patterns/')}>The distinctions: Related. Not equivalent.</a></p>
+    </section>
   </>
 }
 
@@ -307,10 +308,8 @@ function About() {
       <p className="pc-positioning-philosophy">{researchPhilosophy}</p>
       <dl className="pc-positioning-list">{positioningPoints.map(point => <div key={point.term}><dt>{point.term}</dt><dd>{point.detail}</dd></div>)}</dl>
       <p className="pc-positioning-differentiator">{differentiator.lead} <strong>{differentiator.turn}</strong></p>
-    </section>
-    <section className="pc-section" aria-labelledby="about-capabilities-title">
-      <h2 id="about-capabilities-title">Five overlapping capabilities</h2>
-      <dl className="pc-positioning-list">{professionalCapabilities.map(item => <div key={item.role}><dt>{item.role}</dt><dd>{item.text}</dd></div>)}</dl>
+      {/* About's earlier role list folds into the practice areas and this narrative (directive PC-2026-12-08 §6). */}
+      <p id="about-capabilities-title">{continuingQuestions} <a href={publicPath('/practice/#agenda-title')}>The research agenda</a> and <a href={publicPath('/writing/')}>my writing in Field Notes</a> hold them. <a href={publicPath('/investigations/')}>The case studies</a> can be filtered by practice area.</p>
     </section>
     <section className="pc-section" aria-labelledby="about-lead-title">
       <h2 id="about-lead-title">What I’m ready to lead</h2>
@@ -373,22 +372,22 @@ function WorkWithMe() {
     <p className="pc-kicker">{engagementIntro.kicker}</p>
     <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
     <p className="pc-lead">{engagementIntro.text}</p>
-    <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Discuss an engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a></p>
+    <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Discuss an engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>See the case studies</a></p>
     <section className="pc-section" aria-labelledby="work-when-title"><h2 id="work-when-title">When to bring me in</h2>
       <ul className="pc-work-when">{bringMeIn.map(text => <li key={text}>{text}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="work-entry-title"><h2 id="work-entry-title">Where we might begin</h2>
-      <p>Four common starting points, each named for what you need to understand. They are not fixed packages.</p>
-      <div className="pc-entry-points">{entryPoints.map(point => <article key={point.id} id={point.id} className="pc-entry-point" aria-labelledby={`entry-${point.id}`}>
-        <h3 id={`entry-${point.id}`}>{point.title}</h3>
+      <p>One starting point for each practice area, each named for what you need to understand. They are not fixed packages.</p>
+      <div className="pc-entry-points">{demonstratedAreas(Object.keys(caseAreas)).map(area => { const point = areaStartingPoints[area.id]; return <article key={area.id} id={area.id} className="pc-entry-point" aria-labelledby={`entry-${area.id}`}>
+        {point.was.map(id => <span key={id} id={id}/>)}
+        <h3 id={`entry-${area.id}`}>{area.label}</h3>
         <p className="pc-entry-line">{point.line}</p>
         <dl>
           <div><dt>When to bring me in</dt><dd>{point.when}</dd></div>
-          <div><dt>What I investigate</dt><dd>{point.investigate}</dd></div>
           <div><dt>What you receive</dt><dd><ul>{point.receive.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
-          <div><dt>Demonstrated through</dt><dd>{point.shown.map((slug, index) => <React.Fragment key={slug}>{index ? ', ' : null}{caseLink(slug)}</React.Fragment>)}{'alsoShown' in point ? <>, <a href={publicPath(point.alsoShown.href)}>{point.alsoShown.label}</a></> : null}</dd></div>
+          <div><dt>Demonstrated through</dt><dd>{area.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ', ' : null}{caseLink(slug)}</React.Fragment>)}{'alsoShown' in point ? <>, <a href={publicPath(point.alsoShown.href)}>{point.alsoShown.label}</a></> : null}</dd></div>
         </dl>
-      </article>)}</div>
+      </article> })}</div>
     </section>
     <section className="pc-section" aria-labelledby="work-how-title"><h2 id="work-how-title">How an engagement unfolds</h2>
       <p>The practice is Test. Show. Enable.; in an engagement those three stages sit between framing the question and handing the work over. Not every engagement needs all six: some organizations need only an investigation, others continued collaboration through implementation.</p>
@@ -408,13 +407,8 @@ function WorkWithMe() {
     <section className="pc-section" aria-labelledby="work-limits-title"><h2 id="work-limits-title">What an engagement doesn’t include</h2>
       <ul className="pc-work-limits">{engagementLimits.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
     </section>
-    <section className="pc-section" aria-labelledby="work-proof-title"><h2 id="work-proof-title">The work behind the practice</h2>
-      <p>Each case study shows the evidence, my part, what changed and its limits.</p>
-      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/investigations/')}>Explore the case studies</a> <a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a></p>
-    </section>
     <section className="pc-section" aria-labelledby="work-dimensions-title"><h2 id="work-dimensions-title">Where the practice is going</h2>
-      <p>Three connected dimensions. Consulting brings me consequential institutional questions; research develops new ways of investigating them; teaching carries those capabilities beyond my direct involvement.</p>
-      <dl className="pc-positioning-list">{practiceDimensions.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text} {item.form}</dd></div>)}</dl>
+      <p>The practice has three connected dimensions: I {practiceDimensions.map(item => item.title.charAt(0).toLowerCase() + item.title.slice(1)).join(', ').replace(/, ([^,]+)$/, ', and $1')}. Consulting brings me consequential institutional questions; research develops new ways of investigating them; teaching carries those capabilities beyond my direct involvement.</p>
       <p>{engagementClose.aim}</p>
     </section>
     <section className="pc-section" aria-labelledby="work-close-title"><h2 id="work-close-title">{engagementClose.title}</h2>

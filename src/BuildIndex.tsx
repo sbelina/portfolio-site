@@ -7,7 +7,7 @@ import { publicPath } from './public-path'
 import { caseLabel, caseLabels, caseNames, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
-import { demonstratedCapabilities, workHref } from './content/capabilities'
+import { demonstratedAreas, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
 import { CaseStatus, EvidenceMarker } from './reading/CaseStatus'
 import { LensInterlude } from './design/LensInterlude'
@@ -22,13 +22,13 @@ const explore = [
 
 /**
  * The homepage, in the order of directive PC-2026-12-08 §3.2: identity, value and actions; selected professional
- * work; the work by capability (the one classification, until the practice-area migration); career continuity;
+ * work; the work by practice area (the one classification); career continuity;
  * independent inquiry and the framework, once, below the evidence; next steps. Legacy fragments land on their
  * current pages; retired builds are never linked.
  */
 export default function BuildIndex({ investigations = [] }: { investigations?: readonly InvestigationSummary[] }) {
   const selected = selectedInvestigations(investigations)
-  const capabilityGroups = demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const areaGroups = demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
   // Test. Show. Enable. is always shown on the Claims case, by name, never by the order of the selected work.
   const claims = investigations.find(entry => entry.slug === 'claims-operations' && entry.brief && entry.visual)
@@ -60,7 +60,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
         </div>
       </section>
-      {/* Spacing follows meaning: the professional work, the work by capability and the career are one band. */}
+      {/* Spacing follows meaning: the professional work, the work by practice area and the career are one band. */}
       <div className="pc-band pc-band--evidence">
       {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
         <div className="pc-section-heading"><h2 id="pc-selected-title">Selected investigations</h2></div>
@@ -75,9 +75,10 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         </li>)}</ul>
         <a className="pc-text-link" href={publicPath('/investigations/')}>See all {investigations.length} case studies</a>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
-      {capabilityGroups.length ? <section className="pc-section pc-capabilities" aria-labelledby="pc-capabilities-title">
-        <div className="pc-section-heading"><h2 id="pc-capabilities-title">Find the work by <em className="pc-accent">capability</em>.</h2></div>
-        <ul className="pc-capability-list">{capabilityGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-capability-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
+      {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
+        <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
+        <div className="pc-section-heading"><h2 id="pc-areas-title">Find the work by practice <em className="pc-accent">area</em>.</h2></div>
+        <ul className="pc-area-list">{areaGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-area-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
       </section> : null}
       {/* Career continuity (directive §3.2): the eras, newest first, from the same record as About. */}
       <section className="pc-section pc-career-brief" aria-labelledby="pc-career-title">
@@ -93,7 +94,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         <div className="pc-section-heading"><h2 id="pc-pattern-title">Related. <em className="pc-accent">Not</em> equivalent.</h2></div>
         <p className="pc-pattern-lead">Every case study here began where two related things had been <em>taken for one</em>. The work was finding <strong>where they part</strong>, and what that changes.</p>
         <RelatedField pairs={pairs}/>
-        <a className="pc-text-link" href={publicPath('/patterns/')}>Explore the distinctions</a>
+        <a className="pc-text-link" href={publicPath('/patterns/')}>Read each distinction in full</a>
       </section> : null}
       {/* Optional depth folds into cards, below the professional evidence. Native <details>, each opening independently. */}
       <section className="pc-section pc-folds" aria-label="Go deeper">

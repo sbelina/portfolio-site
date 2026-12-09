@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { caseCapabilities } from '../src/content/capabilities'
+import { caseAreas, demonstratedAreas } from '../src/content/capabilities'
 import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
-import { engagementLimits, entryPoints } from '../src/content/engagement'
+import { areaStartingPoints, engagementLimits } from '../src/content/engagement'
 
 /** The owner's 29 November review: the essay, Work with me, readiness, contact, classification and audit fixes. */
 const html = (route: string) => readFile(`dist${route}index.html`, 'utf8')
@@ -24,13 +24,19 @@ test('Conjunction Conjecture is published word for word, with its headings, ital
   expect(await html('/writing/')).toContain('href="/writing/conjunction-conjecture/"')
 })
 
-test('Work with me shows four entry points backed by published cases, the stages and formats, and no prices', async () => {
+test('Work with me shows one starting point per practice area, backed by published cases, the stages and formats, and no prices', async () => {
   const page = await html('/work-with-me/')
   const body = text(page)
-  for (const point of entryPoints) {
-    expect(body).toContain(point.title)
-    for (const slug of point.shown) expect(existsSync(`dist/investigations/${slug}/index.html`), slug).toBe(true)
+  const areas = demonstratedAreas(Object.keys(caseAreas))
+  expect(areas).toHaveLength(5)
+  for (const area of areas) {
+    expect(body).toContain(area.label)
+    expect(body).toContain(areaStartingPoints[area.id].line)
+    expect(area.slugs.length, area.id).toBeGreaterThan(0)
+    for (const slug of area.slugs) expect(existsSync(`dist/investigations/${slug}/index.html`), slug).toBe(true)
   }
+  // The four earlier starting-point anchors still land on their practice area.
+  for (const id of ['diagnosis', 'discovery', 'research', 'enablement']) expect(page).toContain(`id="${id}"`)
   for (const stage of ['Initial conversation', 'Frame the investigation', 'Test.', 'Show.', 'Enable.', 'Evaluate and transfer']) expect(body).toContain(stage)
   expect(page.match(/<tr>/g)?.length).toBe(8)
   expect(body).not.toMatch(/\$\s?\d/)
@@ -42,9 +48,10 @@ test('Work with me shows four entry points backed by published cases, the stages
   for (const route of ['/', '/about/', '/contact/', '/investigations/claims-operations/']) expect(await html(route), route).toContain('href="/work-with-me/"')
 })
 
-test('About names the five capabilities, what Sami is ready to lead, and the new closing line', async () => {
+test('About keeps what Sami is ready to lead and the closing line, with no second capability list (directive PC-2026-12-08 §6)', async () => {
   const body = text(await html('/about/'))
-  for (const role of ['Organizational diagnostician', 'Research strategist', 'Information systems designer', 'Strategic facilitator', 'Independent intellectual practitioner']) expect(body).toContain(role)
+  for (const role of ['Organizational diagnostician', 'Research strategist', 'Information systems designer', 'Strategic facilitator', 'Independent intellectual practitioner']) expect(body).not.toContain(role)
+  expect(body).toContain('I develop continuing questions beyond the immediate demands of assigned projects.')
   for (const area of ['Complex discovery initiatives', 'Cross-functional research programs', 'Strategic problem framing']) expect(body).toContain(area)
   expect(body).toContain('I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making')
   expect(body).not.toContain('in the room before the decision')
@@ -57,8 +64,8 @@ test('Contact invites every kind of engagement, not only a recurring problem', a
 })
 
 test('cases are classified by what they demonstrate', () => {
-  expect(caseCapabilities['enterprise-ai']).toEqual(expect.arrayContaining(['research-strategy', 'facilitation']))
-  expect(caseCapabilities['operational-friction']).toContain('service-design')
+  expect(caseAreas['enterprise-ai']).toEqual(expect.arrayContaining(['technology-assessment', 'organizational-capacity']))
+  expect(caseAreas['operational-friction']).toContain('process-evaluation')
 })
 
 test('audit fixes: a selection, distinctive Practice links, short read first, one homepage figure per case', async () => {
@@ -66,7 +73,7 @@ test('audit fixes: a selection, distinctive Practice links, short read first, on
   expect(home).toContain('FIG · Case studies')
   const practiceLinks = [...(await html('/practice/')).matchAll(/<a [^>]*>([^<]*)<\/a>/g)].map(match => match[1])
   expect(practiceLinks.filter(label => label === 'Insurance operations')).toEqual([])
-  for (const slug of Object.keys(caseCapabilities)) {
+  for (const slug of Object.keys(caseAreas)) {
     const page = await html(`/investigations/${slug}/`)
     const shortRead = page.indexOf('investigation-glance-title'), contents = page.indexOf('In this reading')
     if (shortRead > 0) expect(shortRead, slug).toBeLessThan(contents)

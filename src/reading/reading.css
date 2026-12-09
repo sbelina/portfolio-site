@@ -314,7 +314,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-card-brief div { display: grid; gap: .1rem; }
 .reading-card-brief dt { font-size: .78rem; font-weight: 700; color: var(--reading-muted); }
 .reading-card-brief dd { margin: 0; }
-.reading-card-capabilities { margin: .5rem 0; font-size: .85rem; color: var(--reading-muted); }
+.reading-card-areas { margin: .5rem 0; font-size: .85rem; color: var(--reading-muted); }
 .reading-filter { margin: 1.5rem 0 2rem; }
 .reading-filter-label { margin: 0 0 .5rem; font-weight: 700; }
 .reading-filter-optional { font-weight: 400; color: var(--reading-muted); }
@@ -324,12 +324,11 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-filter button:focus-visible, .reading-filter-reset:focus-visible { outline: 3px solid var(--reading-focus); outline-offset: 2px; }
 .reading-filter-count { font-variant-numeric: tabular-nums; opacity: .75; }
 .reading-filter-status { margin: .75rem 0 0; color: var(--reading-muted); }
-.reading-by-capability, .reading-next { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--reading-line); }
-.reading-by-capability dl, .reading-next-groups { display: grid; gap: 1.25rem; margin: 1rem 0; }
-.reading-by-capability dt, .reading-next-groups dt { font-weight: 700; }
-.reading-by-capability dd, .reading-next-groups dd { margin: .25rem 0 0; }
-.reading-by-capability dd p { margin: 0 0 .35rem; color: var(--reading-muted); }
-.reading-by-capability ul, .reading-next-groups ul { margin: .25rem 0 .5rem; padding-left: 1.1rem; }
+.reading-next { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--reading-line); }
+.reading-next-groups { display: grid; gap: 1.25rem; margin: 1rem 0; }
+.reading-next-groups dt { font-weight: 700; }
+.reading-next-groups dd { margin: .25rem 0 0; }
+.reading-next-groups ul { margin: .25rem 0 .5rem; padding-left: 1.1rem; }
 .reading-next-groups li + li { margin-top: .6rem; }
 /* Under each listed case: its outcome, then its setting, muted so the verb stays the one orange word. */
 .reading-next-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .75rem; margin-top: .3rem; }

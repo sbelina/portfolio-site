@@ -4,5 +4,6 @@
 .public-navigation a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--reading-muted, var(--muted)); text-underline-offset: .3em; }
 .public-navigation a:hover, .public-navigation a[aria-current] { color: var(--reading-ink, var(--ink)); }
 .public-navigation a[aria-current] { text-decoration-thickness: 2px; }
+.public-navigation-descriptor { white-space: pre; font-size: .85em; margin-inline-start: .2em; }
 .public-navigation a:focus-visible { outline: 3px solid var(--reading-focus, var(--focus)); outline-offset: 4px; }
 @media print { .public-navigation { display: none; } }

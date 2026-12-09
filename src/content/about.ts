@@ -42,14 +42,11 @@ export const stormWorkflow = {
   why: 'It is the earliest version of a pattern in my later work: notice the condition that keeps coming back, then build the shared response once.',
 } as const
 
-/** Five overlapping professional capabilities (owner's wording, 29 November 2026). Not a sequence, so not numbered. */
-export const professionalCapabilities = [
-  { role: 'Organizational diagnostician', text: 'Identifies the mechanisms underlying recurring institutional problems.' },
-  { role: 'Research strategist', text: 'Determines what needs to be investigated and what evidence can establish.' },
-  { role: 'Information systems designer', text: 'Redesigns how knowledge is structured, transmitted and made actionable.' },
-  { role: 'Strategic facilitator', text: 'Helps groups develop shared understanding and make informed decisions.' },
-  { role: 'Independent intellectual practitioner', text: 'Develops continuing questions beyond the immediate demands of assigned projects.' },
-] as const
+/**
+ * The fifth of About's earlier roles, "Independent intellectual practitioner" (owner's wording, 29 November 2026),
+ * in the first person. The other four roles fold into the practice areas' descriptions (src/content/capabilities.ts).
+ */
+export const continuingQuestions = 'I develop continuing questions beyond the immediate demands of assigned projects.'
 
 /**
  * What Sami is ready to lead next (owner review, 29 November 2026). Each example is taken from the approved
