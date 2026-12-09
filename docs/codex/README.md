@@ -30,6 +30,8 @@ The owner adopted the [new blueprint and system kit](../design-system/ADOPTION.m
 
 See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SEO/SEM audit](SEO-SEM-AUDIT.md), and [independent integration review](INTEGRATED-RELEASE-REVIEW.md). These distinguish production-safe public behavior, fixture-only reading demonstrations, local authenticated writing, and remaining hosted CMS dependencies. Earlier handoff/proposal and task records remain historical context.
 
+The [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) reconciles the owner's implementation handoff PC-BA-01 with the site: the construction modules, the homepage Threshold figure, the Claims lenses, role map and contents rail, the subtraction ledger, measured performance, and what awaits owner review. The architecture itself is in [CONSTRUCTION.md](../design-system/CONSTRUCTION.md).
+
 The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.
 
 The [8 December recruitment directive](PC-2026-12-08-RECRUITMENT-DIRECTIVE.md) (public copy, rev B) and the [owner's decisions on it](DEC-08-OWNER-DECISIONS.md) govern identity, the homepage headline, the principles' placement, the featured order, the AI accessibility term, and the pull-request sequence. They supersede the 7 December amendment where the two conflict.

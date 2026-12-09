@@ -1,5 +1,5 @@
 /**
- * Who did what, and who decided (handoff CD-08: contribution is never decision authority). Each row restates the
+ * Who did what, and who decided (handoff F21 and §7.6: "My role contains the verified role map"; contribution is never decision authority). Each row restates the
  * released case's own wording (its contribution, response, "What I didn't own" and limitations), so the map adds
  * no claim; it is new public copy for owner review. Keyed by stable case slug. A case without an entry shows none.
  */

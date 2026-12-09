@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import type { Blueprint } from '../content/investigation'
 import { lensFrame, stageId, type CaseLens, type CaseLensSet } from '../content/case-lenses'
-import { checkFrames, type SubjectRef } from '../construction/model'
+import type { SubjectRef } from '../construction/model'
+import { checkSequence } from '../construction/frames'
 import { revisionOf } from '../construction/identity'
 
 /**
@@ -14,7 +15,7 @@ import { revisionOf } from '../construction/identity'
 export function CaseLenses({ blueprint, set }: { blueprint: Blueprint; set: CaseLensSet }) {
   const stages = blueprint.views[0].stages
   const subject: SubjectRef = { id: `${set.id}-subject`, revision: revisionOf(stages.map(stage => [stage.label, stage.note ?? ''])), evidenceKind: 'schematic', sourceIds: [] }
-  const valid = checkFrames(set.lenses.map(lens => lensFrame(lens, subject)), new Set(stages.map(stage => stageId(stage.label)))).length === 0
+  const valid = checkSequence(set.lenses.map(lens => lensFrame(lens, subject)), new Set(stages.map(stage => stageId(stage.label)))).length === 0
     && set.lenses.every(lens => lens.focus.every(label => stages.some(stage => stage.label === label)))
   const [enhanced, setEnhanced] = useState(false)
   const [index, setIndex] = useState(0)
@@ -58,7 +59,7 @@ export function CaseLenses({ blueprint, set }: { blueprint: Blueprint; set: Case
   </figure>
 }
 
-/** What this lens changed and what it leaves out (CD-03), lower-cased after the first item. */
+/** What this lens changed and what it leaves out (CD-09: what changed, what remained, what is omitted). */
 const Changed = ({ lens }: { lens: CaseLens }) => <p className="case-lenses-changed"><span>Changed:</span> {lens.changed.join('; ')}. <span>Left out:</span> {lens.omitted.map((item, n) => n ? item.charAt(0).toLowerCase() + item.slice(1) : item).join('; ')}.</p>
 
 const W = 360, ROW = 68, TOP = 34, X = 40, PX = 214

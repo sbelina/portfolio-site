@@ -10,7 +10,7 @@
   .pc-specimen figcaption { display: grid; gap: var(--space-3); max-width: 70ch; }
   .pc-specimen figcaption p { margin: 0; }
   .pc-specimen-formula, .pc-specimen-note { color: var(--muted); font-size: .875rem; }
-  .pc-specimen-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-4); }
+  .pc-specimen-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--space-4); }
   .pc-specimen-plot { display: block; width: 100%; height: auto; background: var(--ramp-silver-0); border-radius: var(--radius); }
   .pc-specimen-plot--wide { max-width: 40rem; }
   .pc-specimen-axis, .pc-specimen-focus text { fill: var(--ramp-silver-4); font: 12px var(--font-main); }

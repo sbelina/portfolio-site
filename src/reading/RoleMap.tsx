@@ -2,7 +2,7 @@ import React from 'react'
 import type { CaseRole } from '../content/case-roles'
 
 /**
- * Contribution and decision authority, side by side (CD-08). A disclosure, so the case opening stays short; it reads
+ * Contribution and decision authority, side by side (handoff F21). A disclosure, so the case opening stays short; it reads
  * the same without JavaScript. "No decision recorded" means the case records none for that party, not that none was
  * made.
  */

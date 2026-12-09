@@ -8,6 +8,7 @@
  * Pure TypeScript: no DOM, no React. The renderers (SVG components, the Canvas adapter) only read these values.
  */
 import { z } from 'zod'
+import { checkSequence } from './frames'
 
 export type EvidenceKind = 'artistic' | 'mathematical' | 'schematic' | 'observed' | 'hypothetical'
 /** projection: the observer changes; analysis: a derived value is shown; development: only the material changes;
@@ -53,17 +54,12 @@ export const frameSchema = z.strictObject({
  */
 export function checkFrames(frames: readonly Frame[], entityIds: ReadonlySet<string>): string[] {
   const problems: string[] = []
-  const seen = new Set<string>()
   for (const frame of frames) {
     const parsed = frameSchema.safeParse(frame)
     if (!parsed.success) problems.push(`${frame.id}: ${parsed.error.issues.map(issue => issue.path.join('.') + ' ' + issue.message).join('; ')}`)
-    if (seen.has(frame.id)) problems.push(`${frame.id}: duplicate frame id`)
-    seen.add(frame.id)
-    if (frame.subject.id !== frames[0].subject.id || frame.subject.revision !== frames[0].subject.revision) problems.push(`${frame.id}: shows a different subject or revision`)
-    for (const invariant of frame.invariantIds) if (!entityIds.has(invariant)) problems.push(`${frame.id}: invariant ${invariant} is not in the subject`)
-    if (frame.operation === 'intervention' && !/hypothe|interven|change|if /i.test(frame.caveat)) problems.push(`${frame.id}: an intervention must say it changes the modelled conditions`)
   }
-  return problems
+  return [...problems, ...checkSequence(frames, entityIds)]
 }
 
 export { revisionOf, seeded } from './identity'
+export { checkSequence } from './frames'

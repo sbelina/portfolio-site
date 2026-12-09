@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
 import { readFile, stat } from 'node:fs/promises'
 import { helixPoint, helixSubject, orthographic, orbitCamera, projectCamera, specimen5, toCamera } from '../src/construction/helix'
 import { contour, makeField, sampleField, type Grid } from '../src/construction/fields'
@@ -236,6 +237,47 @@ test.describe('the homepage Threshold figure', () => {
     }
   })
 
+  test('A09 · fractional widths: just above 961px is eligible, 961px and below never are', async ({ browser }) => {
+    // Playwright viewports are whole pixels, so the query is evaluated inside iframes whose widths are fractional.
+    const context = await browser.newContext({ viewport: { width: 1400, height: 900 }, reducedMotion: 'no-preference' })
+    try {
+      const page = await context.newPage()
+      await page.goto(`${origin}/`)
+      const matches = await page.evaluate(async query => {
+        const out: Record<string, boolean> = {}
+        for (const width of [960, 961, 961.5, 962]) {
+          const frame = document.createElement('iframe')
+          frame.style.cssText = `width:${width}px;height:200px;border:0;position:absolute;left:0;top:0`
+          document.body.append(frame)
+          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+          out[width] = frame.contentWindow!.matchMedia(query).matches
+          frame.remove()
+        }
+        return out
+      }, thresholdMotionQuery)
+      expect(matches).toEqual({ 960: false, 961: false, 961.5: true, 962: true })
+    } finally { await context.close() }
+  })
+
+  test('A10 · the renderer draws on change only: no frame loop while the reader is still', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
+    try {
+      const page = await context.newPage()
+      await page.addInitScript(() => {
+        const original = window.requestAnimationFrame.bind(window)
+        ;(window as unknown as { frames_: number }).frames_ = 0
+        window.requestAnimationFrame = callback => { (window as unknown as { frames_: number }).frames_++; return original(callback) }
+      })
+      await page.goto(`${origin}/`)
+      await expect(page.locator('.pc-threshold')).toHaveAttribute('data-mode', 'live')
+      await page.waitForTimeout(500)
+      const before = await page.evaluate(() => (window as unknown as { frames_: number }).frames_)
+      await page.waitForTimeout(1500)
+      const idle = await page.evaluate(() => (window as unknown as { frames_: number }).frames_) - before
+      expect(idle, 'animation frames requested in 1.5 s of stillness').toBeLessThanOrEqual(2)
+    } finally { await context.close() }
+  })
+
   test('scroll moves the viewpoint on an eligible screen, and an explicit view is a direct endpoint', async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
     try {
@@ -377,4 +419,36 @@ test.describe('the Claims case: three lenses, a role map and a contents rail', (
       } finally { await context.close() }
     }
   })
+})
+
+test('A11 · the new surfaces pass axe at desktop and 320px: hero, specimens, lenses and the open role map', async ({ browser }) => {
+  for (const width of [1440, 320]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 } })
+    try {
+      const page = await context.newPage()
+      await page.goto(`${origin}/`)
+      await expect(page.locator('.pc-threshold')).toHaveAttribute('data-view', /follow|opening/)
+      expect((await new AxeBuilder({ page }).include('.pc-hero').analyze()).violations, `${width} hero`).toEqual([])
+      await page.goto(`${origin}/system/#construction`)
+      expect((await new AxeBuilder({ page }).include('#construction').analyze()).violations, `${width} specimens`).toEqual([])
+      await page.goto(`${origin}/investigations/claims-operations/`)
+      await page.locator('.case-roles summary').click()
+      expect((await new AxeBuilder({ page }).include('#lenses').include('#contribution').include('.reading-contents').analyze()).violations, `${width} claims`).toEqual([])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} reflow`).toBe(true)
+    } finally { await context.close() }
+  }
+})
+
+test('the Claims case and the new surfaces reflow at 320px with text at 200%, with and without JavaScript', async ({ browser }) => {
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({ viewport: { width: 320, height: 800 }, hasTouch: true, reducedMotion: 'reduce', javaScriptEnabled })
+    try {
+      const page = await context.newPage()
+      for (const route of ['/', '/system/', '/investigations/claims-operations/']) {
+        await page.goto(origin + route)
+        await page.evaluate(() => { document.documentElement.style.fontSize = '200%' })
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} js=${javaScriptEnabled}`).toBe(true)
+      }
+    } finally { await context.close() }
+  }
 })
