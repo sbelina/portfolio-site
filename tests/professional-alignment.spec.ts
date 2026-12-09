@@ -74,7 +74,7 @@ test('the homepage follows the directive’s order and budget: one classificatio
     await page.goto(`${origin}/`)
     const headings = await page.locator('main h2').allInnerTexts()
     const at = (text: string) => headings.findIndex(heading => heading.replace(/\s+/g, ' ').trim() === text)
-    const order = ['Selected investigations', 'Find the work by capability.', 'The domain changes; the investigative practice remains.', 'Related. Not equivalent.', 'Test. Show. Enable.', 'Before the next costly fix, understand the problem.']
+    const order = ['Selected investigations', 'Find the work by practice area.', 'The domain changes; the investigative practice remains.', 'Related. Not equivalent.', 'Test. Show. Enable.', 'Before the next costly fix, understand the problem.']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
     // Each framework appears once, below the professional evidence.
     expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)

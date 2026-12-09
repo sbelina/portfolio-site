@@ -110,6 +110,23 @@ The owner's answers on 8 December, after the evidence corrections (#37) were liv
   - first in the Person structured data's `knowsAbout`;
   - on the social preview image, under the H1.
 
+## Placed in discovery (step 4)
+
+Directive §6, on a branch stacked on 2b; its pull request opens once 2b merges. The migration and its deviations are in [the capability review](CAPABILITY-REVIEW.md#five-practice-areas-7-december-2026).
+
+- **Five practice areas** replace the eight capabilities in one registry. Earlier `?capability=` addresses resolve and are rewritten to `?area=`.
+- **Work** keeps one collection. The second, by-capability list under the cards is gone; each card names its areas instead.
+- **Case pages** open with their methods, practice areas and a *How I know* link; method links land on stable anchors on Practice, which link back.
+- **Practice** puts outputs, methods, case anatomy and How I Know first; the locked principle then opens the philosophical section, followed by the reasoning loop and the research agenda.
+- **About** folds its five-role list into the narrative: the role that describes the practice, not an area, becomes “I develop continuing questions beyond the immediate demands of assigned projects.”, linked to the research agenda and Field Notes. The chronological history table already reads without the drawing.
+- **Work with me** offers one starting point per area instead of four; the earlier anchors still land.
+- **The Related Field** shows every case: past nine it grows a row at a time, with no ceiling.
+- **The menu** reads “Notes” for Field Notes. A “(writing)” descriptor was tried first; the owner answered “Change it to notes, writing isn't necessary” (9 December). The page keeps its name, Field Notes, and the phone header keeps two rows.
+
+**Drafts for the owner's review** (new wording, not taken from an earlier owner text): the line for Technology & Resource Assessment (“Know what a tool, resource or opportunity can do before you commit to it.”), the line for Information & Knowledge Systems (“Make critical knowledge usable by the people who need it.”), when to bring me in for Organizational & Community Capacity (“Teams disagree about what the problem is, or struggle to adapt and act on what they understand.”), and the five area descriptions.
+
+**Left for step 5:** discovery by deliverable. The directive asks for it “through existing registries and links”; the deliverables themselves (the Claims work sample first) arrive in step 5, so the index arrives with them rather than as an empty one now.
+
 ## Still open
 
 - **The glance test** (§12, task 1) for the new H1 and title: the test link is with the owner; no replies have been scored.

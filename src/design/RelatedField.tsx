@@ -25,8 +25,21 @@ const OutcomeEnd = ({ kind, scale = 1 }: { kind?: OutcomeKind; scale?: number })
 const outcomeWords = (kind?: OutcomeKind) => kind ? ` (${statusKindLabels[kind].toLowerCase()})` : ''
 const kindsOf = (items: readonly FieldPair[]) => items.flatMap(item => item.outcome ? [item.outcome] : [])
 
-/** Fixed positions in a 800 × 440 field, one per published case (nine); the layout is composition, not data. */
-const spots: readonly (readonly [number, number])[] = [[135, 92], [400, 66], [665, 104], [250, 210], [530, 196], [690, 300], [130, 330], [395, 360], [640, 404]]
+/**
+ * Positions in an 800-wide field, one per published case; the layout is composition, not data. Up to nine
+ * cases keep the composed constellation; beyond that the field grows a row at a time, staggered, so every
+ * case keeps a point and its labels keep their room (directive PC-2026-12-08 §6: no fixed ceiling).
+ */
+const composed: readonly (readonly [number, number])[] = [[135, 92], [400, 66], [665, 104], [250, 210], [530, 196], [690, 300], [130, 330], [395, 360], [640, 404]]
+export function fieldLayout(count: number): { spots: readonly (readonly [number, number])[]; height: number } {
+  if (count <= composed.length) return { spots: composed.slice(0, count), height: 440 }
+  const columns = [135, 400, 665], rowHeight = 96, top = 70
+  const spots = Array.from({ length: count }, (_, index) => {
+    const row = Math.floor(index / columns.length), column = index % columns.length
+    return [columns[column] + (row % 2 ? 40 : -10), top + row * rowHeight + (column === 1 ? -14 : column === 2 ? 12 : 0)] as const
+  })
+  return { spots, height: top + Math.ceil(count / columns.length) * rowHeight }
+}
 const split = 46
 
 /** A seeded scatter of dust, identical on server and client. */
@@ -38,7 +51,8 @@ const dust = Array.from({ length: 110 }, (_, index) => {
 type Answer = 'same' | 'different'
 
 export function RelatedField({ pairs }: { pairs: readonly FieldPair[] }) {
-  const items = pairs.slice(0, spots.length)
+  const items = pairs
+  const { spots, height } = fieldLayout(items.length)
   const [enhanced, setEnhanced] = useState(false)
   const [chosen, setChosen] = useState<string | null>(null)
   const [answers, setAnswers] = useState<Record<string, Answer>>({})
@@ -54,8 +68,8 @@ export function RelatedField({ pairs }: { pairs: readonly FieldPair[] }) {
 
   return <div className="pc-field" data-enhanced={enhanced || undefined} data-complete={complete || undefined}>
     <div className="pc-field-stage pc-night" data-surface="observatory">
-      <svg viewBox="0 0 800 440" aria-hidden="true" focusable="false" className="pc-field-sky">
-        {dust.map((star, i) => <circle key={i} cx={star.x} cy={star.y} r={star.r} className="pc-field-dust"/>)}
+      <svg viewBox={`0 0 800 ${height}`} aria-hidden="true" focusable="false" className="pc-field-sky">
+        {dust.map((star, i) => <circle key={i} cx={star.x} cy={Math.round(star.y * height / 440)} r={star.r} className="pc-field-dust"/>)}
         {complete ? <path className="pc-field-pattern" d={`M${items.map((_, i) => spots[i].join(' ')).join(' L')}`}/> : null}
         {items.map((item, i) => {
           const [x, y] = spots[i]
@@ -70,7 +84,7 @@ export function RelatedField({ pairs }: { pairs: readonly FieldPair[] }) {
           </g>
         })}
       </svg>
-      {enhanced ? <ul className="pc-field-points" aria-label="Case studies, one point each">{items.map((item, i) => <li key={item.slug} style={{ left: `${spots[i][0] / 8}%`, top: `${spots[i][1] / 4.4}%` }}>
+      {enhanced ? <ul className="pc-field-points" aria-label="Case studies, one point each">{items.map((item, i) => <li key={item.slug} style={{ left: `${spots[i][0] / 8}%`, top: `${spots[i][1] * 100 / height}%` }}>
         <button type="button" aria-pressed={item.slug === chosen} onClick={() => setChosen(item.slug)}>
           <span className="pc-sr-only">{item.label}: {item.left} and {item.right}{outcomeWords(item.outcome)}{item.slug in answers ? ', split' : ''}</span>
         </button>

@@ -229,6 +229,12 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "pc-areas-title",
+      "destination": "/#pc-areas-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "pc-career-title",
       "destination": "/#pc-career-title",
       "source": "new reading gateway/bootstrap",

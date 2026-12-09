@@ -13,7 +13,7 @@ import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseVerbs } from '../content/primary-evidence'
-import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, workHref } from '../content/capabilities'
+import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, resolveArea, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
 
@@ -23,9 +23,6 @@ const relationWords = {
   supports: 'supports', challenges: 'challenges', extends: 'extends', illustrates: 'illustrates',
   contradicts: 'contradicts', depends_on: 'depends on', emerged_from: 'emerged from', shares_pattern: 'shares a pattern with', paired_with: 'is paired with',
 } as const
-
-/** A capability label inside a sentence: first letter lowercased, acronyms such as AI kept. */
-const inSentence = (label: string) => label.charAt(0).toLowerCase() + label.slice(1)
 
 /** Month and year only: no day dates in public. */
 
@@ -177,6 +174,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         {showContribution ? <section className="reading-contribution" id="contribution" aria-labelledby="reading-contribution-title">
           <h2 id="reading-contribution-title">Contribution and scope</h2>
           <p><Stressed text={entry.contribution!}/></p>
+          {entry.kind === 'investigation' && !page.fixture && !page.candidate ? <CaseScope slug={entry.slug} howIKnow={!!entry.investigation && narrativeContents(entry.investigation).some(item => item.id === 'how-i-know')}/> : null}
         </section> : null}
       </header>
       {/* The short read comes first: a reader gets the result, the problem, my part and the evidence before the contents list. */}
@@ -223,25 +221,40 @@ function VerbFirst({ title, verb }: { title: string; verb?: string }) {
 }
 
 /**
- * After a case: more work showing the same capabilities, each with what became of it, the method,
- * and a way to discuss a similar question. Grouped by shared capability, which is a classification,
+ * The opening block's method and classification (directive PC-2026-12-08 §4): the methods this case shows, each
+ * linking to its place on Practice (which links back here), its practice areas, each linking to the filtered
+ * Work collection, and How I know, so the evidence and its limits are one click from the top.
+ */
+function CaseScope({ slug, howIKnow }: { slug?: string; howIKnow: boolean }) {
+  const methods = methodsOf(slug), areas = areasOf(slug)
+  if (!methods.length && !areas.length && !howIKnow) return null
+  return <dl className="reading-scope">
+    {methods.length ? <div><dt>Methods</dt><dd>{methods.map((item, index) => <React.Fragment key={item.id}>{index ? ' · ' : null}<a href={publicPath(methodHref(item.id))}>{item.method}</a></React.Fragment>)}</dd></div> : null}
+    {areas.length ? <div><dt>Practice areas</dt><dd>{areas.map((area, index) => <React.Fragment key={area.id}>{index ? ' · ' : null}<a href={publicPath(workHref(area.id))}>{area.label}</a></React.Fragment>)}</dd></div> : null}
+    {howIKnow ? <div><dt>Evidence</dt><dd><a href="#how-i-know">How I know: sources, my part and the limits</a></dd></div> : null}
+  </dl>
+}
+
+/**
+ * After a case: more work in the same practice areas, each with what became of it, the method,
+ * and a way to discuss a similar question. Grouped by shared practice area, which is a classification,
  * not a claim that the cases influenced each other.
  */
 function NextActions({ slug, related }: { slug: string; related: NonNullable<ReadingPageData['related']> }) {
-  const mine = caseCapabilities[slug] ?? []
-  const groups = mine.map(id => ({ id, label: capabilityLabel(id)!, cases: related.filter(item => caseCapabilities[item.slug]?.includes(id)) })).filter(group => group.cases.length)
+  const mine = caseAreas[slug] ?? []
+  const groups = mine.map(id => ({ id, label: areaLabel(id)!, cases: related.filter(item => caseAreas[item.slug]?.includes(id)) })).filter(group => group.cases.length)
   return <section className="reading-next" aria-labelledby="reading-next-title">
     <h2 id="reading-next-title">Where to go next</h2>
-    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {inSentence(group.label)} work</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {inSentence(group.label)} work</a></dd></div>)}</dl> : null}
-    <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
+    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label}</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label} case studies</a></dd></div>)}</dl> : null}
+    <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate: methods and practice</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }
 
-/** One case card, in the directive's order: setting, title, problem, my part, what changed, capabilities. */
+/** One case card, in the directive's order: setting, title, problem, my part, what changed, practice areas. */
 function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entries'][number]; fixture: boolean; candidate: boolean }) {
   const brief = entry.brief
-  const caps = fixture ? [] : capabilitiesOf(entry.slug)
-  return <li data-capabilities={caps.map(cap => cap.id).join(' ')}>
+  const areas = fixture ? [] : areasOf(entry.slug)
+  return <li data-areas={areas.map(area => area.id).join(' ')}>
     {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h2>
@@ -251,29 +264,42 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
-    {caps.length ? <p className="reading-card-capabilities"><span className="reading-card-label">Shows:</span> {caps.map(cap => cap.label).join(' · ')}</p> : null}
+    {areas.length ? <p className="reading-card-areas"><span className="reading-card-label">Practice areas:</span> {areas.map(area => area.label).join(' · ')}</p> : null}
     <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title)}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title)}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
   </li>
 }
 
 /**
- * Optional capability filter: every case shows by default and without
- * JavaScript; the filter appears once the page is interactive, keeps its state in the address
- * (?capability=…), announces the result count, and always offers All work.
+ * Optional practice-area filter: every case shows by default and without JavaScript; the filter appears once
+ * the page is interactive, keeps its state in the address (?area=…), announces the result count, and always
+ * offers All work. Links made before the migration (?capability=…, or an earlier area id) resolve through the
+ * aliases and are rewritten to the current address in place.
  */
-function useCapabilityFilter(available: readonly string[]) {
+function useAreaFilter(available: readonly string[]) {
   const [enhanced, setEnhanced] = React.useState(false)
   const [active, setActive] = React.useState<string | null>(null)
   React.useEffect(() => {
     setEnhanced(true)
-    const read = () => { const value = new URLSearchParams(location.search).get('capability'); setActive(value && available.includes(value) ? value : null) }
+    const read = () => {
+      const params = new URLSearchParams(location.search)
+      const asked = params.get('area') ?? params.get('capability')
+      const value = resolveArea(asked)
+      setActive(value && available.includes(value) ? value : null)
+      if (asked && (params.has('capability') || value !== asked)) {
+        const url = new URL(location.href)
+        url.searchParams.delete('capability')
+        if (value) url.searchParams.set('area', value); else url.searchParams.delete('area')
+        history.replaceState(history.state, '', url)
+      }
+    }
     read(); addEventListener('popstate', read)
     return () => removeEventListener('popstate', read)
   }, [available.join(' ')])
   const choose = (value: string | null) => {
     setActive(value)
     const url = new URL(location.href)
-    if (value) url.searchParams.set('capability', value); else url.searchParams.delete('capability')
+    url.searchParams.delete('capability')
+    if (value) url.searchParams.set('area', value); else url.searchParams.delete('area')
     history.pushState(null, '', url)
   }
   return { enhanced, active, choose }
@@ -282,26 +308,23 @@ function useCapabilityFilter(available: readonly string[]) {
 function Collection({ projection, fixture, candidate = false }: { projection: ReadingContext; fixture: boolean; candidate?: boolean }) {
   const investigations = projection.entries.filter(entry => entry.kind === 'investigation')
   const patterns = projection.entries.filter(entry => entry.kind === 'pattern')
-  const groups = fixture ? [] : demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
-  const filter = useCapabilityFilter(groups.map(group => group.id))
-  const shown = filter.active ? investigations.filter(entry => entry.slug && caseCapabilities[entry.slug]?.includes(filter.active as never)) : investigations
-  const activeLabel = filter.active ? capabilityLabel(filter.active) : undefined
+  const groups = fixture ? [] : demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
+  const filter = useAreaFilter(groups.map(group => group.id))
+  const shown = filter.active ? investigations.filter(entry => entry.slug && caseAreas[entry.slug]?.includes(filter.active as never)) : investigations
+  const activeLabel = filter.active ? areaLabel(filter.active) : undefined
   return (
     <>
       <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : professionalFunctions.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
-        <p id="reading-filter-label" className="reading-filter-label">Show work by capability <span className="reading-filter-optional">(optional)</span></p>
+        <p id="reading-filter-label" className="reading-filter-label">Show work by practice area <span className="reading-filter-optional">(optional)</span></p>
         <ul>
           <li><button type="button" aria-pressed={!filter.active} onClick={() => filter.choose(null)}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
           {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={() => filter.choose(group.id)}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
         </ul>
         <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
       </div> : null}
-      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that capability.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
-      {groups.length ? <section className="reading-by-capability" aria-labelledby="reading-by-capability-title">
-        <h2 id="reading-by-capability-title">The work, by capability</h2>
-        <dl>{groups.map(group => <div key={group.id}><dt>{group.label}</dt><dd><p>{group.text}</p><ul>{group.slugs.map(slug => { const entry = investigations.find(item => item.slug === slug)!; return <li key={slug}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a> <span className="reading-kicker">{caseLabel(slug)}</span></li> })}</ul></dd></div>)}</dl>
-      </section> : null}
+      <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
+      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {patterns.length ? <section className="reading-patterns" aria-labelledby="reading-patterns-title"><p className="reading-kicker">Connected interpretation</p><h2 id="reading-patterns-title">Patterns to investigate</h2><ul>{patterns.map(entry => <li key={entry.id}><a href={publicPath(entry.path)}>{entry.title}</a><p>{entry.summary}</p></li>)}</ul></section> : null}
     </>
   )

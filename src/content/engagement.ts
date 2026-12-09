@@ -1,3 +1,5 @@
+import type { PracticeAreaId } from './capabilities'
+
 /**
  * Work with me: what bringing Sami in looks like. Owner-supplied wording (29 November 2026), turned into first
  * person where it addressed the owner. Formats carry typical durations, not commitments; prices are not
@@ -19,38 +21,46 @@ export const bringMeIn = [
   'When your organization wants to discover opportunities it has not yet recognized.',
 ] as const
 
-/** Four conditions that bring organizations to the practice, not fixed service packages. `shown` lists case slugs. */
-export const entryPoints = [
-  {
-    id: 'diagnosis', title: 'Organizational diagnosis', line: 'Understand why the problem keeps returning.',
+/**
+ * Where an engagement might begin: one starting point per practice area, the site's one classification
+ * (directive PC-2026-12-08 §6: align engagement text, no third taxonomy). The wording is the owner's of
+ * 29 November, regrouped from the four earlier starting points (Organizational diagnosis; Research and
+ * measurement strategy; Strategic discovery and innovation; Knowledge and systems enablement), whose
+ * anchors stay on the matching area. The cases come from the practice-area registry, not a separate list.
+ */
+export const areaStartingPoints = {
+  'process-evaluation': {
+    was: ['diagnosis'],
+    line: 'Understand why the problem keeps returning.',
     when: 'Your organization has invested in solutions, but operational friction, recurring errors or undesirable outcomes persist.',
-    investigate: 'Underlying assumptions, workflows, information exchanges, decision points and organizational dependencies.',
     receive: ['An evidence-backed account of the problem.', 'A representation of its underlying mechanisms.', 'Alternative explanations and intervention opportunities.', 'Recommendations for action and further investigation.'],
-    shown: ['claims-operations', 'operational-friction', 'telematics'],
   },
-  {
-    id: 'research', title: 'Research and measurement strategy', line: 'Determine whether you’re asking the right questions.',
-    when: 'Your organization collects information but struggles to interpret it, reconcile conflicting findings or determine what should be measured.',
-    investigate: 'Research instruments, measurement assumptions, information quality, interpretation practices and unanswered strategic questions.',
-    receive: ['An assessment of existing research and measures.', 'Refined research questions.', 'Proposed instruments and investigative methods.', 'An evidence-based decision framework.'],
-    shown: ['brand-research', 'telematics', 'accessibility-ai'],
-  },
-  {
-    id: 'discovery', title: 'Strategic discovery and innovation', line: 'Discover opportunities your organization hasn’t recognized yet.',
+  'technology-assessment': {
+    was: ['discovery'],
+    line: 'Know what a tool, resource or opportunity can do before you commit to it.',
     when: 'Your organization faces emerging technologies, changing operating conditions, competing priorities or uncertainty about its future direction.',
-    investigate: 'Emerging needs, organizational assumptions, stakeholder perspectives, available capabilities and relationships between seemingly disconnected opportunities.',
-    receive: ['Shared problem definitions.', 'A structured opportunity landscape.', 'Strategic alternatives and evaluation criteria.', 'Facilitated alignment and recommendations.'],
-    shown: ['enterprise-ai', 'accessibility-ai'],
+    receive: ['A structured opportunity landscape.', 'Strategic alternatives and evaluation criteria.'],
     alsoShown: { label: 'Strategic foresight program', href: '/about/#about-history-title' },
   },
-  {
-    id: 'enablement', title: 'Knowledge and systems enablement', line: 'Strengthen what your organization is capable of doing.',
-    when: 'Critical knowledge is fragmented, processes depend on particular individuals, teams struggle to adapt, or existing tools constrain what people can accomplish.',
-    investigate: 'Knowledge transmission, information architecture, operational dependencies, human behavior and the conditions supporting independent action.',
-    receive: ['Knowledge and workflow architecture assessments.', 'Redesigned information structures or processes.', 'Prototypes, resources and learning frameworks.', 'Recommendations for sustainable organizational ownership.'],
-    shown: ['knowledge-publishing', 'knowledge-binder', 'claims-operations', 'civic-service'],
+  measurement: {
+    was: ['research'],
+    line: 'Determine whether you’re asking the right questions.',
+    when: 'Your organization collects information but struggles to interpret it, reconcile conflicting findings or determine what should be measured.',
+    receive: ['An assessment of existing research and measures.', 'Refined research questions.', 'Proposed instruments and investigative methods.', 'An evidence-based decision framework.'],
   },
-] as const
+  'knowledge-systems': {
+    was: ['enablement'],
+    line: 'Make critical knowledge usable by the people who need it.',
+    when: 'Critical knowledge is fragmented, processes depend on particular individuals, or existing tools constrain what people can accomplish.',
+    receive: ['Knowledge and workflow architecture assessments.', 'Redesigned information structures or processes.', 'Prototypes, resources and learning frameworks.'],
+  },
+  'organizational-capacity': {
+    was: [],
+    line: 'Strengthen what your organization is capable of doing.',
+    when: 'Teams disagree about what the problem is, or struggle to adapt and act on what they understand.',
+    receive: ['Shared problem definitions.', 'Facilitated alignment and recommendations.', 'Recommendations for sustainable organizational ownership.'],
+  },
+} as const satisfies Record<PracticeAreaId, { was: readonly string[]; line: string; when: string; receive: readonly string[]; alsoShown?: { label: string; href: string } }>
 
 /** How an engagement unfolds: Test. Show. Enable., operationalized. Not every engagement needs every stage. */
 export const engagementStages = [
@@ -97,7 +107,7 @@ export const takeaway = [
   'The appropriate outcome depends on what the investigation reveals.',
 ] as const
 
-/** Where the practice is going: three connected dimensions. */
+/** Where the practice is going: three connected dimensions, stated in one paragraph on Work with me. */
 export const practiceDimensions = [
   { title: 'Investigate for institutions', text: 'Applied research, organizational diagnosis and systems strategy.', form: 'Project-based professional engagements.' },
   { title: 'Teach others to investigate', text: 'Critical thinking, research methods, problem framing, interpretation and organizational learning.', form: 'Workshops, classes, mentoring and facilitation.' },

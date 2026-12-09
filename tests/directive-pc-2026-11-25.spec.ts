@@ -1,52 +1,54 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { capabilities, caseCapabilities, methodFamilies, researchAgenda } from '../src/content/capabilities'
+import { caseAreas, methodFamilies, practiceAreas, researchAgenda } from '../src/content/capabilities'
 
 /** recognition, capability discovery, engagement and honest contact. */
 const origin = 'http://127.0.0.1:4175'
 const published = ['claims-operations', 'brand-research', 'enterprise-ai', 'telematics', 'civic-service', 'accessibility-ai', 'operational-friction', 'knowledge-binder', 'knowledge-publishing']
 
-test('the capability registry covers every published case, and every capability and method points at published work', () => {
-  expect(Object.keys(caseCapabilities).sort()).toEqual([...published].sort())
-  for (const capability of capabilities) expect(published.some(slug => caseCapabilities[slug].includes(capability.id)), capability.id).toBe(true)
+test('the practice-area registry covers every published case, and every area and method points at published work', () => {
+  expect(Object.keys(caseAreas).sort()).toEqual([...published].sort())
+  for (const area of practiceAreas) expect(published.some(slug => (caseAreas[slug as keyof typeof caseAreas] as readonly string[]).includes(area.id)), area.id).toBe(true)
   for (const family of methodFamilies) for (const method of family.methods) for (const slug of method.slugs) expect(published).toContain(slug)
   for (const item of researchAgenda) for (const slug of item.slugs) expect(published).toContain(slug)
 })
 
-test('without JavaScript, Work lists all nine cases with problem, my part and what changed, plus a by-capability index', async ({ browser }) => {
+test('without JavaScript, Work lists all nine cases with problem, my part, what changed and their practice areas', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
-    await page.goto(`${origin}/investigations/?capability=measurement`)
+    await page.goto(`${origin}/investigations/?area=measurement`)
     await expect(page.locator('.reading-cards > li')).toHaveCount(9)
     await expect(page.locator('.reading-filter')).toHaveCount(0)
     await expect(page.locator('.reading-card-brief').first()).toContainText('My part')
-    await expect(page.getByRole('heading', { name: 'The work, by capability' })).toBeVisible()
+    await expect(page.locator('.reading-card-areas')).toHaveCount(9)
+    // One index only (directive §6): no second, by-capability list under the cards.
+    await expect(page.getByRole('heading', { name: /by capability/i })).toHaveCount(0)
   } finally { await context.close() }
 })
 
-test('the capability filter is optional, keyboard operable, announces its count and keeps state in the address', async ({ page }) => {
+test('the practice-area filter is optional, keyboard operable, announces its count and keeps state in the address', async ({ page }) => {
   await page.goto(`${origin}/investigations/`)
   await expect(page.locator('.reading-cards > li')).toHaveCount(9)
-  const filter = page.getByRole('group', { name: /Show work by capability/ })
-  await filter.getByRole('button', { name: /Responsible AI/ }).focus()
+  const filter = page.getByRole('group', { name: /Show work by practice area/ })
+  await filter.getByRole('button', { name: /Process & Program Evaluation/ }).focus()
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\?capability=responsible-ai$/)
+  await expect(page).toHaveURL(/\?area=process-evaluation$/)
   await expect(page.locator('.reading-cards > li')).toHaveCount(2)
-  await expect(page.getByRole('status')).toContainText('Showing 2 of 9 case studies: Responsible AI.')
-  await expect(filter.getByRole('button', { name: /Responsible AI/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('status')).toContainText('Showing 2 of 9 case studies: Process & Program Evaluation.')
+  await expect(filter.getByRole('button', { name: /Process & Program Evaluation/ })).toHaveAttribute('aria-pressed', 'true')
   await filter.getByRole('button', { name: /All work/ }).click()
   await expect(page.locator('.reading-cards > li')).toHaveCount(9)
-  await page.goto(`${origin}/investigations/?capability=knowledge-systems`)
+  await page.goto(`${origin}/investigations/?area=knowledge-systems`)
   await expect(page.locator('.reading-cards > li')).toHaveCount(4)
 })
 
-test('the homepage orients first: identity, tagline, explore and work-with-me actions, capabilities and three pathways', async () => {
+test('the homepage orients first: identity, tagline, explore and work-with-me actions, practice areas and three pathways', async () => {
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain('Increasing understanding, effectiveness, and adaptability in complex systems.')
   expect(home).toMatch(/href="\/investigations\/"[^>]*>See the case studies/)
   expect(home).toContain('>Work with me')
-  for (const capability of capabilities) expect(home).toContain(`href="/investigations/?capability=${capability.id}"`)
+  for (const area of practiceAreas) expect(home).toContain(`href="/investigations/?area=${area.id}"`)
   for (const reason of ['employment', 'organization', 'research']) expect(home).toContain(`href="/contact/?reason=${reason}"`)
   // No résumé link until an approved file exists.
   expect(home).not.toContain('View my résumé')
@@ -78,10 +80,10 @@ test('About gives titles as held, education, and a résumé request, without nam
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })
 
-test('every case ends with capability-grouped next steps, the method and a way to discuss a similar question', async () => {
+test('every case ends with next steps grouped by practice area, the method and a way to discuss a similar question', async () => {
   const html = await readFile('dist/investigations/knowledge-binder/index.html', 'utf8')
   expect(html).toContain('Where to go next')
-  expect(html).toContain('href="/investigations/?capability=knowledge-systems"')
+  expect(html).toContain('href="/investigations/?area=knowledge-systems"')
   expect(html).toContain('href="/contact/?reason=organization"')
 })
 
