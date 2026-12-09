@@ -96,3 +96,15 @@ From directive PC-2026-12-08 §7 ([public copy](PC-2026-12-08-RECRUITMENT-DIRECT
 - **AutoText:** the 445,786 figure is disputed between characters and words. Repeat neither reading as established, and infer no time saving, until it is checked against the original counter and its definition.
 - **Police-report workflow:** manual-only address ID verification may confound the task conditions; it is noted with the withheld timing.
 - **Vote Huntsville, inquiry and grant:** keep candidate questionnaires and responses apart from voter research, and invent no survey, sample, findings, or instrument. Grant wording stays “publicly awarded to United Women of Color” and “offered the chance to co-sign”, never “co-signed”. Later consultation on request for Vote Huntsville and Love Huntsville is separate from active leadership; invent no end date for it.
+
+## Evidence directive — 9 December 2026
+
+From the owner's evidence directive of 9 December ([public record](DEC-09-EVIDENCE-DIRECTIVE.md)). Explicit owner corrections outrank old résumés and site copy; where they still disagree, the narrower claim stays public and the conflict waits in the private evidence queue.
+
+- **Trust case:** Sami *helped design* the survey and designed its measurement split (agreement apart from trust influence). Don't write that Sami designed the survey. The interview sequence and the perception mapping co-built with two marketing and analytics leads stay as they are; the research partner fielded the survey.
+- **Storm-hit hub workflow:** distribution across countries is Sami's account. The time saving is a retrospective estimate with no calculation available; label it so wherever it appears, and keep it out of one-line summaries. Teammate credit for the shared response belongs in the case, not only in its limits.
+- **Foresight program:** “a cohort of 12 … at a company of more than 66,000 employees”. Never “one of 12 out of 66,000”, which implies a selection ratio nobody measured.
+- **2017–2018 web role:** described by function (graphic design and web development) until the official title is confirmed. Don't use “UX Designer”, a formal department head or Creative Director title, budget or approval authority, team size, project counts, or the reason for leaving. Reconstructed artifacts carry the label “Reconstructed from memory — illustrative, not an original client record”.
+- **Consumer-technology employment:** one continuous employment with assignments listed under it. Don't infer dates of retail work after the last assignment, and don't present the assignments as separate jobs.
+- **Degree:** completed 2016. The start year stays off the site until it has a source.
+- **Enterprise AI:** the owner's 23 November wording (two ideas, one combined team) stands over “led the largest team” until the original record settles it. Never imply leadership of all seven teams or ownership of the program.

@@ -43,11 +43,18 @@ const inquiry = [
   ['Revise', 'Change the model in response to evidence, then consider what that changes about action.'],
 ] as const
 
-/** Each move's output, with an example from a published investigation. */
-const practiceOutputs = [
-  { move: 'Test', output: 'A better explanation of what is causing the problem, tested against the record.', example: 'Insurance operations: the errors were real, but when they were found was the problem.', href: '/investigations/claims-operations/' },
-  { move: 'Show', output: 'The evidence, alternatives and uncertainty laid out so a decision-maker can weigh them.', example: 'Customer research: agreement and trust influence, measured and reported separately.', href: '/investigations/brand-research/' },
-  { move: 'Enable', output: 'A change people can carry out and keep using: a checkpoint, a resource, a format.', example: 'Insurance operations: guides and training built from administrators’ knowledge, in use statewide.', href: '/investigations/claims-operations/' },
+/**
+ * The three moves as six connected stages (evidence directive, 9 December §7): capabilities described as one
+ * sequence, not separate job identities. Each stage links to one published case that shows it; a link is an
+ * instance, not a credential, and not every piece of work needs every stage.
+ */
+const practiceStages = [
+  { move: 'Test', stage: 'Contextual inquiry and framing', output: 'What the question is, before a method or a fix is chosen.', slug: 'claims-operations', example: 'the errors were real, but when they were found was the problem' },
+  { move: 'Test', stage: 'Mixed-method research', output: 'Interviews, observation, surveys and records, each asked what it can answer.', slug: 'brand-research', example: 'interviews, then a survey that asked about agreement and trust influence separately' },
+  { move: 'Show', stage: 'Opportunity synthesis and design', output: 'Scattered requests or findings turned into options a group can compare and choose among.', slug: 'enterprise-ai', example: '38 proposals synthesized into eight shared challenge areas' },
+  { move: 'Show', stage: 'Feasibility and viability', output: 'What a tool, resource or format can do in practice, before an organization commits to it.', slug: 'accessibility-ai', example: 'what passing automated checks did and didn’t settle' },
+  { move: 'Enable', stage: 'Implementation and adoption', output: 'A change people carry out and keep using: a checkpoint, a resource, a format.', slug: 'claims-operations', example: 'guides built from administrators’ knowledge, in use statewide' },
+  { move: 'Enable', stage: 'Evaluation and learning', output: 'What changed, what was not measured, and the question that comes next.', slug: 'telematics', example: 'a usable app and a recommended program, evaluated as different questions' },
 ] as const
 
 /** The anatomy of a public case page, for the annotated plate on Practice. Structural, with no case claims. */
@@ -65,8 +72,9 @@ function Practice() {
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
     <PracticeInMotion example={{ label: 'Insurance operations', href: publicPath('/investigations/claims-operations/'), left: 'Delivered', right: 'Verified', test: 'Paperwork could be marked delivered, and payment released, before anyone confirmed it was sufficient.', show: 'A delivery status records a handoff. Verification checks that the paperwork is sufficient.', enable: 'Payment now waits for verification, so problems are found before a claim looks finished. The guides and training have been used statewide, across all four offices, for 2+ years, and every quarter’s new hires learn from them.' }}/>
     {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
-    <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
-      <dl className="pc-inquiry-list">{practiceOutputs.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.output} <a href={publicPath(item.href)}>{item.example}</a></dd></div>)}</dl>
+    <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
+      <p>The three moves unfold as connected stages, from framing the question to learning what changed. Not every piece of work needs all six; each links to a case study that shows it.</p>
+      <dl className="pc-inquiry-list">{(['Test', 'Show', 'Enable'] as const).map(move => <div key={move}><dt>{move}</dt>{practiceStages.filter(item => item.move === move).map(item => <dd key={item.stage}><strong>{item.stage}.</strong> {item.output} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}: {item.example}</a></dd>)}</div>)}</dl>
     </section>
     <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
       <p>Methods I have used in published case studies. A link shows one instance, not a formal credential in the method.</p>
@@ -320,11 +328,12 @@ function About() {
     <CareerThread/>
     <section className="pc-section pc-history" aria-labelledby="about-history-title">
       <h2 id="about-history-title">Career history</h2>
-      <p>Employers are described rather than named on this site. <a href={publicPath('/contact/?reason=employment')}>Request my résumé</a> for names, dates and titles.</p>
+      <p>Newest first. Employers are described rather than named on this site. <a href={publicPath('/contact/?reason=employment')}>Request my résumé</a> for names and titles.</p>
       <div className="pc-history-scroll" role="region" aria-labelledby="about-history-title" tabIndex={0}>
         <table className="pc-history-table">
-          <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting</th></tr></thead>
-          <tbody>{careerHistory.map(item => <tr key={item.role}><td>{item.years}</td><th scope="row">{item.role}{'note' in item ? <span className="pc-history-note">{item.note}</span> : null}</th><td>{item.setting}</td></tr>)}</tbody>
+          <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting and assignments</th></tr></thead>
+          {/* Assignments sit under the one employment they belong to, not as separate jobs (evidence directive, 9 December). */}
+          <tbody>{careerHistory.map(item => <tr key={item.role}><td>{item.years}</td><th scope="row">{item.role}{item.note ? <span className="pc-history-note">{item.note}</span> : null}</th><td>{item.setting}{item.assignments ? <ul className="pc-history-assignments">{item.assignments.map(part => <li key={part.text}>{part.years ? <span className="pc-history-when">{part.years}</span> : null}{part.text}{part.proof ? <> · <a href={publicPath(part.proof.href)}>{part.proof.label} case study</a></> : null}</li>)}</ul> : null}</td></tr>)}</tbody>
         </table>
       </div>
       <h3>Recognition</h3>
@@ -332,7 +341,7 @@ function About() {
       <h3>Speaking</h3>
       <ul className="pc-speaking">{speaking.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="pc-speaking-where">{item.where}</span>{item.text ? <> {item.text}</> : null}</li>)}</ul>
       <h3>Education</h3>
-      <p><strong>{education.degree}</strong>, {education.school}. {education.minors}.</p>
+      <p><strong>{education.degree}</strong>, {education.school}, {education.completed}. {education.minors}.</p>
       <p><a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
     </section>
     <section className="pc-section pc-storm" aria-labelledby="about-storm-title">

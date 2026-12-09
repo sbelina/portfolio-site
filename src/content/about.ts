@@ -2,7 +2,8 @@
  * About-page positioning and the storm-workflow example.
  * The owner wrote the supporting points to themself ("You don’t simply research…"); the site states them
  * in the first person. The storm workflow is reconstructed from the owner's account: the original was not
- * saved, and the time saved is the owner's estimate, not a measurement.
+ * saved, and the time saved is the owner's retrospective estimate, not a measurement (evidence directive,
+ * 9 December: distribution stays attributed to the owner's account; the estimate never headlines).
  */
 /** The locked foundational principle (directive PC-2026-12-08 §2.1, D2): primary; it opens Practice's philosophical section. */
 export const foundationalPrinciple = 'Before questioning people’s decisions, investigate the conditions under which they’re made.'
@@ -37,8 +38,8 @@ export const stormWorkflow = {
     { title: 'Set expectations', text: 'Explain the storm and the delay, and when to chat back in for advanced order support if it hasn’t arrived by the expected date.' },
     { title: 'Flag and note the shipment', text: 'Mark it as related to the issue and leave notes, so the next person sees the history.' },
   ],
-  outcome: 'Team leadership distributed the workflow across the United States, Canada and beyond. By my estimate it cut the time of those chats by about a third.',
-  label: 'FIG · Reconstructed from memory · the original wasn’t saved · the time saved is my estimate, not a measurement',
+  outcome: 'By my account, team leadership distributed the workflow across the United States, Canada and beyond. My retrospective estimate is that it cut the time of those chats by about a third; the calculation isn’t available.',
+  label: 'FIG · Reconstructed from memory · the original wasn’t saved · the time saved is my retrospective estimate, not a measurement',
   why: 'It is the earliest version of a pattern in my later work: notice the condition that keeps coming back, then build the shared response once.',
 } as const
 
@@ -55,8 +56,8 @@ export const continuingQuestions = 'I develop continuing questions beyond the im
 export const readiness = {
   intro: 'These are the responsibilities I am prepared to take on next. Each is already part of the published work.',
   items: [
-    { area: 'Complex discovery initiatives', text: 'Framing an uncertain field of ideas or problems so an organization can choose among them.', shown: 'I led the synthesis of 38 AI proposals into eight shared challenge areas, walked it through with innovation leadership, and was a lead and coach for seven teams in the sprint.', slug: 'enterprise-ai' },
-    { area: 'Cross-functional research programs', text: 'Designing research several functions can rely on, and carrying its findings beyond the team that asked.', shown: 'I co-built a perception-mapping framework with marketing and analytics leads and separated agreement from trust influence in a survey of more than 800 responses; 13 people across four functions discussed the readout.', slug: 'brand-research' },
-    { area: 'Strategic problem framing', text: 'Recognizing when the question being asked is the wrong one, and building the evidence to change it.', shown: 'Without an assignment, I built the evidence record, brought it to management and led the change that aligned three departments on one definition of complete.', slug: 'claims-operations' },
+    { area: 'Complex discovery initiatives', text: 'Framing an uncertain field of ideas or problems so an organization can choose among them.', shown: 'I led the synthesis of 38 AI proposals into eight shared challenge areas, walked it through with innovation leadership, and was a lead and coach in the sprint, working with seven teams. The innovation team owned the program.', slug: 'enterprise-ai' },
+    { area: 'Cross-functional research programs', text: 'Designing research several functions can rely on, and carrying its findings beyond the team that asked.', shown: 'I proposed a perception-mapping framework and co-built it with two marketing and analytics leads, and, helping design the survey, kept agreement and trust influence apart. The research partner fielded it and collected more than 800 responses; 13 people across four functions discussed the readout.', slug: 'brand-research' },
+    { area: 'Strategic problem framing', text: 'Recognizing when the question being asked is the wrong one, and building the evidence to change it.', shown: 'Without an assignment, I built the evidence record and brought it to management, which approved moving verification before payment. I led the change that aligned three departments on one definition of complete.', slug: 'claims-operations' },
   ],
 } as const

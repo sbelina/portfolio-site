@@ -5,7 +5,8 @@
  * Organizations are not named. Each is described by what makes it recognizable in its own field, which
  * keeps the published case studies from being attributed to a named employer.
  *
- * Owner facts used: degree 2011–2016; early roles at a web-hosting company and others in 2012–2013, during
+ * Owner facts used: degree completed 2016 (its start year is held until sourced: evidence directive, 9 December);
+ * early roles at a web-hosting company and others in 2012–2013, during
  * the degree; 2019–2022 consumer technology (from the owner's own summary: knowledge structures, publishing, customer-support friction, governance, resource usefulness); 2022–2026 enterprise insurance;
  * the "Next" line. Earlier roles and specifics added from the owner's résumés and answers, approved
  * November 2026 ("I approve"). Titles and figures the owner has not confirmed stay out.
@@ -32,16 +33,17 @@ export type Era = {
 export const careerEras: readonly Era[] = [
   {
     id: 'foundations',
-    years: '2011–2019',
+    years: '2012–2019',
     title: 'Foundations',
     subtitle: 'Design, code and access',
     sector: 'design, web and technical roles',
-    setting: 'A design degree (2011–2016), with roles at a web-hosting company serving small businesses (2012–2013), a summer camp (2015–2016), a web design firm (2017–2018) and an authorized device-repair provider (2018–2019)',
+    setting: 'A design degree (completed 2016), with roles at a web-hosting company serving small businesses (2012–2013), a summer camp (2015–2016), a web design firm (2017–2018) and an authorized device-repair provider (2018–2019)',
     turn: 'I learned that working and usable are separate tests.',
     parts: [
       { text: 'Consulted small-business owners on hosting, websites and being found in search' },
       { text: 'Designed a summer-long arts program for ages 4 to 17, and restored a kiln to teach ceramics' },
-      { text: 'Introduced wireframes and mockups across a design department, and restructured how its work was filed' },
+      { text: 'Introduced wireframes and mockups across a design department, restructured how its work was filed, and defined its standards for accessibility, SEO and customer communication' },
+      { text: 'Assessed prospective clients’ websites with a newly hired sales manager for sales conversations, and built a reusable plan of sales, project-management and design handoffs' },
       { text: 'Handled the bulk of repairs during a battery-replacement program, as a front-line technical lead' },
       { text: 'Made accessibility part of the build, not a review at the end', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
     ],
@@ -55,7 +57,7 @@ export const careerEras: readonly Era[] = [
     setting: 'A global consumer-technology company known for its devices and its support experience',
     turn: 'I learned that support friction often starts in how knowledge is structured.',
     parts: [
-      { text: 'Spotted a recurring storm-delivery problem in support chats and built the workflow leadership shared across countries; by my estimate it cut the time spent on those chats by about a third' },
+      { text: 'Traced recurring delivery questions in support chats to one storm-hit shipping hub, and built a shared response with a conditional escalation path; by my account, team leadership distributed it across countries' },
       { text: 'Audited the tags a team’s reporting depended on and condensed them into a structure the team kept and maintained', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Designed the attributes for a worldwide audit of who learning content represented', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
       { text: 'Led a quarter’s learning collections for four partner audiences, on a six-month assignment' },
@@ -74,11 +76,11 @@ export const careerEras: readonly Era[] = [
       { text: 'Diagnosed operational failures without an assignment, and moved where verification happens', proof: { label: 'Insurance operations · process & service design', href: '/investigations/claims-operations/' } },
       { text: 'Automated repetitive entry with tools we already had; peers, a supervisor and a manager adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
       { text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' } },
-      { text: 'Designed survey measures that kept agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' } },
+      { text: 'Helped design survey measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' } },
       { text: 'Recovered usability findings when the session audio failed', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' } },
       { text: 'Led the synthesis of 38 AI proposals into 8 shared challenge areas, and coached in the sprint', proof: { label: 'Enterprise innovation · opportunity synthesis', href: '/investigations/enterprise-ai/' } },
       { text: 'Originated an AI-assisted development experiment, and evaluated what automated checks miss', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
-      { text: 'Selected as one of 12, from more than 66,000 employees, for an enterprise strategic foresight program' },
+      { text: 'Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees' },
     ],
   },
 ] as const
@@ -96,32 +98,55 @@ export const careerNext = {
 } as const
 
 /**
- * Conventional career history: titles as the owner held them, from the
- * owner's résumés and answers. Employers stay described, not named, until the owner approves
- * naming them. The current role is described by its function
- * at the owner's preference; the official title appears on the résumé, which is available on request.
+ * Conventional career history: dated, newest first, from the owner's résumés and answers, with the evidence
+ * directive of 9 December. Employers stay described, not named. A role is a functional description where the
+ * official title is unconfirmed or held back. Assignments sit under the one continuous employment they belong
+ * to: they were not separate full-time jobs, and dates outside the recorded assignments are not inferred.
  */
-export const careerHistory = [
-  { years: '2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Described by function; the official title is on the résumé.' },
-  { years: '2021', role: 'Publishing Specialist (six-month contract loan-in)', setting: 'Sales enablement, a global consumer-technology company' },
-  { years: '2020–2021', role: 'Service Chat Specialist', setting: 'Remote customer support, the same company' },
-  { years: '2019–2021', role: 'Product Zone Specialist; selected for Creative', setting: 'Retail, the same company' },
-  { years: '2020', role: 'Co-founder; Creative Director & Technical Lead (May–December)', setting: 'Vote Huntsville, a volunteer civic-information nonprofit', note: 'Active leadership in 2020; later consultation on request is separate.' },
+export type HistoryRow = {
+  years: string
+  role: string
+  setting: string
+  note?: string
+  /** Assignments within this employment, each with its own dates and, where published, its case study. */
+  assignments?: readonly { years?: string; text: string; proof?: Proof }[]
+}
+
+export const careerHistory: readonly HistoryRow[] = [
+  { years: 'Sep 2022–present', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers', note: 'Described by function; the official title is on the résumé. The research and innovation work listed with it ran alongside the role as separate assignments.', assignments: [
+    { text: 'Claims process investigation, guide and training', proof: { label: 'Claims operations', href: '/investigations/claims-operations/' } },
+    { text: 'Operational automation and the administrators’ binder', proof: { label: 'Operational automation', href: '/investigations/operational-friction/' } },
+    { text: 'Customer and product research: a trust study and usability research', proof: { label: 'Brand trust', href: '/investigations/brand-research/' } },
+    { text: 'AI proposal synthesis and sprint coaching; an AI-assisted development experiment', proof: { label: 'Enterprise AI', href: '/investigations/enterprise-ai/' } },
+    { years: '2026', text: 'Enterprise strategic foresight program, in a cohort of 12' },
+  ] },
+  { years: 'Jul 2019–Jul 2022', role: 'Product Zone Specialist', setting: 'A global consumer-technology company', note: 'One continuous employment: retail was the home role, with the assignments listed with it. Dates after the last assignment are not recorded here.', assignments: [
+    { years: 'Nov 2019–Jan 2020', text: 'Selected for Creative, a career experience in retail teaching' },
+    { years: 'Aug 2020–Jun 2021', text: 'Service Chat Specialist, remote customer support; selected for advanced order support in October 2020' },
+    { years: '2021', text: 'Publishing Specialist, sales enablement: a six-month contract loan-in', proof: { label: 'Knowledge publishing', href: '/investigations/knowledge-publishing/' } },
+  ] },
+  { years: '2020', role: 'Co-founder; Creative Director & Technical Lead (May–December)', setting: 'Vote Huntsville, a volunteer civic-information nonprofit', note: 'Active leadership in 2020; later consultation on request is separate.', assignments: [
+    { text: 'Civic information service', proof: { label: 'Vote Huntsville', href: '/investigations/civic-service/' } },
+  ] },
   { years: '2018–2019', role: 'Certified Technical Expert', setting: 'An authorized device-repair provider' },
-  { years: '2017–2018', role: 'UX Designer', setting: 'A web design firm' },
+  { years: 'Jul 2017–Jan 2018', role: 'Graphic design and web development', setting: 'A web design firm', note: 'A functional description; the official title is not confirmed.', assignments: [
+    { text: 'Client discovery: assessed prospective clients’ websites, technology and online presence with a newly hired sales manager, and co-developed a handout for sales conversations' },
+    { text: 'Delivery: a reusable planning template mapping sales, project-management and design responsibilities and handoffs, and department standards for accessibility, SEO, customer communication and file organization' },
+    { text: 'Technical feasibility: identified hardware and asset-organization constraints in design prototypes, and secured memory upgrades for the design workstations' },
+  ] },
   { years: '2015–2016', role: 'Arts & Crafts Director, Creative Director, Unit Leader, Ropes Facilitator', setting: 'A summer camp (titles held at different points)' },
   { years: '2012–2013', role: 'Small Business Consultant', setting: 'A web-hosting and domain company' },
-] as const
+]
 
 /** Education, from the owner's résumés; listed as the owner's directive gives it. */
-export const education = { degree: 'BA, Interdisciplinary Design', school: 'Iowa State University', minors: 'Minors in Digital Media and Philosophy' } as const
+export const education = { degree: 'BA, Interdisciplinary Design', school: 'Iowa State University', completed: '2016', minors: 'Minors in Digital Media and Philosophy' } as const
 
 /**
  * Recognition.
  * From the owner's résumé of 23 November 2026; the employer stays unnamed.
  */
 export const recognition = [
-  { year: '2026', text: 'Selected as one of 12, from more than 66,000 employees, for an enterprise strategic foresight program.' },
+  { year: '2026', text: 'Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.' },
 ] as const
 
 /** Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional. */

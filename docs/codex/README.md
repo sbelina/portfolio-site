@@ -30,6 +30,8 @@ The owner adopted the [new blueprint and system kit](../design-system/ADOPTION.m
 
 See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SEO/SEM audit](SEO-SEM-AUDIT.md), and [independent integration review](INTEGRATED-RELEASE-REVIEW.md). These distinguish production-safe public behavior, fixture-only reading demonstrations, local authenticated writing, and remaining hosted CMS dependencies. Earlier handoff/proposal and task records remain historical context.
 
+The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.
+
 The [8 December recruitment directive](PC-2026-12-08-RECRUITMENT-DIRECTIVE.md) (public copy, rev B) and the [owner's decisions on it](DEC-08-OWNER-DECISIONS.md) govern identity, the homepage headline, the principles' placement, the featured order, the AI accessibility term, and the pull-request sequence. They supersede the 7 December amendment where the two conflict.
 
 The [7 December applied research amendment](DEC-07-APPLIED-RESEARCH-AMENDMENT.md) governs positioning, the five practice areas, the featured investigations, Vote Huntsville, and the next five pull requests; it supersedes the positioning parts of earlier records where they differ.

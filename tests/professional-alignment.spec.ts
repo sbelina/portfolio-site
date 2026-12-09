@@ -36,7 +36,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       // The proof names the four investigations; then one action group: the Work collection, the résumé by request
       // through Contact (D5), and Contact. Never the Atlas or Observatory.
       expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
-      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
+      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Professional experience', '/about/#about-history-title'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
       expect(await page.locator('.pc-hero a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
@@ -48,19 +48,18 @@ test('four selected investigations, each led by its professional descriptor, wit
   // An unordered list in editorial order: Claims, Vote Huntsville, brand trust, AI accessibility (directive §5).
   expect(selectedSlugs).toEqual(['claims-operations', 'civic-service', 'brand-research', 'accessibility-ai'])
   await expect(section.locator('ul.pc-selected-list > li')).toHaveCount(4)
-  await expect(section.getByRole('heading', { level: 3 })).toHaveText(['Claims process evaluation, redesign and change enablement', 'Civic infrastructure and human-centered institutional design', 'Research and measurement design informing enterprise strategy', 'Experimental technology assessment and human-in-the-lead evaluation'])
+  await expect(section.locator('.pc-selected-descriptor')).toHaveText(['Claims process evaluation, redesign and change enablement', 'Civic infrastructure and human-centered institutional design', 'Research and measurement design informing enterprise strategy', 'Experimental technology assessment and human-in-the-lead evaluation'])
   for (const [index, slug] of selectedSlugs.entries()) {
     const item = section.locator('ul.pc-selected-list > li').nth(index)
-    // Descriptor, distinctive title, summary, status with its evidence marker, then the link: no bare "Read more".
+    // Descriptor, distinctive title, summary, status, then the link: no bare "Read more". No evidence marker (owner, 9 December).
     await expect(item.locator('.pc-selected-title')).toHaveCount(1)
     await expect(item.locator('.case-status')).toHaveCount(1)
-    await expect(item.locator('.case-evidence')).toContainText(/^Evidence: (documented|my account|projected, not yet observed)$/)
     await expect(item.getByRole('link', { name: `Read the case study: ${caseNames[slug]}` })).toHaveAttribute('href', `/investigations/${slug}/`)
     // Case-card summaries are at most two sentences (directive §4).
     expect((await item.locator('.pc-selected-title + p').innerText()).split(/[.!?](?:\s|$)/).filter(Boolean).length).toBeLessThanOrEqual(2)
   }
-  // The Vote Huntsville outcome is a public record; the others are my account.
-  await expect(section.locator('.case-evidence')).toHaveText(['Evidence: my account', 'Evidence: documented', 'Evidence: my account', 'Evidence: my account'])
+  // Owner, 9 December: the "Evidence: …" marker did nothing for a reader and is gone; how each status is known stays in the record.
+  await expect(section).not.toContainText('Evidence:')
   // The all-case path stays, with its count.
   await expect(section.getByRole('link', { name: /^See all \d+ case studies$/ })).toHaveAttribute('href', '/investigations/')
   // No link anywhere on the homepage reaches a retired build.
@@ -72,13 +71,17 @@ test('the homepage follows the directive’s order and budget: one classificatio
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/`)
-    const headings = await page.locator('main h2').allInnerTexts()
-    const at = (text: string) => headings.findIndex(heading => heading.replace(/\s+/g, ' ').trim() === text)
-    const order = ['Selected investigations', 'Find the work by practice area.', 'The domain changes; the investigative practice remains.', 'Related. Not equivalent.', 'Test. Show. Enable.', 'Before the next costly fix, understand the problem.']
+    // The owner's order of 9 December: identity, value and contact; selected work (with the two paths); capabilities
+    // and deliverables; professional experience; the practice and independent inquiry, folded; next steps.
+    const headings = (await page.locator('main :is(h2, h3)').allInnerTexts()).map(heading => heading.replace(/\s+/g, ' ').trim())
+    const at = (text: string) => headings.indexOf(text)
+    const order = ['Selected investigations', 'Or follow one of two paths through the work', 'Capabilities and deliverables.', 'The domain changes; the investigative practice remains.', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments', 'Before the next costly fix, understand the problem.']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
-    // Each framework appears once, below the professional evidence.
+    expect(await page.locator('main h2').allInnerTexts()).toHaveLength(5)
+    // Each framework appears once, folded below the professional evidence.
     expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)
     expect(headings.filter(text => /Related\. Not equivalent\./.test(text))).toHaveLength(1)
+    await expect(page.locator('details#practice-fold, details#pattern-fold, details#explore-fold')).toHaveCount(3)
     // One primary action in the hero and one in the closing group; no mid-page call to action.
     await expect(page.locator('.pc-cta-primary')).toHaveCount(2)
     await expect(page.locator('.pc-cta-band, .pc-results, .pc-cta-proof')).toHaveCount(0)
@@ -88,7 +91,7 @@ test('the homepage follows the directive’s order and budget: one classificatio
     await expect(page.locator('.pc-cta-lead')).toContainText('I help organizations avoid costly solutions to misunderstood problems.')
     await expect(page.getByRole('heading', { name: /avoid costly solutions/ })).toHaveCount(0)
     // Career continuity, from the same record as About, newest first.
-    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2011–2019', '2020'])
+    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2012–2019', '2020'])
     await expect(page.locator('.pc-career-brief').getByRole('link', { name: 'Career history, education and recognition' })).toHaveAttribute('href', '/about/#about-history-title')
   } finally { await context.close() }
 })
@@ -174,29 +177,24 @@ test('the social preview carries the current positioning, not the 6 November lea
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })
 
-test('the compact "How I got here" interlude sits at the base of the homepage, above the call to action', async ({ browser }) => {
+test('"How I got here" lives in Field Notes; the homepage no longer carries a copy of it (owner, 9 December)', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 740 } })
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/`)
-    const headings = await page.locator('main h2').allInnerTexts()
-    const lens = headings.findIndex(text => /how i got here/i.test(text))
-    expect(lens).toBeGreaterThan(headings.indexOf('Test. Show. Enable.'))
-    expect(lens).toBeLessThan(headings.indexOf('Before the next costly fix, understand the problem.'))
+    await expect(page.locator('.pc-interlude')).toHaveCount(0)
+    await page.goto(`${origin}/writing/`)
     const interlude = page.getByRole('region', { name: 'How I got here' })
     await expect(interlude.locator('blockquote')).toHaveText('Inspiration is needed in geometry, just as much as in poetry.')
     await expect(interlude.locator('.pc-interlude-quote figcaption')).toHaveText('— Alexander Pushkin')
     await interlude.getByText('Source', { exact: true }).click()
     await expect(interlude.locator('[lang="ru"]')).toContainText('Вдохновение нужно в геометрии, как и в поэзии')
-    await expect(interlude.getByRole('link', { name: /See the geometry behind it/ })).toHaveAttribute('href', '/writing/#how-i-got-here')
-    // The full construction lives in Field Notes.
-    await page.goto(`${origin}/writing/`)
     await expect(page.locator('#how-i-got-here .pc-interlude-drawing')).toHaveAttribute('aria-hidden', 'true')
   } finally { await context.close() }
   const enlarged = await browser.newContext({ viewport: { width: 320, height: 740 }, reducedMotion: 'reduce' })
   try {
     const page = await enlarged.newPage()
-    await page.goto(`${origin}/`)
+    await page.goto(`${origin}/writing/`)
     await page.addStyleTag({ content: ':root{font-size:200%}' })
     await expect(page.getByRole('region', { name: 'How I got here' })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

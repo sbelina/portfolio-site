@@ -51,7 +51,9 @@ test('one collection and one area list: no second capability list on Work, About
   expect(work).not.toMatch(/by capability/i)
   for (const slug of published) expect(work.match(new RegExp(`href="/investigations/${slug}/"`, 'g'))?.length, slug).toBeGreaterThanOrEqual(1)
   const home = await html('/')
-  expect(home.match(/class="pc-area-list"/g)).toHaveLength(1)
+  expect(home.match(/class="pc-area-list[^"]*"/g)).toHaveLength(1)
+  // The two curated paths (9 December) are reading orders, not a second classification: their own list.
+  expect(home.match(/class="pc-path-list"/g)).toHaveLength(1)
   expect(home).not.toContain('?capability=')
   const about = await html('/about/')
   expect(about).not.toContain('Five overlapping capabilities')
@@ -121,6 +123,8 @@ test('the Related Field shows every point at phone width, and its text list stay
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/`)
+    // The field is folded under the practice and independent inquiry (owner, 9 December).
+    await page.locator('#pattern-fold > summary').click()
     const points = page.locator('.pc-field-points button')
     await expect(points).toHaveCount(published.length)
     const stage = await page.locator('.pc-field-stage').boundingBox()

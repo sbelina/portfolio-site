@@ -110,8 +110,8 @@ const claims: Entry = {
 const trust: Entry = {
   ...base('4c5ececa-e308-4a31-9566-b3cd2fc7a0b2', 'brand-research', '2026-11-22T00:00:00Z'),
   title: 'Two measures, kept ==apart==.',
-  summary: 'A trust study could have produced one favorability score. I designed the survey’s measures so **agreement and trust influence were asked separately**, and a year later the readout is still cited in strategy briefs.',
-  contribution: 'I set the general-to-specific interview sequence, proposed the perception-mapping framework and co-built it with two marketing and analytics leads, and separated agreement from trust influence in the survey. The external research partner conducted the interviews and fielded the survey.',
+  summary: 'A trust study could have produced one favorability score. Helping design the survey, I made sure **agreement and trust influence were asked separately**, and a year later the readout is still cited in strategy briefs.',
+  contribution: 'I set the general-to-specific interview sequence, proposed the perception-mapping framework and co-built it with two marketing and analytics leads, and helped design the survey, separating agreement from trust influence in it. The external research partner conducted the interviews and fielded the survey.',
   evidenceIds: [caseEvidence.trust.id],
   investigation: {
     schemaVersion: 1, composition: 'comparison',
@@ -120,7 +120,7 @@ const trust: Entry = {
     workingExplanation: 'My interpretation: a single score would hide the difference between what people accept and what moves their trust.',
     investigation: 'I reviewed the draft interview guide and set a general-to-specific sequence, so participants defined trust before the brand appeared. The external research partner conducted and synthesized the interviews. I then proposed perception mapping, one of three designs, mapping drivers, moments and proof points across audiences, and co-built it with two marketing and analytics leads.',
     relationshipDiscovered: '==Agreement ≠ trust.== Agreement with an attribute and its *reported influence* on trust are different questions, so the survey asked and reported them separately.',
-    response: 'I separated agreement from trust influence in the survey, broke up complex questions, and kept an open-ended opening despite concerns about abandonment. I also pushed to include detractors as a distinct group; that was not adopted.',
+    response: 'Helping design the survey, I separated agreement from trust influence, broke up complex questions, and kept an open-ended opening despite concerns about abandonment. I also pushed to include detractors as a distinct group; that was not adopted.',
     consequence: 'The adopted survey measures agreement and trust influence separately. The readout was discussed by 13 people across four functions, two of them directors. A year later it is **still cited in strategy briefs**. It narrowed plans toward life stages, away from weak scenarios, and a marketing lead’s follow-up took up drivers and proof points.',
     differently: 'Include detractors from the start. Distrust can reveal what retains, repairs and grows trust.',
     notOwned: 'The external research partner conducted and synthesized the interviews and fielded the survey. Marketing and analytics leads co-built the framework and owned the decisions that followed.',
@@ -129,7 +129,7 @@ const trust: Entry = {
     artifacts: trustArtifacts,
     brief: {
       tension: 'Trust was treated as one attitude, how favorably people rate the company, although agreeing with an attribute does not mean it shapes trust.',
-      call: 'I set the interview sequence, proposed a perception-mapping framework, and separated agreement from trust influence in the survey.',
+      call: 'I set the interview sequence, proposed a perception-mapping framework that I co-built with two marketing and analytics leads, and separated agreement from trust influence in the survey I helped design.',
       result: 'The survey measures the two separately, and a year later the readout is still cited in strategy briefs.',
       evidence: 'The instrument design, 800+ survey responses fielded by the research partner, and how the readout was used.',
     },
@@ -150,7 +150,7 @@ const trust: Entry = {
         { option: 'A perception-mapping framework', status: 'recommended', note: 'One of three designs. I proposed this one and co-built it with two marketing and analytics leads. The full framework was not implemented; a later follow-up, a separate deliverable by others, took up drivers and proof points.' },
         { option: 'Include detractors as a distinct group', status: 'recommended', note: 'Not adopted.' },
       ],
-      ownership: 'Marketing and analytics leads owned the study and its use. The research partner ran the fieldwork. I set the interview sequence and designed the measurement split.',
+      ownership: 'Marketing and analytics leads owned the study and its use. The research partner ran the fieldwork. I set the interview sequence, helped design the survey and designed its measurement split.',
       implementation: 'The survey was fielded with the two measures separated. The readout was discussed across four functions and is still cited in strategy briefs.',
       implications: [
         { kind: 'resource', text: 'A baseline that a later study can compare against, instead of a one-off score.' },
@@ -159,7 +159,7 @@ const trust: Entry = {
       ],
     },
     method: {
-      how: { tags: ['Interviews', 'Survey', 'Survey mode not stated'], note: 'The external partner conducted the interviews and fielded the survey. I set the interview sequence and designed the measures.' },
+      how: { tags: ['Interviews', 'Survey', 'Survey mode not stated'], note: 'The external partner conducted the interviews and fielded the survey. I set the interview sequence and helped design the measures, separating agreement from trust influence.' },
       when: { tags: ['One study', 'A baseline'], note: 'A single study, kept as a baseline for a comparable follow-up.' },
       who: { tags: ['800+ survey respondents', 'Sample set by the partner', 'Detractors not sampled'], note: 'Sampling was the partner’s. Detractors were championed but not included.' },
       learn: { tags: ['Descriptive', 'Two separate measures'], note: 'It could compare agreement with reported trust influence. Self-report cannot show what produces trust.' },

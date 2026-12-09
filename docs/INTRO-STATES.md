@@ -6,6 +6,8 @@ Current owner correction, 9 November 2026: **three step actions plus a separate 
 
 **8 December 2026 (owner): “The intro is a piece of the observatory- not an opener.”** The sequence moved off the homepage. It is listed on the Observatory (`/lab/`) as *How does one produce curiosity?* and starts only when a visitor activates **Start the sequence**. No page opens it on arrival, nothing is remembered between visits, and the homepage footer no longer offers a replay. Its steps, Dive, Back a step and Skip are unchanged. Closing it (Dive in, Skip, the skip link, or an error) returns focus to **Start the sequence**. Without JavaScript the list item shows the three steps as text and no start control. The piece's base styles are in `src/components/intro.css` (loaded through `foundation.css`, token colours only); `src/styles.css` keeps the retired edition's copy for the legacy fixtures.
 
+**9 December 2026 (owner): “it was more swirling.”** The shared cosmos (`src/design/Cosmos.tsx`) now sits behind every step: rings of points and links turning at different speeds around the question's point, and zooming with the Dive. It replaces the scene's static dust, is `aria-hidden`, and turns only under `prefers-reduced-motion: no-preference`. The stage clips it, so the piece never scrolls sideways. The steps, Dive, Back a step and Skip are unchanged.
+
 ## Explicit Dive
 
 **28 November 2026: tightened, with more splash.** Progress tiles (1 · 2 · 3 · dive) sit above the drawing; the instruction appears once, at the start; the phrase's keyboard focus ring is lighter (2px). The drawing borrows from network-graph posters: faint links in the field, pill labels with leader lines, travelling signals, all in the deck palette and decorative.

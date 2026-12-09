@@ -30,6 +30,21 @@ Each hypothesis can fail. Record alternative explanations for what you see, such
 | E Exploration | “Follow a connection. Why are these related? Where does the comparison stop?” | Use of the explanation | Names a difference, not only a similarity |
 | F Atlas | Half the readers start with the text account, half with the map; then swap. “What can you conclude from two cases being close?” | Over-inference | Says nearness alone does not establish a shared cause |
 
+## Task-based round for the professional paths, 9 December 2026 (D06)
+
+Added from the [evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md). These are proposed criteria, not results: none has been run. Run one manual walkthrough first. If the owner recruits readers, use the same script without coaching, collect no personal identifiers, and add no tracking. Record task success, misreadings, time to find and comments separately. Engineering checks show the paths exist and work; they say nothing about whether readers understand them. The owner may set different thresholds after a baseline round.
+
+| Test | Prompt to the reader | Proposed success criterion |
+| --- | --- | --- |
+| T01 Identity | “What would you hire this person to do?” | After 15–30 seconds on the homepage, names at least one investigative or strategy responsibility and one design or implementation responsibility |
+| T02 Research | “Find proof they can design research and turn findings into decisions.” | Opens the trust or product research case in two link activations or fewer from the homepage; names Sami's part and one limitation |
+| T03 Process | “Find an example of an implemented change that people kept using.” | Opens the claims or binder case in two activations or fewer; tells scope and adoption apart from savings |
+| T04 Commercial and technical | “Find proof of client-facing or commercial work, and of technical constraints.” | Finds the knowledge publishing case on the public site, or the web delivery draft in the owner's review preview; names a specific activity without the résumé |
+| T05 Attribution | “Who decided, who did the work, what was measured?” | In the trust, claims and AI cases, tells apart Sami, collaborators, decision makers and the kind of outcome |
+| T06 Career continuity | “What did this person do before insurance?” | Finds dated roles and concrete earlier work on About; assumes no director authority and no overlapping full-time jobs |
+| T07 Trust and access | “Read a case without animation or scripts; find its limits and how to get in touch.” | Text and navigation work; the protected deep dive is not exposed |
+| T08 Intellectual continuity | “Find the experimental or philosophical work.” | Finds Field Notes, the Observatory or Practice's philosophy, and does not take them for verified professional evidence |
+
 ## Observation template
 
 For each participant and task, record:

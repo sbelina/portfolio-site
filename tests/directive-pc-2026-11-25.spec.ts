@@ -71,12 +71,16 @@ test('Contact asks why, adapts its prompt, says it prepares an email, never clai
 
 test('About gives titles as held, education, and a résumé request, without naming employers', async () => {
   const about = await readFile('dist/about/index.html', 'utf8')
-  for (const role of ['Publishing Specialist (six-month contract loan-in)', 'Service Chat Specialist', 'UX Designer', 'Small Business Consultant']) expect(about).toContain(role)
+  // Evidence directive, 9 December: the web role is described by function until its official title is confirmed.
+  for (const role of ['Publishing Specialist, sales enablement: a six-month contract loan-in', 'Service Chat Specialist', 'Graphic design and web development', 'Small Business Consultant']) expect(about).toContain(role)
+  expect(about).not.toContain('UX Designer')
   expect(about).toContain('BA, Interdisciplinary Design')
   expect(about).toContain('Iowa State University')
   // The résumé is by request through Contact (owner, 8 December: D5).
   expect(about).toContain('<a href="/contact/?reason=employment">Request my résumé</a>')
-  expect(about).toContain('one of 12, from more than 66,000 employees')
+  // A cohort of 12 at a company of 66,000+, never a selection ratio (evidence directive, 9 December).
+  expect(about).toContain('a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees')
+  expect(about).not.toContain('one of 12')
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })
 
