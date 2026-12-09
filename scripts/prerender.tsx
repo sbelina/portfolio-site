@@ -28,6 +28,10 @@ import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef
 import { caseSearch } from '../src/content/search-metadata'
 import { caseLabel } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
+import { cameraAt, frameThreshold, stillSvg } from '../src/construction/threshold'
+import { parseColour } from '../src/construction/materials'
+import { thresholdStillPath } from '../src/design/Threshold'
+import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
 import { palette } from './palette'
@@ -157,6 +161,14 @@ for (const asset of verifyPublicAssets(projection, id => {
   const target = path.join(output, asset.url.slice(1)); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, asset.bytes)
 }
 await writeFile(path.join(output, 'public-content.json'), JSON.stringify(projection))
+// The Threshold's still: the same recipe as the live renderer, at its opening view, coloured from the tokens. An image
+// cannot read CSS variables, so the build writes the values in, read through scripts/palette.ts (handoff §7.1).
+{
+  const colour = (value: string) => { const rgb = parseColour(value); if (!rgb) throw new Error(`threshold: unreadable colour ${value}`); return rgb }
+  const ramp = (id: string) => rampAnchors(id).map(colour)
+  const svg = stillSvg(frameThreshold(cameraAt(0), .4), { mineral: ramp('mineral'), thermal: ramp('thermal'), spectral: ramp('spectral'), ground: colour(palette.dark.paper), dust: colour(palette.material['ramp-silver-3']), bright: colour(palette.material['ramp-silver-5']) })
+  const target = path.join(output, thresholdStillPath.slice(1)); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, svg)
+}
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
 await writeFile(path.join(output, 'route-manifest.json'), JSON.stringify({ schemaVersion: 1, fixture: preview, ...(candidate ? { candidate: true } : {}), routes: [...routes.map(publicPath), ...proposalRoutes.map(publicPath)], fragments: fragmentRedirects }))
 await writeFile(path.join(output, 'search-index.json'), JSON.stringify(projection.entries.map(({ id, path, title, summary }) => ({ id, path, title: plainText(title), summary: plainText(summary) }))))

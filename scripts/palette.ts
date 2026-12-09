@@ -33,9 +33,18 @@ export function readPalette() {
     light: colours(block(css, 'html[data-edition="current"], .pc-site, .pc-sample {')),
     /** The dark stage: the introduction, figures and the Observatory. */
     dark: colours(block(css, '.pc-site[data-surface="observatory"]')),
+    /** Material development: ramps for artistic and mathematical figures, and the cobalt editorial surface. */
+    material: colours(block(css, 'html[data-edition="current"], .pc-site, .pc-material {')),
     /** The retired edition, kept for the legacy fixtures build. */
     legacy: colours(readFileSync(legacyFile, 'utf8')),
   }
 }
 
 export const palette = readPalette()
+
+/** The anchors of one registered ramp, in order (--ramp-<id>-0, -1, …). */
+export const rampAnchors = (id: string) => {
+  const out: string[] = []
+  for (let i = 0; palette.material[`ramp-${id}-${i}`]; i++) out.push(palette.material[`ramp-${id}-${i}`])
+  return out
+}

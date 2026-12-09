@@ -6,6 +6,8 @@
 @import './system.css';
 @import './motion.css';
 @import './field.css';
+@import './threshold.css';
+@import '../construction/construction.css';
 @import '../components/public-navigation.css';
 @import '../components/experiment-note.css';
 @import '../components/intro.css';
@@ -326,22 +328,24 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .build-index > .pc-band > :is(.pc-section, section, a, p) + :is(.pc-section, section) { margin-top: clamp(2.5rem, 4.5vw, 4rem); }
 .build-index .pc-pattern .pc-fold-body > .pc-text-link { margin-top: 1.5rem; }
 .build-index > .pc-band--thinking { border-top: 1px solid var(--line); padding-top: clamp(2.5rem, 5vw, 4rem); }
-/* The hero is a full-width observatory band with the swirling cosmos behind the words (owner, 9 December). The band
-   reaches the screen edges with the interlude's shadow technique; the page clips the cosmos at the screen edge, so it
-   never adds sideways scrolling. The words keep the observatory's measured contrast; the cosmos is decoration only. */
+/* The hero is a full-width observatory band (owner, 9 December). The words come first in the document; beside them,
+   from 1024px, the Threshold takes the remaining width and runs to the screen edge (handoff §7.3). The band reaches
+   the screen edges with the interlude's shadow technique; the page clips the art at the screen edge, so it never
+   adds sideways scrolling. The words sit on the band's own ground, never over the art. */
 .build-index > .pc-hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); padding-block: clamp(2.5rem, 6vw, 5rem); }
-.pc-site:has(.pc-hero-cosmos) { overflow-x: clip; }
+.pc-site:has(.pc-threshold) { overflow-x: clip; }
 .build-index > .pc-hero .pc-hero-copy { max-width: 46rem; }
-/* The cosmos fades out before it reaches the words (a mask is alpha only; the token just makes it opaque). */
-.pc-hero-cosmos { left: 80%; top: 50%; width: min(66rem, 150vw); -webkit-mask-image: linear-gradient(to right, transparent 10%, var(--ink) 40%); mask-image: linear-gradient(to right, transparent 10%, var(--ink) 40%); }
-/* Phones: the words fill the width, so the cosmos takes a short strip above them and fades before the identity line. */
-@media (max-width: 760px) { .build-index > .pc-hero { padding-top: 6rem; } .pc-hero-cosmos { left: 76%; top: 3rem; width: 30rem; -webkit-mask-image: radial-gradient(closest-side, var(--ink) 18%, transparent 62%); mask-image: radial-gradient(closest-side, var(--ink) 18%, transparent 62%); } }
+@media (min-width: 64rem) {
+  .build-index > .pc-hero { grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: clamp(2rem, 4vw, 4rem); align-items: stretch; padding-block: clamp(3rem, 5vw, 4.5rem); }
+  .build-index > .pc-hero .pc-hero-copy { align-self: center; }
+  /* The art runs from its column to the screen edge: half the screen, less half the main column and its gutter. */
+  .build-index > .pc-hero .pc-threshold-stage { margin-right: calc(min(100vw, 80rem) / 2 - clamp(1.25rem, 5vw, 2rem) - 50vw); }
+}
 .build-index .pc-section-heading { margin-bottom: 1.5rem; }
 .pc-main .pc-lead, .pc-main .pc-cta-lead, .pc-main .pc-pattern-lead { font-size: 1.25rem; line-height: 1.55; }
-/* On phones the hero lead steps down under the H1; the hero keeps a short strip at the top for the cosmos. */
+/* On phones the hero lead steps down under the H1. */
 @media (max-width: 540px) {
   .pc-main .pc-hero .pc-lead { font-size: 1.0625rem; line-height: 1.55; }
-  .build-index > .pc-hero { padding-top: 5.5rem; }
   .pc-hero .pc-identity { margin-bottom: .75rem; }
 }
 .pc-main .pc-selected-list p { font-size: 1rem; line-height: 1.6; }

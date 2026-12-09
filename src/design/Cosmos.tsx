@@ -1,9 +1,10 @@
 import React from 'react'
 
 /**
- * The cosmos: a swirl of points and faint links on three spiral arms around one centre. The same field sits behind
- * the introduction on the Observatory and behind the homepage hero (owner, 9 December 2026: "the swirling cosmos
- * would be great as a hero background"; "it was more swirling").
+ * The cosmos: a swirl of points and faint links on three spiral arms around one centre, behind the introduction on
+ * the Observatory (owner, 9 December 2026: "it was more swirling"). It was also the homepage hero's background until
+ * the Threshold replaced it (handoff PC-BA-01, 9 December): the Threshold's particle layer keeps the same three-arm
+ * construction in world space, so the lineage stays visible while the homepage stops moving on its own.
  *
  * The field is cut into four rings by distance from the centre. Each ring is its own layer, and motion.css turns
  * the rings at different speeds, the inner fastest, so the field swirls instead of spinning as one plate. Turning
@@ -46,17 +47,13 @@ export const cosmosRings: readonly Ring[] = (() => {
 
 const starClass = { bright: 'pc-cosmos-star pc-cosmos-star--bright', measure: 'pc-cosmos-star pc-cosmos-star--measure' } as const
 
-/** `turn` adds the ember point and its dashed orbit at the centre (the homepage); the introduction draws its own. */
-export function Cosmos({ className, turn = false }: { className: string; turn?: boolean }) {
+/** The introduction draws its own centre over the field. */
+export function Cosmos({ className }: { className: string }) {
   return <div className={`pc-cosmos ${className}`} aria-hidden="true">
     {cosmosRings.map((ring, index) => <svg key={index} className="pc-cosmos-ring" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} focusable="false" style={{ ['--ring' as string]: index } as React.CSSProperties}>
       <circle r={ring.orbit} className="pc-cosmos-orbit"/>
       {ring.links.map(([p, q], i) => <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} className="pc-cosmos-link"/>)}
       {ring.stars.map((star, i) => <circle key={i} cx={star.x} cy={star.y} r={star.tone === 'bright' ? 3 : 1.8} className={star.tone ? starClass[star.tone] : 'pc-cosmos-star'}/>)}
     </svg>)}
-    {turn ? <svg className="pc-cosmos-ring pc-cosmos-centre" viewBox={`${-R} ${-R} ${2 * R} ${2 * R}`} focusable="false">
-      <circle r="38" className="pc-cosmos-orbit pc-cosmos-orbit--turn"/>
-      <circle r="7" className="pc-cosmos-turn"/>
-    </svg> : null}
   </div>
 }

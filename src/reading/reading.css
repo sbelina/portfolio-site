@@ -15,6 +15,9 @@ body { margin: 0; min-width: 320px; }
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { color: var(--reading-holds); }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus); outline-offset: 4px; }
+/* The cobalt surface keeps its own measured roles: these unlayered page rules would otherwise win over its layer. */
+.pc-cobalt a:hover { color: var(--on-cobalt-turn); }
+.pc-cobalt :is(a, summary):focus-visible { outline-color: var(--on-cobalt-turn); }
 .reading-page { max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 4rem); overflow-wrap: anywhere; }
 .reading-skip { display: inline-block; min-height: 44px; padding: .65rem 0; font-size: .85rem; }
 .reading-site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--reading-line); }
@@ -39,6 +42,28 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-contents { margin: 3rem 0; padding: 1.5rem 0; border-top: 1px solid var(--reading-line); border-bottom: 1px solid var(--reading-line); }
 .reading-contents h2 { margin: 0 0 .75rem; font-size: 1rem; }
 .reading-contents ol { display: grid; gap: .45rem; margin: 0; padding-left: 1.5rem; line-height: 1.6; }
+.reading-contents a[aria-current="location"] { font-weight: 650; text-decoration-thickness: 2px; }
+/* On wide screens the contents become a rail in the left gutter that follows the reader (handoff §7.4): a float
+   whose margin box has no width, so the text beside it never reflows, made sticky within the article. */
+@media (min-width: 90rem) {
+  .reading-contents { float: left; position: sticky; top: 1.5rem; width: 13rem; max-height: calc(100vh - 3rem); overflow-y: auto;
+    margin: 0 0 0 -16rem; padding: 0 0 0 .75rem; border: 0; border-left: 1px solid var(--reading-line); font-size: .875rem; }
+  .reading-contents ol { gap: .35rem; padding-left: 1.1rem; }
+  .reading-contents a[aria-current="location"] { color: var(--reading-holds); }
+}
+/* Who did what, and who decided. */
+.case-roles { margin-top: 1.25rem; }
+.case-roles summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; font-weight: 650; }
+.case-roles ul { display: grid; gap: .75rem; margin: .5rem 0 0; padding: 0; list-style: none; }
+.case-roles li { display: grid; gap: .25rem; padding: .6rem 0 0; border-top: 1px solid var(--reading-line); }
+.case-roles li[data-mine] { border-top: 3px solid var(--reading-holds); }
+.case-roles-who { margin: 0; font-weight: 650; }
+.case-roles-mine { color: var(--reading-holds); }
+.case-roles dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .25rem 1.5rem; margin: 0; }
+.case-roles dt { color: var(--reading-muted); font-size: .8rem; }
+.case-roles dd { margin: 0; line-height: 1.55; }
+.case-roles-none { color: var(--reading-muted); }
+.case-roles-source { font-size: .85rem; }
 .reading-block, .reading-extra-evidence { margin: 2.5rem 0; scroll-margin-top: 1.5rem; }
 .reading-body, .reading-extra-evidence, .reading-not-found { font-size: 1.075rem; line-height: 1.8; }
 .reading-body h2, .reading-extra-evidence h2, .reading-connections h2, .reading-patterns h2 { margin: 2rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -.02em; }

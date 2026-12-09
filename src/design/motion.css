@@ -15,7 +15,7 @@
 }
 
 @layer pc-motion {
-  /* 1 · No per-section entrance movement: the introduction is the site’s one orchestrated moment; pages stay still. The one ambient exception is the cosmos behind the homepage hero (K; owner, 9 December). */
+  /* 1 · No per-section entrance movement: the introduction is the site’s one orchestrated moment; pages stay still. No public page moves on its own (owner E09, 9 December): the homepage Threshold moves only with the reader's scroll, above 961px. */
 
   /* B · Reading progress from the page's own scroll. Hidden where unsupported. */
   .pc-progress { display: none; }
@@ -46,12 +46,12 @@
   }
 
 
-  /* K · The cosmos swirls: each ring turns at its own speed, the inner fastest; the ember orbit turns fastest of all.
+  /* K · The cosmos behind the Observatory introduction swirls: each ring turns at its own speed, the inner fastest.
+     It runs only inside the introduction, which a visitor starts.
      Only the rings' layers move (rotate), so the browser composites the motion without redrawing the field. */
   @supports (rotate: 1turn) {
     @media (prefers-reduced-motion: no-preference) {
       .pc-cosmos-ring { animation: pc-cosmos-turn calc(48s + var(--ring, 0) * 40s) linear infinite; }
-      .pc-cosmos-centre { animation-duration: 16s; }
     }
   }
   @keyframes pc-cosmos-turn { to { rotate: 1turn; } }

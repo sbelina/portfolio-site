@@ -8,6 +8,8 @@ import { LayerStack, PinnedStory, SourceCites } from '../design/Interactions'
 import { plainText, Stressed } from '../content/emphasis'
 import { BeforeAfter, MethodProfile, ProcessDial } from '../design/CaseFigures'
 import { CaseArtifacts } from './CaseArtifacts'
+import { CaseLenses } from './CaseLenses'
+import { claimsLenses } from '../content/case-lenses'
 type Field = 'observedCondition' | 'workingExplanation' | 'investigation' | 'relationshipDiscovered' | 'response' | 'consequence' | 'notOwned' | 'measurement' | 'limitations'
 /**
  * Every case answers four questions, in this order, then says what I'd do differently.
@@ -136,6 +138,7 @@ export function InvestigationNarrative({ narrative, evidence }: { narrative: Inv
     return <React.Fragment key={key}>
       <p><Stressed text={narrative[key]!}/></p>
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
+      {key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint' && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint' ? <MoveTheCheckpoint/> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'ask-it-differently' ? <AskItDifferently/> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'proposals-to-problems' ? <ProposalsToProblems/> : null}

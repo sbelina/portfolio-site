@@ -10,7 +10,7 @@ import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruit
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
 import { CaseStatus } from './reading/CaseStatus'
-import { Cosmos } from './design/Cosmos'
+import { Threshold } from './design/Threshold'
 import { areaStartingPoints } from './content/engagement'
 import { plainText, Stressed } from './content/emphasis'
 import { CaseThumb } from './design/CaseFigures'
@@ -23,7 +23,7 @@ const explore = [
 
 /**
  * The homepage, in the owner's order of 9 December 2026 ("professional evidence first; intellectual exploration
- * remains accessible"): identity, value and contact over the cosmos; selected professional work, the largest
+ * remains accessible"): identity, value and contact beside the Threshold figure (handoff T01; the cosmos stays in the /lab/ intro); selected professional work, the largest
  * section, with the two paths; capabilities and what each delivers; professional experience; the practice and
  * independent inquiry, folded; next steps. Legacy fragments land on their current pages; retired builds are never
  * linked.
@@ -52,9 +52,9 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
   }, [])
   return <><CurrentShell route="/">
     <div className="build-index">
-      {/* 1 · Identity, value and contact, over the swirling cosmos (owner, 9 December). */}
+      {/* 1 · Identity, value and contact (owner, 9 December), beside the Threshold (handoff PC-BA-01 §7.1): the words
+          come first in the document and never sit over the art. */}
       <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title">
-        <Cosmos className="pc-hero-cosmos" turn/>
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
           <p className="pc-tagline">{tagline}</p>
@@ -64,6 +64,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé by request (D5) and contact. */}
           <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
         </div>
+        <Threshold/>
       </section>
       <div className="pc-band pc-band--evidence">
       {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
