@@ -19,7 +19,7 @@ export const tagline = 'Increasing understanding, effectiveness, and adaptabilit
  */
 /** Two emphases, two meanings: the cost to avoid in bold ink, the turn in orange. */
 /** Owner pattern, 30 November: the action in bold, the cost in orange (the turn), the problem in italics. */
-export const homeHeadline = { lead: 'Conditions before blame: I help organizations catch problems ', turn: 'early', end: ' and fix the real cause.' } as const
+export const homeHeadline = { lead: 'I help organizations catch problems ', turn: 'early', end: ' and fix the real cause.' } as const
 /** Owner, 8 December (D1): the proof sits right under the claim, each investigation named and linked. */
 export const homeProof = { lead: 'Shown in four investigations: ', items: [
   { label: 'claims operations', slug: 'claims-operations' }, { label: 'brand trust', slug: 'brand-research' },

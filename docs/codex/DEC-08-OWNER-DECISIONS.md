@@ -21,7 +21,7 @@ The 7 December H1 and identity line were recorded in governance (PR #34) but nev
 | ID | Decision | Status |
 | --- | --- | --- |
 | Identity | **Human-Centered Research & Evaluation Specialist** replaces *Applied Research & Systems Strategist* on the site and as the master résumé's identity. | Approved; implemented in the presentation PR (2b, awaiting the owner's merge) |
-| D1 | H1: **“Conditions before blame: I help organizations catch problems ==early== and fix the real cause.”** Line under it: **“Shown in four investigations: claims operations, brand trust, civic participation, and AI accessibility.”** The homepage lead stays as it is. | Approved; implemented in 2b; glance test (directive §12) not yet run |
+| D1 | H1: **“I help organizations catch problems ==early== and fix the real cause.”** (owner correction, 9 December: “Conditions before blame:” removed) Line under it: **“Shown in four investigations: claims operations, brand trust, civic participation, and AI accessibility.”** The homepage lead stays as it is. | Approved; implemented in 2b; glance test (directive §12) not yet run |
 | D2 | The locked foundational principle is primary. “I investigate what else is possible through understanding what already exists” goes on About, with the owner's practice and purpose sentences. | Approved; implemented in 2b |
 | D3 | The intro is a piece of the Observatory, not an opener. | Approved; implemented in PR #35 (merged and live) |
 | D4 | “Human in the lead” in the AI accessibility descriptor and body; the case explains how it differs from “human-in-the-loop” and links to an in-depth piece. Claude drafts the piece; it publishes only after the owner approves it. | Approved; descriptor and body implemented in 2b; piece not yet drafted |
@@ -56,11 +56,13 @@ The advice given, from the directive's own §14 sources and two NN/g guidelines:
 The owner chose the version that leads with the approach (“Approach first”). Checked against the directive's H1 acceptance criteria (§3.1):
 
 1. **Outcome for the visitor:** problems caught early and the real cause fixed.
-2. **Specific:** “Conditions before blame” carries the foundational principle, which a generic consultancy headline doesn't.
+2. **Specific:** the outcome is concrete (caught early, the real cause fixed). The foundational principle no longer sits in the H1 (see the correction below); it opens Practice's philosophical section.
 3. **Organizational and community value:** the H1 names organizations; the kept lead names people's ability to make informed decisions.
 4. **No “actually”.**
 5. **One accent:** *early* is the orange turn, in normal case. Its plain text is the sentence above without markers.
 6. **Glance test:** not yet run; the D1 headline returns to the owner if it repeatedly fails task 1.
+
+**Owner correction, 9 December.** On seeing the phrase again, the owner wrote “Conditions before blame? Ew no”. The prefix is removed everywhere: the H1, the page description, the social image and the drafts. The rest of the H1 is unchanged, and the glance test now tests the shorter H1.
 
 “I help organizations avoid costly solutions to misunderstood problems” stays as a supporting benefit, as the directive asks, not as another hero.
 

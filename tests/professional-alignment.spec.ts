@@ -165,11 +165,11 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Human-Centered Research &amp; Evaluation Specialist', 'Conditions before blame: I help organizations catch problems early and fix the real cause.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Human-Centered Research &amp; Evaluation Specialist', 'I help organizations catch problems early and fix the real cause.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
   expect(words).not.toContain('Applied Research &amp; Systems Strategist')
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('content="Producing Curiosity by Sami Belina, Human-Centered Research &amp; Evaluation Specialist. Conditions before blame:')
+  expect(home).toContain('content="Producing Curiosity by Sami Belina, Human-Centered Research &amp; Evaluation Specialist. I help organizations catch problems early')
   const png = await readFile('dist/social-preview.png')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })
