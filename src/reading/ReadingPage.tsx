@@ -15,6 +15,9 @@ import { plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
+import { RoleMap } from './RoleMap'
+import { caseRoles } from '../content/case-roles'
+import { useCurrentSection } from './useCurrentSection'
 export type { ReadingPageData } from './page-data'
 
 type Block = PublicEntry['blocks'][number]
@@ -146,6 +149,9 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const extraEvidence = page.projection.evidence.filter(evidence => entry.evidenceIds.includes(evidence.id) && !entry.blocks.some(block => block.type === 'evidence' && block.evidenceId === evidence.id))
   // Case pages carry their evidence in How I know; the generic provenance list added nothing there (owner, 30 November).
   const showExtraEvidence = !poetry && !entry.investigation && extraEvidence.length > 0
+  const here = useCurrentSection('.reading-contents a[href^="#"]')
+  const mark = (id: string) => here === id ? 'location' as const : undefined
+  const roles = entry.kind === 'investigation' && !page.fixture && !page.candidate && entry.slug ? caseRoles[entry.slug] : undefined
   return (
     <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`}>
       <nav className="reading-breadcrumbs" aria-label="Breadcrumb">
@@ -175,6 +181,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           <h2 id="reading-contribution-title">Contribution and scope</h2>
           <p><Stressed text={entry.contribution!}/></p>
           {entry.kind === 'investigation' && !page.fixture && !page.candidate ? <CaseScope slug={entry.slug} howIKnow={!!entry.investigation && narrativeContents(entry.investigation).some(item => item.id === 'how-i-know')}/> : null}
+          {roles ? <RoleMap roles={roles}/> : null}
         </section> : null}
       </header>
       {/* The short read comes first: a reader gets the result, the problem, my part and the evidence before the contents list. */}
@@ -182,11 +189,11 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       {!fragment || entry.blocks.length > 1 ? <nav className="reading-contents" aria-label="On this page">
         <h2>In this reading</h2>
         <ol>
-          {showContribution ? <li><a href="#contribution">Contribution and scope</a></li> : null}
-          {entry.investigation ? narrativeContents(entry.investigation).map(item => <li key={item.id}><a href={`#${item.id}`}>{item.title}</a></li>) : null}
-          {entry.blocks.map((block, index) => <li key={block.id}><a href={`#${blockAnchor(block, entry)}`}>{blockLabel(block, index, page.projection)}</a></li>)}
-          {showExtraEvidence ? <li><a href="#evidence">Evidence and provenance</a></li> : null}
-          {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections">Explained connections</a></li> : null}
+          {showContribution ? <li><a href="#contribution" aria-current={mark('contribution')}>Contribution and scope</a></li> : null}
+          {entry.investigation ? narrativeContents(entry.investigation).map(item => <li key={item.id}><a href={`#${item.id}`} aria-current={mark(item.id)}>{item.title}</a></li>) : null}
+          {entry.blocks.map((block, index) => <li key={block.id}><a href={`#${blockAnchor(block, entry)}`} aria-current={mark(blockAnchor(block, entry))}>{blockLabel(block, index, page.projection)}</a></li>)}
+          {showExtraEvidence ? <li><a href="#evidence" aria-current={mark('evidence')}>Evidence and provenance</a></li> : null}
+          {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections" aria-current={mark('connections')}>Explained connections</a></li> : null}
         </ol>
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}

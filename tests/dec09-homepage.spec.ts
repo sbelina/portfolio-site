@@ -6,7 +6,8 @@ import { cosmosRings } from '../src/design/Cosmos'
  * Owner feedback, 9 December 2026: the intro "was more swirling"; "the swirling cosmos would be great as a hero
  * background"; "Evidence: my account" did nothing on every case; the homepage "still feels way too long", with a
  * recommended order (identity, value and contact; selected work; capabilities and deliverables; professional
- * experience; practice and intellectual work; next steps).
+ * experience; practice and intellectual work; next steps). The handoff of the same day (T01, E09) moved the cosmos
+ * back to the intro only and gave the hero the Threshold figure.
  */
 const origin = 'http://127.0.0.1:4175'
 const turning = (page: import('@playwright/test').Page) => page.evaluate(() => document.getAnimations().filter(animation => (animation as CSSAnimation).animationName === 'pc-cosmos-turn').length)
@@ -24,7 +25,9 @@ test('the homepage follows the owner’s order: professional evidence first, the
   expect(home).not.toContain('pc-interlude')
 })
 
-test('the hero sits on the observatory surface over a decorative cosmos that never adds sideways scrolling', async ({ browser }) => {
+test('the hero sits on the observatory surface beside the Threshold figure, which never adds sideways scrolling', async ({ browser }) => {
+  // Handoff T01 (9 December): the homepage figure is the helical Threshold, a still first; the swirling cosmos
+  // stays in the /lab/ intro. tests/construction.spec.ts covers the figure's motion gate and fallbacks.
   for (const width of [320, 375, 768, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'no-preference' })
     try {
@@ -32,33 +35,32 @@ test('the hero sits on the observatory surface over a decorative cosmos that nev
       await page.goto(`${origin}/`)
       const hero = page.locator('.pc-hero')
       await expect(hero).toHaveAttribute('data-surface', 'observatory')
-      const cosmos = hero.locator('.pc-hero-cosmos')
-      await expect(cosmos).toHaveAttribute('aria-hidden', 'true')
-      await expect(cosmos.locator('svg')).toHaveCount(cosmosRings.length + 1)
-      // The words sit above the cosmos and stay reachable.
+      await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
+      // Above 961px, with motion allowed, the live drawing replaces the still once it has drawn; below, the still
+      // is the figure. Asserting the still at 1440 raced the renderer load.
+      const figure = hero.locator('.pc-threshold')
+      const live = width > 961
+      await expect(figure).toHaveAttribute('data-mode', live ? 'live' : 'still')
+      await expect(figure.locator(live ? '.pc-threshold-live' : '.pc-threshold-still')).toBeVisible()
+      // The words come first and stay reachable.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'See the case studies' })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width)).toBe(true)
-      // Each ring turns at its own speed, the inner fastest: a swirl, not one spinning plate.
-      expect(await turning(page)).toBe(cosmosRings.length + 1)
-      const durations = await cosmos.locator('svg').evaluateAll(rings => rings.map(ring => parseFloat(getComputedStyle(ring).animationDuration)))
-      expect(durations.slice(0, cosmosRings.length)).toEqual([...durations.slice(0, cosmosRings.length)].sort((a, b) => a - b))
-      expect(new Set(durations).size).toBe(durations.length)
+      // Nothing on the homepage turns on its own (E09: nothing moves just to decorate).
+      expect(await turning(page)).toBe(0)
     } finally { await context.close() }
   }
 })
 
-test('with reduced motion the cosmos rests as a complete drawing, on the homepage and in the intro', async ({ browser }) => {
+test('with reduced motion the cosmos in the intro rests as a complete drawing', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' })
   try {
     const page = await context.newPage()
-    await page.goto(`${origin}/`)
-    expect(await turning(page)).toBe(0)
-    await expect(page.locator('.pc-hero-cosmos circle.pc-cosmos-star')).toHaveCount(cosmosRings.reduce((sum, ring) => sum + ring.stars.length, 0))
     await page.goto(`${origin}/lab/`)
     await page.getByRole('button', { name: 'Start the sequence', exact: true }).click()
     await expect(page.locator('.pc-intro .intro-cosmos')).toBeVisible()
     expect(await turning(page)).toBe(0)
+    await expect(page.locator('.pc-intro circle.pc-cosmos-star')).toHaveCount(cosmosRings.reduce((sum, ring) => sum + ring.stars.length, 0))
   } finally { await context.close() }
 })
 

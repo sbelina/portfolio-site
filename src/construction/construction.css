@@ -1,0 +1,90 @@
+/*
+ * Construction specimens (/system/#construction) and the developed cobalt surface (handoff CH-01). Colours come
+ * from tokens only; the cobalt roles are checked for contrast in tests/palette.spec.ts.
+ */
+@layer pc-components {
+  .pc-construction { display: grid; gap: var(--space-6); }
+  .pc-specimen { margin: 0; display: grid; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--line); min-width: 0; }
+  .pc-specimen h3 { margin: 0; font-size: var(--step-1); }
+  .pc-specimen-label { margin: 0; color: var(--muted); font-size: .8125rem; }
+  .pc-specimen figcaption { display: grid; gap: var(--space-3); max-width: 70ch; }
+  .pc-specimen figcaption p { margin: 0; }
+  .pc-specimen-formula, .pc-specimen-note { color: var(--muted); font-size: .875rem; }
+  .pc-specimen-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: var(--space-4); }
+  .pc-specimen-plot { display: block; width: 100%; height: auto; background: var(--ramp-silver-0); border-radius: var(--radius); }
+  .pc-specimen-plot--wide { max-width: 40rem; }
+  .pc-specimen-axis, .pc-specimen-focus text { fill: var(--ramp-silver-4); font: 12px var(--font-main); }
+  .pc-specimen-track circle { fill: none; stroke: var(--ramp-thermal-8); stroke-width: 2; }
+  .pc-specimen-track path { stroke: var(--ramp-thermal-8); stroke-width: 1.5; }
+  .pc-specimen-focus circle { fill: var(--ramp-thermal-8); }
+  .pc-specimen-contour { stroke: var(--ramp-silver-4); }
+  .pc-specimen-field { position: relative; max-width: 40rem; aspect-ratio: 8 / 5; }
+  .pc-specimen-field > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pc-specimen-canvas { image-rendering: auto; border-radius: var(--radius); }
+  .pc-specimen-overlay { background: transparent; }
+  .pc-specimen-field:not(:has(canvas)) .pc-specimen-overlay { background: var(--ramp-silver-0); }
+  .pc-specimen-legend { display: grid; gap: var(--space-1); max-width: 40rem; font-size: .8125rem; color: var(--muted); }
+  .pc-specimen-ramp { display: block; height: .75rem; border-radius: var(--radius); }
+  .pc-specimen-legend-ends { display: flex; justify-content: space-between; color: var(--ink); }
+  .pc-specimen-controls { display: grid; gap: var(--space-3); }
+  .pc-specimen-control { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--soft-line); border-radius: var(--radius); }
+  .pc-specimen-control label, .pc-specimen-range { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; }
+  .pc-specimen-deco { background: var(--paper); stroke: var(--ink); fill: none; }
+  .pc-deco-frame { stroke-width: 1.5; }
+  .pc-deco-rays path { stroke-width: .6; }
+  .pc-deco-flutes path { stroke-width: 1; }
+  .pc-deco-opening { stroke-width: 1.5; }
+  .pc-specimen-deco--developed { background: var(--cobalt); stroke: var(--on-cobalt-line); }
+  .pc-specimen-deco--developed .pc-deco-rays path, .pc-specimen-deco--developed .pc-deco-opening { stroke: var(--on-cobalt-turn); }
+
+  /* The cobalt surface: a developed editorial ground with its own measured text roles. */
+  .pc-cobalt { --ink: var(--on-cobalt); --muted: var(--on-cobalt-muted); --line: var(--on-cobalt-line); --signal: var(--on-cobalt-turn); --focus: var(--on-cobalt-turn);
+    background: var(--cobalt); color: var(--on-cobalt); border-radius: var(--radius); }
+  .pc-cobalt a { color: var(--on-cobalt); }
+  .pc-cobalt a:focus-visible, .pc-cobalt button:focus-visible { outline: 3px solid var(--on-cobalt-turn); outline-offset: 3px; }
+  .pc-cobalt .pc-accent { color: var(--on-cobalt-turn); }
+  .pc-evidence-unit { display: grid; gap: var(--space-3); max-width: 44rem; padding: var(--space-5); }
+  .pc-evidence-unit p { margin: 0; max-width: 60ch; }
+  .pc-evidence-unit-context { color: var(--on-cobalt-muted); font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; }
+  .pc-evidence-unit-claim { font-family: var(--font-second); font-size: var(--step-2); line-height: 1.15; }
+  .pc-evidence-unit-limit { color: var(--on-cobalt-muted); font-size: .875rem; }
+  .pc-evidence-unit-figure { width: 100%; max-width: 24rem; height: auto; overflow: visible; }
+  .pc-evidence-unit-figure path { stroke: var(--on-cobalt-line); stroke-width: 1.5; }
+  .pc-evidence-unit-figure circle { fill: var(--cobalt); stroke: var(--on-cobalt); stroke-width: 1.5; }
+  .pc-evidence-unit-figure .pc-evidence-unit-turn { fill: var(--on-cobalt-turn); stroke: var(--on-cobalt-turn); }
+  .pc-evidence-unit-figure text { fill: var(--on-cobalt-muted); font: 11px var(--font-main); }
+
+  /* One process, three lenses (Claims; handoff §7.6): a schematic on the cobalt surface. Shape, not colour, carries
+     verified versus not yet verified; the focused stages are drawn heavier, the others stay in place, quieter. */
+  .case-lenses { display: grid; gap: var(--space-3); margin: var(--space-6) 0; padding: var(--space-5); min-width: 0; }
+  .case-lenses h3 { margin: 0; font-family: var(--font-second); font-size: var(--step-2); line-height: 1.15; color: var(--on-cobalt); }
+  .case-lenses p { margin: 0; max-width: 62ch; }
+  .case-lenses-label, .case-lenses-caveat, .case-lenses-changed { color: var(--on-cobalt-muted); font-size: .8125rem; }
+  .case-lenses-changed span { color: var(--on-cobalt); font-weight: 600; }
+  .case-lenses-steps, .case-lenses-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+  .case-lenses button { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--on-cobalt-line); border-radius: var(--radius);
+    background: transparent; color: var(--on-cobalt); font: inherit; cursor: pointer; }
+  .case-lenses button[aria-pressed="true"] { border-color: var(--on-cobalt-turn); box-shadow: inset 0 -3px 0 var(--on-cobalt-turn); }
+  .case-lenses button:disabled { opacity: .55; cursor: default; }
+  .case-lenses-drawing { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+  .case-lenses-track { stroke: var(--on-cobalt-line); stroke-width: 1.5; fill: none; }
+  .case-lenses-stage circle { fill: var(--cobalt); stroke: var(--on-cobalt-line); stroke-width: 1.5; }
+  .case-lenses-stage text { fill: var(--on-cobalt-muted); font: 15px var(--font-main); }
+  .case-lenses-stage--focus circle { fill: var(--on-cobalt); stroke: var(--on-cobalt); stroke-width: 3; }
+  .case-lenses-stage--focus text { fill: var(--on-cobalt); font-weight: 600; }
+  .case-lenses-stage .case-lenses-note { font-size: 12px; font-style: italic; }
+  .case-lenses-packet rect, .case-lenses-packet path { fill: none; stroke: var(--on-cobalt); stroke-width: 1.5; }
+  .case-lenses-packet text { fill: var(--on-cobalt); font: 13px var(--font-main); }
+  .case-lenses-verified circle { fill: none; stroke: var(--on-cobalt-turn); stroke-width: 2; stroke-dasharray: 3 2.5; }
+  .case-lenses-packet .case-lenses-verified text { fill: var(--on-cobalt-turn); font-weight: 600; }
+  .case-lenses-decides path { stroke: var(--on-cobalt-turn); stroke-width: 1.5; stroke-dasharray: 2 3; }
+  .case-lenses-decides text, .case-lenses-gap text { fill: var(--on-cobalt-turn); font: 600 13px var(--font-main); }
+  .case-lenses-gap path { fill: none; stroke: var(--on-cobalt-turn); stroke-width: 2; }
+  .case-lenses-caption { font-size: var(--step-0); }
+  .case-lenses-all { display: grid; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+  .case-lenses figcaption { display: grid; gap: var(--space-3); }
+  .case-lenses-text summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+  .case-lenses-text ol { display: grid; gap: var(--space-2); margin: var(--space-2) 0; padding-left: 1.25rem; }
+  .case-lenses-next { font-weight: 600; }
+  .case-source-mark { font-size: .8125rem; text-underline-offset: .2em; }
+}

@@ -34,3 +34,23 @@ html[data-edition="current"] { background: var(--paper); color: var(--ink); font
   --inverse: #15191b;
   --sage: #a6cbb2;
 }
+/*
+ * Material development (handoff PC-BA-01 §4, CH-01–CH-10; candidates for owner review, 9 December 2026).
+ * Not semantic interface roles: ramps colour artistic and mathematical figures, and --cobalt is one developed
+ * editorial surface. Scale kinds live in src/construction/materials.ts; tests/palette.spec.ts checks that the
+ * sequential ramps rise in lightness and that every role on the cobalt surface keeps its contrast.
+ * Spectral and thermal-inspired ramps are expressive: never a default for measured data, and never a temperature.
+ * One change from the handoff anchors: mineral step 5 is #009A72 (was #008B68), so the ramp rises in lightness.
+ */
+html[data-edition="current"], .pc-site, .pc-material {
+  --ramp-spectral-0: #100c24; --ramp-spectral-1: #30116a; --ramp-spectral-2: #2839a8; --ramp-spectral-3: #005fbc; --ramp-spectral-4: #008ea3; --ramp-spectral-5: #008a59;
+  --ramp-spectral-6: #7ca323; --ramp-spectral-7: #d5bd24; --ramp-spectral-8: #f49b16; --ramp-spectral-9: #e94a18; --ramp-spectral-10: #bd1729; --ramp-spectral-11: #fce5ad;
+  --ramp-thermal-0: #09080e; --ramp-thermal-1: #1e103c; --ramp-thermal-2: #392075; --ramp-thermal-3: #672078; --ramp-thermal-4: #a01c54;
+  --ramp-thermal-5: #cb222b; --ramp-thermal-6: #eb4c16; --ramp-thermal-7: #f49d17; --ramp-thermal-8: #f5d13b; --ramp-thermal-9: #fff2bf;
+  --ramp-mineral-0: #080d20; --ramp-mineral-1: #152255; --ramp-mineral-2: #163a8a; --ramp-mineral-3: #006aa5; --ramp-mineral-4: #008b9f;
+  --ramp-mineral-5: #009a72; --ramp-mineral-6: #79aa50; --ramp-mineral-7: #dbc545; --ramp-mineral-8: #f5e5b0;
+  --ramp-silver-0: #0b0c10; --ramp-silver-1: #26282c; --ramp-silver-2: #55585a; --ramp-silver-3: #929590; --ramp-silver-4: #c9c9c0; --ramp-silver-5: #f4f0e2;
+  --ramp-cyanotype-0: #081430; --ramp-cyanotype-1: #102f75; --ramp-cyanotype-2: #1f4e96; --ramp-cyanotype-3: #4c7db8; --ramp-cyanotype-4: #9db8da; --ramp-cyanotype-5: #e9eef2;
+  /* The cyanotype surface: deep cobalt ground, paper-white text, and amber for the turn and focus. */
+  --cobalt: #102f75; --cobalt-deep: #081430; --on-cobalt: #f4f0e2; --on-cobalt-muted: #afc0e3; --on-cobalt-line: #7f9bcb; --on-cobalt-turn: #e6a51d;
+}

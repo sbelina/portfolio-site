@@ -268,8 +268,6 @@
   .pc-cosmos-star { fill: var(--line); }
   .pc-cosmos-star--bright { fill: var(--ink); }
   .pc-cosmos-star--measure { fill: var(--holds); }
-  .pc-cosmos-orbit--turn { stroke: var(--signal-art); stroke-width: 2.5; stroke-dasharray: 5 7; }
-  .pc-cosmos-turn { fill: var(--signal-art); }
   /* Behind the introduction: centred on the question's point (196 of the scene's 420 units), wide enough to fill the stage. */
   .intro-cosmos { left: 50%; top: 46.7%; width: max(150%, 64rem); }
   .depth-field--scene { isolation: isolate; }

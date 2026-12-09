@@ -39,6 +39,14 @@ test('every text role reads at 4.5:1 and every line or mark role at 3:1, on pape
   }
 })
 
+test('the cobalt surface keeps its own roles readable: text at 4.5:1, lines and marks at 3:1', () => {
+  // The turn colour carries short bold labels in the Claims lenses as well as marks, so it is held to the text bar.
+  const { material } = palette
+  for (const role of ['on-cobalt', 'on-cobalt-muted', 'on-cobalt-turn']) expect(contrast(material[role], material.cobalt), `${role} on cobalt`).toBeGreaterThanOrEqual(4.5)
+  expect(contrast(material['on-cobalt-line'], material.cobalt), 'on-cobalt-line on cobalt').toBeGreaterThanOrEqual(3)
+  expect(contrast(material['on-cobalt'], material['cobalt-deep']), 'on-cobalt on cobalt-deep').toBeGreaterThanOrEqual(4.5)
+})
+
 test('no current-edition stylesheet writes a colour of its own', () => {
   const found: string[] = []
   for (const file of currentCss) {
