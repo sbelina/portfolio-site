@@ -323,7 +323,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         <div className="reading-paths-list">{paths.map(path => <section key={path.id} id={path.id} className="reading-path" aria-labelledby={`${path.id}-title`}>
           <h3 id={`${path.id}-title`}>{path.label}</h3>
           <p>{path.question}</p>
-          <ol>{path.slugs.map(slug => { const entry = bySlug.get(slug)!; return <li key={slug}><a href={publicPath(entry.path)}>{caseNames[slug] ?? plainText(entry.title)}</a>{caseWork[slug] && caseWork[slug] !== caseNames[slug] ? <span className="reading-path-work"> · {caseWork[slug]}</span> : null}</li> })}</ol>
+          <ol>{path.slugs.map(slug => { const entry = bySlug.get(slug)!; return <li key={slug}><a href={publicPath(entry.path)}>{caseNames[slug] ?? plainText(entry.title)}</a>{caseWork[slug] && caseWork[slug] !== caseNames[slug] ? <span className="reading-path-work"><span className="reading-path-sep"> · </span>{caseWork[slug]}</span> : null}</li> })}</ol>
         </section>)}</div>
       </section> : null}
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
