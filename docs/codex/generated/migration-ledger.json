@@ -211,8 +211,8 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-results-title",
-      "destination": "/#pc-results-title",
+      "id": "selected-work",
+      "destination": "/#selected-work",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -225,6 +225,12 @@
     {
       "id": "pc-capabilities-title",
       "destination": "/#pc-capabilities-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-career-title",
+      "destination": "/#pc-career-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },

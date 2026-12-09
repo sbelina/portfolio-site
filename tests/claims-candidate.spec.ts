@@ -142,24 +142,10 @@ test('status tags and headline figures refuse date call-outs, and the strip show
   const dated = structuredClone(narrative)
   dated.figures![0] = { ...dated.figures![0], label: 'Views by November 2026' }
   expect(investigationSchema.safeParse(dated).success).toBe(false)
-  // Renders: nothing without approved headlines; otherwise each figure links to its case, with no hedge label.
-  const { renderToStaticMarkup } = await import('react-dom/server')
-  const React = await import('react')
-  const { ResultsStrip } = await import('../src/design/ResultsStrip')
-  expect(renderToStaticMarkup(React.createElement(ResultsStrip, { investigations: [] }))).toBe('')
-  const headlines = narrative.figures!.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier }))
-  const html = renderToStaticMarkup(React.createElement(ResultsStrip, { investigations: [{ id: claimsCandidate.id, path: '/investigations/claims-operations/', title: claimsCandidate.title, summary: claimsCandidate.summary, headlines }] }))
-  expect(html).toContain('What changed')
-  // One figure per case on the homepage, so the strip does not repeat the case's own figures (owner review, 29 November).
-  expect(html).toContain(headlines[0].value)
-  for (const figure of headlines.slice(1)) expect(html).not.toContain(figure.value)
-  expect(html).not.toContain('my estimate')
-  expect(html).toContain('href="/investigations/claims-operations/"')
-  // Production shows the strip only for approved headline figures, each linked to its case.
+  // Headline figures appear on their own case pages; the homepage's results strip was folded into the selected
+  // investigations (directive PC-2026-12-08 §3.2), so no figure is repeated away from its case.
   const home = await readFile('dist/index.html', 'utf8')
-  const strip = home.slice(home.indexOf('class="pc-results"'), home.indexOf('</section>', home.indexOf('class="pc-results"')))
-  const approved = JSON.parse(await readFile('dist/public-content.json', 'utf8')).entries.flatMap((entry: { investigation: { figures?: { value: string; headline?: boolean }[] } }) => (entry.investigation.figures ?? []).filter(figure => figure.headline).map(figure => figure.value))
-  for (const value of [...strip.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1].replaceAll('&gt;', '>'))) expect(approved).toContain(value)
+  expect(home).not.toContain('class="pc-results"')
 })
 
 test('claims credits the guide collectively and gives the real onboarding chronology', async () => {

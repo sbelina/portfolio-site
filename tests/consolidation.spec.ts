@@ -93,13 +93,14 @@ test('readers find the work by the words they use: Work, case studies, setting a
     expect(response.headers().location).toMatch(/\/investigations\/$/)
   }
   await page.goto(`${origin}/investigations/`)
-  await expect(page).toHaveTitle('Case studies in applied research and systems strategy · Sami Belina')
+  await expect(page).toHaveTitle('Case studies in human-centered research and evaluation · Sami Belina')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Case studies')
   await expect(page.locator('.reading-cards .reading-kicker').first()).toHaveText('Insurance operations · Process & service design')
   // "Claims" alone reads as claims-as-assertions on an evidence site; it never labels the work.
   await page.goto(`${origin}/`)
-  await expect(page.locator('.pc-selected-domain').first()).toHaveText('Insurance operations · Process & service design')
-  await expect(page.locator('.pc-selected-domain, .pc-pattern-pairs .pc-kicker, .pc-hero a')).not.toContainText(['Claims'])
+  // On the homepage the professional descriptor qualifies it: "Claims process evaluation", never "Claims" alone.
+  await expect(page.locator('.pc-selected-list h3').first()).toHaveText('Claims process evaluation, redesign and change enablement')
+  for (const label of await page.locator('.pc-selected-list h3, .pc-pattern-pairs .pc-kicker, .pc-hero a').allInnerTexts()) expect(label.trim()).not.toMatch(/^claims$/i)
 })
 
 test('every case without the pinned process shows its before and after near the top, in its own words, without JavaScript', async ({ browser }) => {

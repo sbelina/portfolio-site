@@ -12,14 +12,23 @@ import React from 'react'
  */
 const pattern = /(==[^=\n]+==|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g
 
+/**
+ * "≠" is read aloud as "is not" (directive PC-2026-12-08 §5): the sign is hidden from screen readers and the words
+ * are visually hidden, so a comparison title such as "Participation ≠ access." is never heard as a symbol name.
+ */
+export function Spoken({ text }: { text: string }) {
+  if (!text.includes('≠')) return <>{text}</>
+  return <>{text.split('≠').map((piece, index) => <React.Fragment key={index}>{index ? <><span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span></> : null}{piece}</React.Fragment>)}</>
+}
+
 /** In headings, `heading` renders the turn as the headline accent (orange, headline weight) instead of bold. */
 export function Stressed({ text, heading = false }: { text: string; heading?: boolean }) {
   const parts = text.split(pattern)
   return <>{parts.map((part, index) => {
-    if (part.startsWith('==') && part.endsWith('==') && part.length > 4) return heading ? <em key={index} className="pc-accent">{part.slice(2, -2)}</em> : <strong key={index} className="pc-turn">{part.slice(2, -2)}</strong>
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={index}>{part.slice(2, -2)}</strong>
-    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) return <em key={index}>{part.slice(1, -1)}</em>
-    return <React.Fragment key={index}>{part}</React.Fragment>
+    if (part.startsWith('==') && part.endsWith('==') && part.length > 4) return heading ? <em key={index} className="pc-accent"><Spoken text={part.slice(2, -2)}/></em> : <strong key={index} className="pc-turn"><Spoken text={part.slice(2, -2)}/></strong>
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={index}><Spoken text={part.slice(2, -2)}/></strong>
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) return <em key={index}><Spoken text={part.slice(1, -1)}/></em>
+    return <Spoken key={index} text={part}/>
   })}</>
 }
 

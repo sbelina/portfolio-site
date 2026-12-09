@@ -1,39 +1,38 @@
 import React, { useEffect } from 'react'
 import { CurrentShell } from './design/CurrentShell'
 import { PracticeInMotion } from './design/PracticeInMotion'
-import { FieldPreview, RelatedField } from './design/RelatedField'
+import { RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
-import { caseLabel, caseLabels, primaryEvidenceHref, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
+import { caseLabel, caseLabels, caseNames, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
-import { ctaOffer, engagementPaths, homeHeadline, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
+import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedCapabilities, workHref } from './content/capabilities'
-import { CaseStatus } from './reading/CaseStatus'
-import { ResultsStrip } from './design/ResultsStrip'
+import { alongside, careerEras } from './content/career'
+import { CaseStatus, EvidenceMarker } from './reading/CaseStatus'
 import { LensInterlude } from './design/LensInterlude'
 import { plainText, Stressed } from './content/emphasis'
 import { CaseThumb } from './design/CaseFigures'
 
 const explore = [
-  { href: '/patterns/', kicker: 'Connections', title: 'Related. Not equivalent.', text: 'Distinctions that change how a problem is understood.' },
   { href: '/writing/', kicker: 'Field Notes', title: 'Writing and questions', text: 'Essays, notes and ideas still being worked out.' },
   { href: '/lab/', kicker: 'Experiments*', title: 'The Observatory', text: 'Interactive ways of exploring questions. Optional, and invented.' },
   { href: '/lab/edge-case/', kicker: 'Experiments* · game', title: 'Edge Case', text: 'A prototype game about the limits of apparent rules.' },
 ] as const
 
 /**
- * The homepage: institutional value first, then the evidence, the
- * practice, places to explore, a compact interlude and the call to action. Legacy fragments land on
- * their current pages; retired builds are never linked.
+ * The homepage, in the order of directive PC-2026-12-08 §3.2: identity, value and actions; selected professional
+ * work; the work by capability (the one classification, until the practice-area migration); career continuity;
+ * independent inquiry and the framework, once, below the evidence; next steps. Legacy fragments land on their
+ * current pages; retired builds are never linked.
  */
 export default function BuildIndex({ investigations = [] }: { investigations?: readonly InvestigationSummary[] }) {
-  const evidenceHref = primaryEvidenceHref(investigations)
   const selected = selectedInvestigations(investigations)
   const capabilityGroups = demonstratedCapabilities(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
-  // Test. Show. Enable. walked through the first selected case, in its own approved words.
-  const lead = selected.find(entry => entry.brief && entry.visual && entry.slug)
-  const example = lead ? { label: caseLabels[lead.slug!] ?? plainText(lead.title), href: publicPath(lead.path), left: plainText(lead.visual!.left), right: plainText(lead.visual!.right), test: lead.brief!.tension, show: lead.visual!.explanation, enable: lead.brief!.result } : undefined
+  // Test. Show. Enable. is always shown on the Claims case, by name, never by the order of the selected work.
+  const claims = investigations.find(entry => entry.slug === 'claims-operations' && entry.brief && entry.visual)
+  const example = claims ? { label: caseLabels[claims.slug!] ?? plainText(claims.title), href: publicPath(claims.path), left: plainText(claims.visual!.left), right: plainText(claims.visual!.right), test: claims.brief!.tension, show: claims.visual!.explanation, enable: claims.brief!.result } : undefined
   useEffect(() => {
     const followLegacyFragment = () => {
       let fragment: string
@@ -53,33 +52,41 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <section className="pc-hero" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <h1 id="index-title">{homeHeadline.lead}<strong className="pc-weight">{homeHeadline.action}</strong>{homeHeadline.bridge}<em className="pc-accent">{homeHeadline.cost}</em>{homeHeadline.middle}<em>{homeHeadline.problem}</em>{homeHeadline.end}</h1>
           <p className="pc-tagline">{tagline}</p>
+          <h1 id="index-title">{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</h1>
+          <p className="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
           <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
-          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">Explore the work</a> <a className="pc-text-link" href={publicPath(evidenceHref)}>{evidenceHref === '/investigations/' ? 'See the case studies' : 'Read the insurance operations case study'}</a> <a className="pc-text-link" href={publicPath('/work-with-me/')}>Work with me</a>{recruiterContact.resumeHref ? <> <a className="pc-text-link pc-secondary-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a></> : null}</p>
+          {/* One action group: the Work collection first, then the résumé by request (D5) and contact. */}
+          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
         </div>
-        {pairs.length ? <FieldPreview pairs={pairs} href="#pc-pattern-title"/> : null}
       </section>
-      {/* Spacing follows meaning: the figures and the case studies are one band. */}
+      {/* Spacing follows meaning: the professional work, the work by capability and the career are one band. */}
       <div className="pc-band pc-band--evidence">
-      <ResultsStrip investigations={investigations}/>
-      {selected.length ? <section className="pc-section pc-selected" aria-labelledby="pc-selected-title">
-        <div className="pc-section-heading"><h2 id="pc-selected-title">Three problems, and what <em className="pc-accent">changed</em>.</h2></div>
-        <ol className="pc-selected-list">{selected.map(entry => <li key={entry.id}>
+      {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
+        <div className="pc-section-heading"><h2 id="pc-selected-title">Selected investigations</h2></div>
+        {/* An unordered list in editorial order: no ranking is implied (directive §5). */}
+        <ul className="pc-selected-list">{selected.map(entry => <li key={entry.id}>
           {entry.visual && entry.composition ? <CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/> : null}
-          {caseLabel(entry.slug) ? <p className="pc-selected-domain">{caseLabel(entry.slug)}</p> : null}
-          {entry.status ? <p className="pc-selected-status"><CaseStatus status={entry.status}/></p> : null}
-          <h3 style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h3>
-          {entry.brief ? <p><span className="pc-selected-label">What changed:</span> <Stressed text={entry.brief.result}/></p> : <p><Stressed text={entry.summary}/></p>}
-          <p className="pc-selected-links"><a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Public version</a>{entry.deepDive && entry.slug ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} data-count="deep-dive-open" data-count-detail={entry.slug}>Deep dive <span className="pc-selected-note">(password)</span></a></> : null}</p>
-        </li>)}</ol>
-        <a className="pc-text-link" href={publicPath('/investigations/')}>All case studies</a>
-        <p className="pc-cta-band"><strong>Seeing the same pattern in your organization?</strong> <a href={publicPath('/contact/?reason=organization')} data-count="cta-band">Let’s talk about it</a></p>
+          <h3 className="pc-selected-descriptor">{entry.descriptor ?? caseLabel(entry.slug) ?? plainText(entry.title)}</h3>
+          <p className="pc-selected-title" style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></p>
+          <p><Stressed text={entry.summary}/></p>
+          {entry.status ? <p className="pc-selected-status"><CaseStatus status={entry.status}/>{entry.status.evidence ? <> <EvidenceMarker evidence={entry.status.evidence}/></> : null}</p> : null}
+          <p className="pc-selected-links"><a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Read the case study: {(entry.slug && caseNames[entry.slug]) ?? plainText(entry.title)}</a></p>
+        </li>)}</ul>
+        <a className="pc-text-link" href={publicPath('/investigations/')}>See all {investigations.length} case studies</a>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
       {capabilityGroups.length ? <section className="pc-section pc-capabilities" aria-labelledby="pc-capabilities-title">
         <div className="pc-section-heading"><h2 id="pc-capabilities-title">Find the work by <em className="pc-accent">capability</em>.</h2></div>
         <ul className="pc-capability-list">{capabilityGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-capability-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span>{group.text}</span></li>)}</ul>
       </section> : null}
+      {/* Career continuity (directive §3.2): the eras, newest first, from the same record as About. */}
+      <section className="pc-section pc-career-brief" aria-labelledby="pc-career-title">
+        <div className="pc-section-heading"><h2 id="pc-career-title">The domain changes; the investigative <em className="pc-accent">practice</em> remains.</h2></div>
+        <ol className="pc-career-brief-list">{[...careerEras].reverse().map(era => <li key={era.id}><span className="pc-career-brief-years">{era.years}</span><span><strong>{era.title}</strong>, {era.sector}. {era.turn}</span></li>)}
+          <li><span className="pc-career-brief-years">{alongside.years}</span><span><strong>Alongside</strong>: {alongside.text}.</span></li>
+        </ol>
+        <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Career history, education and recognition</a>
+      </section>
       </div>
       <div className="pc-band pc-band--thinking">
       {pairs.length ? <section className="pc-section pc-pattern" aria-labelledby="pc-pattern-title">
@@ -88,13 +95,12 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         <RelatedField pairs={pairs}/>
         <a className="pc-text-link" href={publicPath('/patterns/')}>Explore the distinctions</a>
       </section> : null}
-      {/* Optional depth folds into cards. What every reader needs stays open:
-          the call to action, figures, case studies and the pattern. Native <details>, each opening independently. */}
+      {/* Optional depth folds into cards, below the professional evidence. Native <details>, each opening independently. */}
       <section className="pc-section pc-folds" aria-label="Go deeper">
         <details className="pc-fold" id="practice-fold" data-count="practice-open">
           <summary>
             <svg className="pc-fold-glyph" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M2 12C18 12 22 20 32 20M2 28C18 28 22 20 32 20" className="pc-legend-ink" strokeDasharray="2 4"/><ellipse cx="32" cy="20" rx="4" ry="14" className="pc-legend-check"/><path d="M32 20H62" className="pc-legend-thread"/></svg>
-            <span className="pc-fold-text"><h2 id="pc-practice-title">Test. Show. Enable.</h2><span className="pc-fold-teaser">Three moves, shown on one case study: find the gap, make the evidence visible, and leave people able to act.</span></span>
+            <span className="pc-fold-text"><h2 id="pc-practice-title">Test. Show. Enable.</h2><span className="pc-fold-teaser">Three moves, shown on the claims operations case: find the gap, make the evidence visible, and leave people able to act.</span></span>
             <span className="pc-fold-icon" aria-hidden="true"/>
           </summary>
           <div className="pc-fold-body">
@@ -107,7 +113,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
         <details className="pc-fold" id="explore-fold" data-count="explore-open">
           <summary>
             <svg className="pc-fold-glyph" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M8 30L24 12L40 26L56 8" className="pc-legend-ink" strokeDasharray="2 4"/>{[[8, 30], [24, 12], [40, 26]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3" className="pc-legend-ink"/>)}<circle cx="56" cy="8" r="3.5" className="pc-legend-turn"/></svg>
-            <span className="pc-fold-text"><h2 id="pc-explore-title">Connections, writing and experiments</h2><span className="pc-fold-teaser">The distinctions behind the work, Field Notes, the experiments and a prototype game.</span></span>
+            <span className="pc-fold-text"><h2 id="pc-explore-title">Writing and experiments</h2><span className="pc-fold-teaser">Field Notes, the experiments and a prototype game: independent inquiry, open by choice.</span></span>
             <span className="pc-fold-icon" aria-hidden="true"/>
           </summary>
           <nav className="pc-fold-body pc-explore" aria-labelledby="pc-explore-title">
@@ -115,15 +121,13 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           </nav>
         </details>
       </section>
-      </div>
       <LensInterlude compact/>
+      </div>
       <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
         <h2 id="contact-title">Before the next costly fix, understand the <em className="pc-accent">problem</em>.</h2>
-        <p className="pc-cta-lead">If your organization keeps spending on a problem that keeps coming back, <strong>I’m who you call</strong>. I find what is driving it, show which responses the evidence supports, and leave your team able to act on it.</p>
-        <ul className="pc-cta-offer pc-cta-offer--list">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
+        <p className="pc-cta-lead">I help organizations avoid costly solutions to misunderstood problems. If yours keeps spending on a problem that keeps coming back, <strong>I’m who you call</strong>: I find what is driving it, show which responses the evidence supports, and leave your team able to act on it.</p>
         <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a><span>{path.text}</span></li>)}</ul>
         <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="cta-end">Start a conversation</a> <a href={`mailto:${recruiterContact.email}`}>Email {recruiterContact.email}</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
-        <p className="pc-cta-proof">Worked in insurance operations, customer research, enterprise innovation, product research, civic engagement and AI-assisted development.</p>
       </section>
     </div>
   </CurrentShell></>

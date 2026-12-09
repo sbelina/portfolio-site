@@ -31,7 +31,7 @@ import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
 import { palette } from './palette'
 import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
-import { headlineItalicPreload, siteFontPreloads } from './fonts'
+import { siteFontPreloads } from './fonts'
 import { plainText } from '../src/content/emphasis'
 
 const fixture = process.argv.includes('--fixtures')
@@ -61,13 +61,12 @@ for (const alias of projection.aliases) if (alias.kind === 'fragment') {
   if (legacyIds.has(alias.fragment)) throw new Error('A legacy fragment needs an explicitly reviewed migration before replacement')
   fragmentRedirects[alias.fragment] = projection.entries.find(entry => entry.id === alias.targetId)!.path
 }
-const reading = { fixture, entries: projection.entries.filter(entry => entry.kind === 'investigation').map(({ id, path, slug, title, summary, investigation }) => ({ id, path, slug, title, summary, ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation ? { visual: investigation.visual, composition: investigation.composition } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation?.status ? { status: investigation.status } : {}),
+const reading = { fixture, entries: projection.entries.filter(entry => entry.kind === 'investigation').map(({ id, path, slug, title, summary, investigation }) => ({ id, path, slug, title, summary, ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation ? { visual: investigation.visual, composition: investigation.composition } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.descriptor ? { descriptor: investigation.descriptor } : {}),
   ...(investigation?.figures?.some(figure => figure.headline) ? { headlines: investigation.figures.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier })) } : {}) })), fragmentRedirects }
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
 const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
 if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
-const italicPreload = fixture ? '' : `<link rel="preload" href="${await headlineItalicPreload(output)}" as="font" type="font/woff2" crossorigin>`
-const home = withTheme(homeTemplate, !fixture).replace('</head>', `${italicPreload}</head>`).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
+const home = withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
   .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
   .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
   .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }))
@@ -93,7 +92,7 @@ async function page(file: string, data: ReadingPageData, title: string, descript
   const target = path.join(output, file)
   await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, html)
 }
-await page('investigations/index.html', { ...readingPageData(projection, 'collection', fixture), ...(candidate ? { candidate: true } : {}) }, fixture ? 'Investigations — Producing Curiosity' : 'Case studies in applied research and systems strategy · Sami Belina', `${projection.entries.filter(entry => entry.kind === 'investigation').length} case studies by Sami Belina in organizational effectiveness, research and measurement, service design, knowledge systems and responsible AI.`, '/investigations/', reading.entries.length > 0, { jsonLd: [
+await page('investigations/index.html', { ...readingPageData(projection, 'collection', fixture), ...(candidate ? { candidate: true } : {}) }, fixture ? 'Investigations — Producing Curiosity' : 'Case studies in human-centered research and evaluation · Sami Belina', `${projection.entries.filter(entry => entry.kind === 'investigation').length} case studies by Sami Belina in organizational effectiveness, research and measurement, service design, knowledge systems and responsible AI.`, '/investigations/', reading.entries.length > 0, { jsonLd: [
   { '@type': 'CollectionPage', '@id': `${siteOrigin}/investigations/#page`, name: 'Case studies', url: `${siteOrigin}/investigations/`, author: personRef, isPartOf: websiteRef,
     mainEntity: { '@type': 'ItemList', itemListElement: projection.entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, url: siteOrigin + entry.path, name: plainText(entry.title) })) } },
   breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Case studies', path: '/investigations/' }]),

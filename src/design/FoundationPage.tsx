@@ -5,7 +5,7 @@ import { publicPath } from '../public-path'
 import { LensInterlude } from './LensInterlude'
 import { AnnotatedPlate, StrandLine } from './Interactions'
 import { archiveItems, writings } from '../content/writing'
-import { contactDelivery, contactReasons, ctaOffer, practiceAreas, recruiterContact, tagline } from '../content/recruiter'
+import { contactDelivery, contactReasons, ctaOffer, professionalIdentity, recruiterContact, tagline } from '../content/recruiter'
 import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
@@ -16,7 +16,7 @@ import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
-import { differentiator, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
+import { differentiator, foundationalPrinciple, ownerStatements, positioningPoints, professionalCapabilities, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
 import { bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, entryPoints, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
 import { conjunctionConjecture, type Essay } from '../content/essays/conjunction-conjecture'
 import { Stressed } from '../content/emphasis'
@@ -25,7 +25,7 @@ export const foundationPages = {
   practice: { path: '/practice/', title: 'Research methods and practice', description: 'Test. Show. Enable. A flexible inquiry practice for examining explanations, evidence and useful action.', indexable: true },
   patterns: { path: '/patterns/', title: 'Related. Not equivalent.', description: 'Conceptual distinctions and questions for exploring how explanations change. Case-supported connections remain subject to evidence review.', indexable: true },
   writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },
-  about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Applied Research & Systems Strategist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
+  about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Human-Centered Research & Evaluation Specialist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
   work: { path: '/work-with-me/', title: 'Work with me', description: 'Work with Sami Belina: organizational diagnosis, research strategy, strategic discovery and knowledge enablement, and how an engagement unfolds.', indexable: true },
   conjunction: { path: '/writing/conjunction-conjecture/', title: 'Conjunction Conjecture', description: 'An essay by Sami Belina on how small words such as and, or, but, because and even though shape what a question invites people to say.', indexable: true },
   contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
@@ -64,7 +64,7 @@ function Practice() {
     <p className="pc-kicker">The practice</p><h1>Test. Show. Enable.</h1>
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
     <PracticeInMotion example={{ label: 'Insurance operations', href: publicPath('/investigations/claims-operations/'), left: 'Delivered', right: 'Verified', test: 'Paperwork could be marked delivered, and payment released, before anyone confirmed it was sufficient.', show: 'A delivery status records a handoff. Verification checks that the paperwork is sufficient.', enable: 'Payment now waits for verification, so problems are found before a claim looks finished. The guides and training have been used statewide, across all four offices, for 2+ years, and every quarter’s new hires learn from them.' }}/>
-    <section className="pc-section"><h2>Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
+    <section className="pc-section" aria-labelledby="practice-philosophy-title"><figure className="pc-principle"><blockquote><p>{foundationalPrinciple}</p></blockquote><figcaption>The foundational principle</figcaption></figure><h2 id="practice-philosophy-title">Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
     <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
     <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">What each move produces</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
@@ -285,16 +285,23 @@ function Contact() {
 function About() {
   const { portrait } = recruiterContact
   return <>
-    <p className="pc-kicker">About · Sami Belina</p>
+    <p className="pc-kicker">About · Sami Belina, {professionalIdentity}</p>
     <h1>I investigate why outcomes and their <em className="pc-accent">explanations</em> part ways.</h1>
     <div className="pc-about-intro">
       {portrait ? <figure className="pc-portrait"><img src={publicPath(portrait.src)} alt={portrait.alt} width={portrait.width} height={portrait.height}/></figure> : null}
       <div>
         <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
-        <p className="pc-about-tagline">{tagline} <span className="pc-about-areas">{practiceAreas.join(' · ')}</span></p>
+        <p className="pc-about-tagline">{tagline}</p>
         <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
       </div>
     </div>
+    <section className="pc-section pc-about-practice" aria-labelledby="about-practice-title">
+      <h2 id="about-practice-title">What I <em className="pc-accent">specialize</em> in</h2>
+      <p className="pc-about-specialization">{ownerStatements.specialization}</p>
+      <p>{ownerStatements.practice}</p>
+      <figure className="pc-principle pc-principle--secondary"><blockquote><p>{ownerStatements.guidingPrinciple}</p></blockquote><figcaption>My guiding principle</figcaption></figure>
+      <p>{ownerStatements.purpose}</p>
+    </section>
     <section className="pc-section pc-positioning" aria-labelledby="about-approach-title">
       <h2 id="about-approach-title">Where my work <em className="pc-accent">begins</em></h2>
       <p className="pc-positioning-philosophy">{researchPhilosophy}</p>
@@ -314,7 +321,7 @@ function About() {
     <CareerThread/>
     <section className="pc-section pc-history" aria-labelledby="about-history-title">
       <h2 id="about-history-title">Career history</h2>
-      <p>Employers are described rather than named on this site. <a href={`mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`}>Request the résumé</a> for names, dates and titles.</p>
+      <p>Employers are described rather than named on this site. <a href={publicPath('/contact/?reason=employment')}>Request my résumé</a> for names, dates and titles.</p>
       <div className="pc-history-scroll" role="region" aria-labelledby="about-history-title" tabIndex={0}>
         <table className="pc-history-table">
           <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting</th></tr></thead>

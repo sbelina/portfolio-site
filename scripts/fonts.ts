@@ -28,10 +28,3 @@ export async function siteFontPreloads(output: string) {
   const emitted = (await readdir(path.join(output, 'assets'))).filter(file => file.endsWith('.woff2'))
   return families.map(family => emitted.find(file => file.startsWith(`${family}-latin-wght-normal-`))).filter((file): file is string => !!file).map(file => publicPath(`/assets/${file}`))
 }
-
-/** The homepage H1 sets its problem phrase in Montserrat's italic; preload it there so the headline does not reflow. */
-export async function headlineItalicPreload(output: string) {
-  const file = (await readdir(path.join(output, 'assets'))).find(name => name.startsWith('montserrat-latin-wght-italic-') && name.endsWith('.woff2'))
-  if (!file) throw new Error('fonts: the site build emitted no Montserrat italic; is it still imported by foundation.css?')
-  return publicPath(`/assets/${file}`)
-}

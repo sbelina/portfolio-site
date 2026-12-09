@@ -1,8 +1,8 @@
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
-import { CaseStatus } from './CaseStatus'
-import { practiceAreas, recruiterContact } from '../content/recruiter'
+import { CaseStatus, EvidenceMarker } from './CaseStatus'
+import { professionalFunctions, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { PublicNavigation } from '../components/PublicNavigation'
@@ -11,8 +11,8 @@ import { inquirySpaceTitle } from '../inquiry-space/paths'
 import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
-import { plainText, Stressed } from '../content/emphasis'
-import { caseLabel, caseVerbs } from '../content/primary-evidence'
+import { plainText, Spoken, Stressed } from '../content/emphasis'
+import { caseLabel, caseLabels, caseVerbs } from '../content/primary-evidence'
 import { capabilitiesOf, capabilityLabel, caseCapabilities, demonstratedCapabilities, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 export type { ReadingPageData } from './page-data'
@@ -155,11 +155,15 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         <a href={publicPath("/")}>Home</a><span aria-hidden="true">/</span>
         {entry.kind === 'investigation' ? <><a href={publicPath("/investigations/")}>Investigations</a><span aria-hidden="true">/</span></> : null}
         {inquiry && page.inquirySpacePath ? <><a href={publicPath(page.inquirySpacePath)}>{inquirySpaceTitle}</a><span aria-hidden="true">/</span></> : null}
-        <span aria-current="page">{plainText(entry.title)}</span>
+        <span aria-current="page"><Spoken text={plainText(entry.title)}/></span>
       </nav>
       <header className="reading-entry-header">
-        <p className="reading-kicker">{inquiry ? inquiryForms[inquiry.form] : poetry ? 'Poetry' : entry.kind === 'investigation' ? (page.fixture ? 'Investigation' : `Case study${caseLabel(entry.slug) ? ` · ${caseLabel(entry.slug)}` : ''}`) : entry.kind}{page.fixture ? ' · synthetic fixture' : page.illustrative ? ' · invented example' : page.candidate ? ' · unapproved candidate' : ''}</p>
-        <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></h1>
+        <p className="reading-kicker">{inquiry ? inquiryForms[inquiry.form] : poetry ? 'Poetry' : entry.kind === 'investigation' ? (page.fixture ? 'Investigation' : `Case study${entry.investigation?.descriptor && entry.slug && caseLabels[entry.slug] ? ` · ${caseLabels[entry.slug]}` : caseLabel(entry.slug) ? ` · ${caseLabel(entry.slug)}` : ''}`) : entry.kind}{page.fixture ? ' · synthetic fixture' : page.illustrative ? ' · invented example' : page.candidate ? ' · unapproved candidate' : ''}</p>
+        {/* The professional descriptor sits with the distinctive title, never in place of it (directive PC-2026-12-08 §5). */}
+        {entry.investigation?.descriptor ? <hgroup className="reading-title-group">
+          <p className="reading-descriptor">{entry.investigation.descriptor}</p>
+          <h1 id="reading-title" style={!page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></h1>
+        </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
         {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null}
@@ -187,7 +191,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections">Explained connections</a></li> : null}
         </ol>
       </nav> : null}
-      {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
+      {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/>{entry.investigation.status.evidence ? <> <EvidenceMarker evidence={entry.investigation.status.evidence}/></> : null}</p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
       {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
@@ -215,7 +219,7 @@ function VerbFirst({ title, verb }: { title: string; verb?: string }) {
   const text = plainText(title)
   const at = verb ? text.indexOf(verb) : -1
   if (at < 0) return <Stressed text={title} heading/>
-  return <>{text.slice(0, at)}<em className="pc-accent">{verb}</em>{text.slice(at + verb!.length)}</>
+  return <><Spoken text={text.slice(0, at)}/><em className="pc-accent">{verb}</em><Spoken text={text.slice(at + verb!.length)}/></>
 }
 
 /**
@@ -241,7 +245,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
     {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h2>
-    {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/></p> : null}
+    {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/>{entry.status.evidence ? <> <EvidenceMarker evidence={entry.status.evidence}/></> : null}</p> : null}
     {brief ? <dl className="reading-card-brief">
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
@@ -284,7 +288,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   const activeLabel = filter.active ? capabilityLabel(filter.active) : undefined
   return (
     <>
-      <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : practiceAreas.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
+      <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : professionalFunctions.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
         <p id="reading-filter-label" className="reading-filter-label">Show work by capability <span className="reading-filter-optional">(optional)</span></p>
         <ul>

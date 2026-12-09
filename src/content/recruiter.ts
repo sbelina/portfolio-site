@@ -1,11 +1,14 @@
 /**
- * Capability-based identity
- * so visitors arriving from LinkedIn or the résumé see the same terms. It describes the
- * work, not a formal employment title; formal titles stay with each investigation's role.
+ * The professional identity (owner, 8 December 2026: a title recruiters and hiring managers use), the same on the
+ * homepage, title, metadata, LinkedIn and the résumé. It describes the work, not a formal employment title; formal
+ * titles stay with each investigation's role.
  */
-export const professionalIdentity = 'Applied Research & Systems Strategist'
-/** The LinkedIn headline's specialties, kept consistent across the homepage, title and metadata. */
-export const practiceAreas = ['Applied research', 'Service design', 'Stakeholder engagement'] as const
+export const professionalIdentity = 'Human-Centered Research & Evaluation Specialist'
+/**
+ * The four professional functions (directive PC-2026-12-08 §6): communication signals, not a filter, navigation or a
+ * component of their own. They carry the case descriptors, the Work page's kicker and the structured data.
+ */
+export const professionalFunctions = ['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'] as const
 /** The line under the identity. */
 export const tagline = 'Increasing understanding, effectiveness, and adaptability in complex systems.'
 
@@ -16,7 +19,12 @@ export const tagline = 'Increasing understanding, effectiveness, and adaptabilit
  */
 /** Two emphases, two meanings: the cost to avoid in bold ink, the turn in orange. */
 /** Owner pattern, 30 November: the action in bold, the cost in orange (the turn), the problem in italics. */
-export const homeHeadline = { lead: 'I help organizations ', action: 'avoid', bridge: ' ', cost: 'costly solutions', middle: ' to ', problem: 'misunderstood problems', end: '.' } as const
+export const homeHeadline = { lead: 'I help organizations catch problems ', turn: 'early', end: ' and fix the real cause.' } as const
+/** Owner, 8 December (D1): the proof sits right under the claim, each investigation named and linked. */
+export const homeProof = { lead: 'Shown in four investigations: ', items: [
+  { label: 'claims operations', slug: 'claims-operations' }, { label: 'brand trust', slug: 'brand-research' },
+  { label: 'civic participation', slug: 'civic-service' }, { label: 'AI accessibility', slug: 'accessibility-ai' },
+] } as const
 /** What the work makes possible for an institution: positioning, not a measured saving. */
 export const valueLine = 'My work helps institutions determine what needs to change, what existing resources can accomplish, and where further investment is justified.'
 export const possibilities = [
@@ -29,7 +37,7 @@ export const ctaOffer = [
   { title: 'A tested explanation', text: 'of what is driving the outcome, and which responses the evidence supports.' },
   { title: 'A change people can carry', text: 'guides, training and decisions your team owns after I leave.' },
 ] as const
-export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.action}${homeHeadline.bridge}${homeHeadline.cost}${homeHeadline.middle}${homeHeadline.problem}${homeHeadline.end}`
+export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.turn}${homeHeadline.end}`
 
 /** Public contact actions repeated on the homepage. */
 export const recruiterContact = {

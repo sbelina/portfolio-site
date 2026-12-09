@@ -112,7 +112,7 @@ test('each case title shares one view-transition name between its card and its p
   await page.goto(claims)
   expect(name(await page.locator('#reading-title').getAttribute('style'))).toBe('case-claims-operations')
   await page.goto(`${origin}/`)
-  expect(name(await page.locator('.pc-selected-list h3').first().getAttribute('style'))).toBe('case-claims-operations')
+  expect(name(await page.locator('.pc-selected-list .pc-selected-title').first().getAttribute('style'))).toBe('case-claims-operations')
 })
 
 test('verbal stress: orange turn, bold finding, italic label; never an underline outside links', async ({ page }) => {
@@ -120,7 +120,9 @@ test('verbal stress: orange turn, bold finding, italic label; never an underline
   expect(plainText('==Delivered ≠ verified.== The **finding**, a *label*.')).toBe('Delivered ≠ verified. The finding, a label.')
   await page.goto(claims)
   const turn = page.locator('.pc-turn').first()
-  await expect(turn).toHaveText('Delivered ≠ verified.')
+  // The sign is shown; screen readers hear "is not" (directive PC-2026-12-08 §5).
+  await expect(turn).toHaveText(/^Delivered\s*≠\s*is not\s*verified\.$/)
+  await expect(turn.locator('[aria-hidden="true"]')).toHaveText('≠')
   expect(await turn.evaluate(element => getComputedStyle(element).textDecorationLine)).toBe('none')
   // No stress marks leak into the page, its title or its description.
   const marks = /==[^=]+==|\*\*[^*]+\*\*/
@@ -140,7 +142,7 @@ test('the pattern field sits after the cases, with every case distinction as tex
     await page.goto(`${origin}/`)
     await expect(page.locator('.pc-hero .pc-field')).toHaveCount(0)
     const headings = await page.locator('main h2').allInnerTexts()
-    expect(headings.indexOf('Related. Not equivalent.')).toBeGreaterThan(headings.indexOf('Three problems, and what changed.'))
+    expect(headings.indexOf('Related. Not equivalent.')).toBeGreaterThan(headings.indexOf('Selected investigations'))
     const pairs = page.getByRole('list', { name: "Each case study's distinction" }).getByRole('link')
     await expect(pairs).toHaveCount(9)
     await expect(pairs.first()).toHaveAccessibleName('Delivered is not Verified')

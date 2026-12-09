@@ -10,6 +10,11 @@ const datePattern = /\b(?:19|20)\d{2}\b|\b(?:January|February|March|April|May|Ju
 export const undated = (max: number) => z.string().min(1).max(max).refine(text => !datePattern.test(text), 'No date call-outs: state a duration or an outcome, not a date')
 /** What became of the work, in one short tag. The kind is a fixed vocabulary; the label is the owner's wording. */
 export const caseStatusKindSchema = z.enum(['in_use', 'adopted', 'recurring', 'follow_on', 'recognized', 'proposal'])
+/**
+ * How the status is known, for the compact evidence marker on cards (directive PC-2026-12-08 §4): a record others
+ * can check, my own account, or a projection not yet observed.
+ */
+export const statusEvidenceSchema = z.enum(['documented', 'practitioner_reported', 'projected'])
 /** Narrative sections a statement can be threaded into. */
 export const narrativeSectionSchema = z.enum(['observedCondition', 'workingExplanation', 'investigation', 'relationshipDiscovered', 'response', 'consequence', 'notOwned', 'measurement', 'limitations'])
 const blueprintLabel = z.string().min(1).max(120)
@@ -50,7 +55,12 @@ export const investigationSchema = z.strictObject({
   /** The case's main visual: a before/after service blueprint (reconstructed artifacts say so). */
   blueprint: blueprintSchema.optional(),
   /** One status tag for cards and the case header (e.g. “In use 2+ years”, “Proposal, not adopted”). */
-  status: z.strictObject({ kind: caseStatusKindSchema, label: undated(40) }).optional(),
+  status: z.strictObject({ kind: caseStatusKindSchema, label: undated(40), evidence: statusEvidenceSchema.optional() }).optional(),
+  /**
+   * The professional descriptor: what kind of work the case shows, in the words a hiring manager searches for. It sits
+   * in a heading position beside the distinctive title and never replaces it (directive PC-2026-12-08 §5).
+   */
+  descriptor: z.string().min(1).max(90).optional(),
   /** A longer, password-protected version exists at /deep-dive/<slug>/; its content is never in this repository. */
   deepDive: z.boolean().optional(),
   /**

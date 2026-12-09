@@ -36,7 +36,7 @@ try {
       .foot { font-size: 22px; color: ${c.muted}; } .foot strong { color: ${c.ink}; }
     </style></head><body>
       <div><div class="brand"><span>*</span> Producing Curiosity</div><div class="kicker">Case study · ${escape(caseLabel(entry.slug) ?? '')}</div><h1>${stressed(entry.title)}</h1></div>
-      <div><div class="rule"></div><div class="foot"><strong>Sami Belina</strong> · Applied Research &amp; Systems Strategist · producingcuriosity.com</div></div>
+      <div><div class="rule"></div><div class="foot"><strong>Sami Belina</strong> · Human-Centered Research &amp; Evaluation Specialist · producingcuriosity.com</div></div>
     </body></html>`)
     await page.evaluate(() => document.fonts.ready)
     await page.screenshot({ path: `public/social/${entry.slug}.png` })

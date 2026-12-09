@@ -4,54 +4,54 @@
   "note": "Prepared for owner review. This approval takes effect only when the owner merges the pull request that adds it to main; an agent never merges it on its own. Any change to an approved record stops the build until a new release is prepared and approved.",
   "manifest": {
     "schemaVersion": 1,
-    "releaseId": "589f4d66-a3b8-48da-a617-730e0613212d",
-    "applicationRevision": "cc9d89d441c5cf0e2d5ae59678279cafd9dd9747",
+    "releaseId": "1b4364cc-2f44-4cb5-aff6-b226a7c733f3",
+    "applicationRevision": "34e64143fd5a6586cda0f86b127a270a5216d6a7",
     "contentRevision": "cc9d89d441c5cf0e2d5ae59678279cafd9dd9747",
     "entries": [
       {
         "id": "6c2f9e3e-23c0-4362-ada4-7d18a6ed998a",
         "revision": 3,
-        "digest": "0562d9376f131214aead4cad39e9721fb5e3a382ba77a0a7792165ec806d86f1"
+        "digest": "be074e059ed2e7f737828ef2b01dc4c6d6738eeb2f400a33c87d038db589dfab"
       },
       {
         "id": "4c5ececa-e308-4a31-9566-b3cd2fc7a0b2",
         "revision": 1,
-        "digest": "38490bffeff8300ef15dd285eed421d20b8046aecb9ce88b0ead4af08af3a17a"
+        "digest": "ba91bd17180d23e77a219e2599758751642ffbb04dd4dc3c0288f4f1a045bd3a"
       },
       {
         "id": "8a218cf2-1ad6-461a-af6e-3f7ccadd9429",
         "revision": 1,
-        "digest": "1198cb38556c7d69364b2ef2abb0e117c9f4f09f112ab12ce50a5a8bd7c06465"
+        "digest": "09b7027e02be73c6a6fae359079690ddb280d4ae66d2e29928024b4975449f6c"
       },
       {
         "id": "1bb43e26-f27a-4493-b16f-e68682838023",
         "revision": 1,
-        "digest": "86bc57905885b14d438630483d3507248b0a492118d15315574ebf2c90151832"
+        "digest": "9be64925a2ea165617695c572b3ceb47bdf6575202f1a57794aaaf473d80aa83"
       },
       {
         "id": "873dde95-923f-41a0-bd19-55041eb4aae1",
         "revision": 1,
-        "digest": "8e78fe5f8087c5be1c9f012bc73ec9d03eb2b6e2fab386dfccae97dc9836f17c"
+        "digest": "2d28688141f2f7b107bfe0555e9b522e4c90ce4d35d4d67510f9cda2ef7847c0"
       },
       {
         "id": "36e61934-b32a-4b04-a9c2-d6f99b73b5a2",
         "revision": 1,
-        "digest": "6849c440c05aab1f6c8eab9e1b2198e7185c039cb90785d3ff44add72567c889"
+        "digest": "ad20bac182b178169bbdeac97a107e0bbebdc773fab8dd70cc4e35275ca8694a"
       },
       {
         "id": "4b9bd07b-87ba-4040-a2d6-82f904b9d59a",
         "revision": 1,
-        "digest": "e2834acc2f69037c9494bf4038c6dd79b5dc177f573d9306f49145cca2119ce7"
+        "digest": "78811b4b5341c9b0d4b3aaae86d4aa1bdde49b2c9433015046a668499629a0b4"
       },
       {
         "id": "53b25756-4072-4d5d-a495-9b5173474084",
         "revision": 1,
-        "digest": "f10f6bbfb1195d26e538251a190a391961c34f5314f1dd45c91f49471e001ba8"
+        "digest": "a1c55aa1b8aa56f73795e07e0f5ce9754afdb9e10970561c9aec280a42bdd4ca"
       },
       {
         "id": "cab071fd-fbb8-4b7e-9a62-460d754a16da",
         "revision": 1,
-        "digest": "bf2e1cb645364bb4eacea9e33cc68b29138800f38297e6fb620384b665071340"
+        "digest": "0d22ead3c8ffaa1bb7838758e04e598eff25fb1505253a660b7c157e27599e9b"
       }
     ],
     "relationships": [],
@@ -106,8 +106,8 @@
     "aliases": []
   },
   "approval": {
-    "candidateDigest": "fdff65c42c48e5bd90b965333fb2b2523cf49bec37fee4ab8d9a0005a3d0f42d",
+    "candidateDigest": "41083ad036d3b68884a94014427aa0808dc3ca9208335343788985944a41207d",
     "approvedBy": "Sami Belina, by merging the pull request that adds this release to main",
-    "approvedAt": "2026-12-08T19:36:35.008Z"
+    "approvedAt": "2026-12-08T22:34:22.441Z"
   }
 }
