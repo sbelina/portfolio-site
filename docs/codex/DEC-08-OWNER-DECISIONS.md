@@ -121,7 +121,7 @@ Directive §6, on a branch stacked on 2b; its pull request opens once 2b merges.
 - **About** folds its five-role list into the narrative: the role that describes the practice, not an area, becomes “I develop continuing questions beyond the immediate demands of assigned projects.”, linked to the research agenda and Field Notes. The chronological history table already reads without the drawing.
 - **Work with me** offers one starting point per area instead of four; the earlier anchors still land.
 - **The Related Field** shows every case: past nine it grows a row at a time, with no ceiling.
-- **The menu** reads “Field Notes (writing)”, so a recruiter knows what the name holds; the phone header keeps two rows.
+- **The menu** reads “Notes” for Field Notes. A “(writing)” descriptor was tried first; the owner answered “Change it to notes, writing isn't necessary” (9 December). The page keeps its name, Field Notes, and the phone header keeps two rows.
 
 **Drafts for the owner's review** (new wording, not taken from an earlier owner text): the line for Technology & Resource Assessment (“Know what a tool, resource or opportunity can do before you commit to it.”), the line for Information & Knowledge Systems (“Make critical knowledge usable by the people who need it.”), when to bring me in for Organizational & Community Capacity (“Teams disagree about what the problem is, or struggle to adapt and act on what they understand.”), and the five area descriptions.
 

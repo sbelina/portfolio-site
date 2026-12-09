@@ -9,11 +9,11 @@ const legacyDestinations = [
   { href: '/#field-notes', label: 'Field notes' },
   { href: '/#contact', label: 'Contact' },
 ] as const
-/** A coined name carries a plain descriptor in navigation (directive PC-2026-12-08 §4). */
-const currentDestinations: readonly { href: string; label: string; descriptor?: string }[] = [
+/** Field Notes reads simply "Notes" in the menu (owner, 9 December: "writing isn't necessary"). */
+const currentDestinations: readonly { href: string; label: string }[] = [
   { href: '/investigations/', label: 'Work' },
   { href: '/practice/', label: 'Practice' },
-  { href: '/writing/', label: 'Field Notes', descriptor: 'writing' },
+  { href: '/writing/', label: 'Notes' },
   { href: '/lab/', label: 'Experiments' },
   { href: '/about/', label: 'About' },
   { href: '/work-with-me/', label: 'Work with me' },
@@ -30,10 +30,10 @@ const currentState = (href: string, currentPath?: string) => href === currentPat
 /** Native links remain available without hydration, including on unavailable URLs. */
 export function PublicNavigation({ currentPath, home = false, legacy = false }: { currentPath?: string; home?: boolean; legacy?: boolean }) {
   const historical = legacy || home
-  const destinations: readonly { href: string; label: string; descriptor?: string }[] = historical ? legacyDestinations : currentDestinations
+  const destinations: readonly { href: string; label: string }[] = historical ? legacyDestinations : currentDestinations
   return <nav className="public-navigation" aria-label="Primary navigation">
-    <ul>{destinations.map(({ href, label, descriptor }) => <li key={href}>
-      <a href={home && href.startsWith('/#') ? href.slice(1) : publicPath(href)} aria-label={href === '/lab/' ? 'Experiments — experimental' : undefined} aria-current={historical ? undefined : currentState(href, currentPath)}>{label}{descriptor ? <span className="public-navigation-descriptor"> ({descriptor})</span> : null}{href === '/lab/' ? <span aria-hidden="true">*</span> : null}</a>
+    <ul>{destinations.map(({ href, label }) => <li key={href}>
+      <a href={home && href.startsWith('/#') ? href.slice(1) : publicPath(href)} aria-label={href === '/lab/' ? 'Experiments — experimental' : undefined} aria-current={historical ? undefined : currentState(href, currentPath)}>{label}{href === '/lab/' ? <span aria-hidden="true">*</span> : null}</a>
     </li>)}</ul>
   </nav>
 }
