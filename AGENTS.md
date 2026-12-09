@@ -66,10 +66,13 @@ For documentation-only changes, validate paths, internal links, fences, factual 
 - The intro piece on `/lab/` is a fixed overlay; while it is open the page beneath is inert. Browser tests open it with **Start the sequence** (see `tests/current-intro.spec.ts`); no page opens it on arrival.
 - Production can be promoted from the Cloudflare dashboard, and Workers Builds on a branch uploads only a preview version. Check which version is live before diagnosing production.
 - The Field Notes Worker (`thoughts/`) deploys separately and has its own suite: `npm run test:thoughts`.
+- Staged drafts live in `private/` (gitignored). Preview them locally with `PC_CANDIDATE_MODULE=<path to the module> npm run build:candidate`, then `npm run preview:candidate`; the candidate build writes `dist-candidate/` only. Never import a staged module from `src/`, `content/` or a test.
 
 ## Current owner positioning
 
 Superseded headlines and earlier positioning are kept in the [decisions log](docs/codex/DECISIONS-LOG.md); they no longer govern.
+
+Evidence directive, 9 December 2026 ([record](docs/codex/DEC-09-EVIDENCE-DIRECTIVE.md); the directive itself is private). Work offers two curated paths, *Research & design strategy* and *Business process & transformation* (`workPaths` in `src/content/capabilities.ts`): reading orders over the canonical cases, never a second classification or content store. About's career history groups assignments under the employment they belong to. Two new cases are staged privately and stay out of every public build until the owner approves them. The directive's identity, H1, capability line and featured cases are open owner decisions; the 8 December decisions below still govern.
 
 Owner decisions, 8 December 2026, on directive PC-2026-12-08 rev B ([decisions](docs/codex/DEC-08-OWNER-DECISIONS.md); [directive, public copy](docs/codex/PC-2026-12-08-RECRUITMENT-DIRECTIVE.md)). They govern where the 7 December amendment below conflicts. Approving them verifies no claim.
 
