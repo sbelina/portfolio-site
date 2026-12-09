@@ -223,6 +223,12 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "pc-paths-title",
+      "destination": "/#pc-paths-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "pc-capabilities-title",
       "destination": "/#pc-capabilities-title",
       "source": "new reading gateway/bootstrap",

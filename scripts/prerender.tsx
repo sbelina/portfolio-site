@@ -7,6 +7,7 @@ import React from 'react'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { renderToString } from 'react-dom/server'
 import App from '../src/App'
 import { ReadingPage, type ReadingPageData } from '../src/reading/ReadingPage'
@@ -47,7 +48,10 @@ const origin = siteOrigin
 // No canonical-content selection/approval exists. Static illustrative experiments
 // have separate scoped owner authorization; never invent manuscript approval.
 // Production reads only the owner-approved release, re-verified against exact record digests (scripts/release.ts).
-const projection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection() : await loadApprovedProjection()
+// A candidate preview can instead load staged drafts kept outside this repository (evidence directive, 9 December):
+// PC_CANDIDATE_MODULE names a local module exporting candidatePreviewProjection(). Candidate builds only, never dist.
+const candidateModule = candidate ? process.env.PC_CANDIDATE_MODULE : undefined
+const projection: PublicProjection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (candidateModule ? await (await import(pathToFileURL(path.resolve(candidateModule)).href)).candidatePreviewProjection() : (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection()) : await loadApprovedProjection()
 /** Preloading the two main faces lets text paint in its final font, so it does not reflow when the font arrives. */
 const fontPreloads = (await siteFontPreloads(output)).map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('')
 /** Every page's head: the browser toolbar takes the page's own ground (paper on current pages, the retired dark on legacy fixtures), and the main faces preload. */
