@@ -36,7 +36,12 @@ test('the hero sits on the observatory surface beside the Threshold figure, whic
       const hero = page.locator('.pc-hero')
       await expect(hero).toHaveAttribute('data-surface', 'observatory')
       await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
-      await expect(hero.locator('.pc-threshold .pc-threshold-still')).toBeVisible()
+      // Above 961px, with motion allowed, the live drawing replaces the still once it has drawn; below, the still
+      // is the figure. Asserting the still at 1440 raced the renderer load.
+      const figure = hero.locator('.pc-threshold')
+      const live = width > 961
+      await expect(figure).toHaveAttribute('data-mode', live ? 'live' : 'still')
+      await expect(figure.locator(live ? '.pc-threshold-live' : '.pc-threshold-still')).toBeVisible()
       // The words come first and stay reachable.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'See the case studies' })).toBeVisible()
