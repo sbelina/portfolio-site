@@ -244,15 +244,18 @@ test.describe('the homepage Threshold entrance', () => {
     window.requestAnimationFrame = callback => original(time => { if (time !== real) { real = time; if (!held()) paced += step } callback(paced) })
   }, [stepMs, holdAt] as const)
   /**
-   * Makes every frame look fast to the frame budget, which reads real time (performance.now): frames `frameMs` apart,
-   * each drawn in no time. Whatever the machine, the entrance then has no reason to give way.
+   * Simulates a device for the frame budget, which reads real time (performance.now): frames `intervalMs` apart, each
+   * drawing taking `drawMs` (the renderer saves its context once per drawing). The page's clock moves only by these
+   * amounts, so what the budget decides depends on the simulated device, never on how loaded this machine is.
    */
-  const fakeFastFrames = (page: import('@playwright/test').Page, frameMs = 16) => page.addInitScript(frame => {
+  const simulateDevice = (page: import('@playwright/test').Page, intervalMs: number, drawMs: number) => page.addInitScript(([interval, draw]) => {
     const original = window.requestAnimationFrame.bind(window)
     let now = 0, last = -1
-    window.requestAnimationFrame = callback => original(time => { if (time !== last) { last = time; now += frame } callback(time) })
+    window.requestAnimationFrame = callback => original(time => { if (time !== last) { last = time; now += interval - draw } callback(time) })
     Object.defineProperty(performance, 'now', { configurable: true, value: () => now })
-  }, frameMs)
+    const save = CanvasRenderingContext2D.prototype.save
+    CanvasRenderingContext2D.prototype.save = function () { now += draw; return save.call(this) }
+  }, [intervalMs, drawMs] as const)
   /**
    * Where a machine cannot draw the entrance within the frame budget, the entrance gives way, as designed: headless
    * WebKit always (it paints the canvas in software on its main thread, measured at 60 to 230 ms a frame), and any
@@ -437,7 +440,7 @@ test.describe('the homepage Threshold entrance', () => {
       const errors: string[] = []
       page.on('pageerror', error => errors.push(error.message))
       await paceFrames(page, 100)
-      await fakeFastFrames(page)
+      await simulateDevice(page, 16, 0)
       await page.goto(`${origin}/`)
       const figure = page.locator('.pc-threshold')
       await expect(figure).toHaveAttribute('data-entrance', 'running')
@@ -451,9 +454,13 @@ test.describe('the homepage Threshold entrance', () => {
     } finally { await context.close() }
   })
 
-  test('on a device too slow to draw it, the entrance gives way at once and the page rests complete', async ({ browser }) => {
-    for (const how of ['slow frames', 'one stall'] as const) {
-      // At density 2, so the first step (fewer pixels) is taken before the entrance gives way.
+  test('on a device too slow to draw it, the entrance gives way, soon, and the page rests complete', async ({ browser }) => {
+    test.setTimeout(60_000)
+    // Slow: 10 frames a second; fewer pixels first, then the still. Very slow: 2 a second; the still at once, before half
+    // the entrance (fewer pixels could not catch up, and frames are judged on time as well as count). One stall: a
+    // drawing of 400 ms, really held on the main thread; the still at once.
+    for (const how of ['slow', 'very slow', 'one stall'] as const) {
+      // At density 2, so the first step (fewer pixels) can be taken before the entrance gives way.
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'no-preference' })
       try {
         const page = await context.newPage()
@@ -463,28 +470,27 @@ test.describe('the homepage Threshold entrance', () => {
           const widths: number[] = (window as unknown as { widths_: number[] }).widths_ = []
           new MutationObserver(records => { for (const record of records) if (record.target instanceof HTMLCanvasElement) widths.push(record.target.width) }).observe(document, { subtree: true, attributes: true, attributeFilter: ['width'] })
         })
-        // A slow device, simulated: every frame's drawing is held on the main thread (the renderer saves its context
-        // once per frame, before the scene).
-        await page.addInitScript(hold => {
+        if (how === 'slow') { await paceFrames(page, 100); await simulateDevice(page, 100, 20) }
+        else if (how === 'very slow') { await paceFrames(page, 500); await simulateDevice(page, 500, 50) }
+        else await page.addInitScript(() => {
           const save = CanvasRenderingContext2D.prototype.save
           CanvasRenderingContext2D.prototype.save = function () {
-            const until = performance.now() + hold
+            const until = performance.now() + 400
             while (performance.now() < until) { /* busy */ }
             return save.call(this)
           }
-        }, how === 'slow frames' ? 90 : 400)
+        })
         await page.goto(`${origin}/`)
         const figure = page.locator('.pc-threshold')
-        await expect(figure, how).toHaveAttribute('data-entrance', 'failed', { timeout: 15_000 })
+        await expect(figure, how).toHaveAttribute('data-entrance', 'failed', { timeout: 30_000 })
         expect(await figure.getAttribute('data-cause'), how).toBe('frame-budget')
         await expect(figure).toHaveAttribute('data-mode', 'still')
         await expect(figure.locator('canvas')).toHaveCount(0)
         await expect(figure.locator('.pc-threshold-still')).toBeVisible()
-        expect(Number(await figure.getAttribute('data-progress')), `${how}: it gave way before the end`).toBeLessThan(1)
+        expect(Number(await figure.getAttribute('data-progress')), `${how}: it gave way before ${how === 'very slow' ? 'half' : 'the end'}`).toBeLessThan(how === 'very slow' ? .5 : 1)
         const widths = await page.evaluate(() => (window as unknown as { widths_: number[] }).widths_)
-        // Slow frames: first density 1.5, then 1, then the still. One stall: the still at once, no second step.
-        if (how === 'slow frames') expect(widths.at(-1)! / widths[0], 'density lowered from 1.5 to 1 first').toBeCloseTo(1 / 1.5, 2)
-        else expect(new Set(widths).size, 'no lowering on a stall').toBe(1)
+        if (how === 'slow') expect(widths.at(-1)! / widths[0], 'density lowered from 1.5 to 1 first').toBeCloseTo(1 / 1.5, 2)
+        else expect(new Set(widths).size, `${how}: no lowering`).toBe(1)
         for (const id of ['pc-hero-purpose', 'pc-hero-proof', 'pc-hero-lead']) expect(await mask(page, id), `${how} ${id}`).toBe('none')
         await expect(page.locator('.pc-hero').getByRole('link', { name: 'See the case studies' })).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.hasAttribute('data-entrance'))).toBe(false)
