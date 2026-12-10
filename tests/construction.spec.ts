@@ -244,14 +244,24 @@ test.describe('the homepage Threshold entrance', () => {
     window.requestAnimationFrame = callback => original(time => { if (time !== real) { real = time; if (!held()) paced += step } callback(paced) })
   }, [stepMs, holdAt] as const)
   /**
-   * Where an engine cannot draw the entrance within the frame budget, the entrance gives way, as designed (headless
-   * WebKit paints the canvas in software on its main thread, measured at 60 to 230 ms a frame). Checks of the full run
-   * then do not apply there. Chromium, which rasterizes the canvas off its main thread, must always run it.
+   * Makes every frame look fast to the frame budget, which reads real time (performance.now): frames `frameMs` apart,
+   * each drawn in no time. Whatever the machine, the entrance then has no reason to give way.
+   */
+  const fakeFastFrames = (page: import('@playwright/test').Page, frameMs = 16) => page.addInitScript(frame => {
+    const original = window.requestAnimationFrame.bind(window)
+    let now = 0, last = -1
+    window.requestAnimationFrame = callback => original(time => { if (time !== last) { last = time; now += frame } callback(time) })
+    Object.defineProperty(performance, 'now', { configurable: true, value: () => now })
+  }, frameMs)
+  /**
+   * Where a machine cannot draw the entrance within the frame budget, the entrance gives way, as designed: headless
+   * WebKit always (it paints the canvas in software on its main thread, measured at 60 to 230 ms a frame), and any
+   * engine on a loaded machine (CI's Chromium has, once). Checks of the full run then do not apply on that run. That a
+   * machine which keeps up always gets the entrance is checked on every engine with frames made to look fast.
    */
   const skipIfGaveWay = async (figure: import('@playwright/test').Locator, browserName: string) => {
     if (await figure.getAttribute('data-entrance') !== 'failed') return
     expect(await figure.getAttribute('data-cause'), 'the only failure here is the frame budget').toBe('frame-budget')
-    expect(browserName, 'Chromium draws the entrance within the frame budget').not.toBe('chromium')
     test.skip(true, `${browserName} could not draw the entrance within the frame budget on this machine, so it gave way (as designed)`)
   }
 
@@ -275,7 +285,7 @@ test.describe('the homepage Threshold entrance', () => {
     expect((await stat(`dist${thresholdStillPath}`)).size).toBeLessThan(400_000)
   })
 
-  test('the motion gate fails closed: only wide screens without reduced motion run the entrance, once', async ({ browser, browserName }) => {
+  test('the motion gate fails closed: only wide screens without reduced motion run the entrance, once', async ({ browser }) => {
     expect(thresholdMotionQuery).toBe('(width > 961px) and (prefers-reduced-motion: no-preference)')
     for (const [width, motion, eligible] of [[960, 'no-preference', false], [961, 'no-preference', false], [962, 'no-preference', true], [1440, 'no-preference', true], [1440, 'reduce', false]] as const) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: motion })
@@ -287,12 +297,9 @@ test.describe('the homepage Threshold entrance', () => {
         const figure = page.locator('.pc-threshold')
         if (eligible) {
           await expect(figure, `${width} ${motion}`).toHaveAttribute('data-entrance', /running|settled|failed/)
-          // It runs to rest, or gives way on an engine too slow to draw it (never in Chromium; see skipIfGaveWay).
+          // It runs to rest, or gives way on a machine too slow to draw it (see skipIfGaveWay).
           await expect(figure).toHaveAttribute('data-entrance', /^(settled|failed)$/, { timeout: 12_000 })
-          if (await figure.getAttribute('data-entrance') === 'failed') {
-            expect(await figure.getAttribute('data-cause')).toBe('frame-budget')
-            expect(browserName).not.toBe('chromium')
-          }
+          if (await figure.getAttribute('data-entrance') === 'failed') expect(await figure.getAttribute('data-cause')).toBe('frame-budget')
           expect(loaded.length, 'the renderer loads on demand').toBeGreaterThan(0)
         } else {
           await expect(figure, `${width} ${motion}`).toHaveAttribute('data-entrance', 'none')
@@ -418,6 +425,30 @@ test.describe('the homepage Threshold entrance', () => {
         }
       } finally { await context.close() }
     }
+  })
+
+  test('on a device that keeps up, the entrance always runs to rest, whatever this machine is', async ({ browser }) => {
+    // The guard against a change that makes the entrance give way, or never start, everywhere: it cannot pass by
+    // giving way, on any engine.
+    test.setTimeout(60_000)
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
+    try {
+      const page = await context.newPage()
+      const errors: string[] = []
+      page.on('pageerror', error => errors.push(error.message))
+      await paceFrames(page, 100)
+      await fakeFastFrames(page)
+      await page.goto(`${origin}/`)
+      const figure = page.locator('.pc-threshold')
+      await expect(figure).toHaveAttribute('data-entrance', 'running')
+      await expect(figure).toHaveAttribute('data-mode', 'live')
+      await expect(figure).toHaveAttribute('data-entrance', 'settled', { timeout: 45_000 })
+      expect(await figure.getAttribute('data-cause'), 'it never gave way').toBeNull()
+      await expect(figure).toHaveAttribute('data-progress', '1.000')
+      await expect(figure).toHaveAttribute('data-mode', 'still')
+      for (const id of ['pc-hero-purpose', 'pc-hero-proof', 'pc-hero-lead']) expect(await mask(page, id), id).toBe('none')
+      expect(errors).toEqual([])
+    } finally { await context.close() }
   })
 
   test('on a device too slow to draw it, the entrance gives way at once and the page rests complete', async ({ browser }) => {
