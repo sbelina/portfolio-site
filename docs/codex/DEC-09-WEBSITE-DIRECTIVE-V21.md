@@ -115,7 +115,7 @@ No case, evidence statement, route or owner-approved copy was removed.
 | Capabilities | Each area's line and all deliverables | Two deliverables in a run-on | §7.0 calls section 3 “practice areas and practical outputs”; copy already published | Built |
 | No parallax, no spatial handoff | Native scroll into work | Scroll-linked camera | §6.3 and §6.5 order: review the entrance first | Deferred |
 | Moiré | Not measured; mid-approach frames show close line spacing | — | §8.2 asks to avoid high-frequency moiré | **Open: owner comfort review in motion** |
-| Frame budget (10 December) | Median of the last five frames over 50 ms: density 1.5 → 1, then give way to the still; one drawing over 250 ms: give way | Drawing time only; a fixed frame-count limit; no guard | A frame's cost to the reader includes the browser's paint, which some engines do on the main thread; §8 “DPR cap initial 1.5, adapt measured” | Built; thresholds for owner review |
+| Frame budget (10 December) | After two warm-up frames, median of the last five frames over 66 ms (under 15 a second): density 1.5 → 1, then give way to the still; one drawing over 250 ms: give way | Drawing time only (misses paint done on the main thread); 50 ms (gave way at 3× CPU slowdown with less margin for CI); no guard | A frame's cost to the reader includes the browser's paint, which some engines do on the main thread; §8 “DPR cap initial 1.5, adapt measured” | Built; thresholds for owner review |
 | One simplification tolerance (10 December) | The still and every live frame use `TOLERANCE` (0.4 viewBox units) | Full-resolution live frames | Halves the points a frame strokes; the entrance's last frame and the still become the same marks | Built |
 
 ## V19 · Homepage spatial budget
@@ -213,31 +213,34 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 
 PR #43 merged as `e5d7d31`; Workers Builds deployed it and the live homepage was checked (desktop with motion: running, then settled at progress 1.000, no page errors; reduced motion and phone: the still). The browser-checks job on `main` then failed two of the new entrance tests that had passed on the pull request with the same tree: WebKit's A10 sampled 10 frames where it required more than 10, and Firefox's input test timed out waiting to click *Show all*, its log ending in “Script terminated by timeout” inside the canvas draw when the page was closed. Both depend on the machine's speed, and both pointed at a real question: what the entrance costs a slower machine.
 
-**Measured here** (lab, this container, headless; not field data and not a real device):
+**Measured here**: `main` at `e5d7d31` against this branch, same scripts, same container (lab, headless; not field data and not a real device):
 
-| Measure | Before | After |
+| Measure | `main` | This branch |
 |---|---:|---:|
 | `frameThreshold` per frame, Node | 5.9 to 7.4 ms | 1.6 to 3.6 ms |
 | Points stroked per frame | 13,800 to 16,800 | 6,000 to 8,700 |
-| Entrance frame callback, median / p90, Chromium | 4.4 / 7.3 ms | 3.8 / 5.4 ms |
-| Same, Firefox | 18 to 20 / 23 to 25 ms | 15 to 16 / 20 to 21 ms |
-| Same, Chromium with 4× CPU slowdown | 19 / 29 to 33 ms | 17 / 24 ms |
-| Same, Chromium with 8× CPU slowdown | 41 to 44 / 60 ms | 36 to 53 / 52 to 58 ms (gave way in one of two runs) |
+| Script per entrance frame, median / p90, Chromium | 6.2 to 6.4 / 8.7 ms | 3.6 to 3.7 / 4.5 to 5 ms |
+| Same, Firefox | 18 to 20 / 26 ms | 15 to 16 / 19 to 20 ms |
+| Delay of a 10 ms timer during the entrance, p90, Chromium / Firefox | 34 / 19 ms | 11 to 23 / 11 to 16 ms |
+| Chromium interval between the first frames, unslowed / 2× / 3× / 4× CPU slowdown | 22 to 32 / 54 to 86 / 79 to 121 / 116 to 138 ms | 15 to 35 / 35 to 63 / 56 to 85 / 76 to 104 ms (two runs) |
+| Headless WebKit, delay of a 10 ms timer during the entrance, density 1 / 2 | median 86, worst 138 / p90 186, worst 202 ms | none: the entrance gives way within a second |
 
-Headless WebKit is the outlier. Its JavaScript per frame is about 5 ms, but it paints the canvas in software on its main thread afterwards: frames arrived 53 to 63 ms apart at density 1 and 190 to 230 ms apart at density 2 (the Playwright *Desktop Safari* profile), and a 10 ms timer was delayed by up to 116 ms and 200 ms respectively while the entrance ran. Without strokes, frames came every 16 to 17 ms, and batching strokes did not fix it (at best 93 ms at density 2), so the cost is the painted area, not the number of calls. Chromium rasterizes off its main thread (timer delay at most 35 ms); Firefox at most 55 ms.
+Headless WebKit is the outlier. Its script per frame is about 8 ms on `main` (5 on this branch), but it paints the canvas in software on its main thread afterwards, so on `main` the entrance held its main thread for most of its 4.8 s (58 frames in all at density 1). Without strokes, frames came every 16 to 17 ms; batching strokes did not fix it (at best 93 ms a frame at density 2), so the cost is the painted area, not the number of calls.
+
+Where the entrance runs with the frame budget (this container): Chromium unslowed and at 2× runs to rest. At 3× it sits at the edge of the budget: in one run of two it gave way after six frames, in the other it ran to rest at 56 to 68 ms a frame. At 4× and 6× it gives way within six frames (on `main` it ran there at about 8 to 12 frames a second). Firefox runs to rest. Headless WebKit gives way at density 1 and 2 (after lowering density at 2).
 
 **What changed:**
 
 1. `frameThreshold` maps each run to the viewBox once and builds chunks as index ranges, with no path strings (the still writes its own). The geometry is unchanged: a hash over 21 frames and the simplified rest frame matches before and after, and `/art/threshold-rest.svg` is byte-identical.
 2. One `TOLERANCE` for the still and the live frames (decision register).
 3. The canvas sets stroke state only when it changes, carries opacity in each colour instead of `globalAlpha`, and fills the glow only inside its own radius.
-4. The frame budget (decision register; [CONSTRUCTION.md](../design-system/CONSTRUCTION.md#the-homepage-figure-the-threshold)): measured with `performance.now`, so a test's frame clock cannot hide it; the figure records why it gave way (`data-cause`: `frame-budget`, `renderer` or `context-lost`).
+4. The frame budget (decision register; [CONSTRUCTION.md](../design-system/CONSTRUCTION.md#the-homepage-figure-the-threshold)): measured with `performance.now`, so a test's frame clock cannot hide it; the figure records why it gave way (`data-cause`: `frame-budget`, `renderer` or `context-lost`). A first version used 50 ms and no warm-up; at 3× CPU slowdown Chromium gave way every time, and CI's Chromium, which the tests require to run the entrance, would have had little margin, so the budget is 66 ms after two warm-up frames.
 
 **Tests.** The entrance tests pace the page's frames on a fixed clock (each frame advances a set amount of page time), so how many frames A10 samples, and where the entrance is when an input lands, no longer depend on the runner. The input test stops the clock once the purpose line has begun to enter, so the input always lands mid-reveal. Where an engine gives way on the frame budget, checks of the full run do not apply and are skipped, never on Chromium, which must always run it. A new test simulates a slow device on every engine: density drops from 1.5 to 1 first, then the entrance gives way with every block shown; a single long stall gives way at once. Tests that only need the page at rest accept either rest.
 
-**Results here:** the construction, choreography and homepage specs on Chromium, Firefox and WebKit, twice each: 244 passed, 2 skipped (A10 on WebKit, which gives way, as designed). The input test 5 of 5 on each engine. Palette and interaction checks on Chromium: 22 of 22. Full suite on every browser project: running when this was written; the result is in the pull request.
+**Results here:** on the final build, the construction, choreography, homepage and palette specs on Chromium, Firefox and WebKit, twice each: 304 passed, 2 skipped (A10 on WebKit, which gives way, as designed); the input and slow-device tests 5 of 5 on each engine; `npm run check:deploy` passed. The full suite on every browser project, run on the build just before the last two adjustments (the 66 ms budget and cached colour strings): 1,224 passed, 12 skipped, 1 failed: a Firefox no-JavaScript reading test on the inquiry pages measured a scroll position one pixel off (1,840 against 1,839), on pages this change does not touch; rerun 10 of 10 passed.
 
-**Limits.** Safari on macOS was not tested; if it paints the canvas the way headless WebKit does, Safari readers get the still without the motion, and the page is complete either way. The 50 ms and 250 ms thresholds are candidates. No real-device measurement.
+**Limits.** Safari on macOS was not tested; if it paints the canvas the way headless WebKit does, Safari readers get the still without the motion, and the page is complete either way. The 66 ms and 250 ms thresholds are candidates. CPU slowdown in Chromium is an emulation, not a slower device. No real-device measurement.
 
 ## Pre-existing finding, not changed here
 

@@ -50,7 +50,7 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
     try { sessionStorage.setItem(entranceKey, 'seen') } catch { /* without storage the entrance can still settle */ }
     reveal(hero, 0)
     setState('running')
-    let renderer: ThresholdRenderer | null = null, frame = 0, start = 0, done = false, previous = 0
+    let renderer: ThresholdRenderer | null = null, frame = 0, start = 0, done = false, previous = 0, judged = -1
     const costs: number[] = []
     let query: MediaQueryList | null = null
     try { query = window.matchMedia(thresholdMotionQuery) } catch { /* settles below */ }
@@ -76,7 +76,7 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
       renderer!.draw(progress)
       const took = performance.now() - began
       if (took > ENTRANCE_FRAME_BUDGET.stallMs) { settle('failed', 'frame-budget'); return false }
-      if (previous) costs.push(Math.max(took, began - previous))
+      if (judged++ >= ENTRANCE_FRAME_BUDGET.warmUp) costs.push(Math.max(took, began - previous))
       previous = began
       if (costs.length > ENTRANCE_FRAME_BUDGET.window) costs.shift()
       if (costs.length < ENTRANCE_FRAME_BUDGET.window || [...costs].sort((a, b) => a - b)[costs.length >> 1] <= ENTRANCE_FRAME_BUDGET.frameMs) return true
