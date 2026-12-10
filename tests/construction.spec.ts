@@ -370,8 +370,13 @@ test.describe('the homepage Threshold entrance', () => {
   })
 
   test('any input settles it at once, “Show all” does the same, and it never replays on Back', async ({ browser, browserName }) => {
-    test.setTimeout(60_000) // four fresh pages and a navigation
-    for (const how of ['wheel', 'key', 'preference', 'show all'] as const) {
+    test.setTimeout(75_000) // five fresh pages and a navigation
+    // *Show all* is reached two ways. A pointer press on it settles the entrance on the press itself (any press does), so
+    // the button is already gone when the pointer is released: nothing moves under the pointer, and the release lands on
+    // the still. A whole click is therefore never what a pointer delivers here, and a test click would wait on a button
+    // that has gone; the press is pressed and released directly. A click without a press (some assistive technology
+    // activates a button that way) reaches the button's own handler.
+    for (const how of ['wheel', 'key', 'preference', 'show all: press', 'show all: activate'] as const) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
       try {
         const page = await context.newPage()
@@ -389,12 +394,20 @@ test.describe('the homepage Threshold entrance', () => {
         if (how === 'wheel') await page.mouse.wheel(0, 40)
         else if (how === 'key') await page.keyboard.press('Shift')
         else if (how === 'preference') await page.emulateMedia({ reducedMotion: 'reduce' })
-        else await page.getByRole('button', { name: 'Show all' }).click()
+        else if (how === 'show all: press') {
+          const box = await page.getByRole('button', { name: 'Show all' }).boundingBox() // none if it has just given way
+          if (box) {
+            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+            await page.mouse.down()
+            await page.mouse.up()
+          }
+        } else await page.getByRole('button', { name: 'Show all' }).dispatchEvent('click')
+        await skipIfGaveWay(figure, browserName)
         await expect(figure, how).toHaveAttribute('data-entrance', 'skipped')
         await expect(figure).toHaveAttribute('data-mode', 'still')
         for (const id of ['pc-hero-purpose', 'pc-hero-proof', 'pc-hero-lead']) expect(await mask(page, id), `${how} ${id}`).toBe('none')
         await expect(page.locator('.pc-hero').getByRole('link', { name: 'See the case studies' })).toBeVisible()
-        if (how === 'show all') {
+        if (how === 'show all: press') {
           await page.locator('.pc-hero').getByRole('link', { name: 'See the case studies' }).click()
           await page.waitForURL(/\/investigations\/$/)
           await page.goBack()
