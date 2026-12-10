@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { CurrentShell } from './design/CurrentShell'
 import { PracticeInMotion } from './design/PracticeInMotion'
 import { RelatedField } from './design/RelatedField'
@@ -34,6 +34,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
   const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
   // Test. Show. Enable. is always shown on the Claims case, by name, never by the order of the selected work.
+  const hero = useRef<HTMLElement>(null)
   const claims = investigations.find(entry => entry.slug === 'claims-operations' && entry.brief && entry.visual)
   const example = claims ? { label: caseLabels[claims.slug!] ?? plainText(claims.title), href: publicPath(claims.path), left: plainText(claims.visual!.left), right: plainText(claims.visual!.right), test: claims.brief!.tension, show: claims.visual!.explanation, enable: claims.brief!.result } : undefined
   useEffect(() => {
@@ -52,19 +53,20 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
   }, [])
   return <><CurrentShell route="/">
     <div className="build-index">
-      {/* 1 · Identity, value and contact (owner, 9 December), beside the Threshold (handoff PC-BA-01 §7.1): the words
-          come first in the document and never sit over the art. */}
-      <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title">
+      {/* 1 · Identity, value and contact (owner, 9 December) over the Threshold (website directive v2.1 §6): the words
+          come first in the document and sit on their own ground; above 961px the art is the band's background. The
+          ids and beats are the entrance's choreography (src/design/threshold-entrance.ts); the copy is unchanged. */}
+      <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title" ref={hero}>
         <div className="pc-hero-copy">
-          <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <p className="pc-tagline">{tagline}</p>
+          <p className="pc-kicker pc-identity" id="pc-hero-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
+          <p className="pc-tagline" id="pc-hero-purpose" data-beat="purpose" data-reveal="mask">{tagline}</p>
           <h1 id="index-title">{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</h1>
-          <p className="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
-          <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
+          <p className="pc-hero-proof" id="pc-hero-proof" data-beat="evidence" data-reveal="mask">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
+          <p className="pc-lead" id="pc-hero-lead" data-beat="capability" data-reveal="mask">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
           {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé by request (D5) and contact. */}
-          <p className="pc-hero-action pc-cluster"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
+          <p className="pc-hero-action pc-cluster" id="pc-hero-work" data-beat="invitation" data-reveal="registration"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
         </div>
-        <Threshold/>
+        <Threshold stage={hero}/>
       </section>
       <div className="pc-band pc-band--evidence">
       {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
@@ -89,7 +91,9 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
         <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
         <div className="pc-section-heading"><h2 id="pc-areas-title">Capabilities and <em className="pc-accent">deliverables</em>.</h2></div>
-        <ul className="pc-area-list pc-area-grid">{areaGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-area-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span className="pc-area-delivers"><em>Delivers</em> {areaStartingPoints[group.id].receive.slice(0, 2).join(' ')}</span></li>)}</ul>
+        {/* Each area's approved line and its full list of deliverables (website directive v2.1 §7.0: the second-largest
+            section, practice areas and practical outputs), from the engagement record. */}
+        <ul className="pc-area-list pc-area-grid">{areaGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-area-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span className="pc-area-line">{areaStartingPoints[group.id].line}</span><span className="pc-area-delivers"><em>Delivers</em></span><ul className="pc-area-outputs">{areaStartingPoints[group.id].receive.map(item => <li key={item}>{item}</li>)}</ul></li>)}</ul>
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
       </section> : null}
       {/* 4 · Professional experience (directive §3.2): the eras, newest first, from the same record as About. */}
@@ -146,7 +150,9 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
         <h2 id="contact-title">Before the next costly fix, understand the <em className="pc-accent">problem</em>.</h2>
         <p className="pc-cta-lead">I help organizations avoid costly solutions to misunderstood problems. If yours keeps spending on a problem that keeps coming back, <strong>I’m who you call</strong>: I find what is driving it, show which responses the evidence supports, and leave your team able to act on it.</p>
-        <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a><span>{path.text}</span></li>)}</ul>
+        {/* Concise pathways (directive v2.1 §7.0, next steps): titles only; each reason's prompt is on Contact, and the
+            employment pathway is where the résumé is requested. */}
+        <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a></li>)}</ul>
         <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="cta-end">Start a conversation</a> <a href={`mailto:${recruiterContact.email}`}>Email {recruiterContact.email}</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
       </section>
     </div>

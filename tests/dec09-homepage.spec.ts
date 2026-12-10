@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { cosmosRings } from '../src/design/Cosmos'
+import { areaStartingPoints } from '../src/content/engagement'
 
 /**
  * Owner feedback, 9 December 2026: the intro "was more swirling"; "the swirling cosmos would be great as a hero
@@ -19,8 +20,13 @@ test('the homepage follows the owner’s order: professional evidence first, the
     expect(home, id).toContain(`id="${id}"`)
     if (index) expect(home.indexOf(`id="${id}"`), id).toBeGreaterThan(home.indexOf(`id="${ids[index - 1]}"`))
   }
-  // Every practice area says what it delivers, from the engagement record.
+  // Every practice area says what it delivers, in full, from the engagement record (directive v2.1 §7.0).
   expect(home.match(/class="pc-area-delivers"/g)).toHaveLength(5)
+  expect(home.match(/class="pc-area-outputs"/g)).toHaveLength(5)
+  for (const area of Object.values(areaStartingPoints)) {
+    expect(home).toContain(area.line)
+    for (const item of area.receive) expect(home).toContain(item)
+  }
   // The quote band moved out: its full version is in Field Notes.
   expect(home).not.toContain('pc-interlude')
 })
@@ -36,12 +42,13 @@ test('the hero sits on the observatory surface beside the Threshold figure, whic
       const hero = page.locator('.pc-hero')
       await expect(hero).toHaveAttribute('data-surface', 'observatory')
       await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
-      // Above 961px, with motion allowed, the live drawing replaces the still once it has drawn; below, the still
-      // is the figure. Asserting the still at 1440 raced the renderer load.
+      // Above 961px, with motion allowed, the entrance runs once and settles on the still (directive v2.1 §6;
+      // tests/construction.spec.ts covers it); below, the still is the figure from the start.
       const figure = hero.locator('.pc-threshold')
-      const live = width > 961
-      await expect(figure).toHaveAttribute('data-mode', live ? 'live' : 'still')
-      await expect(figure.locator(live ? '.pc-threshold-live' : '.pc-threshold-still')).toBeVisible()
+      await expect(figure).toHaveAttribute('data-entrance', width > 961 ? /running|settled/ : 'none')
+      await expect(figure).toHaveAttribute('data-entrance', /^(settled|none)$/, { timeout: 12_000 })
+      await expect(figure).toHaveAttribute('data-mode', 'still')
+      await expect(figure.locator('.pc-threshold-still')).toBeVisible()
       // The words come first and stay reachable.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'See the case studies' })).toBeVisible()

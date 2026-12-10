@@ -1,25 +1,26 @@
 /*
- * The Threshold (src/design/Threshold.tsx). The still is the complete resting state; the canvas covers it only once
- * it has drawn (data-mode="live"), and nothing fades. Narrow screens get an intentional 4:3 crop, anchored on the
- * lit opening (object-position mirrors ALIGN in src/construction/threshold.ts).
+ * The Threshold (src/design/Threshold.tsx). The still is the complete resting state (the entrance's rest frame); the
+ * canvas covers it only once it has drawn (data-mode="live"), and nothing fades. Narrow screens get an intentional
+ * 4:3 crop; object-position mirrors ALIGN in src/construction/threshold.ts, so the point sits where the canvas puts it.
+ * Above 961px the homepage places the figure behind its hero copy (foundation.css); here it stays a plain figure.
  */
 @layer pc-components {
   .pc-threshold { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--space-3); margin: 0; min-width: 0; }
   .pc-threshold-stage { position: relative; min-height: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper); }
   .pc-threshold-still, .pc-threshold-live { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .pc-threshold-still { object-fit: cover; object-position: 72% 40%; }
+  .pc-threshold-still { object-fit: cover; object-position: 70% 45%; }
   .pc-threshold-live { visibility: hidden; }
   .pc-threshold[data-mode="live"] .pc-threshold-live { visibility: visible; }
   .pc-threshold[data-mode="live"] .pc-threshold-still { visibility: hidden; }
-  .pc-threshold-setback { position: absolute; width: clamp(4.5rem, 9vw, 7.5rem); height: auto; aspect-ratio: 1; fill: none; stroke: var(--line); stroke-width: 1; pointer-events: none; }
-  .pc-threshold-setback--start { top: var(--space-4); left: var(--space-4); }
-  .pc-threshold-setback--end { right: var(--space-4); bottom: var(--space-4); rotate: .5turn; }
+  /* One Art Deco setback, at the top corner away from the words. */
+  .pc-threshold-setback { position: absolute; top: var(--space-4); right: var(--space-4); width: clamp(4.5rem, 9vw, 7.5rem); height: auto; aspect-ratio: 1; fill: none; stroke: var(--line); stroke-width: 1; pointer-events: none; rotate: .25turn; }
   .pc-threshold-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); color: var(--muted); font-size: .8125rem; line-height: 1.45; }
-  .pc-threshold-views { display: inline-flex; flex-wrap: wrap; gap: var(--space-2); }
-  .pc-threshold-views button { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
-  .pc-threshold-views button[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); }
-  .pc-threshold-views button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  @media (min-width: 64rem) {
-    .pc-threshold-stage { aspect-ratio: auto; min-height: 30rem; }
-  }
+  /* "Show all" exists only while the entrance is pending or running; a focused button stays until focus leaves. */
+  .pc-threshold-skip { display: none; }
+  html[data-entrance] .pc-threshold-skip, .pc-threshold-skip:focus { display: inline-flex; align-items: center; }
+  .pc-threshold-skip { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
+  .pc-threshold-skip:hover { border-color: var(--signal); color: var(--signal); }
+  .pc-threshold-skip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  /* Tablets see the whole 16:9 frame, uncropped and shorter; phones keep the 4:3 crop on the point. */
+  @media (min-width: 40rem) { .pc-threshold-stage { aspect-ratio: 16 / 9; } }
 }

@@ -30,7 +30,9 @@ The owner adopted the [new blueprint and system kit](../design-system/ADOPTION.m
 
 See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SEO/SEM audit](SEO-SEM-AUDIT.md), and [independent integration review](INTEGRATED-RELEASE-REVIEW.md). These distinguish production-safe public behavior, fixture-only reading demonstrations, local authenticated writing, and remaining hosted CMS dependencies. Earlier handoff/proposal and task records remain historical context.
 
-The [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) reconciles the owner's implementation handoff PC-BA-01 with the site: the construction modules, the homepage Threshold figure, the Claims lenses, role map and contents rail, the subtraction ledger, measured performance, and what awaits owner review. The architecture itself is in [CONSTRUCTION.md](../design-system/CONSTRUCTION.md).
+**Active creative directive, 9 December:** the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md) (public copy) is the single creative, design, content-structure and technical restructuring directive; [its reconciliation record](DEC-09-WEBSITE-DIRECTIVE-V21.md) holds the route ledger, conflicts, decision register, V19 measurements, gate status and rollback. The architecture itself is in [CONSTRUCTION.md](../design-system/CONSTRUCTION.md).
+
+Historical, superseded by v2.1: the [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) (handoff PC-BA-01: construction modules, Claims lenses, role map and contents rail). Its implementation stays; its hero sequence and execution plan no longer govern.
 
 The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.
 

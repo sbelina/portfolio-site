@@ -1,0 +1,228 @@
+# Unified Website Directive v2.1: adoption, reconciliation and gate record (9 December 2026)
+
+*Record of the owner's adoption of the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md) (PC-WD-02) and of the first work under it, on branch `claude/website-directive-v21-1796853739`, based on `main` at `8b9d241` (PRs #41 and #42 merged). A draft for owner review: nothing is merged, published or deployed. The directive's private references and the original file stay outside this repository. The construction architecture is in [CONSTRUCTION.md](../design-system/CONSTRUCTION.md).*
+
+## What the owner asked for
+
+Adopt v2.1 as the single authoritative creative, design, content and technical restructuring directive; retire superseded directives from the active instruction hierarchy and archive them; preserve research, references, specimens, approved content, evidence records and governance; reconcile production, branches and completed work against the whole directive before changing anything; keep what satisfies it and consolidate, refine or replace what does not; treat the homepage section order and space shares as editorial priorities; implement the creative architecture as a whole (construction, chromatic development, editorial hierarchy, choreography); follow the gates and acceptance criteria; judge the experience in motion; keep one source of truth; document consequential decisions and open conflicts; implement rather than audit again; do not merge or deploy without approval.
+
+## Adoption and retirement
+
+| Item | Where | Status |
+|---|---|---|
+| v2.1, byte-exact original | `private/directives/PC-WEBSITE-DIRECTIVE-v2.1.md` (gitignored), SHA-256 `b206eb98…85de` | Active |
+| v2.1, public copy | [PC-WD-02-WEBSITE-DIRECTIVE.md](PC-WD-02-WEBSITE-DIRECTIVE.md) | Active; differs only by the redactions listed in its adoption note |
+| Creative directions v0.1–v1.0, geometry and brand addendum, live-to-goal bridge, content-design grammar, PC-BA-01, the handoff README and its task sequence | `private/directives/archive/PC-CODEX-BUILD-HANDOFF/`, every file prefixed with a superseded banner; index in `private/directives/archive/SUPERSEDED.md` | Archived, history only |
+| Directive v2.0 and PC-EC-01 | Supplied in conversation; their requirements are consolidated in v2.1 (crosswalk: its Appendix D.2) | Retired |
+| [DEC-09-THRESHOLD-RECONCILIATION.md](DEC-09-THRESHOLD-RECONCILIATION.md) | This repository | Superseded banner added; kept as provenance |
+| `AGENTS.md`, [README](README.md), [DECISIONS-LOG.md](DECISIONS-LOG.md), [CONSTRUCTION.md](../design-system/CONSTRUCTION.md) | This repository | Updated to point to v2.1; owner decisions, evidence and release rules unchanged |
+
+Nothing was deleted. No owner decision, evidence rule, release rule, private reference or runtime module outside the homepage hero was changed by the adoption itself.
+
+## G0 · Reconciliation
+
+Compared on 9 December: production (`main` at `8b9d241`, live through PRs #41 and #42), this checkout, the open branches, and the whole directive. Baseline captures, kept with the session's working files rather than in this public repository: homepage stills at 320, 375, 768, 961, 962 and 1440 px; motion recordings of the live hero at desktop and phone widths; full-page V19 measurements at seven widths. No other branch held uncommitted work for these routes.
+
+### Route ledger
+
+| Route | Preserve | Refine / extend | Consolidate / replace | Remove |
+|---|---|---|---|---|
+| Home | Section order, all approved copy, featured cases and work paths, identity, H1 and proof line | Hero layout (full-bleed figure behind the words above 961 px); capabilities show each area's approved line and all its deliverables; next steps show the pathway titles | The hero sequence: PC-BA-01's scroll-following withdrawal becomes v2.1's point-targeted entrance | *Follow scroll*, *Opening* and *Withdrawn* buttons; pathway descriptions on the homepage (still on Contact); the second Deco setback |
+| Work, investigations, How I know | Everything, including the Claims lenses, role map and contents rail from PR #42 | — | — | — |
+| About, Practice, Contact, Work with me | Everything | — | — | — |
+| Observatory (`/lab/`) and its intro | The owner's intro contract (Start, three steps, Dive, Back a step, text version) | — | — | — |
+| Field Notes, `/system/` | Everything, including specimens S01–S05 | — | — | — |
+
+G3 (professional coherence) and G4 (extension) are not started; the [PC-BA-01 backlog](DEC-09-THRESHOLD-RECONCILIATION.md#backlog-g3g4-assessed-not-built) still describes them.
+
+### Module map
+
+| Module | Role | Change |
+|---|---|---|
+| `src/construction/threshold.ts` | Scene recipe: family, `samiPoint`, `entrance`, `entranceCamera`, framing, still | Extended: the fixed point on trajectory `h8` and the entrance path; the withdrawal kept as a study |
+| `src/construction/choreography.ts` | Beats, validity check, deterministic sampling over one progression `p` | New (directive §2.2, §9.3) |
+| `src/design/threshold-entrance.ts` | The hero's beats, motion query, duration, failsafe, boot script | New |
+| `src/design/threshold-canvas.ts` | Canvas renderer, draws a requested progression only | Refined: entrance camera, point drawn in depth order |
+| `src/design/Threshold.tsx` | Figure and entrance controller | Rewritten from the scroll-follow controller |
+| `src/design/motion.css` (layer `pc-motion`) | Masks and registration, inside `@supports` and the motion gate | Extended |
+| `src/design/threshold.css`, `foundation.css`, `field.css` | Figure, hero band, capabilities and pathways layout | Refined |
+| `scripts/prerender.tsx` | Writes the rest still and inlines the boot script on the homepage | Refined |
+| `tests/choreography.spec.ts`, `tests/construction.spec.ts`, `tests/dec09-homepage.spec.ts` | Contracts below | New and extended |
+
+### Motion inventory
+
+| Surface | Trigger | Purpose | Stops | Fallback |
+|---|---|---|---|---|
+| Homepage Threshold entrance | First eligible homepage visit in a tab session, above 961 px, motion allowed, no fragment, not Back/Forward | Find Sami's point in the field while the proposition assembles | After 4.8 s, or at once on *Show all*, a press, key, wheel, touch, focus, scroll, hidden tab, preference change or renderer failure; the boot script's 2.5 s failsafe if the app never starts | Complete hero and rest still |
+| Claims lenses | Reader's buttons | One frame per step | Reader | Small multiples without JavaScript |
+| Opt-in intro on `/lab/` | Reader's *Start the sequence* | Unchanged owner contract | Reader | Text version |
+| Scroll reveal, accent underline, details, view transitions | Unchanged from earlier releases | — | — | — |
+
+Removed: the homepage canvas following the reader's scroll on every visit.
+
+### Choreography inventory (directive §2.2)
+
+**Surface `home-threshold`.** Audience: a first-time visitor deciding whether to read on. Focal identity: `sami-point`, a fixed world position on trajectory `h8` (symbolic, not data). Entry composition: a distant, near-axial view through a long lens, the coils reading as one immense circle, the point near the top. Rest composition: close to the point, pitched 65°, the family's depth and coils visible, the point to the right of the words. One progression `p ∈ [0, 1]` over 4.8 s drives the camera and the beats; nothing else keeps time.
+
+| Beat | Window of `p` | Foreground (existing block, unchanged copy) | Reveal | Background |
+|---|---|---|---|---|
+| Encounter | at 0 | Identity line and H1 | Present from first paint | Distant circular field, point visible |
+| Purpose | .10–.26 | Line under the identity | Mask | Approach begins |
+| Evidence | .30–.46 | “Shown in four investigations…” | Mask | Pitch starts to show depth |
+| Capability | .50–.68 | Lead paragraph | Mask | Coils separate as the camera nears |
+| Invitation | .78–.94 | Work action row: an ember rule registers under *See the case studies*; every link is visible and operable throughout | Registration | Camera settles |
+
+Invariants: the subject's revision, the point's world position, the copy, the DOM order and the layout never change; masks clip from the bottom edge up and never fade; nothing is `aria-hidden`, `inert` or removed from the tab order. Handoff: native scroll into Selected work (no spatial transition yet, see conflicts). Static equivalent: the prerendered rest still and the complete hero. Evidence dependency: none (art). Reviewer: the owner. Verification: below.
+
+### Conflicts and how they were resolved
+
+1. **Motion rule vs the hero entrance.** `AGENTS.md` required motion to start from a complete resting state; v2.1 §2.1 explicitly revises that for the homepage entrance alone. Resolved for v2.1 (the owner adopted it): `AGENTS.md` now carries the bounded exception, and every other page still opens complete.
+2. **Beat order vs reading order.** §6.2 proposes purpose → capability (lead) → evidence (proof line), but the approved layout puts the proof line directly under the H1 (8 December decision) and §2.2 asks that DOM reading order be preserved. The owner decision ranks above the directive, so the blocks are revealed in reading order: purpose → evidence → capability → invitation. The background beats keep their §6.2 order. Alternative for the owner: move the proof line below the lead, which changes an approved layout.
+3. **Links inside a masked block.** The proof line contains the four investigation links. §6.2 keeps “controls, navigation and action links” visible from first paint; §8.2 allows masking “only noninteractive text blocks or settle before any focused target could be obscured”. The proof line is masked for 1.4–2.2 s at most, under the second clause: any focus, press or key settles the entrance before a link can be reached, before and after hydration, and the same four cases are linked in Selected work. Alternative for the owner: reveal the proof line with the H1 and keep three masked beats.
+4. **Hero-to-work handoff (§6.5).** §6.3 defers any spatial handoff until after the entrance review, so attention moves to the work by native scroll only. Proposed for G4 after review.
+5. **Spatial budget vs approved copy (§7.0).** See V19: next steps cannot reach 4% without truncating approved copy, and showing every deliverable makes capabilities exceed 21% on phones. Both are reported, not forced.
+6. **Compact widths.** §8.2: 961 px and below get the static figure and the complete hero. The figure is stacked under the words there, which makes the hero 25% of the page at 961 px; it is reported as a responsive departure rather than cropped further.
+
+### Subtraction ledger
+
+| Removed | Why | Restored by |
+|---|---|---|
+| *Follow scroll*, *Opening* and *Withdrawn* buttons, and the canvas following the reader's scroll on every visit | v2.1 §6.3: no automatic return travel; scrub controls belong in a private specimen, not the public hero | Revert `src/design/Threshold.tsx`, `threshold-canvas.ts`, `threshold.css` |
+| Still `/art/threshold-opening.svg` (opening view) | The still is now the entrance's rest frame, `/art/threshold-rest.svg` | Revert `scripts/prerender.tsx` |
+| Second Deco setback and the `--start`/`--end` variants | One ornament is enough over a full-bleed figure | Revert `threshold.css` |
+| The 64 rem two-column hero grid and its bleed rules | Replaced by the full-bleed band (§6.1: immense field, readable type above it) | Revert `foundation.css` |
+| Pathway descriptions on the homepage | §7.0: next steps should be concise; each reason's prompt is on Contact | Revert `src/BuildIndex.tsx` |
+| “Delivers” run-on of two deliverables | Replaced by the area's approved line and its full list of deliverables, already published on *Work with me* | Same |
+
+No case, evidence statement, route or owner-approved copy was removed.
+
+## Decision register (this branch)
+
+| Decision | Chosen | Rejected | Reason | Status |
+|---|---|---|---|---|
+| Point | `sami-point` on trajectory `h8` at a fixed parameter, part of the subject's revision | A screen-space dot | §6.3 | Candidate; placement for owner review |
+| Camera path | Smoothstep; geometric distance 620 → 64; linear pitch 0° → 65°; focal 8.4 → 1.55; framing shift toward the point | Directive's example values (34 → 8) | Recomputed for this scene's radius so the point stays in front of the near plane throughout (tested at 41 samples) | Candidate |
+| Duration | 4.8 s, one progression | Separate CSS clocks | §6.3 one timeline | Candidate; owner review in motion |
+| Reveal vocabulary | Bottom-edge masks for text blocks; one ember registration rule under the primary action | Opacity, typewriter, per-glyph | §6.2 | Candidate |
+| Eligibility memory | `sessionStorage`, one key, no other storage | `localStorage`; no memory | Runs once per tab session and never on Back; nothing persists past the tab | For owner review |
+| Pre-hydration safety | An inline boot script marks the page pending only when eligible, settles on any press, key, wheel or touch, and after 2.5 s if the app has not started | Masks set by the app after hydration | Masks must never wait on a slow script; *Show all* works from the first eligible frame | Built |
+| Still while pending | Hidden until the live canvas draws its first frame | Show the rest still, then jump to the start | Avoids a visible jump from rest to start | Built |
+| *Show all* | Always in the markup, shown only while the entrance runs, 44 px tall, in the figure caption | A control in the header | §8.2 skip from the first eligible frame | New copy for owner review |
+| Caption and alt text | “FIG · Helical family, one point marked · a geometric study, not data”; alt describes the angled view and the orange point | The previous caption | The point is now part of the figure | New copy for owner review |
+| Hero band | Full-bleed figure behind the words above 961 px, with a paper ground under the text column fading into the art | Two-column grid | §6.1 immense field; text keeps paper contrast | Candidate |
+| Hero padding | `clamp(3rem, 4.5vw, 4rem)` | `clamp(3.5rem, 6vw, 5.5rem)` | At 1440 px the hero was taller than capabilities, inverting §7.0's emphasis | Built |
+| Tablet figure | 16:9 from 640 px, 4:3 on phones | 4:3 throughout | Reduces the stacked hero's share at 768–961 px without cropping the point | Built |
+| Capabilities | Each area's line and all deliverables | Two deliverables in a run-on | §7.0 calls section 3 “practice areas and practical outputs”; copy already published | Built |
+| No parallax, no spatial handoff | Native scroll into work | Scroll-linked camera | §6.3 and §6.5 order: review the entrance first | Deferred |
+| Moiré | Not measured; mid-approach frames show close line spacing | — | §8.2 asks to avoid high-frequency moiré | **Open: owner comfort review in motion** |
+
+## V19 · Homepage spatial budget
+
+Measured in the settled default state (reduced motion), normal-flow border-box heights of the six sections, excluding header, footer and gaps. Production is `main` at `8b9d241`; candidate is this branch. Percentage points are candidate minus target.
+
+| Section (target) | 1440 production | 1440 candidate | Δ pp | 375 production | 375 candidate | Δ pp |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 Identity · value · contact (15%) | 815 px · 20.5% | 716 px · 17.3% | +2.3 | 17.8% | 1098 px · 15.3% | +0.3 |
+| 2 Selected work (31%) | 33.5% | 1334 px · 32.2% | +1.2 | 35.3% | 2278 px · 31.7% | +0.7 |
+| 3 Capabilities & deliverables (21%) | 470 px · 11.8% | 735 px · 17.7% | −3.3 | 13.2% | 1810 px · 25.2% | +4.2 |
+| 4 Professional experience (15%) | 12.1% | 481 px · 11.6% | −3.4 | 10.7% | 690 px · 9.6% | −5.4 |
+| 5 Practice & inquiry (14%) | 11.8% | 468 px · 11.3% | −2.7 | 9.0% | 579 px · 8.1% | −5.9 |
+| 6 Next steps (4%) | 10.3% | 411 px · 9.9% | +5.9 | 14.1% | 719 px · 10.0% | +6.0 |
+| Sections total | 3978 px | 4144 px | | 6458 px | 7175 px | |
+| Page height | 4734 px | 4900 px | +3.5% | 7187 px | 7903 px | +10.0% |
+
+Other widths (candidate share, production in brackets), hero / work / capabilities / experience / practice / next steps:
+
+| Width | Page height | Shares |
+|---|---|---|
+| 1024 | 4694 → 5014 | 17.1 (18.7) · 33.1 (35.7) · 20.2 (13.6) · 9.5 (10.3) · 10.6 (11.5) · 9.5 (10.3) |
+| 962 | 5426 → 5063 | 16.5 (29.7) · 32.5 (30.0) · 20.4 (12.0) · 9.3 (8.6) · 10.4 (9.6) · 10.8 (10.0) |
+| 961 | 5425 → 5562 | 25.0 (29.7) · 29.2 (30.0) · 18.4 (12.0) · 8.4 (8.6) · 9.4 (9.6) · 9.7 (10.0) |
+| 768 | 6173 → 6400 | 18.5 (22.0) · 37.2 (38.7) · 19.9 (10.9) · 7.5 (7.8) · 7.9 (8.2) · 9.0 (12.3) |
+| 320 | 7850 → 8485 | 14.3 (16.3) · 32.5 (35.4) · 24.5 (13.2) · 10.1 (11.0) · 8.8 (9.6) · 9.7 (14.4) |
+
+Reading the numbers:
+
+- **Order of emphasis.** At 1440 px the candidate's order is work > capabilities > hero > experience > practice > next steps; production had the hero second and capabilities fourth. On phones, capabilities are second as §7.0 asks, but next steps (10.0%) still exceed experience (9.6%) and practice (8.1%).
+- **Hero.** Within 2.3 points of 15% at 1440 px and 0.3 at 375 px. At 961 px and below the figure stacks under the words (§8.2); 25% at 961 px is a responsive departure.
+- **Capabilities** rose from 12% to 18–25% because each area now shows its approved line and full deliverables. This is the main reason the page grew: +166 px at 1440 px and +716 px at 375 px. It moves desktop toward 21% and overshoots on phones. Owner choice: keep, or show fewer deliverables on phones (truncating the list there).
+- **Next steps** stays near 10%: the organizational-benefit statement, three contact actions and three pathways are approved copy. 4% would need cutting that copy, which §7.0 rules out.
+- **Experience and practice** sit 3–6 points under target. Nothing was added to pad them.
+
+A larger page is not counted as success. The owner's review of these targets is still pending (§7.0: “confirm these targets at owner review”).
+
+## Performance (lab, this container, not field data)
+
+| Asset | Production | Candidate | Note |
+|---|---:|---:|---|
+| Homepage HTML, gzip | 15.7 KB | 16.4 KB | Boot script and deliverables |
+| Rest still SVG, gzip | 34.8 KB | 38.1 KB | Now the rest frame with the point; an ordinary image with `decoding="async"` |
+| Eager JavaScript on the homepage (entry and static imports), gzip | 63.9 KB | 63.8 KB | Unchanged |
+| Homepage chunk (lazy, holds the hero), gzip | 7.2 KB | 8.1 KB | Controller and choreography |
+| Canvas renderer (lazy, eligible screens only), gzip | 2.5 KB | 2.9 KB | Production loaded it on every eligible visit; the candidate loads it only for the one entrance |
+
+The renderer is destroyed when the entrance settles and no animation frame is requested after rest (test A10). DPR stays capped at 1.5. LCP, CLS and INP were not measured on real devices; masks are clip-paths, so the layout never moves.
+
+## Gate status
+
+| Gate | Result |
+|---|---|
+| G0 Reconcile | **Done:** this record; baselines and recordings captured; superseded directives archived. |
+| G1 Foundation | **Reused**, unchanged: specimens S01–S05 and the material registry from PR #42. One new primitive, the choreography module. Owner material and composition review still pending (V05). |
+| G2 Threshold and vertical slice | **Built, awaiting owner review in motion.** A/B recordings at 1440 px (A: camera with complete words; B: camera with cumulative reveal) at the same viewport, duration, content and renderer; a reconstructed comparison with the retired withdrawal path; scrub frames at p = 0, .25, .5, .75 and 1; the journey home → work → Claims → How I know → Back → Back; skip, keyboard, phone, reduced-motion and no-JavaScript variants. Not accepted until the owner reviews it. |
+| G3 Professional coherence | Not started. |
+| G4 Extension | Not started; the §6.5 handoff is proposed here. |
+| G5 Validation | **Run, with two test findings** (below). Owner review before merge. |
+
+## Acceptance criteria
+
+| ID | Status on this branch |
+|---|---|
+| V01 | Automated pass: the point is part of the subject's revision; far and rest frames share it; the still carries `data-focal="sami-point"`. |
+| V02 | Not affected (no intervention). |
+| V03 | Automated pass: the approach keeps the point in view, in front of the near plane, monotonic, and arrives at it. |
+| V04 | Not affected. |
+| V05 | Owner review pending. |
+| V06 | Built; recordings and path tests; owner review pending. |
+| V07 | Automated pass for order, persistence, no opacity and no rAF after rest (A10); recordings A/B. Owner review pending. |
+| V08 | Automated pass for *Show all*, wheel, key, pointer, preference change, Back, fragment link, renderer failure, stalled script and no-JS. Touch and canvas context loss have handlers but were not exercised on a device. |
+| V09 | Automated pass at 960, 961, 961.5, 962 and 1440 px; reflow at 320 px. |
+| V10 | Hero links to the four investigations and the work collection. Journey recorded at 1440 px (entrance → Selected work → Claims → How I know → Back → Back): Back returns to the scroll position the reader left and the entrance does not replay; the same journey at phone width, with reduced motion and without JavaScript, opens complete. No spatial handoff yet. |
+| V11–V13 | Not affected (Claims lenses unchanged from PR #42). |
+| V14 | Public-artifact audit passed (107 files); full Chromium regression suite 433 of 434, the one failure a recorded pre-existing defect (below). |
+| V15 | axe passes on the hero at desktop and 320 px. Manual screen-reader and touch checks not done. |
+| V16 | No loop after rest; renderer destroyed; eager JavaScript unchanged. Memory and frame timing not measured. |
+| V17 | No comprehension study run. The protocol in §12 is the next step. |
+| V18 | Rollback below; no automatic release. |
+| V19 | Measured above; owner review of targets and departures pending. |
+
+## G5 · Validation (9 December, this container)
+
+| Check | Result |
+|---|---|
+| `npm run build` (type checks, Vite, prerender of 24 routes, public-artifact audit) | Passed; audit found no fixture or private canaries in 107 files |
+| `npm run check:deploy` (`wrangler deploy --dry-run`) | Passed |
+| Full suite, Chromium, with the unnamed-employer scan | 433 passed, 1 failed: the experiment note on the fixture homepage `/` ignored Enter once. It is the open defect recorded in [EDGE-CASE-PROTOTYPE.md](EDGE-CASE-PROTOTYPE.md) (fixture homepage, no boot script, 320 px with reduced motion, so the entrance cannot run); rerun 15 of 15 passed |
+| Changed specs (construction, choreography, homepage, interactions, palette) on Firefox and WebKit | 123 passed, 1 failed: WebKit's reduced-motion check on `/practice/` read the travelling mark's pause once at load, before hydration applied it (main 0 of 24, this branch 4 of 28). The test now waits for the same condition; afterwards WebKit 20 of 20, Firefox 10 of 10, Chromium interactions 36 of 36 |
+| Motion recordings (headless Chromium, automated, not a human observation) | A/B at 1440 px on the final build; journey, skip, keyboard, phone, reduced-motion and no-JavaScript variants; no page errors in these runs |
+| Not run here | Full Firefox, WebKit and mobile WebKit suites (CI runs them on the pull request); `npm run test:thoughts` and `npm run test:atlas` (their code is untouched); manual screen-reader, touch-device and comfort checks |
+
+## Pre-existing finding, not changed here
+
+In headless Chromium, following a link from the homepage to a case sometimes logs “Transition was aborted because of invalid state. ViewTransition opt-in disabled”: the old page starts the cross-document view transition, but the new page reports no opt-in when it is revealed, so the title does not travel and the page simply loads. Instrumented on 9 December: production `8b9d241` 2 of 24 runs, this branch 2 of 12 and 3 of 12 (with and without the entrance). The navigation, focus and content are unaffected. It is a timing race in the existing view-transition setup (`src/design/motion.css`, section A), not caused by the entrance; a fix (for example making the stylesheet that opts in render-blocking for reveal) is a separate change.
+
+## For owner review
+
+1. The entrance in motion: direction, duration, the point's placement, reveal vocabulary, comfort and moiré (recordings supplied with the pull request).
+2. Conflicts 2 and 3: reading-order beats, and the masked proof line with its links.
+3. New copy: *Show all*, the caption and the alt text.
+4. The V19 departures: capabilities on phones, next steps, the stacked hero at tablet widths; and the nominal targets themselves.
+5. Session-only memory of the entrance.
+
+## Deferred
+
+The §6.5 hero-to-work handoff; G3 and G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
+
+## Rollback
+
+One branch, reviewable commits, nothing deployed. Before merge: close the pull request. After merge: revert its merge commit; production returns to `8b9d241`'s scroll-following Threshold. No data, content release, evidence record or service changes.
