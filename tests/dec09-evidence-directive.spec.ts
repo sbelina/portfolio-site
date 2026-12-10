@@ -86,10 +86,12 @@ test('attribution and scope corrections hold on every surface that repeats them'
   const ai = readiness.items.find(item => item.slug === 'enterprise-ai')!.shown
   expect(ai).not.toMatch(/for seven teams|led seven|largest/)
   expect(ai).toContain('The innovation team owned the program.')
-  // Trust: helped design the survey; the leads and the partner are credited.
+  // Trust: Sami proposed the survey and co-designed it (owner, 10 December, superseding “helped design”); the leads and
+  // the partner are credited, and the survey is never Sami's alone.
   const trust = text(await html('/investigations/brand-research/'))
   expect(trust).not.toContain('I designed the survey’s measures')
-  expect(trust).toContain('Helping design the survey')
+  expect(trust).not.toMatch(/[Hh]elp(ed|ing) design/)
+  expect(trust).toContain('In the survey I proposed and co-designed')
   expect(readiness.items.find(item => item.slug === 'brand-research')!.shown).toMatch(/two marketing and analytics leads.*research partner/)
   // Claims: management's decision is named.
   expect(readiness.items.find(item => item.slug === 'claims-operations')!.shown).toContain('management, which approved')

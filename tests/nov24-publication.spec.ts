@@ -34,7 +34,10 @@ test('nothing the evidence registry withholds is published', async () => {
   // Unverified or superseded figures.
   for (const withheld of ['88%', '20.64', '40%', 'turnout increased', '20,000 residents', '8% of']) expect(all).not.toContain(withheld)
   // Generalized by exact assignment figures and internal names.
-  for (const exact of ['240', '10,000', '73 partner', '3%', '100+', 'SEED', 'Quip', 'Apple']) expect(all).not.toContain(exact)
+  for (const exact of ['240', '3%', '100+', 'SEED', 'Quip', 'Apple']) expect(all).not.toContain(exact)
+  // The seller program's size is shown once, on Knowledge publishing, as scope (cleared 4 December, confirmed 10 December).
+  expect(all.split('10,000').length - 1).toBe(1)
+  expect(text(await page('knowledge-publishing'))).toContain('sellers across 73 partner organizations')
   // Directive PC-2026-12-08: the shortcut counter's unit is unconfirmed, so its figure, the typing model built on it
   // and any time-saved estimate are withheld; so is the Claims guide's view count (window and definitions unconfirmed).
   for (const withheld of ['445,786', '445786', '4.13', '33.0', 'working days a year', 'eight minutes', 'characters not typed', '835', '113 people']) expect(all).not.toContain(withheld)

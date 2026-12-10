@@ -1,6 +1,6 @@
 # v2.1 G3 revision · Copy and evidence review (10 December 2026)
 
-*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and one addition the owner approved, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december).*
+*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and the owner's answers of 10 December, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december).*
 
 ## Applied in this pull request
 
@@ -8,6 +8,20 @@
 2. **The foresight program without the company's size.** Recognition read “Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.” It now ends at “program.” On About, the same employer is described as “one of the largest U.S. auto insurers, known for usage-based pricing”. Put the headcount beside that description and it points to one company, while the site keeps employers unnamed and avoids combinations of details that identify them (7 December amendment). This reverses wording set by the 9 December evidence directive. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) and [DEC-09-EVIDENCE-DIRECTIVE.md](DEC-09-EVIDENCE-DIRECTIVE.md) now say so, and the test asserts that the count is absent. If you'd rather keep the count, revert this one line, the two rule lines and the test lines. The profile summary's form, “1 of 12 employees from an enterprise of 66,000+”, is the ratio the 9 December rule excludes, so the site keeps “a cohort of 12”.
 3. **The paper-form business case, as a proposal.** The owner, 10 December: “Yes the carbon-copy business case can be public while it's still pending as it's not specific enough to be an issue I think.” It joins the 2022– stage as `paper-form-alternatives`: “Investigated alternatives to carbon-copy forms, comparing document requirements, form fields and supplier options, and shared a business case with leadership; it remains a proposal, under feasibility review.” Three things stay out: its projected figures, the agency that issues the form it would use (which would locate the office), and the return-envelope alternative listed beside it on the résumé (its record names a carrier, so it needs a separate answer). It has no case study, so it appears in the thread only, not in the view by practice area. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) records the boundary, and a test checks it.
 4. **Records.** The G4 gate row in DEC-09 and the note in [DEC-10-G5-VALIDATION.md](DEC-10-G5-VALIDATION.md) now say that PRs #48 and #49 merged. That commit landed on the G5 branch after PR #50 had merged; it is carried here unchanged.
+5. **The trust survey: proposed and co-designed.** The owner's answer: “co-designed based on my proposal”. It supersedes “helped design” (9 December) everywhere it appeared:
+   - the Brand trust case: its summary, contribution, response, call, ownership and method note;
+   - About's readiness example;
+   - the career item, which now reads “Proposed a survey and co-designed its measures, keeping agreement and trust influence apart”.
+
+   [EVIDENCE-RULES.md](EVIDENCE-RULES.md) and [DEC-09-EVIDENCE-DIRECTIVE.md](DEC-09-EVIDENCE-DIRECTIVE.md) record the change. The survey is still never described as Sami's alone. Case content changed, so the release is re-prepared.
+6. **The 2024 session under its own title.** *A correction to this record:* question 2 said this session was not on the site. It was, under Speaking, as “Identifying AI-generated images”, with no year. The owner answered “yes”, so it now carries:
+   - its title, *Is It Real or AI? How to Spot AI*;
+   - its year;
+   - that it was co-presented;
+   - its five checks.
+
+   All of these come from the session's deck of 17 June 2024, which stays private. The co-presenter is not named.
+7. **The seller program's size, once.** The owner's answer: “yes”. The Knowledge publishing case gains one figure: about 10,000 sellers across 73 partner organizations, the program's size in 2021, labelled as scope. It reuses the figure id from the 4 December change that never merged. Its measurement line no longer says the program's size is private. A test expects the figure exactly once across the case pages; it is not on About.
 
 ## Why G3 reads rough
 
@@ -24,17 +38,17 @@ Observed on the live About page (`main` at `b84352f`) against §1.1: “A clear 
 | | Now | Proposed |
 |---|---|---|
 | H1 | “I investigate why outcomes and their explanations part ways.” | Unchanged |
-| Lead | “I investigate the human, informational, and operational conditions shaping outcomes…” | The owner's words, verbatim: “I know people, and I know tech. My expertise is making it easier for each to improve the work of the other.” The current lead moves to Practice, which explains those conditions (*your answer*) |
-| Guiding principle | “I investigate what else is possible through understanding what already exists.” (approved 8 December) | Unchanged, with the owner's three clauses as the practice's three moves below it: **Test** “testing assumptions”, **Show** “communicating potential futures”, **Enable** “empowering teams to lead their own investigations” (*recommended*). The alternative is to replace the principle with the owner's longer sentence, “I investigate what's possible through understanding what currently exists, testing assumptions, communicating potential futures, and empowering teams to lead their own investigations.” That changes an approved line (*your answer*) |
+| Lead | “I investigate the human, informational, and operational conditions shaping outcomes…” | The owner's words, verbatim: “I know people, and I know tech. My expertise is making it easier for each to improve the work of the other.” The current lead moves to Practice, which explains those conditions (*approved 10 December*) |
+| Guiding principle | “I investigate what else is possible through understanding what already exists.” (approved 8 December) | Unchanged, with the owner's three clauses as the practice's three moves below it: **Test** “testing assumptions”, **Show** “communicating potential futures”, **Enable** “empowering teams to lead their own investigations” (*approved 10 December*). The alternative is to replace the principle with the owner's longer sentence, “I investigate what's possible through understanding what currently exists, testing assumptions, communicating potential futures, and empowering teams to lead their own investigations.” That changes an approved line (not chosen) |
 | Specialization, practice and purpose sentences | Kept | Kept |
-| *Where my work begins*: research philosophy, three positioning statements, differentiator | On About | The philosophy and the three statements move to Practice: they describe the practice, not the person. The differentiator stays on About as the first line of the career section, because the career is its evidence (*your answer*) |
+| *Where my work begins*: research philosophy, three positioning statements, differentiator | On About | The philosophy and the three statements move to Practice: they describe the practice, not the person. The differentiator stays on About as the first line of the career section, because the career is its evidence (*approved 10 December*) |
 | *What I'm ready to lead* | Three areas, each with an example that repeats a career item | One short *Next* note, merged with the thread's existing *Next* stage; the examples are already in the career views (*recommended*) |
 
 ## Proposal 2 · One record, two views
 
 The thread becomes one list of the same records, shown two ways, with one switch between them (§7 About/Career Thread; CD-02, CD-09).
 
-- **By time**: employment bands, newest first, with dated assignments and their contributions inside. Vote Huntsville is a parallel lane in 2020. This view carries each history-table row's years, role, setting and note, so the table can go (*your answer*: the table is the conventional form some readers look for first).
+- **By time**: employment bands, newest first, with dated assignments and their contributions inside. Vote Huntsville is a parallel lane in 2020. This view carries each history-table row's years, role, setting and note, so the table can go (*approved 10 December*: “yes absolutely”).
 - **By method**: Test, Show, Enable. Each item keeps its id, its words, its context and period, its proof link and its practice areas, which stay as labels.
 - **Moving between views**: the same elements move between the views, with motion only under the rules in `src/design/motion.css`. With reduced motion they switch at once. Without JavaScript, both views read in order.
 - **A frame label for each view** says what changed, what stayed and what is left out, in the form `FIG · FRAME · caveat`. For example: “FIG · BY METHOD · the same 23 items, grouped by the move each shows · one item left out: the repair work shows none of the three”.
@@ -62,12 +76,12 @@ Context is the employment or volunteer work the item belongs to; dates outside r
 | `claims-guide` (new) | Auto insurer, 2022– | Enable | — | “Facilitated the knowledge sessions behind a collective claims guide, and originated and delivered the roadshow that took it to other teams; it is still in use in all four offices”. The words come from the Claims case; proof goes to the Claims case (*recommended*) |
 | `operational-automation` | Auto insurer, 2022– | Enable | Downstream · adopted | None |
 | `administrators-binder` | Auto insurer, 2022– | Enable | — | None |
-| `trust-survey` | Auto insurer, 2022– | Test | — | Add “; the survey drew more than 800 responses in nine days”, already published on the Brand trust case. *Your answer*: the profile says “co-designed”; the site says “helped design” (9 December correction). Pick one |
+| `trust-survey` | Auto insurer, 2022– | Test | — | “Proposed and co-designed”, applied in this pull request (above). Still proposed for PR 2: add “; the survey drew more than 800 responses in nine days”, already published on the Brand trust case |
 | `usability-recovery` | Auto insurer, 2022– | Test | — | None |
 | `ai-proposal-synthesis` | Auto insurer, 2022– | Show | Downstream · used | None |
 | `ai-development-experiment` | Auto insurer, 2022– | Show | Downstream · piloted, a bounded experiment | None |
 | `paper-form-alternatives` (new, applied) | Auto insurer, 2022– | Show | Downstream · proposed | Applied in this pull request (above) |
-| The four talks under *Speaking* (the fifth entry is the mentoring below) | Auto insurer era; two with years from the record (2023, 2025) | Show | — | Each talk joins *By method* as a Show item from the same `speaking` record. Two gain their years |
+| The four talks under *Speaking* (the fifth entry is the mentoring below) | Auto insurer era; years from the record and the 2024 deck (2023, 2024, 2025) | Show | — | Each talk joins *By method* as a Show item from the same `speaking` record. The 2024 session's entry is corrected in this pull request (above); two more gain their years |
 | The guest mentoring under *Speaking* | University guest, 2023 | Enable | — | None |
 
 Counted: 6 Test, 7 Show, 11 Enable, 1 left out, 1 retired. *By method* holds 24 of the 26 records; *By time* holds all of them but the retired one. **Show is the thinnest move:** every Show item comes from the current employment. The record does not support spreading it further, and the views will show that as it is.
@@ -90,7 +104,7 @@ These are the only new links between Practice and About, and each one is listed 
 
 ## New facts: used, held back, and questions
 
-**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln; the paper-form business case, without figures (owner, 10 December).
+**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln; the paper-form business case, without figures (owner, 10 December); the 2024 session's title, date and five checks (its deck); the seller program's size, on its case (owner, 10 December).
 
 **Held back:**
 
@@ -99,18 +113,19 @@ These are the only new links between Practice and About, and each one is listed 
 - collaborators' names on the talks;
 - the paper-form business case's projected figures, and the agency that issues its form;
 - the return-envelope alternative on the résumé, whose record names a carrier;
-- the 2024 session's audience counts, which conflict in the record.
+- the 2024 session's audience counts, which conflict in the record;
+- the 2024 deck itself (see *After G3* below).
 
 **Your answer:**
 
 1. **The paper-form alternatives business case.** *Answered 10 December:* public while pending. Applied above, without its figures.
-2. **The 2024 AI-literacy session.** It is on the résumé, not the site. Add it to Speaking?
-3. **“Co-designed” or “helped design”** for the trust survey.
-4. **The guiding principle.** Keep it verbatim with the three moves under it (recommended), or replace it with the longer sentence?
-5. **The current About lead and *Where my work begins*.** Move them to Practice?
-6. **The history table.** Replace it with the *By time* view?
-7. **`accessibility-in-the-build`.** Retire it?
-8. **The seller program's size.** About 10,000 sellers across 73 partner organizations. You cleared it on 4 December, but on a branch that never merged, so it is not published. If it is still cleared, it goes once, on the Knowledge publishing case, as the program's scope. It does not go on About.
+2. **The 2024 session.** *Answered:* yes. Applied, with the correction in item 6 above.
+3. **The trust survey.** *Answered:* “co-designed based on my proposal”. Applied above.
+4. **The guiding principle.** *Answered:* kept verbatim, with the three moves under it. This is for PR 2.
+5. **The current About lead and *Where my work begins*.** *Answered:* move them to Practice. This is for PR 2.
+6. **The history table.** *Answered:* “yes absolutely”: the *By time* view replaces it. This is for PR 2.
+7. **`accessibility-in-the-build`.** *Still open; the question was unclear.* About's first stage, 2012–2019, has a line reading “Made accessibility part of the build, not a review at the end”. It is followed by a link labelled *Later work:* that goes to the 2026 AI accessibility case. The 2017–2018 line already says the owner defined the design department's accessibility standards. The link is labelled “later” because the only proof is from 2026. The proposal is to delete the first line and keep the 2017–2018 one. Delete it, or keep it?
+8. **The seller program's size.** *Answered:* yes. Applied above (item 7): once, on the Knowledge publishing case, as the program's scope, and not on About.
 
 **Not in scope here:** the profile summary's lines on Field Notes (“epistemic isolation, organizational learning and emerging possibilities”) and “Human flourishing drives my work”. The research philosophy already ends on human flourishing.
 
@@ -142,6 +157,33 @@ The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.
 4. **Baseline.** Run it once on the current About before PR 2, so the change is measured rather than assumed.
 5. **Reporting.** These are human observations. They are reported separately from automated checks and from any simulation.
 
+## After G3: *Is It Real or AI?* as a public feature
+
+The owner proposes, 10 December, to develop the 2024 session into the site's first educational publication after the restructuring. It would be a Field Notes piece built on one canonical record, the Speaking entry, with an optional exercise in the Observatory, linked from the career views and from Practice. This is a plan, not built here. It was checked against the deck, which stays private: 39 slides, 17 June 2024.
+
+- **What carries over:**
+  - the session's order: the tools of the time, five checks, practice, then what it means for an organization;
+  - the five checks, in new words;
+  - what the practice round showed: four of its seven pairs were real photographs, and some of the strangest-looking were among them.
+- **What does not carry over:**
+  - the slide images: third-party photographs and artwork, a news-video still, a stock-library watermark, brand logos, and a photograph of a child, none with known rights;
+  - the recording notice and the employer's branding;
+  - the slide that frames the implications for the employer by name;
+  - the acknowledgments, which name private individuals.
+- **New images, with their origin recorded.** The exercise needs its own set: photographs the owner took and images the owner generates. For each one, keep its tool, date and prompt. As in the session, some of the unusual images should be real.
+- **Dated checks.** The first three checks describe flaws common in the generators of 2024. The piece dates them and says that no visual check establishes where an image came from. Whether *ask how* and *ask why* now matter more is the piece's argument to make, not a finding.
+- **Credit and claims:**
+  - the co-presenter is credited as “a colleague” unless they agree to be named;
+  - the checks are described as the session's, not as an original framework, unless the owner confirms which parts began with them, since the first three were common advice in 2024;
+  - no participant results exist, so the contribution is education design and facilitation, not measured learning;
+  - attendance counts stay out, because the record's counts conflict.
+- **The exercise.**
+  - *Photographed*, *generated* or *not enough evidence*, with a confidence the reader sets. These are proposed extensions of the session's reveal, and are labelled as such.
+  - Nothing is recorded or sent.
+  - Every answer can be reached without JavaScript; keyboard use and reduced motion work as elsewhere.
+- **The talks together** (2023, 2024, 2025, and the 2026 experiment) can show recurring questions. They are stated as the editor's reading, with no arrows or sequence that would claim one led to the next (§7.2).
+- **Sequence:** after G3's PR 3, as its own pull request with its own evidence review.
+
 ## Subtraction ledger
 
 **This pull request**
@@ -151,6 +193,9 @@ The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.
 | This record, and one README line linking it | — |
 | One career item: the paper-form business case, as a proposal | — |
 | Test assertions: the assignment's dates, the count's absence, and the business case's wording and boundary | The bare year `2021` on the publishing assignment; the clause naming the company's size |
+| Trust: “proposed … co-designed” | “helped design”, in six case lines, one About line and the career item |
+| Speaking: the 2024 session's title, year and five checks | Its generic title and one-line description |
+| Knowledge publishing: one figure (program scope) | “program size are kept private” in its measurement line |
 
 **Planned for PR 2**
 
@@ -158,7 +203,7 @@ The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.
 | --- | --- |
 | *By method* (Test, Show, Enable), with direction and status marks | The folded view by practice area (the areas stay as labels on each item) |
 | Frame labels for the two views | The *Later work:* link, if `accessibility-in-the-build` retires |
-| The claims guide as an item | The history table's separate list, if *By time* replaces it |
+| The claims guide as an item | The history table (approved) |
 | The talks as Show items | The standalone storm section (folded into its item); *What I'm ready to lead* (reduced to a *Next* note); the duplicate “What I owned” lists inside each stage |
 
 ## Checks
@@ -172,8 +217,20 @@ The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.
 - Restricted-terms scan of the diff and this record: none found.
 - Internal links and fences in the changed records: all resolve.
 
-**Not run:** the full suite on four browsers. The change is two lines of content, so the full suite is left to CI and to PR 2.
+**After the owner's answers (second commit):**
+
+- `npm run release:prepare`: done.
+- `npm run build` and `npm run check:deploy`: passed.
+- The full Chromium suite with the unnamed-employer scan:
+  - First run: 446 passed and 1 failed, a `toHaveAttribute` check. Its report was overwritten before the test could be named.
+  - Full rerun: 447 of 447 passed.
+  - The change touches content strings only. CI runs all four browsers.
+- The tools type check: passed.
+- The restricted-terms scan of the diff and this record: none found. The one match is the existing test asserting that a name never appears.
+- Links: all resolve.
+
+**Not run here:** Firefox, WebKit and mobile WebKit for the second commit. They are left to CI.
 
 ## Rollback
 
-Revert the merge commit. Merging restores nothing else on its own, because nothing else changed. To keep the dates but restore the company's size, revert only the recognition line, the two rule lines and the two test lines.
+Revert the merge commit; then run `npm run release:prepare` again only if case content is changed afterwards, since the reverted `content/public-release.json` matches the reverted cases. To undo a single change, revert its lines and their test: the company's size (the recognition line, two rule lines, two test lines), the trust wording (six case lines, one About line, the career item, two rule lines, one test), or the seller figure (the figure, the measurement line, one test), and re-prepare the release for either case change.

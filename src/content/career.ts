@@ -96,7 +96,7 @@ export const careerEras: readonly Era[] = [
       // would use (which would locate the office) and the return-envelope alternative (whose record names a carrier) stay out.
       { id: 'paper-form-alternatives', text: 'Investigated alternatives to carbon-copy forms, comparing document requirements, form fields and supplier options, and shared a business case with leadership; it remains a proposal, under feasibility review' },
       { id: 'administrators-binder', text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' }, areas: ['knowledge-systems'] },
-      { id: 'trust-survey', text: 'Helped design survey measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' }, areas: ['measurement'] },
+      { id: 'trust-survey', text: 'Proposed a survey and co-designed its measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' }, areas: ['measurement'] },
       { id: 'usability-recovery', text: 'Recovered usability findings when the session audio was unreliable', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' }, areas: ['measurement'] },
       { id: 'ai-proposal-synthesis', text: 'Led the synthesis of 38 AI proposals into 8 shared challenge areas, and coached in the sprint', proof: { label: 'Enterprise innovation · opportunity synthesis', href: '/investigations/enterprise-ai/' }, areas: ['organizational-capacity'] },
       { id: 'ai-development-experiment', text: 'Originated an AI-assisted development experiment, and evaluated what automated checks miss', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' }, areas: ['technology-assessment'] },
@@ -174,7 +174,7 @@ export const speaking: readonly { title: string; where: string; text?: string }[
   { title: 'Navigating the Digital Realm', where: 'Company-wide conference talk', text: 'Inclusive design, accessibility and innovation.' },
   { title: 'Designing for What Isn’t Said', where: 'Inclusive design talk' },
   { title: 'Inclusive UI language', where: 'World Usability Day', text: 'Co-built and co-facilitated the day’s section on inclusive interface language.' },
-  { title: 'Identifying AI-generated images', where: 'AI Summer Camp presentation', text: 'How to recognize generated images, and what that means for working with AI.' },
+  { title: 'Is It Real or AI? How to Spot AI', where: 'AI Summer Camp presentation (2024)', text: 'Co-presented: the image and video generators of the time, five checks for spotting a generated image (count the fingers, read the letters, count how many things, ask how, ask why), practice on real and generated pairs, and what responsible use asks of an organization.' },
   { title: 'Guest speaker and mentor', where: 'Carnegie Mellon University, Human-Computer Interaction Institute (2023)', text: 'Mentored student teams prototyping personalization in grocery and retail, balancing privacy and equity.' },
 ]
 
