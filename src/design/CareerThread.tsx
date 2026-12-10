@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { alongside, careerEras, careerNext, type Era } from '../content/career'
+import { alongside, careerEras, careerNext, contributionsByArea, type Era, type Proof } from '../content/career'
 import { recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
 import { FigureLegend } from './CaseFigures'
@@ -16,7 +16,8 @@ const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURICompo
 
 function Drawing({ active }: { active: number | null }) {
   const reach = active === null ? stops[3] : stops[active]
-  const proofCount = careerEras.map(era => era.parts.filter(part => part.proof).length)
+  // Proof from a later period is not proof of this stage, so it is not drawn as one.
+  const proofCount = careerEras.map(era => era.parts.filter(part => part.proof && !('later' in part.proof)).length)
   return <svg className="pc-career-svg" viewBox="0 0 960 170" aria-hidden="true" focusable="false">
     <path className="pc-career-track" d={`M30 85H${stops[3]}`}/>
     <path className="pc-career-thread" d={`M30 85H${reach}`} key={reach}/>
@@ -38,13 +39,36 @@ function Drawing({ active }: { active: number | null }) {
   </svg>
 }
 
+/** A proof link, the same in both views. Proof from a later period says so in words, not only by position. */
+function ProofLink({ proof }: { proof: Proof }) {
+  return <a href={publicPath(proof.href)}>{proof.later ? 'Later work: ' : <span className="pc-sr-only">Proof: </span>}{proof.label}</a>
+}
+
 function EraBody({ era }: { era: Era }) {
   return <>
     <p className="pc-career-setting">{era.setting}{era.pending ? <span className="pc-career-pending"> · context being written</span> : null}</p>
     <p className="pc-career-turn">{era.turn}</p>
     <p className="pc-career-label">What I owned</p>
-    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.text}>{part.text}{part.proof ? <> <a href={publicPath(part.proof.href)}><span className="pc-sr-only">Proof: </span>{part.proof.label}</a></> : null}</li>)}</ul>
+    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.id} id={`contribution-${part.id}`}>{part.text}{part.proof ? <> <ProofLink proof={part.proof}/></> : null}</li>)}</ul>
   </>
+}
+
+/**
+ * The same contributions grouped by the kind of work their case shows (contributionsByArea), opened by the reader.
+ * Native <details>: it works without JavaScript and leaves the thread above as it was.
+ */
+function ByArea() {
+  const areas = contributionsByArea()
+  return <details className="pc-disclosure pc-career-areas" id="career-by-area">
+    <summary>The same work, by practice area</summary>
+    <p>The contributions above that have a case study, grouped by the practice areas that case shows. The same kind of work in different settings is a recurrence, not evidence that one led to the other.</p>
+    {areas.map(area => <section key={area.id} aria-labelledby={`career-area-${area.id}`}>
+      <h3 id={`career-area-${area.id}`}>{area.label}</h3>
+      <p>{area.text}</p>
+      <p className="pc-career-area-settings">{area.settings.length === 1 ? 'One setting' : `${area.settings.length} settings`}: {area.settings.join(' · ')}</p>
+      <ul className="pc-career-parts">{area.items.map(item => <li key={item.id}><span className="pc-career-area-years">{item.years}</span> {item.text} <ProofLink proof={item.proof}/></li>)}</ul>
+    </section>)}
+  </details>
 }
 
 function NextBody() {
@@ -80,5 +104,6 @@ export function CareerThread() {
       <li><p className="pc-kicker">Next</p><h3>{careerNext.title} <span className="pc-career-sub">{careerNext.subtitle}</span></h3><NextBody/></li>
     </ol>}
     <p className="pc-career-alongside"><span className="pc-career-label">Alongside:</span> {alongside.text}. <a href={publicPath(alongside.proof.href)}>{alongside.proof.label}</a></p>
+    <ByArea/>
   </section>
 }

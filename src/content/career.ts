@@ -1,3 +1,6 @@
+import { caseAreas, practiceAreas, type PracticeAreaId } from './capabilities'
+import { caseLabels } from './primary-evidence'
+
 /**
  * The career thread: in place of a résumé on About and Contact, with a
  * link to request the full résumé. Each era is a turn: what I learned that changed what I did next.
@@ -11,7 +14,13 @@
  * the "Next" line. Earlier roles and specifics added from the owner's résumés and answers, approved
  * November 2026 ("I approve"). Titles and figures the owner has not confirmed stay out.
  */
-export type Proof = { label: string; href: string }
+/**
+ * A link to proof already on the site. `later` marks proof from a later period than the stage it is listed under: it
+ * shows the same practice in later work, not this stage's own work, so it is labelled as later and never counts as
+ * evidence for the stage (directive v2.1 §7.2: similarity is not proof of transfer).
+ */
+
+export type Proof = { label: string; href: string; later?: true }
 export type Era = {
   id: string
   years: string
@@ -25,7 +34,7 @@ export type Era = {
   /** The turn: what I learned that changed what I did next. */
   turn: string
   /** What I owned, in active verbs. Each part links to proof already on the site, where proof exists. */
-  parts: { text: string; proof?: Proof }[]
+  parts: { id: string; text: string; proof?: Proof }[]
   /** True while the owner is still writing this era's context. */
   pending?: boolean
 }
@@ -40,12 +49,12 @@ export const careerEras: readonly Era[] = [
     setting: 'A design degree (completed 2016), with roles at a web-hosting company serving small businesses (2012–2013), a summer camp (2015–2016), a web design firm (2017–2018) and an authorized device-repair provider (2018–2019)',
     turn: 'I learned that working and usable are separate tests.',
     parts: [
-      { text: 'Consulted small-business owners on hosting, websites and being found in search' },
-      { text: 'Designed a summer-long arts program for ages 4 to 17, and restored a kiln to teach ceramics' },
-      { text: 'Introduced wireframes and mockups across a design department, restructured how its work was filed, and defined its standards for accessibility, SEO and customer communication' },
-      { text: 'Assessed prospective clients’ websites with a newly hired sales manager for sales conversations, and built a reusable plan of sales, project-management and design handoffs' },
-      { text: 'Handled the bulk of repairs during a battery-replacement program, as a front-line technical lead' },
-      { text: 'Made accessibility part of the build, not a review at the end', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
+      { id: 'hosting-consulting', text: 'Consulted small-business owners on hosting, websites and being found in search' },
+      { id: 'camp-arts-program', text: 'Designed a summer-long arts program for ages 4 to 17, and restored a kiln to teach ceramics' },
+      { id: 'design-department-standards', text: 'Introduced wireframes and mockups across a design department, restructured how its work was filed, and defined its standards for accessibility, SEO and customer communication' },
+      { id: 'client-discovery-plan', text: 'Assessed prospective clients’ websites with a newly hired sales manager for sales conversations, and built a reusable plan of sales, project-management and design handoffs' },
+      { id: 'repair-technical-lead', text: 'Handled the bulk of repairs during a battery-replacement program, as a front-line technical lead' },
+      { id: 'accessibility-in-the-build', text: 'Made accessibility part of the build, not a review at the end', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/', later: true } },
     ],
   },
   {
@@ -57,11 +66,11 @@ export const careerEras: readonly Era[] = [
     setting: 'A global consumer-technology company known for its devices and its support experience',
     turn: 'I learned that support friction often starts in how knowledge is structured.',
     parts: [
-      { text: 'Traced recurring delivery questions in support chats to one storm-hit shipping hub, and built a shared response with a conditional escalation path; by my account, team leadership distributed it across countries' },
-      { text: 'Audited the tags a team’s reporting depended on and condensed them into a structure the team kept and maintained', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
-      { text: 'Designed the attributes for a worldwide audit of who learning content represented', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
-      { text: 'Led a quarter’s learning collections for four partner audiences, on a six-month assignment' },
-      { text: 'Curated a Black History Month schedule of daily team presentations, and suggested the sign-language meeting room that became a regular gathering' },
+      { id: 'storm-workflow', text: 'Traced recurring delivery questions in support chats to one storm-hit shipping hub, and built a shared response with a conditional escalation path; by my account, team leadership distributed it across countries' },
+      { id: 'tag-audit', text: 'Audited the tags a team’s reporting depended on and condensed them into a structure the team kept and maintained', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
+      { id: 'representation-audit', text: 'Designed the attributes for a worldwide audit of who learning content represented', proof: { label: 'Consumer technology · content governance & learning design', href: '/investigations/knowledge-publishing/' } },
+      { id: 'learning-collections', text: 'Led a quarter’s learning collections for four partner audiences, on a six-month assignment' },
+      { id: 'community-programming', text: 'Curated a Black History Month schedule of daily team presentations, and suggested the sign-language meeting room that became a regular gathering' },
     ],
   },
   {
@@ -73,20 +82,19 @@ export const careerEras: readonly Era[] = [
     setting: 'One of the largest U.S. auto insurers, known for usage-based pricing',
     turn: 'I learned that the costliest problems were the ones explained wrong.',
     parts: [
-      { text: 'Diagnosed operational failures without an assignment, and moved where verification happens', proof: { label: 'Insurance operations · process & service design', href: '/investigations/claims-operations/' } },
-      { text: 'Automated repetitive entry with tools we already had; peers, a supervisor and a manager adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
-      { text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' } },
-      { text: 'Helped design survey measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' } },
-      { text: 'Recovered usability findings when the session audio failed', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' } },
-      { text: 'Led the synthesis of 38 AI proposals into 8 shared challenge areas, and coached in the sprint', proof: { label: 'Enterprise innovation · opportunity synthesis', href: '/investigations/enterprise-ai/' } },
-      { text: 'Originated an AI-assisted development experiment, and evaluated what automated checks miss', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
-      { text: 'Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees' },
+      { id: 'claims-verification', text: 'Diagnosed operational failures without an assignment, and moved where verification happens', proof: { label: 'Insurance operations · process & service design', href: '/investigations/claims-operations/' } },
+      { id: 'operational-automation', text: 'Automated repetitive entry with tools we already had; peers, a supervisor and a manager adopted it', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' } },
+      { id: 'administrators-binder', text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' } },
+      { id: 'trust-survey', text: 'Helped design survey measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' } },
+      { id: 'usability-recovery', text: 'Recovered usability findings when the session audio failed', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' } },
+      { id: 'ai-proposal-synthesis', text: 'Led the synthesis of 38 AI proposals into 8 shared challenge areas, and coached in the sprint', proof: { label: 'Enterprise innovation · opportunity synthesis', href: '/investigations/enterprise-ai/' } },
+      { id: 'ai-development-experiment', text: 'Originated an AI-assisted development experiment, and evaluated what automated checks miss', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' } },
     ],
   },
 ] as const
 
 /** Alongside the eras, without dates: volunteer work that is itself a published case study. */
-export const alongside = { years: '2020', text: 'Co-founded Vote Huntsville, a volunteer civic-information effort', proof: { label: 'Civic engagement · service & content design', href: '/investigations/civic-service/' } } as const
+export const alongside = { id: 'vote-huntsville', years: '2020', text: 'Co-founded Vote Huntsville, a volunteer civic-information effort', proof: { label: 'Civic engagement · service & content design', href: '/investigations/civic-service/' } } as const
 
 /** The next step is the signal, and the call to action. */
 export const careerNext = {
@@ -157,3 +165,27 @@ export const speaking: readonly { title: string; where: string; text?: string }[
   { title: 'Identifying AI-generated images', where: 'AI Summer Camp presentation', text: 'How to recognize generated images, and what that means for working with AI.' },
   { title: 'Guest speaker and mentor', where: 'Carnegie Mellon University, Human-Computer Interaction Institute (2023)', text: 'Mentored student teams prototyping personalization in grocery and retail, balancing privacy and equity.' },
 ]
+
+/**
+ * The same contributions as the thread, grouped by practice area: the view by kind of work beside the view by time
+ * (directive v2.1 §7.2). Built only from links already reviewed, never inferred: a contribution's own proof link
+ * (proof from a later period is left out) and the practice areas that case demonstrates (`caseAreas`). Each record
+ * keeps its id, its words and its proof label, so the two views name the same thing the same way. A contribution
+ * without proof on the site has no reviewed link to an area, so it appears in the thread only. Recurrence across
+ * settings is shown, never a claim that one setting led to another.
+ */
+export type AreaContribution = { id: string; years: string; text: string; proof: Proof; slug: string; setting: string }
+export function contributionsByArea(): readonly { id: PracticeAreaId; label: string; text: string; settings: readonly string[]; items: readonly AreaContribution[] }[] {
+  const slugOf = (href: string) => href.match(/^\/investigations\/([^/]+)\/$/)?.[1]
+  const records = [...careerEras.flatMap(era => era.parts.map(part => ({ ...part, years: era.years }))), alongside]
+    .flatMap(({ id, years, text, proof }) => {
+      const slug = proof && !('later' in proof && proof.later) ? slugOf(proof.href) : undefined
+      return slug && caseLabels[slug] ? [{ id, years, text, proof: proof as Proof, slug, setting: caseLabels[slug] }] : []
+    })
+    // Newest first, by the year a stage starts; the thread's own order within a stage.
+    .map((record, order) => ({ record, order })).sort((a, b) => parseInt(b.record.years) - parseInt(a.record.years) || a.order - b.order).map(({ record }) => record)
+  return practiceAreas.map(area => {
+    const items = records.filter(record => caseAreas[record.slug]?.includes(area.id))
+    return { id: area.id, label: area.label, text: area.text, settings: [...new Set(items.map(item => item.setting))], items }
+  }).filter(area => area.items.length > 0)
+}

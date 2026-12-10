@@ -172,7 +172,7 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 | G0 Reconcile | **Done:** this record; baselines and recordings captured; superseded directives archived. |
 | G1 Foundation | **Reused**, unchanged: specimens S01–S05 and the material registry from PR #42. One new primitive, the choreography module. Owner material and composition review still pending (V05). |
 | G2 Threshold and vertical slice | **Built, awaiting owner review in motion.** A/B recordings at 1440 px (A: camera with complete words; B: camera with cumulative reveal) at the same viewport, duration, content and renderer; a reconstructed comparison with the retired withdrawal path; scrub frames at p = 0, .25, .5, .75 and 1; the journey home → work → Claims → How I know → Back → Back; skip, keyboard, phone, reduced-motion and no-JavaScript variants. Not accepted until the owner reviews it. |
-| G3 Professional coherence | Not started. |
+| G3 Professional coherence | **Built (10 December), awaiting owner review** (below): one record behind the Claims example, one duplicate removed, the career by time and by practice area from the same records, and one later-period proof labelled. Reader comprehension not tested. |
 | G4 Extension | Not started; the §6.5 handoff is proposed here. |
 | G5 Validation | **Run, with two test findings** (below). Owner review before merge. |
 
@@ -252,6 +252,40 @@ Running the entrance specs under load also showed the slow-device test failing o
 
 On this pull request's CI (the first attempt could not install the browsers, because its runner had no Ubuntu package mirror; the re-run could), the any-input test failed on WebKit on both tries. Because WebKit now gives way sooner, it gave way between two of the test's steps: once just before the lead's mask was read, and once at the moment of the *Show all* press, before the figure recorded it, so the check for a give-way did not see it. Locally, with the processor kept busy, the same test skipped 5 times in 6 on WebKit: it rarely reached the inputs at all. The test now runs on a simulated device that keeps up (frames 16 ms apart, drawing free) while the entrance clock stops mid-reveal, so the budget never gives way during it and every input is checked on every engine, with no skip; giving way is checked on its own, by the slow-device test. It passed 5 of 5 on each engine, and 4 of 4 on WebKit and Firefox with the processor kept busy (with the fast- and slow-device tests). A second WebKit test in the same run, “skip during a Dive…” on `/lab/`, timed out on its first attempt and passed on retry; the entrance does not run on that page, and this change does not touch the intro (a different WebKit intro test was flaky on PR #44's run).
 
+## G3 · Professional coherence (10 December)
+
+Owner go-ahead: “Yes” to starting G3 once the frame-budget change merged (10 December). Scope: directive §11 G3 and §7.2 (Career/Practice). Approved copy is kept; the few new words are listed for review below. Built on `main` at `a6c7253`.
+
+| Package | Current equivalent | Gap found | Change | Approval |
+|---|---|---|---|---|
+| Work taxonomy and paths | Five practice areas and two curated paths in one registry (`src/content/capabilities.ts`), read by the homepage, Work, cases, Practice and Work with me | None. The homepage and Work use the same area ids and path anchors; the counts (2, 4, 5, 4, 4 by area; 5 and 4 by path) follow `caseAreas` and the nine approved cases. The earlier homepage/Work mismatch is no longer present | None | — |
+| The Claims example on Practice | Practice kept its own copy of Test. Show. Enable. on the Claims case; the homepage reads the case record | Practice still said the guides “have been used statewide … and every quarter’s new hires learn from them”. The evidence directive (9 December) removed quarterly onboarding from the case, which lists continuous onboarding as *not claimed*; production `/practice/` still carries it | Practice reads the example from the Claims record through `practiceExampleOf`, as the homepage does. The prerender passes it in and writes it into the page as JSON (`#foundation-data`), so hydration reads the same values | Uses the approved, corrected case text; no new copy |
+| A claim stated three times | The foresight cohort of 12 appeared in the thread’s *What I owned*, the 2026 history row and Recognition | The same fact three times on one page; a selection is not something owned | Removed from the thread; it stays in the history and under Recognition | Subtraction |
+| Career by time and by kind of work | By time: the thread’s stages and the dated history table. Practice’s methods list links cases, not contributions | No view put the same contributions side by side by kind of work, with the setting, Sami’s part and the source together | Every thread contribution has a stable id. *The same work, by practice area* (native `<details>`, closed until opened, no JavaScript needed) is built by `contributionsByArea` from reviewed links only: a contribution’s own proof link, and the practice areas that case shows (`caseAreas`). Same words and proof label as the thread; settings from `caseLabels`; newest first. Contributions with no case study stay in the thread only. It says that the same work in different settings is a recurrence, not evidence that one led to the other | New wording, for review |
+| A proof from a later period | “Made accessibility part of the build, not a review at the end” (Foundations, 2012–2019) linked as proof to the AI accessibility evaluation, a 2022–2026 case | The link presents later work as evidence for an earlier stage: the implied transfer §7.2 rules out | Kept, with its link labelled *Later work:*; not drawn as a proof point in the thread figure; left out of the view by practice area | New label, for review; or remove the link |
+| Practice proof | Six stages, the methods list and the research agenda each link a published case; “A link shows one instance, not a formal credential” | None | None | — |
+| Diagnosis and foresight | Diagnosis is named (Practice: “Diagnose the gap…”; About: “recognizing early signals of systemic dysfunction”). Foresight appears only as the 2026 cohort and, implicitly, in *Next* (“the earliest stages of institutional decision-making”) | Foresight is not named as a professional possibility | None shipped: copy proposal below | Owner decision |
+
+**Repetitions kept on purpose.** The homepage’s Practice fold and its distinction fold both state the Claims distinction, from the same record, so each fold reads on its own. About’s *What I’m ready to lead* and the thread both cite the Claims, trust-research and AI cases with matching figures (38 proposals into eight or 8 areas, 800+ responses, 13 people across four functions); the numeral style differs, as the owner wrote it. The homepage’s career line repeats the thread’s turns, from the same record.
+
+**Copy proposals (not shipped).**
+1. Foresight, under Practice’s lead: “The same practice looks back and ahead: diagnosing why a recurring problem keeps happening, and noticing the early signals of the next one before it is costly.” It draws on the owner’s own specialization sentence. Foresight work beyond the cohort is an evidence question for the private registry before any case claims it.
+2. The new words in this package: *The same work, by practice area*; its first paragraph; “One setting” / “N settings”; and *Later work:*.
+
+**Acceptance.** Structurally, a reader can now find a recurring capability with its settings, contributions and sources. Information & Knowledge Systems, for example, appears in three settings: insurance operations (2022–2026), Vote Huntsville (2020) and consumer technology (2019–2022), each with what Sami did and a case link. Whether readers do this has not been tested (V17). Proposed check: five readers, two minutes on About, then asked to name one recurring capability and two settings with what Sami did there. Count the correct answers and any statement that one setting caused another.
+
+**Checks run.** `tests/g3-professional-coherence.spec.ts`:
+- Practice and the homepage carry the Claims case’s own tension, distinction and result, and no quarterly onboarding.
+- The JSON is escaped.
+- The cohort is stated twice.
+- Every grouped item is the thread’s own record, with the same words and proof, on a reviewed area edge, and never the later proof.
+- The view reads without JavaScript and opens from the keyboard.
+- Every link returns 200.
+- axe passes on the thread with the view open.
+- No console errors on About or Practice.
+
+**Rollback.** Revert the merge commit. Practice then returns to its own copy, including the uncorrected onboarding sentence.
+
 ## Pre-existing finding, not changed here
 
 In headless Chromium, following a link from the homepage to a case sometimes logs “Transition was aborted because of invalid state. ViewTransition opt-in disabled”: the old page starts the cross-document view transition, but the new page reports no opt-in when it is revealed, so the title does not travel and the page simply loads. Instrumented on 9 December: production `8b9d241` 2 of 24 runs, this branch 2 of 12 and 3 of 12 (with and without the entrance). The navigation, focus and content are unaffected. It is a timing race in the existing view-transition setup (`src/design/motion.css`, section A), not caused by the entrance; a fix (for example making the stylesheet that opts in render-blocking for reveal) is a separate change.
@@ -263,10 +297,11 @@ In headless Chromium, following a link from the homepage to a case sometimes log
 3. New copy: *Show all*, the caption and the alt text.
 4. The V19 departures: capabilities on phones, next steps, the stacked hero at tablet widths; and the nominal targets themselves.
 5. Session-only memory of the entrance.
+6. G3: the view by practice area and its wording; the *Later work:* label, or removing that link; the foresight proposal.
 
 ## Deferred
 
-The §6.5 hero-to-work handoff; G3 and G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
+The §6.5 hero-to-work handoff; G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
 
 ## Rollback
 

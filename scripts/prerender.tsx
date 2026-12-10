@@ -1,6 +1,6 @@
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
-import { FoundationPage, foundationPages, type FoundationKind } from '../src/design/FoundationPage'
+import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
 import { publicStaticRoutes } from '../src/public-routes'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
@@ -26,7 +26,7 @@ import { inquirySpacePath } from '../src/inquiry-space/paths'
 import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration'
 import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
-import { caseLabel } from '../src/content/primary-evidence'
+import { caseLabel, practiceExampleOf } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { TOLERANCE, entranceCamera, frameThreshold, stillSvg } from '../src/construction/threshold'
 import { parseColour } from '../src/construction/materials'
@@ -131,7 +131,12 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     breadcrumbs([{ name: 'Home', path: '/' }, ...(kind === 'conjunction' ? [{ name: 'Field Notes', path: foundationPages.writing.path }] : []), { name: metadata.title, path: metadata.path }]),
   ] }))
     .replace('data-page=""', `data-page="${kind}"`)
-    .replace('<!--foundation-html-->', () => renderToString(<FoundationPage kind={kind as FoundationKind}/>))
+    // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
+    .replace('<!--foundation-html--></div>', () => {
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : {}
+      const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
+      return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
+    })
   const target = path.join(output, metadata.path.slice(1), 'index.html')
   await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, html)
 }

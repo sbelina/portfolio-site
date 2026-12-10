@@ -4,7 +4,7 @@ import { PracticeInMotion } from './design/PracticeInMotion'
 import { RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
-import { caseLabel, caseLabels, caseNames, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
+import { caseLabel, caseLabels, caseNames, practiceExampleOf, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
@@ -35,8 +35,8 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
   // Test. Show. Enable. is always shown on the Claims case, by name, never by the order of the selected work.
   const hero = useRef<HTMLElement>(null)
-  const claims = investigations.find(entry => entry.slug === 'claims-operations' && entry.brief && entry.visual)
-  const example = claims ? { label: caseLabels[claims.slug!] ?? plainText(claims.title), href: publicPath(claims.path), left: plainText(claims.visual!.left), right: plainText(claims.visual!.right), test: claims.brief!.tension, show: claims.visual!.explanation, enable: claims.brief!.result } : undefined
+  const fromClaims = practiceExampleOf(investigations)
+  const example = fromClaims ? { ...fromClaims, href: publicPath(fromClaims.href) } : undefined
   useEffect(() => {
     const followLegacyFragment = () => {
       let fragment: string
