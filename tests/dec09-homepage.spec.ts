@@ -65,6 +65,8 @@ test('with reduced motion the cosmos in the intro rests as a complete drawing', 
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/lab/`)
+    // A trial press scrolls Start into place first; see pressStart in current-intro.spec.ts.
+    await page.getByRole('button', { name: 'Start the sequence', exact: true }).click({ trial: true })
     await page.getByRole('button', { name: 'Start the sequence', exact: true }).click()
     await expect(page.locator('.pc-intro .intro-cosmos')).toBeVisible()
     expect(await turning(page)).toBe(0)
@@ -77,6 +79,8 @@ test('the intro swirls from its first step: the cosmos sits behind the scene, de
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/lab/`)
+    // A trial press scrolls Start into place first; see pressStart in current-intro.spec.ts.
+    await page.getByRole('button', { name: 'Start the sequence', exact: true }).click({ trial: true })
     await page.getByRole('button', { name: 'Start the sequence', exact: true }).click()
     const cosmos = page.locator('.pc-intro .depth-field--scene > .intro-cosmos')
     await expect(cosmos).toHaveAttribute('aria-hidden', 'true')

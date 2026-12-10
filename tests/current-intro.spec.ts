@@ -6,10 +6,22 @@ const introduction = 'Producing Curiosity introduction'
 // Owner, 8 December 2026: the introduction is a piece of the Observatory, not an opener. A visitor
 // starts it there by choice; closing it returns focus to the control that started it.
 const start = 'Start the sequence'
+/**
+ * Start sits far down `/lab/`, so a plain click scrolls it into view and presses its centre in the same action.
+ * Under load, headless WebKit sometimes hit-tests that press before the scroll has reached it: the press lands on
+ * the surrounding list item and the piece never opens (measured 10 December: 4 of 120 presses on six parallel
+ * pages; 0 of 120 with a trial press first). The trial press scrolls and checks the button without pressing it,
+ * so the real press finds it already in place.
+ */
+async function pressStart(page: Page, how: 'click' | 'tap' = 'click') {
+  const button = page.getByRole('button', { name: start, exact: true })
+  await button[how]({ trial: true })
+  await button[how]()
+}
 async function openPiece(page: Page, how: 'click' | 'tap' = 'click') {
   await page.goto(origin + '/lab/')
   await expect(page.getByRole('region', { name: introduction })).toHaveCount(0)
-  await page.getByRole('button', { name: start, exact: true })[how]()
+  await pressStart(page, how)
 }
 
 test('current intro requires exactly three step actions and a separate Dive, never a timer', async ({ page }) => {
@@ -74,7 +86,7 @@ test('skip, a second start and a reduced-motion start keep the same explicit fou
     await expect(page.getByRole('button', { name: start, exact: true })).toBeFocused()
     await page.reload(); await expect(page.getByRole('region', { name: introduction })).toHaveCount(0)
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.getByRole('button', { name: start, exact: true }).click()
+    await pressStart(page)
     for (const name of ['Begin exploring the question: how does one produce curiosity?', 'step 2: test the explanation', 'step 3: show where they part']) await page.getByRole('button', { name, exact: true }).click()
     await expect(page.getByRole('button', { name: 'Dive in to the portfolio', exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Dive in to the portfolio', exact: true }).click()
@@ -126,7 +138,7 @@ test('skip during a Dive cancels its animation and starting again begins at the 
   // moving, which the running animation prevents in WebKit on slower CI machines.
   await page.getByRole('button', { name: 'Skip introduction', exact: true }).focus()
   await page.keyboard.press('Enter')
-  await page.getByRole('button', { name: start, exact: true }).click()
+  await pressStart(page)
   await page.clock.runFor(6000)
   await expect(page.getByRole('region', { name: introduction })).toHaveAttribute('data-intro-phase', 'question')
   await expect(page.getByRole('button', { name: 'Begin exploring the question: how does one produce curiosity?', exact: true })).toBeVisible()
@@ -217,7 +229,8 @@ test('the homepage skip link stays out of sight until focused, and the piece is 
   await page.goto(origin + '/lab/')
   const piece = page.locator('.pc-observatory-index > li').filter({ has: page.getByRole('heading', { name: 'How does one produce curiosity?' }) })
   await expect(piece).toHaveCount(1)
-  await piece.getByRole('button', { name: start, exact: true }).click()
+  await expect(piece.getByRole('button', { name: start, exact: true })).toHaveCount(1)
+  await pressStart(page)
   await expect(page.getByRole('region', { name: introduction })).toBeVisible()
   // While the piece is open, the page beneath takes no focus or clicks.
   await expect(page.locator('main')).toHaveAttribute('inert', '')
