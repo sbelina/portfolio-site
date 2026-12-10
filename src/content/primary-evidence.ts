@@ -1,3 +1,6 @@
+import type { PracticeExample } from '../design/PracticeInMotion'
+import { plainText } from './emphasis'
+
 /** Stable ID reserved for the Claims operations investigation (see docs/codex/review-candidates/claims-operations.md). */
 export const claimsInvestigationId = '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a'
 
@@ -46,6 +49,16 @@ export const caseWork: Readonly<Record<string, string>> = {
   telematics: 'Usability research & findings recovery', 'civic-service': 'Service & content design', 'accessibility-ai': 'Accessibility evaluation',
   'operational-friction': 'Operational automation', 'knowledge-binder': 'Knowledge architecture', 'knowledge-publishing': 'Content governance & learning design',
 }
+/**
+ * Test. Show. Enable. shown on the Claims case, read from that case's approved record (its tension, its distinction
+ * and its result), so the homepage and Practice say what the case says and cannot drift from it. The link is the
+ * case's own path; callers resolve it for the deployed base. Without an approved Claims record there is no example.
+ */
+export function practiceExampleOf(investigations: readonly InvestigationSummary[]): PracticeExample | undefined {
+  const claims = investigations.find(entry => entry.slug === 'claims-operations' && entry.brief && entry.visual)
+  return claims ? { label: caseLabels[claims.slug!] ?? plainText(claims.title), href: claims.path, left: plainText(claims.visual!.left), right: plainText(claims.visual!.right), test: claims.brief!.tension, show: claims.visual!.explanation, enable: claims.brief!.result } : undefined
+}
+
 /** "Setting · kind of work", for card labels. */
 export const caseLabel = (slug?: string) => slug && caseLabels[slug] ? [caseLabels[slug], caseWork[slug]].filter(Boolean).join(' · ') : undefined
 

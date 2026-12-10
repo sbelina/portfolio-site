@@ -228,6 +228,11 @@
   .pc-career-ask { font-size: var(--step-1); }
   .pc-career-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; }
   .pc-career-alongside { margin-top: var(--space-5); color: var(--muted); }
+  /* The same work, by practice area: opened by the reader; each area lists its contributions newest first. */
+  .pc-career-areas { max-width: 62ch; }
+  .pc-career-areas h4 { font-size: var(--step-1); margin: var(--space-5) 0 var(--space-1); }
+  .pc-career-area-contexts { color: var(--muted); font-size: var(--step--1); }
+  .pc-career-area-years { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: var(--space-1); }
 
   /* ── About ───────────────────────────────────────────────────────────────── */
   .pc-about-intro { display: grid; gap: var(--space-5); align-items: start; }

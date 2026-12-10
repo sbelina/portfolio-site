@@ -1,7 +1,7 @@
 import { ConstructionSpecimens } from '../construction/ConstructionSpecimens'
 import React, { useEffect, useRef, useState } from 'react'
 import { CurrentShell } from './CurrentShell'
-import { PracticeInMotion } from './PracticeInMotion'
+import { PracticeInMotion, type PracticeExample } from './PracticeInMotion'
 import { publicPath } from '../public-path'
 import { LensInterlude } from './LensInterlude'
 import { AnnotatedPlate, StrandLine } from './Interactions'
@@ -54,7 +54,7 @@ const practiceStages = [
   { move: 'Test', stage: 'Mixed-method research', output: 'Interviews, observation, surveys and records, each asked what it can answer.', slug: 'brand-research', example: 'interviews, then a survey that asked about agreement and trust influence separately' },
   { move: 'Show', stage: 'Opportunity synthesis and design', output: 'Scattered requests or findings turned into options a group can compare and choose among.', slug: 'enterprise-ai', example: '38 proposals synthesized into eight shared challenge areas' },
   { move: 'Show', stage: 'Feasibility and viability', output: 'What a tool, resource or format can do in practice, before an organization commits to it.', slug: 'accessibility-ai', example: 'what passing automated checks did and didn’t settle' },
-  { move: 'Enable', stage: 'Implementation and adoption', output: 'A change people carry out and keep using: a checkpoint, a resource, a format.', slug: 'claims-operations', example: 'guides built from administrators’ knowledge, in use statewide' },
+  { move: 'Enable', stage: 'Implementation and adoption', output: 'A change people carry out and keep using: a checkpoint, a resource, a format.', slug: 'claims-operations', example: 'the guide built from administrators’ knowledge, still shared across all four offices' },
   { move: 'Enable', stage: 'Evaluation and learning', output: 'What changed, what was not measured, and the question that comes next.', slug: 'telematics', example: 'a usable app and a recommended program, evaluated as different questions' },
 ] as const
 
@@ -67,11 +67,13 @@ const caseAnatomy = [
   { pin: 'How I know', note: 'The limits, last but always there.', detail: ' What I didn’t own, how anything was measured, and what remains unproven.' },
 ] as const
 
-function Practice() {
+function Practice({ example }: { example?: PracticeExample }) {
   return <>
     <p className="pc-kicker">The practice</p><h1>Test. Show. Enable.</h1>
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
-    <PracticeInMotion example={{ label: 'Insurance operations', href: publicPath('/investigations/claims-operations/'), left: 'Delivered', right: 'Verified', test: 'Paperwork could be marked delivered, and payment released, before anyone confirmed it was sufficient.', show: 'A delivery status records a handoff. Verification checks that the paperwork is sufficient.', enable: 'Payment now waits for verification, so problems are found before a claim looks finished. The guides and training have been used statewide, across all four offices, for 2+ years, and every quarter’s new hires learn from them.' }}/>
+    {/* Read from the Claims case's approved record (practiceExampleOf), never written here: a copy kept on this page
+        once outlived a correction to the case. */}
+    <PracticeInMotion example={example ? { ...example, href: publicPath(example.href) } : undefined}/>
     {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
       <p>The three moves unfold as connected stages, from framing the question to learning what changed. Not every piece of work needs all six; each links to a case study that shows it.</p>
@@ -455,7 +457,13 @@ function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; 
   </>
 }
 
-export function FoundationPage({ kind }: { kind: FoundationKind }) {
+/**
+ * Data a foundation page reads from the approved case records. The prerender passes it in and writes it into the page
+ * as JSON, so the client hydrates from the same values (src/design/client.tsx).
+ */
+export type FoundationData = { practiceExample?: PracticeExample }
+
+export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data?: FoundationData }) {
   const [enhanced, setEnhanced] = useState(false)
   const [surface, setSurface] = useState<'paper' | 'observatory'>('paper')
   const piece = useIntroPiece()
@@ -463,6 +471,6 @@ export function FoundationPage({ kind }: { kind: FoundationKind }) {
   const openPiece = kind === 'observatory' && piece.visible
   return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
     <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>
-    {kind === 'practice' ? <Practice/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }
