@@ -79,9 +79,12 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
       if (judged++ >= ENTRANCE_FRAME_BUDGET.warmUp) costs.push(Math.max(took, began - previous))
       previous = began
       if (costs.length > ENTRANCE_FRAME_BUDGET.window) costs.shift()
-      if (costs.length < ENTRANCE_FRAME_BUDGET.window || [...costs].sort((a, b) => a - b)[costs.length >> 1] <= ENTRANCE_FRAME_BUDGET.frameMs) return true
+      const { window: enough, slowWindow, slowTotalMs, frameMs, densityHelpsMs } = ENTRANCE_FRAME_BUDGET
+      if (costs.length < enough && (costs.length < slowWindow || costs.reduce((sum, cost) => sum + cost, 0) < slowTotalMs)) return true
+      const median = [...costs].sort((a, b) => a - b)[costs.length >> 1]
+      if (median <= frameMs) return true
       costs.length = 0
-      if (renderer!.lower()) return true
+      if (median <= densityHelpsMs && renderer!.lower()) return true
       settle('failed', 'frame-budget')
       return false
     }
