@@ -54,7 +54,7 @@ const practiceStages = [
   { move: 'Test', stage: 'Mixed-method research', output: 'Interviews, observation, surveys and records, each asked what it can answer.', slug: 'brand-research', example: 'interviews, then a survey that asked about agreement and trust influence separately' },
   { move: 'Show', stage: 'Opportunity synthesis and design', output: 'Scattered requests or findings turned into options a group can compare and choose among.', slug: 'enterprise-ai', example: '38 proposals synthesized into eight shared challenge areas' },
   { move: 'Show', stage: 'Feasibility and viability', output: 'What a tool, resource or format can do in practice, before an organization commits to it.', slug: 'accessibility-ai', example: 'what passing automated checks did and didn’t settle' },
-  { move: 'Enable', stage: 'Implementation and adoption', output: 'A change people carry out and keep using: a checkpoint, a resource, a format.', slug: 'claims-operations', example: 'guides built from administrators’ knowledge, in use statewide' },
+  { move: 'Enable', stage: 'Implementation and adoption', output: 'A change people carry out and keep using: a checkpoint, a resource, a format.', slug: 'claims-operations', example: 'the guide built from administrators’ knowledge, still shared across all four offices' },
   { move: 'Enable', stage: 'Evaluation and learning', output: 'What changed, what was not measured, and the question that comes next.', slug: 'telematics', example: 'a usable app and a recommended program, evaluated as different questions' },
 ] as const
 

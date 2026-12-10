@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { alongside, careerEras, careerNext, contributionsByArea, type Era, type Proof } from '../content/career'
+import { alongside, careerEras, careerNext, contributionsByArea, isLater, type Era, type Proof } from '../content/career'
 import { recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
 import { FigureLegend } from './CaseFigures'
@@ -17,7 +17,7 @@ const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURICompo
 function Drawing({ active }: { active: number | null }) {
   const reach = active === null ? stops[3] : stops[active]
   // Proof from a later period is not proof of this stage, so it is not drawn as one.
-  const proofCount = careerEras.map(era => era.parts.filter(part => part.proof && !('later' in part.proof)).length)
+  const proofCount = careerEras.map(era => era.parts.filter(part => part.proof && !isLater(part.proof)).length)
   return <svg className="pc-career-svg" viewBox="0 0 960 170" aria-hidden="true" focusable="false">
     <path className="pc-career-track" d={`M30 85H${stops[3]}`}/>
     <path className="pc-career-thread" d={`M30 85H${reach}`} key={reach}/>
@@ -39,9 +39,9 @@ function Drawing({ active }: { active: number | null }) {
   </svg>
 }
 
-/** A proof link, the same in both views. Proof from a later period says so in words, not only by position. */
+/** A proof link, named the same wherever it appears. Proof from a later period says so in words, not only by position. */
 function ProofLink({ proof }: { proof: Proof }) {
-  return <a href={publicPath(proof.href)}>{proof.later ? 'Later work: ' : <span className="pc-sr-only">Proof: </span>}{proof.label}</a>
+  return <a href={publicPath(proof.href)}>{isLater(proof) ? 'Later work: ' : <span className="pc-sr-only">Proof: </span>}{proof.label}</a>
 }
 
 function EraBody({ era }: { era: Era }) {
@@ -49,25 +49,27 @@ function EraBody({ era }: { era: Era }) {
     <p className="pc-career-setting">{era.setting}{era.pending ? <span className="pc-career-pending"> · context being written</span> : null}</p>
     <p className="pc-career-turn">{era.turn}</p>
     <p className="pc-career-label">What I owned</p>
-    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.id} id={`contribution-${part.id}`}>{part.text}{part.proof ? <> <ProofLink proof={part.proof}/></> : null}</li>)}</ul>
+    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.id} data-record={part.id}>{part.text}{part.proof ? <> <ProofLink proof={part.proof}/></> : null}</li>)}</ul>
   </>
 }
 
 /**
- * The same contributions grouped by the kind of work their case shows (contributionsByArea), opened by the reader.
- * Native <details>: it works without JavaScript and leaves the thread above as it was.
+ * The same contributions grouped by the kind of work each one shows (contributionsByArea), opened by the reader.
+ * Native <details>: it works without JavaScript and leaves the thread above as it was. Inside, one heading names
+ * the view, so heading navigation does not read the areas as more stages; the areas sit a level below it.
  */
 function ByArea() {
   const areas = contributionsByArea()
   return <details className="pc-disclosure pc-career-areas" id="career-by-area">
     <summary>The same work, by practice area</summary>
-    <p>The contributions above that have a case study, grouped by the practice areas that case shows. The same kind of work in different settings is a recurrence, not evidence that one led to the other.</p>
-    {areas.map(area => <section key={area.id} aria-labelledby={`career-area-${area.id}`}>
-      <h3 id={`career-area-${area.id}`}>{area.label}</h3>
+    <h3 className="pc-sr-only">The same work, by practice area</h3>
+    <p>Contributions from the thread that have a case study from their own period, grouped by the practice area each one shows. The same kind of work in different contexts is a recurrence, not evidence that one led to the other.</p>
+    {areas.map(area => <div key={area.id}>
+      <h4>{area.label}</h4>
       <p>{area.text}</p>
-      <p className="pc-career-area-settings">{area.settings.length === 1 ? 'One setting' : `${area.settings.length} settings`}: {area.settings.join(' · ')}</p>
-      <ul className="pc-career-parts">{area.items.map(item => <li key={item.id}><span className="pc-career-area-years">{item.years}</span> {item.text} <ProofLink proof={item.proof}/></li>)}</ul>
-    </section>)}
+      <p className="pc-career-area-contexts">{area.contexts.length === 1 ? 'One context' : `${area.contexts.length} contexts`}: {area.contexts.join(' · ')}</p>
+      <ul className="pc-career-parts">{area.items.map(item => <li key={item.id} data-record={item.id}><span className="pc-career-area-years">{item.years}</span> {item.text} <ProofLink proof={item.proof}/></li>)}</ul>
+    </div>)}
   </details>
 }
 
@@ -103,7 +105,7 @@ export function CareerThread() {
       {careerEras.map(era => <li key={era.id}><p className="pc-kicker">{era.years}</p><h3>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h3><EraBody era={era}/></li>)}
       <li><p className="pc-kicker">Next</p><h3>{careerNext.title} <span className="pc-career-sub">{careerNext.subtitle}</span></h3><NextBody/></li>
     </ol>}
-    <p className="pc-career-alongside"><span className="pc-career-label">Alongside:</span> {alongside.text}. <a href={publicPath(alongside.proof.href)}>{alongside.proof.label}</a></p>
+    <p className="pc-career-alongside" data-record={alongside.id}><span className="pc-career-label">Alongside:</span> {alongside.text}. <ProofLink proof={alongside.proof}/></p>
     <ByArea/>
   </section>
 }
