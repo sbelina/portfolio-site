@@ -364,15 +364,18 @@
   .pc-area-delivers { display: block; color: var(--muted); }
   /* On the homepage the five areas sit in a grid: the capability, then what it delivers. */
   .pc-area-list.pc-area-grid { max-width: none; border-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 var(--space-6); }
-  .pc-area-list.pc-area-grid li { grid-template-columns: minmax(0, 1fr); align-content: start; border-top: 1px solid var(--line); border-bottom: 0; }
+  .pc-area-list.pc-area-grid li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); align-content: start; border-top: 1px solid var(--line); border-bottom: 0; }
   .pc-area-delivers em { font-style: normal; font-weight: 650; color: var(--ink); }
+  .pc-area-line { display: block; }
+  .pc-area-grid .pc-area-outputs { margin: 0; padding-left: 1.1em; color: var(--muted); }
+  .pc-area-grid .pc-area-outputs li { display: list-item; padding: 0; border: 0; }
+  .pc-area-grid .pc-area-outputs li + li { margin-top: var(--space-1); }
   /* The two paths sit inside Selected investigations, after the four cases. */
   .pc-paths { margin-block: var(--space-7) var(--space-5); }
   .pc-paths h3 { margin: 0; font-size: var(--step-1); }
-  .pc-pathways { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-3); max-width: 60ch; }
+  .pc-pathways { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-1); max-width: 60ch; }
   .pc-pathways li { display: grid; gap: var(--space-1); }
   .pc-pathways a { display: inline-flex; min-height: 44px; align-items: center; }
-  .pc-pathways span { color: var(--muted); }
 
   .pc-history-scroll { overflow-x: auto; max-width: 75ch; }
   .pc-history-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

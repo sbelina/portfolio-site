@@ -205,9 +205,39 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "pc-hero-identity",
+      "destination": "/#pc-hero-identity",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-hero-purpose",
+      "destination": "/#pc-hero-purpose",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "index-title",
       "destination": "/#index-title",
       "source": "legacy baseline",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-hero-proof",
+      "destination": "/#pc-hero-proof",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-hero-lead",
+      "destination": "/#pc-hero-lead",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-hero-work",
+      "destination": "/#pc-hero-work",
+      "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
