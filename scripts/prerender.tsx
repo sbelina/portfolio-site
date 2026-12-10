@@ -28,7 +28,7 @@ import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef
 import { caseSearch } from '../src/content/search-metadata'
 import { caseLabel } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
-import { entranceCamera, frameThreshold, stillSvg } from '../src/construction/threshold'
+import { TOLERANCE, entranceCamera, frameThreshold, stillSvg } from '../src/construction/threshold'
 import { parseColour } from '../src/construction/materials'
 import { thresholdStillPath } from '../src/design/Threshold'
 import { entranceBootScript } from '../src/design/threshold-entrance'
@@ -168,7 +168,7 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
 {
   const colour = (value: string) => { const rgb = parseColour(value); if (!rgb) throw new Error(`threshold: unreadable colour ${value}`); return rgb }
   const ramp = (id: string) => rampAnchors(id).map(colour)
-  const svg = stillSvg(frameThreshold(entranceCamera(1), .4), { mineral: ramp('mineral'), thermal: ramp('thermal'), spectral: ramp('spectral'), ground: colour(palette.dark.paper), dust: colour(palette.material['ramp-silver-3']), bright: colour(palette.material['ramp-silver-5']), point: colour(palette.dark['signal-art']) })
+  const svg = stillSvg(frameThreshold(entranceCamera(1), TOLERANCE), { mineral: ramp('mineral'), thermal: ramp('thermal'), spectral: ramp('spectral'), ground: colour(palette.dark.paper), dust: colour(palette.material['ramp-silver-3']), bright: colour(palette.material['ramp-silver-5']), point: colour(palette.dark['signal-art']) })
   const target = path.join(output, thresholdStillPath.slice(1)); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, svg)
 }
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')

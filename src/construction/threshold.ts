@@ -94,7 +94,7 @@ export function withdrawalCamera(k: number): Camera {
   return orbitCamera(mix(a.theta, b.theta), mix(a.distance, b.distance), mix(a.focal, b.focal), { u: mix(a.shift.u, b.shift.u), v: mix(a.shift.v, b.shift.v) })
 }
 
-export type Chunk = { id: string; index: number; d: string; points: [number, number][]; depth: number; width: number
+export type Chunk = { id: string; index: number; points: [number, number][]; depth: number; width: number
   /** 0–1: how much light the chunk receives (glow from the channel light, shaded by depth). Drives opacity. */
   exposure: number
   /** 0–1: how much of the light's warmth it takes on (cool pigment at 0, ember and amber at 1). */
@@ -110,6 +110,10 @@ export type ThresholdFrame = { revision: string; chunks: Chunk[]; dots: Dot[]; o
 const toView = (u: number, v: number) => ({ x: VIEW.width / 2 + u * VIEW.height / 2, y: VIEW.height / 2 - v * VIEW.height / 2 })
 
 const CHUNK = 16
+/** Path simplification, in viewBox units (under half a CSS pixel at the hero's size). The still and every live frame
+ *  use the same value, so the entrance's last frame and the still are the same marks, and a frame strokes about half
+ *  the points it would unsimplified. */
+export const TOLERANCE = .4
 const step = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k) }
 const r1 = (n: number) => Math.round(n * 10) / 10, r2 = (n: number) => Math.round(n * 100) / 100
 
@@ -128,32 +132,39 @@ export function develop(depth: number, toLight: number, reference = 213) {
 /**
  * One frame of the scene for a camera: projected, near-clipped, split into short chunks, and ordered far to near
  * (painter's order). Each chunk carries its depth, exposure, warmth and stroke width, so the still and the Canvas
- * draw exactly the same marks. `tolerance` simplifies paths for the still (in viewBox units); 0 keeps every point.
+ * draw exactly the same marks. `tolerance` simplifies each chunk, in viewBox units (both renderers pass TOLERANCE);
+ * 0 keeps every point.
  */
 export function frameThreshold(camera: Camera, tolerance = 0): ThresholdFrame {
   const b = basis(camera), lightCam = toCamera(LIGHT, camera, b)
   const reference = Math.hypot(camera.target.x - camera.position.x, camera.target.y - camera.position.y, camera.target.z - camera.position.z)
-  const chunks: Chunk[] = []
+  const chunks: Chunk[] = [], shift = camera.shift ?? { u: 0, v: 0 }
+  // Called once per frame of the entrance, so it works in place: each run is mapped to the viewBox once, and chunks
+  // are index ranges over it (no copies, no path strings; the still writes its own, see stillSvg).
   for (const trajectory of thresholdSubject.helix.trajectories) {
     const runs = projectPolyline(trajectory.points, camera)
     let c = 0
     for (const run of runs) {
+      const screen = run.map(p => toView(p.u, p.v))
       for (let start = 0; start < run.length - 1; start += CHUNK) {
-        const part = run.slice(start, Math.min(run.length, start + CHUNK + 1))
-        const screen = part.map(p => toView(p.u, p.v))
-        if (screen.every(p => p.x < -60 || p.x > VIEW.width + 60 || p.y < -60 || p.y > VIEW.height + 60)) continue
-        const depth = part.reduce((sum, p) => sum + p.depth, 0) / part.length
+        const end = Math.min(run.length, start + CHUNK + 1)
+        let outside = true
+        for (let i = start; outside && i < end; i++) { const p = screen[i]; outside = p.x < -60 || p.x > VIEW.width + 60 || p.y < -60 || p.y > VIEW.height + 60 }
+        if (outside) continue
+        let sum = 0
+        for (let i = start; i < end; i++) sum += run[i].depth
+        const depth = sum / (end - start)
         // Distance to the light, measured in camera space (a rigid transform, so it equals the world distance).
-        const mid = part[Math.floor(part.length / 2)], shift = camera.shift ?? { u: 0, v: 0 }
+        const mid = run[start + Math.floor((end - start) / 2)]
         const toLight = Math.hypot((mid.u - shift.u) * mid.depth / camera.focal - lightCam.x, (mid.v - shift.v) * mid.depth / camera.focal - lightCam.y, mid.depth - lightCam.z)
-        const kept = tolerance > 0 ? simplify(screen, tolerance) : screen
+        const kept = tolerance > 0 ? simplify(screen.slice(start, end), tolerance) : screen.slice(start, end)
         const points = kept.map(p => [r1(p.x), r1(p.y)] as [number, number])
         const material = develop(depth, toLight, reference)
-        const chunk: Chunk = { id: `${trajectory.id}-${c++}`, index: trajectory.index, d: 'M' + points.map(([x, y]) => `${x} ${y}`).join('L'), points, depth, width: r1(Math.min(3, Math.max(.9, 1.4 * reference / depth))), ...material }
+        const chunk: Chunk = { id: `${trajectory.id}-${c++}`, index: trajectory.index, points, depth, width: r1(Math.min(3, Math.max(.9, 1.4 * reference / depth))), ...material }
         chunks.push(chunk)
         if (material.warmth > .55) {
           const offset = points.map(([x, y]) => [r1(x + 1.6), r1(y - 1.1)] as [number, number])
-          chunks.push({ ...chunk, id: `${chunk.id}-r`, points: offset, d: 'M' + offset.map(([x, y]) => `${x} ${y}`).join('L'), exposure: r2(material.exposure * .35), warmth: 0, width: r1(chunk.width * .8), depth: depth + .01, registration: true })
+          chunks.push({ ...chunk, id: `${chunk.id}-r`, points: offset, exposure: r2(material.exposure * .35), warmth: 0, width: r1(chunk.width * .8), depth: depth + .01, registration: true })
         }
       }
     }
@@ -209,7 +220,8 @@ export const pointMark = (point: Focal) => ({ x: point.x, y: point.y, disc: 6.5,
 const pointSvg = (mark: ReturnType<typeof pointMark>, colour: string, ground: string) =>
   `<g data-focal="sami-point"><circle cx="${mark.x}" cy="${mark.y}" r="${mark.gap}" fill="${ground}"/><circle cx="${mark.x}" cy="${mark.y}" r="${mark.ring}" fill="none" stroke="${colour}" stroke-width="1.5"/><circle cx="${mark.x}" cy="${mark.y}" r="${mark.disc}" fill="${colour}"/></g>`
 
-const hex = (rgb: RGB) => '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('')
+/** A colour as #rrggbb, which both the still (SVG) and the live renderer (Canvas) use. */
+export const hex = (rgb: RGB) => '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('')
 
 /**
  * The still: the same frame, written as a standalone SVG (an image asset, so it cannot read CSS variables). The
@@ -226,7 +238,7 @@ export function stillSvg(frame: ThresholdFrame, anchors: ThresholdAnchors): stri
   for (const chunk of frame.chunks) {
     // Painter's order: the point is drawn among the chunks at its own depth, so nearer coils pass in front of it.
     if (mark && !placed && chunk.depth < point!.depth) { parts.push('</g>', pointSvg(mark, hex(anchors.point), ground), '<g fill="none" stroke-linecap="round">'); placed = true }
-    parts.push(`<path d="${chunk.d}" stroke="${hex(chunkColour(chunk, anchors))}" stroke-width="${chunk.width}" stroke-opacity="${chunk.exposure}"/>`)
+    parts.push(`<path d="M${chunk.points.map(([x, y]) => `${x} ${y}`).join('L')}" stroke="${hex(chunkColour(chunk, anchors))}" stroke-width="${chunk.width}" stroke-opacity="${chunk.exposure}"/>`)
   }
   parts.push('</g>')
   if (mark && !placed) parts.push(pointSvg(mark, hex(anchors.point), ground))

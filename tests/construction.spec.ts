@@ -231,6 +231,29 @@ test.describe('the homepage Threshold entrance', () => {
   const alt = 'Forty-two helical lines seen from above at an angle, receding toward a lit opening, with one orange point among them.'
   /** A hero block's mask, as computed: none when the block is fully shown. */
   const mask = (page: import('@playwright/test').Page, id: string) => page.locator(`#${id}`).evaluate(element => getComputedStyle(element).clipPath)
+  /**
+   * Paces the page's animation frames on a fixed clock: each new frame advances `stepMs` of page time, however long it
+   * really took; with `holdAt`, the clock stops once the entrance has reached that progress (frames keep coming, time
+   * stands still, nothing new is drawn). The controller and renderer run unchanged; only the timestamps they read are
+   * fixed, so how many frames the entrance takes, and where it is when an input lands, do not depend on the machine.
+   */
+  const paceFrames = (page: import('@playwright/test').Page, stepMs: number, holdAt = 2) => page.addInitScript(([step, hold]) => {
+    const original = window.requestAnimationFrame.bind(window)
+    let real = -1, paced = 0
+    const held = () => Number(document.querySelector<HTMLElement>('.pc-threshold')?.dataset.progress ?? 0) >= hold
+    window.requestAnimationFrame = callback => original(time => { if (time !== real) { real = time; if (!held()) paced += step } callback(paced) })
+  }, [stepMs, holdAt] as const)
+  /**
+   * Where an engine cannot draw the entrance within the frame budget, the entrance gives way, as designed (headless
+   * WebKit paints the canvas in software on its main thread, measured at 60 to 230 ms a frame). Checks of the full run
+   * then do not apply there. Chromium, which rasterizes the canvas off its main thread, must always run it.
+   */
+  const skipIfGaveWay = async (figure: import('@playwright/test').Locator, browserName: string) => {
+    if (await figure.getAttribute('data-entrance') !== 'failed') return
+    expect(await figure.getAttribute('data-cause'), 'the only failure here is the frame budget').toBe('frame-budget')
+    expect(browserName, 'Chromium draws the entrance within the frame budget').not.toBe('chromium')
+    test.skip(true, `${browserName} could not draw the entrance within the frame budget on this machine, so it gave way (as designed)`)
+  }
 
   test('ships as a still rest frame: an image with alt text, an honest caption, no renderer in the page, and the boot script in the head', async () => {
     const home = await readFile('dist/index.html', 'utf8')
@@ -252,7 +275,7 @@ test.describe('the homepage Threshold entrance', () => {
     expect((await stat(`dist${thresholdStillPath}`)).size).toBeLessThan(400_000)
   })
 
-  test('the motion gate fails closed: only wide screens without reduced motion run the entrance, once', async ({ browser }) => {
+  test('the motion gate fails closed: only wide screens without reduced motion run the entrance, once', async ({ browser, browserName }) => {
     expect(thresholdMotionQuery).toBe('(width > 961px) and (prefers-reduced-motion: no-preference)')
     for (const [width, motion, eligible] of [[960, 'no-preference', false], [961, 'no-preference', false], [962, 'no-preference', true], [1440, 'no-preference', true], [1440, 'reduce', false]] as const) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: motion })
@@ -263,8 +286,13 @@ test.describe('the homepage Threshold entrance', () => {
         await page.goto(`${origin}/`)
         const figure = page.locator('.pc-threshold')
         if (eligible) {
-          await expect(figure, `${width} ${motion}`).toHaveAttribute('data-entrance', /running|settled/)
-          await expect(figure).toHaveAttribute('data-entrance', 'settled', { timeout: 12_000 })
+          await expect(figure, `${width} ${motion}`).toHaveAttribute('data-entrance', /running|settled|failed/)
+          // It runs to rest, or gives way on an engine too slow to draw it (never in Chromium; see skipIfGaveWay).
+          await expect(figure).toHaveAttribute('data-entrance', /^(settled|failed)$/, { timeout: 12_000 })
+          if (await figure.getAttribute('data-entrance') === 'failed') {
+            expect(await figure.getAttribute('data-cause')).toBe('frame-budget')
+            expect(browserName).not.toBe('chromium')
+          }
           expect(loaded.length, 'the renderer loads on demand').toBeGreaterThan(0)
         } else {
           await expect(figure, `${width} ${motion}`).toHaveAttribute('data-entrance', 'none')
@@ -306,10 +334,13 @@ test.describe('the homepage Threshold entrance', () => {
     } finally { await context.close() }
   })
 
-  test('A10 · the entrance is cumulative and stops: blocks enter in reading order, stay, and no frame is requested after rest', async ({ browser }) => {
+  test('A10 · the entrance is cumulative and stops: blocks enter in reading order, stay, and no frame is requested after rest', async ({ browser, browserName }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
     try {
       const page = await context.newPage()
+      // 300 ms of entrance per frame: 16 frames to rest on any machine (a slow headless engine may manage only a few
+      // frames a second in real time).
+      await paceFrames(page, 300)
       await page.addInitScript(() => {
         const original = window.requestAnimationFrame.bind(window)
         const w = window as unknown as { frames_: number; reveals_: Record<string, number>[] }
@@ -321,9 +352,10 @@ test.describe('the homepage Threshold entrance', () => {
       })
       await page.goto(`${origin}/`)
       const figure = page.locator('.pc-threshold')
-      await expect(figure).toHaveAttribute('data-entrance', 'settled', { timeout: 12_000 })
+      await expect(figure).toHaveAttribute('data-entrance', /^(settled|failed)$/, { timeout: 20_000 })
+      await skipIfGaveWay(figure, browserName)
       const samples = await page.evaluate(() => (window as unknown as { reveals_: Record<string, number>[] }).reveals_.filter(sample => Object.values(sample).some(value => value < 1)))
-      expect(samples.length, 'frames sampled while the entrance ran').toBeGreaterThan(10)
+      expect(samples.length, 'frames sampled while the entrance ran').toBeGreaterThanOrEqual(12)
       const order = ['pc-hero-purpose', 'pc-hero-proof', 'pc-hero-lead', 'pc-hero-work']
       for (const [index, sample] of samples.entries()) {
         // Cumulative: a block never closes again; and an earlier block is always at least as open as a later one.
@@ -337,15 +369,23 @@ test.describe('the homepage Threshold entrance', () => {
     } finally { await context.close() }
   })
 
-  test('any input settles it at once, “Show all” does the same, and it never replays on Back', async ({ browser }) => {
+  test('any input settles it at once, “Show all” does the same, and it never replays on Back', async ({ browser, browserName }) => {
+    test.setTimeout(60_000) // four fresh pages and a navigation
     for (const how of ['wheel', 'key', 'preference', 'show all'] as const) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
       try {
         const page = await context.newPage()
+        // The input lands mid-reveal on any machine: the clock stops once the purpose line has begun to enter (after one
+        // drawn frame beyond the first, so even an engine that paints slowly stays within the frame budget), while the
+        // later blocks are still masked, and the entrance keeps running until the input.
+        await paceFrames(page, 800, .15)
         await page.goto(`${origin}/`)
         const figure = page.locator('.pc-threshold')
-        await expect(figure).toHaveAttribute('data-entrance', 'running')
+        await expect.poll(async () => await figure.getAttribute('data-entrance') === 'failed' || (await figure.getAttribute('data-mode') === 'live' && Number(await figure.getAttribute('data-progress')) >= .15), { timeout: 15_000 }).toBe(true)
+        await skipIfGaveWay(figure, browserName)
         await expect(figure).toHaveAttribute('data-mode', 'live')
+        expect(await mask(page, 'pc-hero-lead'), `${how}: the lead is still masked`).not.toBe('none')
+        await expect(figure).toHaveAttribute('data-entrance', 'running')
         if (how === 'wheel') await page.mouse.wheel(0, 40)
         else if (how === 'key') await page.keyboard.press('Shift')
         else if (how === 'preference') await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -363,6 +403,48 @@ test.describe('the homepage Threshold entrance', () => {
           expect(await page.evaluate(() => document.documentElement.hasAttribute('data-entrance'))).toBe(false)
           await expect(figure.locator('.pc-threshold-still')).toBeVisible()
         }
+      } finally { await context.close() }
+    }
+  })
+
+  test('on a device too slow to draw it, the entrance gives way at once and the page rests complete', async ({ browser }) => {
+    for (const how of ['slow frames', 'one stall'] as const) {
+      // At density 2, so the first step (fewer pixels) is taken before the entrance gives way.
+      const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: 'no-preference' })
+      try {
+        const page = await context.newPage()
+        const errors: string[] = []
+        page.on('pageerror', error => errors.push(String(error)))
+        await page.addInitScript(() => {
+          const widths: number[] = (window as unknown as { widths_: number[] }).widths_ = []
+          new MutationObserver(records => { for (const record of records) if (record.target instanceof HTMLCanvasElement) widths.push(record.target.width) }).observe(document, { subtree: true, attributes: true, attributeFilter: ['width'] })
+        })
+        // A slow device, simulated: every frame's drawing is held on the main thread (the renderer saves its context
+        // once per frame, before the scene).
+        await page.addInitScript(hold => {
+          const save = CanvasRenderingContext2D.prototype.save
+          CanvasRenderingContext2D.prototype.save = function () {
+            const until = performance.now() + hold
+            while (performance.now() < until) { /* busy */ }
+            return save.call(this)
+          }
+        }, how === 'slow frames' ? 90 : 400)
+        await page.goto(`${origin}/`)
+        const figure = page.locator('.pc-threshold')
+        await expect(figure, how).toHaveAttribute('data-entrance', 'failed', { timeout: 15_000 })
+        expect(await figure.getAttribute('data-cause'), how).toBe('frame-budget')
+        await expect(figure).toHaveAttribute('data-mode', 'still')
+        await expect(figure.locator('canvas')).toHaveCount(0)
+        await expect(figure.locator('.pc-threshold-still')).toBeVisible()
+        expect(Number(await figure.getAttribute('data-progress')), `${how}: it gave way before the end`).toBeLessThan(1)
+        const widths = await page.evaluate(() => (window as unknown as { widths_: number[] }).widths_)
+        // Slow frames: first density 1.5, then 1, then the still. One stall: the still at once, no second step.
+        if (how === 'slow frames') expect(widths.at(-1)! / widths[0], 'density lowered from 1.5 to 1 first').toBeCloseTo(1 / 1.5, 2)
+        else expect(new Set(widths).size, 'no lowering on a stall').toBe(1)
+        for (const id of ['pc-hero-purpose', 'pc-hero-proof', 'pc-hero-lead']) expect(await mask(page, id), `${how} ${id}`).toBe('none')
+        await expect(page.locator('.pc-hero').getByRole('link', { name: 'See the case studies' })).toBeVisible()
+        expect(await page.evaluate(() => document.documentElement.hasAttribute('data-entrance'))).toBe(false)
+        expect(errors).toEqual([])
       } finally { await context.close() }
     }
   })
@@ -524,7 +606,8 @@ test('A11 · the new surfaces pass axe at desktop and 320px: hero, specimens, le
     try {
       const page = await context.newPage()
       await page.goto(`${origin}/`)
-      await expect(page.locator('.pc-threshold')).toHaveAttribute('data-entrance', /^(settled|none)$/, { timeout: 12_000 })
+      // At rest: settled, never started, or given way on an engine too slow to draw it (the frame budget).
+      await expect(page.locator('.pc-threshold')).toHaveAttribute('data-entrance', /^(settled|none|failed)$/, { timeout: 12_000 })
       expect((await new AxeBuilder({ page }).include('.pc-hero').analyze()).violations, `${width} hero`).toEqual([])
       await page.goto(`${origin}/system/#construction`)
       expect((await new AxeBuilder({ page }).include('#construction').analyze()).violations, `${width} specimens`).toEqual([])

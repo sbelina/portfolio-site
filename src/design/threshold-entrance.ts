@@ -19,6 +19,18 @@ export const ENTRANCE_MS = 4800
 export const entranceKey = 'pc-threshold-entrance'
 /** If the page's script has not taken over by then, the masks lift and the page rests complete (never a gate). */
 export const ENTRANCE_FAILSAFE_MS = 2500
+/**
+ * The entrance must never cost the page its responsiveness (directive V08, V16): input waits at most one frame, so a
+ * frame must stay short. A frame's cost is the longer of its own drawing and the wait since the previous frame (which
+ * includes the browser painting it; some engines paint a canvas on the main thread). The first frame has no wait to
+ * measure, and the `warmUp` frames after it are not judged (they include compiling and the canvas's first paint).
+ * When the median of the last `window` frames exceeds `frameMs` (fewer than 15 frames a second, sustained: the motion
+ * reads as broken, and input can wait that long), the renderer first draws fewer pixels (density 1 instead of up to
+ * 1.5, directive §8: "DPR cap initial 1.5, adapt measured"); if that is still too slow, or any one drawing takes longer
+ * than `stallMs`, the entrance gives way at once: the still returns, every block shows, and the figure says why (state
+ * "failed", cause "frame-budget").
+ */
+export const ENTRANCE_FRAME_BUDGET = { frameMs: 66, window: 5, warmUp: 2, stallMs: 250 } as const
 
 export const heroEntrance: Choreography = {
   id: 'home-threshold-entrance',

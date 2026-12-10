@@ -42,11 +42,12 @@ test('the hero sits on the observatory surface beside the Threshold figure, whic
       const hero = page.locator('.pc-hero')
       await expect(hero).toHaveAttribute('data-surface', 'observatory')
       await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
-      // Above 961px, with motion allowed, the entrance runs once and settles on the still (directive v2.1 §6;
-      // tests/construction.spec.ts covers it); below, the still is the figure from the start.
+      // Above 961px, with motion allowed, the entrance runs once and settles on the still, or gives way to it on an
+      // engine too slow to draw it (directive v2.1 §6; tests/construction.spec.ts covers both); below, the still is
+      // the figure from the start.
       const figure = hero.locator('.pc-threshold')
-      await expect(figure).toHaveAttribute('data-entrance', width > 961 ? /running|settled/ : 'none')
-      await expect(figure).toHaveAttribute('data-entrance', /^(settled|none)$/, { timeout: 12_000 })
+      await expect(figure).toHaveAttribute('data-entrance', width > 961 ? /running|settled|failed/ : 'none')
+      await expect(figure).toHaveAttribute('data-entrance', /^(settled|none|failed)$/, { timeout: 12_000 })
       await expect(figure).toHaveAttribute('data-mode', 'still')
       await expect(figure.locator('.pc-threshold-still')).toBeVisible()
       // The words come first and stay reachable.
