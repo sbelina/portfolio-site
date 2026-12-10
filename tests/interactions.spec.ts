@@ -99,7 +99,8 @@ test('reduced motion: no running animations, no progress bar, a paused travellin
     expect(await page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0)
     await expect(page.getByRole('button', { name: 'Play all three' })).toHaveCount(0)
     await page.goto(`${origin}/practice/`)
-    expect(await page.locator('.pc-strand > svg').evaluate(svg => (svg as SVGSVGElement).animationsPaused())).toBe(true)
+    // The pause is applied when the page hydrates, which can land just after the load event (WebKit), so wait for it.
+    await expect.poll(() => page.locator('.pc-strand > svg').evaluate(svg => (svg as SVGSVGElement).animationsPaused())).toBe(true)
     expect(await page.locator('.pc-strand-thread').evaluate(path => getComputedStyle(path).strokeDashoffset)).toMatch(/^0(px)?$/)
   } finally { await context.close() }
 })
