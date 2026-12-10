@@ -92,8 +92,11 @@ export const careerEras: readonly Era[] = [
     parts: [
       { id: 'claims-verification', text: 'Diagnosed operational failures without an assignment, built the evidence and made the case for verifying before payment, which leadership chose', proof: { label: 'Insurance operations · process & service design', href: '/investigations/claims-operations/' }, areas: ['process-evaluation'] },
       { id: 'operational-automation', text: 'Automated repetitive entry with tools we already had; four peers adopted the purchasing workflow, and they, a supervisor and a manager adopted the text shortcuts', proof: { label: 'Insurance operations · operational automation', href: '/investigations/operational-friction/' }, areas: ['technology-assessment'] },
+      // Public while still pending (owner, 10 December 2026). Its projected figures, the issuing agency of the form it
+      // would use (which would locate the office) and the return-envelope alternative (whose record names a carrier) stay out.
+      { id: 'paper-form-alternatives', text: 'Investigated alternatives to carbon-copy forms, comparing document requirements, form fields and supplier options, and shared a business case with leadership; it remains a proposal, under feasibility review' },
       { id: 'administrators-binder', text: 'Designed the training binder every new administrator receives', proof: { label: 'Insurance operations · knowledge architecture', href: '/investigations/knowledge-binder/' }, areas: ['knowledge-systems'] },
-      { id: 'trust-survey', text: 'Helped design survey measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' }, areas: ['measurement'] },
+      { id: 'trust-survey', text: 'Proposed a survey and co-designed its measures, keeping agreement and trust influence apart', proof: { label: 'Customer research · survey & measurement design', href: '/investigations/brand-research/' }, areas: ['measurement'] },
       { id: 'usability-recovery', text: 'Recovered usability findings when the session audio was unreliable', proof: { label: 'Product research · usability research', href: '/investigations/telematics/' }, areas: ['measurement'] },
       { id: 'ai-proposal-synthesis', text: 'Led the synthesis of 38 AI proposals into 8 shared challenge areas, and coached in the sprint', proof: { label: 'Enterprise innovation · opportunity synthesis', href: '/investigations/enterprise-ai/' }, areas: ['organizational-capacity'] },
       { id: 'ai-development-experiment', text: 'Originated an AI-assisted development experiment, and evaluated what automated checks miss', proof: { label: 'AI-assisted development · accessibility evaluation', href: '/investigations/accessibility-ai/' }, areas: ['technology-assessment'] },
@@ -139,7 +142,7 @@ export const careerHistory: readonly HistoryRow[] = [
   { years: 'Jul 2019–Jul 2022', role: 'Product Zone Specialist', setting: 'A global consumer-technology company', note: 'One continuous employment: retail was the home role, with the assignments listed with it. Dates after the last assignment are not recorded here.', assignments: [
     { years: 'Nov 2019–Jan 2020', text: 'Selected for Creative, a career experience in retail teaching' },
     { years: 'Aug 2020–Jun 2021', text: 'Service Chat Specialist, remote customer support; selected for advanced order support in October 2020' },
-    { years: '2021', text: 'Publishing Specialist, sales enablement: a six-month contract loan-in', proof: { label: 'Knowledge publishing', href: '/investigations/knowledge-publishing/' } },
+    { years: 'Jun–Dec 2021', text: 'Publishing Specialist, sales enablement: a six-month contract loan-in', proof: { label: 'Knowledge publishing', href: '/investigations/knowledge-publishing/' } },
   ] },
   { years: '2020', role: 'Co-founder; Creative Director & Technical Lead (May–December)', setting: 'Vote Huntsville, a volunteer civic-information nonprofit', note: 'Active leadership in 2020; later consultation on request is separate.', assignments: [
     { text: 'Civic information service', proof: { label: 'Vote Huntsville', href: '/investigations/civic-service/' } },
@@ -159,18 +162,24 @@ export const education = { degree: 'BA, Interdisciplinary Design', school: 'Iowa
 
 /**
  * Recognition.
- * From the owner's résumé of 23 November 2026; the employer stays unnamed.
+ * From the owner's résumé of 23 November 2026; the employer stays unnamed. The company's size is not published (G3 revision,
+ * 10 December 2026, approved by the owner's merge): beside the employer's description it would nearly identify it.
  */
 export const recognition = [
-  { year: '2026', text: 'Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.' },
+  { year: '2026', text: 'Selected for a cohort of 12 in an enterprise strategic foresight program.' },
 ] as const
 
-/** Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional. */
+/**
+ * Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional.
+ * The 2024 session: its deck (17 June 2024, private) establishes the title, date, two presenters and content; that Sami
+ * originated it, secured support and presented the idea to senior colleagues is the owner's account (10 December 2026).
+ * The co-presenter is not named without their consent, and the audience counts, which conflict, stay out.
+ */
 export const speaking: readonly { title: string; where: string; text?: string }[] = [
   { title: 'Navigating the Digital Realm', where: 'Company-wide conference talk', text: 'Inclusive design, accessibility and innovation.' },
   { title: 'Designing for What Isn’t Said', where: 'Inclusive design talk' },
   { title: 'Inclusive UI language', where: 'World Usability Day', text: 'Co-built and co-facilitated the day’s section on inclusive interface language.' },
-  { title: 'Identifying AI-generated images', where: 'AI Summer Camp presentation', text: 'How to recognize generated images, and what that means for working with AI.' },
+  { title: 'Is It Real or AI? How to Spot AI', where: 'AI Summer Camp presentation (2024)', text: 'Originated the session, secured support for it and presented the idea to senior colleagues, then co-presented it with a colleague: the image and video generators of the time, five checks for spotting a generated image (count the fingers, read the letters, count how many things, ask how, ask why), practice on real and generated pairs, what generated images mean for authenticity and trust, and what responsible use asks of an organization.' },
   { title: 'Guest speaker and mentor', where: 'Carnegie Mellon University, Human-Computer Interaction Institute (2023)', text: 'Mentored student teams prototyping personalization in grocery and retail, balancing privacy and equity.' },
 ]
 

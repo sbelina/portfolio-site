@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, methodFamilies, practiceAreas, researchAgenda } from '../src/content/capabilities'
+import { careerEras, speaking } from '../src/content/career'
 
 /** recognition, capability discovery, engagement and honest contact. */
 const origin = 'http://127.0.0.1:4175'
@@ -78,9 +79,26 @@ test('About gives titles as held, education, and a résumé request, without nam
   expect(about).toContain('Iowa State University')
   // The résumé is by request through Contact (owner, 8 December: D5).
   expect(about).toContain('<a href="/contact/?reason=employment">Request my résumé</a>')
-  // A cohort of 12 at a company of 66,000+, never a selection ratio (evidence directive, 9 December).
-  expect(about).toContain('a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees')
+  // A cohort of 12, never a selection ratio (evidence directive, 9 December). The company's size is not published
+  // (G3 revision, 10 December): beside the employer's description it would nearly identify it.
+  expect(about).toContain('a cohort of 12 in an enterprise strategic foresight program')
+  expect(about).not.toContain('66,000')
   expect(about).not.toContain('one of 12')
+  // The publishing assignment's own dates (owner, 10 December; the private career record).
+  expect(about).toContain('Jun–Dec 2021')
+  // The paper-form business case is public while pending, as a proposal (owner, 10 December), with no projected figures,
+  // no issuing agency and no return-envelope alternative.
+  expect(about).toContain('shared a business case with leadership; it remains a proposal, under feasibility review')
+  const paperForm = careerEras.flatMap(era => era.parts).find(part => part.id === 'paper-form-alternatives')!
+  expect(paperForm.text).not.toMatch(/\d|%|envelope|DMV|motor vehicle|sav/i)
+  expect(paperForm.proof).toBeUndefined()
+  // The 2024 session names Sami's part from the owner's account (10 December): originated it, secured support and
+  // presented the idea to senior colleagues, then co-presented. No co-presenter's name, no introduction quote and no
+  // audience count, which conflict in the record.
+  expect(about).toContain('Originated the session, secured support for it and presented the idea to senior colleagues')
+  const session = speaking.find(talk => talk.title.startsWith('Is It Real or AI?'))!
+  expect(session.where).toContain('(2024)')
+  expect(session.text).not.toMatch(/\d|attend|registr|friend|innovation team|\bRay\b|Mack/i)
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })
 

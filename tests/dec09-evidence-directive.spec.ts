@@ -62,7 +62,7 @@ test('career history is dated, newest first, with assignments under one employme
   const consumer = careerHistory.filter(row => row.setting.includes('consumer-technology'))
   expect(consumer).toHaveLength(1)
   expect(consumer[0].years).toBe('Jul 2019–Jul 2022')
-  expect(consumer[0].assignments?.map(part => part.years)).toEqual(['Nov 2019–Jan 2020', 'Aug 2020–Jun 2021', '2021'])
+  expect(consumer[0].assignments?.map(part => part.years)).toEqual(['Nov 2019–Jan 2020', 'Aug 2020–Jun 2021', 'Jun–Dec 2021'])
   // The 2017 role is described by function; its official title is not asserted.
   const firm = careerHistory.find(row => row.setting === 'A web design firm')!
   expect(firm.years).toBe('Jul 2017–Jan 2018')
@@ -86,10 +86,12 @@ test('attribution and scope corrections hold on every surface that repeats them'
   const ai = readiness.items.find(item => item.slug === 'enterprise-ai')!.shown
   expect(ai).not.toMatch(/for seven teams|led seven|largest/)
   expect(ai).toContain('The innovation team owned the program.')
-  // Trust: helped design the survey; the leads and the partner are credited.
+  // Trust: Sami proposed the survey and co-designed it (owner, 10 December, superseding “helped design”); the leads and
+  // the partner are credited, and the survey is never Sami's alone.
   const trust = text(await html('/investigations/brand-research/'))
   expect(trust).not.toContain('I designed the survey’s measures')
-  expect(trust).toContain('Helping design the survey')
+  expect(trust).not.toMatch(/[Hh]elp(ed|ing) design/)
+  expect(trust).toContain('In the survey I proposed and co-designed')
   expect(readiness.items.find(item => item.slug === 'brand-research')!.shown).toMatch(/two marketing and analytics leads.*research partner/)
   // Claims: management's decision is named.
   expect(readiness.items.find(item => item.slug === 'claims-operations')!.shown).toContain('management, which approved')

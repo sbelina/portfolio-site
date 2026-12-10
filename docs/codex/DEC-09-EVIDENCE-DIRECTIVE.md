@@ -40,10 +40,10 @@ The owner reviewed the preview and asked for four changes: “the intro got way 
 
 ## Evidence corrections
 
-- **Trust case:** Sami *helped design* the survey and designed its measurement split; the interview sequence and the co-built perception mapping stay Sami's contributions. The decision, method and response sections now agree.
+- **Trust case:** Sami *helped design* the survey and designed its measurement split; the interview sequence and the co-built perception mapping stay Sami's contributions. The decision, method and response sections now agree. *Superseded 10 December 2026 by the owner's answer in the G3 revision:* Sami proposed the survey and co-designed it.
 - **About, readiness:** the AI example follows the case (a lead and coach in the sprint, working with seven teams; the innovation team owned the program). The claims example names management's approval. The trust example credits the two leads and the research partner.
 - **Storm workflow:** distribution across countries is attributed to Sami's account; the time estimate is labelled a retrospective estimate with no calculation available, and no longer appears in the career line.
-- **Foresight program:** “a cohort of 12 … at a company of more than 66,000 employees”, never “one of 12 from 66,000”.
+- **Foresight program:** “a cohort of 12 … at a company of more than 66,000 employees”, never “one of 12 from 66,000”. *Superseded by the G3 revision of 10 December 2026, which the owner approves by merging ([DEC-10-G3-REVISION](DEC-10-G3-REVISION.md)):* the company's size is no longer published, because beside the employer's description it would nearly identify it. The line reads “a cohort of 12 in an enterprise strategic foresight program”.
 - **Degree:** completed 2016; the start year is held until it has a source, so the first era reads 2012–2019.
 
 ## Deviations from the directive
