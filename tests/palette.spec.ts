@@ -63,7 +63,7 @@ test('no var() fallback repeats a colour value, anywhere in the source', () => {
 })
 
 test('components and scripts take colours from the tokens, not hex literals', () => {
-  const code = [...tracked.filter(file => /\.tsx?$/.test(file) && !['src/App.tsx', 'src/data.ts'].includes(file)), 'scripts/prerender.tsx', 'scripts/render-case-previews.ts', 'scripts/render-icons.ts', 'scripts/render-social-preview.ts']
+  const code = [...tracked.filter(file => /\.tsx?$/.test(file) && !['src/App.tsx', 'src/data.ts'].includes(file)), 'scripts/prerender.tsx', 'scripts/render-case-previews.ts', 'scripts/render-icons.ts', 'scripts/render-social-preview.ts', 'scripts/render-cover-candidate.ts']
   const found = code.flatMap(file => [...read(file).matchAll(/["'`]#[0-9a-fA-F]{3,8}["'`]|fill(?:Style)?\s*[:=]\s*["'`]#[0-9a-fA-F]{3,8}/g)].map(match => `${file}: ${match[0]}`))
   expect(found).toEqual([])
 })
