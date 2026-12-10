@@ -1,6 +1,6 @@
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
-import { FoundationPage, foundationPages, type FoundationKind } from '../src/design/FoundationPage'
+import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
 import { publicStaticRoutes } from '../src/public-routes'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
@@ -26,7 +26,7 @@ import { inquirySpacePath } from '../src/inquiry-space/paths'
 import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration'
 import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
-import { caseLabel } from '../src/content/primary-evidence'
+import { caseLabel, practiceExampleOf } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { TOLERANCE, entranceCamera, frameThreshold, stillSvg } from '../src/construction/threshold'
 import { parseColour } from '../src/construction/materials'
@@ -39,6 +39,7 @@ import { palette } from './palette'
 import { conjunctionConjecture } from '../src/content/essays/conjunction-conjecture'
 import { siteFontPreloads } from './fonts'
 import { plainText } from '../src/content/emphasis'
+import { escapeJson } from './json-island'
 
 const fixture = process.argv.includes('--fixtures')
 // Local owner-review preview of an UNAPPROVED candidate. Noindex, marked non-production, never deployed.
@@ -61,7 +62,6 @@ const projection: PublicProjection = fixture ? (await import('../tests/fixtures/
 const fontPreloads = (await siteFontPreloads(output)).map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('')
 /** Every page's head: the browser toolbar takes the page's own ground (paper on current pages, the retired dark on legacy fixtures), and the main faces preload. */
 const withTheme = (html: string, current: boolean) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? palette.light.paper : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
-const escapeJson = (value: unknown) => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029')
 const [homeTemplate, readingTemplate, foundationTemplate] = await Promise.all([readFile(path.join(output, 'index.html'), 'utf8'), readFile(path.join(output, 'reading.html'), 'utf8'), readFile(path.join(output, 'foundation.html'), 'utf8')])
 const legacyIds = new Set([...renderToString(<App />).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
 baselineAnchors.forEach(id => legacyIds.add(id))
@@ -123,6 +123,8 @@ for (const entry of projection.entries) {
 }
 for (const entry of illustrativeEntries) await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(inquiryProjection, 'entry', false, entry.id, inquirySpacePath), illustrative: true }, `${entry.title} — synthetic illustration · Producing Curiosity`, entry.summary, entry.path, false)
 await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page not found — Producing Curiosity', 'This reading is not available.')
+// The foundation pages render into this exact marker; a template edit that moved it would otherwise empty every page silently.
+if (!foundationTemplate.includes('<!--foundation-html--></div>')) throw new Error('Foundation prerender marker missing')
 for (const [kind, metadata] of Object.entries(foundationPages)) {
   const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
     ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
@@ -131,7 +133,12 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     breadcrumbs([{ name: 'Home', path: '/' }, ...(kind === 'conjunction' ? [{ name: 'Field Notes', path: foundationPages.writing.path }] : []), { name: metadata.title, path: metadata.path }]),
   ] }))
     .replace('data-page=""', `data-page="${kind}"`)
-    .replace('<!--foundation-html-->', () => renderToString(<FoundationPage kind={kind as FoundationKind}/>))
+    // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
+    .replace('<!--foundation-html--></div>', () => {
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : {}
+      const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
+      return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
+    })
   const target = path.join(output, metadata.path.slice(1), 'index.html')
   await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, html)
 }

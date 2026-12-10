@@ -172,7 +172,7 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 | G0 Reconcile | **Done:** this record; baselines and recordings captured; superseded directives archived. |
 | G1 Foundation | **Reused**, unchanged: specimens S01–S05 and the material registry from PR #42. One new primitive, the choreography module. Owner material and composition review still pending (V05). |
 | G2 Threshold and vertical slice | **Built, awaiting owner review in motion.** A/B recordings at 1440 px (A: camera with complete words; B: camera with cumulative reveal) at the same viewport, duration, content and renderer; a reconstructed comparison with the retired withdrawal path; scrub frames at p = 0, .25, .5, .75 and 1; the journey home → work → Claims → How I know → Back → Back; skip, keyboard, phone, reduced-motion and no-JavaScript variants. Not accepted until the owner reviews it. |
-| G3 Professional coherence | Not started. |
+| G3 Professional coherence | **Built (10 December), awaiting owner review** (below): one record behind the Claims example, one duplicate removed, the career by time and by practice area from the same records, and one later-period proof labelled. Reader comprehension not tested. |
 | G4 Extension | Not started; the §6.5 handoff is proposed here. |
 | G5 Validation | **Run, with two test findings** (below). Owner review before merge. |
 
@@ -252,6 +252,67 @@ Running the entrance specs under load also showed the slow-device test failing o
 
 On this pull request's CI (the first attempt could not install the browsers, because its runner had no Ubuntu package mirror; the re-run could), the any-input test failed on WebKit on both tries. Because WebKit now gives way sooner, it gave way between two of the test's steps: once just before the lead's mask was read, and once at the moment of the *Show all* press, before the figure recorded it, so the check for a give-way did not see it. Locally, with the processor kept busy, the same test skipped 5 times in 6 on WebKit: it rarely reached the inputs at all. The test now runs on a simulated device that keeps up (frames 16 ms apart, drawing free) while the entrance clock stops mid-reveal, so the budget never gives way during it and every input is checked on every engine, with no skip; giving way is checked on its own, by the slow-device test. It passed 5 of 5 on each engine, and 4 of 4 on WebKit and Firefox with the processor kept busy (with the fast- and slow-device tests). A second WebKit test in the same run, “skip during a Dive…” on `/lab/`, timed out on its first attempt and passed on retry; the entrance does not run on that page, and this change does not touch the intro (a different WebKit intro test was flaky on PR #44's run).
 
+## G3 · Professional coherence (10 December)
+
+Owner go-ahead: “Yes” to starting G3 once the frame-budget change merged (10 December). Scope: directive §11 G3 and §7.2 (Career/Practice). Approved copy is kept; the few new words are listed for review below. Built on `main` at `a6c7253`.
+
+| Package | Current equivalent | Gap found | Change | Approval |
+|---|---|---|---|---|
+| Work taxonomy and paths | Five practice areas and two curated paths in one registry (`src/content/capabilities.ts`), read by the homepage, Work, cases, Practice and Work with me | None. The homepage and Work use the same area ids and path anchors; the counts (2, 4, 5, 4, 4 by area; 5 and 4 by path) follow `caseAreas` and the nine approved cases. The earlier homepage/Work mismatch is no longer present | None | — |
+| The Claims example on Practice | Practice kept its own copy of Test. Show. Enable. on the Claims case; the homepage reads the case record | Practice still said the guides “have been used statewide … and every quarter’s new hires learn from them”. The evidence directive (9 December) removed quarterly onboarding from the case, which lists continuous onboarding as *not claimed*; production `/practice/` still carries it | Practice reads the example from the Claims record through `practiceExampleOf`, as the homepage does. The prerender passes it in and writes it into the page as JSON (`#foundation-data`), so hydration reads the same values | Uses the approved, corrected case text; no new copy |
+| A claim stated three times | The foresight cohort of 12 appeared in the thread’s *What I owned*, the 2026 history row and Recognition | The same fact three times on one page; a selection is not something owned | Removed from the thread; it stays in the history and under Recognition | Subtraction |
+| Career by time and by kind of work | By time: the thread’s stages and the dated history table. Practice’s methods list links cases, not contributions | No view put the same contributions side by side by kind of work, with the context, Sami’s part and the source together | Every thread contribution has a stable id, carried as `data-record` in both views. *The same work, by practice area* (native `<details>`, closed until opened, no JavaScript needed) is built by `contributionsByArea` from what each contribution states: its own proof link from its own period, and the practice areas its own words show (`areas`, below; always a subset of its case’s areas). Same words and proof label as the thread; newest first. A *context* is a period of the career (a stage of the thread, or the volunteer work alongside it), never a case label, so several cases from one employer count once. Contributions with no case study stay in the thread only. It says that the same work in different contexts is a recurrence, not evidence that one led to the other | New wording and the area classification, for review |
+| Wording that disagreed with the case records | The thread, Practice, the Claims roles and the telematics search entry each restated a case in their own words | Four restatements said more, or other, than the approved record: the thread said Sami “moved where verification happens” (the record: leadership chose; Sami built the evidence and made the case); it merged two adoption scopes into one (“peers, a supervisor and a manager adopted it”); it and the search entry said the audio “failed” (the record: unreliable); Practice said “guides … in use statewide”, giving one guide’s reach to several resources (statement 41e8eff7: never combined); the Claims roles said administrators “built the paperwork guide” (the record: the claims processors built it from administrators’ knowledge) | Each now uses the record’s own wording; see *Evidence corrections* below. The by-area view would have repeated the first three | Evidence corrections, for review |
+| A proof from a later period | “Made accessibility part of the build, not a review at the end” (Foundations, 2012–2019) linked as proof to the AI accessibility evaluation, a 2022–2026 case | The link presents later work as evidence for an earlier stage: the implied transfer §7.2 rules out | Kept, with its link labelled *Later work:*; not drawn as a proof point in the thread figure; left out of the view by practice area | New label, for review; or remove the link |
+| Practice proof | Six stages, the methods list and the research agenda each link a published case; “A link shows one instance, not a formal credential” | One stage example restated a reach claim (above) | The stage example follows the record | Evidence correction |
+| Diagnosis and foresight | Diagnosis is named (Practice: “Diagnose the gap…”; About: “recognizing early signals of systemic dysfunction”). Foresight appears only as the 2026 cohort and, implicitly, in *Next* (“the earliest stages of institutional decision-making”) | Foresight is not named as a professional possibility | None shipped: copy proposal below | Owner decision |
+
+**Repetitions kept on purpose.** The homepage’s Practice fold and its distinction fold both state the Claims distinction, from the same record, so each fold reads on its own. About’s *What I’m ready to lead* and the thread both cite the Claims, trust-research and AI cases with matching figures (38 proposals into eight or 8 areas, 800+ responses, 13 people across four functions); the numeral style differs, as the owner wrote it. The homepage’s career line repeats the thread’s turns, from the same record.
+
+**Evidence corrections.** Each before → after, the after taken from the approved case record:
+- About, thread (Claims): “Diagnosed operational failures without an assignment, and moved where verification happens” → “…without an assignment, built the evidence and made the case for verifying before payment, which leadership chose” (the decision’s ownership note and its alternatives: “I recommended it and leadership chose it”).
+- About, thread (automation): “…; peers, a supervisor and a manager adopted it” → “…; four peers adopted the purchasing workflow, and they, a supervisor and a manager adopted the text shortcuts” (the case’s statement 20a54ba7).
+- About, thread (usability): “when the session audio failed” → “when the session audio was unreliable”. Search entry for the telematics case: title “recovering findings without audio” → “findings despite unreliable audio”, and “whose audio failed” → “whose audio was unreliable” (the case’s summary and observed condition).
+- Practice, *Implementation and adoption*: “guides built from administrators’ knowledge, in use statewide” → “the guide built from administrators’ knowledge, still shared across all four offices” (statements 41e8eff7 and f3a8f704).
+- Claims roles, Administrators: “Their practical knowledge, surfaced in the sessions, built the paperwork guide collectively.” → “Their practical knowledge, surfaced in the sessions. The claims processors built the paperwork guide from it, collectively.” (the case’s consequence).
+
+**Practice areas of each contribution (proposed, for review).** Chosen from each line’s own words, never wider than the case it links. A case shows more than any one line about it, so a line does not inherit its case’s other areas: the Claims line, for example, says nothing about the guide or the sessions, so it is not listed under Information & Knowledge Systems or Organizational & Community Capacity.
+
+| Contribution | Area | From its words |
+|---|---|---|
+| Tag audit (2019–2022) | Information & Knowledge Systems | condensed the tags into a structure the team kept |
+| Representation audit (2019–2022) | Human Behavior & Measurement | designed the audit’s attributes |
+| Claims verification (2022–2026) | Process & Program Evaluation | diagnosed the failures behind a recurring problem |
+| Operational automation (2022–2026) | Technology & Resource Assessment | what tools already in hand could do |
+| Administrators’ binder (2022–2026) | Information & Knowledge Systems | structured what every new administrator receives |
+| Trust survey (2022–2026) | Human Behavior & Measurement | survey measures kept apart |
+| Usability recovery (2022–2026) | Human Behavior & Measurement | findings recovered from behaviour |
+| AI proposal synthesis (2022–2026) | Organizational & Community Capacity | shared challenge areas a group could choose among; a synthesis, not an assessment of a tool |
+| AI-assisted development experiment (2022–2026) | Technology & Resource Assessment | evaluated what automated checks miss |
+| Vote Huntsville (2020) | Organizational & Community Capacity | co-founded a volunteer civic effort |
+
+The result: Human Behavior & Measurement, Information & Knowledge Systems and Organizational & Community Capacity each recur in two contexts; Process & Program Evaluation and Technology & Resource Assessment appear in one (auto insurance), and say so.
+
+**Copy proposals (not shipped).**
+1. Foresight, under Practice’s lead: “The same practice looks back and ahead: diagnosing why a recurring problem keeps happening, and noticing the early signals of the next one before it is costly.” It draws on the owner’s own specialization sentence. Foresight work beyond the cohort is an evidence question for the private registry before any case claims it.
+2. The new words in this package: *The same work, by practice area* (the summary, and the same words as a heading for screen readers); its first paragraph; “One context” / “N contexts”, each context named by the stage’s field and years (“volunteer civic information, 2020” for the work alongside); and *Later work:*.
+
+**Acceptance.** Structurally, a reader can now find a recurring capability with two contexts, the contributions and the sources. Human Behavior & Measurement, for example, appears in two contexts: consumer technology (2019–2022: the attributes for a worldwide representation audit) and auto insurance (2022–2026: survey measures that kept agreement and trust influence apart, and usability findings recovered when the audio was unreliable), each with a case link. Whether readers do this has not been tested (V17). Proposed check: five readers, two minutes on About, then asked to name one recurring capability and two settings with what Sami did there. Count the correct answers and any statement that one setting caused another.
+
+**Independent review.** One read-only review of the first commit (evidence, correctness, accessibility, test quality) found: the “N settings” counts treated case labels as settings, so one employer read as four or five settings (high); each contribution inherited every area of its case (medium); the five record disagreements above (medium); the later-period link and an inaccurate intro sentence (low); a template change that could empty every foundation page silently; three different tests for later proof; `#contribution-*` targets that vanished once the thread hydrated; area headings at the stage level, five extra landmarks and one link named two ways; and three tests too weak to catch a regression. All are fixed here except the later-period link, kept with its label for the owner’s decision.
+
+**Checks run.** `tests/g3-professional-coherence.spec.ts`:
+- Practice and the homepage carry the Claims case’s own tension, distinction and result, and no quarterly onboarding; `FoundationPage.tsx` keeps no copy of those words.
+- A JSON island holding `</script>`, a comment opener and line separators stays inside its element and parses back unchanged.
+- The cohort is stated twice.
+- The thread, Practice, the Claims roles and the telematics page use the corrected wording.
+- The area classification equals the reviewed list above, each area within its case’s; every grouped item is the thread’s own record, with the same words, proof and context; the contexts per area are exactly those listed; the later proof is never grouped.
+- Without JavaScript the view opens, has one level-3 heading and level-4 area headings, adds no landmarks, names each link as the thread does, and carries the thread’s record ids; every link returns 200.
+- The view opens from the keyboard; axe passes on the thread with the view open; no console errors on About or Practice.
+- The build fails if the foundation template loses its render marker.
+
+**Rollback.** Revert the merge commit. Practice then returns to its own copy, including the uncorrected onboarding sentence.
+
 ## Pre-existing finding, not changed here
 
 In headless Chromium, following a link from the homepage to a case sometimes logs “Transition was aborted because of invalid state. ViewTransition opt-in disabled”: the old page starts the cross-document view transition, but the new page reports no opt-in when it is revealed, so the title does not travel and the page simply loads. Instrumented on 9 December: production `8b9d241` 2 of 24 runs, this branch 2 of 12 and 3 of 12 (with and without the entrance). The navigation, focus and content are unaffected. It is a timing race in the existing view-transition setup (`src/design/motion.css`, section A), not caused by the entrance; a fix (for example making the stylesheet that opts in render-blocking for reveal) is a separate change.
@@ -263,10 +324,11 @@ In headless Chromium, following a link from the homepage to a case sometimes log
 3. New copy: *Show all*, the caption and the alt text.
 4. The V19 departures: capabilities on phones, next steps, the stacked hero at tablet widths; and the nominal targets themselves.
 5. Session-only memory of the entrance.
+6. G3: the view by practice area and its wording; the area of each contribution; the five evidence corrections; the *Later work:* label, or removing that link; the foresight proposal.
 
 ## Deferred
 
-The §6.5 hero-to-work handoff; G3 and G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
+The §6.5 hero-to-work handoff; G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
 
 ## Rollback
 
