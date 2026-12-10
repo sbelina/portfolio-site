@@ -9,7 +9,7 @@
 | `main`, the baseline (live) | `a6c7253` | |
 | G3, PR #48 | `d6745b7` | |
 | G4, PR #49 | `095c4df` | |
-| Combined candidate | `159ae64` (local, not pushed) | `main`, then G3 (fast-forward), then G4. No code file is changed by both pull requests; they share only the DEC-09 record, resolved as described under *Merge order* |
+| Combined candidate | `159ae64`, on branch `claude/g5-validation-1796933045` (for reference, not for merge) | `main`, then G3 (fast-forward), then G4. No code file is changed by both pull requests; they share only the DEC-09 record, resolved as described under *Merge order* |
 
 The combined candidate is what production would serve once both merge, in either order, with that resolution.
 
