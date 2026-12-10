@@ -169,12 +169,17 @@ export const recognition = [
   { year: '2026', text: 'Selected for a cohort of 12 in an enterprise strategic foresight program.' },
 ] as const
 
-/** Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional. */
+/**
+ * Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional.
+ * The 2024 session: its deck (17 June 2024, private) establishes the title, date, two presenters and content; that Sami
+ * originated it, secured support and presented the idea to senior colleagues is the owner's account (10 December 2026).
+ * The co-presenter is not named without their consent, and the audience counts, which conflict, stay out.
+ */
 export const speaking: readonly { title: string; where: string; text?: string }[] = [
   { title: 'Navigating the Digital Realm', where: 'Company-wide conference talk', text: 'Inclusive design, accessibility and innovation.' },
   { title: 'Designing for What Isn’t Said', where: 'Inclusive design talk' },
   { title: 'Inclusive UI language', where: 'World Usability Day', text: 'Co-built and co-facilitated the day’s section on inclusive interface language.' },
-  { title: 'Is It Real or AI? How to Spot AI', where: 'AI Summer Camp presentation (2024)', text: 'Co-presented: the image and video generators of the time, five checks for spotting a generated image (count the fingers, read the letters, count how many things, ask how, ask why), practice on real and generated pairs, and what responsible use asks of an organization.' },
+  { title: 'Is It Real or AI? How to Spot AI', where: 'AI Summer Camp presentation (2024)', text: 'Originated the session, secured support for it and presented the idea to senior colleagues, then co-presented it with a colleague: the image and video generators of the time, five checks for spotting a generated image (count the fingers, read the letters, count how many things, ask how, ask why), practice on real and generated pairs, what generated images mean for authenticity and trust, and what responsible use asks of an organization.' },
   { title: 'Guest speaker and mentor', where: 'Carnegie Mellon University, Human-Computer Interaction Institute (2023)', text: 'Mentored student teams prototyping personalization in grocery and retail, balancing privacy and equity.' },
 ]
 

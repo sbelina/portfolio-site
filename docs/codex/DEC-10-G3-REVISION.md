@@ -18,9 +18,12 @@
    - its title, *Is It Real or AI? How to Spot AI*;
    - its year;
    - that it was co-presented;
-   - its five checks.
+   - its five checks;
+   - what generated images mean for authenticity and trust.
 
    All of these come from the session's deck of 17 June 2024, which stays private. The co-presenter is not named.
+
+   **Sami's part, from the owner's account (10 December).** The entry now opens: “Originated the session, secured support for it and presented the idea to senior colleagues, then co-presented it with a colleague”. The deck shows the two presenters and the content; it does not show who began the session. The origination, the support and the pitch are the owner's account, which the private evidence record holds, dated, apart from what the deck establishes. Wording that names Sami's actual part is not weakened by default (7 December amendment, §15). Three things stay out: the words someone used to introduce Sami at the session, the audience and registration counts (they conflict in the record), and any learning effect, which nobody measured. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) records the boundary, and a test checks it.
 7. **The seller program's size, once.** The owner's answer: “yes”. The Knowledge publishing case gains one figure: about 10,000 sellers across 73 partner organizations, the program's size in 2021, labelled as scope. It reuses the figure id from the 4 December change that never merged. Its measurement line no longer says the program's size is private. A test expects the figure exactly once across the case pages; it is not on About.
 
 ## Why G3 reads rough
@@ -81,16 +84,30 @@ Context is the employment or volunteer work the item belongs to; dates outside r
 | `ai-proposal-synthesis` | Auto insurer, 2022– | Show | Downstream · used | None |
 | `ai-development-experiment` | Auto insurer, 2022– | Show | Downstream · piloted, a bounded experiment | None |
 | `paper-form-alternatives` (new, applied) | Auto insurer, 2022– | Show | Downstream · proposed | Applied in this pull request (above) |
-| The four talks under *Speaking* (the fifth entry is the mentoring below) | Auto insurer era; years from the record and the 2024 deck (2023, 2024, 2025) | Show | — | Each talk joins *By method* as a Show item from the same `speaking` record. The 2024 session's entry is corrected in this pull request (above); two more gain their years |
+| *Is It Real or AI?* under *Speaking* | Auto insurer, 2024 | Enable | Downstream · delivered | Corrected in this pull request (above). It joins *By method* as an item, not as one of the talks: Sami originated it, and its exercises gave people checks to use themselves, which is what Enable names (*recommended*; the alternative is Show, with the other talks) |
+| The other three talks under *Speaking* (the fifth entry is the mentoring below) | Auto insurer era; years from the record (2023, 2025) | Show | — | Each talk joins *By method* as a Show item from the same `speaking` record; two gain their years |
 | The guest mentoring under *Speaking* | University guest, 2023 | Enable | — | None |
 
-Counted: 6 Test, 7 Show, 11 Enable, 1 left out, 1 retired. *By method* holds 24 of the 26 records; *By time* holds all of them but the retired one. **Show is the thinnest move:** every Show item comes from the current employment. The record does not support spreading it further, and the views will show that as it is.
+Counted: 6 Test, 6 Show, 12 Enable, 1 left out, 1 retired. *By method* holds 24 of the 26 records; *By time* holds all of them but the retired one. **Show is the thinnest move:** every Show item comes from the current employment. The record does not support spreading it further, and the views will show that as it is.
 
 ## Proposal 3 · Diagnosis and foresight, both visible
 
 - **Upstream** (an outcome traced back to its conditions) marks the storm workflow and claims verification: their own words say *traced* and *diagnosed*.
-- **Downstream** (an existing capability traced forward to a possibility) marks the kiln, the automation with tools already there, the proposal synthesis, the AI experiment and the paper-form business case. Each carries its status in the record's own words: realized, adopted, used, piloted or proposed. The business case is the only one marked *proposed*: it is still pending, and its words say so.
+- **Downstream** (an existing capability traced forward to a possibility) marks the kiln, the automation with tools already there, the proposal synthesis, the AI experiment, the 2024 session (the generators of the time traced forward to what they mean for authenticity and trust) and the paper-form business case. Each carries its status in the record's own words: realized, adopted, used, piloted, delivered or proposed. The business case is the only one marked *proposed*: it is still pending, and its words say so.
 - **No mark** on every other item. This is a mark where the words support it, not a two-way taxonomy (§7.2).
+
+### The AI work across four years (the owner's framing, 10 December)
+
+The owner reads the AI work as one line: 2023 *Anticipate*, 2024 *Educate*, 2025 *Organize*, 2026 *Investigate*. Checked against the private record:
+
+| Year | The owner's word | Item | What dates it |
+| --- | --- | --- | --- |
+| 2023 | Anticipate | *Navigating the Digital Realm*, a company-wide conference talk | Its own slides and presenter notes (October 2023) |
+| 2024 | Educate | *Is It Real or AI?* | Its deck (17 June 2024) |
+| 2025 | Organize | The synthesis of 38 AI proposals into eight challenge areas | **Nothing yet.** Neither the record nor the site dates it (*your answer*) |
+| 2026 | Investigate | The AI accessibility experiment, and the foresight cohort | The cohort is 2026 on the site; the experiment is undated in the record (*your answer*) |
+
+Proposed for PR 2: the four items carry their years in *By time*, and the owner's four words can label them there as the owner's reading of their own work. No arrows, and no wording that says one led to the next: similarity is not proof of transfer (§7.2). “A multi-year practice in technology foresight” stays out; the foresight program is one 2026 cohort. A year that stays unconfirmed is left off, not inferred.
 
 ## Proposal 4 · Practice proof
 
@@ -104,7 +121,7 @@ These are the only new links between Practice and About, and each one is listed 
 
 ## New facts: used, held back, and questions
 
-**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln; the paper-form business case, without figures (owner, 10 December); the 2024 session's title, date and five checks (its deck); the seller program's size, on its case (owner, 10 December).
+**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln; the paper-form business case, without figures (owner, 10 December); the 2024 session's title, date and five checks (its deck), and Sami's part in it (the owner's account, 10 December); the seller program's size, on its case (owner, 10 December).
 
 **Held back:**
 
@@ -113,7 +130,7 @@ These are the only new links between Practice and About, and each one is listed 
 - collaborators' names on the talks;
 - the paper-form business case's projected figures, and the agency that issues its form;
 - the return-envelope alternative on the résumé, whose record names a carrier;
-- the 2024 session's audience counts, which conflict in the record;
+- the 2024 session's audience counts, which conflict in the record, and the words used to introduce Sami there;
 - the 2024 deck itself (see *After G3* below).
 
 **Your answer:**
@@ -182,7 +199,8 @@ The owner proposes, 10 December, to develop the 2024 session into the site's fir
   - Nothing is recorded or sent.
   - Every answer can be reached without JavaScript; keyboard use and reduced motion work as elsewhere.
 - **The talks together** (2023, 2024, 2025, and the 2026 experiment) can show recurring questions. They are stated as the editor's reading, with no arrows or sequence that would claim one led to the next (§7.2).
-- **Sequence:** after G3's PR 3, as its own pull request with its own evidence review.
+- **Prominence (owner, 10 December):** the piece opens with Sami's part, in order: noticing the need, originating the session, securing support, presenting the idea to senior colleagues, then delivering it with a colleague. Then the checks and the exercise, then what generated images mean for authenticity and trust. The talk is the record; the piece is its fullest representation.
+- **Sequence:** after G3's PR 3, as its own pull request with its own evidence review. It can move ahead of PR 3 once three things exist: which checks began with the owner or the co-presenter, whether the co-presenter agrees to be named, and the new image set.
 
 ## Subtraction ledger
 
@@ -194,7 +212,7 @@ The owner proposes, 10 December, to develop the 2024 session into the site's fir
 | One career item: the paper-form business case, as a proposal | — |
 | Test assertions: the assignment's dates, the count's absence, and the business case's wording and boundary | The bare year `2021` on the publishing assignment; the clause naming the company's size |
 | Trust: “proposed … co-designed” | “helped design”, in six case lines, one About line and the career item |
-| Speaking: the 2024 session's title, year and five checks | Its generic title and one-line description |
+| Speaking: the 2024 session's title, year, five checks, authenticity and trust, and Sami's part (originated it, secured support, presented the idea) | Its generic title and one-line description; “Co-presented” as its only stated part |
 | Knowledge publishing: one figure (program scope) | “program size are kept private” in its measurement line |
 
 **Planned for PR 2**

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, methodFamilies, practiceAreas, researchAgenda } from '../src/content/capabilities'
-import { careerEras } from '../src/content/career'
+import { careerEras, speaking } from '../src/content/career'
 
 /** recognition, capability discovery, engagement and honest contact. */
 const origin = 'http://127.0.0.1:4175'
@@ -92,6 +92,13 @@ test('About gives titles as held, education, and a résumé request, without nam
   const paperForm = careerEras.flatMap(era => era.parts).find(part => part.id === 'paper-form-alternatives')!
   expect(paperForm.text).not.toMatch(/\d|%|envelope|DMV|motor vehicle|sav/i)
   expect(paperForm.proof).toBeUndefined()
+  // The 2024 session names Sami's part from the owner's account (10 December): originated it, secured support and
+  // presented the idea to senior colleagues, then co-presented. No co-presenter's name, no introduction quote and no
+  // audience count, which conflict in the record.
+  expect(about).toContain('Originated the session, secured support for it and presented the idea to senior colleagues')
+  const session = speaking.find(talk => talk.title.startsWith('Is It Real or AI?'))!
+  expect(session.where).toContain('(2024)')
+  expect(session.text).not.toMatch(/\d|attend|registr|friend|innovation team|\bRay\b|Mack/i)
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })
 
