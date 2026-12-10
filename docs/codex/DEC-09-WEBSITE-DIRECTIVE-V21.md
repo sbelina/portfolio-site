@@ -284,7 +284,7 @@ Owner go-ahead: “Yes, keep going” (10 December), after G3 opened as PR #48. 
 - The retired count leaves no component, CSS or markup behind (read from files, once).
 - The image register, as described in the table (read from files, once).
 
-`tests/interactions.spec.ts` was updated for the retired count; `tests/palette.spec.ts` now also scans the cover script for colour literals.
+`tests/interactions.spec.ts` was updated for the retired count; `tests/palette.spec.ts` now also scans the cover script for colour literals. Full suite on the first commit: 1240 passed, 12 skipped, none failed; on the review fixes: 1239 passed, 16 skipped (the 12 as before, and the two file-only G4 tests on Firefox and WebKit), none failed. No horizontal overflow at 1440 or 375 px on the changed pages.
 
 **Rollback.** Revert the merge commit: the figure and the header drawings return to illustrative group sizes and the Trust scatter, and the count returns. The cover candidate lives only in `private/`.
 
