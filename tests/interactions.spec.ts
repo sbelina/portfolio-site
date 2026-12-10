@@ -27,9 +27,9 @@ test('new code sits in cascade layers, so it cannot override existing components
   const system = readFileSync('src/design/system.css', 'utf8')
   expect(system).toContain('@layer pc-tokens, pc-components, pc-motion, pc-utilities;')
   const motion = readFileSync('src/design/motion.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-  // Outside the layers there are only the two global at-rules that cannot be layered.
+  // Outside the layers there is only the global at-rule that cannot be layered.
   const outside = motion.replace(/@layer [\w-]+ \{[\s\S]*$/, '')
-  expect(outside).toMatch(/@property --pc-count/)
+  expect(outside).not.toMatch(/@property/)
   expect(outside).toMatch(/@view-transition \{ navigation: auto; \}/)
   expect(readFileSync('package.json', 'utf8')).not.toMatch(/tailwind/i)
 })
@@ -62,7 +62,7 @@ test('without JavaScript every new element reads completely', async ({ browser }
     await page.getByRole('button', { name: /^Source 1:/ }).click()
     await expect(page.locator('#glance-source-1')).toBeVisible()
     await page.goto(`${origin}/investigations/enterprise-ai/`)
-    await expect(page.getByRole('img', { name: '8 challenge areas' })).toBeVisible()
+    await expect(page.locator('.case-visual-count')).toHaveText('8 challenge areas, from 38 proposals')
     await page.goto(`${origin}/practice/`)
     await expect(page.getByRole('region', { name: 'The parts of a case study page' }).getByRole('listitem')).toHaveCount(5)
     await expect(page.locator('.pc-strand svg title')).toHaveText(/one orange thread/i)

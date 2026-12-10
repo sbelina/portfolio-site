@@ -173,7 +173,7 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 | G1 Foundation | **Reused**, unchanged: specimens S01–S05 and the material registry from PR #42. One new primitive, the choreography module. Owner material and composition review still pending (V05). |
 | G2 Threshold and vertical slice | **Built, awaiting owner review in motion.** A/B recordings at 1440 px (A: camera with complete words; B: camera with cumulative reveal) at the same viewport, duration, content and renderer; a reconstructed comparison with the retired withdrawal path; scrub frames at p = 0, .25, .5, .75 and 1; the journey home → work → Claims → How I know → Back → Back; skip, keyboard, phone, reduced-motion and no-JavaScript variants. Not accepted until the owner reviews it. |
 | G3 Professional coherence | **Built (10 December), awaiting owner review** (below): one record behind the Claims example, one duplicate removed, the career by time and by practice area from the same records, and one later-period proof labelled. Reader comprehension not tested. |
-| G4 Extension | Not started; the §6.5 handoff is proposed here. |
+| G4 Extension | **First slice built (10 December), awaiting owner review** (below): the remaining cases reviewed surface by surface, one figure and two header drawings corrected, one header caption reworded, one animation retired, a profile-cover candidate, and the rights and alt register. Field Notes figures are blocked on the owner's text; the §6.5 handoff and the Observatory study stay deferred. |
 | G5 Validation | **Run, with two test findings** (below). Owner review before merge. |
 
 ## Acceptance criteria
@@ -313,6 +313,42 @@ The result: Human Behavior & Measurement, Information & Knowledge Systems and Or
 
 **Rollback.** Revert the merge commit. Practice then returns to its own copy, including the uncorrected onboarding sentence.
 
+## G4 · Extension, first slice (10 December)
+
+Owner go-ahead: “Yes, keep going” (10 December), after G3 opened as PR #48. Scope: directive §11 G4 and §7.2. Built on `main` at `a6c7253`, independent of PR #48. Each surface was checked against its §7.2 rule in the built output, not from memory.
+
+| Surface | Current equivalent | Gap found | Change | Approval |
+|---|---|---|---|---|
+| Enterprise AI: the grouped figure | *From proposals to problems*: 38 dots, regrouped into eight boxes holding 7, 6, 5, 5, 4, 4, 4 and 3 dots, captioned “group sizes are illustrative” | A reader counts the dots in each box. The record holds no group sizes, so the figure invents weights (§8.1) with countable marks (§7.1); the caption cannot undo what is counted | The 38 dots stay (a count). The eight areas are drawn alike, with nothing countable inside. The caption says how many proposals each area holds, and the areas’ names, are not published | Changed figure and caption, for review |
+| Enterprise AI: the header drawing and the gallery thumbnail | *Many-to-few mapping*: seven nodes joined to four, split 2, 2, 2 and 1, the first area in orange; the same drawing is the case’s card on Work | The same invented group sizes, smaller, on two pages, and one area singled out | A field of 38 small marks, one arrow, and eight alike areas; no mark is joined to an area and none is in orange. The words: “Thirty-eight proposals onto eight challenge areas.” | Changed drawing and words, for review |
+| Enterprise AI: the number | Interaction F, a scroll-driven count that ticked from 38 to 8, its only use | It turned proposals into areas mid-count: the numbers in between mean nothing, and the motion treats two units as one, the opposite of *Related. Not equivalent.* | The number is plain text, “8”. Interaction F is retired: the component, its CSS, its keyframes and the one `@property` | Subtraction |
+| Trust | *Ask the question differently* (example wording, no results); 800+ responses and 13 people, each labelled with what it counts. The header drawing, *Two independent axes*, plotted six points on two axes | The body figure needs nothing. The header drawing, also the case’s card on the homepage and on Work, reads as a scatterplot: six points suggest a sample the case does not publish, and their spread suggests a result (no correlation) the case does not claim. “Independent” also reads as a statistical claim | The header draws two separate scales with no points, named *Two separate scales*: “Agreement and trust influence, asked separately.”, the record’s own wording | Changed drawing and words, for review |
+| Civic participation | Before and after; four working artifacts; 16,000 shown as the organization’s own estimate | None. The places named are Vote Huntsville and the state, and the one partner organization (*Indivisible 5th District*, labelled with its role) is named in the approved record; reach is not shown as an effect | None | — |
+| AI accessibility | *Checks passed ≠ question settled*; the belief that passing checks means accessible appears only as the explanation people held | None. No check is presented as proof | None | — |
+| Telematics | ~70 SUS and ~−20 NPS, each with its unit, “five participants”, and “cannot be compared”; the header drawing, *Two nodes, no edge*, said the scores were “unconnected” | A figure placing the two scores on axes was considered and rejected: side by side, two marks invite the comparison the case rules out. “Unconnected” claims more than five participants can show | The drawing stays; its words follow the case: *Two nodes, kept apart*, “A usability score and a recommendation score measure different things.” | Changed words, for review |
+| Automation, binder, knowledge publishing | Each figure in the body carries its `FIG · type · caveat` label; the header drawings are captioned in words, ending “Conceptual illustration.” | None found: no drawing shows a count or a size the record lacks | None | — |
+| Field Notes | `/writing/` lists five pieces. Only *Conjunction Conjecture* is on the site in full; *A Spotlight on The Bends* is an excerpt | A figure that emerges from the argument (§7.2’s own example is The Bends) needs the argument, and its text is not in this repository | None. **Blocked** on the owner’s text and a decision to publish it | Owner |
+| Static exports | Sharing images rendered from the tokens; no profile cover | §7.2 asks for a profile-cover candidate, 1584 × 396 | `scripts/render-cover-candidate.ts` renders one from the Threshold’s own frame, recipe and token colours, with the site’s typefaces, into `private/exports/` (gitignored), plus a copy marking the area a profile photo covers. It measures each line of text against the art behind its whole box and stops below 4.5:1 (now at least 12.5, 12.5 and 6.0 to 1). Not a public asset | Candidate, for review |
+| Observatory | The optional intro on `/lab/`; the §10 study | Not justified before the foundation reviews (V05, G2 in motion) close | None | Deferred |
+| Rights and alt | One image on the site, the Threshold still (generated from the site’s own construction, with alt text); the sharing images are rendered from the tokens and carry text only, each page’s with `og:image:alt`; no third-party images | None | A test fails if an image is not from the site’s own files, lacks a real description (unless hidden as decoration), or is new to this register; and if a sharing image is not first-party or undescribed | — |
+
+**Case-page choreography.** Entry: the title travels from its card (a view transition, off under reduced motion). Beats: none run by themselves; every change is a reader’s choice (radio views, the Claims dial and layers, source popovers, the pinned figure). Rest: the complete page, without JavaScript too. Handoff: *Where to go next*. The only motion that carried no meaning was the count, now retired.
+
+**New wording, for review.** The caption: “38 proposals and 8 areas as recorded; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike” (the record gives the figure as the owner’s own, and its cases say figures are rounded, so the caption does not call them counts); the cells’ “Challenge area 1” to “8”; the announcement when the view changes, “Showing 8 challenge areas, drawn alike.” or “Showing 38 separate proposals.”; the header drawings’ words for Enterprise AI, Trust and Telematics, above.
+
+**Independent review.** A read-only review of the first commit (evidence and interaction) found that the fix stopped at the body figure: the header drawing and the gallery thumbnails still drew 7 proposals onto 4 areas, unevenly, and the Trust header plotted six points, so this record’s Trust row was wrong. It also found that “unconnected” overclaimed, that the record said every figure had a `FIG` label (header drawings do not), that the tagline on the cover could fall below 4.5:1 where the art shows through, that the areas were an ordered list announced item by item, and that three tests were weaker than described: one checked an animation that no longer existed, one would also have matched another class, and one accepted an empty description. All are fixed above. It found the count’s removal clean, the cover script within the colour and privacy rules, and the page complete without JavaScript.
+
+**Checks run.** `tests/g4-extension.spec.ts`:
+- Without JavaScript, the figure shows 38 dots and eight areas of equal height with nothing countable inside, and the caption and number are as above.
+- The views switch from the keyboard; nothing is announced on arrival, and a change is announced in one sentence; nothing on the page counts.
+- Enterprise AI’s header drawing and its card on Work draw 38 marks and eight alike areas, none joined or in orange; Trust’s header and its cards on Work and the homepage draw scales with no points; the Telematics words follow the case.
+- The retired count leaves no component, CSS or markup behind (read from files, once).
+- The image register, as described in the table (read from files, once).
+
+`tests/interactions.spec.ts` was updated for the retired count; `tests/palette.spec.ts` now also scans the cover script for colour literals. Full suite on the first commit: 1240 passed, 12 skipped, none failed; on the review fixes: 1239 passed, 16 skipped (the 12 as before, and the two file-only G4 tests on Firefox and WebKit), none failed. No horizontal overflow at 1440 or 375 px on the changed pages.
+
+**Rollback.** Revert the merge commit: the figure and the header drawings return to illustrative group sizes and the Trust scatter, and the count returns. The cover candidate lives only in `private/`.
+
 ## Pre-existing finding, not changed here
 
 In headless Chromium, following a link from the homepage to a case sometimes logs “Transition was aborted because of invalid state. ViewTransition opt-in disabled”: the old page starts the cross-document view transition, but the new page reports no opt-in when it is revealed, so the title does not travel and the page simply loads. Instrumented on 9 December: production `8b9d241` 2 of 24 runs, this branch 2 of 12 and 3 of 12 (with and without the entrance). The navigation, focus and content are unaffected. It is a timing race in the existing view-transition setup (`src/design/motion.css`, section A), not caused by the entrance; a fix (for example making the stylesheet that opts in render-blocking for reveal) is a separate change.
@@ -325,10 +361,11 @@ In headless Chromium, following a link from the homepage to a case sometimes log
 4. The V19 departures: capabilities on phones, next steps, the stacked hero at tablet widths; and the nominal targets themselves.
 5. Session-only memory of the entrance.
 6. G3: the view by practice area and its wording; the area of each contribution; the five evidence corrections; the *Later work:* label, or removing that link; the foresight proposal.
+7. G4: the proposals figure and its caption; the redrawn Enterprise AI and Trust header drawings and the reworded Telematics one; the profile-cover candidate; whether to publish *A Spotlight on The Bends* in full, so a figure can come from its argument.
 
 ## Deferred
 
-The §6.5 hero-to-work handoff; G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
+The §6.5 hero-to-work handoff; the rest of G4 (Field Notes figures, publication covers beyond the candidate); Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
 
 ## Rollback
 

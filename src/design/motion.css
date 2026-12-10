@@ -6,8 +6,6 @@
  *  - never fades text: reveals move, so measured contrast never changes.
  */
 
-/* Global at-rules (not layerable). */
-@property --pc-count { syntax: "<integer>"; inherits: false; initial-value: 0; }
 /* A · Cross-page view transitions: a case title travels from its card into the case header. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
@@ -224,15 +222,7 @@
   [popover].pc-source .pc-source-line { display: block; margin: 0 0 var(--space-2); }
   [popover].pc-source button { min-height: 44px; padding: .4rem .9rem; font: inherit; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
 
-  /* F · A count that resolves, only where the change is the finding. */
-  .pc-count { --pc-count: var(--pc-count-to); counter-reset: pc-count var(--pc-count); font-variant-numeric: tabular-nums; }
-  .pc-count::after { content: counter(pc-count); }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .pc-count { animation: pc-count linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
-    }
-  }
-  @keyframes pc-count { from { --pc-count: var(--pc-count-from) } to { --pc-count: var(--pc-count-to) } }
+  /* F · (retired, directive v2.1 G4) A count that ticked from 38 proposals to 8 areas changed units mid-count. */
 
   /* J · A pinned figure that follows the case from before to after. */
   .pc-pinned { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); gap: var(--space-6); align-items: start; }

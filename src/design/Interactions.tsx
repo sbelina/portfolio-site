@@ -72,11 +72,6 @@ export function SourceCites({ sources, idPrefix }: { sources: readonly { id: str
   })}</>
 }
 
-/** F · A number that resolves from one value to another as it scrolls in. The resting value is the real one. */
-export function Count({ from, to, label }: { from: number; to: number; label: string }) {
-  return <span className="pc-count" role="img" aria-label={label} style={{ '--pc-count-from': from, '--pc-count-to': to } as React.CSSProperties}/>
-}
-
 /**
  * J · A figure pinned beside the text, switching state as the reader passes each section.
  * Without JavaScript both states are shown, the current one unmarked.
