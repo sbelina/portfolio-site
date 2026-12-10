@@ -1,6 +1,6 @@
 # v2.1 G5 · Validation of G3 and G4 together (10 December 2026)
 
-*Gate G5 of the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md) for the work built under G3 (PR #48) and G4 (PR #49). Both are open for owner review; nothing here merges, publishes or deploys them. Results are from headless browsers in this container: lab measurements and automated checks, not field data and not a human observation. The v2.1 gate record stays in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md); this record is a separate file so that it does not touch the one file both pull requests edit.*
+*Gate G5 of the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md) for the work built under G3 (PR #48) and G4 (PR #49). Both were open for owner review when this was run; the owner merged them afterwards, PR #48 as `ce2847d` and PR #49 as `005f907`. `main` at `005f907` has the validated tree, with one line of the DEC-09 record changed (the G3 gate row). Results are from headless browsers in this container: lab measurements and automated checks, not field data and not a human observation. The v2.1 gate record stays in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md); this record is a separate file so that it does not touch the one file both pull requests edit.*
 
 ## What was validated
 
@@ -11,7 +11,7 @@
 | G4, PR #49 | `095c4df` | |
 | Combined candidate | `159ae64`, on branch `claude/g5-validation-1796933045` (for reference, not for merge) | `main`, then G3 (fast-forward), then G4. No code file is changed by both pull requests; they share only the DEC-09 record, resolved as described under *Merge order* |
 
-The combined candidate is what production would serve once both merge, in either order, with that resolution.
+The combined candidate is what production would serve once both merge, in either order, with that resolution. They merged G3 first; the conflict in #49 was resolved that way (`8c99b74`).
 
 ## Results
 
@@ -108,7 +108,7 @@ PRs #48 and #49 can merge in either order. Whichever merges second conflicts onl
 
 ## Decisions for the owner
 
-1. Merge PR #48 and PR #49, each on its own review. Their open questions are in each pull request and in its section of the DEC-09 record.
+1. PR #48 and PR #49: merged. Their open questions remain in their sections of the DEC-09 record (owner-review items 6 and 7).
 2. Accept this pull request: two test files and this record, no change to any page.
 
 ## Rollback
