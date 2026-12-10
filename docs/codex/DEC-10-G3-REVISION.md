@@ -1,12 +1,13 @@
 # v2.1 G3 revision · Copy and evidence review (10 December 2026)
 
-*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december).*
+*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and one addition the owner approved, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december).*
 
 ## Applied in this pull request
 
 1. **The publishing assignment's dates.** The career history said `2021`. It now says `Jun–Dec 2021`, in the same form as the other assignments. Source: the owner, 10 December (“June to December”), which agrees with the private career record. `tests/directive-pc-2026-11-25.spec.ts` checks it.
 2. **The foresight program without the company's size.** Recognition read “Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.” It now ends at “program.” On About, the same employer is described as “one of the largest U.S. auto insurers, known for usage-based pricing”. Put the headcount beside that description and it points to one company, while the site keeps employers unnamed and avoids combinations of details that identify them (7 December amendment). This reverses wording set by the 9 December evidence directive. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) and [DEC-09-EVIDENCE-DIRECTIVE.md](DEC-09-EVIDENCE-DIRECTIVE.md) now say so, and the test asserts that the count is absent. If you'd rather keep the count, revert this one line, the two rule lines and the test lines. The profile summary's form, “1 of 12 employees from an enterprise of 66,000+”, is the ratio the 9 December rule excludes, so the site keeps “a cohort of 12”.
-3. **Records.** The G4 gate row in DEC-09 and the note in [DEC-10-G5-VALIDATION.md](DEC-10-G5-VALIDATION.md) now say that PRs #48 and #49 merged. That commit landed on the G5 branch after PR #50 had merged; it is carried here unchanged.
+3. **The paper-form business case, as a proposal.** The owner, 10 December: “Yes the carbon-copy business case can be public while it's still pending as it's not specific enough to be an issue I think.” It joins the 2022– stage as `paper-form-alternatives`: “Investigated alternatives to carbon-copy forms, comparing document requirements, form fields and supplier options, and shared a business case with leadership; it remains a proposal, under feasibility review.” Three things stay out: its projected figures, the agency that issues the form it would use (which would locate the office), and the return-envelope alternative listed beside it on the résumé (its record names a carrier, so it needs a separate answer). It has no case study, so it appears in the thread only, not in the view by practice area. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) records the boundary, and a test checks it.
+4. **Records.** The G4 gate row in DEC-09 and the note in [DEC-10-G5-VALIDATION.md](DEC-10-G5-VALIDATION.md) now say that PRs #48 and #49 merged. That commit landed on the G5 branch after PR #50 had merged; it is carried here unchanged.
 
 ## Why G3 reads rough
 
@@ -65,15 +66,16 @@ Context is the employment or volunteer work the item belongs to; dates outside r
 | `usability-recovery` | Auto insurer, 2022– | Test | — | None |
 | `ai-proposal-synthesis` | Auto insurer, 2022– | Show | Downstream · used | None |
 | `ai-development-experiment` | Auto insurer, 2022– | Show | Downstream · piloted, a bounded experiment | None |
+| `paper-form-alternatives` (new, applied) | Auto insurer, 2022– | Show | Downstream · proposed | Applied in this pull request (above) |
 | The four talks under *Speaking* (the fifth entry is the mentoring below) | Auto insurer era; two with years from the record (2023, 2025) | Show | — | Each talk joins *By method* as a Show item from the same `speaking` record. Two gain their years |
 | The guest mentoring under *Speaking* | University guest, 2023 | Enable | — | None |
 
-Counted: 6 Test, 6 Show, 11 Enable, 1 left out, 1 retired. *By method* holds 23 of the 25 records; *By time* holds all of them but the retired one. **Show is the thinnest move:** every Show item comes from the current employment. The record does not support spreading it further, and the views will show that as it is.
+Counted: 6 Test, 7 Show, 11 Enable, 1 left out, 1 retired. *By method* holds 24 of the 26 records; *By time* holds all of them but the retired one. **Show is the thinnest move:** every Show item comes from the current employment. The record does not support spreading it further, and the views will show that as it is.
 
 ## Proposal 3 · Diagnosis and foresight, both visible
 
 - **Upstream** (an outcome traced back to its conditions) marks the storm workflow and claims verification: their own words say *traced* and *diagnosed*.
-- **Downstream** (an existing capability traced forward to a possibility) marks the kiln, the automation with tools already there, the proposal synthesis and the AI experiment. Each carries its status in the record's own words: realized, adopted, used or piloted. A possibility that was only proposed would say *proposed*. None on the site is, unless the owner publishes the business case below.
+- **Downstream** (an existing capability traced forward to a possibility) marks the kiln, the automation with tools already there, the proposal synthesis, the AI experiment and the paper-form business case. Each carries its status in the record's own words: realized, adopted, used, piloted or proposed. The business case is the only one marked *proposed*: it is still pending, and its words say so.
 - **No mark** on every other item. This is a mark where the words support it, not a two-way taxonomy (§7.2).
 
 ## Proposal 4 · Practice proof
@@ -88,19 +90,20 @@ These are the only new links between Practice and About, and each one is listed 
 
 ## New facts: used, held back, and questions
 
-**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln.
+**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln; the paper-form business case, without figures (owner, 10 December).
 
 **Held back:**
 
 - the company's size (applied above);
 - the product launch named in the storm story, which would date and identify the employer;
 - collaborators' names on the talks;
-- the paper-form business case's projected figures;
+- the paper-form business case's projected figures, and the agency that issues its form;
+- the return-envelope alternative on the résumé, whose record names a carrier;
 - the 2024 session's audience counts, which conflict in the record.
 
 **Your answer:**
 
-1. **The paper-form alternatives business case.** Proposed to management; implementation pending. Publish it as a downstream Show item marked *proposed*, without its projected figures, or keep it off the site?
+1. **The paper-form alternatives business case.** *Answered 10 December:* public while pending. Applied above, without its figures.
 2. **The 2024 AI-literacy session.** It is on the résumé, not the site. Add it to Speaking?
 3. **“Co-designed” or “helped design”** for the trust survey.
 4. **The guiding principle.** Keep it verbatim with the three moves under it (recommended), or replace it with the longer sentence?
@@ -146,7 +149,8 @@ The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.
 | Added | Subtracted or replaced |
 | --- | --- |
 | This record, and one README line linking it | — |
-| Two test assertions: the assignment's dates, and the count's absence | The bare year `2021` on the publishing assignment; the clause naming the company's size |
+| One career item: the paper-form business case, as a proposal | — |
+| Test assertions: the assignment's dates, the count's absence, and the business case's wording and boundary | The bare year `2021` on the publishing assignment; the clause naming the company's size |
 
 **Planned for PR 2**
 
@@ -163,7 +167,7 @@ The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.
 
 - `npm run build`: passed. That includes the type checks, a prerender of 24 routes and the public-artifact audit of 107 files.
 - `npm run check:deploy`: passed.
-- The specs that cover About, the career record, palette and interactions, on Chromium and WebKit with the unnamed-employer scan: 128 passed. One test had pinned the bare `2021` and now pins `Jun–Dec 2021`.
+- The specs that cover About, the career record, palette and interactions, on Chromium and WebKit with the unnamed-employer scan: 128 passed. One test had pinned the bare `2021` and now pins `Jun–Dec 2021`; a new assertion holds the business case to its wording, with no figures, agency or envelope alternative, and no proof link.
 - The tools type check: passed.
 - Restricted-terms scan of the diff and this record: none found.
 - Internal links and fences in the changed records: all resolve.

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, methodFamilies, practiceAreas, researchAgenda } from '../src/content/capabilities'
+import { careerEras } from '../src/content/career'
 
 /** recognition, capability discovery, engagement and honest contact. */
 const origin = 'http://127.0.0.1:4175'
@@ -85,6 +86,12 @@ test('About gives titles as held, education, and a résumé request, without nam
   expect(about).not.toContain('one of 12')
   // The publishing assignment's own dates (owner, 10 December; the private career record).
   expect(about).toContain('Jun–Dec 2021')
+  // The paper-form business case is public while pending, as a proposal (owner, 10 December), with no projected figures,
+  // no issuing agency and no return-envelope alternative.
+  expect(about).toContain('shared a business case with leadership; it remains a proposal, under feasibility review')
+  const paperForm = careerEras.flatMap(era => era.parts).find(part => part.id === 'paper-form-alternatives')!
+  expect(paperForm.text).not.toMatch(/\d|%|envelope|DMV|motor vehicle|sav/i)
+  expect(paperForm.proof).toBeUndefined()
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })
 
