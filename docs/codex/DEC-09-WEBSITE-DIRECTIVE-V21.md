@@ -172,7 +172,7 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 | G2 Threshold and vertical slice | **Built, awaiting owner review in motion.** A/B recordings at 1440 px (A: camera with complete words; B: camera with cumulative reveal) at the same viewport, duration, content and renderer; a reconstructed comparison with the retired withdrawal path; scrub frames at p = 0, .25, .5, .75 and 1; the journey home → work → Claims → How I know → Back → Back; skip, keyboard, phone, reduced-motion and no-JavaScript variants. Not accepted until the owner reviews it. |
 | G3 Professional coherence | Not started. |
 | G4 Extension | Not started; the §6.5 handoff is proposed here. |
-| G5 Validation | See the pull request for the commands that ran and their results. |
+| G5 Validation | **Run, with two test findings** (below). Owner review before merge. |
 
 ## Acceptance criteria
 
@@ -189,12 +189,23 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 | V09 | Automated pass at 960, 961, 961.5, 962 and 1440 px; reflow at 320 px. |
 | V10 | Hero links to the four investigations and the work collection. Journey recorded at 1440 px (entrance → Selected work → Claims → How I know → Back → Back): Back returns to the scroll position the reader left and the entrance does not replay; the same journey at phone width, with reduced motion and without JavaScript, opens complete. No spatial handoff yet. |
 | V11–V13 | Not affected (Claims lenses unchanged from PR #42). |
-| V14 | Full regression suite and public-artifact audit: see the pull request. |
+| V14 | Public-artifact audit passed (107 files); full Chromium regression suite 433 of 434, the one failure a recorded pre-existing defect (below). |
 | V15 | axe passes on the hero at desktop and 320 px. Manual screen-reader and touch checks not done. |
 | V16 | No loop after rest; renderer destroyed; eager JavaScript unchanged. Memory and frame timing not measured. |
 | V17 | No comprehension study run. The protocol in §12 is the next step. |
 | V18 | Rollback below; no automatic release. |
 | V19 | Measured above; owner review of targets and departures pending. |
+
+## G5 · Validation (9 December, this container)
+
+| Check | Result |
+|---|---|
+| `npm run build` (type checks, Vite, prerender of 24 routes, public-artifact audit) | Passed; audit found no fixture or private canaries in 107 files |
+| `npm run check:deploy` (`wrangler deploy --dry-run`) | Passed |
+| Full suite, Chromium, with the unnamed-employer scan | 433 passed, 1 failed: the experiment note on the fixture homepage `/` ignored Enter once. It is the open defect recorded in [EDGE-CASE-PROTOTYPE.md](EDGE-CASE-PROTOTYPE.md) (fixture homepage, no boot script, 320 px with reduced motion, so the entrance cannot run); rerun 15 of 15 passed |
+| Changed specs (construction, choreography, homepage, interactions, palette) on Firefox and WebKit | 123 passed, 1 failed: WebKit's reduced-motion check on `/practice/` read the travelling mark's pause once at load, before hydration applied it (main 0 of 24, this branch 4 of 28). The test now waits for the same condition; afterwards WebKit 20 of 20, Firefox 10 of 10, Chromium interactions 36 of 36 |
+| Motion recordings (headless Chromium, automated, not a human observation) | A/B at 1440 px on the final build; journey, skip, keyboard, phone, reduced-motion and no-JavaScript variants; no page errors in these runs |
+| Not run here | Full Firefox, WebKit and mobile WebKit suites (CI runs them on the pull request); `npm run test:thoughts` and `npm run test:atlas` (their code is untouched); manual screen-reader, touch-device and comfort checks |
 
 ## Pre-existing finding, not changed here
 
