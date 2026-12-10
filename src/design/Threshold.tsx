@@ -3,7 +3,7 @@ import { publicPath } from '../public-path'
 import type { ThresholdRenderer } from './threshold-canvas'
 import { setbackPath } from '../construction/deco'
 import { sampleBeats, type ChoreographyState } from '../construction/choreography'
-import { ENTRANCE_FAILSAFE_MS, ENTRANCE_MS, entranceKey, heroEntrance, thresholdMotionQuery } from './threshold-entrance'
+import { ENTRANCE_FAILSAFE_MS, ENTRANCE_FRAME_BUDGET, ENTRANCE_MS, entranceKey, heroEntrance, thresholdMotionQuery } from './threshold-entrance'
 
 export { thresholdMotionQuery }
 
@@ -29,8 +29,9 @@ const release = (stage: HTMLElement) => { for (const [, element] of blocks(stage
  * On an eligible first visit (decided before first paint by the boot script in threshold-entrance.ts), one bounded
  * sequence runs once: the camera approaches the registered point while pitching, and the hero's text blocks enter
  * behind a moving aperture in reading order, all sampled from one progression. Any input (wheel, touch, pointer,
- * key, focus, scroll), a hidden tab, a changed preference, a missing renderer or "Show all" settles it at once. It
- * never replays on Back, and the renderer is released when it settles.
+ * key, focus, scroll), a hidden tab, a changed preference, a missing renderer, a device too slow to draw it (see
+ * ENTRANCE_FRAME_BUDGET) or "Show all" settles it at once. It never replays on Back, and the renderer is released when
+ * it settles.
  */
 export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null> }) {
   const host = useRef<HTMLElement>(null), canvas = useRef<HTMLCanvasElement>(null), settleRef = useRef<(state: ChoreographyState) => void>(() => {})
@@ -49,12 +50,14 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
     try { sessionStorage.setItem(entranceKey, 'seen') } catch { /* without storage the entrance can still settle */ }
     reveal(hero, 0)
     setState('running')
-    let renderer: ThresholdRenderer | null = null, frame = 0, start = 0, done = false
+    let renderer: ThresholdRenderer | null = null, frame = 0, start = 0, done = false, previous = 0
+    const costs: number[] = []
     let query: MediaQueryList | null = null
     try { query = window.matchMedia(thresholdMotionQuery) } catch { /* settles below */ }
-    const settle = (reason: ChoreographyState) => {
+    const settle = (reason: ChoreographyState, cause?: 'frame-budget' | 'renderer' | 'context-lost') => {
       if (done) return
       done = true
+      if (cause) figure.dataset.cause = cause
       if (frame) cancelAnimationFrame(frame)
       clearTimeout(failsafe)
       html.removeAttribute('data-entrance'); release(hero)
@@ -65,13 +68,30 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
     }
     settleRef.current = settle
     // The renderer has this long to be ready; otherwise the page rests complete.
-    const failsafe = setTimeout(() => settle('failed'), ENTRANCE_FAILSAFE_MS)
+    const failsafe = setTimeout(() => settle('failed', 'renderer'), ENTRANCE_FAILSAFE_MS)
+    // Draws one frame and reports whether the device keeps up (ENTRANCE_FRAME_BUDGET): if frames run slow, fewer
+    // pixels first; if they still do, the entrance gives way. Times are real (performance.now), never the frame clock.
+    const drawn = (progress: number) => {
+      const began = performance.now()
+      renderer!.draw(progress)
+      const took = performance.now() - began
+      if (took > ENTRANCE_FRAME_BUDGET.stallMs) { settle('failed', 'frame-budget'); return false }
+      if (previous) costs.push(Math.max(took, began - previous))
+      previous = began
+      if (costs.length > ENTRANCE_FRAME_BUDGET.window) costs.shift()
+      if (costs.length < ENTRANCE_FRAME_BUDGET.window || [...costs].sort((a, b) => a - b)[costs.length >> 1] <= ENTRANCE_FRAME_BUDGET.frameMs) return true
+      costs.length = 0
+      if (renderer!.lower()) return true
+      settle('failed', 'frame-budget')
+      return false
+    }
     const tick = (now: number) => {
       frame = 0
       if (done || !renderer) return
       if (!start) start = now
       const progress = Math.min(1, (now - start) / ENTRANCE_MS)
-      renderer.draw(progress); reveal(hero, progress)
+      if (!drawn(progress)) return
+      reveal(hero, progress)
       figure.dataset.progress = progress.toFixed(3)
       if (progress >= 1) settle('settled'); else frame = requestAnimationFrame(tick)
     }
@@ -80,7 +100,7 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
     const onVisibility = () => { if (document.hidden) interrupt() }
     const onPreference = () => { if (!query?.matches) interrupt() }
     const onResize = () => renderer?.resize()
-    const lost = (event: Event) => { event.preventDefault(); settle('failed') }
+    const lost = (event: Event) => { event.preventDefault(); settle('failed', 'context-lost') }
     const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
     function unlisten() {
       inputs.forEach(type => window.removeEventListener(type, interrupt, { capture: true }))
@@ -100,11 +120,12 @@ export function Threshold({ stage }: { stage: React.RefObject<HTMLElement | null
     import('./threshold-canvas').then(({ mountThreshold }) => {
       if (done) return
       renderer = mountThreshold(element, figure)
-      if (!renderer) return settle('failed')
+      if (!renderer) return settle('failed', 'renderer')
       clearTimeout(failsafe)
-      renderer.draw(0); setLive(true)
+      if (!drawn(0)) return
+      setLive(true)
       frame = requestAnimationFrame(tick)
-    }).catch(() => settle('failed'))
+    }).catch(() => settle('failed', 'renderer'))
     return () => settle('skipped')
   }, [eligible, stage])
 
