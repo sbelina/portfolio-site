@@ -139,7 +139,7 @@ export const careerHistory: readonly HistoryRow[] = [
   { years: 'Jul 2019–Jul 2022', role: 'Product Zone Specialist', setting: 'A global consumer-technology company', note: 'One continuous employment: retail was the home role, with the assignments listed with it. Dates after the last assignment are not recorded here.', assignments: [
     { years: 'Nov 2019–Jan 2020', text: 'Selected for Creative, a career experience in retail teaching' },
     { years: 'Aug 2020–Jun 2021', text: 'Service Chat Specialist, remote customer support; selected for advanced order support in October 2020' },
-    { years: '2021', text: 'Publishing Specialist, sales enablement: a six-month contract loan-in', proof: { label: 'Knowledge publishing', href: '/investigations/knowledge-publishing/' } },
+    { years: 'Jun–Dec 2021', text: 'Publishing Specialist, sales enablement: a six-month contract loan-in', proof: { label: 'Knowledge publishing', href: '/investigations/knowledge-publishing/' } },
   ] },
   { years: '2020', role: 'Co-founder; Creative Director & Technical Lead (May–December)', setting: 'Vote Huntsville, a volunteer civic-information nonprofit', note: 'Active leadership in 2020; later consultation on request is separate.', assignments: [
     { text: 'Civic information service', proof: { label: 'Vote Huntsville', href: '/investigations/civic-service/' } },
@@ -159,10 +159,11 @@ export const education = { degree: 'BA, Interdisciplinary Design', school: 'Iowa
 
 /**
  * Recognition.
- * From the owner's résumé of 23 November 2026; the employer stays unnamed.
+ * From the owner's résumé of 23 November 2026; the employer stays unnamed. The company's size is not published (G3 revision,
+ * 10 December 2026, approved by the owner's merge): beside the employer's description it would nearly identify it.
  */
 export const recognition = [
-  { year: '2026', text: 'Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.' },
+  { year: '2026', text: 'Selected for a cohort of 12 in an enterprise strategic foresight program.' },
 ] as const
 
 /** Talks and guest teaching, from the owner's résumés and answers; the employer stays unnamed. Text is optional. */

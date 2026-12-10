@@ -1,0 +1,175 @@
+# v2.1 G3 revision · Copy and evidence review (10 December 2026)
+
+*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december).*
+
+## Applied in this pull request
+
+1. **The publishing assignment's dates.** The career history said `2021`. It now says `Jun–Dec 2021`, in the same form as the other assignments. Source: the owner, 10 December (“June to December”), which agrees with the private career record. `tests/directive-pc-2026-11-25.spec.ts` checks it.
+2. **The foresight program without the company's size.** Recognition read “Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.” It now ends at “program.” On About, the same employer is described as “one of the largest U.S. auto insurers, known for usage-based pricing”. Put the headcount beside that description and it points to one company, while the site keeps employers unnamed and avoids combinations of details that identify them (7 December amendment). This reverses wording set by the 9 December evidence directive. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) and [DEC-09-EVIDENCE-DIRECTIVE.md](DEC-09-EVIDENCE-DIRECTIVE.md) now say so, and the test asserts that the count is absent. If you'd rather keep the count, revert this one line, the two rule lines and the test lines. The profile summary's form, “1 of 12 employees from an enterprise of 66,000+”, is the ratio the 9 December rule excludes, so the site keeps “a cohort of 12”.
+3. **Records.** The G4 gate row in DEC-09 and the note in [DEC-10-G5-VALIDATION.md](DEC-10-G5-VALIDATION.md) now say that PRs #48 and #49 merged. That commit landed on the G5 branch after PR #50 had merged; it is carried here unchanged.
+
+## Why G3 reads rough
+
+Observed on the live About page (`main` at `b84352f`) against §1.1: “A clear professional proposition comes before methodological sophistication. The user should not have to independently reconstruct the recurring capability from a chronological résumé.”
+
+- **The proposition arrives late, and in many versions.** Before the career, a reader meets the H1, the lead, the tagline, the specialization sentence, the practice sentence, the guiding principle, the purpose, the research philosophy, three positioning statements, the differentiator, the continuing-questions line and three readiness examples. That is sixteen statements of what Sami does, in different words, ahead of any of the evidence for them.
+- **The career appears four times.** It appears as the thread by time, as the folded view by practice area, as the history table and as the readiness examples. The storm workflow then has a section of its own after the history. Each version words the same work differently: the history row “Claims process investigation, guide and training” covers what the thread calls “Diagnosed operational failures…”, and the guide itself has no line in the thread.
+- **The view by kind of work doesn't use the practice.** It groups by the five practice areas. Practice is organised by Test. Show. Enable. So About's grouping and Practice's method never meet. It also shows only 10 of the 19 contributions: the rule that keeps it honest (proof on the site from the item's own period) leaves out everything from 2012 to 2019. That earlier work is where the method first shows, and §1.1 names the transfer of methods across domains as the differentiator.
+- **Diagnosis is visible; foresight barely is.** §1.1 makes them complementary: diagnosis traces outcomes upstream to conditions, and foresight traces existing capabilities downstream to possibilities. The record has downstream work (an unused kiln turned into a ceramics course; repetitive entry automated with tools already there; 38 proposals turned into 8 options). Nothing on About marks it.
+- **One guard reads as an explanation.** The *Later work:* label on the accessibility item is correct: the proof is from a later period. But it gives the reader a caveat where they expected a fact.
+
+## Proposal 1 · Lead with the main point
+
+| | Now | Proposed |
+|---|---|---|
+| H1 | “I investigate why outcomes and their explanations part ways.” | Unchanged |
+| Lead | “I investigate the human, informational, and operational conditions shaping outcomes…” | The owner's words, verbatim: “I know people, and I know tech. My expertise is making it easier for each to improve the work of the other.” The current lead moves to Practice, which explains those conditions (*your answer*) |
+| Guiding principle | “I investigate what else is possible through understanding what already exists.” (approved 8 December) | Unchanged, with the owner's three clauses as the practice's three moves below it: **Test** “testing assumptions”, **Show** “communicating potential futures”, **Enable** “empowering teams to lead their own investigations” (*recommended*). The alternative is to replace the principle with the owner's longer sentence, “I investigate what's possible through understanding what currently exists, testing assumptions, communicating potential futures, and empowering teams to lead their own investigations.” That changes an approved line (*your answer*) |
+| Specialization, practice and purpose sentences | Kept | Kept |
+| *Where my work begins*: research philosophy, three positioning statements, differentiator | On About | The philosophy and the three statements move to Practice: they describe the practice, not the person. The differentiator stays on About as the first line of the career section, because the career is its evidence (*your answer*) |
+| *What I'm ready to lead* | Three areas, each with an example that repeats a career item | One short *Next* note, merged with the thread's existing *Next* stage; the examples are already in the career views (*recommended*) |
+
+## Proposal 2 · One record, two views
+
+The thread becomes one list of the same records, shown two ways, with one switch between them (§7 About/Career Thread; CD-02, CD-09).
+
+- **By time**: employment bands, newest first, with dated assignments and their contributions inside. Vote Huntsville is a parallel lane in 2020. This view carries each history-table row's years, role, setting and note, so the table can go (*your answer*: the table is the conventional form some readers look for first).
+- **By method**: Test, Show, Enable. Each item keeps its id, its words, its context and period, its proof link and its practice areas, which stay as labels.
+- **Moving between views**: the same elements move between the views, with motion only under the rules in `src/design/motion.css`. With reduced motion they switch at once. Without JavaScript, both views read in order.
+- **A frame label for each view** says what changed, what stayed and what is left out, in the form `FIG · FRAME · caveat`. For example: “FIG · BY METHOD · the same 23 items, grouped by the move each shows · one item left out: the repair work shows none of the three”.
+- **No lines between contexts.** Items sharing a move are shown side by side. Nothing claims that one context led to another (§7.2: similarity is not proof of transfer).
+
+### Every item, as proposed
+
+Context is the employment or volunteer work the item belongs to; dates outside recorded assignments are not inferred. The direction column is explained under Proposal 3.
+
+| Item (site id) | Context, period | Move | Direction | Proposed change to its words |
+|---|---|---|---|---|
+| `hosting-consulting` | Web-hosting company, 2012–2013 | Enable | — | None |
+| `camp-arts-program` | Summer camp, 2015–2016 | Enable | Downstream · realized | “restored a kiln” → “restored an unused kiln” (from the record) |
+| `client-discovery-plan` | Web design firm, 2017–2018 | Test | — | Keeps only the assessment, in the history row's words: “Assessed prospective clients’ websites, technology and online presence with a newly hired sales manager, for sales conversations”. Its second clause moves to the next item. The id stays |
+| `design-department-standards` | Web design firm, 2017–2018 | Enable | — | Gains “built a reusable plan of sales, project-management and design handoffs” |
+| `repair-technical-lead` | Device-repair provider, 2018–2019 | Left out of *By method* | — | None; named in the frame label as left out |
+| `accessibility-in-the-build` | 2012–2019 era | Retired (*your answer*) | — | Its words repeat the accessibility standards in `design-department-standards`, and its only proof is later work, which `ai-development-experiment` already links. Retiring it removes the *Later work:* link |
+| `storm-workflow` | Consumer technology, remote support, Aug 2020–Jun 2021 | Test | Upstream | None. The standalone storm section folds into this item as its expansion, with its FIG label |
+| `representation-audit` | Consumer technology, publishing, Jun–Dec 2021 | Test | — | None |
+| `tag-audit` | Consumer technology, publishing, Jun–Dec 2021 | Enable | — | None |
+| `learning-collections` | Consumer technology, publishing, Jun–Dec 2021 | Enable | — | Drop “on a six-month assignment”: the period now carries it |
+| `community-programming` | Consumer technology, 2019–2022 | Enable | — | None |
+| `vote-huntsville` | Volunteer civic information, May–Dec 2020 | Enable | — | None |
+| `claims-verification` | Auto insurer, 2022– | Test | Upstream | None |
+| `claims-guide` (new) | Auto insurer, 2022– | Enable | — | “Facilitated the knowledge sessions behind a collective claims guide, and originated and delivered the roadshow that took it to other teams; it is still in use in all four offices”. The words come from the Claims case; proof goes to the Claims case (*recommended*) |
+| `operational-automation` | Auto insurer, 2022– | Enable | Downstream · adopted | None |
+| `administrators-binder` | Auto insurer, 2022– | Enable | — | None |
+| `trust-survey` | Auto insurer, 2022– | Test | — | Add “; the survey drew more than 800 responses in nine days”, already published on the Brand trust case. *Your answer*: the profile says “co-designed”; the site says “helped design” (9 December correction). Pick one |
+| `usability-recovery` | Auto insurer, 2022– | Test | — | None |
+| `ai-proposal-synthesis` | Auto insurer, 2022– | Show | Downstream · used | None |
+| `ai-development-experiment` | Auto insurer, 2022– | Show | Downstream · piloted, a bounded experiment | None |
+| The four talks under *Speaking* (the fifth entry is the mentoring below) | Auto insurer era; two with years from the record (2023, 2025) | Show | — | Each talk joins *By method* as a Show item from the same `speaking` record. Two gain their years |
+| The guest mentoring under *Speaking* | University guest, 2023 | Enable | — | None |
+
+Counted: 6 Test, 6 Show, 11 Enable, 1 left out, 1 retired. *By method* holds 23 of the 25 records; *By time* holds all of them but the retired one. **Show is the thinnest move:** every Show item comes from the current employment. The record does not support spreading it further, and the views will show that as it is.
+
+## Proposal 3 · Diagnosis and foresight, both visible
+
+- **Upstream** (an outcome traced back to its conditions) marks the storm workflow and claims verification: their own words say *traced* and *diagnosed*.
+- **Downstream** (an existing capability traced forward to a possibility) marks the kiln, the automation with tools already there, the proposal synthesis and the AI experiment. Each carries its status in the record's own words: realized, adopted, used or piloted. A possibility that was only proposed would say *proposed*. None on the site is, unless the owner publishes the business case below.
+- **No mark** on every other item. This is a mark where the words support it, not a two-way taxonomy (§7.2).
+
+## Proposal 4 · Practice proof
+
+Practice's six stages each link one case. Each move gains one line, “Also in the career”, with two items from different contexts that link to About's *By method* view:
+
+- **Test**: the storm workflow (consumer technology) and claims verification (auto insurer).
+- **Show**: proposal synthesis and the talks. Both are from the current employment, and the line will say so.
+- **Enable**: the administrators' binder (auto insurer) and Vote Huntsville (civic, 2020).
+
+These are the only new links between Practice and About, and each one is listed here for review (§7.2: show only reviewed links).
+
+## New facts: used, held back, and questions
+
+**Used, all already public or from the owner:** 800+ responses in nine days (Brand trust case); “June to December”; the two talk years; “unused” kiln.
+
+**Held back:**
+
+- the company's size (applied above);
+- the product launch named in the storm story, which would date and identify the employer;
+- collaborators' names on the talks;
+- the paper-form business case's projected figures;
+- the 2024 session's audience counts, which conflict in the record.
+
+**Your answer:**
+
+1. **The paper-form alternatives business case.** Proposed to management; implementation pending. Publish it as a downstream Show item marked *proposed*, without its projected figures, or keep it off the site?
+2. **The 2024 AI-literacy session.** It is on the résumé, not the site. Add it to Speaking?
+3. **“Co-designed” or “helped design”** for the trust survey.
+4. **The guiding principle.** Keep it verbatim with the three moves under it (recommended), or replace it with the longer sentence?
+5. **The current About lead and *Where my work begins*.** Move them to Practice?
+6. **The history table.** Replace it with the *By time* view?
+7. **`accessibility-in-the-build`.** Retire it?
+8. **The seller program's size.** About 10,000 sellers across 73 partner organizations. You cleared it on 4 December, but on a branch that never merged, so it is not published. If it is still cleared, it goes once, on the Knowledge publishing case, as the program's scope. It does not go on About.
+
+**Not in scope here:** the profile summary's lines on Field Notes (“epistemic isolation, organizational learning and emerging possibilities”) and “Human flourishing drives my work”. The research philosophy already ends on human flourishing.
+
+## The next two pull requests
+
+- **PR 2: the two views.** One record list in `src/content/career.ts`. `CareerThread` renders *By time* and *By method* with a switch: two buttons with `aria-pressed`, keeping focus on the switch. The same item elements move between the views. Frame labels as above. It applies the answers to Proposals 1–3.
+  - Tests:
+    - every record appears in each view, except the declared omission;
+    - the same id carries the same words in both views;
+    - no line or edge appears between contexts;
+    - reduced motion switches at once;
+    - the switch works from the keyboard;
+    - axe;
+    - no sideways scrolling at 1440 and 375 px;
+    - the dead-CSS check.
+  - Its subtraction ledger is below.
+- **PR 3: Practice proof and the reader test.** It adds the three “Also in the career” lines, then runs the reader test below on the merged About.
+
+### Reader test (G3 acceptance)
+
+The protocol follows [READER-EVALUATION-PROTOCOL.md](READER-EVALUATION-PROTOCOL.md).
+
+1. **Readers.** Five people who have not seen the site each get two minutes on About: three at 1440 px and two at 375 px.
+2. **Questions,** asked with the page closed:
+   - In one sentence, what does Sami do that recurs from job to job?
+   - Name two places it showed up.
+   - For one of them, what was Sami's part, and where would you check it?
+3. **Pass.** At least four of the five name a recurring capability (not a job title or an industry), and two contexts from different employments. A reader who states a transfer the site does not claim, such as “the storm work led to the claims work”, counts as a failure of “no unsupported transfer”.
+4. **Baseline.** Run it once on the current About before PR 2, so the change is measured rather than assumed.
+5. **Reporting.** These are human observations. They are reported separately from automated checks and from any simulation.
+
+## Subtraction ledger
+
+**This pull request**
+
+| Added | Subtracted or replaced |
+| --- | --- |
+| This record, and one README line linking it | — |
+| Two test assertions: the assignment's dates, and the count's absence | The bare year `2021` on the publishing assignment; the clause naming the company's size |
+
+**Planned for PR 2**
+
+| Added | Subtracted or replaced |
+| --- | --- |
+| *By method* (Test, Show, Enable), with direction and status marks | The folded view by practice area (the areas stay as labels on each item) |
+| Frame labels for the two views | The *Later work:* link, if `accessibility-in-the-build` retires |
+| The claims guide as an item | The history table's separate list, if *By time* replaces it |
+| The talks as Show items | The standalone storm section (folded into its item); *What I'm ready to lead* (reduced to a *Next* note); the duplicate “What I owned” lists inside each stage |
+
+## Checks
+
+**Run on this branch:**
+
+- `npm run build`: passed. That includes the type checks, a prerender of 24 routes and the public-artifact audit of 107 files.
+- `npm run check:deploy`: passed.
+- The specs that cover About, the career record, palette and interactions, on Chromium and WebKit with the unnamed-employer scan: 128 passed. One test had pinned the bare `2021` and now pins `Jun–Dec 2021`.
+- The tools type check: passed.
+- Restricted-terms scan of the diff and this record: none found.
+- Internal links and fences in the changed records: all resolve.
+
+**Not run:** the full suite on four browsers. The change is two lines of content, so the full suite is left to CI and to PR 2.
+
+## Rollback
+
+Revert the merge commit. Merging restores nothing else on its own, because nothing else changed. To keep the dates but restore the company's size, revert only the recognition line, the two rule lines and the two test lines.

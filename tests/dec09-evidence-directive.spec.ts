@@ -62,7 +62,7 @@ test('career history is dated, newest first, with assignments under one employme
   const consumer = careerHistory.filter(row => row.setting.includes('consumer-technology'))
   expect(consumer).toHaveLength(1)
   expect(consumer[0].years).toBe('Jul 2019–Jul 2022')
-  expect(consumer[0].assignments?.map(part => part.years)).toEqual(['Nov 2019–Jan 2020', 'Aug 2020–Jun 2021', '2021'])
+  expect(consumer[0].assignments?.map(part => part.years)).toEqual(['Nov 2019–Jan 2020', 'Aug 2020–Jun 2021', 'Jun–Dec 2021'])
   // The 2017 role is described by function; its official title is not asserted.
   const firm = careerHistory.find(row => row.setting === 'A web design firm')!
   expect(firm.years).toBe('Jul 2017–Jan 2018')

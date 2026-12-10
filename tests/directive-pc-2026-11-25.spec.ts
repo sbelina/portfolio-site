@@ -78,9 +78,13 @@ test('About gives titles as held, education, and a résumé request, without nam
   expect(about).toContain('Iowa State University')
   // The résumé is by request through Contact (owner, 8 December: D5).
   expect(about).toContain('<a href="/contact/?reason=employment">Request my résumé</a>')
-  // A cohort of 12 at a company of 66,000+, never a selection ratio (evidence directive, 9 December).
-  expect(about).toContain('a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees')
+  // A cohort of 12, never a selection ratio (evidence directive, 9 December). The company's size is not published
+  // (G3 revision, 10 December): beside the employer's description it would nearly identify it.
+  expect(about).toContain('a cohort of 12 in an enterprise strategic foresight program')
+  expect(about).not.toContain('66,000')
   expect(about).not.toContain('one of 12')
+  // The publishing assignment's own dates (owner, 10 December; the private career record).
+  expect(about).toContain('Jun–Dec 2021')
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })
 
