@@ -6,9 +6,9 @@ import React from 'react'
  */
 export const caseStructures: Readonly<Record<string, { name: string; text: string }>> = {
   'claims-operations': { name: 'Directed path', text: 'The check moves ahead of payment.' },
-  'brand-research': { name: 'Two independent axes', text: 'Agreement and influence, measured apart.' },
-  'enterprise-ai': { name: 'Many-to-few mapping', text: 'Thirty-eight proposals onto eight challenges.' },
-  telematics: { name: 'Two nodes, no edge', text: 'A usability score and a recommendation score, unconnected.' },
+  'brand-research': { name: 'Two separate scales', text: 'Agreement and trust influence, asked separately.' },
+  'enterprise-ai': { name: 'Many-to-few mapping', text: 'Thirty-eight proposals onto eight challenge areas.' },
+  telematics: { name: 'Two nodes, kept apart', text: 'A usability score and a recommendation score measure different things.' },
   'civic-service': { name: 'A path across a tree', text: 'One resident question crosses several offices.' },
   'accessibility-ai': { name: 'A loop and an outside check', text: 'The agent’s cycle, and a human review outside it.' },
   'operational-friction': { name: 'Contraction', text: 'Repeated steps merged into one shortcut.' },
@@ -19,12 +19,25 @@ export const caseStructures: Readonly<Record<string, { name: string; text: strin
 const node = (x: number, y: number, key?: string, turn = false) => <circle key={key ?? `${x}-${y}`} cx={x} cy={y} r={turn ? 4.5 : 3} className={turn ? 'pc-legend-turn' : 'pc-struct-node'}/>
 const edge = (x1: number, y1: number, x2: number, y2: number, kind: 'ink' | 'thread' | 'faint' = 'ink') => <path key={`${x1}${y1}${x2}${y2}${kind}`} d={`M${x1} ${y1}L${x2} ${y2}`} className={kind === 'thread' ? 'pc-legend-thread' : 'pc-legend-ink'} strokeDasharray={kind === 'faint' ? '2 4' : undefined}/>
 
+/**
+ * The 38 proposals as a loose field (directive v2.1 G4). Positions are composition: a fixed jitter, so the
+ * prerendered page and the browser draw the same field. Which proposal went to which area is not published,
+ * so no proposal is joined to an area, and the eight areas are drawn alike.
+ */
+const proposals = Array.from({ length: 38 }, (_, i) => {
+  const column = i % 6, row = Math.floor(i / 6)
+  const jitter = (n: number) => Math.round(Math.sin(i * 12.9898 + n * 78.233) * 43758.5453 % 1 * 20) / 10
+  return [10 + column * 9 + jitter(1), 5 + row * 6.2 + jitter(2)] as const
+})
+const areas = [124, 144].flatMap(x => [9, 19, 29, 39].map(y => [x, y] as const))
+const scaleTicks = [20, 50, 80, 110, 140]
+
 /** The graph for one case, drawn in a 160 × 48 box. */
 export function StructureDrawing({ slug }: { slug: string }) {
   switch (slug) {
     case 'claims-operations': return <>{edge(14, 30, 56, 30, 'thread')}{edge(56, 30, 100, 30)}{edge(100, 30, 146, 30)}<path d="M86 30l-6-3.5v7zM132 30l-6-3.5v7z" className="pc-struct-node"/><path d="M122 24C112 6 70 6 60 22" className="pc-legend-ink" strokeDasharray="2 3" fill="none"/>{node(14, 30)}{node(56, 30, 'check', true)}{node(100, 30)}{node(146, 30)}</>
-    case 'brand-research': return <>{edge(20, 44, 20, 4)}{edge(20, 44, 150, 44)}{[[40, 12], [62, 34], [85, 20], [104, 38], [128, 10], [140, 28]].map(([x, y]) => node(x, y))}</>
-    case 'enterprise-ai': { const left = Array.from({ length: 7 }, (_, i) => [14, 5 + i * 6.3]); const right = [[140, 8], [140, 20], [140, 32], [140, 42]]; return <>{left.map(([x, y], i) => edge(x, y, right[i % 4][0], right[i % 4][1], 'faint'))}{left.map(([x, y]) => node(x, y))}{right.map(([x, y], i) => node(x, y, `r${i}`, i === 0))}</> }
+    case 'brand-research': return <>{[16, 34].map(y => <React.Fragment key={y}>{edge(20, y, 140, y)}<path d={scaleTicks.map(x => `M${x} ${y - 3}V${y + 3}`).join('')} className="pc-legend-ink"/></React.Fragment>)}</>
+    case 'enterprise-ai': return <>{proposals.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="1.4" className="pc-struct-node" data-proposal=""/>)}{edge(70, 24, 108, 24, 'thread')}<path d="M108 24l-6-3.5v7z" className="pc-struct-node"/>{areas.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" className="pc-struct-node" data-area=""/>)}</>
     case 'telematics': return <>{node(36, 24, 'a', true)}{node(124, 24)}{edge(46, 24, 70, 24, 'faint')}{edge(90, 24, 114, 24, 'faint')}<path d="M76 18L84 30M84 18L76 30" className="pc-legend-thread"/></>
     case 'civic-service': return <>{edge(80, 6, 30, 26)}{edge(80, 6, 80, 26)}{edge(80, 6, 130, 26)}{[[30, 26], [80, 26], [130, 26]].map(([x, y]) => [edge(x, y, x - 12, 42), edge(x, y, x + 12, 42)])}{node(80, 6)}{[30, 80, 130].map(x => node(x, 26))}{[18, 42, 68, 92, 118, 142].map(x => node(x, 42))}<path d="M18 42C50 36 60 46 92 42S130 36 142 42" className="pc-legend-thread"/></>
     case 'accessibility-ai': return <>{edge(40, 10, 70, 38)}{edge(70, 38, 10, 38)}{edge(10, 38, 40, 10)}{node(40, 10)}{node(70, 38)}{node(10, 38)}{edge(70, 38, 130, 24, 'faint')}{node(130, 24, 'human', true)}</>

@@ -53,8 +53,8 @@ export function AskItDifferently() {
   </section>
 }
 
-// Thirty-eight proposals and eight areas are counts. How many proposals each area holds, and the areas' names, are
-// not published, so the grouped view draws the eight areas alike and counts nothing inside them: drawing group sizes
+// Thirty-eight proposals and eight areas are the figures as recorded. How many proposals each area holds, and the
+// areas' names, are not published, so the grouped view draws the eight areas alike and counts nothing inside them: drawing group sizes
 // would invent weights the record does not hold (directive v2.1 §7.1 and §8.1).
 const proposals = 38
 const areas = 8
@@ -63,18 +63,20 @@ const areas = 8
 export function ProposalsToProblems() {
   const [enhanced, setEnhanced] = useState(false)
   const [grouped, setGrouped] = useState(true)
+  const [announced, setAnnounced] = useState(false)
   useEffect(() => setEnhanced(true), [])
   const scattered = <div className="case-dots" role="img" aria-label={`${proposals} separate proposals`}>{Array.from({ length: proposals }, (_, index) => <span key={index} className="case-dot"/>)}</div>
-  const clustered = <ol className="case-areas" aria-label="Eight shared challenge areas">{Array.from({ length: areas }, (_, index) => <li key={index}>Challenge area {index + 1}</li>)}</ol>
+  const clustered = <ul className="case-areas" role="list" aria-label="Eight shared challenge areas">{Array.from({ length: areas }, (_, index) => <li key={index}>Challenge area {index + 1}</li>)}</ul>
   return <section className="case-visual" aria-labelledby="proposals-title">
     <p className="case-visual-kicker">Try it</p>
     <h2 id="proposals-title">From proposals to problems</h2>
     <p className="case-visual-count"><strong className="case-visual-number">{areas}</strong> <span>challenge areas, from {proposals} proposals</span></p>
     <p>Thirty-eight proposals read as thirty-eight separate needs. Grouped by the challenge each one addressed, they became eight areas teams could discuss and choose among.</p>
     {enhanced ? <>
-      <fieldset className="case-visual-controls"><legend>Show the proposals</legend>{[false, true].map(value => <label key={String(value)}><input type="radio" name="proposals-view" checked={grouped === value} onChange={() => setGrouped(value)}/>{value ? 'Grouped into challenge areas' : 'One by one'}</label>)}</fieldset>
-      <div aria-live="polite">{grouped ? clustered : scattered}</div>
+      <fieldset className="case-visual-controls"><legend>Show the proposals</legend>{[false, true].map(value => <label key={String(value)}><input type="radio" name="proposals-view" checked={grouped === value} onChange={() => { setGrouped(value); setAnnounced(true) }}/>{value ? 'Grouped into challenge areas' : 'One by one'}</label>)}</fieldset>
+      {grouped ? clustered : scattered}
+      <p className="sr-only" aria-live="polite">{announced ? grouped ? `Showing ${areas} challenge areas, drawn alike.` : `Showing ${proposals} separate proposals.` : ''}</p>
     </> : <div className="case-visual-pair"><div><h3>One by one</h3>{scattered}</div><div><h3>Grouped into challenge areas</h3>{clustered}</div></div>}
-    <p className="case-visual-caption">FIG · Interpretive synthesis · 38 proposals and 8 areas are counts; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike</p>
+    <p className="case-visual-caption">FIG · Interpretive synthesis · 38 proposals and 8 areas as recorded; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike</p>
   </section>
 }

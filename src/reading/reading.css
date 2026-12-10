@@ -286,7 +286,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .case-visual-card dt { font-size: .78rem; font-weight: 650; color: var(--reading-muted); }
 .case-visual-card dd { margin: 0; }
 .case-visual-caption { margin: 1rem 0 0; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-muted); }
-/* One dot per proposal: 38 is a count. The areas hold no dots, because how many proposals each holds is not published. */
+/* One dot per proposal, as recorded. The areas hold no dots, because how many proposals each holds is not published. */
 .case-dots { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 26rem; }
 .case-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
 .case-dots .case-dot:nth-child(3n) { transform: translateY(.3rem); }
