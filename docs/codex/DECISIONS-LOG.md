@@ -62,3 +62,11 @@ Superseded on 8 December by the [owner's decisions on directive PC-2026-12-08](D
 - **H1, 7 December:** “I investigate what else is possible through understanding what already exists.”, with *possible* as the orange turn and *already exists* as the italic grounding phrase. It is now the guiding principle on About.
 - **Featured investigations, 7 December:** heading “Four investigations, four ways in.”, with Vote Huntsville allowed to lead. The directive's order (Claims, Vote Huntsville, Brand trust, AI accessibility) and heading “Selected investigations” replace it.
 - **Pull-request sequence, 7 December:** governance; positioning and civic flagship; research discoverability; supporting investigations and deliverables; integrated validation. Replaced by the directive's six steps (§10).
+
+## Creative directives and the homepage hero, 9 December
+
+Superseded on 9 December by the owner's adoption of the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md) ([record](DEC-09-WEBSITE-DIRECTIVE-V21.md)).
+
+- **Creative directions v0.1–v2.0, the geometry and brand addendum, the live-to-goal bridge, the content-design grammar, the integrated build architecture (PC-BA-01) and the editorial choreography handoff (PC-EC-01):** each was an active instruction in turn; v2.1 consolidates them and replaces them as instructions. They are archived privately with a superseded marker. The code built under PC-BA-01 stays unless the v2.1 record says otherwise ([PC-BA-01 record](DEC-09-THRESHOLD-RECONCILIATION.md)).
+- **Homepage Threshold, PC-BA-01 (live from PR #42 until this change merges):** above 961px with motion allowed, the reader's own scroll withdrew the camera from close in toward a wide circle; *Follow scroll*, *Opening* and *Withdrawn* buttons set the view at every width; the still showed the opening view. v2.1 reverses the direction (a distant circle approaching the fixed point that stands for Sami) and makes it a bounded entrance, so the scroll-following and the view buttons were removed. The withdrawal path is kept in `src/construction/threshold.ts` as a historical comparison study, not a production design.
+- **No authored entrance on any page:** the motion rule held that every text block is present at first paint. v2.1 §2.1 revises it for the homepage entrance alone; every other page still opens complete.

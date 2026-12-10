@@ -1,5 +1,7 @@
 # Threshold architecture: reconciliation, decisions and validation (9 December 2026)
 
+> **Superseded for execution, 9 December 2026.** The owner adopted the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), which replaces handoff PC-BA-01 as an instruction. This record stays as history and provenance. The code it describes stays unless the [v2.1 record](DEC-09-WEBSITE-DIRECTIVE-V21.md) says otherwise: the homepage scroll-following withdrawal and its *Follow scroll*, *Opening* and *Withdrawn* views were replaced by the point-targeted entrance; the construction modules, specimens, Claims lenses, role map and contents rail are kept.
+
 *Record of the owner's implementation handoff PC-BA-01 (“Integrated architecture implementation”), gates G0–G2 implemented and G5 validated on branch `claude/threshold-architecture-1796847853`, based on PR #41's branch. A draft for owner review: nothing is merged, published or deployed. The handoff package and its reference photographs stay private; none of them is in this repository, its bundles or its screenshots. How the architecture works: [CONSTRUCTION.md](../design-system/CONSTRUCTION.md).*
 
 ## What the owner asked for
