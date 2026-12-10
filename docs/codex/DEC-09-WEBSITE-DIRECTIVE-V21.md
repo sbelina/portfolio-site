@@ -173,7 +173,7 @@ The renderer is destroyed when the entrance settles and no animation frame is re
 | G1 Foundation | **Reused**, unchanged: specimens S01–S05 and the material registry from PR #42. One new primitive, the choreography module. Owner material and composition review still pending (V05). |
 | G2 Threshold and vertical slice | **Built, awaiting owner review in motion.** A/B recordings at 1440 px (A: camera with complete words; B: camera with cumulative reveal) at the same viewport, duration, content and renderer; a reconstructed comparison with the retired withdrawal path; scrub frames at p = 0, .25, .5, .75 and 1; the journey home → work → Claims → How I know → Back → Back; skip, keyboard, phone, reduced-motion and no-JavaScript variants. Not accepted until the owner reviews it. |
 | G3 Professional coherence | Not started. |
-| G4 Extension | Not started; the §6.5 handoff is proposed here. |
+| G4 Extension | **First slice built (10 December), awaiting owner review** (below): the remaining cases reviewed surface by surface, one figure corrected, one animation retired, a profile-cover candidate, and the rights and alt register. Field Notes figures are blocked on the owner's text; the §6.5 handoff and the Observatory study stay deferred. |
 | G5 Validation | **Run, with two test findings** (below). Owner review before merge. |
 
 ## Acceptance criteria
@@ -252,6 +252,38 @@ Running the entrance specs under load also showed the slow-device test failing o
 
 On this pull request's CI (the first attempt could not install the browsers, because its runner had no Ubuntu package mirror; the re-run could), the any-input test failed on WebKit on both tries. Because WebKit now gives way sooner, it gave way between two of the test's steps: once just before the lead's mask was read, and once at the moment of the *Show all* press, before the figure recorded it, so the check for a give-way did not see it. Locally, with the processor kept busy, the same test skipped 5 times in 6 on WebKit: it rarely reached the inputs at all. The test now runs on a simulated device that keeps up (frames 16 ms apart, drawing free) while the entrance clock stops mid-reveal, so the budget never gives way during it and every input is checked on every engine, with no skip; giving way is checked on its own, by the slow-device test. It passed 5 of 5 on each engine, and 4 of 4 on WebKit and Firefox with the processor kept busy (with the fast- and slow-device tests). A second WebKit test in the same run, “skip during a Dive…” on `/lab/`, timed out on its first attempt and passed on retry; the entrance does not run on that page, and this change does not touch the intro (a different WebKit intro test was flaky on PR #44's run).
 
+## G4 · Extension, first slice (10 December)
+
+Owner go-ahead: “Yes, keep going” (10 December), after G3 opened as PR #48. Scope: directive §11 G4 and §7.2. Built on `main` at `a6c7253`, independent of PR #48. Each surface was checked against its §7.2 rule in the built output, not from memory.
+
+| Surface | Current equivalent | Gap found | Change | Approval |
+|---|---|---|---|---|
+| Enterprise AI: the grouped figure | *From proposals to problems*: 38 dots, regrouped into eight boxes holding 7, 6, 5, 5, 4, 4, 4 and 3 dots, captioned “group sizes are illustrative” | A reader counts the dots in each box. The record holds no group sizes, so the figure invents weights (§8.1) with countable marks (§7.1); the caption cannot undo what is counted | The 38 dots stay (a count). The eight areas are drawn alike, with nothing countable inside. The caption says how many proposals each area holds, and the areas’ names, are not published | Changed figure and caption, for review |
+| Enterprise AI: the number | Interaction F, a scroll-driven count that ticked from 38 to 8, its only use | It turned proposals into areas mid-count: the numbers in between mean nothing, and the motion treats two units as one, the opposite of *Related. Not equivalent.* | The number is plain text, “8”. Interaction F is retired: the component, its CSS, its keyframes and the one `@property` | Subtraction |
+| Trust | *Ask the question differently* (example wording, no results); 800+ responses and 13 people, each labelled with what it counts | None. No correlation is drawn, and the response count is labelled as responses collected | None | — |
+| Civic participation | Before and after; four working artifacts; 16,000 shown as the organization’s own estimate | None. No place is named beyond Vote Huntsville and the state, and reach is not shown as an effect | None | — |
+| AI accessibility | *Checks passed ≠ question settled*; the belief that passing checks means accessible appears only as the explanation people held | None. No check is presented as proof | None | — |
+| Telematics | ~70 SUS and ~−20 NPS, each with its unit, “five participants”, and “cannot be compared”; the structure drawing has two nodes and no edge | A figure placing the two scores on axes was considered and rejected: side by side, two marks invite the comparison the case rules out, and the text already gives units, denominators and context | None | — |
+| Automation, binder, knowledge publishing | Every figure carries its `FIG · type · caveat` label | None | None | — |
+| Field Notes | `/writing/` lists five pieces. Only *Conjunction Conjecture* is on the site in full; *A Spotlight on The Bends* is an excerpt | A figure that emerges from the argument (§7.2’s own example is The Bends) needs the argument, and its text is not in this repository | None. **Blocked** on the owner’s text and a decision to publish it | Owner |
+| Static exports | Sharing images rendered from the tokens; no profile cover | §7.2 asks for a profile-cover candidate, 1584 × 396 | `scripts/render-cover-candidate.ts` renders one from the Threshold’s own frame, recipe and token colours, with the site’s typefaces, into `private/exports/` (gitignored), plus a copy marking the area a profile photo covers. Not a public asset | Candidate, for review |
+| Observatory | The optional intro on `/lab/`; the §10 study | Not justified before the foundation reviews (V05, G2 in motion) close | None | Deferred |
+| Rights and alt | One image on the site, the Threshold still (generated, with alt text); every page with a sharing image has `og:image:alt`; no third-party images | None | A test keeps it so | — |
+
+**Case-page choreography.** Entry: the title travels from its card (a view transition, off under reduced motion). Beats: none run by themselves; every change is a reader’s choice (radio views, the Claims dial and layers, source popovers, the pinned figure). Rest: the complete page, without JavaScript too. Handoff: *Where to go next*. The only motion that carried no meaning was the count, now retired.
+
+**New wording, for review.** The caption: “38 proposals and 8 areas are counts; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike”; the cells’ “Challenge area 1” to “8”.
+
+**Checks run.** `tests/g4-extension.spec.ts`:
+- Without JavaScript, the figure shows 38 dots and eight areas of equal height with nothing countable inside, and the caption and number are as above.
+- The views switch from the keyboard, and the number does not animate.
+- The retired count leaves no component, CSS or markup behind.
+- Every image in the output has alt text, and every sharing image has a description.
+
+The specs that open these pages (`interactions`, `consolidation`) were updated and pass on three engines.
+
+**Rollback.** Revert the merge commit: the figure returns to illustrative group sizes and the count returns. The cover candidate lives only in `private/`.
+
 ## Pre-existing finding, not changed here
 
 In headless Chromium, following a link from the homepage to a case sometimes logs “Transition was aborted because of invalid state. ViewTransition opt-in disabled”: the old page starts the cross-document view transition, but the new page reports no opt-in when it is revealed, so the title does not travel and the page simply loads. Instrumented on 9 December: production `8b9d241` 2 of 24 runs, this branch 2 of 12 and 3 of 12 (with and without the entrance). The navigation, focus and content are unaffected. It is a timing race in the existing view-transition setup (`src/design/motion.css`, section A), not caused by the entrance; a fix (for example making the stylesheet that opts in render-blocking for reveal) is a separate change.
@@ -263,10 +295,11 @@ In headless Chromium, following a link from the homepage to a case sometimes log
 3. New copy: *Show all*, the caption and the alt text.
 4. The V19 departures: capabilities on phones, next steps, the stacked hero at tablet widths; and the nominal targets themselves.
 5. Session-only memory of the entrance.
+6. G4: the proposals figure and its caption; the profile-cover candidate; whether to publish *A Spotlight on The Bends* in full, so a figure can come from its argument.
 
 ## Deferred
 
-The §6.5 hero-to-work handoff; G3 and G4; Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
+The §6.5 hero-to-work handoff; G3; the rest of G4 (Field Notes figures, publication covers beyond the candidate); Observatory experiments (§10); V17 comprehension tests; manual screen-reader, touch-device and motion-comfort checks; real-device LCP, CLS and INP.
 
 ## Rollback
 

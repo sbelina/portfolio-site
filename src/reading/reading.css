@@ -286,15 +286,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .case-visual-card dt { font-size: .78rem; font-weight: 650; color: var(--reading-muted); }
 .case-visual-card dd { margin: 0; }
 .case-visual-caption { margin: 1rem 0 0; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-muted); }
-.case-dots { list-style: none; margin: 0; padding: 0; }
-.case-dots--scattered { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 26rem; }
-.case-dots--grouped { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
-.case-dots--grouped li { padding: .5rem .6rem; border: 1px solid var(--reading-line); border-radius: var(--radius); display: grid; gap: .35rem; }
-.case-group-label { font-size: .78rem; font-weight: 650; }
-.case-group-dots { display: flex; flex-wrap: wrap; gap: .3rem; }
+/* One dot per proposal: 38 is a count. The areas hold no dots, because how many proposals each holds is not published. */
+.case-dots { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 26rem; }
 .case-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
-.case-dots--scattered .case-dot:nth-child(3n) { transform: translateY(.3rem); }
-.case-dots--scattered .case-dot:nth-child(5n) { transform: translateY(-.2rem); }
+.case-dots .case-dot:nth-child(3n) { transform: translateY(.3rem); }
+.case-dots .case-dot:nth-child(5n) { transform: translateY(-.2rem); }
+.case-areas { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+.case-areas li { min-height: 3.5rem; padding: .5rem .6rem; border: 1px dashed var(--reading-line); border-radius: var(--radius); font-size: .78rem; font-weight: 650; }
 .reading-card-stakes { font-size: .95rem; }
 .reading-card-label { font-weight: 650; }
 .reading-card-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
@@ -303,7 +301,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-version-current { color: var(--reading-muted); }
 .reading-version-switch a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
 .case-visual-count { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin: .5rem 0 1rem; }
-.case-visual-count .pc-count { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+.case-visual-number { font-size: 2.5rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 
 /* Case-header visual in the deck palette: paper panel, ink lines, orange for the turn or friction,
    sage for the check. The legacy dark-violet styling stays for the fixtures edition only. */

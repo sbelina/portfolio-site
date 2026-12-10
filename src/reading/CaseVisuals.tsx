@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { Count } from '../design/Interactions'
 
 /**
  * Case visuals: visual-first readings that never stand in for data.
@@ -54,27 +53,28 @@ export function AskItDifferently() {
   </section>
 }
 
-// Thirty-eight proposals grouped into eight areas. The group sizes are illustrative only; the real
-// grouping and the area names are not published.
-const groups = [7, 6, 5, 5, 4, 4, 4, 3] as const
-const total = groups.reduce((sum, size) => sum + size, 0)
+// Thirty-eight proposals and eight areas are counts. How many proposals each area holds, and the areas' names, are
+// not published, so the grouped view draws the eight areas alike and counts nothing inside them: drawing group sizes
+// would invent weights the record does not hold (directive v2.1 §7.1 and §8.1).
+const proposals = 38
+const areas = 8
 
 /** Enterprise AI: 38 proposals reorganized into 8 shared challenge areas. */
 export function ProposalsToProblems() {
   const [enhanced, setEnhanced] = useState(false)
   const [grouped, setGrouped] = useState(true)
   useEffect(() => setEnhanced(true), [])
-  const scattered = <div className="case-dots case-dots--scattered" role="img" aria-label={`${total} separate proposals`}>{Array.from({ length: total }, (_, index) => <span key={index} className="case-dot"/>)}</div>
-  const clustered = <ol className="case-dots case-dots--grouped" aria-label="Eight shared challenge areas">{groups.map((size, index) => <li key={index}><span className="case-group-label">Area {index + 1}</span><span className="case-group-dots" aria-hidden="true">{Array.from({ length: size }, (_, dot) => <span key={dot} className="case-dot"/>)}</span><span className="pc-sr-only">, a group of proposals</span></li>)}</ol>
+  const scattered = <div className="case-dots" role="img" aria-label={`${proposals} separate proposals`}>{Array.from({ length: proposals }, (_, index) => <span key={index} className="case-dot"/>)}</div>
+  const clustered = <ol className="case-areas" aria-label="Eight shared challenge areas">{Array.from({ length: areas }, (_, index) => <li key={index}>Challenge area {index + 1}</li>)}</ol>
   return <section className="case-visual" aria-labelledby="proposals-title">
     <p className="case-visual-kicker">Try it</p>
     <h2 id="proposals-title">From proposals to problems</h2>
-    <p className="case-visual-count"><Count from={38} to={8} label="8 challenge areas"/> <span>challenge areas, from 38 proposals</span></p>
+    <p className="case-visual-count"><strong className="case-visual-number">{areas}</strong> <span>challenge areas, from {proposals} proposals</span></p>
     <p>Thirty-eight proposals read as thirty-eight separate needs. Grouped by the challenge each one addressed, they became eight areas teams could discuss and choose among.</p>
     {enhanced ? <>
       <fieldset className="case-visual-controls"><legend>Show the proposals</legend>{[false, true].map(value => <label key={String(value)}><input type="radio" name="proposals-view" checked={grouped === value} onChange={() => setGrouped(value)}/>{value ? 'Grouped into challenge areas' : 'One by one'}</label>)}</fieldset>
       <div aria-live="polite">{grouped ? clustered : scattered}</div>
     </> : <div className="case-visual-pair"><div><h3>One by one</h3>{scattered}</div><div><h3>Grouped into challenge areas</h3>{clustered}</div></div>}
-    <p className="case-visual-caption">FIG · Interpretive synthesis · 38 proposals and 8 areas are counts; group sizes are illustrative and area names are not published</p>
+    <p className="case-visual-caption">FIG · Interpretive synthesis · 38 proposals and 8 areas are counts; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike</p>
   </section>
 }
