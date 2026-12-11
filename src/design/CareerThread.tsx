@@ -1,111 +1,157 @@
-import React, { useEffect, useState } from 'react'
-import { alongside, careerEras, careerNext, contributionsByArea, isLater, type Era, type Proof } from '../content/career'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
+import { differentiator, stormWorkflow } from '../content/about'
 import { recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
-import { FigureLegend } from './CaseFigures'
-import { count } from '../analytics'
 
 /**
- * The career thread, in the deck's drawing vocabulary: one orange
- * thread through the eras, proof as ink points along it, and the next step as an open ring. Choosing an
- * era draws the thread up to it and shows the turn, what I owned and the proof already on the site.
- * Without JavaScript every era is listed in full, and the drawing is at rest.
+ * The career on About: one record (src/content/career.ts), two views (G3 revision, PR 2; directive v2.1 §7.2).
+ * Without JavaScript both views read in order, By time first. With it, a switch shows one view at a time; focus
+ * stays on the switch, and the items move from where they were to where they are now. They move, never fade, and
+ * only when motion is allowed: with reduced motion the views switch at once.
  */
-const stops = [110, 340, 570, 850] as const
+type View = 'time' | 'method'
 const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`
+const byMove = recordsByMove()
+const left = omittedRecords()
+const inMethod = careerRecords.length - left.length
+const frames: Record<View, string> = {
+  time: `FIG · BY TIME · all ${careerRecords.length} items, in the employment or volunteer work each belongs to, newest first · dates outside recorded assignments are not inferred`,
+  method: `FIG · BY METHOD · the same items, grouped by the move each shows: ${inMethod} of ${careerRecords.length} · ${left.length === 1 ? 'one left out' : `${left.length} left out`}: ${left.map(record => record.omitted).join('; ')} · side by side means the same move, not that one led to another`,
+}
 
-function Drawing({ active }: { active: number | null }) {
-  const reach = active === null ? stops[3] : stops[active]
-  // Proof from a later period is not proof of this stage, so it is not drawn as one.
-  const proofCount = careerEras.map(era => era.parts.filter(part => part.proof && !isLater(part.proof)).length)
-  return <svg className="pc-career-svg" viewBox="0 0 960 170" aria-hidden="true" focusable="false">
-    <path className="pc-career-track" d={`M30 85H${stops[3]}`}/>
-    <path className="pc-career-thread" d={`M30 85H${reach}`} key={reach}/>
-    {careerEras.map((era, index) => {
-      const from = index === 0 ? 30 : stops[index - 1], to = stops[index]
-      return <g key={era.id} data-active={active === index || undefined}>
-        {Array.from({ length: proofCount[index] }, (_, i) => <circle key={i} className="pc-career-proof" cx={from + ((to - from) * (i + 1)) / (proofCount[index] + 1)} cy="85" r="4"/>)}
-        <circle className="pc-career-node" cx={to} cy="85" r={active === index ? 12 : 8}/>
-        <text className="pc-career-years" x={to} y="50" textAnchor="middle">{era.years}</text>
-        <text className="pc-career-title" x={to} y="126" textAnchor="middle">{era.title.toUpperCase()}</text>
-      </g>
+function Item({ record, view }: { record: CareerRecord; view: View }) {
+  const context = contextOf(record)
+  const areas = areaLabels(record)
+  // By time shows an item's date only where it has its own; its band carries the rest. By method shows both, since
+  // the band is not there.
+  const meta = view === 'method' ? `${context.short} · ${periodOf(record)}` : record.year
+  return <li className="pc-record" data-record={record.id}>
+    {meta ? <p className="pc-record-meta">{meta}</p> : null}
+    <p className="pc-record-text">{record.talk ? <><strong>{record.talk.title}</strong>, {record.talk.where}: </> : null}{record.text}</p>
+    {record.direction || areas.length || record.proof ? <p className="pc-record-marks">
+      {record.direction ? <span className="pc-record-direction" data-way={record.direction.way}>{directionLabel(record.direction)}</span> : null}
+      {areas.length ? <span className="pc-record-areas">{areas.join(' · ')}</span> : null}
+      {record.proof ? <a href={publicPath(record.proof.href)}><span className="pc-sr-only">Proof: </span>{record.proof.label}</a> : null}
+    </p> : null}
+    {record.id === 'storm-workflow' ? <details className="pc-disclosure pc-record-more">
+      <summary>How the shared response worked<span className="pc-sr-only">, reconstructed</span></summary>
+      <p>{stormWorkflow.context}</p>
+      <figure className="pc-storm-figure" aria-labelledby={`storm-label-${view}`}>
+        <p id={`storm-label-${view}`} className="pc-storm-label">{stormWorkflow.label}</p>
+        <ol className="pc-storm-steps">{stormWorkflow.steps.map(step => <li key={step.title}><strong>{step.title}</strong> <span>{step.text}</span></li>)}</ol>
+      </figure>
+      <p>{stormWorkflow.outcome}</p>
+      <p className="pc-storm-why">{stormWorkflow.why}</p>
+    </details> : null}
+  </li>
+}
+
+function Band({ context }: { context: Context }) {
+  const own = careerRecords.filter(record => record.context === context.id)
+  const direct = own.filter(record => !record.assignment)
+  const honours = recognition.filter(item => item.context === context.id)
+  return <div className="pc-career-band" data-alongside={context.alongside ? '' : undefined}>
+    <h5 className="pc-career-band-head"><span className="pc-career-band-years">{context.years}</span> {context.alongside ? <span className="pc-career-lane">Alongside · </span> : null}<strong>{context.role}</strong> <span className="pc-career-band-setting">{context.setting}</span></h5>
+    {context.note ? <p className="pc-career-band-note">{context.note}</p> : null}
+    {direct.length ? <ul className="pc-career-records">{direct.map(record => <Item key={record.id} record={record} view="time"/>)}</ul> : null}
+    {context.assignments?.map(assignment => {
+      const items = own.filter(record => record.assignment === assignment.id)
+      return <div key={assignment.id} className="pc-career-assignment">
+        <p className="pc-career-assignment-head"><span className="pc-career-band-years">{assignment.years}</span> {assignment.text}</p>
+        {items.length ? <ul className="pc-career-records">{items.map(record => <Item key={record.id} record={record} view="time"/>)}</ul> : null}
+      </div>
     })}
-    <g data-active={active === 3 || undefined}>
-      <circle className="pc-career-next" cx={stops[3]} cy="85" r={active === 3 ? 16 : 12}/>
-      <path className="pc-career-arrow" d={`M${stops[3] + 24} 85H${stops[3] + 72}M${stops[3] + 62} 77L${stops[3] + 72} 85L${stops[3] + 62} 93`}/>
-      <text className="pc-career-years" x={stops[3]} y="50" textAnchor="middle">NEXT</text>
-      <text className="pc-career-title" x={stops[3]} y="126" textAnchor="middle">SYSTEMS STRATEGY</text>
-    </g>
-  </svg>
+    {honours.map(item => <p key={item.text} className="pc-career-recognition" id="about-recognition"><span className="pc-career-band-years">{item.year}</span> <strong>Recognition:</strong> {item.text}</p>)}
+    {context.id === 'auto-insurer' ? <p className="pc-career-reading"><em>The AI work, as I read it:</em> {aiReading.map(step => `${step.word} (${step.year})`).join(', ')}.</p> : null}
+  </div>
 }
 
-/** A proof link, named the same wherever it appears. Proof from a later period says so in words, not only by position. */
-function ProofLink({ proof }: { proof: Proof }) {
-  return <a href={publicPath(proof.href)}>{isLater(proof) ? 'Later work: ' : <span className="pc-sr-only">Proof: </span>}{proof.label}</a>
+function ByTime({ heading }: { heading: 'visible' | 'hidden' }) {
+  return <div className="pc-career-view" data-view="time">
+    <h3 id="career-time-title" className={heading === 'hidden' ? 'pc-sr-only' : undefined}>By time</h3>
+    <p className="pc-frame-label">{frames.time}</p>
+    {/* Newest first: the stage that ends latest comes first, as on a résumé. */}
+    <ol className="pc-career-eras">{[...careerEras].reverse().map(era => <li key={era.id}>
+      <p className="pc-kicker">{era.years}</p>
+      <h4>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h4>
+      <p className="pc-career-turn">{era.turn}</p>
+      {era.contexts.map(id => <Band key={id} context={careerContexts.find(context => context.id === id)!}/>)}
+      {era.id === 'foundations' ? <p className="pc-career-band-note">{degreeNote}.</p> : null}
+    </li>)}</ol>
+  </div>
 }
 
-function EraBody({ era }: { era: Era }) {
-  return <>
-    <p className="pc-career-setting">{era.setting}{era.pending ? <span className="pc-career-pending"> · context being written</span> : null}</p>
-    <p className="pc-career-turn">{era.turn}</p>
-    <p className="pc-career-label">What I owned</p>
-    <ul className="pc-career-parts">{era.parts.map(part => <li key={part.id} data-record={part.id}>{part.text}{part.proof ? <> <ProofLink proof={part.proof}/></> : null}</li>)}</ul>
-  </>
+function ByMethod({ heading }: { heading: 'visible' | 'hidden' }) {
+  return <div className="pc-career-view" data-view="method">
+    <h3 id="career-method-title" className={heading === 'hidden' ? 'pc-sr-only' : undefined}>By method</h3>
+    <p className="pc-frame-label">{frames.method}</p>
+    <div className="pc-career-moves">{byMove.map(group => <div key={group.move} className="pc-career-move">
+      <h4 id={`career-move-${group.move.toLowerCase()}`}>{group.move} <span className="pc-career-sub">{group.clause}</span></h4>
+      <ul className="pc-career-records">{group.items.map(record => <Item key={record.id} record={record} view="method"/>)}</ul>
+    </div>)}</div>
+    <p className="pc-career-omitted">Left out of this view: {left.map(record => <span key={record.id} data-omitted={record.id}>{record.text} ({contextOf(record).short}, {periodOf(record)}), because {record.omitted}</span>)}.</p>
+  </div>
 }
 
-/**
- * The same contributions grouped by the kind of work each one shows (contributionsByArea), opened by the reader.
- * Native <details>: it works without JavaScript and leaves the thread above as it was. Inside, one heading names
- * the view, so heading navigation does not read the areas as more stages; the areas sit a level below it.
- */
-function ByArea() {
-  const areas = contributionsByArea()
-  return <details className="pc-disclosure pc-career-areas" id="career-by-area">
-    <summary>The same work, by practice area</summary>
-    <h3 className="pc-sr-only">The same work, by practice area</h3>
-    <p>Contributions from the thread that have a case study from their own period, grouped by the practice area each one shows. The same kind of work in different contexts is a recurrence, not evidence that one led to the other.</p>
-    {areas.map(area => <div key={area.id}>
-      <h4>{area.label}</h4>
-      <p>{area.text}</p>
-      <p className="pc-career-area-contexts">{area.contexts.length === 1 ? 'One context' : `${area.contexts.length} contexts`}: {area.contexts.join(' · ')}</p>
-      <ul className="pc-career-parts">{area.items.map(item => <li key={item.id} data-record={item.id}><span className="pc-career-area-years">{item.years}</span> {item.text} <ProofLink proof={item.proof}/></li>)}</ul>
-    </div>)}
-  </details>
+/** Items move from their old place to their new one: a translation only, clamped to one screen, never a fade. */
+function useMoveBetweenViews(root: React.RefObject<HTMLDivElement | null>, view: View) {
+  const before = useRef<Map<string, DOMRect> | null>(null)
+  const remember = () => {
+    const rects = new Map<string, DOMRect>()
+    root.current?.querySelectorAll<HTMLElement>('[data-record]').forEach(element => rects.set(element.dataset.record!, element.getBoundingClientRect()))
+    before.current = rects
+  }
+  useLayoutEffect(() => {
+    const rects = before.current
+    before.current = null
+    if (!rects || !root.current) return
+    let allowed = false
+    try { allowed = window.matchMedia('(prefers-reduced-motion: no-preference)').matches } catch { /* no motion */ }
+    if (!allowed) return
+    const reach = window.innerHeight
+    root.current.querySelectorAll<HTMLElement>('[data-record]').forEach(element => {
+      const from = rects.get(element.dataset.record!)
+      if (!from || typeof element.animate !== 'function') return
+      const to = element.getBoundingClientRect()
+      const dx = from.left - to.left, dy = Math.max(-reach, Math.min(reach, from.top - to.top))
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return
+      element.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.215, .61, .355, 1)' })
+    })
+  }, [view, root])
+  return remember
 }
 
-function NextBody() {
-  return <>
+function NextNote() {
+  return <div className="pc-career-next-note">
+    <p className="pc-kicker">{careerNext.title}</p>
+    <h3 id="career-next-title">{careerNext.subtitle}</h3>
     <p className="pc-career-turn">{careerNext.turn}</p>
-    <p>{careerNext.text}</p>
+    <p>{careerNext.text} {careerNext.ready}</p>
     <p className="pc-career-ask"><strong>{careerNext.ask}</strong></p>
-    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={resumeRequest} data-count="resume-request">Request the full résumé</a></p>
-  </>
+    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/work-with-me/')}>How an engagement works</a> <a href={resumeRequest} data-count="resume-request">Request the full résumé</a></p>
+  </div>
 }
 
 export function CareerThread() {
   const [enhanced, setEnhanced] = useState(false)
-  const [active, setActive] = useState(2)
+  const [view, setView] = useState<View>('time')
+  const root = useRef<HTMLDivElement>(null)
+  const remember = useMoveBetweenViews(root, view)
   useEffect(() => setEnhanced(true), [])
-  const choose = (index: number) => { setActive(index); count('career-era', String(index)) }
-  const legend = <FigureLegend items={[{ kind: 'thread', label: 'The thread through the work' }, { kind: 'established', label: 'Proof on this site' }, { kind: 'unknown', label: 'The next step' }]}/>
-  return <section className="pc-career" aria-labelledby="pc-career-title">
-    <p className="pc-kicker">The thread</p>
-    <h2 id="pc-career-title">From interfaces to the <em className="pc-accent">systems</em> behind them.</h2>
-    <p className="pc-career-lead">Each stage changed what I looked for next. In place of a résumé: the turns, what I owned, and the proof already on this site. <a href={resumeRequest} data-count="resume-request">Request the full résumé</a>.</p>
-    <div className="pc-career-figure pc-night" data-surface="observatory"><Drawing active={enhanced ? active : null}/></div>
-    {legend}
-    {enhanced ? <>
-      <fieldset className="pc-career-controls"><legend className="pc-sr-only">Choose a stage</legend>
-        {[...careerEras.map(era => `${era.years} · ${era.title}`), `${careerNext.title} · ${careerNext.subtitle}`].map((label, index) => <label key={label}><input type="radio" name="pc-career-stage" checked={active === index} onChange={() => choose(index)}/>{label}</label>)}
-      </fieldset>
-      <div className="pc-career-panel" aria-live="polite">
-        {active < 3 ? <><h3>{careerEras[active].title} <span className="pc-career-sub">{careerEras[active].subtitle}</span></h3><EraBody era={careerEras[active]}/></> : <><h3>{careerNext.title} <span className="pc-career-sub">{careerNext.subtitle}</span></h3><NextBody/></>}
-      </div>
-    </> : <ol className="pc-career-static">
-      {careerEras.map(era => <li key={era.id}><p className="pc-kicker">{era.years}</p><h3>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h3><EraBody era={era}/></li>)}
-      <li><p className="pc-kicker">Next</p><h3>{careerNext.title} <span className="pc-career-sub">{careerNext.subtitle}</span></h3><NextBody/></li>
-    </ol>}
-    <p className="pc-career-alongside" data-record={alongside.id}><span className="pc-career-label">Alongside:</span> {alongside.text}. <ProofLink proof={alongside.proof}/></p>
-    <ByArea/>
+  const choose = (next: View) => { if (next === view) return; remember(); setView(next) }
+  return <section className="pc-career" aria-labelledby="about-history-title">
+    <p className="pc-kicker">Career</p>
+    <h2 id="about-history-title">From interfaces to the <em className="pc-accent">systems</em> behind them.</h2>
+    <p className="pc-positioning-differentiator">{differentiator.lead} <strong>{differentiator.turn}</strong></p>
+    <p className="pc-career-lead">One record of the work, in two views: by time, in the employment each item belongs to, and by method, grouped by the move each shows. Employers are described rather than named. <a href={publicPath('/contact/?reason=employment')}>Request my résumé</a> for names and titles.</p>
+    <p className="pc-career-key"><strong>Upstream</strong> marks an outcome traced back to its conditions; <strong>downstream</strong> marks an existing capability traced forward to a possibility, with how far it got.</p>
+    {enhanced ? <div className="pc-career-switch" role="group" aria-label="Show the career">
+      {(['time', 'method'] as const).map(option => <button key={option} type="button" aria-pressed={view === option} onClick={() => choose(option)}>{option === 'time' ? 'By time' : 'By method'}</button>)}
+    </div> : null}
+    <div ref={root} className="pc-career-views">
+      {enhanced ? (view === 'time' ? <ByTime heading="hidden"/> : <ByMethod heading="hidden"/>) : <><ByTime heading="visible"/><ByMethod heading="visible"/></>}
+    </div>
+    <NextNote/>
   </section>
 }

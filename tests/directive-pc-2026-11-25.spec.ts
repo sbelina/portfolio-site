@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, methodFamilies, practiceAreas, researchAgenda } from '../src/content/capabilities'
-import { careerEras, speaking } from '../src/content/career'
+import { careerRecords } from '../src/content/career'
 
 /** recognition, capability discovery, engagement and honest contact. */
 const origin = 'http://127.0.0.1:4175'
@@ -89,15 +89,16 @@ test('About gives titles as held, education, and a résumé request, without nam
   // The paper-form business case is public while pending, as a proposal (owner, 10 December), with no projected figures,
   // no issuing agency and no return-envelope alternative.
   expect(about).toContain('shared a business case with leadership; it remains a proposal, under feasibility review')
-  const paperForm = careerEras.flatMap(era => era.parts).find(part => part.id === 'paper-form-alternatives')!
+  const paperForm = careerRecords.find(record => record.id === 'paper-form-alternatives')!
   expect(paperForm.text).not.toMatch(/\d|%|envelope|DMV|motor vehicle|sav/i)
   expect(paperForm.proof).toBeUndefined()
   // The 2024 session names Sami's part from the owner's account (10 December): originated it, secured support and
   // presented the idea to senior colleagues, then co-presented. No co-presenter's name, no introduction quote and no
   // audience count, which conflict in the record.
   expect(about).toContain('Originated the session, secured support for it and presented the idea to senior colleagues')
-  const session = speaking.find(talk => talk.title.startsWith('Is It Real or AI?'))!
-  expect(session.where).toContain('(2024)')
+  const session = careerRecords.find(record => record.id === 'is-it-real-or-ai')!
+  expect(session.talk?.title).toBe('Is It Real or AI? How to Spot AI')
+  expect(session.year).toBe('2024')
   expect(session.text).not.toMatch(/\d|attend|registr|friend|innovation team|\bRay\b|Mack/i)
   expect(about).not.toContain('Claims Administrative Support Specialist')
 })

@@ -1,8 +1,8 @@
 # v2.1 G3 revision · Copy and evidence review (10 December 2026)
 
-*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and the owner's answers of 10 December, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december).*
+*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and the owner's answers of 10 December, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december). The first pull request merged as #51 on 10 December. The second, [PR 2 · The two views](#pr-2--the-two-views-11-december), applies the approved proposals and the owner's answers of 11 December.*
 
-## Applied in this pull request
+## Applied in PR 1 (#51, merged 10 December)
 
 1. **The publishing assignment's dates.** The career history said `2021`. It now says `Jun–Dec 2021`, in the same form as the other assignments. Source: the owner, 10 December (“June to December”), which agrees with the private career record. `tests/directive-pc-2026-11-25.spec.ts` checks it.
 2. **The foresight program without the company's size.** Recognition read “Selected for a cohort of 12 in an enterprise strategic foresight program, at a company of more than 66,000 employees.” It now ends at “program.” On About, the same employer is described as “one of the largest U.S. auto insurers, known for usage-based pricing”. Put the headcount beside that description and it points to one company, while the site keeps employers unnamed and avoids combinations of details that identify them (7 December amendment). This reverses wording set by the 9 December evidence directive. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) and [DEC-09-EVIDENCE-DIRECTIVE.md](DEC-09-EVIDENCE-DIRECTIVE.md) now say so, and the test asserts that the count is absent. If you'd rather keep the count, revert this one line, the two rule lines and the test lines. The profile summary's form, “1 of 12 employees from an enterprise of 66,000+”, is the ratio the 9 December rule excludes, so the site keeps “a cohort of 12”.
@@ -25,6 +25,79 @@
 
    **Sami's part, from the owner's account (10 December).** The entry now opens: “Originated the session, secured support for it and presented the idea to senior colleagues, then co-presented it with a colleague”. The deck shows the two presenters and the content; it does not show who began the session. The origination, the support and the pitch are the owner's account, which the private evidence record holds, dated, apart from what the deck establishes. Wording that names Sami's actual part is not weakened by default (7 December amendment, §15). Three things stay out: the words someone used to introduce Sami at the session, the audience and registration counts (they conflict in the record), and any learning effect, which nobody measured. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) records the boundary, and a test checks it.
 7. **The seller program's size, once.** The owner's answer: “yes”. The Knowledge publishing case gains one figure: about 10,000 sellers across 73 partner organizations, the program's size in 2021, labelled as scope. It reuses the figure id from the 4 December change that never merged. Its measurement line no longer says the program's size is private. A test expects the figure exactly once across the case pages; it is not on About.
+
+## PR 2 · The two views (11 December)
+
+*Applies Proposals 1–3 as approved on 10 December, with the owner's answers of 11 December. Merging approves the wording flagged under* For your review *below. Practice's “Also in the career” lines (Proposal 4) and the reader test are PR 3.*
+
+### The owner's answers, 11 December
+
+- “38 synthesis was 2025.” The synthesis of 38 AI proposals carries 2025.
+- “Ai accessibility was 2026.” The AI accessibility experiment carries 2026.
+- Question 7: “make it [consistent] elsewhere but remove the stand alone line”. The owner wrote “assistant”; it is read here as *consistent*. `accessibility-in-the-build` and its *Later work:* link are gone. The 2017–2018 standards item now ends “making accessibility part of the build, not a review at the end”. If the owner meant something else, only that clause changes.
+- The owner will correct the attendee count in the private record. The site never carried it.
+
+### About, top to bottom
+
+1. **Lead:** the owner's words, verbatim: “I know people, and I know tech. My expertise is making it easier for each to improve the work of the other.” (`aboutLead` in `src/content/about.ts`).
+2. **Specialization:** the four approved statements are unchanged. The three moves now sit under the guiding principle, each in the owner's own clause: **Test**, testing assumptions; **Show**, communicating potential futures; **Enable**, empowering teams to lead their own investigations. The continuing-questions line closes the section.
+3. **Career** (`src/design/CareerThread.tsx`):
+   - It opens with the differentiator, the résumé request and a key to *upstream* and *downstream*.
+   - Then a switch with two buttons, *By time* and *By method*, in a group named “Show the career”.
+   - It closes with the *Next* note.
+4. **Education:** its own section, after the career.
+5. **Counting choice:** unchanged.
+
+**Moved to Practice.** The earlier About lead (“I investigate the human, informational, and operational conditions…”) now follows Practice's lead, as its scope. *Where my work begins* (the research philosophy and the three statements) is now a Practice section, after the philosophical one.
+
+### One record, two views
+
+`src/content/career.ts` holds every item once, in `careerRecords`. Each item records its context (`careerContexts`), and optionally its assignment, year, talk, move, direction, proof and practice areas.
+
+- **By time.** Three eras, newest first. Each era holds employment bands, and each band gives its years, role, setting and note, which carries what the history table carried. Dated assignments sit inside their band. Vote Huntsville (2020) and the university guest work (2023) are dashed bands *alongside* the employment of their time. The foresight cohort is recognition under its employment, as before.
+- **By method.** Test, Show and Enable, each with the owner's clause. Within a move, items run newest first by start year. The repair item is named as left out.
+- **Every item, in both views:** its period, its words, a direction mark where its words support one (↑ upstream; ↓ downstream with its status), its practice areas as labels, and its proof link. The same id carries the same words and proof in both views.
+- **The storm workflow** folds into its item as a disclosure, *How the shared response worked*. It keeps its FIG label, its steps, its outcome and why it matters.
+- **The *Next* note** takes in *What I'm ready to lead* as one line: “Ready to lead complex discovery initiatives, cross-functional research programs and strategic problem framing; each is already part of the work above.”
+- **The AI work, under the auto insurer:** “The AI work, as I read it: anticipate (2023), educate (2024), organize (2025), investigate (2026).” This is stated as the owner's reading of their own work, with no arrows and no claim that one led to the next. The four items carry their years.
+- **Frame labels:**
+  - `FIG · BY TIME · all 26 items, in the employment or volunteer work each belongs to, newest first · dates outside recorded assignments are not inferred`
+  - `FIG · BY METHOD · the same items, grouped by the move each shows: 25 of 26 · one left out: the repair work shows none of the three moves · side by side means the same move, not that one led to another`
+- **No drawing.** The SVG thread, its legend and the era buttons are gone. Nothing joins one context to another (§7.2).
+
+**Interaction.**
+- The switch is two buttons with `aria-pressed`. Focus stays on the button that was pressed.
+- With JavaScript, only the active view renders, and its heading is visually hidden.
+- When motion is allowed, items present in both views move from their old place to their new one: a transform only, at most one screen height, 420 ms. With reduced motion they change place at once.
+- Without JavaScript, both views read in order, each under its own heading.
+- No analytics event is added. The retired era event is removed from the count allowlist.
+
+**Counted:** 26 items: 7 Test, 6 Show, 12 Enable, and one left out. Show is still the thinnest move, and all of it comes from the current employment; the views show that as it is.
+
+### Changes from the proposal table
+
+- **`workstation-feasibility` (new, Test).** “Identified hardware and asset-organization constraints in design prototypes, and secured memory upgrades for the design workstations”. This is the history table's own line for the web design firm, already public. It becomes an item so that removing the table loses nothing.
+- **`client-discovery-plan`** keeps the handout: “…with a newly hired sales manager, and co-developed a handout for sales conversations”.
+- **`claims-guide`** ends “supervisors still share it across all four offices”: the Claims case's own words, in place of the proposed “it is still in use”.
+- **`trust-survey`** credits the fieldwork to the research partner: “…; the research partner’s fieldwork reached more than 800 responses in nine days”. The Brand trust case already publishes the count and the nine days.
+- **The talks.** Each talk is now an item with its title, venue and year:
+  - *Navigating the Digital Realm* (2023) gains “, and what emerging communication technology means for them”, from its own slides.
+  - *Designing for What Isn't Said* (2025) gains a description from the owner's résumé: “A participatory session with three exercises and a framework connecting perception, unarticulated needs and design action”.
+  - *Inclusive UI language* stays undated.
+  - *Is It Real or AI?* is an Enable item, marked downstream and delivered (recommended, approved by the merge of #51).
+- **`learning-collections`** drops “on a six-month assignment”, as proposed.
+
+### For your review (new public wording)
+
+1. The `claims-guide` item.
+2. The trust survey's added clause.
+3. The two talk descriptions.
+4. The `workstation-feasibility` item.
+5. The *Ready to lead* line.
+6. The AI reading line.
+7. The 2024 session as Enable.
+
+All of them come from published cases, the owner's own documents or the owner's answers. No figure is new.
 
 ## Why G3 reads rough
 
@@ -104,8 +177,8 @@ The owner reads the AI work as one line: 2023 *Anticipate*, 2024 *Educate*, 2025
 | --- | --- | --- | --- |
 | 2023 | Anticipate | *Navigating the Digital Realm*, a company-wide conference talk | Its own slides and presenter notes (October 2023) |
 | 2024 | Educate | *Is It Real or AI?* | Its deck (17 June 2024) |
-| 2025 | Organize | The synthesis of 38 AI proposals into eight challenge areas | **Nothing yet.** Neither the record nor the site dates it (*your answer*) |
-| 2026 | Investigate | The AI accessibility experiment, and the foresight cohort | The cohort is 2026 on the site; the experiment is undated in the record (*your answer*) |
+| 2025 | Organize | The synthesis of 38 AI proposals into eight challenge areas | The owner, 11 December: “38 synthesis was 2025” |
+| 2026 | Investigate | The AI accessibility experiment, and the foresight cohort | The cohort is 2026 on the site; the owner, 11 December: “Ai accessibility was 2026” |
 
 Proposed for PR 2: the four items carry their years in *By time*, and the owner's four words can label them there as the owner's reading of their own work. No arrows, and no wording that says one led to the next: similarity is not proof of transfer (§7.2). “A multi-year practice in technology foresight” stays out; the foresight program is one 2026 cohort. A year that stays unconfirmed is left off, not inferred.
 
@@ -141,7 +214,7 @@ These are the only new links between Practice and About, and each one is listed 
 4. **The guiding principle.** *Answered:* kept verbatim, with the three moves under it. This is for PR 2.
 5. **The current About lead and *Where my work begins*.** *Answered:* move them to Practice. This is for PR 2.
 6. **The history table.** *Answered:* “yes absolutely”: the *By time* view replaces it. This is for PR 2.
-7. **`accessibility-in-the-build`.** *Still open; the question was unclear.* About's first stage, 2012–2019, has a line reading “Made accessibility part of the build, not a review at the end”. It is followed by a link labelled *Later work:* that goes to the 2026 AI accessibility case. The 2017–2018 line already says the owner defined the design department's accessibility standards. The link is labelled “later” because the only proof is from 2026. The proposal is to delete the first line and keep the 2017–2018 one. Delete it, or keep it?
+7. **`accessibility-in-the-build`.** *Answered 11 December:* remove the standalone line and keep the point where the work shows it (see PR 2). *The question as asked:* About's first stage, 2012–2019, has a line reading “Made accessibility part of the build, not a review at the end”. It is followed by a link labelled *Later work:* that goes to the 2026 AI accessibility case. The 2017–2018 line already says the owner defined the design department's accessibility standards. The link is labelled “later” because the only proof is from 2026. The proposal is to delete the first line and keep the 2017–2018 one. Delete it, or keep it?
 8. **The seller program's size.** *Answered:* yes. Applied above (item 7): once, on the Knowledge publishing case, as the program's scope, and not on About.
 
 **Not in scope here:** the profile summary's lines on Field Notes (“epistemic isolation, organizational learning and emerging possibilities”) and “Human flourishing drives my work”. The research philosophy already ends on human flourishing.
@@ -215,14 +288,19 @@ The owner proposes, 10 December, to develop the 2024 session into the site's fir
 | Speaking: the 2024 session's title, year, five checks, authenticity and trust, and Sami's part (originated it, secured support, presented the idea) | Its generic title and one-line description; “Co-presented” as its only stated part |
 | Knowledge publishing: one figure (program scope) | “program size are kept private” in its measurement line |
 
-**Planned for PR 2**
+**PR 2**
 
 | Added | Subtracted or replaced |
 | --- | --- |
 | *By method* (Test, Show, Enable), with direction and status marks | The folded view by practice area (the areas stay as labels on each item) |
-| Frame labels for the two views | The *Later work:* link, if `accessibility-in-the-build` retires |
-| The claims guide as an item | The history table (approved) |
-| The talks as Show items | The standalone storm section (folded into its item); *What I'm ready to lead* (reduced to a *Next* note); the duplicate “What I owned” lists inside each stage |
+| Frame labels for the two views | `accessibility-in-the-build` and its *Later work:* link (its point joins the 2017–2018 standards item) |
+| The claims guide and the workstation item | The history table (approved); its rows' years, roles, settings and notes are now the *By time* bands |
+| The talks as items, with years and two descriptions | *Speaking* as a separate list |
+| The storm workflow as a disclosure in its item | The standalone storm section |
+| One *Ready to lead* line in the *Next* note | *What I'm ready to lead*, its three areas and their examples |
+| The owner's lead on About; the three moves under the principle | The earlier lead and *Where my work begins* on About (both moved to Practice, not deleted) |
+| A two-button switch, with motion that moves items only | The SVG thread, its legend, the era buttons and the era panel; the duplicate “What I owned” lists; the `career-era` count event |
+| An Education section | The education rows inside the history section |
 
 ## Checks
 
@@ -249,6 +327,26 @@ The owner proposes, 10 December, to develop the 2024 session into the site's fir
 
 **Not run here:** Firefox, WebKit and mobile WebKit for the second commit. They are left to CI.
 
+**PR 2, run on its branch:**
+
+- `npm run build`: passed. That includes the type checks, a prerender of 24 routes and the public-artifact audit of 107 files.
+- `npm run check:deploy`: passed.
+- The tools type check: passed.
+- The specs that cover About, the career record and Practice, with the unnamed-employer scan: 80 of 80 passed on Chromium and WebKit.
+- The full Chromium suite with the unnamed-employer scan: 447 of 448 passed. The one failure was an older test (`tests/nov24-publication.spec.ts`) that expected *Where my work begins* and the storm section on About. It now checks the positioning on Practice and the storm workflow in its item. After the fix, it passed on Chromium and WebKit, together with the G3 and 8 December specs, the dead-CSS check and the palette check: 82 of 82.
+- A new test pins About's lead, the three moves, the differentiator, and the content moved to Practice.
+- The views test reads both views without JavaScript and checks:
+  - the same words and proof in both views, and no `svg` in the career;
+  - every proof link returns 200;
+  - Enter and Space on the switch, focus kept, and Shift+Tab back;
+  - movement with motion allowed, none with reduced motion;
+  - no sideways scroll at 1440 and 375 px;
+  - axe on both views;
+  - no console errors.
+- No case content changed, so the release is not re-prepared.
+
+**Not run here:** Firefox and mobile WebKit, left to CI; the reader test, which is PR 3.
+
 ## Rollback
 
-Revert the merge commit; then run `npm run release:prepare` again only if case content is changed afterwards, since the reverted `content/public-release.json` matches the reverted cases. To undo a single change, revert its lines and their test: the company's size (the recognition line, two rule lines, two test lines), the trust wording (six case lines, one About line, the career item, two rule lines, one test), or the seller figure (the figure, the measurement line, one test), and re-prepare the release for either case change.
+PR 2 changes no case content: reverting its merge commit restores the previous About, the history table and the drawing, and needs no release step. For PR 1, revert the merge commit; then run `npm run release:prepare` again only if case content is changed afterwards, since the reverted `content/public-release.json` matches the reverted cases. To undo a single change, revert its lines and their test: the company's size (the recognition line, two rule lines, two test lines), the trust wording (six case lines, one About line, the career item, two rule lines, one test), or the seller figure (the figure, the measurement line, one test), and re-prepare the release for either case change.

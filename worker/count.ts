@@ -7,7 +7,7 @@
 export interface CountStore { writeDataPoint(point: { blobs?: string[]; doubles?: number[]; indexes?: string[] }): void }
 
 /** Keep in sync with countEvents in src/analytics.ts. */
-export const countEvents = new Set(['view', 'cta-hero', 'cta-band', 'cta-end', 'career-next-contact', 'resume-request', 'case-open', 'deep-dive-open', 'field-split', 'field-split-all', 'practice-open', 'practice-move', 'practice-play', 'explore-open', 'cfield-layer', 'cfield-point', 'career-era', 'contact-send'])
+export const countEvents = new Set(['view', 'cta-hero', 'cta-band', 'cta-end', 'career-next-contact', 'resume-request', 'case-open', 'deep-dive-open', 'field-split', 'field-split-all', 'practice-open', 'practice-move', 'practice-play', 'explore-open', 'cfield-layer', 'cfield-point', 'contact-send'])
 const liveHosts = new Set(['producingcuriosity.com', 'www.producingcuriosity.com'])
 const empty = (status = 204) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } })
 

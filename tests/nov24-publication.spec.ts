@@ -65,10 +65,14 @@ test('the career thread links the new cases as proof', async () => {
   expect(text(about)).toContain('summer-long arts program')
 })
 
-test('About carries the owner positioning and the reconstructed storm workflow, labelled as such', async () => {
+test('the owner positioning is published, and About carries the reconstructed storm workflow, labelled as such', async () => {
   const about = text(await readFile('dist/about/index.html', 'utf8'))
-  for (const phrase of ['My work begins where existing explanations become insufficient', 'What I investigate', 'What I change', 'What institutions gain', 'I investigate and redesign the systems through which institutions understand people']) expect(about).toContain(phrase)
-  expect(about).toContain('An early example: the storm workflow')
+  // The philosophy and the three statements describe the practice, so they are on Practice; the differentiator heads About's career (G3 revision, 10 December).
+  const practice = text(await readFile('dist/practice/index.html', 'utf8'))
+  for (const phrase of ['My work begins where existing explanations become insufficient', 'What I investigate', 'What I change', 'What institutions gain']) expect(practice).toContain(phrase)
+  expect(about).toContain('I investigate and redesign the systems through which institutions understand people')
+  // The storm workflow is the expansion of its own career item.
+  expect(about).toContain('How the shared response worked')
   expect(about).toContain('Reconstructed from memory')
   expect(about).toContain('about a third')
   expect(about).not.toContain('40%')

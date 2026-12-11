@@ -74,7 +74,9 @@ test('About carries the career thread in place of a résumé, with proof links a
     const plain = await context.newPage()
     await plain.goto(`${origin}/about/`)
     const thread = plain.getByRole('region', { name: 'From interfaces to the systems behind them.' })
-    await expect(thread.locator('.pc-career-static > li')).toHaveCount(4)
+    // Without JavaScript both views read in order; the stages of the thread are in By time.
+    await expect(thread.locator('.pc-career-eras > li')).toHaveCount(3)
+    await expect(thread.locator('.pc-career-next-note')).toHaveCount(1)
     for (const href of await thread.locator('a[href^="/investigations/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href')!))])) expect((await plain.request.get(`${origin}${href}`)).status(), href).toBe(200)
     await expect(thread.getByRole('link', { name: 'Request the full résumé' }).first()).toHaveAttribute('href', /^mailto:[^?]+\?subject=R%C3%A9sum%C3%A9%20request$/)
     await plain.goto(`${origin}/contact/`)
@@ -84,9 +86,8 @@ test('About carries the career thread in place of a résumé, with proof links a
     await expect(plain.getByRole('link', { name: /Career history and education/ })).toHaveAttribute('href', '/about/')
   } finally { await context.close() }
   await page.goto(`${origin}/about/`)
-  await page.getByRole('radio', { name: /Next/ }).check()
-  await expect(page.locator('.pc-career-panel')).toContainText('Bring me the problem your organization keeps paying to fix, or the discovery work you need someone to lead.')
-  await expect(page.locator('.pc-career-panel').getByRole('link', { name: /Start a conversation/ })).toHaveAttribute('href', '/contact/')
+  await expect(page.locator('.pc-career-next-note')).toContainText('Bring me the problem your organization keeps paying to fix, or the discovery work you need someone to lead.')
+  await expect(page.locator('.pc-career-next-note').getByRole('link', { name: /Start a conversation/ })).toHaveAttribute('href', '/contact/')
   await expect(page.getByRole('navigation', { name: 'Primary navigation', exact: true }).getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
 })
 

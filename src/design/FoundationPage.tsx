@@ -11,13 +11,13 @@ import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
-import { careerHistory, education, recognition, speaking } from '../content/career'
+import { education, moves } from '../content/career'
 import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
-import { continuingQuestions, differentiator, foundationalPrinciple, ownerStatements, positioningPoints, readiness, researchPhilosophy, stormWorkflow } from '../content/about'
+import { aboutLead, continuingQuestions, foundationalPrinciple, ownerStatements, positioningPoints, researchPhilosophy } from '../content/about'
 import { areaStartingPoints, bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
 import { conjunctionConjecture, type Essay } from '../content/essays/conjunction-conjecture'
 import { Stressed } from '../content/emphasis'
@@ -71,6 +71,8 @@ function Practice({ example }: { example?: PracticeExample }) {
   return <>
     <p className="pc-kicker">The practice</p><h1>Test. Show. Enable.</h1>
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
+    {/* About's lead until 10 December 2026; it describes the practice, so it moved here (G3 revision). */}
+    <p className="pc-practice-scope">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
     {/* Read from the Claims case's approved record (practiceExampleOf), never written here: a copy kept on this page
         once outlived a correction to the case. */}
     <PracticeInMotion example={example ? { ...example, href: publicPath(example.href) } : undefined}/>
@@ -91,6 +93,12 @@ function Practice({ example }: { example?: PracticeExample }) {
     </section>
     <section className="pc-section"><p className="pc-kicker">How I Know</p><h2>Keep the account inspectable.</h2><p>Separate what was observed from what is inferred, proposed, implemented, or measured. Name the source, contribution, and limitation. Treat a connection as an editorial claim that needs its own explanation—not proof of equivalence or causation.</p><a className="pc-text-link" href={publicPath('/patterns/')}>Connections: explore the distinctions</a></section>
     <section className="pc-section" aria-labelledby="practice-philosophy-title"><figure className="pc-principle"><blockquote><p>{foundationalPrinciple}</p></blockquote><figcaption>The foundational principle</figcaption></figure><h2 id="practice-philosophy-title">Investigate the system. Examine the explanation.</h2><p>One line of inquiry examines the structures and mechanisms producing observed behavior. Another examines the assumptions, categories, frameworks, and evidence shaping our explanation of that behavior.</p><blockquote>What way of looking at this makes it appear true?</blockquote><p>This question applies to my own interpretations and development decisions, too.</p></section>
+    {/* Moved from About with the lead above (G3 revision, 10 December 2026): they describe the practice, not the person. */}
+    <section className="pc-section pc-positioning" aria-labelledby="practice-begins-title">
+      <h2 id="practice-begins-title">Where my work <em className="pc-accent">begins</em></h2>
+      <p className="pc-positioning-philosophy">{researchPhilosophy}</p>
+      <dl className="pc-positioning-list">{positioningPoints.map(point => <div key={point.term}><dt>{point.term}</dt><dd>{point.detail}</dd></div>)}</dl>
+    </section>
     <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
     <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
     <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
@@ -302,7 +310,7 @@ function About() {
     <div className="pc-about-intro">
       {portrait ? <figure className="pc-portrait"><img src={publicPath(portrait.src)} alt={portrait.alt} width={portrait.width} height={portrait.height}/></figure> : null}
       <div>
-        <p className="pc-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
+        <p className="pc-lead">{aboutLead}</p>
         <p className="pc-about-tagline">{tagline}</p>
         <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
       </div>
@@ -312,50 +320,16 @@ function About() {
       <p className="pc-about-specialization">{ownerStatements.specialization}</p>
       <p>{ownerStatements.practice}</p>
       <figure className="pc-principle pc-principle--secondary"><blockquote><p>{ownerStatements.guidingPrinciple}</p></blockquote><figcaption>My guiding principle</figcaption></figure>
+      {/* The owner's three clauses, as the practice's three moves (10 December 2026). */}
+      <dl className="pc-principle-moves">{moves.map(item => <div key={item.move}><dt>{item.move}</dt><dd>{item.clause}</dd></div>)}</dl>
       <p>{ownerStatements.purpose}</p>
-    </section>
-    <section className="pc-section pc-positioning" aria-labelledby="about-approach-title">
-      <h2 id="about-approach-title">Where my work <em className="pc-accent">begins</em></h2>
-      <p className="pc-positioning-philosophy">{researchPhilosophy}</p>
-      <dl className="pc-positioning-list">{positioningPoints.map(point => <div key={point.term}><dt>{point.term}</dt><dd>{point.detail}</dd></div>)}</dl>
-      <p className="pc-positioning-differentiator">{differentiator.lead} <strong>{differentiator.turn}</strong></p>
       {/* About's earlier role list folds into the practice areas and this narrative (directive PC-2026-12-08 §6). */}
       <p id="about-capabilities-title">{continuingQuestions} <a href={publicPath('/practice/#agenda-title')}>The research agenda</a> and <a href={publicPath('/writing/')}>my writing in Field Notes</a> hold them. <a href={publicPath('/investigations/')}>The case studies</a> can be filtered by practice area.</p>
     </section>
-    <section className="pc-section" aria-labelledby="about-lead-title">
-      <h2 id="about-lead-title">What I’m ready to lead</h2>
-      <p>{readiness.intro}</p>
-      <dl className="pc-readiness">{readiness.items.map(item => <div key={item.area}><dt>{item.area}</dt><dd><p>{item.text}</p><p className="pc-readiness-shown">{item.shown} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}</a></p></dd></div>)}</dl>
-      <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a> <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
-    </section>
     <CareerThread/>
-    <section className="pc-section pc-history" aria-labelledby="about-history-title">
-      <h2 id="about-history-title">Career history</h2>
-      <p>Newest first. Employers are described rather than named on this site. <a href={publicPath('/contact/?reason=employment')}>Request my résumé</a> for names and titles.</p>
-      <div className="pc-history-scroll" role="region" aria-labelledby="about-history-title" tabIndex={0}>
-        <table className="pc-history-table">
-          <thead><tr><th scope="col">Years</th><th scope="col">Role</th><th scope="col">Setting and assignments</th></tr></thead>
-          {/* Assignments sit under the one employment they belong to, not as separate jobs (evidence directive, 9 December). */}
-          <tbody>{careerHistory.map(item => <tr key={item.role}><td>{item.years}</td><th scope="row">{item.role}{item.note ? <span className="pc-history-note">{item.note}</span> : null}</th><td>{item.setting}{item.assignments ? <ul className="pc-history-assignments">{item.assignments.map(part => <li key={part.text}>{part.years ? <span className="pc-history-when">{part.years}</span> : null}{part.text}{part.proof ? <> · <a href={publicPath(part.proof.href)}>{part.proof.label} case study</a></> : null}</li>)}</ul> : null}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <h3>Recognition</h3>
-      <ul className="pc-recognition">{recognition.map(item => <li key={item.text}><span className="pc-recognition-year">{item.year}</span> {item.text}</li>)}</ul>
-      <h3>Speaking</h3>
-      <ul className="pc-speaking">{speaking.map(item => <li key={item.title}><strong>{item.title}</strong> <span className="pc-speaking-where">{item.where}</span>{item.text ? <> {item.text}</> : null}</li>)}</ul>
-      <h3>Education</h3>
+    <section className="pc-section" aria-labelledby="about-education-title">
+      <h2 id="about-education-title">Education</h2>
       <p><strong>{education.degree}</strong>, {education.school}, {education.completed}. {education.minors}.</p>
-      <p><a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
-    </section>
-    <section className="pc-section pc-storm" aria-labelledby="about-storm-title">
-      <h2 id="about-storm-title">{stormWorkflow.title}</h2>
-      <p>{stormWorkflow.context}</p>
-      <figure className="pc-storm-figure" aria-labelledby="about-storm-label">
-        <p id="about-storm-label" className="pc-storm-label">{stormWorkflow.label}</p>
-        <ol className="pc-storm-steps">{stormWorkflow.steps.map(step => <li key={step.title}><strong>{step.title}</strong> <span>{step.text}</span></li>)}</ol>
-      </figure>
-      <p>{stormWorkflow.outcome}</p>
-      <p className="pc-storm-why">{stormWorkflow.why}</p>
     </section>
     <CountingChoice/>
   </>

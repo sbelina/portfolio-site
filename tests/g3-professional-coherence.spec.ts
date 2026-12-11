@@ -2,17 +2,18 @@ import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, practiceAreas } from '../src/content/capabilities'
-import { alongside, careerEras, contributionsByArea, isLater } from '../src/content/career'
+import { aboutLead, differentiator, positioningPoints, researchPhilosophy } from '../src/content/about'
+import { careerRecords, moves, omittedRecords, periodOf, recordsByMove } from '../src/content/career'
 import { escapeJson } from '../scripts/json-island'
 
 /**
- * Directive v2.1, G3 (professional coherence): one record behind every repetition of a claim, and the career
- * shown two ways, by time and by kind of work, with the same records, words and proof, and only reviewed links.
+ * Directive v2.1, G3 (professional coherence), as revised on 10 December (docs/codex/DEC-10-G3-REVISION.md): one
+ * record behind every repetition of a claim, and the career shown two ways, by time and by method (Test, Show,
+ * Enable), with the same records, words and proof, and only reviewed links.
  */
 const origin = 'http://127.0.0.1:4175'
 const html = (route: string) => readFile(`dist${route}index.html`, 'utf8')
 const text = (source: string) => source.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<!--.*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, '’').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ')
-const records = [...careerEras.flatMap(era => era.parts.map(part => ({ ...part, context: `${era.sector}, ${era.years}` }))), { ...alongside, context: `${alongside.sector}, ${alongside.years}` }]
 const slugOf = (href?: string) => href?.match(/^\/investigations\/([^/]+)\/$/)?.[1]
 
 /**
@@ -20,6 +21,7 @@ const slugOf = (href?: string) => href?.match(/^\/investigations\/([^/]+)\/$/)?.
  * editorial decision, so it changes this list too, on purpose.
  */
 const reviewedAreas = {
+  'claims-guide': ['knowledge-systems'],
   'tag-audit': ['knowledge-systems'],
   'representation-audit': ['measurement'],
   'claims-verification': ['process-evaluation'],
@@ -61,10 +63,10 @@ test('a JSON island cannot close its own script element, whatever the copy says'
   expect(JSON.parse(island)).toEqual(hostile)
 })
 
-test('About states the foresight cohort once in the history and once under Recognition, not again in the thread', async () => {
-  for (const era of careerEras) for (const part of era.parts) expect(part.text).not.toMatch(/cohort of 12/)
+test('About states the foresight cohort once, as recognition in its employment, not as a career item', async () => {
+  for (const record of careerRecords) expect(record.text).not.toMatch(/cohort of 12/)
   const about = text(await html('/about/'))
-  expect(about.match(/cohort of 12/g)).toHaveLength(2)
+  expect(about.match(/cohort of 12/g)).toHaveLength(1)
 })
 
 test('the career, Practice, the case roles and search say what the case records say', async () => {
@@ -87,92 +89,115 @@ test('the career, Practice, the case roles and search say what the case records 
   expect(roles).toContain('The claims processors built the paperwork guide from it, collectively.')
 })
 
-test('the career by practice area uses each contribution’s own reviewed areas, and the same records, words and proof as the thread', () => {
-  const areas = contributionsByArea()
-  expect(areas.map(area => area.id)).toEqual(practiceAreas.map(area => area.id).filter(id => areas.some(area => area.id === id)))
-  // The classification is the reviewed one, and never wider than what the linked case shows.
-  expect(Object.fromEntries(records.filter(record => record.areas).map(record => [record.id, record.areas]))).toEqual(reviewedAreas)
-  for (const record of records.filter(entry => entry.areas)) {
-    expect(record.proof && !isLater(record.proof), `${record.id} has proof from its own period`).toBe(true)
-    for (const area of record.areas!) expect(caseAreas[slugOf(record.proof!.href)!], `${record.id} → ${area}`).toContain(area)
-  }
-  for (const area of areas) {
-    for (const item of area.items) {
-      const record = records.find(entry => entry.id === item.id)!
-      expect(record, item.id).toBeTruthy()
-      // Same words, same proof, and the period it belongs to.
-      expect(item.text).toBe(record.text)
-      expect(item.proof).toEqual(record.proof)
-      expect(item.context).toBe(record.context)
-      expect(record.areas).toContain(area.id)
-      expect(isLater(item.proof)).toBe(false)
-    }
-    // A context is a period of the career, never a case label: several cases from one employer are one context.
-    expect(area.contexts).toEqual([...new Set(area.items.map(item => item.context))])
-  }
-  expect(Object.fromEntries(areas.map(area => [area.id, area.contexts]))).toEqual({
-    'process-evaluation': ['auto insurance, 2022–2026'],
-    'technology-assessment': ['auto insurance, 2022–2026'],
-    measurement: ['auto insurance, 2022–2026', 'consumer technology, 2019–2022'],
-    'knowledge-systems': ['auto insurance, 2022–2026', 'consumer technology, 2019–2022'],
-    'organizational-capacity': ['auto insurance, 2022–2026', 'volunteer civic information, 2020'],
-  })
-  // The later-period proof exists in the thread and is left out here.
-  expect(records.filter(record => isLater(record.proof)).map(record => record.id)).toEqual(['accessibility-in-the-build'])
-  const listed = areas.flatMap(area => area.items).map(item => item.id)
-  expect(listed).not.toContain('accessibility-in-the-build')
-  // A contribution without proof on the site has no area, so it stays in the thread only.
-  for (const record of records.filter(entry => !entry.proof)) expect(listed).not.toContain(record.id)
-  // Record ids are unique, so both views can name the same record.
-  expect(new Set(records.map(record => record.id)).size).toBe(records.length)
+/** The move each item shows, as proposed in the G3 revision record. Changing one is an editorial decision. */
+const reviewedMoves = {
+  Test: ['claims-verification', 'trust-survey', 'usability-recovery', 'representation-audit', 'storm-workflow', 'client-discovery-plan', 'workstation-feasibility'],
+  Show: ['ai-development-experiment', 'ai-proposal-synthesis', 'designing-for-what-isnt-said', 'navigating-the-digital-realm', 'paper-form-alternatives', 'inclusive-ui-language'],
+  Enable: ['is-it-real-or-ai', 'guest-mentoring', 'claims-guide', 'operational-automation', 'administrators-binder', 'tag-audit', 'learning-collections', 'vote-huntsville', 'community-programming', 'design-department-standards', 'camp-arts-program', 'hosting-consulting'],
+}
+
+test('About leads with the owner’s words and the three moves; the earlier lead and Where my work begins are on Practice (G3 revision)', async () => {
+  const about = text(await html('/about/')), practice = text(await html('/practice/'))
+  expect(about).toContain(aboutLead)
+  for (const item of moves) expect(about, item.move).toContain(item.clause)
+  // The differentiator stays on About, at the head of the career that is its evidence.
+  expect(about).toContain(`${differentiator.lead} ${differentiator.turn}`)
+  for (const moved of [researchPhilosophy, 'Where my work begins', 'helping institutions uncover overlooked problems', 'What I’m ready to lead']) expect(about, moved).not.toContain(moved)
+  expect(practice).toContain(researchPhilosophy)
+  expect(practice).toContain('Where my work begins')
+  for (const point of positioningPoints) expect(practice, point.term).toContain(point.detail)
+  expect(practice).toContain('helping institutions uncover overlooked problems')
 })
 
-test('the view by practice area reads without JavaScript, opens from the keyboard, says recurrence is not transfer, and passes axe', async ({ browser, page }) => {
-  const areas = contributionsByArea()
+test('one career record: reviewed moves, directions and areas, proof from its own period, one declared omission', () => {
+  // Record ids are unique, so both views can name the same record.
+  expect(new Set(careerRecords.map(record => record.id)).size).toBe(careerRecords.length)
+  // Each item is either in a move or declared left out, never both and never neither.
+  for (const record of careerRecords) expect(Boolean(record.move) !== Boolean(record.omitted), record.id).toBe(true)
+  expect(omittedRecords().map(record => record.id)).toEqual(['repair-technical-lead'])
+  expect(Object.fromEntries(recordsByMove().map(group => [group.move, group.items.map(record => record.id)]))).toEqual(reviewedMoves)
+  // Upstream and downstream only where the item's own words support them (§1.1, §7.2).
+  expect(Object.fromEntries(careerRecords.filter(record => record.direction).map(record => [record.id, record.direction!.way === 'upstream' ? 'upstream' : record.direction!.status]))).toEqual({
+    'claims-verification': 'upstream', 'storm-workflow': 'upstream',
+    'operational-automation': 'adopted', 'paper-form-alternatives': 'proposed', 'ai-development-experiment': 'piloted', 'ai-proposal-synthesis': 'used', 'is-it-real-or-ai': 'delivered', 'camp-arts-program': 'realized',
+  })
+  // The classification is the reviewed one, and never wider than what the linked case shows.
+  expect(Object.fromEntries(careerRecords.filter(record => record.areas).map(record => [record.id, record.areas]))).toEqual(reviewedAreas)
+  for (const record of careerRecords.filter(entry => entry.areas)) for (const area of record.areas!) expect(caseAreas[slugOf(record.proof?.href)!], `${record.id} → ${area}`).toContain(area)
+  // Years from the owner (10 December).
+  expect(periodOf(careerRecords.find(record => record.id === 'ai-proposal-synthesis')!)).toBe('2025')
+  expect(periodOf(careerRecords.find(record => record.id === 'ai-development-experiment')!)).toBe('2026')
+  // Accessibility as part of the build lives in the work that shows it; the standalone line and its later proof are gone.
+  expect(careerRecords.map(record => record.id)).not.toContain('accessibility-in-the-build')
+  expect(careerRecords.find(record => record.id === 'design-department-standards')!.text).toContain('making accessibility part of the build, not a review at the end')
+  expect(practiceAreas.length).toBe(5)
+})
+
+test('both views read without JavaScript with the same words, draw no line between contexts, switch from the keyboard, respect reduced motion and pass axe', async ({ browser }) => {
+  const methodIds = careerRecords.filter(record => record.move).map(record => record.id)
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const plain = await context.newPage()
     await plain.goto(`${origin}/about/`)
-    const view = plain.locator('#career-by-area')
-    await expect(view).not.toHaveAttribute('open', '')
-    await view.locator('summary').click()
-    await expect(view).toHaveAttribute('open', '')
-    await expect(view).toContainText('a recurrence, not evidence that one led to the other')
-    // One heading names the view; the areas sit a level below it, and add no landmarks.
-    await expect(view.getByRole('heading', { level: 3 })).toHaveText(['The same work, by practice area'])
-    await expect(view.getByRole('heading', { level: 4 })).toHaveText(areas.map(area => area.label))
-    await expect(view.locator('section, [role="region"]')).toHaveCount(0)
-    await expect(view.locator('.pc-career-area-contexts')).toHaveText(areas.map(area => `${area.contexts.length === 1 ? 'One context' : `${area.contexts.length} contexts`}: ${area.contexts.join(' · ')}`))
-    // Both views carry the same record ids, and each proof link opens a published case, named as the thread names
-    // that record's link (matched by record: one case can be linked from two stages, once as later work).
-    const items = areas.flatMap(area => area.items)
-    await expect(view.locator('a')).toHaveCount(items.length)
-    for (const item of items) {
-      const thread = plain.locator(`.pc-career-static [data-record="${item.id}"], .pc-career-alongside[data-record="${item.id}"]`)
-      await expect(thread, item.id).toHaveCount(1)
-      const grouped = view.locator(`[data-record="${item.id}"] a`)
-      await expect(grouped, item.id).toHaveCount(areas.filter(area => area.items.some(entry => entry.id === item.id)).length)
-      await expect(grouped.first(), item.id).toHaveAttribute('href', item.proof.href)
-      await expect(grouped.first(), item.id).toHaveText((await thread.locator('a').textContent())!.trim())
-      expect((await plain.request.get(`${origin}${item.proof.href}`)).status(), item.proof.href).toBe(200)
+    const time = plain.locator('[data-view="time"]'), method = plain.locator('[data-view="method"]')
+    await expect(plain.locator('.pc-career-view > h3')).toHaveText(['By time', 'By method'])
+    await expect(time.locator('.pc-frame-label')).toContainText(`FIG · BY TIME · all ${careerRecords.length} items`)
+    await expect(method.locator('.pc-frame-label')).toContainText(`${methodIds.length} of ${careerRecords.length} · one left out: the repair work shows none of the three moves`)
+    for (const record of careerRecords) {
+      const inTime = time.locator(`[data-record="${record.id}"]`)
+      await expect(inTime, record.id).toHaveCount(1)
+      if (!record.move) { await expect(method.locator(`[data-record="${record.id}"]`)).toHaveCount(0); await expect(method.locator(`[data-omitted="${record.id}"]`)).toHaveCount(1); continue }
+      const inMethod = method.locator(`[data-record="${record.id}"]`)
+      await expect(inMethod, record.id).toHaveCount(1)
+      // The same words in both views, and the same proof.
+      await expect(inMethod.locator('.pc-record-text')).toHaveText((await inTime.locator('.pc-record-text').textContent())!)
+      if (record.proof) {
+        await expect(inTime.locator('a').first()).toHaveAttribute('href', record.proof.href)
+        await expect(inMethod.locator('a').first()).toHaveAttribute('href', record.proof.href)
+      }
     }
-    // In the thread, the later-period proof says so in words…
-    await expect(plain.locator('[data-record="accessibility-in-the-build"] a')).toHaveText('Later work: AI-assisted development · accessibility evaluation')
-    // …and the drawing does not count it as proof of that stage.
-    await expect(plain.locator('.pc-career-svg > g').first().locator('.pc-career-proof')).toHaveCount(0)
+    // No drawing joins one context to another (§7.2: similarity is not proof of transfer).
+    await expect(plain.locator('.pc-career svg')).toHaveCount(0)
+    for (const href of new Set(careerRecords.flatMap(record => record.proof ? [record.proof.href] : []))) expect((await plain.request.get(`${origin}${href}`)).status(), href).toBe(200)
   } finally { await context.close() }
 
-  const errors: string[] = []
-  page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
-  await page.goto(`${origin}/about/`)
-  const summary = page.locator('#career-by-area > summary')
-  await summary.focus()
-  await page.keyboard.press('Enter')
-  await expect(page.locator('#career-by-area')).toHaveAttribute('open', '')
-  const result = await new AxeBuilder({ page }).include('.pc-career').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
-  expect(result.violations).toEqual([])
-  await page.goto(`${origin}/practice/`)
-  await expect(page.locator('.pc-tse')).toBeVisible()
-  expect(errors).toEqual([])
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) for (const width of [1440, 375]) {
+    const pageContext = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion })
+    const page = await pageContext.newPage()
+    const errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+    await page.goto(`${origin}/about/`)
+    const switcher = page.getByRole('group', { name: 'Show the career' })
+    const byMethod = switcher.getByRole('button', { name: 'By method' })
+    await expect(switcher.getByRole('button', { name: 'By time' })).toHaveAttribute('aria-pressed', 'true')
+    await byMethod.focus()
+    await page.keyboard.press('Enter')
+    await expect(byMethod).toHaveAttribute('aria-pressed', 'true')
+    // Focus stays on the switch; the items moved (or, with reduced motion, simply changed place).
+    await expect(byMethod).toBeFocused()
+    const moving = await page.evaluate(() => document.getAnimations().filter(animation => (animation.effect as KeyframeEffect | null)?.target?.closest?.('[data-record]')).length)
+    if (reducedMotion === 'reduce') expect(moving, 'no movement with reduced motion').toBe(0)
+    else if (width === 1440) expect(moving, 'items move between views').toBeGreaterThan(0)
+    await expect(page.locator('[data-view="method"]')).toBeVisible()
+    await expect(page.locator('[data-view="time"]')).toHaveCount(0)
+    await page.waitForTimeout(500)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `no sideways scroll at ${width}`).toBeLessThanOrEqual(0)
+    if (reducedMotion === 'no-preference' && width === 1440) {
+      for (const view of ['By method', 'By time']) {
+        await switcher.getByRole('button', { name: view }).click()
+        await page.waitForTimeout(500)
+        const result = await new AxeBuilder({ page }).include('.pc-career').withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+        expect(result.violations, view).toEqual([])
+      }
+    }
+    await byMethod.focus()
+    await page.keyboard.press('Shift+Tab')
+    await expect(switcher.getByRole('button', { name: 'By time' })).toBeFocused()
+    await page.keyboard.press(' ')
+    await expect(page.locator('[data-view="time"]')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `no sideways scroll at ${width}, by time`).toBeLessThanOrEqual(0)
+    expect(errors).toEqual([])
+    await pageContext.close()
+  }
 })
