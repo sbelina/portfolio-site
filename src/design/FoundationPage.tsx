@@ -11,7 +11,7 @@ import { ExternalArrow } from './ExternalArrow'
 import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
-import { education, moves } from '../content/career'
+import { alsoInTheCareer, careerRecords, contextOf, education, methodAnchor, moves, periodOf, type Move } from '../content/career'
 import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
@@ -58,6 +58,20 @@ const practiceStages = [
   { move: 'Enable', stage: 'Evaluation and learning', output: 'What changed, what was not measured, and the question that comes next.', slug: 'telematics', example: 'a usable app and a recommended program, evaluated as different questions' },
 ] as const
 
+/**
+ * One line per move: two career items that show it, linked into About's *By method* view (G3 revision, Proposal 4).
+ * The links are the reviewed list in src/content/career.ts; nothing else on Practice points into the career.
+ */
+function AlsoInTheCareer({ move }: { move: Move }) {
+  const line = alsoInTheCareer.find(entry => entry.move === move)
+  if (!line) return null
+  return <dd className="pc-practice-career"><em>Also in the career{line.note ? `, ${line.note}` : ''}:</em> {line.items.map((item, index) => {
+    const record = 'record' in item ? careerRecords.find(entry => entry.id === item.record)! : null
+    const where = record ? (line.note ? periodOf(record) : `${contextOf(record).short.toLowerCase()}, ${periodOf(record)}`) : null
+    return <React.Fragment key={item.label}>{index ? ' and ' : ''}<a href={publicPath(`/about/#${methodAnchor(item)}`)}>{item.label}</a>{where ? ` (${where})` : ''}</React.Fragment>
+  })}.</dd>
+}
+
 /** The anatomy of a public case page, for the annotated plate on Practice. Structural, with no case claims. */
 const caseAnatomy = [
   { pin: 'At a glance', note: 'What changed, first.', detail: ' The result, then the problem, what I did and how I knew.' },
@@ -79,7 +93,7 @@ function Practice({ example }: { example?: PracticeExample }) {
     {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
       <p>The three moves unfold as connected stages, from framing the question to learning what changed. Not every piece of work needs all six; each links to a case study that shows it.</p>
-      <dl className="pc-inquiry-list">{(['Test', 'Show', 'Enable'] as const).map(move => <div key={move}><dt>{move}</dt>{practiceStages.filter(item => item.move === move).map(item => <dd key={item.stage}><strong>{item.stage}.</strong> {item.output} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}: {item.example}</a></dd>)}</div>)}</dl>
+      <dl className="pc-inquiry-list">{(['Test', 'Show', 'Enable'] as const).map(move => <div key={move}><dt>{move}</dt>{practiceStages.filter(item => item.move === move).map(item => <dd key={item.stage}><strong>{item.stage}.</strong> {item.output} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}: {item.example}</a></dd>)}<AlsoInTheCareer move={move}/></div>)}</dl>
     </section>
     <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
       <p>Methods I have used in published case studies. A link shows one instance, not a formal credential in the method.</p>

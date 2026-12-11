@@ -156,6 +156,22 @@ export function recordsByMove(): readonly { move: Move; clause: string; items: r
 }
 export const omittedRecords = () => careerRecords.filter(record => !record.move)
 
+/** A fragment that opens About's *By method* view at one item, or at one move. About reads it; Practice links to it. */
+export type MethodTarget = { record: string } | { move: Move }
+export const methodAnchor = (target: MethodTarget) => 'record' in target ? `career-method-${target.record}` : `career-move-${target.move.toLowerCase()}`
+export const isMethodAnchor = (hash: string) => /^#career-(method|move)-[a-z-]+$/.test(hash)
+
+/**
+ * Practice's “Also in the career” (G3 revision, Proposal 4): two items per move, each a reviewed link into About's
+ * *By method* view, and the only links from Practice into the career (§7.2: show only reviewed links). Test and
+ * Enable each draw on two employments; Show has nothing outside the current one, and its line says so.
+ */
+export const alsoInTheCareer: readonly { move: Move; note?: string; items: readonly (MethodTarget & { label: string })[] }[] = [
+  { move: 'Test', items: [{ label: 'the storm workflow', record: 'storm-workflow' }, { label: 'claims verification', record: 'claims-verification' }] },
+  { move: 'Show', note: 'both from the current employment', items: [{ label: 'the synthesis of 38 AI proposals', record: 'ai-proposal-synthesis' }, { label: 'three talks', move: 'Show' }] },
+  { move: 'Enable', items: [{ label: 'the administrators’ binder', record: 'administrators-binder' }, { label: 'Vote Huntsville', record: 'vote-huntsville' }] },
+]
+
 /** The stages of the thread: each groups the employments of its period, under the turn it taught. */
 export type Era = {
   id: string

@@ -1,6 +1,6 @@
 # v2.1 G3 revision · Copy and evidence review (10 December 2026)
 
-*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and the owner's answers of 10 December, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december). The first pull request merged as #51 on 10 December. The second, [PR 2 · The two views](#pr-2--the-two-views-11-december), applies the approved proposals and the owner's answers of 11 December.*
+*The first of three pull requests that rework G3 (professional coherence) under the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md), §1.1 and §7.2. The owner judged the merged G3 rough and supplied more context: the career evidence transcript, the current résumé and a profile summary. Those stay private. This pull request applies two corrections to public copy and the owner's answers of 10 December, and proposes everything else for review. It changes no layout. Merging approves the two corrections, and approves the proposals marked* recommended *as the brief for the second pull request. Every item marked* your answer *stays open until the owner answers it. G3 as merged is recorded in [DEC-09-WEBSITE-DIRECTIVE-V21.md](DEC-09-WEBSITE-DIRECTIVE-V21.md#g3--professional-coherence-10-december). The first pull request merged as #51 on 10 December. The second, [PR 2 · The two views](#pr-2--the-two-views-11-december-merged-as-52), applied the approved proposals and the owner's answers of 11 December, and merged as #52. The third, [PR 3 · Practice proof](#pr-3--practice-proof-11-december), adds Proposal 4 and records the reader test's status.*
 
 ## Applied in PR 1 (#51, merged 10 December)
 
@@ -26,7 +26,7 @@
    **Sami's part, from the owner's account (10 December).** The entry now opens: “Originated the session, secured support for it and presented the idea to senior colleagues, then co-presented it with a colleague”. The deck shows the two presenters and the content; it does not show who began the session. The origination, the support and the pitch are the owner's account, which the private evidence record holds, dated, apart from what the deck establishes. Wording that names Sami's actual part is not weakened by default (7 December amendment, §15). Three things stay out: the words someone used to introduce Sami at the session, the audience and registration counts (they conflict in the record), and any learning effect, which nobody measured. [EVIDENCE-RULES.md](EVIDENCE-RULES.md) records the boundary, and a test checks it.
 7. **The seller program's size, once.** The owner's answer: “yes”. The Knowledge publishing case gains one figure: about 10,000 sellers across 73 partner organizations, the program's size in 2021, labelled as scope. It reuses the figure id from the 4 December change that never merged. Its measurement line no longer says the program's size is private. A test expects the figure exactly once across the case pages; it is not on About.
 
-## PR 2 · The two views (11 December)
+## PR 2 · The two views (11 December; merged as #52)
 
 *Applies Proposals 1–3 as approved on 10 December, with the owner's answers of 11 December. Merging approves the wording flagged under* For your review *below. Practice's “Also in the career” lines (Proposal 4) and the reader test are PR 3.*
 
@@ -98,6 +98,39 @@
 7. The 2024 session as Enable.
 
 All of them come from published cases, the owner's own documents or the owner's answers. No figure is new.
+
+## PR 3 · Practice proof (11 December)
+
+*Applies Proposal 4. Merging approves the six links below, which are the only links from Practice into the career.*
+
+**On Practice**, each move in *Six connected stages* now ends with one line, set off by a rule:
+
+- **Test:** “Also in the career: the storm workflow (consumer technology, Aug 2020–Jun 2021) and claims verification (auto insurer, Sep 2022–present).”
+- **Show:** “Also in the career, both from the current employment: the synthesis of 38 AI proposals (2025) and three talks.” The three talks carry no years here: one is undated, and dates are not inferred.
+- **Enable:** “Also in the career: the administrators’ binder (auto insurer, Sep 2022–present) and Vote Huntsville (volunteer civic information, 2020).”
+
+Each link opens About's *By method* view. Five go to the item itself, for example `/about/#career-method-storm-workflow`. “Three talks” goes to the Show group, `#career-move-show`, because no single item stands for all three. The list lives once in `alsoInTheCareer` (`src/content/career.ts`); the contexts and periods come from the records.
+
+**On About**, a fragment of the form `#career-method-…` or `#career-move-…` opens *By method* before the first enhanced paint, then lands on the target and moves focus to it the way a fragment link moves the reading position. The target becomes focusable only until focus leaves it; it is never a tab stop. Landing from a link never animates. Back returns to the item, still in *By method*. Without JavaScript, both views are in the page and the browser lands on the target itself. Every item in *By method* now carries an id; nothing in *By time* changed.
+
+**Tests** (`tests/g3-professional-coherence.spec.ts`):
+- Practice links into the career are exactly the six reviewed links, in order.
+- Each target exists inside *By method* without JavaScript, and each linked item shows the move it is listed under.
+- Test and Enable each draw on two employments; Show draws on one and says so.
+- Following a link from Practice at 1440 and 375 px, with motion allowed and reduced, lands on the item: By method pressed, the item focused and in view, no movement, no tab stop left behind, and Back keeps the view.
+
+**Checks run on its branch:**
+- `npm run build`, `npm run check:deploy` and the tools type check passed.
+- The G3 spec on Chromium and WebKit passed: 18 tests, after one text-extraction fix in the new test.
+- The full Chromium suite with the unnamed-employer scan passed, 450 of 450, with the dead-CSS and palette checks among them.
+- Firefox and mobile WebKit are left to CI.
+
+### Reader test (G3 acceptance): not run
+
+The protocol is below under *Reader test*. It needs five people who have not seen the site, and no readers were available in this session, so **G3's reader acceptance is untested**. No simulation stands in for it.
+
+- **The baseline was not taken.** The protocol asked for one run on About before PR 2; PR 2 merged first. The earlier About can still be compared: build `09df0ed` (the merge of #51) as a private local preview and run the same three questions on it with a separate group of readers.
+- **What to record:** each reader's answers word for word, the viewport, the time taken, and any transfer a reader states that the site does not claim. Report them apart from automated checks.
 
 ## Why G3 reads rough
 
@@ -301,6 +334,14 @@ The owner proposes, 10 December, to develop the 2024 session into the site's fir
 | The owner's lead on About; the three moves under the principle | The earlier lead and *Where my work begins* on About (both moved to Practice, not deleted) |
 | A two-button switch, with motion that moves items only | The SVG thread, its legend, the era buttons and the era panel; the duplicate “What I owned” lists; the `career-era` count event |
 | An Education section | The education rows inside the history section |
+
+**PR 3**
+
+| Added | Subtracted or replaced |
+| --- | --- |
+| Three *Also in the career* lines on Practice, six reviewed links | — |
+| Ids on the *By method* items, and fragment handling that opens that view | — |
+| Two tests | — |
 
 ## Checks
 

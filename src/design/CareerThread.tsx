@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
+import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, isMethodAnchor, methodAnchor, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
 import { differentiator, stormWorkflow } from '../content/about'
 import { recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
@@ -8,7 +8,8 @@ import { publicPath } from '../public-path'
  * The career on About: one record (src/content/career.ts), two views (G3 revision, PR 2; directive v2.1 §7.2).
  * Without JavaScript both views read in order, By time first. With it, a switch shows one view at a time; focus
  * stays on the switch, and the items move from where they were to where they are now. They move, never fade, and
- * only when motion is allowed: with reduced motion the views switch at once.
+ * only when motion is allowed: with reduced motion the views switch at once. A fragment such as
+ * `#career-method-storm-workflow` (Practice links to these) opens *By method* at that item, without movement.
  */
 type View = 'time' | 'method'
 const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`
@@ -26,7 +27,7 @@ function Item({ record, view }: { record: CareerRecord; view: View }) {
   // By time shows an item's date only where it has its own; its band carries the rest. By method shows both, since
   // the band is not there.
   const meta = view === 'method' ? `${context.short} · ${periodOf(record)}` : record.year
-  return <li className="pc-record" data-record={record.id}>
+  return <li className="pc-record" data-record={record.id} id={view === 'method' ? methodAnchor({ record: record.id }) : undefined}>
     {meta ? <p className="pc-record-meta">{meta}</p> : null}
     <p className="pc-record-text">{record.talk ? <><strong>{record.talk.title}</strong>, {record.talk.where}: </> : null}{record.text}</p>
     {record.direction || areas.length || record.proof ? <p className="pc-record-marks">
@@ -87,7 +88,7 @@ function ByMethod({ heading }: { heading: 'visible' | 'hidden' }) {
     <h3 id="career-method-title" className={heading === 'hidden' ? 'pc-sr-only' : undefined}>By method</h3>
     <p className="pc-frame-label">{frames.method}</p>
     <div className="pc-career-moves">{byMove.map(group => <div key={group.move} className="pc-career-move">
-      <h4 id={`career-move-${group.move.toLowerCase()}`}>{group.move} <span className="pc-career-sub">{group.clause}</span></h4>
+      <h4 id={methodAnchor({ move: group.move })}>{group.move} <span className="pc-career-sub">{group.clause}</span></h4>
       <ul className="pc-career-records">{group.items.map(record => <Item key={record.id} record={record} view="method"/>)}</ul>
     </div>)}</div>
     <p className="pc-career-omitted">Left out of this view: {left.map(record => <span key={record.id} data-omitted={record.id}>{record.text} ({contextOf(record).short}, {periodOf(record)}), because {record.omitted}</span>)}.</p>
@@ -138,7 +139,37 @@ export function CareerThread() {
   const [view, setView] = useState<View>('time')
   const root = useRef<HTMLDivElement>(null)
   const remember = useMoveBetweenViews(root, view)
-  useEffect(() => setEnhanced(true), [])
+  // A fragment into *By method* opens that view before the first enhanced paint, then lands on its target.
+  const landing = useRef<string | null>(null)
+  useLayoutEffect(() => {
+    const follow = (first: boolean) => {
+      if (!isMethodAnchor(window.location.hash)) return
+      const id = window.location.hash.slice(1)
+      // Before enhancement both views are in the page; afterwards a target already shown needs nothing more.
+      if (!first && document.getElementById(id)) return
+      landing.current = id
+      setView('method')
+    }
+    const onHash = () => follow(false)
+    follow(true)
+    setEnhanced(true)
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  useEffect(() => {
+    const id = landing.current
+    if (!enhanced || !id) return
+    landing.current = null
+    const target = document.getElementById(id)
+    if (!target) return
+    target.scrollIntoView()
+    // Move the reading position as a fragment link does: focus lands on the target without making it a tab stop.
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1')
+      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true })
+    }
+    target.focus({ preventScroll: true })
+  }, [enhanced, view])
   const choose = (next: View) => { if (next === view) return; remember(); setView(next) }
   return <section className="pc-career" aria-labelledby="about-history-title">
     <p className="pc-kicker">Career</p>
