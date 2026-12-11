@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, practiceAreas } from '../src/content/capabilities'
 import { aboutLead, differentiator, positioningPoints, researchPhilosophy } from '../src/content/about'
-import { careerRecords, moves, omittedRecords, periodOf, recordsByMove } from '../src/content/career'
+import { alsoInTheCareer, careerRecords, contextOf, methodAnchor, moves, omittedRecords, periodOf, recordsByMove } from '../src/content/career'
 import { escapeJson } from '../scripts/json-island'
 
 /**
@@ -199,5 +199,60 @@ test('both views read without JavaScript with the same words, draw no line betwe
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `no sideways scroll at ${width}, by time`).toBeLessThanOrEqual(0)
     expect(errors).toEqual([])
     await pageContext.close()
+  }
+})
+
+/** The reviewed links from Practice into the career (G3 revision, Proposal 4). Changing one is an editorial decision. */
+const reviewedCareerLinks = ['career-method-storm-workflow', 'career-method-claims-verification', 'career-method-ai-proposal-synthesis', 'career-move-show', 'career-method-administrators-binder', 'career-method-vote-huntsville']
+
+test('Practice shows each move in the career through reviewed links only, and each lands in About’s By method view without JavaScript', async () => {
+  const practice = await html('/practice/'), about = await html('/about/')
+  const links = [...practice.matchAll(/href="\/about\/#(career-[a-z-]+)"/g)].map(match => match[1])
+  expect(links).toEqual(reviewedCareerLinks)
+  expect(alsoInTheCareer.flatMap(line => line.items.map(item => methodAnchor(item)))).toEqual(reviewedCareerLinks)
+  // Each target is in the page without JavaScript, inside By method.
+  const method = about.slice(about.indexOf('data-view="method"'))
+  for (const id of links) expect(method, id).toContain(`id="${id}"`)
+  // Test and Enable draw on two employments; Show says that both of its items come from the current one.
+  for (const line of alsoInTheCareer) {
+    const contexts = new Set(line.items.map(item => 'record' in item ? contextOf(careerRecords.find(record => record.id === item.record)!).id : 'auto-insurer'))
+    if (line.note) expect(contexts.size, line.move).toBe(1)
+    else expect(contexts.size, line.move).toBe(2)
+    for (const item of line.items) if ('record' in item) expect(careerRecords.find(record => record.id === item.record)!.move, item.record).toBe(line.move)
+  }
+  // Tag stripping leaves a space where a link ends before punctuation; the page itself has none.
+  const section = text(practice.slice(practice.indexOf('id="practice-outputs-title"'), practice.indexOf('id="methods-title"'))).replace(/ ([.,])/g, '$1')
+  expect(section).toContain('Also in the career, both from the current employment: the synthesis of 38 AI proposals (2025) and three talks.')
+  expect(section).toContain('Also in the career: the storm workflow (consumer technology, Aug 2020–Jun 2021) and claims verification (auto insurer, Sep 2022–present).')
+  expect(section).toContain('Also in the career: the administrators’ binder (auto insurer, Sep 2022–present) and Vote Huntsville (volunteer civic information, 2020).')
+})
+
+test('a link from Practice opens By method at its item, focused and in view, with or without motion, and Back keeps the view', async ({ browser }) => {
+  for (const reducedMotion of ['no-preference', 'reduce'] as const) for (const width of [1440, 375]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion })
+    const page = await context.newPage()
+    const errors: string[] = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto(`${origin}/practice/`)
+    await page.locator('a[href="/about/#career-method-storm-workflow"]').click()
+    await expect(page).toHaveURL(/\/about\/#career-method-storm-workflow$/)
+    const switcher = page.getByRole('group', { name: 'Show the career' })
+    await expect(switcher.getByRole('button', { name: 'By method' })).toHaveAttribute('aria-pressed', 'true')
+    const target = page.locator('#career-method-storm-workflow')
+    await expect(target).toBeFocused()
+    await expect(target).toBeInViewport()
+    expect(await page.evaluate(() => document.getAnimations().filter(animation => (animation.effect as KeyframeEffect | null)?.target?.closest?.('[data-record]')).length), 'no movement when landing from a link').toBe(0)
+    // The target is not a tab stop once focus leaves it.
+    await page.keyboard.press('Tab')
+    await expect(target).not.toHaveAttribute('tabindex')
+    // A move as the target, and Back returning to the item.
+    await page.goto(`${origin}/about/#career-move-show`)
+    await expect(page.locator('#career-move-show')).toBeInViewport()
+    await page.goBack()
+    await expect(page).toHaveURL(/#career-method-storm-workflow$/)
+    await expect(switcher.getByRole('button', { name: 'By method' })).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#career-method-storm-workflow')).toBeVisible()
+    expect(errors).toEqual([])
+    await context.close()
   }
 })
