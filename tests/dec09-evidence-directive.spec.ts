@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { caseAreas, pathHref, publishedPaths, workPaths } from '../src/content/capabilities'
-import { careerEras, careerHistory, recognition } from '../src/content/career'
-import { readiness, stormWorkflow } from '../src/content/about'
+import { careerContexts, careerRecords, recognition } from '../src/content/career'
+import { stormWorkflow } from '../src/content/about'
 
 /**
  * Evidence directive, 9 December: two curated paths over the canonical cases (D02), a dated career
@@ -59,17 +59,20 @@ test('the hero links to professional experience on About', async () => {
 
 test('career history is dated, newest first, with assignments under one employment', async () => {
   // Consumer technology is one row with its assignments, not three separate jobs.
-  const consumer = careerHistory.filter(row => row.setting.includes('consumer-technology'))
+  const consumer = careerContexts.filter(row => row.setting.includes('consumer-technology'))
   expect(consumer).toHaveLength(1)
   expect(consumer[0].years).toBe('Jul 2019–Jul 2022')
   expect(consumer[0].assignments?.map(part => part.years)).toEqual(['Nov 2019–Jan 2020', 'Aug 2020–Jun 2021', 'Jun–Dec 2021'])
-  // The 2017 role is described by function; its official title is not asserted.
-  const firm = careerHistory.find(row => row.setting === 'A web design firm')!
+  // The 2017 role is described by function; its official title is not asserted. Its three lines of work, once the
+  // history table's assignments, are now its items (G3 revision).
+  const firm = careerContexts.find(row => row.setting === 'A web design firm')!
   expect(firm.years).toBe('Jul 2017–Jan 2018')
   expect(firm.role).not.toMatch(/UX Designer|Creative Director|Department Head/)
-  expect(firm.assignments).toHaveLength(3)
+  expect(careerRecords.filter(record => record.context === firm.id)).toHaveLength(3)
+  // Newest first, by when each ends.
+  expect(careerContexts.map(row => row.years)).toEqual(['Sep 2022–present', '2023', 'Jul 2019–Jul 2022', '2020', '2018–2019', 'Jul 2017–Jan 2018', '2015–2016', '2012–2013'])
   const about = text(await html('/about/'))
-  expect(about).toContain('Setting and assignments')
+  expect(about).toContain('Selected for Creative, a career experience in retail teaching')
   expect(about).not.toContain('UX Designer')
   expect(about).toContain('Iowa State University, 2016')
   expect(about).not.toMatch(/2011/)
@@ -77,24 +80,25 @@ test('career history is dated, newest first, with assignments under one employme
 
 test('attribution and scope corrections hold on every surface that repeats them', async () => {
   // Foresight: a cohort of 12 at a large company, not one of 12 chosen from all employees.
-  for (const line of [...careerEras.flatMap(era => era.parts.map(part => part.text)), ...recognition.map(item => item.text)]) expect(line).not.toMatch(/one of 12, from/)
+  for (const line of [...careerRecords.map(record => record.text), ...recognition.map(item => item.text)]) expect(line).not.toMatch(/one of 12, from/)
   // The storm workflow's time estimate never headlines, and distribution stays the owner's account.
-  for (const era of careerEras) for (const part of era.parts) expect(part.text).not.toMatch(/a third|%/)
+  for (const record of careerRecords) expect(record.text).not.toMatch(/a third|%/)
   expect(stormWorkflow.outcome).toMatch(/^By my account/)
   expect(stormWorkflow.outcome).toContain('retrospective estimate')
   // The AI sprint follows the case: no lead of all seven teams; the innovation team owned the program.
-  const ai = readiness.items.find(item => item.slug === 'enterprise-ai')!.shown
-  expect(ai).not.toMatch(/for seven teams|led seven|largest/)
-  expect(ai).toContain('The innovation team owned the program.')
+  // About's readiness examples, which repeated these, folded into the Next note (G3 revision); the career item keeps the scope.
+  const about = text(await html('/about/'))
+  expect(about).not.toMatch(/for seven teams|led seven|largest team/)
+  expect(about).toContain('Led the synthesis of 38 AI proposals into 8 shared challenge areas, and coached in the sprint')
   // Trust: Sami proposed the survey and co-designed it (owner, 10 December, superseding “helped design”); the leads and
   // the partner are credited, and the survey is never Sami's alone.
   const trust = text(await html('/investigations/brand-research/'))
   expect(trust).not.toContain('I designed the survey’s measures')
   expect(trust).not.toMatch(/[Hh]elp(ed|ing) design/)
   expect(trust).toContain('In the survey I proposed and co-designed')
-  expect(readiness.items.find(item => item.slug === 'brand-research')!.shown).toMatch(/two marketing and analytics leads.*research partner/)
-  // Claims: management's decision is named.
-  expect(readiness.items.find(item => item.slug === 'claims-operations')!.shown).toContain('management, which approved')
+  expect(about).toContain('the research partner’s fieldwork reached more than 800 responses in nine days')
+  // Claims: the decision is leadership's.
+  expect(about).toContain('made the case for verifying before payment, which leadership chose')
 })
 
 test('Practice describes six connected stages under the three moves, each linked to a case', async () => {

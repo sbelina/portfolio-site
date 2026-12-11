@@ -198,41 +198,52 @@
   /* ── The career thread (About and Contact) ───────────────────────────────── */
   .pc-career { margin-block: var(--space-7); border-top: 1px solid var(--line); padding-top: var(--space-6); }
   .pc-career-lead { max-width: 60ch; }
-  .pc-career-figure { margin-top: var(--space-5); background: var(--paper); color: var(--ink); box-shadow: var(--elevation-2); container-type: inline-size; }
-  .pc-career-svg { display: block; width: 100%; height: auto; fill: none; }
-  .pc-career-track { stroke: var(--soft-line); stroke-width: 2; stroke-dasharray: 2 6; }
-  .pc-career-thread { stroke: var(--signal-art); stroke-width: 3; }
-  .pc-career-proof { fill: var(--ink); }
-  .pc-career-node { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
-  [data-active] > .pc-career-node { fill: var(--signal-art); stroke: var(--signal-art); }
-  .pc-career-next { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 4; }
-  [data-active] > .pc-career-next { stroke: var(--signal-art); }
-  .pc-career-arrow { stroke: var(--signal-art); stroke-width: 2; }
-  .pc-career-svg text { fill: var(--muted); stroke: none; font: 13px/1 var(--font-main); letter-spacing: .08em; }
-  .pc-career-svg [data-active] text { fill: var(--ink); font-weight: 700; }
-  @container (max-width: 560px) { .pc-career-title { display: none; } .pc-career-svg text { font-size: 18px; } }
-  .pc-career-controls { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); border: 0; padding: 0; margin: var(--space-4) 0; min-width: 0; }
-  .pc-career-controls label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 600; cursor: pointer; }
-  .pc-career-controls input { width: 1.1rem; height: 1.1rem; accent-color: var(--signal); }
-  .pc-career-panel, .pc-career-static > li { border-left: 3px solid var(--signal); padding: var(--space-2) 0 var(--space-2) var(--space-5); max-width: 62ch; min-width: 0; }
-  @media (max-width: 540px) { .pc-career-panel, .pc-career-static > li { padding-left: var(--space-3); } }
-  .pc-career-static { list-style: none; padding: 0; display: grid; gap: var(--space-6); margin-top: var(--space-5); }
-  .pc-career-panel h3, .pc-career-static h3 { font-size: var(--step-2); margin: 0 0 var(--space-2); }
+  /* Two views of one record (G3 revision): a switch, a FIG frame label per view, items that keep their words. */
+  .pc-career-key { max-width: 60ch; font-size: var(--step--1); color: var(--muted); }
+  .pc-career-switch { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-5) 0 var(--space-3); }
+  .pc-career-switch button { min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--ink); font: 600 var(--step-0)/1.2 var(--font-main); cursor: pointer; }
+  .pc-career-switch button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .pc-career-switch button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pc-career-views { min-width: 0; }
+  .pc-career-view + .pc-career-view { margin-top: var(--space-7); }
+  .pc-career-view > h3 { font-size: var(--step-2); margin: var(--space-5) 0 var(--space-2); }
+  .pc-frame-label { margin: 0 0 var(--space-5); max-width: 75ch; font: 600 var(--step--1)/1.5 var(--font-main); color: var(--muted); }
+  .pc-career-eras { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-7); }
+  .pc-career-eras > li { min-width: 0; }
+  .pc-career-eras h4 { font-size: var(--step-2); margin: 0 0 var(--space-2); }
   .pc-career-sub { color: var(--muted); font-weight: 400; }
-  .pc-career-setting { font-style: italic; color: var(--muted); }
-  .pc-career-pending { font-style: normal; font-size: var(--step--1); }
-  .pc-career-turn { font-size: var(--step-1); line-height: 1.4; font-weight: 600; }
-  .pc-career-label { font-weight: 650; margin-bottom: var(--space-1); }
-  .pc-career-parts { padding-left: 1.1rem; display: grid; gap: var(--space-2); }
-  .pc-career-parts a { font-size: var(--step--1); }
+  .pc-career-turn { font-size: var(--step-1); line-height: 1.4; font-weight: 600; max-width: 60ch; }
+  .pc-career-band { border-left: 3px solid var(--signal); padding: var(--space-1) 0 var(--space-1) var(--space-5); margin-top: var(--space-5); max-width: 70ch; min-width: 0; }
+  .pc-career-band[data-alongside] { border-left-style: dashed; border-left-color: var(--line); }
+  @media (max-width: 540px) { .pc-career-band { padding-left: var(--space-3); } }
+  .pc-career-band-head { margin: 0; font: 400 var(--step-0)/1.45 var(--font-main); }
+  .pc-career-band-years { display: block; font-variant-numeric: tabular-nums; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+  .pc-career-lane { font-style: italic; }
+  .pc-career-band-setting { display: block; }
+  .pc-career-band-note { margin: var(--space-1) 0 0; font-size: var(--step--1); color: var(--muted); max-width: 62ch; }
+  .pc-career-assignment { margin-top: var(--space-4); }
+  .pc-career-assignment-head { margin: 0; font-style: italic; }
+  .pc-career-recognition, .pc-career-reading { margin: var(--space-4) 0 0; max-width: 62ch; }
+  .pc-career-records { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: var(--space-4); }
+  .pc-record { min-width: 0; padding-left: var(--space-3); border-left: 1px solid var(--soft-line); }
+  .pc-record > p { margin: 0; }
+  .pc-record-meta { font-size: var(--step--1); font-variant-numeric: tabular-nums; color: var(--muted); }
+  .pc-record > .pc-record-marks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-1); font-size: var(--step--1); color: var(--muted); }
+  /* Direction is a word, not only a colour: the arrow points the way the work traced. */
+  .pc-record-direction { font-weight: 600; color: var(--ink); }
+  .pc-record-direction[data-way="upstream"]::before { content: "↑ "; }
+  .pc-record-direction[data-way="downstream"]::before { content: "↓ "; }
+  .pc-record-more { margin-top: var(--space-2); }
+  .pc-career-moves { display: grid; gap: var(--space-6); }
+  @media (min-width: 1100px) { .pc-career-moves { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
+  .pc-career-move { min-width: 0; }
+  .pc-career-move h4 { font-size: var(--step-2); margin: 0; }
+  .pc-career-move h4 .pc-career-sub { display: block; font-size: var(--step-0); }
+  .pc-career-omitted { margin-top: var(--space-6); max-width: 70ch; font-size: var(--step--1); color: var(--muted); }
+  .pc-career-next-note { margin-top: var(--space-7); border-left: 3px solid var(--signal-art); padding: var(--space-2) 0 var(--space-2) var(--space-5); max-width: 66ch; }
+  .pc-career-next-note h3 { font-size: var(--step-2); margin: 0 0 var(--space-2); }
   .pc-career-ask { font-size: var(--step-1); }
   .pc-career-actions { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; }
-  .pc-career-alongside { margin-top: var(--space-5); color: var(--muted); }
-  /* The same work, by practice area: opened by the reader; each area lists its contributions newest first. */
-  .pc-career-areas { max-width: 62ch; }
-  .pc-career-areas h4 { font-size: var(--step-1); margin: var(--space-5) 0 var(--space-1); }
-  .pc-career-area-contexts { color: var(--muted); font-size: var(--step--1); }
-  .pc-career-area-years { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: var(--space-1); }
 
   /* ── About ───────────────────────────────────────────────────────────────── */
   .pc-about-intro { display: grid; gap: var(--space-5); align-items: start; }
@@ -335,6 +346,12 @@
   .pc-principle blockquote p { margin: 0; font-family: var(--font-second); font-size: var(--step-2); line-height: 1.3; max-width: 34ch; }
   .pc-principle--secondary blockquote p { font-size: var(--step-1); }
   .pc-principle figcaption { margin-top: var(--space-2); padding-left: var(--space-4); font-size: var(--step--1); color: var(--muted); }
+  /* The guiding principle's three clauses, as the practice's three moves (About). */
+  .pc-principle-moves { display: grid; gap: var(--space-2); margin: 0 0 var(--space-5); padding-left: var(--space-4); max-width: 60ch; }
+  .pc-principle-moves > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; }
+  .pc-principle-moves dt { font-weight: 700; }
+  .pc-principle-moves dd { margin: 0; }
+  .pc-practice-scope { max-width: 62ch; font-size: var(--step-1); line-height: 1.5; }
   .pc-about-specialization { font-size: var(--step-1); line-height: 1.45; max-width: 52ch; }
   /* A case page's descriptor, above its distinctive title in one heading group. */
   .reading-title-group { margin: 0; }
@@ -382,19 +399,6 @@
   .pc-pathways li { display: grid; gap: var(--space-1); }
   .pc-pathways a { display: inline-flex; min-height: 44px; align-items: center; }
 
-  .pc-history-scroll { overflow-x: auto; max-width: 75ch; }
-  .pc-history-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .pc-history-table { border-collapse: collapse; width: 100%; min-width: 34rem; overflow-wrap: normal; }
-  .pc-history-table :is(th, td) { text-align: left; vertical-align: top; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); }
-  .pc-history-table thead th { font-size: var(--step--1); color: var(--muted); }
-  .pc-history-table td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .pc-recognition { list-style: none; padding: 0; margin: var(--space-2) 0 var(--space-4); max-width: 70ch; }
-  .pc-recognition-year { font-weight: 700; font-variant-numeric: tabular-nums; margin-right: var(--space-2); }
-  .pc-speaking { padding-left: 1.25rem; margin: var(--space-2) 0 var(--space-4); max-width: 70ch; display: grid; gap: var(--space-2); }
-  .pc-speaking-where { display: block; font-size: var(--step--1); color: var(--muted); }
-  .pc-history-note { display: block; font-weight: 400; font-size: var(--step--1); color: var(--muted); }
-  .pc-history-assignments { margin: var(--space-2) 0 0; padding-left: 1.1rem; display: grid; gap: var(--space-1); font-size: var(--step--1); }
-  .pc-history-when { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   .pc-method-inventory { display: grid; gap: 0; margin: var(--space-3) 0 var(--space-5); max-width: 75ch; border-top: 1px solid var(--line); }
   .pc-method-inventory > div { display: grid; gap: var(--space-1); padding-block: var(--space-2); border-bottom: 1px solid var(--line); }
@@ -436,7 +440,6 @@
     .pc-tse [data-scene="enable"] .pc-tse-held { animation-delay: 0s; animation-duration: .6s; }
     .pc-cfield-points li { transition: transform .5s var(--ease-out); }
     .pc-fold-icon::after { transition: transform .3s var(--ease-out); }
-    .pc-career-thread { stroke-dasharray: 1000; animation: pc-career-draw 1s var(--ease-out) both; }
     .pc-count-notice, .pc-count-toast { animation: pc-count-rise .4s var(--ease-out) both; }
     /* The introduction: the point breathes, then won't sit still, then the lens passes and it splits. */
     .intro-scene[data-stage="0"] .intro-scene-halo { transform-box: fill-box; transform-origin: center; animation: pc-field-breathe 2.8s ease-in-out infinite; }
@@ -454,7 +457,6 @@
     .intro-scene[data-stage="3"] :is(.intro-scene-case-left, .intro-scene-case-right) { transition: transform .7s calc(.5s + var(--i, 0) * .08s) var(--ease-out); }
     .intro-scene[data-stage="3"] .intro-scene-case-label { animation: intro-rise .5s calc(.7s + var(--i, 0) * .08s) var(--ease-out) both; }
   }
-  @keyframes pc-career-draw { from { stroke-dashoffset: 1000; } to { stroke-dashoffset: 0; } }
   @keyframes pc-count-rise { from { translate: 0 1.5rem; } }
   @keyframes intro-jitter { 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, -1px); } }
   @keyframes intro-sweep { from { transform: translateX(-280px); } }
@@ -489,11 +491,6 @@
   .pc-stages h3 { margin: 0; }
   .pc-stages p { margin: var(--space-1) 0 0; }
   .pc-stage-output { color: var(--muted); }
-  .pc-readiness { display: grid; gap: var(--space-5); max-width: 64ch; }
-  .pc-readiness dt { font-weight: 600; font-size: var(--step-1); }
-  .pc-readiness dd { margin: var(--space-2) 0 0; }
-  .pc-readiness dd p { margin: 0 0 var(--space-2); }
-  .pc-readiness-shown { color: var(--muted); }
   .pc-essay { max-width: 66ch; }
   .pc-essay p { line-height: 1.7; }
   .pc-essay-subtitle { font-size: var(--step-2); margin: var(--space-2) 0 var(--space-4); }

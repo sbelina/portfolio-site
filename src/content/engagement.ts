@@ -40,7 +40,7 @@ export const areaStartingPoints = {
     line: 'Know what a tool, resource or opportunity can do before you commit to it.',
     when: 'Your organization faces emerging technologies, changing operating conditions, competing priorities or uncertainty about its future direction.',
     receive: ['A structured opportunity landscape.', 'Strategic alternatives and evaluation criteria.'],
-    alsoShown: { label: 'Strategic foresight program', href: '/about/#about-history-title' },
+    alsoShown: { label: 'Strategic foresight program', href: '/about/#about-recognition' },
   },
   measurement: {
     was: ['research'],

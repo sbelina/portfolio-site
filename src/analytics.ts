@@ -15,7 +15,7 @@ const choiceKey = 'pc-count'
 const liveHosts = ['producingcuriosity.com', 'www.producingcuriosity.com']
 
 /** Every event the site can send; the Worker accepts only these. Keep in sync with worker/count.ts. */
-export const countEvents = ['view', 'cta-hero', 'cta-band', 'cta-end', 'career-next-contact', 'resume-request', 'case-open', 'deep-dive-open', 'field-split', 'field-split-all', 'practice-open', 'practice-move', 'practice-play', 'explore-open', 'cfield-layer', 'cfield-point', 'career-era', 'contact-send'] as const
+export const countEvents = ['view', 'cta-hero', 'cta-band', 'cta-end', 'career-next-contact', 'resume-request', 'case-open', 'deep-dive-open', 'field-split', 'field-split-all', 'practice-open', 'practice-move', 'practice-play', 'explore-open', 'cfield-layer', 'cfield-point', 'contact-send'] as const
 export type CountEvent = typeof countEvents[number]
 
 const read = (key: string) => { try { return localStorage.getItem(key) } catch { return null } }

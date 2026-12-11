@@ -48,11 +48,11 @@ test('Work with me shows one starting point per practice area, backed by publish
   for (const route of ['/', '/about/', '/contact/', '/investigations/claims-operations/']) expect(await html(route), route).toContain('href="/work-with-me/"')
 })
 
-test('About keeps what Sami is ready to lead and the closing line, with no second capability list (directive PC-2026-12-08 §6)', async () => {
+test('About keeps what Sami is ready to lead, in the Next note, and the closing line, with no second capability list (directive PC-2026-12-08 §6; G3 revision)', async () => {
   const body = text(await html('/about/'))
   for (const role of ['Organizational diagnostician', 'Research strategist', 'Information systems designer', 'Strategic facilitator', 'Independent intellectual practitioner']) expect(body).not.toContain(role)
   expect(body).toContain('I develop continuing questions beyond the immediate demands of assigned projects.')
-  for (const area of ['Complex discovery initiatives', 'Cross-functional research programs', 'Strategic problem framing']) expect(body).toContain(area)
+  expect(body).toContain('Ready to lead complex discovery initiatives, cross-functional research programs and strategic problem framing')
   expect(body).toContain('I bring investigative and systems-design capabilities into the earliest stages of institutional decision-making')
   expect(body).not.toContain('in the room before the decision')
 })
