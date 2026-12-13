@@ -2,6 +2,8 @@
 
 *13 December 2026. Construction specimens on branch `claude/field-studies-1797177000` (PR #55). That branch is stacked on the unmerged living-field candidate ([DEC-13](DEC-13-LIVING-FIELD.md), PR #54) and continues the [field studies](DEC-13-FIELD-STUDIES.md).*
 
+*Continued on `claude/expressive-integrity-1797197667`, a successor branch from PR #55's verified head (`accee64`), which brings in the owner's authorship and expressive-integrity addendum: [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md). PR #55 itself is unchanged.*
+
 *Nothing here is merged or deployed, and nothing approves copy, a claim or a placement. The owner decides by merging. Every new line on the specimen page is a proposal for owner review, including the zone grouping, the headline's accent and the study defaults.*
 
 ## What governs this step
@@ -68,19 +70,21 @@ These settle field-studies open decisions 1 (what the figure is about: all three
 
 Statuses are recorded against this record's commit; the PR description names the SHA. PASS means the stated checks ran on that revision.
 
-| Gate | Status | Evidence on this branch | Missing, and what follows |
-|---|---|---|---|
-| C0 · baseline and authority | CONDITIONAL | `main` is 33a83bc and PR #54's head is 76b8a03, both unchanged. PR #55 adds 2850844 and 5e1193d on top of 76b8a03, then this commit. Baseline captures at 1440 and 375 come from the field-studies step. The precedence is recorded here, in AGENTS.md and in the decisions log. The build writes 31 pages, including the two noindex specimens. | Not yet done: a full anchor inventory beyond the homepage's ids, and an open-obligation ledger merged from the earlier records. The C1 ledger needs both. |
-| C1 · editorial audit | IN PROGRESS | The seed audit below, with file and line for each match. | Not yet audited: the whole public surface (Work, `/patterns/`, `/writing/`, `/lab/`, `/work-with-me/`, Field Notes, JSON-LD, `llms.txt`, alt text, empty and error states). The proposed copy comes after that. |
-| C2 · experience and information design | IN PROGRESS | The six lens contracts below. The zone grouping, and how labels behave on phones, are recorded as proposals. The Read site proposal is below. | Not yet done: a link map, an equivalence plan and state diagrams for the integrated landing. If the Read and Explore route forms trade off against each other, that is the owner's decision. |
-| C3 · visual and mathematical specimens | **OWNER REVIEW** | S01–S08 as live switches on `/system/living-spiral/`. Stills and 6-second clips at 1440 and 375 for S1 and for the candidates (sent with the PR, not committed). The parameter sheet and the retain/change/reject table are below. Invariants are tested. | The owner's direction on the defaults and trade-offs. No production composition is built before that review. |
-| C4 · architecture and renderer | NOT STARTED | Canvas 2D stays the renderer. Headless frame intervals and the throttled step-down are below. | Not yet done: the transfer proof across three domains, a comparative benchmark, and a GPU study (only with evidence). |
-| C5 · integrated landing | NOT STARTED | — | Waits for C3. |
-| C6 · site-wide editorial integration | NOT STARTED | One correction made now: the weather privacy note (A10). | Waits for C1's ledger and the owner's review of the copy. |
-| C7 · knowledge transfer | NOT STARTED on this branch | The G3–G5 records stand. | Separate review and release gate. |
-| C8 · further experiences | NOT STARTED | The intro is unchanged. | Separate gate. |
-| C9 · integrated evaluation | NOT STARTED | — | Owner checkpoint, after C5 and C6. |
-| C10 · release decision | NOT STARTED | — | The owner chooses the revision and merges. |
+From 13 December every gate also carries the owner's authorship and expressive-integrity addendum (last column). It adds requirements to these gates; it is not a second roadmap. Each gate reports four criteria separately: computational, epistemic, expressive integrity, and accessibility ([how](DEC-13-EXPRESSIVE-INTEGRITY.md#four-review-criteria)).
+
+| Gate | Status | Evidence on this branch | Missing, and what follows | Expressive integrity (addendum) |
+|---|---|---|---|---|
+| C0 · baseline and authority | CONDITIONAL | `main` is 33a83bc and PR #54's head is 76b8a03, both unchanged. PR #55 adds 2850844 and 5e1193d on top of 76b8a03, then this commit. Baseline captures at 1440 and 375 come from the field-studies step. The precedence is recorded here, in AGENTS.md and in the decisions log. The build writes 31 pages, including the two noindex specimens. | Not yet done: a full anchor inventory beyond the homepage's ids, and an open-obligation ledger merged from the earlier records. The C1 ledger needs both. | Source and authority matrix with the addendum; test counts kept as evidence for their exact revision ([C0](DEC-13-EXPRESSIVE-INTEGRITY.md#c0-baseline-for-this-cycle)). |
+| C1 · editorial audit | IN PROGRESS | The seed audit below, with file and line for each match. | Not yet audited: the whole public surface (Work, `/patterns/`, `/writing/`, `/lab/`, `/work-with-me/`, Field Notes, JSON-LD, `llms.txt`, alt text, empty and error states). The proposed copy comes after that. | Every public surface and metadata source in one ledger: origin (approved, authored, assistant, unknown), EI dimension, proposal, protected content, owner status ([ledger](DEC-13-EXPRESSIVE-INTEGRITY.md#c1-editorial-ledger)). |
+| C2 · experience and information design | IN PROGRESS | The six lens contracts below. The zone grouping, and how labels behave on phones, are recorded as proposals. The Read site proposal is below. | Not yet done: a link map, an equivalence plan and state diagrams for the integrated landing. If the Read and Explore route forms trade off against each other, that is the owner's decision. | Each lens states what changes, what stays, what can be examined and what it leaves out (below); interaction review ([C2](DEC-13-EXPRESSIVE-INTEGRITY.md#c2-interaction-review)). |
+| C3 · visual and mathematical specimens | **OWNER REVIEW** | S01–S08 as live switches on `/system/living-spiral/`. Stills and 6-second clips at 1440 and 375 for S1 and for the candidates (sent with the PR, not committed). The parameter sheet and the retain/change/reject table are below. Invariants are tested. | The owner's direction on the defaults and trade-offs. No production composition is built before that review. | A construction intention for every element, with its evidence kind and what it must not be read as ([register](DEC-13-EXPRESSIVE-INTEGRITY.md#c3-construction-register)). |
+| C4 · architecture and renderer | NOT STARTED | Canvas 2D stays the renderer. Headless frame intervals and the throttled step-down are below. | Not yet done: the transfer proof across three domains, a comparative benchmark, and a GPU study (only with evidence). | Subject, evidence, view, artistic intent and simulation stay separate; no detector metrics. |
+| C5 · integrated landing | NOT STARTED | — | Waits for C3. | Exact headline intact everywhere it appears; lenses behave differently; interpretability, motion, stable targets, error and no-JS paths checked. |
+| C6 · site-wide editorial integration | NOT STARTED | One correction made now: the weather privacy note (A10). | Waits for C1's ledger and the owner's review of the copy. | Only approved revisions; diffs, subtraction ledger, protected-claim checks and a voice and genre review. |
+| C7 · knowledge transfer | NOT STARTED on this branch | The G3–G5 records stand. | Separate review and release gate. | Origins, contributions, status, limitations and AI-assistance disclosure kept with each publication candidate. |
+| C8 · further experiences | NOT STARTED | The intro is unchanged. | Separate gate. | The same review for the intro, game and instruments, without making them alike. |
+| C9 · integrated evaluation | NOT STARTED | — | Owner checkpoint, after C5 and C6. | Clarity, originality, attribution, credibility, utility, usability and perceived AI-likeness judged separately, with participants, or marked not run ([plan](DEC-13-EXPRESSIVE-INTEGRITY.md#c9-evaluation-study-not-run)). |
+| C10 · release decision | NOT STARTED | — | The owner chooses the revision and merges. | Owner sign-off on the exact revision and artifact digest, with the ledger and the disclosed assistance. |
 
 **Superseded.** The provisional checkpoints C0–C4 and criteria A1–A8 set up in the first version of this record and in the [field-studies record](DEC-13-FIELD-STUDIES.md#c0--what-governs-this-cycle) are SUPERSEDED by the gates above. Their results carry over as evidence:
 
@@ -111,16 +115,16 @@ Statuses are recorded against this record's commit; the PR description names the
 
 ### Lens contracts (C2, PC-WD-04 §7.1)
 
-Every lens keeps every destination, case and stated link, and no lens changes the subject.
+Every lens keeps every destination, case and stated link, and no lens changes the subject. Following the addendum, each contract also says what a visitor can examine through the lens and what the lens leaves out, so a lens is never only a change of colour.
 
-| Lens (operation) | Id | What changes | What stays |
-|---|---|---|---|
-| Examine form | `structure` | Form and material only. | Every point, every link. |
-| Trace connections | `relationships` | Shows the stated arrows, and the two reading paths as a double helix with their cases ringed and labelled in order. Other destinations become silver marks; only the ends of a stated relationship keep their labels. | The links themselves; the paths are stated orders (`workPaths`). |
-| Explore conditions | `conditions` | The zones' hazes strengthen. Observed weather, or a labelled synthetic fixture, sets the density, drift and colour. | The observation itself; nothing is forecast. |
-| Examine development | `time` | Trails show each strand 1.4 seconds earlier, by its own clock. | Illustrative time; nothing is recorded. |
-| Inspect understanding | `knowledge` | Solid ember arrows are stated relationships. Dashed steel leaders show each destination's proposed zone. The inspector lists what each part is: stated, proposed or art. | The subject. Appearance is not a confidence score. |
-| Explore possibilities | `possibilities` | One bounded hypothesis: the opening above the waist, 60–160% of the published form. The published form stays outlined in steel. Restore brings it back, and leaving the lens drops the hypothesis. | Destinations, links, paths and weather. |
+| Lens (operation) | Id | What changes | What stays invariant | What a visitor can examine | What it leaves out |
+|---|---|---|---|---|---|
+| Examine form | `structure` | Form and material only. | Every point, every link. | How the environment is built: one profile swept up the axis, the three zones' materials, the cone or vortex form. | Which links are stated, and the paths: shown in other lenses. |
+| Trace connections | `relationships` | Shows the stated arrows, and the two reading paths as a double helix with their cases ringed and labelled in order. Other destinations become silver marks; only the ends of a stated relationship keep their labels. | The links themselves; the paths are stated orders (`workPaths`). | Which relationships the site states, and the order of each reading path. | Nearness, crossing and the helix's shape: these are drawn, not stated. |
+| Explore conditions | `conditions` | The zones' hazes strengthen. Observed weather, or a labelled synthetic fixture, sets the density, drift and colour. | The observation itself; nothing is forecast. | The mapping, one value at a time: temperature turns the spectrum by up to three of its twelve steps; humidity thickens the haze and the bed; wind sways the axis and the fibers. Whether the input is observed (with its time) or synthetic. | Any forecast or history, and the visitor's location beyond about a kilometer. |
+| Examine development | `time` | Trails show each strand 1.4 seconds earlier, by its own clock. | Illustrative time; nothing is recorded. | That the strands run at different rates: a longer trail is a faster clock. | Any recorded history, and observation times: this is model time. |
+| Inspect understanding | `knowledge` | Solid ember arrows are stated relationships. Dashed steel leaders show each destination's proposed zone. The inspector lists what each part is: stated, proposed or art. | The subject. Appearance is not a confidence score. | What each mark is (stated, proposed or art) and where it comes from. | The inquiry line and other art that could be mistaken for a statement. No strength-of-evidence scale. |
+| Explore possibilities | `possibilities` | One bounded hypothesis: the opening above the waist, 60–160% of the published form. The published form stays outlined in steel. Restore brings it back, and leaving the lens drops the hypothesis. | Destinations, links, paths and weather. | One alternative form beside the published one. | Any effect on content or links; it is not a prediction or a plan. |
 
 ### Construction studies (C3): retain, change or reject
 

@@ -51,6 +51,8 @@ It does not supersede:
 
 Its gate ledger, acceptance status and C1 seed audit are in [DEC-13-LIVING-SPIRAL.md](DEC-13-LIVING-SPIRAL.md).
 
+**Authorship and expressive-integrity addendum, 13 December (private; no public copy):** a research addendum to PC-WD-04. Its requirements are folded into gates C0–C10. Every gate reports computational integrity, epistemic integrity, expressive integrity and accessibility separately, and the owner judges expressive integrity. The site-wide C1 ledger (`editorial-ledger.json`) records each passage's origin, its review dimension and any proposal awaiting the owner. The record holds the C3 construction register and the research sources, with what could be verified: [DEC-13-EXPRESSIVE-INTEGRITY.md](DEC-13-EXPRESSIVE-INTEGRITY.md).
+
 Historical, superseded by v2.1: the [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) (handoff PC-BA-01: construction modules, Claims lenses, role map and contents rail). Its implementation stays; its hero sequence and execution plan no longer govern.
 
 The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.
