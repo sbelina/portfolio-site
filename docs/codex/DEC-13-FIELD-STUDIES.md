@@ -2,6 +2,17 @@
 
 *13 December 2026. Successor candidate on branch `claude/field-studies-1797177000`, stacked on the unmerged living-field candidate ([DEC-13](DEC-13-LIVING-FIELD.md), PR #54, head 76b8a03). Not merged, not deployed. Nothing here approves copy, a claim or a placement: the owner decides by merging, and may merge PR #54 without this. Every line of new copy on the specimens page is a proposal for owner review.*
 
+> **Update, 13 December (later the same day).** The owner decided that F1, F2 and F3 are complementary contributions to one living environment, not alternatives:
+>
+> - F1 supplies the construction primitives, F2 the navigational primitives and F3 the organization;
+> - the three domain names are approved for public use;
+> - the palette keeps its spectral range;
+> - phones get their own composition.
+>
+> The synthesis, the living spiral, is recorded in [DEC-13 · The living spiral](DEC-13-LIVING-SPIRAL.md). There, open decisions 1, 2, 4 and 6 below are settled, and decision 3 becomes a lens.
+>
+> The owner says a master directive, PC-WD-04, exists, but its file has still not arrived. The provisional checkpoints below stay in force until it does.
+
 ## C0 · What governs this cycle
 
 The owner asked (13 December) to adopt "the attached PC-WD-04 master directive" for the next cycle: start from the head of PR #54 and keep its implementation; develop a successor candidate without waiting for PR #54 to merge; follow the directive's checkpoints, guided start, construction studies and acceptance criteria; reconcile earlier requirements explicitly; keep established evidence, functionality and development knowledge; use the owner's visual references as sources of transferable construction principles; build working interactive specimens and bring meaningful alternatives supported by observation; record what was discovered, what must persist, what changes and what remains uncertain; and never merge or deploy without approval. The owner asked to begin at C0.

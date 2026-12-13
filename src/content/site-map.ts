@@ -18,6 +18,8 @@ export const foundationPages = {
   system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states and native disclosures.', indexable: false },
   // Construction studies for the living field (13 December 2026), for owner review: noindex, linked from no menu.
   studies: { path: '/system/field-studies/', title: 'Field studies', description: 'Construction studies for the homepage’s living field: three working specimens and what each keeps, changes and states. Proposals for owner review.', indexable: false },
+  // Their synthesis (13 December 2026), for owner review: noindex, linked only from the field studies.
+  spiral: { path: '/system/living-spiral/', title: 'Living spiral', description: 'A construction specimen for the homepage: one living environment rising from what exists, through how we understand it, into what else is possible. For owner review.', indexable: false },
 } as const
 
 /** The Work collection's search description; the count comes from the approved release. */

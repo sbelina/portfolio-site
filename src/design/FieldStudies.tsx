@@ -3,6 +3,7 @@ import { publicPath } from '../public-path'
 import type { StudyId, StudyInput, StudyPath } from '../construction/field-studies'
 import { fieldDestinations, statedMemberships } from '../content/landing-field'
 import { domainNames, domainOrder, studiesCopy, type StudyCopy } from '../content/field-studies'
+import { foundationPages } from '../content/site-map'
 import { Stressed, plainText } from '../content/emphasis'
 import type { StudyController, StudyQuality } from './field-studies-canvas'
 import type { BudgetStep } from './living-field-canvas'
@@ -156,6 +157,7 @@ export function FieldStudies({ data }: { data?: StudiesData }) {
     <h1><Stressed text={studiesCopy.title} heading/></h1>
     <p className="pc-lead">{studiesCopy.lead}</p>
     <p className="pc-boundary">{studiesCopy.boundary}</p>
+    <p>{studiesCopy.spiral.text} <a className="pc-text-link" href={publicPath(foundationPages.spiral.path)}>{studiesCopy.spiral.link}</a></p>
     <nav className="pc-study-contents" aria-label={studiesCopy.contents}>
       <ul>
         {(['families', 'paths', 'domains'] as const).map(study => <li key={study}><a href={`#${study}`}>{copy[study].code} · {plainText(copy[study].title)}</a></li>)}

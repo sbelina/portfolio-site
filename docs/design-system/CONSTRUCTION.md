@@ -63,6 +63,14 @@ Run-time code imports `identity.ts` and `frames.ts`, never `model.ts` (`system.t
 
 **Field studies** (13 December, a successor candidate; [record](../codex/DEC-13-FIELD-STUDIES.md)). `src/construction/field-studies.ts` builds three alternatives on the same language and reuses the living field's projector, label placement, palette and frame budget: swept families (one closed curve repeated with gradual twist and taper), curated paths as ember trajectories with their cases in order, and three bounded domains with one inquiry path. They are specimens on `/system/field-studies/` (noindex); none is on the homepage.
 
+**The living spiral** (13 December, a construction specimen; [record](../codex/DEC-13-LIVING-SPIRAL.md)). The owner decided that the three studies are complementary parts of one environment. `src/construction/living-spiral.ts` builds them as one body:
+
+- One swept curve, turning as it rises, is the whole form: it gathers a dense bed of material to a waist, runs through graduated structures and opens into a crown. A cone and a vortex profile can morph into each other.
+- The destinations are registered points with fixed places, and they keep their identity in every view. The curated paths rise as a double helix in a Paths lens.
+- The owner's three zones are heights of the one body, and each zone's name is a control that moves the camera.
+
+The subject marks which zone a destination sits in as a proposal (hypothetical), not a statement. The canvas adapter is `src/design/living-spiral-canvas.ts`. It reuses the living field's label placement, conditions and frame budget, docks labels whose points leave the view, and on phones labels a zone's destinations only once that zone is chosen. The specimen is on `/system/living-spiral/` (noindex).
+
 The Threshold (42 helical trajectories and the registered point `sami-point`, with its point-targeted entrance) was the homepage figure from 9 to 13 December; its recipe stays for the profile-cover study, and its component, canvas adapter and entrance are in the history (DEC-13 subtraction ledger).
 
 ## The Claims case: three lenses

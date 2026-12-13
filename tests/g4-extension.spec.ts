@@ -100,6 +100,14 @@ test('rights and alt register: every image is first-party with real alt text, an
       if (!/\baria-hidden="true"|\brole="presentation"/.test(tag)) expect(tag, file).toMatch(/\balt="[^"]+"/)
       sources.add(source)
     }
+    // A picture's alternative sources (the spiral's portrait still) are page images too: first-party and on file.
+    for (const tag of html.match(/<source\b[^>]*>/g) ?? []) {
+      const source = tag.match(/\bsrcset="([^"\s]+)"/i)?.[1]
+      if (!source) continue
+      expect(source, `${file}: ${tag}`).toMatch(/^\/(?!\/)/)
+      await readFile(path.join('dist', source.split(/[?#]/)[0]))
+      sources.add(source)
+    }
     if (/property="og:image"/.test(html)) {
       expect(html, file).toMatch(/property="og:image:alt" content="[^"]+"/)
       const image = html.match(/property="og:image" content="https:\/\/producingcuriosity\.com(\/[^"]+)"/)?.[1]
@@ -107,7 +115,7 @@ test('rights and alt register: every image is first-party with real alt text, an
       await readFile(path.join('dist', image!))
     }
   }
-  // The register (DEC-09, updated in DEC-13 and the field studies record) lists these page images; a new one needs its
-  // own source, rights and alt record.
-  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
+  // The register (DEC-09, updated in DEC-13, the field studies record and the living spiral record) lists these page
+  // images; a new one needs its own source, rights and alt record.
+  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
 })

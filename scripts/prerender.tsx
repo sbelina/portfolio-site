@@ -36,6 +36,9 @@ import { livingFieldStillPath } from '../src/design/LivingField'
 import { studyStillPath } from '../src/design/FieldStudies'
 import { domainNames, studyPaths } from '../src/content/field-studies'
 import { domainsSubject, familiesSubject, pathsSubject, studyModel, studyPalette, studyStillSvg } from '../src/construction/field-studies'
+import { spiralModel, spiralPalette, spiralStillSvg, spiralSubject } from '../src/construction/living-spiral'
+import { spiralZones, zoneNames } from '../src/content/living-spiral'
+import { spiralStillPaths } from '../src/design/LivingSpiral'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
@@ -139,7 +142,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })
@@ -188,6 +191,13 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
   for (const [study, subject] of Object.entries(subjects) as [keyof typeof subjects, (typeof subjects)[keyof typeof subjects]][]) {
     const still = path.join(output, studyStillPath(study).slice(1)); await mkdir(path.dirname(still), { recursive: true })
     await writeFile(still, studyStillSvg(studyModel(subject), study, tones, anchors.ground))
+  }
+  // The living spiral's two stills (/system/living-spiral/, noindex): wide and portrait, from the live renderer's recipe.
+  const spiral = spiralModel(spiralSubject({ points: destinations, placements: spiralZones, relations: statedMemberships(destinations), paths: studyPaths(reading.entries), zones: zoneNames }))
+  const spiralColours = spiralPalette({ ...anchors, cyanotype: rampAnchors('cyanotype').map(colour) })
+  for (const still of ['wide', 'portrait'] as const) {
+    const target = path.join(output, spiralStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(target, spiralStillSvg(spiral, spiralColours, still))
   }
 }
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
