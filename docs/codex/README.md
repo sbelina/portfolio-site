@@ -34,6 +34,8 @@ See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SE
 
 **Review candidate, 13 December:** [the living field](DEC-13-LIVING-FIELD.md) integrates the owner's PC-EX-01 landing candidate as the homepage figure, on the Phase II system language and the route registry, with a same-origin weather route; it retires the Threshold entrance. It governs nothing until the owner merges it; its open decisions are listed at the end.
 
+**Successor candidate, 13 December:** [field studies](DEC-13-FIELD-STUDIES.md) develops three alternatives to the living field (swept families, curated paths, three domains) as working specimens on a noindex page, `/system/field-studies/`, from principles in two private owner references. It is stacked on the living-field candidate, changes no public page, and governs nothing until the owner decides; its provisional checkpoints stand in for a directive (PC-WD-04) that was named but never supplied.
+
 Historical, superseded by v2.1: the [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) (handoff PC-BA-01: construction modules, Claims lenses, role map and contents rail). Its implementation stays; its hero sequence and execution plan no longer govern.
 
 The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.

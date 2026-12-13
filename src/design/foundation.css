@@ -7,6 +7,7 @@
 @import './motion.css';
 @import './field.css';
 @import './living-field.css';
+@import './field-studies.css';
 @import '../construction/construction.css';
 @import '../components/public-navigation.css';
 @import '../components/experiment-note.css';

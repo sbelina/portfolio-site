@@ -16,6 +16,8 @@ export const foundationPages = {
   contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
   observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Inquiries, Edge Case and Reveal the hidden work. Their contents are invented.', indexable: false },
   system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states and native disclosures.', indexable: false },
+  // Construction studies for the living field (13 December 2026), for owner review: noindex, linked from no menu.
+  studies: { path: '/system/field-studies/', title: 'Field studies', description: 'Construction studies for the homepage’s living field: three working specimens and what each keeps, changes and states. Proposals for owner review.', indexable: false },
 } as const
 
 /** The Work collection's search description; the count comes from the approved release. */

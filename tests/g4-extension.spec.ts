@@ -107,6 +107,7 @@ test('rights and alt register: every image is first-party with real alt text, an
       await readFile(path.join('dist', image!))
     }
   }
-  // The register (DEC-09, updated in DEC-13) lists one page image; a new one needs its own source, rights and alt record.
-  expect([...sources]).toEqual(['/art/living-field-rest.svg'])
+  // The register (DEC-09, updated in DEC-13 and the field studies record) lists these page images; a new one needs its
+  // own source, rights and alt record.
+  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
 })

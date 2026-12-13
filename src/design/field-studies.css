@@ -1,0 +1,75 @@
+/*
+ * Field studies (src/design/FieldStudies.tsx, /system/field-studies/; 13 December 2026, for owner review). The still
+ * and the plain list are the complete resting state: the still at its own proportions, the list under it. Once the
+ * renderer has drawn (data-mode="live"), the frame takes the figure's proportions, the canvas covers the still and
+ * the same list items sit on the figure as its labels. Nothing fades.
+ */
+@layer pc-components {
+  .pc-study-contents ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .pc-study-contents a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  .pc-study { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin: var(--space-4) 0 0; min-width: 0; }
+  .pc-study-label { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+  .pc-study-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); min-width: 0; }
+  .pc-study-frame { position: relative; min-width: 0; }
+  .pc-study-still { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+  .pc-study-canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+  .pc-study-canvas:active { cursor: grabbing; }
+  .pc-study[data-study="domains"] .pc-study-canvas { touch-action: auto; cursor: default; }
+  .pc-study-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+  /* What the figure marks, as a plain list: links (F1, F2, grouped by path) or names (F3). */
+  .pc-study-points { display: grid; gap: var(--space-3); min-width: 0; }
+  .pc-study-points :is(ul, ol) { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .pc-study-list-label, .pc-study-path { margin: 0; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-study-path { display: block; margin-bottom: var(--space-2); color: var(--signal); }
+  .pc-study-group { min-width: 0; }
+  .pc-study-points a, .pc-study-tag { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in oklab, var(--paper) 88%, transparent); font-size: .8125rem; font-weight: 600; line-height: 1.2; text-decoration: none; }
+  .pc-study-points a { white-space: nowrap; }
+  .pc-study-points a::before { content: ""; flex: none; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--ramp-silver-5); box-shadow: 0 0 0 .15rem var(--signal-art); }
+  .pc-study-points a:is(:hover, :focus-visible) { border-color: var(--signal); }
+  .pc-study-order { flex: none; color: var(--signal); font-variant-numeric: tabular-nums; }
+  .pc-study-tag { color: var(--ink); letter-spacing: .08em; text-transform: uppercase; }
+  .pc-study[data-study="paths"] .pc-study-points a { max-width: 13rem; white-space: normal; }
+
+  /* Live: the frame takes the figure's proportions and the canvas covers the still. Phones get a taller frame. */
+  .pc-study[data-mode="live"] .pc-study-frame { aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+  .pc-study[data-mode="live"] .pc-study-still { position: absolute; inset: 0; height: 100%; border: 0; visibility: hidden; }
+  .pc-study[data-mode="live"] .pc-study-canvas { display: block; }
+  /* With labels on (data-labels="on"), the list items sit on the figure, each placed by the renderer (a translate
+     from the frame's corner). With labels off (F2 on a phone), the list stays under the figure. */
+  .pc-study[data-labels="on"] .pc-study-points { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .pc-study[data-labels="on"] .pc-study-list-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pc-study[data-labels="on"] :is(.pc-study-points a, .pc-study-tag, .pc-study-path) { position: absolute; top: 0; left: 0; margin: 0; }
+  .pc-study[data-labels="on"] .pc-study-points a { pointer-events: auto; }
+  .pc-study[data-labels="on"] .pc-study-points a:is(:hover, :focus-visible) { z-index: 1; }
+  .pc-study[data-labels="on"] .pc-study-path { padding: var(--space-1) 0; background: none; }
+  .pc-study[data-labels="on"] .pc-study-tag { max-width: 9rem; border-color: transparent; background: none; text-align: center; }
+
+  .pc-study-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; font-size: .8125rem; }
+  .pc-study-options { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+  .pc-study-options legend { float: left; margin-right: var(--space-2); padding: 0; color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-study-tools button { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+  .pc-study-tools button:hover { border-color: var(--signal); color: var(--signal); }
+  .pc-study-tools button[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); background: var(--panel-2); }
+  .pc-study-motion { flex-basis: 100%; margin: 0; color: var(--muted); }
+
+  .pc-study-caption { display: grid; gap: var(--space-3); color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+  .pc-study-caption > p { max-width: 65ch; margin: 0; color: var(--ink); }
+  .pc-study-facets { display: grid; gap: var(--space-2); margin: 0; }
+  .pc-study-facets > div { display: grid; gap: var(--space-1); padding-top: var(--space-2); border-top: 1px solid var(--line); }
+  .pc-study-facets dt { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-study-facets dd { max-width: 65ch; margin: 0; }
+
+  .pc-study-table { overflow-x: auto; }
+  .pc-study-table table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
+  .pc-study-table caption { margin-bottom: var(--space-3); color: var(--muted); text-align: left; }
+  .pc-study-table :is(th, td) { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .pc-study-table thead th { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  @media (min-width: 40rem) {
+    .pc-study[data-mode="live"] .pc-study-frame { aspect-ratio: 16 / 10; }
+    .pc-study-facets > div { grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-4); }
+  }
+}
