@@ -18,15 +18,19 @@ export const RATIO_CAP = 1.5
  * The frame budget. A frame's cost is the longer of its drawing and the wait since the previous frame (which includes
  * the browser painting it), both from performance.now. After a short warm-up, when the median of a window of frames
  * is over `frameMs` (fewer than about 30 frames a second), the field steps down once and the window starts again.
+ * Frames are judged when the window is full, or sooner, once at least `early` frames together take as long as a full
+ * window would at budget: a device drawing a frame or two a second steps down in seconds, not after `window` frames.
  * One drawing over `stallMs` steps down at once.
  */
-export const FIELD_BUDGET = { warmUp: 3, window: 24, frameMs: 34, stallMs: 250 } as const
+export const FIELD_BUDGET = { warmUp: 3, window: 24, early: 3, frameMs: 34, stallMs: 250 } as const
 export type BudgetStep = 'density' | 'detail' | 'pause'
 /** Pure: the next step down for a device at this density and detail, or null if motion should pause. */
 export const nextStep = (ratio: number, quality: Quality): BudgetStep => ratio > 1 ? 'density' : quality === 'full' ? 'detail' : 'pause'
 /** Pure: whether a window of frame costs is over budget (null while there are too few to judge). */
 export function overBudget(costs: readonly number[]): boolean | null {
-  if (costs.length < FIELD_BUDGET.window) return null
+  const spent = costs.reduce((sum, cost) => sum + cost, 0)
+  const ready = costs.length >= FIELD_BUDGET.window || (costs.length >= FIELD_BUDGET.early && spent >= FIELD_BUDGET.window * FIELD_BUDGET.frameMs)
+  if (!ready) return null
   return [...costs].sort((a, b) => a - b)[costs.length >> 1] > FIELD_BUDGET.frameMs
 }
 

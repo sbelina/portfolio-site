@@ -151,9 +151,17 @@ test('the frame budget steps down in order: fewer pixels, then light detail, the
   expect(nextStep(1.5, 'full')).toBe('density')
   expect(nextStep(1, 'full')).toBe('detail')
   expect(nextStep(1, 'light')).toBe('pause')
-  expect(overBudget(Array(FIELD_BUDGET.window - 1).fill(100))).toBeNull()
+  const full = FIELD_BUDGET.window * FIELD_BUDGET.frameMs
+  // A full window is judged by its median.
+  expect(overBudget(Array(FIELD_BUDGET.window - 1).fill(20))).toBeNull()
   expect(overBudget(Array(FIELD_BUDGET.window).fill(FIELD_BUDGET.frameMs + 1))).toBe(true)
   expect(overBudget(Array(FIELD_BUDGET.window).fill(16))).toBe(false)
+  // A very slow device is judged as soon as a few frames take as long as a full window would.
+  expect(overBudget(Array(FIELD_BUDGET.early - 1).fill(full))).toBeNull()
+  expect(overBudget(Array(FIELD_BUDGET.early).fill(full / FIELD_BUDGET.early))).toBe(true)
+  expect(overBudget(Array(FIELD_BUDGET.early).fill(full / FIELD_BUDGET.early - 1))).toBeNull()
+  // One long frame among quick ones is a hiccup, not a slow device: judged early, by the median, and kept.
+  expect(overBudget([16, full, 16])).toBe(false)
 })
 
 // ── The weather route (worker/conditions.ts) and its client ──────────────────────────────────────────────────────
@@ -471,13 +479,16 @@ test('with reduced motion the field never loops: one complete frame, redrawn onl
 })
 
 test('a device too slow to draw it steps down, then pauses, and says so; every control still works', async ({ browser }) => {
+  // Each step is judged on real frames (about eight with early judgment), and headless WebKit, at a pixel ratio of 2,
+  // paints this canvas in software at one or two frames a second: allow it the time, not fewer frames.
+  test.setTimeout(75_000)
   const { context, page } = await open(browser)
   try {
     await page.goto(`${origin}/`)
     await live(page)
     // From here every clock reading is 60ms after the last: each frame looks slow, whatever this machine is.
     await page.evaluate(() => { let skew = 0; const real = performance.now.bind(performance); performance.now = () => real() + (skew += 60) })
-    await expect(field(page)).toHaveAttribute('data-cause', 'frame-budget', { timeout: 20_000 })
+    await expect(field(page)).toHaveAttribute('data-cause', 'frame-budget', { timeout: 45_000 })
     await expect(page.locator('.pc-living-tools button').first()).toHaveText('Play')
     await expect(page.locator('.pc-living-tools select')).toHaveValue('light')
     await expect(page.locator('.pc-living-motion')).toHaveText(fieldCopy.slow)

@@ -89,7 +89,8 @@ Ran in this container (Node and lockfile as pinned; Chromium from the environmen
 Measured (headless Chromium, 4 vCPU, software rendering; a simulation, not a device):
 
 - Sustained Canvas, 10 seconds: 60 frames a second at 1440 (full and light detail) and at 375, no step-down.
-- CPU throttled 4×: at 1440 the field steps to light detail, then pauses and says so. At 375 (pixel ratio 3) it drops density, then detail, and keeps moving at about 25 frames a second. At 6× it slows to about 8 frames a second and would pause after its next measurement window.
+- CPU throttled (measured again after early judgment was added): at 1440, at 4× and 8×, the field steps to light detail, then pauses and says so. At 375 (pixel ratio 3), at 4× and 6×, it drops density, then detail, and keeps moving (about 27 frames a second at 6×, a median frame of 33 ms, just inside the budget). An earlier run, before the change and on a busier machine, slowed to about 8 frames a second at 6×: these figures move with the machine's load.
+- CI's headless WebKit (pixel ratio 2, software painting) draws this canvas at about one or two frames a second. It was what showed that the budget, which first judged only full windows of 24 frames, took many seconds to react on so slow a device; frames are now judged as soon as a few of them take as long as a full window would.
 - Bundles: the canvas adapter is a deferred 2.6 KB (compressed) chunk; the recipe and field content, 5.0 KB, load with the homepage.
 - **Canvas against WebGL:** no WebGL renderer was built. Canvas holds the frame budget here with room to spare, so this scope does not need one. A comparison on real devices (phones, integrated graphics) remains open, together with the earlier question of the WebGL lens prototype.
 
