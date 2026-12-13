@@ -26,12 +26,13 @@ import { inquirySpacePath } from '../src/inquiry-space/paths'
 import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration'
 import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
+import { workCollectionDescription } from '../src/content/site-map'
 import { caseLabel, practiceExampleOf } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
-import { TOLERANCE, entranceCamera, frameThreshold, stillSvg } from '../src/construction/threshold'
+import { fieldModel, fieldPalette, fieldStillSvg, livingFieldSubject } from '../src/construction/living-field'
 import { parseColour } from '../src/construction/materials'
-import { thresholdStillPath } from '../src/design/Threshold'
-import { entranceBootScript } from '../src/design/threshold-entrance'
+import { fieldDestinations, statedMemberships } from '../src/content/landing-field'
+import { livingFieldStillPath } from '../src/design/LivingField'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
@@ -78,7 +79,7 @@ if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--ap
 const home = withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
   .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
   .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
-  .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }) + (fixture ? '' : `<script>${entranceBootScript}</script>`))
+  .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }))
   .replace('<div id="root">', '<div id="root" data-prerendered="true">')
   .replace('</body>', `<script id="home-reading" type="application/json">${escapeJson(reading)}</script></body>`)
 // Every old anchor stays reachable: as a target on the page, or as a fragment the homepage redirects
@@ -101,7 +102,7 @@ async function page(file: string, data: ReadingPageData, title: string, descript
   const target = path.join(output, file)
   await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, html)
 }
-await page('investigations/index.html', { ...readingPageData(projection, 'collection', fixture), ...(candidate ? { candidate: true } : {}) }, fixture ? 'Investigations — Producing Curiosity' : 'Case studies in human-centered research and evaluation · Sami Belina', `${projection.entries.filter(entry => entry.kind === 'investigation').length} case studies by Sami Belina in research and design strategy, and in business process and transformation: the problem, my part, what changed, and the limits.`, '/investigations/', reading.entries.length > 0, { jsonLd: [
+await page('investigations/index.html', { ...readingPageData(projection, 'collection', fixture), ...(candidate ? { candidate: true } : {}) }, fixture ? 'Investigations — Producing Curiosity' : 'Case studies in human-centered research and evaluation · Sami Belina', workCollectionDescription(projection.entries.filter(entry => entry.kind === 'investigation').length), '/investigations/', reading.entries.length > 0, { jsonLd: [
   { '@type': 'CollectionPage', '@id': `${siteOrigin}/investigations/#page`, name: 'Case studies', url: `${siteOrigin}/investigations/`, author: personRef, isPartOf: websiteRef,
     mainEntity: { '@type': 'ItemList', itemListElement: projection.entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, url: siteOrigin + entry.path, name: plainText(entry.title) })) } },
   breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Case studies', path: '/investigations/' }]),
@@ -169,14 +170,14 @@ for (const asset of verifyPublicAssets(projection, id => {
   const target = path.join(output, asset.url.slice(1)); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, asset.bytes)
 }
 await writeFile(path.join(output, 'public-content.json'), JSON.stringify(projection))
-// The Threshold's still: the same recipe as the live renderer, at the entrance's rest frame (website directive v2.1
-// §6), coloured from the tokens. An image cannot read CSS variables, so the build writes the values in, read through
-// scripts/palette.ts.
+// The living field's still: the same subject and recipe as the live renderer, at its rest frame, coloured from the
+// tokens. An image cannot read CSS variables, so the build writes the values in, read through scripts/palette.ts.
 {
-  const colour = (value: string) => { const rgb = parseColour(value); if (!rgb) throw new Error(`threshold: unreadable colour ${value}`); return rgb }
-  const ramp = (id: string) => rampAnchors(id).map(colour)
-  const svg = stillSvg(frameThreshold(entranceCamera(1), TOLERANCE), { mineral: ramp('mineral'), thermal: ramp('thermal'), spectral: ramp('spectral'), ground: colour(palette.dark.paper), dust: colour(palette.material['ramp-silver-3']), bright: colour(palette.material['ramp-silver-5']), point: colour(palette.dark['signal-art']) })
-  const target = path.join(output, thresholdStillPath.slice(1)); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, svg)
+  const colour = (value: string) => { const rgb = parseColour(value); if (!rgb) throw new Error(`living field: unreadable colour ${value}`); return rgb }
+  const destinations = fieldDestinations(reading.entries.length)
+  const model = fieldModel(livingFieldSubject(destinations, statedMemberships(destinations)))
+  const svg = fieldStillSvg(model, fieldPalette({ spectral: rampAnchors('spectral').map(colour), silver: rampAnchors('silver').map(colour), ground: colour(palette.dark.paper), turn: colour(palette.dark['signal-art']) }))
+  const target = path.join(output, livingFieldStillPath.slice(1)); await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, svg)
 }
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
 await writeFile(path.join(output, 'route-manifest.json'), JSON.stringify({ schemaVersion: 1, fixture: preview, ...(candidate ? { candidate: true } : {}), routes: [...routes.map(publicPath), ...proposalRoutes.map(publicPath)], fragments: fragmentRedirects }))

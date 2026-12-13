@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect } from 'react'
 import { CurrentShell } from './design/CurrentShell'
 import { PracticeInMotion } from './design/PracticeInMotion'
 import { RelatedField } from './design/RelatedField'
@@ -10,7 +10,7 @@ import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruit
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
 import { CaseStatus } from './reading/CaseStatus'
-import { Threshold } from './design/Threshold'
+import { LivingField } from './design/LivingField'
 import { areaStartingPoints } from './content/engagement'
 import { plainText, Stressed } from './content/emphasis'
 import { CaseThumb } from './design/CaseFigures'
@@ -23,7 +23,7 @@ const explore = [
 
 /**
  * The homepage, in the owner's order of 9 December 2026 ("professional evidence first; intellectual exploration
- * remains accessible"): identity, value and contact beside the Threshold figure (handoff T01; the cosmos stays in the /lab/ intro); selected professional work, the largest
+ * remains accessible"): identity, value and contact over the living field (PC-EX-01 candidate, 13 December; the cosmos stays in the /lab/ intro); selected professional work, the largest
  * section, with the two paths; capabilities and what each delivers; professional experience; the practice and
  * independent inquiry, folded; next steps. Legacy fragments land on their current pages; retired builds are never
  * linked.
@@ -34,7 +34,6 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
   const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
   // Test. Show. Enable. is always shown on the Claims case, by name, never by the order of the selected work.
-  const hero = useRef<HTMLElement>(null)
   const fromClaims = practiceExampleOf(investigations)
   const example = fromClaims ? { ...fromClaims, href: publicPath(fromClaims.href) } : undefined
   useEffect(() => {
@@ -53,20 +52,20 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
   }, [])
   return <><CurrentShell route="/">
     <div className="build-index">
-      {/* 1 · Identity, value and contact (owner, 9 December) over the Threshold (website directive v2.1 §6): the words
-          come first in the document and sit on their own ground; above 961px the art is the band's background. The
-          ids and beats are the entrance's choreography (src/design/threshold-entrance.ts); the copy is unchanged. */}
-      <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title" ref={hero}>
+      {/* 1 · Identity, value and contact (owner, 9 December) over the living field (PC-EX-01 living-field candidate,
+          13 December): the words come first in the document and sit on their own ground; above 961px the field is the
+          band's background, with its console under the words. The copy is unchanged. */}
+      <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity" id="pc-hero-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <p className="pc-tagline" id="pc-hero-purpose" data-beat="purpose" data-reveal="mask">{tagline}</p>
+          <p className="pc-tagline" id="pc-hero-purpose">{tagline}</p>
           <h1 id="index-title">{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</h1>
-          <p className="pc-hero-proof" id="pc-hero-proof" data-beat="evidence" data-reveal="mask">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
-          <p className="pc-lead" id="pc-hero-lead" data-beat="capability" data-reveal="mask">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
+          <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
+          <p className="pc-lead" id="pc-hero-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
           {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé by request (D5) and contact. */}
-          <p className="pc-hero-action pc-cluster" id="pc-hero-work" data-beat="invitation" data-reveal="registration"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
+          <p className="pc-hero-action pc-cluster" id="pc-hero-work"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
         </div>
-        <Threshold stage={hero}/>
+        <LivingField caseCount={investigations.length}/>
       </section>
       <div className="pc-band pc-band--evidence">
       {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}

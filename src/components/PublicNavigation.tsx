@@ -1,5 +1,5 @@
 import { publicPath } from '../public-path'
-import { inquirySpacePath } from '../inquiry-space/paths'
+import { menuDestinations, observatoryMembers } from '../content/site-map'
 import React from 'react'
 
 const legacyDestinations = [
@@ -9,19 +9,9 @@ const legacyDestinations = [
   { href: '/#field-notes', label: 'Field notes' },
   { href: '/#contact', label: 'Contact' },
 ] as const
-/** Field Notes reads simply "Notes" in the menu (owner, 9 December: "writing isn't necessary"). */
-const currentDestinations: readonly { href: string; label: string }[] = [
-  { href: '/investigations/', label: 'Work' },
-  { href: '/practice/', label: 'Practice' },
-  { href: '/writing/', label: 'Notes' },
-  { href: '/lab/', label: 'Experiments' },
-  { href: '/about/', label: 'About' },
-  { href: '/work-with-me/', label: 'Work with me' },
-  { href: '/contact/', label: 'Contact' },
-]
+const currentDestinations: readonly { href: string; label: string }[] = menuDestinations
 
-/** Pages that belong to the Experiments section (the Observatory, renamed in the menu 24 November); its menu link marks them aria-current="true". */
-export const observatoryMembers = ['/lab/atlas/', '/lab/atlas/text/', inquirySpacePath, '/lab/edge-case/', '/experiments/reveal-hidden-work/'] as const
+export { observatoryMembers }
 const currentState = (href: string, currentPath?: string) => href === currentPath ? 'page' as const
   : href === '/lab/' && currentPath && (observatoryMembers as readonly string[]).includes(currentPath) ? 'true' as const
   // Connections belongs to Practice in the menu: five items, no Connections link of its own.

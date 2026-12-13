@@ -21,18 +21,9 @@ import { aboutLead, continuingQuestions, foundationalPrinciple, ownerStatements,
 import { areaStartingPoints, bringMeIn, engagementClose, engagementFormats, engagementIntro, engagementStages, practiceDimensions, takeaway, engagementFees, engagementLimits } from '../content/engagement'
 import { conjunctionConjecture, type Essay } from '../content/essays/conjunction-conjecture'
 import { Stressed } from '../content/emphasis'
+import { foundationPages } from '../content/site-map'
 
-export const foundationPages = {
-  practice: { path: '/practice/', title: 'Research methods and practice', description: 'Test. Show. Enable. A flexible inquiry practice for examining explanations, evidence and useful action.', indexable: true },
-  patterns: { path: '/patterns/', title: 'Related. Not equivalent.', description: 'Conceptual distinctions and questions for exploring how explanations change. Case-supported connections remain subject to evidence review.', indexable: true },
-  writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },
-  about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Human-Centered Research & Evaluation Specialist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
-  work: { path: '/work-with-me/', title: 'Work with me', description: 'Work with Sami Belina: organizational diagnosis, research strategy, strategic discovery and knowledge enablement, and how an engagement unfolds.', indexable: true },
-  conjunction: { path: '/writing/conjunction-conjecture/', title: 'Conjunction Conjecture', description: 'An essay by Sami Belina on how small words such as and, or, but, because and even though shape what a question invites people to say.', indexable: true },
-  contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
-  observatory: { path: '/lab/', title: 'Experiments*', description: 'Experiments for exploring questions and connections: the Atlas of Inquiry, Inquiries, Edge Case and Reveal the hidden work. Their contents are invented.', indexable: false },
-  system: { path: '/system/', title: 'Design-system specimen', description: 'Inspect the current paper and observatory surfaces, typography, semantic states and native disclosures.', indexable: false },
-} as const
+export { foundationPages }
 export type FoundationKind = keyof typeof foundationPages
 
 const inquiry = [

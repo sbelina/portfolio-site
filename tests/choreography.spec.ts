@@ -1,21 +1,32 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { checkChoreography, ease, sampleBeats, type Choreography } from '../src/construction/choreography'
-import { ENTRANCE_FAILSAFE_MS, ENTRANCE_MS, entranceBootScript, heroEntrance } from '../src/design/threshold-entrance'
 
 /**
  * Local choreography (website directive v2.1 §9.3): one progression drives the camera, the material and the text; the
  * sampler is pure and deterministic; a beat names existing content and never adds copy; the settled state is the
- * whole hero. The browser behaviour of the homepage entrance is in tests/construction.spec.ts.
+ * whole hero. The homepage entrance that used it was retired with the Threshold on 13 December (PC-EX-01 living
+ * field, docs/codex/DEC-13-LIVING-FIELD.md); the module stays in the construction language, checked on fixtures.
  */
 const valid: Choreography = {
   id: 'fixture', kind: 'editorial', trigger: 'optional-entry', restFrameId: 'rest',
   beats: [{ id: 'a', contentIds: ['x'], purpose: '', enter: [0, 0], reveal: 'none' }, { id: 'b', contentIds: ['y'], purpose: '', enter: [.2, .6], reveal: 'mask' }],
   finalContentIds: ['x', 'y'],
 }
+/** A longer sequence in the shape the homepage entrance had: identity first, then masked blocks, a registration last. */
+const sequence: Choreography = {
+  id: 'sequence', kind: 'editorial', trigger: 'optional-entry', restFrameId: 'rest',
+  beats: [
+    { id: 'first', contentIds: ['identity', 'title'], purpose: '', enter: [0, 0], reveal: 'none' },
+    { id: 'purpose', contentIds: ['purpose'], purpose: '', enter: [.1, .35], reveal: 'mask' },
+    { id: 'evidence', contentIds: ['proof', 'lead'], purpose: '', enter: [.3, .7], reveal: 'mask' },
+    { id: 'invitation', contentIds: ['work'], purpose: '', enter: [.65, 1], reveal: 'registration' },
+  ],
+  finalContentIds: ['identity', 'title', 'purpose', 'proof', 'lead', 'work'],
+}
 
-test('the homepage entrance is a valid choreography, and invalid ones fail closed', () => {
-  expect(checkChoreography(heroEntrance)).toEqual([])
+test('a choreography is checked, and invalid ones fail closed', () => {
+  expect(checkChoreography(sequence)).toEqual([])
   expect(checkChoreography(valid)).toEqual([])
   const broken = (patch: Partial<Choreography>) => checkChoreography({ ...valid, ...patch })
   expect(broken({ beats: [valid.beats[0], { ...valid.beats[1], id: 'a' }] })).toContain('a: duplicate beat id')
@@ -30,44 +41,28 @@ test('the homepage entrance is a valid choreography, and invalid ones fail close
 test('sampling is deterministic, cumulative, bounded, and a broken clock shows everything', () => {
   let previous: Record<string, number> | null = null
   for (let i = 0; i <= 200; i++) {
-    const p = i / 200, sample = sampleBeats(heroEntrance, p)
-    expect(sampleBeats(heroEntrance, p)).toEqual(sample)
-    for (const beat of heroEntrance.beats) {
+    const p = i / 200, sample = sampleBeats(sequence, p)
+    expect(sampleBeats(sequence, p)).toEqual(sample)
+    for (const beat of sequence.beats) {
       expect(sample[beat.id]).toBeGreaterThanOrEqual(0); expect(sample[beat.id]).toBeLessThanOrEqual(1)
       if (previous) expect(sample[beat.id], `${beat.id} at ${p}`).toBeGreaterThanOrEqual(previous[beat.id])
       if (beat.reveal === 'none') expect(sample[beat.id]).toBe(1)
     }
     previous = sample
   }
-  const start = sampleBeats(heroEntrance, 0), end = sampleBeats(heroEntrance, 1)
-  for (const beat of heroEntrance.beats) {
+  const start = sampleBeats(sequence, 0), end = sampleBeats(sequence, 1)
+  for (const beat of sequence.beats) {
     expect(start[beat.id], beat.id).toBe(beat.reveal === 'none' ? 1 : 0)
     expect(end[beat.id], beat.id).toBe(1)
   }
-  for (const p of [Number.NaN, Infinity, -Infinity]) expect(Object.values(sampleBeats(heroEntrance, p)).every(value => value === 1)).toBe(true)
+  for (const p of [Number.NaN, Infinity, -Infinity]) expect(Object.values(sampleBeats(sequence, p)).every(value => value === 1)).toBe(true)
   expect(ease(-1)).toBe(0); expect(ease(.5)).toBe(.5); expect(ease(2)).toBe(1)
 })
 
-test('the beats name the hero’s existing blocks, in reading order, and the timing is bounded', async () => {
+test('the retired homepage entrance leaves nothing behind: no beats, no masks, no boot script', async () => {
   const home = await readFile('dist/index.html', 'utf8')
-  const hero = home.slice(home.indexOf('class="pc-hero'), home.indexOf('class="pc-threshold"'))
-  // Every block the entrance shows exists in the prerendered hero, once; the masked ones carry their beat.
-  for (const id of heroEntrance.finalContentIds) expect(hero.match(new RegExp(`id="${id}"`, 'g')), id).toHaveLength(1)
-  let position = -1
-  for (const beat of heroEntrance.beats.filter(beat => beat.reveal !== 'none')) for (const id of beat.contentIds) {
-    const tag = hero.match(new RegExp(`<[^>]*id="${id}"[^>]*>`))![0]
-    expect(tag, id).toContain(`data-beat="${beat.id}"`)
-    expect(tag, id).toContain(`data-reveal="${beat.reveal}"`)
-    // Reading order: a later beat never reveals a block above an earlier one.
-    expect(hero.indexOf(tag), id).toBeGreaterThan(position)
-    position = hero.indexOf(tag)
-  }
-  // The H1 and the identity are present from the first frame; the work action is operable throughout.
-  expect(heroEntrance.beats[0].reveal).toBe('none')
-  expect(heroEntrance.beats[0].contentIds).toEqual(['pc-hero-identity', 'index-title'])
-  expect(heroEntrance.beats.find(beat => beat.contentIds.includes('pc-hero-work'))!.reveal).toBe('registration')
-  // Bounded: one short sequence, and a failsafe well inside it.
-  expect(ENTRANCE_MS).toBeLessThanOrEqual(6000)
-  expect(ENTRANCE_FAILSAFE_MS).toBeLessThan(ENTRANCE_MS)
-  expect(entranceBootScript).not.toMatch(/fetch|XMLHttpRequest|localStorage|document\.cookie/)
+  const hero = home.slice(home.indexOf('class="pc-hero'), home.indexOf('class="pc-living"'))
+  expect(hero.length).toBeGreaterThan(0)
+  expect(hero).not.toMatch(/data-beat=|data-reveal=/)
+  expect(home).not.toMatch(/data-entrance|pc-threshold/)
 })

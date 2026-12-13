@@ -54,20 +54,8 @@
   }
   @keyframes pc-cosmos-turn { to { rotate: 1turn; } }
 
-  /* L · The homepage entrance (website directive v2.1 §6.2; src/design/threshold-entrance.ts). The page is complete before
-     and without it: the boot script marks an eligible first visit before first paint, and only while that mark is
-     pending or running do the hero's later blocks wait behind a mask, which the shared progression lifts from the top
-     down. Text is masked, never faded (owner revision of the motion rule in directive v2.1: bounded masking of the
-     hero's text blocks). The still waits too, so the art starts on the far frame instead of jumping back to it. */
-  @supports (clip-path: inset(0 0 0 0)) {
-    @media (width > 961px) and (prefers-reduced-motion: no-preference) {
-      html:is([data-entrance="pending"], [data-entrance="running"]) .pc-hero [data-reveal="mask"] { clip-path: inset(-.25em -.5em calc((1 - var(--reveal, 0)) * (100% + .5em) - .25em) -.5em); }
-      html[data-entrance] .pc-threshold:not([data-mode="live"]) .pc-threshold-still { visibility: hidden; }
-      html[data-entrance] .pc-hero .pc-cta-primary::after { scale: var(--reveal, 0) 1; }
-    }
-  }
-  /* The invitation's registration: an ember rule under the work action. It is part of the resting page; the entrance
-     only draws it last. */
+  /* L · The invitation's registration: an ember rule under the hero's work action, part of the resting page. (The
+     Threshold entrance that once drew it last was retired with the Threshold on 13 December.) */
   .pc-hero .pc-cta-primary { position: relative; }
   .pc-hero .pc-cta-primary::after { content: ""; position: absolute; inset: auto 0 -.5rem; height: 3px; background: var(--signal); transform-origin: 0 50%; pointer-events: none; }
 

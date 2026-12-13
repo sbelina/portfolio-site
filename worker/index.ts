@@ -1,10 +1,11 @@
 import { handleDeepDive, type DeepDiveEnv } from './deep-dive'
 import { handleCount, type CountStore } from './count'
 import { handleContact, type ContactEnv } from './contact'
+import { handleConditions } from './conditions'
 import { inquirySpaceFormerPath, inquirySpacePath } from '../src/inquiry-space/paths'
 
 /**
- * The site is static assets. This Worker runs first only for /deep-dive/*, /api/count, /api/contact and the retired /builds/*
+ * The site is static assets. This Worker runs first only for /deep-dive/*, /api/count, /api/contact, /api/conditions and the retired /builds/*
  * addresses (see wrangler.jsonc `run_worker_first`); every other request is served by the assets layer.
  */
 export default {
@@ -12,6 +13,7 @@ export default {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/count') return handleCount(request, env.COUNTS)
     if (pathname === '/api/contact') return handleContact(request, env)
+    if (pathname === '/api/conditions') return handleConditions(request, { fetch: (input, init) => fetch(input, init), cache: typeof caches === 'undefined' ? undefined : (caches as unknown as { default: Cache }).default })
     if (pathname === '/deep-dive' || pathname.startsWith('/deep-dive/')) return handleDeepDive(request, env)
     if (pathname === '/builds' || pathname.startsWith('/builds/')) return retiredBuild(request)
     // The Inquiries space was first published as Je ne sais qu’a; its old address moves permanently.

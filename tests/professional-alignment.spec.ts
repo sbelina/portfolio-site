@@ -34,10 +34,11 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
       // The proof names the four investigations; then one action group: the Work collection, the résumé by request
-      // through Contact (D5), and Contact. Never the Atlas or Observatory.
+      // through Contact (D5), and Contact. The words never send a reader to the Atlas or Observatory; the living field
+      // under them marks every destination, those included (owner's candidate, 13 December).
       expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
       expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Professional experience', '/about/#about-history-title'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
-      expect(await page.locator('.pc-hero a[href*="/lab/"]').count()).toBe(0)
+      expect(await page.locator('.pc-hero-copy a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
 })

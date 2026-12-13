@@ -107,6 +107,6 @@ test('rights and alt register: every image is first-party with real alt text, an
       await readFile(path.join('dist', image!))
     }
   }
-  // The register in DEC-09 lists one page image; a new one needs its own source, rights and alt record there.
-  expect([...sources]).toEqual(['/art/threshold-rest.svg'])
+  // The register (DEC-09, updated in DEC-13) lists one page image; a new one needs its own source, rights and alt record.
+  expect([...sources]).toEqual(['/art/living-field-rest.svg'])
 })
