@@ -71,6 +71,20 @@
   .pc-spiral-weather p { flex: 1 1 12rem; }
   .pc-spiral-weather .pc-spiral-note { flex-basis: 100%; }
   .pc-spiral-caption { padding-inline: var(--band-inset); color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+  /* The hypothesis (Possibilities lens), the construction studies, the fixtures and the evidence of a mark. */
+  .pc-spiral-hypothesis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+  .pc-spiral-hypothesis label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
+  .pc-spiral-hypothesis input { width: min(100%, 14rem); min-height: 2.75rem; accent-color: var(--signal); }
+  .pc-spiral-hypothesis output { color: var(--ink); }
+  .pc-spiral-hypothesis p { flex-basis: 100%; color: var(--muted); }
+  .pc-spiral-console button:disabled { opacity: .55; cursor: default; }
+  .pc-spiral-studies { display: grid; gap: var(--space-2); min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .pc-spiral-studies summary { min-height: 2.75rem; padding-block: var(--space-2); color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .pc-spiral-studies > p { color: var(--muted); }
+  .pc-spiral-studies[open] { gap: var(--space-3); }
+  .pc-spiral-baseline { color: var(--muted); font-size: .6875rem; font-weight: 600; letter-spacing: .08em; }
+  .pc-spiral-fixtures { flex-basis: 100%; }
+  .pc-spiral-evidence { display: grid; gap: var(--space-1); margin: 0; padding-left: 1.1rem; color: var(--muted); }
 
   /* The reading alternative and the notes. */
   .pc-spiral-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5); margin-block: var(--space-4) var(--space-6); }

@@ -36,7 +36,20 @@ See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SE
 
 **Successor candidate, 13 December:** [field studies](DEC-13-FIELD-STUDIES.md) develops three alternatives to the living field (swept families, curated paths, three domains) as working specimens on a noindex page, `/system/field-studies/`, from principles in two private owner references. It is stacked on the living-field candidate, changes no public page, and governs nothing until the owner decides; its provisional checkpoints stand in for a directive (PC-WD-04) that was named but never supplied.
 
-**Construction specimen, 13 December:** [the living spiral](DEC-13-LIVING-SPIRAL.md) brings the three studies together, as the owner decided the same day: F1 is its construction, F2 its navigation (the paths become a lens), and F3 its organization. It is one three-dimensional environment rising from what exists, through how we understand it, into what else is possible, with its own phone composition. It lives on the noindex `/system/living-spiral/`. The homepage is unchanged until the owner approves a landing, and the directive PC-WD-04 is still awaited.
+**Construction specimen, 13 December:** [the living spiral](DEC-13-LIVING-SPIRAL.md) brings the three studies together, as the owner decided the same day: F1 is its construction, F2 its navigation (the paths become a lens), and F3 its organization. It is one three-dimensional environment rising from what exists, through how we understand it, into what else is possible, with its own phone composition. It lives on the noindex `/system/living-spiral/`, now with the master directive's construction studies S01–S08 as live switches against the first build. It also has six lenses and one bounded hypothesis. The specimens wait at gate C3 for the owner. The homepage is unchanged until the owner approves a landing (C5).
+
+**Master directive PC-WD-04, received 13 December (private; no public copy):** it governs the successor to PR #54 through gates C0–C10, with owner checkpoints at C3 and C9. It sets the homepage H1, the spiral, the Explore landing with Read site, motion, lenses and weather. For those, it supersedes conflicting homepage copy and the Threshold.
+
+It does not supersede:
+
+- the evidence and privacy rules;
+- content identity and accessibility;
+- approved claims and the release workflow;
+- canonical routes;
+- the typefaces and the semantic colours;
+- the intro contract.
+
+Its gate ledger, acceptance status and C1 seed audit are in [DEC-13-LIVING-SPIRAL.md](DEC-13-LIVING-SPIRAL.md).
 
 Historical, superseded by v2.1: the [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) (handoff PC-BA-01: construction modules, Claims lenses, role map and contents rail). Its implementation stays; its hero sequence and execution plan no longer govern.
 

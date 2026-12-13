@@ -33,6 +33,23 @@ The owner's portfolio deck is the base of the design system: [deck foundation](d
 
 The owner adopted the [Unified Website Directive v2.1](docs/codex/PC-WD-02-WEBSITE-DIRECTIVE.md) (PC-WD-02; public copy, original private) as the single active creative, design, content-structure and technical restructuring directive. It replaces the earlier creative directions (v0.1–v2.0, the geometry and brand addendum, the live-to-goal bridge, the content-design grammar, PC-BA-01 and PC-EC-01): they are archived privately with a superseded marker and no longer govern. It does not replace this file, the owner decisions below, the evidence and release rules or the design-system documents; where it meets a still-binding owner decision, the owner decision wins until the owner changes it. Work follows its gates G0–G5 and acceptance criteria V01–V19. The homepage section order and its nominal space shares (15/31/21/15/14/4%) are editorial priorities to measure at 1440px and 375px and explain, never met by truncating copy or adding space (§7.0). Reconciliation, ledgers, decision register and gate status: [DEC-09-WEBSITE-DIRECTIVE-V21.md](docs/codex/DEC-09-WEBSITE-DIRECTIVE-V21.md).
 
+## Master directive PC-WD-04 — 13 December 2026
+
+The owner supplied PC-WD-04 (dated 12 December) as the master directive for the successor to PR #54. It is private: keep it out of this repository and never use it as publication copy.
+
+What it governs: the homepage H1, the living spiral, the Explore landing with a Read site control, motion, the six lenses and weather. Work runs through its gates C0–C10, with owner checkpoints at C3 (specimens) and C9 (integrated evaluation). Where those subjects meet v2.1 or earlier homepage copy, PC-WD-04 wins; it also replaces the Threshold.
+
+What it does not supersede:
+
+- the evidence, privacy and release rules;
+- content identity, approved claims and canonical routes;
+- accessibility;
+- the typefaces and the semantic colours;
+- the intro contract;
+- the rule that the owner merges.
+
+Gate ledger, acceptance status and reconciliation: [DEC-13-LIVING-SPIRAL.md](docs/codex/DEC-13-LIVING-SPIRAL.md).
+
 ## Interface and accessibility
 
 - Visual system (owner decision, 23 November): plain CSS, no Tailwind. New CSS goes in the cascade layers declared in `src/design/system.css` and uses its tokens (`--space-*`, `--step-*`, `--signal-1…12`, `--elevation-*`). Motion lives in `src/design/motion.css`: it moves, never fades text; runs only under `@supports` and `prefers-reduced-motion: no-preference`; and starts from a complete resting state. The homepage figure is the living field (owner's PC-EX-01 candidate, integrated 13 December; [DEC-13](docs/codex/DEC-13-LIVING-FIELD.md)): a canvas that moves only under `prefers-reduced-motion: no-preference`, while visible and on screen, can be paused, steps down or pauses on slow devices (the frame budget), and leaves the still and its links in place without JavaScript or when it fails; its text is never masked, and every page opens complete (`src/design/LivingField.tsx`, `src/construction/living-field.ts`). The Threshold entrance is retired. Construction studies for the field (swept families, curated paths, three domains) are specimens on the noindex `/system/field-studies/`, not homepage figures ([record](docs/codex/DEC-13-FIELD-STUDIES.md)). Owner decision, 13 December: they are complementary parts of one living environment, synthesized as the living spiral on the noindex `/system/living-spiral/` ([record](docs/codex/DEC-13-LIVING-SPIRAL.md)); the homepage, including its 8 December H1, changes only when the owner approves a landing built from it. Reusable interactions are in `src/design/Interactions.tsx`. `tests/interactions.spec.ts` fails on dead CSS. Verbal stress in copy: `==turn==` (orange, bold), `**finding**` (bold), `*label*` (italics); underlines only for links (see the deck foundation).

@@ -2,6 +2,8 @@
 
 *13 December 2026. Successor candidate on branch `claude/field-studies-1797177000`, stacked on the unmerged living-field candidate ([DEC-13](DEC-13-LIVING-FIELD.md), PR #54, head 76b8a03). Not merged, not deployed. Nothing here approves copy, a claim or a placement: the owner decides by merging, and may merge PR #54 without this. Every line of new copy on the specimens page is a proposal for owner review.*
 
+> **Superseded gates, 13 December.** The master directive PC-WD-04 (private) arrived after this record was written. Its gates C0–C10 and criteria A01–A15 replace the provisional checkpoints and criteria below. Those results carry over as evidence. The ledger is in [DEC-13-LIVING-SPIRAL.md](DEC-13-LIVING-SPIRAL.md#gate-ledger-pc-wd-04-13).
+
 > **Update, 13 December (later the same day).** The owner decided that F1, F2 and F3 are complementary contributions to one living environment, not alternatives:
 >
 > - F1 supplies the construction primitives, F2 the navigational primitives and F3 the organization;

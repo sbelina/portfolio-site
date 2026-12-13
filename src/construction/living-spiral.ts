@@ -1,5 +1,5 @@
 /**
- * The living spiral (S1, 13 December 2026): the synthesis the owner asked for after the three field studies. One
+ * The living spiral (13 December 2026): the synthesis the owner asked for after the three field studies. One
  * continuous environment that rises from the dense, heterogeneous material of what exists, through the structures of
  * how we understand it, and opens into what else is possible (owner decision 4, 13 December). The studies are its
  * parts, not alternatives to it (owner decisions 1 and 3):
@@ -8,10 +8,17 @@
  *   by the form's radius, turned as it rises and deformed most where the material is densest. Three smaller families
  *   lie in the bed as bodies of material. The form itself can change (cone or vortex) and it morphs, never jumps.
  * - F2's registered points and curated trajectories are the navigation. The site's destinations are ringed points
- *   fixed in the environment; the owner's two reading paths are trajectories (a double helix) shown through a lens.
+ *   fixed in the environment; the owner's two reading paths are trajectories (a double helix) shown in the
+ *   Relationships lens.
  * - F3's domains are the organization: three zones along the height, each with its own material and motion, named in
  *   the owner's words. A visitor looks at the whole or at one zone, and every point keeps its identity as the field of
  *   view changes.
+ *
+ * Construction studies (PC-WD-04 §12; the directive is private): the specimen as first built is the baseline (S1),
+ * and each study varies one thing against it on the same subject, seed and camera: the viewpoint (a real change of
+ * projection), the substrate (bed currents that feed the strands), the crest (taper and threads that return to the
+ * bed), the motion (a local clock per strand, dτ/dt > 0, instead of one shared spin) and the light (more dynamic
+ * range). Every strand, destination and path keeps its identity across studies, lenses, forms and time.
  *
  * Art and statement, as in every study: the geometry and its motion are artistic; destinations, names, links and path
  * orders are schematic, from the site's records; which zone a destination sits in is a proposal pending owner review
@@ -23,6 +30,7 @@ import { fromOklab, toOklab, type RGB } from './materials'
 import { signal, snapshot, signalOf, type Entity, type Json, type Link, type Snapshot } from './system'
 import { neutralConditions, type Bounds, type Conditions, type FieldPoint, type FieldRelation, type Stage } from './living-field'
 import { PATH_SPAN, type DomainId, type StudyPath } from './field-studies'
+import { SPIRAL_DEFAULTS, type SpiralLens, type SpiralStudies } from './living-spiral-studies'
 
 const TAU = 2 * Math.PI
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x))
@@ -61,14 +69,21 @@ export const PROFILES: Readonly<Record<Form, { waistAt: number; waist: number; g
   cone: { waistAt: .14, waist: .17, gather: .8, open: .64, power: 1.1 },
   vortex: { waistAt: .46, waist: .22, gather: .62, open: .62, power: 1.55 },
 }
-const profileOf = (form: Form, h: number) => {
-  const p = PROFILES[form], x = Math.max(0, h)
+const profileOf = (form: Form, h: number, opening: number) => {
+  const p = PROFILES[form], x = Math.max(0, h), open = p.open * opening
   if (x <= p.waistAt) { const u = 1 - x / p.waistAt; return p.waist + p.gather * u * u }
   // Above the crown the opening continues at a gentler, constant rate (fibers and light leave from there).
-  if (x > 1) return p.waist + p.open + p.open * p.power / (1 - p.waistAt) * .45 * (x - 1)
-  return p.waist + p.open * Math.pow((x - p.waistAt) / (1 - p.waistAt), p.power)
+  if (x > 1) return p.waist + open + open * p.power / (1 - p.waistAt) * .45 * (x - 1)
+  return p.waist + open * Math.pow((x - p.waistAt) / (1 - p.waistAt), p.power)
 }
-export const spiralRadius = (shape: number, h: number) => profileOf('cone', h) * (1 - shape) + profileOf('vortex', h) * shape
+/** How much a tapered crest (study S03) draws the crown back in: at full taper the top keeps 58% of its open radius. */
+export const CREST_TAPER = .42
+/**
+ * The radius at height h: the two forms blended by `shape`; `crest` (0 open, 1 tapered) draws the crown back in; and
+ * `opening` scales how far the body opens above the waist (1 is the published form; the Possibilities lens varies it).
+ */
+export const spiralRadius = (shape: number, h: number, crest = 0, opening = 1) =>
+  (profileOf('cone', h, opening) * (1 - shape) + profileOf('vortex', h, opening) * shape) * (1 - CREST_TAPER * crest * smooth(.8, 1.12, h))
 /** How far the surface has turned by height h, in units of TWIST: steady through the bed and the structures, then easing as the crown opens, so the strands straighten and rise as they leave. */
 export const turnAt = (h: number): number => h <= .65 ? h : h <= 1 ? h - .6 * (h - .65) ** 2 / .7 : turnAt(1) + .4 * (h - 1)
 /** How far the profile departs from a circle at height h: turbulent in the bed, ordered through the structures, airy at the crown. */
@@ -92,17 +107,19 @@ export function spiralPlaces(points: readonly { id: string }[], zones: Readonly<
 }
 /** The reading paths: two trajectories in a double helix, fixed in the environment, rising from the bed into the structures. */
 export const PATH_FROM = .06, PATH_TO = .84, PATH_TURNS = 1.1, PATH_BEARING = 3.05
-/** The one emphasized trajectory outside the Paths lens (art; it states nothing): from the bed to the crown, on the surface. */
+/** The one emphasized trajectory outside the Relationships and Knowledge lenses (art; it states nothing): from the bed to the crown, on the surface. */
 export const INQUIRY = { s: 1.7, from: -.02, to: 1.06, lift: 1.08 } as const
 
 /** How finely a frame draws. Every strand is always drawn (they are the form); everything else thins. */
 export const SPIRAL_DETAIL = {
-  full: { samples: 120, lattice: 14, sediment: 16, ringSamples: 110, fibers: 3, filaments: 40, familyCurves: 18, familySamples: 64, bed: 1800, risers: 300, emission: 240, ambient: 420 },
-  light: { samples: 64, lattice: 7, sediment: 9, ringSamples: 64, fibers: 2, filaments: 20, familyCurves: 10, familySamples: 40, bed: 700, risers: 140, emission: 110, ambient: 180 },
-  still: { samples: 80, lattice: 10, sediment: 12, ringSamples: 84, fibers: 3, filaments: 32, familyCurves: 13, familySamples: 44, bed: 1000, risers: 150, emission: 120, ambient: 200 },
+  full: { samples: 120, lattice: 14, sediment: 16, ringSamples: 110, fibers: 3, filaments: 40, familyCurves: 18, familySamples: 64, bed: 1800, risers: 300, emission: 240, ambient: 420, currents: 28 },
+  light: { samples: 64, lattice: 7, sediment: 9, ringSamples: 64, fibers: 2, filaments: 20, familyCurves: 10, familySamples: 40, bed: 700, risers: 140, emission: 110, ambient: 180, currents: 14 },
+  still: { samples: 80, lattice: 10, sediment: 12, ringSamples: 84, fibers: 3, filaments: 32, familyCurves: 13, familySamples: 44, bed: 1000, risers: 150, emission: 120, ambient: 200, currents: 20 },
 } as const
 export type SpiralDetail = { [K in keyof typeof SPIRAL_DETAIL.full]: number }
-const COUNTS = { strands: 14, bed: 1800, risers: 300, emission: 240, filaments: 40, lattice: 14, ambient: 420 } as const
+const COUNTS = { strands: 14, bed: 1800, risers: 300, emission: 240, filaments: 40, lattice: 14, ambient: 420, currents: 28 } as const
+/** Points per substrate current (study S02), and the return threads that carry the crown's material back to the bed (S03). */
+export const CURRENT_POINTS = 36, RETURNS = 6
 /** The bed's bodies of material: F1's swept families, lying around the root and turning with the bed. */
 export type BedFamily = { rho: number; theta: number; arc: number; size: number; ellipse: number; a2: number; p2: number; a3: number; p3: number; twist: number; rate: number; phase: number; hue: number }
 export const BED_FAMILIES: readonly BedFamily[] = [
@@ -173,8 +190,13 @@ export type SpiralModel = {
   points: readonly SpiralPointModel[]
   paths: readonly SpiralPathModel[]
   stated: readonly { from: string; to: string }[]
-  /** Per strand: bearing, start height, end height, hue, width, alpha (STRAND_STRIDE). */
+  /**
+   * Per strand (STRAND_STRIDE): bearing, start height, end height, hue, width, alpha; then its local clock (rate, wobble
+   * amplitude, wobble frequency, phase) and its radial ripple (amplitude, wavenumber). See `strandClock`.
+   */
   strands: Float64Array
+  /** Substrate currents (S02): per current, CURRENT_POINTS static (radius, bearing) pairs along a streamline of the bed's field, then its strand, hue and phase. */
+  currents: Float64Array
   /** Per counter-wound strand of the structures: bearing, hue. */
   lattice: Float64Array
   /** Per bed particle: radius, bearing, depth, size, tone, rate (BED_STRIDE). */
@@ -189,7 +211,7 @@ export type SpiralModel = {
   ambient: Float64Array
   families: readonly BedFamily[]
 }
-export const STRAND_STRIDE = 6, BED_STRIDE = 6
+export const STRAND_STRIDE = 12, BED_STRIDE = 6, CURRENT_STRIDE = CURRENT_POINTS * 2 + 3
 const value = <T>(subject: Snapshot, id: string, key: string) => signalOf(subject, id, key)?.value as T
 
 /** Where along its path's span a case sits: evenly between PATH_SPAN, in the path's order. */
@@ -214,6 +236,25 @@ export function spiralModel(subject: Snapshot): SpiralModel {
   for (let j = 0; j < COUNTS.strands; j++) {
     const bold = j % 5 === 0
     strands.set([j / COUNTS.strands * TAU + (random() - .5) * .25, -.02 + random() * .06, .86 + random() * .16, (j * 5) % 12, bold ? 1.45 : .55 + random() * .45, bold ? .72 : .34 + random() * .26], j * STRAND_STRIDE)
+    // Its own clock: a rate between about half and twice the shared spin, and a wobble bounded so it never runs backward.
+    const rate = .028 + random() * .09, frequency = .12 + random() * .38, wobble = .6 * rate / frequency * random()
+    strands.set([rate, wobble, frequency, random() * TAU, .025 + random() * .055, 5 + random() * 6], j * STRAND_STRIDE + 6)
+  }
+  // The substrate's currents: streamlines of a steady field in the bed (a swirl round each body of material, and a
+  // slow drift round the axis), each ending at the root of a strand. A frame turns them with the bed and draws the last
+  // part of each into its strand's moving root, so the bed's material visibly feeds the rising body.
+  const currents = new Float64Array(COUNTS.currents * CURRENT_STRIDE), vortices = BED_FAMILIES.map(f => [f.rho * Math.cos(f.theta), f.rho * Math.sin(f.theta), f.twist > 0 ? .9 : -.9])
+  for (let c = 0; c < COUNTS.currents; c++) {
+    let rho = .3 + 1.05 * random() ** .8, a = random() * TAU
+    for (let k = 0; k < CURRENT_POINTS; k++) {
+      currents[c * CURRENT_STRIDE + 2 * k] = rho; currents[c * CURRENT_STRIDE + 2 * k + 1] = a
+      // The bed's swirl, a gentle inflow toward the root (material is drawn in and up), and each body's own vortex.
+      let x = rho * Math.cos(a), z = rho * Math.sin(a), vx = -z * .35 - x * .1, vz = x * .35 - z * .1
+      for (const [cx, cz, g] of vortices) { const dx = x - cx, dz = z - cz, d = dx * dx + dz * dz + .05; vx += -g * dz / d * .12; vz += g * dx / d * .12 }
+      const speed = Math.hypot(vx, vz) || 1
+      x += vx / speed * .045; z += vz / speed * .045; rho = clamp(Math.hypot(x, z), .12, 1.4); a = Math.atan2(z, x)
+    }
+    currents.set([c % COUNTS.strands, Math.floor(random() * 12), random()], c * CURRENT_STRIDE + CURRENT_POINTS * 2)
   }
   const lattice = new Float64Array(COUNTS.lattice * 2)
   for (let j = 0; j < COUNTS.lattice; j++) lattice.set([j / COUNTS.lattice * TAU + .2, (j * 7 + 3) % 12], j * 2)
@@ -234,7 +275,7 @@ export function spiralModel(subject: Snapshot): SpiralModel {
   const ambient = new Float64Array(COUNTS.ambient * 4)
   for (let i = 0; i < COUNTS.ambient; i++) ambient.set([(random() - .5) * 3.8, (random() - .5) * 2.6, (random() - .5) * 2, random() < .07 ? 1.1 : .4], i * 4)
   return {
-    id: subject.id, revision: subject.revision, zones, points, paths, strands, lattice, bed, risers, emission, filaments, ambient,
+    id: subject.id, revision: subject.revision, zones, points, paths, strands, currents, lattice, bed, risers, emission, filaments, ambient,
     families: value<BedFamily[]>(subject, 'environment', 'families'),
     stated: subject.links.filter(link => link.space === 'semantic' && link.kind === 'contains').map(link => ({ from: link.from, to: link.to })),
   }
@@ -242,15 +283,39 @@ export function spiralModel(subject: Snapshot): SpiralModel {
 
 // ── View and stage ──────────────────────────────────────────────────────────────────────────────────────────────
 
-export const spiralLenses = ['structure', 'paths', 'relationships', 'conditions', 'time'] as const
-export type SpiralLens = (typeof spiralLenses)[number]
+export { OPENING_RANGE, SPIRAL_BASELINE, SPIRAL_DEFAULTS, SPIRAL_STUDIES, spiralLenses, spiralStudyIds, type SpiralLens, type SpiralStudies, type SpiralStudyId } from './living-spiral-studies'
+/** The tilt of each viewpoint (S01). Oblique follows the zone being looked at; axial looks down the axis; lateral is level. */
+export const VIEWPOINT_PITCH: Readonly<Record<SpiralStudies['viewpoint'], number | null>> = { oblique: null, axial: 1.22, lateral: .02 }
+export const SPIRAL_PITCH_LIMIT = 1.3
+/** The studies as the numbers a frame blends (each glides from 0 to 1, so a change deforms rather than cuts). */
+export const studyBlend = (studies: SpiralStudies) => ({
+  crest: studies.crest === 'tapered' ? 1 : 0, returns: studies.crest === 'open' ? 0 : 1,
+  currents: studies.substrate === 'currents' ? 1 : 0, local: studies.motion === 'local' ? 1 : 0, light: studies.light === 'bold' ? 1 : 0,
+})
+export const viewpointPitch = (viewpoint: SpiralStudies['viewpoint'], zone: ZoneId | null) => VIEWPOINT_PITCH[viewpoint] ?? zoneCamera(zone).pitch
+
 /**
  * The ephemeral view. `focus` is the height the camera centres on; `shape` blends the forms; `zone` is the zone being
- * looked at (null: the whole); `path` is the chosen reading path in the Paths lens.
+ * looked at (null: the whole); `path` is the chosen reading path in the Relationships lens. `crest`, `returns`,
+ * `currents`, `local` and `light` are the studies' blends; `opening` is the Possibilities lens's hypothesis (1: none).
  */
-export type SpiralView = { t: number; yaw: number; pitch: number; zoom: number; focus: number; shape: number; lens: SpiralLens; path: string | null; zone: ZoneId | null; conditions: Conditions; moving: boolean }
-export const spiralRest = (form: Form = 'cone'): SpiralView => ({ t: 0, yaw: -.1, pitch: WHOLE.pitch, zoom: WHOLE.zoom, focus: WHOLE.focus, shape: form === 'vortex' ? 1 : 0, lens: 'structure', path: null, zone: null, conditions: neutralConditions, moving: false })
-export const zoneCamera = (zone: ZoneId | null): ZoneCamera => zone ? ZONES[zone] : WHOLE
+export type SpiralView = {
+  t: number; yaw: number; pitch: number; zoom: number; focus: number; shape: number; lens: SpiralLens; path: string | null; zone: ZoneId | null; conditions: Conditions; moving: boolean
+  crest: number; returns: number; currents: number; local: number; light: number; opening: number
+}
+export const spiralRest = (form: Form = 'cone', studies: SpiralStudies = SPIRAL_DEFAULTS): SpiralView => ({ t: 0, yaw: -.1, pitch: viewpointPitch(studies.viewpoint, null), zoom: WHOLE.zoom, focus: WHOLE.focus, shape: form === 'vortex' ? 1 : 0, lens: 'structure', path: null, zone: null, conditions: neutralConditions, moving: false, ...studyBlend(studies), opening: 1 })
+export function zoneCamera(zone: ZoneId | null): ZoneCamera { return zone ? ZONES[zone] : WHOLE }
+const radiusOf = (view: SpiralView, h: number) => spiralRadius(view.shape, h, view.crest, view.opening)
+
+/**
+ * A strand's local clock τ(t) (PC-WD-04 §6.4): its own rate plus a bounded wobble whose amplitude times frequency is
+ * below the rate, so dτ/dt stays positive and the strand never runs backward. `local` blends it with the shared spin of
+ * the first specimen (S04), so switching between them is a continuous change, not a jump.
+ */
+export function strandClock(model: SpiralModel, j: number, t: number, local: number) {
+  const o = j * STRAND_STRIDE + 6, rate = model.strands[o], wobble = model.strands[o + 1], frequency = model.strands[o + 2], phase = model.strands[o + 3]
+  return t * SPIN * (1 - local) + (rate * t + wobble * (Math.sin(frequency * t + phase) - Math.sin(phase))) * local
+}
 
 /**
  * Where the spiral sits: centred in a region of its stage (wide screens: beside the words; phones: the whole portrait
@@ -264,12 +329,14 @@ export function spiralStage(width: number, height: number, composition: keyof ty
 }
 /** The camera's distance: farther than the living field's, so the tall spiral is not distorted where it nears the viewer. */
 export const DISTANCE = 4.6
+/** The nearest a point may come to the camera: depth never reaches zero, so no division blows up (PC-WD-04 §6.4). */
+export const NEAR = .4
 /** The camera, as the living field's (yaw, then pitch, then a gentle perspective), centred on the view's focus height; writes [x, y, depth, scale]. */
 export function spiralProjector(view: SpiralView, stage: Stage) {
   const cosY = Math.cos(view.yaw), sinY = Math.sin(view.yaw), cosP = Math.cos(view.pitch), sinP = Math.sin(view.pitch), k = stage.scale * view.zoom, fy = BASE_Y - view.focus * HEIGHT
   return (x: number, y: number, z: number, out: Float64Array) => {
     const yy0 = y - fy, xx = x * cosY + z * sinY, z0 = -x * sinY + z * cosY
-    const yy = yy0 * cosP - z0 * sinP, zz = yy0 * sinP + z0 * cosP, p = DISTANCE / (DISTANCE + zz)
+    const yy = yy0 * cosP - z0 * sinP, zz = yy0 * sinP + z0 * cosP, p = DISTANCE / Math.max(NEAR, DISTANCE + zz)
     out[0] = stage.cx + xx * k * p; out[1] = stage.cy + yy * k * p; out[2] = zz; out[3] = p
   }
 }
@@ -304,18 +371,18 @@ function axisAt(h: number, t: number, wind: number, out: Float64Array) {
  * curve (three harmonics, each at its own rate, scaled by the deformation), turned by `twist` per unit height and by
  * the slow spin, with a bounded differential sway so the turns never wind up over time.
  */
-function surfaceAt(view: SpiralView, t: number, h: number, s: number, lift: number, out: Float64Array, twist = TWIST) {
-  const r = spiralRadius(view.shape, h) * lift, A = deformation(h)
+function surfaceAt(view: SpiralView, t: number, h: number, s: number, lift: number, out: Float64Array, twist = TWIST, clock = t * SPIN, ripple = 0, k = 0) {
+  const r = radiusOf(view, h) * lift * (1 + ripple * Math.sin(k * h + clock * 3)), A = deformation(h)
   const rho = 1 + A * (.55 * Math.cos(2 * s + 2.2 * h + t * .23) + .32 * Math.cos(3 * s - 6.1 * h + t * .37 + 1.1) + .18 * Math.cos(5 * s + 9.3 * h - t * .51 + 2.3))
-  const phi = s + twist * turnAt(h) + t * SPIN + .45 * Math.sin(t * .09 + h * 2.6)
+  const phi = s + twist * turnAt(h) + clock + .45 * Math.sin(t * .09 + h * 2.6)
   axisAt(h, t, view.conditions.wind, out)
   out[0] += r * rho * Math.cos(phi); out[2] += r * rho * Math.sin(phi)
   out[1] += A * .07 * Math.sin(2 * s + t * .4 + h * 5)
 }
 /** One curve on the surface from height h0 to h1 at bearing s (a strand), projected into xy; returns its point count. */
-function strandLine(view: SpiralView, t: number, s: number, h0: number, h1: number, n: number, lift: number, project: Project, xy: Float64Array, twist = TWIST) {
+function strandLine(view: SpiralView, t: number, s: number, h0: number, h1: number, n: number, lift: number, project: Project, xy: Float64Array, twist = TWIST, clock = t * SPIN, ripple = 0, k = 0) {
   const q = scratch.q, p = scratch.p
-  for (let i = 0; i <= n; i++) { surfaceAt(view, t, h0 + (h1 - h0) * i / n, s, lift, q, twist); project(q[0], q[1], q[2], p); xy[2 * i] = p[0]; xy[2 * i + 1] = p[1] }
+  for (let i = 0; i <= n; i++) { surfaceAt(view, t, h0 + (h1 - h0) * i / n, s, lift, q, twist, clock, ripple, k); project(q[0], q[1], q[2], p); xy[2 * i] = p[0]; xy[2 * i + 1] = p[1] }
   return n + 1
 }
 /** One ring of the surface at height h, projected into xy. */
@@ -350,13 +417,13 @@ function bedFamilyCurve(view: SpiralView, f: BedFamily, u: number, n: number, pr
 }
 /** A reading path's point at height h, fixed in the environment (its bearing does not spin). */
 function pathAt(view: SpiralView, path: { bearing: number }, h: number, out: Float64Array) {
-  const theta = pathBearing(path.bearing, h), r = spiralRadius(view.shape, h) * 1.14 + .05
+  const theta = pathBearing(path.bearing, h), r = radiusOf(view, h) * 1.14 + .05
   axisAt(h, view.t, view.conditions.wind, out)
   out[0] += r * Math.cos(theta); out[2] += r * Math.sin(theta)
 }
 /** A destination's point: on the surface's radius at its height and bearing, fixed in the environment, bobbing a little. */
 function destinationAt(view: SpiralView, point: SpiralPointModel, out: Float64Array) {
-  const r = spiralRadius(view.shape, point.h) * 1.02 + .03
+  const r = radiusOf(view, point.h) * 1.02 + .03
   axisAt(point.h, view.t, view.conditions.wind, out)
   out[0] += r * Math.cos(point.theta); out[2] += r * Math.sin(point.theta); out[1] += .012 * Math.sin(view.t * .5 + point.theta * 3)
 }
@@ -371,13 +438,15 @@ const ZONE_SPANS = zoneIds.map(id => [ZONES[id].from, ZONES[id].to] as const)
  * Everything but the registered points, back to front: the ambient field and the zones' hazes; the bed (sediment
  * rings, bodies of material, dust); the structures (counter-wound lattice, graduated rings); the strands, whose
  * material changes as they rise; the crown (dotted rings, fraying fibers, spectral filaments); the material in motion
- * (rising and emitted particles); and the emphasized trajectory or, in the Paths lens, the reading paths.
+ * (rising and emitted particles); the threads that return to the bed; and the emphasized trajectory or, in the
+ * Relationships lens, the reading paths. In the Possibilities lens, the baseline's outline while a hypothesis is shown.
  */
 export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail = SPIRAL_DETAIL.full) {
   const project = spiralProjector(view, stage), p = scratch.p, q = scratch.q, xy = scratch.xy
   const { lens, t, conditions: c } = view
   const shift = Math.floor(clamp(c.temp, 0, 1) * 3), hue = (n: number) => (n + shift) % 12
-  const loud = lens === 'relationships' ? .42 : lens === 'paths' ? .58 : 1
+  const loud = lens === 'relationships' ? .5 : lens === 'knowledge' ? .42 : 1
+  const bold = view.light
   const weather = lens === 'conditions' ? 1.5 : 1
   const focus = (h: number) => !view.zone || zoneOf(h) === view.zone ? 1 : .3
 
@@ -385,7 +454,12 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
   for (const zone of model.zones) {
     const h = (zone.from + zone.to) / 2
     axisAt(h, t, c.wind, q); project(q[0], q[1], q[2], p)
-    sink.haze(p[0], p[1], Math.max(1, stage.scale * view.zoom * (spiralRadius(view.shape, h) + .5) * 1.3), zone.tone, (lens === 'conditions' ? 1 : .55) * (.7 + .5 * c.humidity) * focus(h))
+    sink.haze(p[0], p[1], Math.max(1, stage.scale * view.zoom * (radiusOf(view, h) + .5) * 1.3), zone.tone, (lens === 'conditions' ? 1 : .55) * (.7 + .5 * c.humidity) * focus(h))
+  }
+  // Bold light (S05): a faint luminous core up the axis, strongest at the waist, so the brightest marks have a source.
+  if (bold > 0) for (const h of [.1, .2, .32, .46]) {
+    axisAt(h, t, c.wind, q); project(q[0], q[1], q[2], p)
+    sink.haze(p[0], p[1], Math.max(1, stage.scale * view.zoom * (radiusOf(view, h) * .5 + .12)), TONE.core, .55 * bold * loud * focus(h))
   }
 
   // What exists: the bed, heaped toward the root. Nested strata, dense toward the centre; the bodies of material; the dust.
@@ -405,11 +479,34 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
     sink.dot(p[0], p[1], model.bed[o + 3] * p[3], tone < 12 ? hue(tone) : tone, bedAlpha * (tone === TONE.core ? 1.25 : tone < 12 ? 1.1 : 1))
   }
 
+  // The substrate's currents (S02): streamlines of the bed's field, turning with the bed, drawn up at their ends into
+  // their strands' moving roots; a grain travels each, so the material is seen to feed the body.
+  if (view.currents > 0) {
+    const count = Math.min(detail.currents, model.currents.length / CURRENT_STRIDE)
+    for (let c0 = 0; c0 < count; c0++) {
+      const o = c0 * CURRENT_STRIDE, meta = o + CURRENT_POINTS * 2, j = model.currents[meta], so = j * STRAND_STRIDE
+      const clock = strandClock(model, j, t, view.local)
+      surfaceAt(view, t, model.strands[so + 1], model.strands[so], 1, q, TWIST, clock)
+      const rootRho = Math.hypot(q[0], q[2]), rootAngle = Math.atan2(q[2], q[0]), rootY = q[1]
+      for (let k = 0; k < CURRENT_POINTS; k++) {
+        // Blended in polar terms, so a current winds into its strand's root rather than cutting across the bed to it.
+        const rho = model.currents[o + 2 * k], a = model.currents[o + 2 * k + 1] + t * BED_SPIN / (rho + .3), u = k / (CURRENT_POINTS - 1), w = smooth(.55, 1, u)
+        const turn = Math.atan2(Math.sin(rootAngle - a), Math.cos(rootAngle - a)), r = rho + (rootRho - rho) * w, angle = a + turn * w
+        const y = moundY(rho, t, model.currents[o + 2 * k + 1]) - .015
+        project(r * Math.cos(angle), y + (rootY - y) * w * w, r * Math.sin(angle), p); xy[2 * k] = p[0]; xy[2 * k + 1] = p[1]
+      }
+      const alpha = view.currents * loud * focus(0)
+      sink.line(xy, CURRENT_POINTS, c0 % 3 ? hue(model.currents[meta + 1]) : TONE.dust, .55, .5 * alpha)
+      const at = Math.floor(((model.currents[meta + 2] + t * .06) % 1) * (CURRENT_POINTS - 1))
+      sink.dot(xy[2 * at], xy[2 * at + 1], 1.3 + bold * .5, c0 % 4 ? hue(model.currents[meta + 1]) : TONE.core, .9 * alpha)
+    }
+  }
+
   // How we understand it: a counter-wound lattice and graduated rings, in silver and steel.
   for (let j = 0; j < detail.lattice; j++) {
     const o = Math.floor(j * COUNTS.lattice / detail.lattice) * 2
     for (const [h0, h1, weight] of [[.3, .42, .35], [.42, .64, 1], [.64, .76, .35]] as const)
-      sink.line(xy, strandLine(view, t, model.lattice[o], h0, h1, Math.max(4, Math.round(detail.samples * (h1 - h0))), 1, project, xy, -TWIST * .85), TONE.silver, .45, .24 * weight * loud * focus((h0 + h1) / 2))
+      sink.line(xy, strandLine(view, t, model.lattice[o], h0, h1, Math.max(4, Math.round(detail.samples * (h1 - h0))), 1, project, xy, -TWIST * .85, t * SPIN * (1 - 1.7 * view.local)), TONE.silver, .45, .24 * weight * loud * focus((h0 + h1) / 2))
   }
   for (let i = 0; i < 7; i++) {
     const h = .39 + i * .048, m = scratch.marks
@@ -424,13 +521,17 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
   // The strands: one profile point swept from bed to crown. Spectral in the bed and the crown; through the structures,
   // every other strand turns silver. A few are bold, most are fine (the references' dynamic range).
   for (let j = 0; j < model.strands.length / STRAND_STRIDE; j++) {
-    const o = j * STRAND_STRIDE, s = model.strands[o], h0 = model.strands[o + 1], h1 = model.strands[o + 2], width = model.strands[o + 4], alpha = model.strands[o + 5]
+    const o = j * STRAND_STRIDE, s = model.strands[o], h0 = model.strands[o + 1], h1 = model.strands[o + 2], thick = model.strands[o + 4] > 1
+    // Bold light brightens the bold strands (widening them a little) and quiets the fine ones: more range between them, not more of everything.
+    const width = model.strands[o + 4] * (thick ? 1 + .3 * bold : 1), alpha = model.strands[o + 5] * (thick ? 1 + .45 * bold : 1 - .3 * bold)
+    const clock = strandClock(model, j, t, view.local), ripple = model.strands[o + 10] * view.local, k = model.strands[o + 11]
     ZONE_SPANS.forEach(([from, to], z) => {
       const a = Math.max(h0, z ? from - .004 : h0), b = Math.min(h1, z === 2 ? h1 : to + .004)
       if (b <= a) return
       const n = Math.max(3, Math.round(detail.samples * (b - a))), tone = z === 1 && j % 2 === 0 ? TONE.silver : hue(model.strands[o + 3])
-      sink.line(xy, strandLine(view, t, s, a, b, n, 1, project, xy), tone, width, alpha * (z === 2 ? 1.1 : 1) * loud * focus((a + b) / 2))
-      if (lens === 'time' && j % 2 === 0) sink.line(xy, strandLine(view, t - 1.4, s, a, b, n, 1, project, xy), tone, .5, .2 * focus((a + b) / 2))
+      sink.line(xy, strandLine(view, t, s, a, b, n, 1, project, xy, TWIST, clock, ripple, k), tone, width, alpha * (z === 2 ? 1.1 : 1) * loud * focus((a + b) / 2))
+      // Time: where each strand was 1.4 s ago, by its own clock, so different rates show as different gaps.
+      if (lens === 'time' && j % 2 === 0) sink.line(xy, strandLine(view, t - 1.4, s, a, b, n, 1, project, xy, TWIST, strandClock(model, j, t - 1.4, view.local), ripple, k), tone, .5, .24 * focus((a + b) / 2))
     })
   }
 
@@ -442,12 +543,12 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
   }
   const spreads = [-2.2, 1.6, 3.1]
   for (let j = 0; j < model.strands.length / STRAND_STRIDE; j++) {
-    const o = j * STRAND_STRIDE, s = model.strands[o], h1 = model.strands[o + 2]
+    const o = j * STRAND_STRIDE, s = model.strands[o], h1 = model.strands[o + 2], clock = strandClock(model, j, t, view.local)
     for (let k = 0; k < detail.fibers; k++) {
       const length = .1 + .05 * k + .03 * Math.sin(j * 2.3 + k), spread = spreads[k] * (j % 2 ? 1 : -1)
       for (let i = 0; i <= 16; i++) {
         const h = h1 + length * i / 16, d = h - h1
-        surfaceAt(view, t, h, s + spread * d + c.wind * .5 * Math.sin(t * .6 + j + k) * d * 3, 1 + d * 1.5, q); project(q[0], q[1], q[2], p)
+        surfaceAt(view, t, h, s + spread * d + c.wind * .5 * Math.sin(t * .6 + j + k) * d * 3, 1 + d * 1.5, q, TWIST, clock); project(q[0], q[1], q[2], p)
         xy[2 * i] = p[0]; xy[2 * i + 1] = p[1]
       }
       sink.line(xy, 17, hue(model.strands[o + 3] + k), .5, .55 * loud * focus(1))
@@ -462,6 +563,22 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
       xy[2 * i] = p[0]; xy[2 * i + 1] = p[1]
     }
     sink.line(xy, 25, hue(model.filaments[o + 3]), .45, .3 * loud * focus(1))
+  }
+  // Returns (S03): a few threads leave the crown, arc outside the body and settle into the bed: a possibility can
+  // become a condition again. They change material as they fall (spectral, then dust), and a grain travels each.
+  if (view.returns > 0) for (let r = 0; r < RETURNS; r++) {
+    const j = (r * 5 + 2) % (model.strands.length / STRAND_STRIDE), bearing = model.strands[j * STRAND_STRIDE] + .35, clock = strandClock(model, j, t, view.local)
+    const top = radiusOf(view, 1) * 1.04, sway = .25 * Math.sin(t * .21 + r * 1.7)
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40, h = 1 - 1.02 * u, radius = top + (1.3 - top) * u + (.32 + .08 * Math.sin(r)) * Math.sin(Math.PI * u), theta = bearing + clock + (1.6 + sway) * u
+      axisAt(h, t, c.wind, q); project(q[0] + radius * Math.cos(theta), q[1] - .05 * Math.sin(Math.PI * u), q[2] + radius * Math.sin(theta), p)
+      xy[2 * i] = p[0]; xy[2 * i + 1] = p[1]
+    }
+    const alpha = view.returns * loud
+    sink.line(xy, 21, hue(model.strands[j * STRAND_STRIDE + 3] + 1), .6, .5 * alpha * focus(1))
+    sink.line(xy.subarray(40), 21, TONE.dust, .5, .34 * alpha * focus(0))
+    const at = Math.floor(((t * .045 + r / RETURNS) % 1) * 40)
+    sink.dot(xy[2 * at], xy[2 * at + 1], 1.4 + bold * .4, TONE.core, .8 * alpha * Math.sin(Math.PI * at / 40))
   }
 
   // The material in motion: grains drawn up from the bed, changing as they rise (dust, then silver, then spectral or
@@ -478,26 +595,40 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
       if (before < h) { surfaceAt(view, t - .8, before, s + .3 * Math.sin((t - .8) * .2 + phase * TAU), lift, q); project(q[0], q[1], q[2], p); xy[0] = p[0]; xy[1] = p[1]; xy[2] = x; xy[3] = y; sink.line(xy, 2, tone, .6, .35 * ease) }
       p[0] = x; p[1] = y
     }
-    sink.dot(p[0], p[1], model.risers[o + 4] * p[3], tone, .82 * ease * Math.sqrt(loud) * focus(h))
+    sink.dot(p[0], p[1], model.risers[o + 4] * p[3] * (tone === TONE.core ? 1 + .45 * bold : 1), tone, .82 * ease * Math.sqrt(loud) * focus(h))
   }
   const emissionStep = Math.max(1, Math.round(COUNTS.emission / detail.emission))
   for (let i = 0; i < COUNTS.emission; i += emissionStep) {
     const o = i * 5, u = ((model.emission[o + 1] + t * model.emission[o + 2]) % 1 + 1) % 1, bright = model.emission[o + 4]
     surfaceAt(view, t, .9 + u * .24, model.emission[o] + model.emission[o + 3] * u, 1 + u * .7, q)
     project(q[0] + c.wind * u * .28, q[1] - c.wind * u * .04, q[2], p)
-    sink.dot(p[0], p[1], (bright > .8 ? 2.1 : .6 + bright * .9) * p[3], bright > .8 ? TONE.core : hue(i), .9 * Math.sin(Math.PI * u) * Math.sqrt(loud) * focus(1))
+    sink.dot(p[0], p[1], (bright > .8 ? 2.1 * (1 + .4 * bold) : .6 + bright * .9) * p[3], bright > .8 ? TONE.core : hue(i), .9 * Math.sin(Math.PI * u) * Math.sqrt(loud) * focus(1))
   }
 
-  // The emphasized trajectory: one ember line from the bed to the crown, or, in the Paths lens, the reading paths.
-  if (lens === 'paths') for (const path of model.paths) {
+  // The emphasized trajectory: one ember line from the bed to the crown, or, in the Relationships lens, the reading paths.
+  if (lens === 'relationships') for (const path of model.paths) {
     const chosen = !view.path || view.path === path.id
     for (let i = 0; i <= 140; i++) { pathAt(view, path, PATH_FROM + (PATH_TO - PATH_FROM) * i / 140, q); project(q[0], q[1], q[2], p); xy[2 * i] = p[0]; xy[2 * i + 1] = p[1] }
     sink.line(xy, 141, TONE.turn, chosen ? 2.2 : 1, chosen ? .95 : .28)
     arrowhead(sink, xy[272], xy[273], xy[280], xy[281], TONE.turn, chosen ? 2.2 : 1, chosen ? .95 : .28)
     if (view.moving && chosen) { pathAt(view, path, PATH_FROM + (PATH_TO - PATH_FROM) * ((t * .05 + model.paths.indexOf(path) * .5) % 1), q); project(q[0], q[1], q[2], p); sink.dot(p[0], p[1], 2.8, TONE.core, .95) }
-  } else if (lens !== 'relationships') {
-    sink.line(xy, strandLine(view, t, INQUIRY.s, INQUIRY.from, INQUIRY.to, 150, INQUIRY.lift, project, xy), TONE.turn, 1.5, .82)
+  } else if (lens !== 'knowledge') {
+    sink.line(xy, strandLine(view, t, INQUIRY.s, INQUIRY.from, INQUIRY.to, 150, INQUIRY.lift, project, xy), TONE.turn, 1.5 * (1 + .25 * bold), .82)
     if (view.moving) { const h = (t * .04) % 1 * (INQUIRY.to - INQUIRY.from) + INQUIRY.from; surfaceAt(view, t, h, INQUIRY.s, INQUIRY.lift, q); project(q[0], q[1], q[2], p); sink.dot(p[0], p[1], 2.6, TONE.core, .95) }
+  }
+
+  // Possibilities (S06): while a hypothesis is shown, the published form's outline stays in place as steel rings, so
+  // the change is read against the baseline it came from. The baseline itself is never altered.
+  if (lens === 'possibilities' && view.opening !== 1) {
+    const baseline: SpiralView = { ...view, opening: 1 }
+    for (const h of [.3, .5, .7, .85, 1]) {
+      const n = ringLine(baseline, h, 1, 72, 0, project, xy)
+      // Dashed: every third segment, so the baseline reads as a measured outline, not a second body.
+      const m = scratch.marks
+      let count = 0
+      for (let i = 0; i + 1 < n && count < 40; i += 3, count++) { m[4 * count] = xy[2 * i]; m[4 * count + 1] = xy[2 * i + 1]; m[4 * count + 2] = xy[2 * i + 2]; m[4 * count + 3] = xy[2 * i + 3] }
+      sink.marks(m, count, TONE.measure, 1.1, .8 * focus(h))
+    }
   }
 }
 
@@ -516,33 +647,52 @@ export function zoneAnchors(model: SpiralModel, view: SpiralView, stage: Stage) 
   return model.zones.map(zone => {
     const h = (zone.from + zone.to) / 2
     axisAt(h, view.t, view.conditions.wind, q); project(q[0], q[1], q[2], p)
-    const x = p[0], y = p[1], reach = Math.max(spiralRadius(view.shape, zone.from), spiralRadius(view.shape, h), spiralRadius(view.shape, zone.to)) * 1.15 + .08
+    const x = p[0], y = p[1], reach = Math.max(radiusOf(view, zone.from), radiusOf(view, h), radiusOf(view, zone.to)) * 1.15 + .08
     project(q[0] - reach, q[1], q[2], p)
     return { id: zone.id, x: Math.min(p[0], x - 24), y, axis: x }
   })
 }
 
+/** A dashed straight mark: what a proposal looks like here, as opposed to a stated relationship's solid arrow. */
+function dashed(sink: SpiralSink, x0: number, y0: number, x1: number, y1: number, tone: number, width: number, alpha: number) {
+  const length = Math.hypot(x1 - x0, y1 - y0), count = Math.min(40, Math.floor(length / 9)), xy = scratch.marks
+  if (!count) return
+  for (let i = 0; i < count; i++) {
+    const a = i / count, b = (i + .55) / count
+    xy[4 * i] = x0 + (x1 - x0) * a; xy[4 * i + 1] = y0 + (y1 - y0) * a; xy[4 * i + 2] = x0 + (x1 - x0) * b; xy[4 * i + 3] = y0 + (y1 - y0) * b
+  }
+  sink.marks(xy, count, tone, width, alpha)
+}
+
 /**
- * The registered points. In the Relationships lens, each stated relationship as a straight arrow, section → member.
- * Destinations are ringed points (a cream core in an ember ring) in every lens but Paths, where the chosen path's
- * cases take the rings and the destinations become small silver marks. Points outside the zone being looked at dim;
- * the active point's ring grows. A leader runs to each label the adapter placed on the figure.
+ * The registered points. Destinations are ringed points (a cream core in an ember ring). In the Relationships lens the
+ * stated relationships are straight ember arrows, section → member; the chosen reading path's cases take rings, and
+ * destinations that are no relationship's endpoint become small silver marks. In the Knowledge lens each destination's
+ * proposed zone is a dashed steel leader to that zone's axis, beside the stated arrows: proposed and stated look
+ * different. Points outside the zone being looked at dim; the active point's ring grows. A leader runs to each label
+ * the adapter placed on the figure.
  */
-export function renderSpiralPoints(model: SpiralModel, view: SpiralView, positions: readonly { id: string; x: number; y: number }[], labels: ReadonlyMap<string, readonly [number, number]>, active: string | null, sink: SpiralSink) {
+export function renderSpiralPoints(model: SpiralModel, view: SpiralView, positions: readonly { id: string; x: number; y: number }[], labels: ReadonlyMap<string, readonly [number, number]>, active: string | null, sink: SpiralSink, anchors: readonly { id: ZoneId; y: number; axis: number }[] = []) {
   const at = new Map(positions.map(position => [position.id, position])), xy = scratch.marks
-  if (view.lens === 'relationships') for (const link of model.stated) {
+  const relating = view.lens === 'relationships', knowing = view.lens === 'knowledge'
+  if (knowing) for (const point of model.points) {
+    const a = at.get(point.id), zone = anchors.find(anchor => anchor.id === point.zone)
+    if (point.kind === 'destination' && a && zone) dashed(sink, a.x, a.y, zone.axis, zone.y, TONE.measure, 1.1, .75)
+  }
+  if (relating || knowing) for (const link of model.stated) {
     const a = at.get(link.from), b = at.get(link.to)
     if (!a || !b) continue
     const angle = Math.atan2(b.y - a.y, b.x - a.x), tipX = b.x - Math.cos(angle) * 12, tipY = b.y - Math.sin(angle) * 12
     xy[0] = a.x; xy[1] = a.y; xy[2] = tipX; xy[3] = tipY; sink.marks(xy, 1, TONE.turn, 1.8, .95)
     arrowhead(sink, a.x, a.y, tipX, tipY, TONE.turn, 1.8, .95)
   }
-  const paths = view.lens === 'paths'
+  const endpoints = new Set(model.stated.flatMap(link => [link.from, link.to]))
   for (const point of model.points) {
     const position = at.get(point.id)
     if (!position) continue
     const isCase = point.kind === 'case', dim = view.zone && zoneOf(point.h) !== view.zone ? .5 : 1
-    if (isCase !== paths) { if (!isCase) sink.dot(position.x, position.y, 2.2, TONE.silver, .55 * dim); continue }
+    if (isCase && !relating) continue
+    if (!isCase && relating && !endpoints.has(point.id)) { sink.dot(position.x, position.y, 2.2, TONE.silver, .55 * dim); continue }
     const chosen = !isCase || !view.path || view.path === point.path, focused = active === point.id, label = labels.get(point.id)
     if (label) { xy[0] = position.x; xy[1] = position.y; xy[2] = label[0]; xy[3] = label[1]; sink.marks(xy, 1, TONE.silver, .7, (chosen ? .5 : .15) * dim) }
     sink.ring(position.x, position.y, focused ? 12 : 8.5, TONE.turn, focused ? 2 : 1.4, (chosen ? (focused ? 1 : .85) : .25) * dim)

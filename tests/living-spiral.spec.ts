@@ -2,21 +2,22 @@ import { expect, test, type Browser, type BrowserContextOptions, type Page } fro
 import { readFile } from 'node:fs/promises'
 import { checkSnapshot, statedLinks } from '../src/construction/system'
 import { toOklab, type RGB } from '../src/construction/materials'
-import { SPIRAL_DETAIL, SPIRAL_TONES, TONE, ZONES, ZONE_BANDS, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, renderSpiral, renderSpiralPoints, zoneAnchors, zoneCamera, zoneIds, type SpiralInput, type SpiralSink, type SpiralView } from '../src/construction/living-spiral'
-import { spiralCopy, spiralHeadline, spiralZones, zoneNames, zoneOrder } from '../src/content/living-spiral'
+import { DISTANCE, SPIRAL_BASELINE, SPIRAL_DEFAULTS, SPIRAL_DETAIL, SPIRAL_STUDIES, SPIRAL_TONES, STRAND_STRIDE, TONE, ZONES, ZONE_BANDS, spiralLenses, spiralModel, spiralPalette, spiralPositions, spiralProjector, spiralRest, spiralStage, spiralStudyIds, spiralSubject, strandClock, renderSpiral, renderSpiralPoints, zoneAnchors, zoneCamera, zoneIds, type SpiralInput, type SpiralSink, type SpiralStudies, type SpiralView } from '../src/construction/living-spiral'
+import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralStudyCopy, spiralZones, zoneNames, zoneOrder } from '../src/content/living-spiral'
 import { studyPaths } from '../src/content/field-studies'
 import { fieldDestinations, statedMemberships } from '../src/content/landing-field'
 import { workPaths } from '../src/content/capabilities'
 import { foundationPages, menuDestinations } from '../src/content/site-map'
 
 /**
- * The living spiral (S1, 13 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md): the integrated construction specimen
+ * The living spiral (13 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md): the integrated construction specimens
  * for the homepage, on a noindex page, for owner review. Pure checks first: the subject states the owner's three zone
  * names, the destinations and their links, the stated relationship and the curated paths in order; the zone each
  * destination sits in is a proposal (hypothetical), and every form is art. Every registered point keeps its identity
- * in every view. Then the page, against the production build behind the Worker: complete without JavaScript, live
- * once loaded, with its own phone composition and the living field's rules (pause, reduced motion, the frame budget,
- * failure).
+ * in every view, lens, form and construction study; each strand's clock only runs forward; the hypothesis never
+ * touches the subject. Then the page, against the production build behind the Worker: complete without JavaScript,
+ * live once loaded, with its own phone composition, the six lenses, the studies, the hypothesis, the fixtures and the
+ * living field's rules (pause, reduced motion, the frame budget, failure).
  */
 const origin = 'http://127.0.0.1:4175'
 const route = foundationPages.spiral.path
@@ -43,9 +44,14 @@ function recorder() {
 const draw = (view: SpiralView = spiralRest(), width = 1000, height = 700) => {
   const model = spiralModel(spiralSubject(input)), stage = spiralStage(width, height, 'wide'), record = recorder()
   renderSpiral(model, view, stage, record.sink, SPIRAL_DETAIL.full)
-  renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, record.sink)
+  renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, record.sink, zoneAnchors(model, view, stage))
   return { model, stage, ...record }
 }
+/** The model as plain data, so a frame can be shown not to have changed it. */
+const plain = (model: object) => JSON.stringify(Object.fromEntries(Object.entries(model).map(([key, value]) => [key, ArrayBuffer.isView(value) ? Array.from(value as Float64Array) : value])))
+/** Every combination of one study changed from the baseline: the baseline itself, then each candidate alone. */
+const oneAtATime = (): SpiralStudies[] => [{ ...SPIRAL_BASELINE }, ...spiralStudyIds.flatMap(key => (SPIRAL_STUDIES[key] as readonly string[]).filter(choice => choice !== SPIRAL_BASELINE[key]).map(choice => ({ ...SPIRAL_BASELINE, [key]: choice }) as SpiralStudies))]
+const arrows = (calls: string[]) => calls.filter(call => call.startsWith(`m${TONE.turn},1.8,`)).length / 2
 
 // ── Subject and model ───────────────────────────────────────────────────────────────────────────────────────────
 
@@ -98,39 +104,84 @@ test('each destination sits in its proposed zone’s band; each path rises in it
   }
 })
 
-test('every registered point and zone keeps its identity in every view, lens and form: one position each, never dropped', () => {
+test('every registered point and zone keeps its identity in every view, lens, form and study: one position each, never dropped', () => {
   const model = spiralModel(spiralSubject(input)), stage = spiralStage(1000, 700, 'wide'), ids = model.points.map(point => point.id).sort()
-  for (const zone of [null, ...zoneIds]) for (const lens of ['structure', 'paths', 'relationships', 'conditions', 'time'] as const) for (const shape of [0, 1]) {
-    const camera = zoneCamera(zone), view: SpiralView = { ...spiralRest(), ...camera, lens, zone, shape, path: paths[0].id }
+  const check = (view: SpiralView, what: string) => {
     const positions = spiralPositions(model, view, stage)
-    expect(positions.map(position => position.id).sort(), `${zone} ${lens} ${shape}`).toEqual(ids)
-    for (const position of positions) expect(Number.isFinite(position.x) && Number.isFinite(position.y)).toBe(true)
+    expect(positions.map(position => position.id).sort(), what).toEqual(ids)
+    for (const position of positions) expect(Number.isFinite(position.x) && Number.isFinite(position.y), what).toBe(true)
     expect(zoneAnchors(model, view, stage).map(anchor => anchor.id)).toEqual([...zoneIds])
   }
+  for (const zone of [null, ...zoneIds]) for (const lens of spiralLenses) for (const shape of [0, 1]) {
+    const camera = zoneCamera(zone)
+    check({ ...spiralRest(), ...camera, lens, zone, shape, path: paths[0].id }, `${zone} ${lens} ${shape}`)
+  }
+  for (const studies of oneAtATime()) for (const t of [0, 37.5]) check({ ...spiralRest('cone', studies), t }, `${JSON.stringify(studies)} at ${t}`)
+  for (const opening of [.6, 1.6]) check({ ...spiralRest(), lens: 'possibilities', opening }, `opening ${opening}`)
 })
 
-test('a frame never touches the subject or the model, is deterministic, and moves with time and with the form', () => {
+test('a frame never touches the subject or the model, is deterministic, and moves with time, the form and every study', () => {
   const subject = spiralSubject(input), before = JSON.stringify(subject), model = spiralModel(subject)
-  const copy = (m: typeof model) => JSON.stringify({ ...m, strands: Array.from(m.strands), bed: Array.from(m.bed), risers: Array.from(m.risers), emission: Array.from(m.emission), filaments: Array.from(m.filaments), ambient: Array.from(m.ambient), lattice: Array.from(m.lattice) })
-  const held = copy(model)
+  const held = plain(model)
   const a = draw(), b = draw()
   expect(a.calls).toEqual(b.calls)
-  renderSpiral(model, { ...spiralRest(), t: 12.5, yaw: .8, moving: true }, spiralStage(1000, 700, 'wide'), recorder().sink)
-  expect(copy(model)).toBe(held)
+  for (const lens of spiralLenses) renderSpiral(model, { ...spiralRest(), lens, t: 12.5, yaw: .8, moving: true, opening: 1.4 }, spiralStage(1000, 700, 'wide'), recorder().sink)
+  expect(plain(model)).toBe(held)
   expect(JSON.stringify(subject)).toBe(before)
   expect(draw({ ...spiralRest(), t: 4 }).calls).not.toEqual(a.calls)
   expect(draw(spiralRest('vortex')).calls).not.toEqual(a.calls)
+  // Each candidate, alone, changes the frame from the specimen as first built, at rest and in motion.
+  const [baseline, ...candidates] = oneAtATime()
+  for (const t of [0, 9]) {
+    const first = draw({ ...spiralRest('cone', baseline), t }).calls
+    for (const studies of candidates) expect(draw({ ...spiralRest('cone', studies), t }).calls, `${JSON.stringify(studies)} at ${t}`).not.toEqual(first)
+  }
 })
 
-test('the destinations are ringed in every lens but Paths, where the chosen path’s cases are; Relationships draws the stated arrow', () => {
+test('each strand runs on its own clock, only ever forward; the shared spin is the first specimen’s; no point reaches the camera', () => {
+  const model = spiralModel(spiralSubject(input)), strands = model.strands.length / STRAND_STRIDE, rates = new Set<number>()
+  for (let j = 0; j < strands; j++) {
+    let previous = strandClock(model, j, 0, 1)
+    expect(previous).toBeCloseTo(0, 12)
+    for (let t = .05; t < 240; t += .05) { const now = strandClock(model, j, t, 1); expect(now, `strand ${j} at ${t}`).toBeGreaterThan(previous); previous = now }
+    rates.add(Math.round(strandClock(model, j, 100, 1) * 1000))
+    expect(strandClock(model, j, 100, 0)).toBeCloseTo(strandClock(model, 0, 100, 0), 12)
+  }
+  expect(rates.size).toBeGreaterThan(strands * .8)
+  // The near-plane guard: a point at, or behind, the camera still projects to a finite place.
+  const project = spiralProjector({ ...spiralRest(), pitch: 0, yaw: 0 }, spiralStage(1000, 700, 'wide')), out = new Float64Array(4)
+  for (const z of [-DISTANCE, -DISTANCE - 1, -DISTANCE + 1e-9]) { project(.3, .2, z, out); expect(out.every(Number.isFinite), `${z}`).toBe(true) }
+})
+
+test('the lenses: destinations ringed; Trace connections rings the path’s cases and the stated ends; Knowledge marks proposals apart', () => {
   const whole = draw()
   expect(whole.rings).toHaveLength(destinations.length)
-  const pathed = draw({ ...spiralRest(), lens: 'paths', path: paths[0].id })
-  expect(pathed.rings).toHaveLength(paths.reduce((sum, path) => sum + path.cases.length, 0))
-  // An arrow is two ember marks at 1.8: its shaft, then its head.
-  const arrows = (calls: string[]) => calls.filter(call => call.startsWith(`m${TONE.turn},1.8,`)).length / 2
   expect(arrows(whole.calls)).toBe(0)
-  expect(arrows(draw({ ...spiralRest(), lens: 'relationships' }).calls)).toBe(stated.length)
+  const ends = new Set(stated.flatMap(link => [link.from, link.to]))
+  const traced = draw({ ...spiralRest(), lens: 'relationships', path: paths[0].id })
+  expect(traced.rings).toHaveLength(paths.reduce((sum, path) => sum + path.cases.length, 0) + ends.size)
+  // An arrow is two ember marks at 1.8: its shaft, then its head.
+  expect(arrows(traced.calls)).toBe(stated.length)
+  const known = draw({ ...spiralRest(), lens: 'knowledge' })
+  expect(known.rings).toHaveLength(destinations.length)
+  expect(arrows(known.calls)).toBe(stated.length)
+  // One dashed steel leader per destination: its proposed zone, drawn unlike anything stated.
+  expect(known.calls.filter(call => call.startsWith(`m${TONE.measure},1.1,`))).toHaveLength(destinations.length)
+  for (const lens of ['structure', 'conditions', 'time', 'possibilities'] as const) expect(draw({ ...spiralRest(), lens }).calls.filter(call => call.startsWith(`m${TONE.measure},1.1,`)), lens).toHaveLength(0)
+})
+
+test('the hypothesis is bounded and compared: it changes the drawing only, outlines the published form, and restores exactly', () => {
+  const published = draw({ ...spiralRest(), lens: 'possibilities' })
+  const hypothesis = draw({ ...spiralRest(), lens: 'possibilities', opening: 1.4 })
+  expect(hypothesis.calls).not.toEqual(published.calls)
+  // The published form's outline: dashed steel rings, only while a hypothesis is shown.
+  const ghost = (calls: string[]) => calls.filter(call => call.startsWith(`m${TONE.measure},1.1,`)).length
+  expect(ghost(published.calls)).toBe(0)
+  expect(ghost(hypothesis.calls)).toBeGreaterThanOrEqual(4)
+  // Destinations, cases and stated links are the same objects; only their art places move.
+  expect(hypothesis.model.stated).toEqual(published.model.stated)
+  expect(hypothesis.model.points).toEqual(published.model.points)
+  expect(draw({ ...spiralRest(), lens: 'possibilities', opening: 1 }).calls).toEqual(published.calls)
 })
 
 test('the palette keeps spectral range: twelve hues varied in lightness and strength, plus silver, a luminous core, steel and one ember', () => {
@@ -281,14 +332,15 @@ test('375px: the phone composition: the zone names are the way in, and a chosen 
   } finally { await context.close() }
 })
 
-test('the Paths lens labels the chosen path’s cases in order; lenses and forms are pressed buttons that redraw; arrow keys turn it', async ({ browser }) => {
+test('Trace connections labels the chosen path’s cases in order; lenses and forms are pressed buttons that redraw; arrow keys turn it', async ({ browser }) => {
   const { context, page } = await open(browser)
+  const ends = new Set(stated.flatMap(link => [link.from, link.to]))
   try {
     await page.goto(`${origin}${route}`)
     await live(page)
     await hold(page)
-    await tool(page, 'Paths').click()
-    await expect(tool(page, 'Paths')).toHaveAttribute('aria-pressed', 'true')
+    await tool(page, spiralLensCopy.relationships.label).click()
+    await expect(tool(page, spiralLensCopy.relationships.label)).toHaveAttribute('aria-pressed', 'true')
     for (const path of [paths[1], paths[0]]) {
       const before = await frame(page)
       await tool(page, path.label).click()
@@ -296,15 +348,18 @@ test('the Paths lens labels the chosen path’s cases in order; lenses and forms
       const shown = page.locator(`.pc-spiral-points ol[aria-label="${path.label}"]`)
       await expect(shown.getByRole('link').first()).toBeVisible()
       expect(await shown.getByRole('link').evaluateAll(links => links.map(link => [link.getAttribute('href'), link.textContent]))).toEqual(path.cases.map((item, i) => [item.href, `${i + 1}${item.name}`]))
-      await expect(page.locator('.pc-spiral-points ul:not([hidden])')).toHaveCount(0)
+      // Beside the path's cases, only the ends of a stated relationship keep their labels.
+      const labelled = (await labels(page)).map(box => box.id).filter(id => destinations.some(destination => destination.id === id))
+      expect(labelled.sort()).toEqual([...ends].sort())
       expect(await frame(page)).not.toBe(before)
       await expectPlaced(page, path.label)
     }
-    for (const lens of ['Relationships', 'Conditions', 'Time', 'Structure']) {
+    for (const lens of ['knowledge', 'possibilities', 'conditions', 'time', 'structure'] as const) {
       const before = await frame(page)
-      await tool(page, lens).click()
-      await expect(tool(page, lens)).toHaveAttribute('aria-pressed', 'true')
-      if (lens !== 'Conditions' && lens !== 'Time') expect(await frame(page), lens).not.toBe(before)
+      await tool(page, spiralLensCopy[lens].label).click()
+      await expect(tool(page, spiralLensCopy[lens].label)).toHaveAttribute('aria-pressed', 'true')
+      await expect(page.locator('.pc-spiral-detail').first()).toHaveText(spiralLensCopy[lens].detail)
+      if (lens === 'knowledge' || lens === 'structure') expect(await frame(page), lens).not.toBe(before)
     }
     const coned = await frame(page)
     await tool(page, 'Vortex').click()
@@ -314,6 +369,95 @@ test('the Paths lens labels the chosen path’s cases in order; lenses and forms
     await page.locator('.pc-spiral-canvas').focus()
     await page.keyboard.press('ArrowRight')
     expect(await frame(page)).not.toBe(turned)
+  } finally { await context.close() }
+})
+
+test('the construction studies switch in place against S1, keep every label, and say what each changes', async ({ browser }) => {
+  const { context, page, errors } = await open(browser)
+  const study = (key: keyof typeof spiralStudyCopy, choice: string) => {
+    const label = (spiralStudyCopy[key].choices as Record<string, { label: string }>)[choice].label
+    return page.locator('.pc-spiral-studies fieldset').filter({ hasText: spiralStudyCopy[key].label }).getByRole('button', { name: SPIRAL_BASELINE[key] === choice ? `${label} ${spiralCopy.studies.baseline}` : label, exact: true })
+  }
+  try {
+    await page.goto(`${origin}${route}`)
+    await live(page)
+    await hold(page)
+    for (const key of spiralStudyIds) await expect(study(key, SPIRAL_DEFAULTS[key])).toHaveAttribute('aria-pressed', 'true')
+    const candidates = await frame(page), whole = (await labels(page)).length
+    await tool(page, spiralCopy.studies.restore).click()
+    for (const key of spiralStudyIds) await expect(study(key, SPIRAL_BASELINE[key])).toHaveAttribute('aria-pressed', 'true')
+    const first = await frame(page)
+    expect(first).not.toBe(candidates)
+    for (const key of spiralStudyIds) for (const choice of SPIRAL_STUDIES[key] as readonly string[]) {
+      if (choice === SPIRAL_BASELINE[key]) continue
+      const before = await frame(page)
+      await study(key, choice).click()
+      await expect(study(key, choice)).toHaveAttribute('aria-pressed', 'true')
+      const copy = spiralStudyCopy[key], said = (copy.choices as Record<string, { label: string; detail: string }>)[choice]
+      await expect(page.locator('.pc-spiral-studies .pc-spiral-detail')).toHaveText(spiralCopy.studies.now(copy.code, copy.label, said.label, said.detail))
+      expect(await frame(page), `${key} ${choice}`).not.toBe(before)
+      expect((await labels(page)).length, `${key} ${choice}`).toBe(whole)
+      await expectPlaced(page, `${key} ${choice}`)
+      await study(key, SPIRAL_BASELINE[key]).click()
+    }
+    expect(await frame(page)).toBe(first)
+    await tool(page, spiralCopy.studies.candidates).click()
+    expect(await frame(page)).toBe(candidates)
+    expect(errors).toEqual([])
+  } finally { await context.close() }
+})
+
+test('Explore possibilities: a bounded opening, compared with the published form, restored by a button or by leaving the lens', async ({ browser }) => {
+  const { context, page } = await open(browser)
+  try {
+    await page.goto(`${origin}${route}`)
+    await live(page)
+    await hold(page)
+    await tool(page, spiralLensCopy.possibilities.label).click()
+    const published = await frame(page), slider = page.locator('.pc-spiral-hypothesis input[type="range"]'), said = page.locator('.pc-spiral-hypothesis p')
+    await expect(said).toHaveText(spiralCopy.hypothesis.none)
+    await expect(tool(page, spiralCopy.hypothesis.restore)).toBeDisabled()
+    await expect(slider).toHaveAttribute('min', '60'); await expect(slider).toHaveAttribute('max', '160')
+    await slider.fill('140')
+    await expect(page.locator('.pc-spiral-hypothesis output')).toHaveText(spiralCopy.hypothesis.value(140))
+    await expect(said).toHaveText(spiralCopy.hypothesis.shown(140))
+    expect(await frame(page)).not.toBe(published)
+    // The links are the same links whatever the hypothesis.
+    await expect(page.locator('.pc-spiral-points a')).toHaveCount(destinations.length + paths.reduce((sum, path) => sum + path.cases.length, 0))
+    await tool(page, spiralCopy.hypothesis.restore).click()
+    await expect(said).toHaveText(spiralCopy.hypothesis.none)
+    expect(await frame(page)).toBe(published)
+    await slider.fill('70')
+    await tool(page, spiralLensCopy.structure.label).click()
+    await tool(page, spiralLensCopy.possibilities.label).click()
+    await expect(said).toHaveText(spiralCopy.hypothesis.none)
+    expect(await frame(page)).toBe(published)
+  } finally { await context.close() }
+})
+
+test('Explore conditions: fixtures change one condition at a time and say they are synthetic; Inspect understanding names the evidence', async ({ browser }) => {
+  const { context, page } = await open(browser)
+  try {
+    await page.goto(`${origin}${route}`)
+    await live(page)
+    await hold(page)
+    const status = page.locator('.pc-spiral-weather [role="status"]')
+    await expect(status).toContainText('NWS observation')
+    await tool(page, spiralLensCopy.conditions.label).click()
+    let before = await frame(page)
+    for (const id of ['cold', 'warm', 'humid', 'dry', 'windy', 'neutral'] as const) {
+      await tool(page, spiralFixtures[id].label).click()
+      await expect(status).toHaveText(spiralCopy.fixtures.status(spiralFixtures[id].label, spiralFixtures[id].detail))
+      await expect(status).toContainText('not an observation')
+      const now = await frame(page)
+      expect(now, id).not.toBe(before)
+      before = now
+    }
+    await tool(page, spiralLensCopy.knowledge.label).click()
+    await expect(page.locator('.pc-spiral-fixtures')).toHaveCount(0)
+    const point = page.locator(`.pc-spiral-points [data-point="${destinations[0].id}"]`)
+    await point.focus()
+    await expect(page.locator('.pc-spiral-evidence li')).toHaveText([...spiralCopy.evidence.destination])
   } finally { await context.close() }
 })
 

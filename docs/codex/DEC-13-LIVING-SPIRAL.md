@@ -1,35 +1,52 @@
-# DEC-13 · The living spiral: F1, F2 and F3 in one environment (S1)
+# DEC-13 · The living spiral: construction specimens for C3
 
-*13 December 2026. Construction specimen on branch `claude/field-studies-1797177000` (PR #55). That branch is stacked on the unmerged living-field candidate ([DEC-13](DEC-13-LIVING-FIELD.md), PR #54) and continues the [field studies](DEC-13-FIELD-STUDIES.md).*
+*13 December 2026. Construction specimens on branch `claude/field-studies-1797177000` (PR #55). That branch is stacked on the unmerged living-field candidate ([DEC-13](DEC-13-LIVING-FIELD.md), PR #54) and continues the [field studies](DEC-13-FIELD-STUDIES.md).*
 
-*Nothing here is merged or deployed, and nothing approves copy, a claim or a placement. The owner decides by merging. Every new line on the specimen page is a proposal for owner review, including the zone grouping and the headline's accent.*
+*Nothing here is merged or deployed, and nothing approves copy, a claim or a placement. The owner decides by merging. Every new line on the specimen page is a proposal for owner review, including the zone grouping, the headline's accent and the study defaults.*
 
 ## What governs this step
 
-### The master directive did not arrive
+### PC-WD-04, the master directive (received 13 December; private)
 
-The owner's latest message reads "PC-WD-04 does exist. I am attaching the complete master directive now". It came with a link labelled "Download PC-WD-04 — Full Master Directive". No file arrived:
+The owner uploaded PC-WD-04 on 13 December, after the first spiral specimen was pushed. It is the master directive for the successor to PR #54, dated 12 December. It is private:
 
-- the session's uploads hold only the two reference images;
-- a search of the owner's Drive for "WD-04" and "master directive" found nothing.
+- a copy is kept outside the repository, in the gitignored `private/` folder;
+- no public copy is made;
+- the directive says its handoff is not publication copy.
 
-This step is therefore governed by:
+What it settles for this work, in summary:
 
-- the message's instructions;
-- the owner's seven decisions in it, recorded below;
-- everything that still binds from AGENTS.md and the earlier records.
+- Start from PR #54's head on a successor branch. Never merge, close or rewrite #54.
+- The homepage H1 is exactly the owner's 13 December headline.
+- The spiral rises from material substrate (what exists), through understanding, to possibility. Its movement is non-rigid, with heterogeneous rates.
+- Explore is the default landing on capable devices, with a visible **Read site** control and a complete reading mode.
+- There are six lenses. The sixth, Possibilities, is a bounded hypothesis compared against a preserved baseline.
+- Madison is the weather default; a visitor's location is shared only on request.
+- One system language serves the landing, the intro, the game and publications.
+- Work runs through gates C0–C10, checked against acceptance criteria A01–A15. Specimens S01–S09 are compared against a baseline.
+- The owner reviews at C3 (specimens) and C9 (integrated evaluation). Nothing merges or deploys on an agent's authority.
 
-The provisional checkpoints and criteria in the [field-studies record](DEC-13-FIELD-STUDIES.md#c0--what-governs-this-cycle) are kept and reconciled below. When the directive arrives, it replaces them, and this record and that one are reconciled against it.
+**Precedence.** For the homepage H1, the spiral, the Explore landing, motion and weather, PC-WD-04 supersedes conflicting homepage copy and the Threshold.
 
-### What the message asks
+It does not supersede:
 
-- Keep PR #55 and its studies. Continue from its head, keeping its ancestry through PR #54. Restart nothing and require neither PR to merge.
-- Reconcile the provisional checkpoints and acceptance criteria against the directive.
-- Keep the discoveries and validation results as evidence of development.
-- Proceed with the directive's editorial reconciliation, mathematical construction, experience design and technical architecture.
-- Bring the integrated spiral construction specimens to the owner at the relevant checkpoint, "to develop the intended experience, not merely to produce successful technical demonstrations".
-- Continue through authorized reversible work and address CI failures.
-- Never merge or deploy without approval.
+- the evidence and privacy rules;
+- content identity and accessibility;
+- approved factual claims and the release workflow;
+- canonical routes;
+- the typefaces and the semantic colours;
+- the intro contract.
+
+The 8 December H1 stays on the homepage until the integrated landing (gate C5) is reviewed and merged by the owner.
+
+*Correction provenance.* The first version of this record said the directive had not arrived. A link came with no file, and a Drive search found nothing. The provisional checkpoints and criteria that record set up are superseded below.
+
+### What the owner asked, 13 December
+
+- Keep both PRs; continue from #55, keeping its ancestry through #54; restart nothing.
+- Reconcile the provisional checkpoints and acceptance criteria against the master directive.
+- Bring the integrated spiral construction specimens at the relevant owner checkpoint, "to develop the intended experience, not merely to produce successful technical demonstrations".
+- Continue through authorized reversible work and address CI failures. Never merge or deploy without approval.
 
 ### Owner decisions, 13 December
 
@@ -45,32 +62,130 @@ These are verbatim.
 
 These settle field-studies open decisions 1 (what the figure is about: all three, as one environment), 2 (the domain names are public) and 4 (hue: spectral, not silver or pastel). Decision 6 there (phones) is answered by building a phone composition.
 
-## Reconciliation
+## Reconciliation with PC-WD-04
 
-### Provisional checkpoints
+### Gate ledger (PC-WD-04 §13)
 
-| | Checkpoint | Status for the spiral |
+Statuses are recorded against this record's commit; the PR description names the SHA. PASS means the stated checks ran on that revision.
+
+| Gate | Status | Evidence on this branch | Missing, and what follows |
+|---|---|---|---|
+| C0 · baseline and authority | CONDITIONAL | `main` is 33a83bc and PR #54's head is 76b8a03, both unchanged. PR #55 adds 2850844 and 5e1193d on top of 76b8a03, then this commit. Baseline captures at 1440 and 375 come from the field-studies step. The precedence is recorded here, in AGENTS.md and in the decisions log. The build writes 31 pages, including the two noindex specimens. | Not yet done: a full anchor inventory beyond the homepage's ids, and an open-obligation ledger merged from the earlier records. The C1 ledger needs both. |
+| C1 · editorial audit | IN PROGRESS | The seed audit below, with file and line for each match. | Not yet audited: the whole public surface (Work, `/patterns/`, `/writing/`, `/lab/`, `/work-with-me/`, Field Notes, JSON-LD, `llms.txt`, alt text, empty and error states). The proposed copy comes after that. |
+| C2 · experience and information design | IN PROGRESS | The six lens contracts below. The zone grouping, and how labels behave on phones, are recorded as proposals. The Read site proposal is below. | Not yet done: a link map, an equivalence plan and state diagrams for the integrated landing. If the Read and Explore route forms trade off against each other, that is the owner's decision. |
+| C3 · visual and mathematical specimens | **OWNER REVIEW** | S01–S08 as live switches on `/system/living-spiral/`. Stills and 6-second clips at 1440 and 375 for S1 and for the candidates (sent with the PR, not committed). The parameter sheet and the retain/change/reject table are below. Invariants are tested. | The owner's direction on the defaults and trade-offs. No production composition is built before that review. |
+| C4 · architecture and renderer | NOT STARTED | Canvas 2D stays the renderer. Headless frame intervals and the throttled step-down are below. | Not yet done: the transfer proof across three domains, a comparative benchmark, and a GPU study (only with evidence). |
+| C5 · integrated landing | NOT STARTED | — | Waits for C3. |
+| C6 · site-wide editorial integration | NOT STARTED | One correction made now: the weather privacy note (A10). | Waits for C1's ledger and the owner's review of the copy. |
+| C7 · knowledge transfer | NOT STARTED on this branch | The G3–G5 records stand. | Separate review and release gate. |
+| C8 · further experiences | NOT STARTED | The intro is unchanged. | Separate gate. |
+| C9 · integrated evaluation | NOT STARTED | — | Owner checkpoint, after C5 and C6. |
+| C10 · release decision | NOT STARTED | — | The owner chooses the revision and merges. |
+
+**Superseded.** The provisional checkpoints C0–C4 and criteria A1–A8 set up in the first version of this record and in the [field-studies record](DEC-13-FIELD-STUDIES.md#c0--what-governs-this-cycle) are SUPERSEDED by the gates above. Their results carry over as evidence:
+
+- the construction and the interactive specimen are now the C3 specimens;
+- the old validation checkpoint feeds C3 and, later, C9;
+- the old owner checkpoint is C3;
+- A1–A8 map onto A01, A04, A06, A08, A12 and A15.
+
+### Acceptance criteria (PC-WD-04 §14.1), for this candidate
+
+| ID | Status | Evidence, or what is missing |
 |---|---|---|
-| C0 | Reconcile and record | This record. |
-| C1 | Construction | `src/construction/living-spiral.ts`: one pure recipe on the system language, deterministic, with two stills. |
-| C2 | Interactive specimen | `/system/living-spiral/` (noindex): the band as the homepage entrance could carry it, live, with lenses, zones, paths, form and weather. |
-| C3 | Validation | `tests/living-spiral.spec.ts` (14 tests), the full suite, throttled runs, and review shots at 1440 and 375. |
-| C4 | Owner checkpoint | This step. The spiral specimen is presented in PR #55 for the owner's review. Nothing merges. |
+| A01 | PASS | Parent chain: 76b8a03 (PR #54), then 2850844 and 5e1193d. `main` is unchanged. |
+| A02 | NOT STARTED for the homepage | The specimen carries the exact H1, without JavaScript and after it loads (tested). The homepage, metadata, JSON-LD and social copy change at C5 and C6. |
+| A03 | CONDITIONAL | Every point on the figure is a native link to an existing route (tested), and the suite's route tests pass. No URL is added except the noindex specimen. Modified clicks and Back on the specimen are not separately tested. |
+| A04 | PASS for the specimens | Tested on the specimen:<ul><li>Every point keeps its identity in every zone, lens, form, study and hypothesis, and frames are deterministic.</li><li>Geometry stays finite, including at and behind the camera (near-plane guard).</li><li>Each strand's clock has its own rate and only runs forward.</li><li>The bed currents feed the strands' roots.</li></ul> |
+| A05 | PASS for the specimens | Each lens draws something different. The hypothesis changes the drawing only: the subject, the model, the stated links and the weather are untouched (tested). Restore, and leaving the lens, both bring back the published form. A text equivalent states the result and its caveat. |
+| A06 | CONDITIONAL | Tested: pause, reduced motion, a slow device and renderer failure. A paused clock does not jump on resume (each frame is capped at 50 ms). Not tested on the spiral: the low-data path, which never fetches weather automatically, and cleanup after client-side navigation. |
+| A07 | NOT STARTED | Read site is a C2 proposal (below). The specimen has a skip link and a reading alternative that is complete without JavaScript. |
+| A08 | CONDITIONAL | No label overlaps and none escapes the stage at 1440 and 375: tested in every zone, the paths and every study. Not yet tested: 320px, 200% zoom and screen readers. |
+| A09 | CONDITIONAL | The palette, contrast and dead-CSS tests pass. Not checked: 320px and 200% zoom. Flicker and comfort have not been judged by a person. |
+| A10 | CONDITIONAL | The fixtures say they are synthetic. Observed and older observations are labelled. The privacy note is corrected (below). PR #54's Worker tests pass (denial, timeout, malformed, oversized, null, stale, cache, methods, unsupported). Not yet run: a real Worker-to-NWS request on an authorized preview. |
+| A11 | CONDITIONAL | Only headless frame intervals and the throttled step-down. Initialization, responsiveness and memory are not measured, and no real device has been used. |
+| A12 | PASS | The restricted-term scan and the public-artifact audit pass. The directive and the references stay private. |
+| A13 | NOT STARTED | Belongs to C6. |
+| A14 | PASS | The intro is untouched, and its tests pass. |
+| A15 | CONDITIONAL | The SHA, test log and rollback are in the PR description. Captures are sent to the owner, not committed. |
 
-The integrated landing (the homepage itself) is **not** built. It waits for the owner's response to this specimen and for the directive.
+### Lens contracts (C2, PC-WD-04 §7.1)
 
-### Provisional acceptance criteria
+Every lens keeps every destination, case and stated link, and no lens changes the subject.
 
-| | Criterion | Holds? |
+| Lens (operation) | Id | What changes | What stays |
+|---|---|---|---|
+| Examine form | `structure` | Form and material only. | Every point, every link. |
+| Trace connections | `relationships` | Shows the stated arrows, and the two reading paths as a double helix with their cases ringed and labelled in order. Other destinations become silver marks; only the ends of a stated relationship keep their labels. | The links themselves; the paths are stated orders (`workPaths`). |
+| Explore conditions | `conditions` | The zones' hazes strengthen. Observed weather, or a labelled synthetic fixture, sets the density, drift and colour. | The observation itself; nothing is forecast. |
+| Examine development | `time` | Trails show each strand 1.4 seconds earlier, by its own clock. | Illustrative time; nothing is recorded. |
+| Inspect understanding | `knowledge` | Solid ember arrows are stated relationships. Dashed steel leaders show each destination's proposed zone. The inspector lists what each part is: stated, proposed or art. | The subject. Appearance is not a confidence score. |
+| Explore possibilities | `possibilities` | One bounded hypothesis: the opening above the waist, 60–160% of the published form. The published form stays outlined in steel. Restore brings it back, and leaving the lens drops the hypothesis. | Destinations, links, paths and weather. |
+
+### Construction studies (C3): retain, change or reject
+
+Each study is a live switch on the one spiral, against the specimen as first built (S1). Every switch keeps the same subject, seed and camera. **All S1** and **All candidates** set every study at once. The page opens on the candidates.
+
+The recommendations below are mine. The decisions are the owner's.
+
+| Study | PC-WD-04's question, in short | S1 (baseline) | Candidates | Recommendation |
+|---|---|---|---|---|
+| S01 · Viewpoint | Can the forms read as one upward spiral, from more than one view? | Oblique; the tilt follows the zone | **From above**: looking down the axis, a real change of projection, so the systems overlap as rings within rings. **Level**: the zones read as heights. | **Retain oblique** as the default. **Keep From above** as the second viewpoint. Keep Level as a study only: it flattens the depth. |
+| S02 · Substrate | Does the material visibly feed the rising trajectories? | Strata, bodies and dust; the strands start from them | **Currents**: 28 streamlines of the bed's own field (swirl, a gentle inflow, each body's vortex). They turn with the bed and wind into the strands' moving roots, each carrying a grain. | **Change to Currents.** The density is the owner's call. |
+| S03 · Crest | Does the top express possibility rather than resolution, with feedback to the base? | Open and fraying; nothing returns | **Returns**: six threads leave the crown, arc outside the body and settle into the bed, changing material as they fall. **Returns, gathered**: the same, and the crown gathers into a lip. | **Change to Returns.** Reject Gathered: the lip reads as closing. |
+| S04 · Motion | Does the material change form rather than rotate rigidly? | One shared spin for the body | **Own rates**: each strand runs on its own clock, τ(t) = rate·t + a bounded wobble, with dτ/dt ≥ 0.4·rate > 0, and a small ripple. | **Change to Own rates.** |
+| S05 · Light | Is the range kept, from delicate to bold, without glow? | Fine lines of even weight | **Bold range**: bold strands brighten by 45% and widen by 30%; fine strands drop to 70%; a faint core haze lights the waist. | Owner's choice, from the clips. Bold range keeps the fine strands delicate. |
+| S06 · Instruments and lenses | Does a lens change something meaningful while the subject persists; is there a reversible hypothesis? | Five lenses, Paths separate | Six lenses (above); the opening hypothesis with Restore. | **Retain.** The opening is the first bounded operation; others can follow in the same shape. |
+| S07 · Spatial navigation | Registration, stable labels, collisions, phones | Zone-gated labels on phones; docking at the edges | Unchanged, now tested in every study and in Trace connections. | **Retain.** |
+| S08 · Weather | One condition at a time; observation apart from synthetic | Observed Madison, or the spiral's own conditions | Fixtures in Explore conditions: Default, Cold (−22 °C), Warm (28 °C), Humid (95%), Dry (15%), Windy (40 km/h). Each changes one value, and each is labelled "Synthetic fixture … not an observation". | **Retain.** |
+| S09 · Integrated candidate | Cohesion on the landing | — | — | Comes at C5. |
+
+**Seen while tuning (C3 evidence).**
+
+- **Currents.** The first currents ran in straight chords across the bed to their strands, and read as a web rather than a flow. Two changes made them read as flow:
+  - an inflow toward the root;
+  - blending in polar terms, so each current winds into its root.
+- **Bold light.** At first, bold light widened the bold strands by 60%, and they read as ribbons of a rigid tornado (rejected by §6). The range now comes mostly from brightness.
+
+### Parameter sheet (art; deterministic)
+
+| Parameter | Value |
+|---|---|
+| Seed | `SPIRAL_SEED` 2112 |
+| Body | height 1.8; twist 2.3 turns; shared spin 0.055 rad/s; camera distance 4.6; near plane 0.4 |
+| Forms | cone and vortex profiles; crest taper 0.42 above h 0.8 (Gathered only) |
+| Strands | 14 strands. Own rate 0.028–0.118 rad/s. Wobble frequency 0.12–0.5 rad/s, amplitude at most 0.6·rate/frequency. Ripple 0.025–0.08 at wavenumber 5–11. |
+| Currents | 28 currents × 36 points; step 0.045; swirl 0.35; inflow 0.1; vortex gain 0.12; drawn into the strand's root over the last 45% |
+| Returns | 6 threads from the crown (h 1.0) to the bed, at about 1.3 radius |
+| Viewpoints | oblique follows the zone camera; from above, pitch 1.22; level, 0.02; drag limit ±1.3 |
+| Hypothesis | opening 0.6–1.6 of the published form, in 5% steps |
+| Glide | 3.2 per second; each change deforms rather than cuts. With motion off, it completes in one frame. |
+| Detail | full / light / still: 28 / 14 / 20 currents (other counts as before) |
+
+### C1 seed audit (in progress)
+
+Matches of PC-WD-04's seed list in the current tree, read in context. Nothing here is changed yet, except the weather note.
+
+| Where | Current text | Where it goes |
 |---|---|---|
-| A1 | PR #54's implementation and the homepage are unchanged. | Yes. No homepage file changes; `living-field.spec.ts` passes. |
-| A2 | Each specimen is on the system language, and its subject says what it states and what is art. | Yes. The subject marks geometry as art, zone membership as a proposal (hypothetical), and addresses, names and path order as stated (schematic). |
-| A3 | Nothing invented. | Yes. Destinations and the one membership come from the route registry. Paths and their order come from `workPaths`. Case names come from `caseNames`. The zone names are the owner's words. |
-| A4 | The living field's safeguards hold. | Yes. Motion only when allowed and on screen; pause; the frame budget; the still and every link without JavaScript; the still on any failure. |
-| A5 | Real links of at least 44px, pressed buttons, a text version, no horizontal scroll at 375. | Yes, tested at 1440 and 375, in every zone. |
-| A6 | The references stay private. | Yes. Nothing from them is committed. |
-| A7 | Noindex, on no menu; no new third-party request, analytics, font or price. | Yes. The weather is the site's own route; the tests answer it locally. |
-| A8 | The pinned checks pass. | See Verification. |
+| `src/content/recruiter.ts:22` (`homeHeadline`) | The 8 December H1 | Replaced by the governing H1 at C5. It feeds:<ul><li>`src/BuildIndex.tsx:62`;</li><li>`scripts/seo.ts:8–11` (title, description, social alt);</li><li>`public/social-preview.svg:3,14`;</li><li>the tests `evidence-first.spec.ts:8` and `professional-alignment.spec.ts:172–176`.</li></ul>All change together, with the old statement kept in the decisions log. |
+| `src/BuildIndex.tsx:150` | "Before the next costly fix, understand the problem." | Proposed copy at C6, under the new H1. |
+| `src/BuildIndex.tsx:151` | "I help organizations avoid costly solutions to misunderstood problems." | Retain (7 December amendment). |
+| `src/BuildIndex.tsx:20` | Observatory card: "Optional, and invented." | Reframe as construction, experiment and participation, keeping the synthetic labels where true. |
+| `src/design/FoundationPage.tsx:316` (About H1) | "I investigate why outcomes and their explanations part ways." | Directive candidate: "My practice is rooted in curiosity across disciplines." For owner review. |
+| `src/design/FoundationPage.tsx:80` (Practice lead) | "Diagnose the gap, then design the conditions that close it." | Directive candidate: "Develop understanding, make discoveries perceptible, and extend the capacity for inquiry." For owner review. |
+| `src/design/PracticeMoves.tsx:2` | "Diagnose the gap: where a measure, definition, or category has drifted." | The Test move's method line, not a guiding statement. Likely retained; reviewed at C6. |
+| `src/content/recruiter.ts:6` | *Human-Centered Research & Evaluation Specialist* | Retained until the owner replaces it. |
+| `src/content/landing-field.ts` (weather note) | "…used once and not stored." | **Corrected now** (below). |
+
+### Read site and Explore (C2 proposal)
+
+- Explore is the default where the device allows it. A visible **Read site** control sits in the band, beside the actions.
+- Reading mode is the same prerendered page with the renderer and the weather never mounted. There is no second page.
+- It is entered by a native link to a fragment or a query on the canonical URL, never a duplicate indexable page. The form is chosen with the canonical rules at C5. If the choices trade off, the owner picks one.
+- The choice is kept in `sessionStorage` for the visit only: no account, and no location.
+- Low data, reduced motion and renderer failure keep the still and every link, as now.
+- The specimen already has a skip link to its reading alternative, which is complete without JavaScript.
 
 ### Earlier requirements
 
@@ -87,12 +202,13 @@ The integrated landing (the homepage itself) is **not** built. It waits for the 
 
 | Layer | Where | What it does |
 |---|---|---|
-| Recipe | `src/construction/living-spiral.ts` | `spiralSubject` and `spiralModel` on the system language. `renderSpiral` and `renderSpiralPoints` draw one frame into a sink (haze, dots, lines, marks, rings). Also: `spiralPalette`, `spiralStillSvg`, a camera per zone and two forms (cone, vortex). It reuses the living field's label placement, conditions and budget. Pure TypeScript, no DOM. |
-| Renderer | `src/design/living-spiral-canvas.ts` | Canvas 2D, loaded on demand (23.8 kB, 9.9 kB compressed). The camera glides between zones and the form morphs while motion runs; both are instant when it does not. It places the labels each frame and docks any whose point is out of view. |
-| Page | `src/design/LivingSpiral.tsx`, `living-spiral.css`; `/system/living-spiral/` | The specimen band (identity, the headline, the two actions, the spiral), then the reading alternative, how it is built, and what is still open. |
-| Copy | `src/content/living-spiral.ts` | Every word on the page, flagged for review. It also holds the proposed zone for each destination (`spiralZones`). |
-| Stills | `scripts/prerender.tsx` → `/art/spiral/{wide,portrait}.svg` | The rest frame for each composition, from the same subject and recipe. |
-| Tests | `tests/living-spiral.spec.ts` (14), `g4-extension.spec.ts`, `interactions.spec.ts` | Subject, fail-closed cases, identity across views, frames, palette range; the page without JavaScript, live at 1440 and 375, every zone, paths, lenses, form, keyboard, pause, reduced motion, the budget and failure. The register test also checks `<picture>` sources. |
+| Recipe | `src/construction/living-spiral.ts` | `spiralSubject` and `spiralModel` on the system language. `renderSpiral` and `renderSpiralPoints` draw one frame into a sink (haze, dots, lines, marks, rings). It also has:<ul><li>`spiralPalette` and `spiralStillSvg`;</li><li>a camera per zone and per viewpoint, and two forms (cone, vortex);</li><li>`strandClock`, the local clocks;</li><li>the studies' blends and the hypothesis.</li></ul>It reuses the living field's label placement, conditions and budget. Pure TypeScript, no DOM. |
+| Names | `src/construction/living-spiral-studies.ts` | The six lenses, the studies, the baseline, the candidates and the hypothesis's bounds, as names only. The page lists them without loading the recipe. |
+| Renderer | `src/design/living-spiral-canvas.ts` | Canvas 2D, loaded on demand (27.9 kB, 11.6 kB compressed). While motion runs, the camera glides between zones and viewpoints, and the form, the studies and the hypothesis deform smoothly; with motion off, each happens in one frame. It places the labels each frame and docks any whose point is out of view. |
+| Page | `src/design/LivingSpiral.tsx`, `living-spiral.css`; `/system/living-spiral/` | The specimen band (identity, the headline, the two actions, the spiral). Its console holds the six lenses, the paths, the form, the construction studies, the hypothesis, pause, the weather and the fixtures. After the band: the reading alternative, how it is built, and what is still open. |
+| Copy | `src/content/living-spiral.ts` | Every word on the page, flagged for review, including the lens, study and fixture copy. It also holds the proposed zone for each destination (`spiralZones`). |
+| Stills | `scripts/prerender.tsx` → `/art/spiral/{wide,portrait}.svg` | The rest frame for each composition, with the candidates on, from the same subject and recipe. |
+| Tests | `tests/living-spiral.spec.ts` (19), `g4-extension.spec.ts`, `interactions.spec.ts` | Pure checks:<ul><li>the subject and its fail-closed cases;</li><li>identity across views, lenses, forms, studies and the hypothesis;</li><li>frames;</li><li>the local clocks and the near-plane guard;</li><li>each lens's marks;</li><li>the hypothesis;</li><li>the palette's range.</li></ul>On the page: without JavaScript; live at 1440 and 375 in every zone; Trace connections and every lens; every study against S1; the hypothesis and its restore; the fixtures and the evidence list; pause, reduced motion, the budget and failure. The register test also checks `<picture>` sources. |
 
 ### How the three studies became one environment
 
@@ -104,7 +220,7 @@ The integrated landing (the homepage itself) is **not** built. It waits for the 
 
 The two forms differ only in their profile. The cone has a low waist and a steady opening; the vortex has a higher waist and a stronger flare. A view can stand anywhere between them. Three of F1's swept families lie in the bed as bodies of material.
 
-**F2 · Navigation (decision 3, decision 5).** The destinations are registered points with fixed places in the environment. The spiral turns past them, and their labels follow them through every change of view (the identity test checks this in every zone, lens and form). In the Paths lens, the owner's two curated paths rise as a double helix from the bed toward the crown, each case ringed and numbered in its path's order, with an arrow at the end. One path's cases are labelled at a time.
+**F2 · Navigation (decision 3, decision 5).** The destinations are registered points with fixed places in the environment. The spiral turns past them, and their labels follow them through every change of view (the identity test checks this in every zone, lens and form). In Trace connections (the Relationships lens, owner decision 5), the owner's two curated paths rise as a double helix from the bed toward the crown. Each case is ringed and numbered in its path's order, with an arrow at the end. One path's cases are labelled at a time, beside the stated arrow.
 
 **F3 · Organization (decision 3, decision 4).** The three zones are heights of one continuous body, not three objects:
 
@@ -122,7 +238,9 @@ Each zone's name is a control. Choosing it glides the camera to that zone; the o
 - One ember line for the inquiry, the turn.
 - Grains rise and change material as they go: dust, then spectral, then luminous.
 
-**Movement.** Every part has its own rate: the bed turns faster toward the root, the crown sheds light, the axis sways. Weather (Madison by default, or the visitor's area on request) changes the sway, the density and the hue. Weather is never data, and nothing is stored.
+**Movement.** Every part has its own rate: with the candidates on, each strand runs on its own clock; the bed turns faster toward the root; the crown sheds light; the axis sways.
+
+Weather changes the sway, the density and the hue. It is Madison by default, or the visitor's area on request. It is never data. The rounded coordinates of a shared location can stay in the site's edge cache for up to a day (below).
 
 **Phones (decision 7).** A portrait stage, not a shrunken wide one:
 
@@ -144,10 +262,20 @@ The first version, which labelled all eight destinations and the three names at 
 
 ## Measurements
 
-These are simulations in headless Chromium in this container, with the CPU throttled through the DevTools protocol, not measurements on real devices. Results are in the PR description.
+These are simulations in headless Chromium in this container, not measurements on real devices. They are software-rendered Canvas, with no GPU claim. The CPU is throttled through the DevTools protocol, and frame intervals come from `requestAnimationFrame` over 5 seconds.
 
-- Stills: wide 166 kB, portrait 158 kB.
-- The specimen page loads its renderer and recipe only once readable, as one lazy chunk. The homepage's initial JavaScript is unchanged.
+| Viewport | CPU | Set | Frame interval p50 / p95 / p99 (ms) | After 12 s |
+|---|---|---|---|---|
+| 1440, ratio 1 | 1× | candidates | 16.7 / 16.8 / 16.8 | full detail, moving |
+| 1440, ratio 1 | 1× | S1 | 16.7 / 16.7 / 16.8 | full detail, moving |
+| 375, ratio 3 | 1× | candidates | 16.7 / 16.7 / 16.8 | full detail, moving (pixel ratio capped at 1.5) |
+| 1440 | 4× | candidates | — | light detail, then paused for the budget |
+| 1440 | 8× | candidates | — | light detail, then paused for the budget |
+| 375, ratio 3 | 4× | candidates | — | ratio 1, light detail, still moving |
+| 375, ratio 3 | 6× | candidates | — | ratio 1, light detail, then paused for the budget |
+
+- The stills are 188 kB (wide) and 179 kB (portrait); the test budget is 250 kB.
+- The specimen page loads its renderer and recipe only once it is readable, as one lazy chunk. The homepage's initial JavaScript is unchanged.
 
 ## What must persist
 
@@ -163,7 +291,8 @@ These are simulations in headless Chromium in this container, with the CPU throt
 
 - Added: one noindex page and two generated images.
 - The field-studies page now presents F1–F3 as contributions to the spiral and links to it.
-- No public page changes.
+- The living field's weather note (homepage figure, from PR #54) is corrected. The Worker's edge cache keeps a station lookup under the rounded coordinates for up to a day, so "used once and not stored" overstated it (PC-WD-04 §8, A10). The new wording is flagged for owner review.
+- No other public page changes.
 
 ## Owner decisions still open
 
@@ -175,12 +304,17 @@ These are simulations in headless Chromium in this container, with the CPU throt
 3. **The headline's accent.** `possible` is proposed.
 4. **The line and lead under the headline.** Do they still fit it?
 5. **Selected work.** Should the reading paths also get their own representation there (decision 5 allows it)?
-6. **The landing.** When this specimen is right, building the homepage band from it is the next step. It needs the section shares re-measured and the homepage tests updated.
-7. **PC-WD-04.** Upload the file itself; this record and the field-studies record will be reconciled against it.
+6. **The landing.** When the specimens are right, building the homepage band from them is the next step (C5). It needs the section shares re-measured and the homepage tests updated.
+7. **The studies (C3).** For each of S01–S08: retain, change or reject. The recommendations are in the table above.
+8. **Read site.** The route form (fragment, query or path), if the choices trade off (C2).
+9. **The weather note's new wording.**
 
 ## Subtraction ledger
 
-Removed: nothing.
+Removed:
+
+- the separate Paths lens, folded into Trace connections, where owner decision 5 puts the paths;
+- the sentence in the weather note saying a shared location is "used once and not stored".
 
 Changed:
 
@@ -190,7 +324,10 @@ Changed:
 - `foundation.css` (its import and the overflow rule now cover the spiral);
 - the field-studies page's framing of F1–F3.
 
-Added: the recipe, renderer, component, stylesheet, copy, route, two stills and their tests.
+Added:
+
+- the recipe, renderer, component, stylesheet, copy, route, two stills and their tests;
+- then the study switches, the six lenses, the hypothesis, the fixtures, the names module and their tests.
 
 The homepage gains nothing.
 
@@ -211,7 +348,9 @@ See the PR description for the exact runs. In short, against this build:
 - `npm run check:deploy`;
 - the focused files and the full Chromium suite.
 
-WebKit and Firefox run in CI. Review shots at 1440 and 375 were taken locally and are not committed.
+- the Atlas, studio and inquiry-studio suites.
+
+WebKit and Firefox run in CI. Review stills and motion clips at 1440 and 375 were taken locally, sent to the owner with the PR, and not committed.
 
 ## Rollback
 

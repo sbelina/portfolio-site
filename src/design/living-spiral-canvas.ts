@@ -5,13 +5,13 @@
  * that cannot keep up steps down with the same frame budget: fewer pixels, then light detail, then motion pauses.
  *
  * The field of view changes by gliding, never by cutting, while motion runs: looking at a zone eases the camera's
- * height, scale and tilt toward that zone; a change of form deforms the spiral from one profile to the other. With
- * motion off, both happen in one frame. Every registered point keeps its place in the environment through all of it,
+ * height, scale and tilt toward that zone; a change of form, of a construction study or of the hypothesis deforms
+ * the spiral from one state to the other. With motion off, each happens in one frame. Every registered point keeps its place in the environment through all of it,
  * and its label follows it. A label whose point leaves the frame docks at the frame's top or bottom edge, in the
  * direction of its point, so nothing a visitor could follow disappears when the view changes.
  */
-import { PITCH_LIMIT, conditionsFrom, placeLabels, type Bounds, type LabelBox, type Observation } from '../construction/living-field'
-import { SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_TONES, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralSink, type ZoneId } from '../construction/living-spiral'
+import { conditionsFrom, placeLabels, type Bounds, type LabelBox, type Observation } from '../construction/living-field'
+import { OPENING_RANGE, SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_PITCH_LIMIT, SPIRAL_TONES, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, studyBlend, viewpointPitch, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralSink, type SpiralStudies, type SpiralStudyId, type ZoneId } from '../construction/living-spiral'
 import { parseColour, readRamp, type RGB } from '../construction/materials'
 import { FIELD_BUDGET, RATIO_CAP, nextStep, overBudget, type BudgetStep } from './living-field-canvas'
 
@@ -21,6 +21,10 @@ export type SpiralController = {
   setPath(path: string | null): void
   setZone(zone: ZoneId | null): void
   setForm(form: Form): void
+  /** One construction study's choice (S01–S05); the frame deforms toward it rather than cutting. */
+  setStudy<K extends SpiralStudyId>(study: K, choice: SpiralStudies[K]): void
+  /** The Possibilities lens's hypothesis: how far the body opens above the waist (1: the published form). */
+  setOpening(opening: number): void
   /** The weather's observation (null: the spiral's own conditions); encoded here, so the page never loads the recipe. */
   setObservation(observation: Observation | null): void
   setQuality(quality: SpiralQuality): void
@@ -43,12 +47,14 @@ export type SpiralMountOptions = {
   /** Where the spiral may sit and its labels may go, and which composition applies. Read on resize and on `measure`. */
   layout: () => { composition: 'wide' | 'narrow'; region: Bounds; labelTop?: number }
   form: Form
+  studies: SpiralStudies
   paused: boolean
   onStep: (step: BudgetStep, quality: SpiralQuality) => void
 }
 
 /** How quickly a glide closes on its target (per second): about 1.2 s to settle. */
 const GLIDE = 3.2
+const BLENDS = ['crest', 'returns', 'currents', 'local', 'light', 'opening'] as const
 const zoneKey = (zone: string) => `zone-${zone}`
 
 export function mountLivingSpiral(options: SpiralMountOptions): SpiralController | null {
@@ -65,8 +71,9 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const tones = palette.tones.map(hex), ground = hex(palette.ground), lift = hex(palette.lift)
   const withAlpha = (base: string, alpha: number) => base + alphaHex[Math.round(Math.min(1, Math.max(0, alpha)) * 255)]
 
-  const view = spiralRest(options.form)
-  const target = { ...zoneCamera(null), shape: view.shape }
+  const studies: SpiralStudies = { ...options.studies }
+  const view = spiralRest(options.form, studies)
+  const target = { ...zoneCamera(null), pitch: view.pitch, shape: view.shape, ...studyBlend(studies), opening: 1 }
   let width = 0, height = 0, cap: number = RATIO_CAP, ratio = 1, frame = 0, last = 0, previous = 0, judged = 0
   let paused = options.paused, onScreen = true, destroyed = false, quality: SpiralQuality = 'full', active: string | null = null
   const costs: number[] = [], held = new Map<string, readonly [number, number]>(), sizes = new Map<string, LabelBox>()
@@ -192,7 +199,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     const inset = 8, bounds = { left: region.left + inset, top: Math.max(region.top, placement.labelTop ?? 0) + inset, right: region.right - inset, bottom: region.bottom - inset }
     const positions = spiralPositions(model, view, geometry)
     labels = layoutLabels(positions, zoneAnchors(model, view, geometry), bounds)
-    renderSpiralPoints(model, view, positions, labels, active, sink)
+    renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
     flush()
     return performance.now() - began
   }
@@ -210,6 +217,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     const k = running() ? 1 - Math.exp(-dt * GLIDE) : 1
     view.focus += (target.focus - view.focus) * k; view.zoom += (target.zoom - view.zoom) * k
     view.pitch += (target.pitch - view.pitch) * k; view.shape += (target.shape - view.shape) * k
+    for (const key of BLENDS) view[key] += (target[key] - view[key]) * k
   }
   const stepDown = () => {
     const step = nextStep(ratio, quality)
@@ -248,7 +256,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const onMove = (event: PointerEvent) => {
     if (drag?.id !== event.pointerId) return
     view.yaw += .004 * (event.clientX - drag.x)
-    if (!drag.touch) { view.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, view.pitch + .004 * (event.clientY - drag.y))); target.pitch = view.pitch }
+    if (!drag.touch) { view.pitch = Math.max(-SPIRAL_PITCH_LIMIT, Math.min(SPIRAL_PITCH_LIMIT, view.pitch + .004 * (event.clientY - drag.y))); target.pitch = view.pitch }
     drag.x = event.clientX; drag.y = event.clientY; redraw()
   }
   const onUp = () => { drag = null }
@@ -272,11 +280,18 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const controller: SpiralController = {
     setLens(lens) { view.lens = lens; redraw() },
     setPath(path) { view.path = path; redraw() },
-    setZone(zone) { view.zone = zone; const camera = zoneCamera(zone); target.focus = camera.focus; target.zoom = camera.zoom; target.pitch = camera.pitch; held.clear(); redraw() },
+    setZone(zone) { view.zone = zone; const camera = zoneCamera(zone); target.focus = camera.focus; target.zoom = camera.zoom; target.pitch = viewpointPitch(studies.viewpoint, zone); held.clear(); redraw() },
     setForm(form) { target.shape = form === 'vortex' ? 1 : 0; redraw() },
+    setStudy(study, choice) {
+      studies[study] = choice
+      Object.assign(target, studyBlend(studies))
+      if (study === 'viewpoint') target.pitch = viewpointPitch(studies.viewpoint, view.zone)
+      redraw()
+    },
+    setOpening(opening) { target.opening = Math.max(OPENING_RANGE[0], Math.min(OPENING_RANGE[1], opening)); redraw() },
     setObservation(observation) { view.conditions = { ...conditionsFrom(observation) }; redraw() },
     setQuality(value) { quality = value === 'light' ? 'light' : 'full'; costs.length = 0; judged = 0; redraw() },
-    rotate(yaw, pitch = 0) { view.yaw += yaw; view.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, view.pitch + pitch)); target.pitch = view.pitch; redraw() },
+    rotate(yaw, pitch = 0) { view.yaw += yaw; view.pitch = Math.max(-SPIRAL_PITCH_LIMIT, Math.min(SPIRAL_PITCH_LIMIT, view.pitch + pitch)); target.pitch = view.pitch; redraw() },
     resetView() { const rest = spiralRest(); view.yaw = rest.yaw; controller.setZone(null) },
     setPaused(value) { paused = value; schedule(); redraw() },
     hold(id, on) { const at = labels.get(id); if (on && at) held.set(id, at); else held.delete(id) },
