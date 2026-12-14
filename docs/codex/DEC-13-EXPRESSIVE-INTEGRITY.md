@@ -2,7 +2,7 @@
 
 *13 December 2026. Branch `claude/expressive-integrity-1797197667`, a successor of PR #55 started from its verified head `accee64`. PR #55 and PR #54 are unchanged and stay open as development milestones.*
 
-*Nothing here is merged or deployed. No public copy, case record, release approval or route changes on this branch. Every proposed revision in the ledger is a candidate for the owner's review.*
+*Nothing here is merged or deployed. One piece of public copy changes on this branch, at the owner's direction of 14 December: the footer's process paragraph ([C1-E-001](#implemented-the-footers-process-paragraph)). No case record, release approval or route changes. Every other proposed revision in the ledger is a candidate for the owner's review; the significant ones are brought together in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md).*
 
 ## What governs this step
 
@@ -22,6 +22,14 @@ The owner's instructions with it, 13 December:
 - "Do not optimize against AI detectors or mechanically remove vocabulary. Investigate whether editorial and construction decisions preserve specificity, intention, authorship and the diversity of the work."
 
 Earlier the same day the owner asked that #54 and #55 be kept as milestones rather than merged because their checks pass, and set the review criteria below.
+
+### The owner's instructions of 14 December
+
+- The footer: "For C1-E-001, replace the existing process paragraph with this wording" (implemented; [below](#implemented-the-footers-process-paragraph)). "Retain the separate implementation disclosure and publication approval requirements. AI participation is an intentional part of this experiment. The disclosure should communicate the division of intellectual, editorial and technical responsibilities rather than simply acknowledge that generated wording exists."
+- The sources: "Record these as supplemental verification performed outside your environment. Preserve your original access limitations." (R04, R05 and R08, [below](#research-sources-r01r16-what-could-be-checked-here).)
+- The audit: "Distinguish owner-authored language, owner-approved language, collaboratively developed language, factual records and independently generated proposals. Expressive integrity should protect my capacity to continue developing my thinking and language."
+- Approval: "Previous approval establishes provenance and protects against unauthorized revision; it does not make every approved expression permanently immutable."
+- The decisions: "Bring forward the significant editorial decisions together, with their context and rationale, at the appropriate checkpoint. Preserve the current branch ancestry and release safeguards." ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md).)
 
 **Precedence.** The addendum adds requirements to the gates in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#gate-ledger-pc-wd-04-13); its last column carries them. It does not replace the master directive's spatial direction, the owner decisions, the evidence, privacy and release rules, accessibility, the typefaces and semantic colours, or the intro contract. It authorizes no change of branch topology, merge, deployment or publication.
 
@@ -55,7 +63,8 @@ Working rules taken from the addendum:
 - No detector scores, probabilities, banned-word lists or punctuation rules. Word frequencies are observations, never targets.
 - Plain language, accessibility-oriented wording, non-native English and neurodivergent expression are never treated as artificial.
 - Nothing is manufactured to look human: no invented anecdotes, uncertainty, mistakes or awkwardness.
-- Approved owner wording and authored work are protected. Meaningful contrasts and deliberate triads stay: the governing headline is a deliberate three-part proposition.
+- The owner's wording and authored work are protected from revision without the owner. Approval records provenance; it does not fix the words for good. The owner may develop their language at any time (14 December), and the ledger keeps what a change replaced.
+- Meaningful contrasts and deliberate triads stay: the governing headline is a deliberate three-part proposition.
 - Different kinds of work may keep different forms, within one functional design system and one evidence contract.
 - Visual and computational elements need a construction intention. Art need not be instrumental, but it is labelled as art.
 
@@ -68,7 +77,7 @@ Working rules taken from the addendum:
 | `main` | `33a83bc` | Unchanged. |
 | PR #54, `claude/living-field-integration` | `76b8a03` | Unchanged; an ancestor of `accee64`. |
 | PR #55, `claude/field-studies-1797177000` | `accee64` | Unchanged. Its checks on `accee64` completed green on 13 December: `build` success and Cloudflare Workers Builds success. GitHub reported it mergeable, with no reviews. |
-| This branch | from `accee64` | Adds documents and one data-integrity test; no runtime change. |
+| This branch | from `accee64` | Adds documents, the ledger and its test; one runtime change, the footer paragraph the owner supplied on 14 December. |
 
 **Test counts are historical evidence for `accee64`, not results for this branch:** the full Chromium suite passed 496 tests twice; the spiral spec 19; Atlas 22; studio 11; inquiry studio 1; `check:deploy` passed. This branch's own checks are under [Verification](#verification).
 
@@ -87,8 +96,8 @@ Working rules taken from the addendum:
 ### Owner decisions still open at C0
 
 - The C3 decisions listed in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#owner-decisions-still-open) (studies to retain, zone grouping and accent, the Read route form, the weather-note wording, Selected Work paths).
-- The ledger's proposed revisions: none changes until the owner chooses (C6).
-- How the footer should describe AI assistance in the writing, not only in the code ([below](#c1-editorial-ledger)).
+- The ledger's proposed revisions: none changes until the owner chooses. The significant ones are gathered, with the gate each is due at, in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md).
+- ~~How the footer should describe AI assistance in the writing, not only in the code.~~ Decided by the owner, 14 December ([below](#implemented-the-footers-process-paragraph)).
 - Whether to recover, in the owner's own words, the creative origins the addendum names as possible sources. Nothing is drafted for them.
 
 ### Research sources (R01–R16): what could be checked here
@@ -100,11 +109,11 @@ The addendum cites sixteen sources and asks that any source that cannot be opene
 | R01 | Jakesch, Hancock & Naaman, *Human heuristics for AI-generated language are flawed*, PNAS 120(11), 2023 | Confirmed: six experiments, 4,600 participants; self-presentations in professional, hospitality and dating contexts. |
 | R02 | Reinhart et al., *Do LLMs write like humans? Variation in grammatical and rhetorical styles*, PNAS 122(8), 2025 | Confirmed through the university's summary and the preprint: present participial clauses at 2–5×, nominalizations at 1.5–2× the human rate. The journal text itself was not seen. |
 | R03 | Russell, Karpinska & Iyyer, *People who frequently use ChatGPT for writing tasks are accurate and robust detectors of AI-generated text*, ACL 2025 | Confirmed: five frequent users' majority vote misclassified 1 of 300 articles. |
-| R04 | *When Human Writing Looks Artificial: Perceived AI-Likeness as a Property of Text* (2026) | **Not found.** No record under this title. Unverified; not to be cited until located. |
-| R05 | *What Distinguishes AI-Generated from Human Writing? A Rapid Review of the Literature* (2026) | **Partly.** Found as a preprint (Preprints.org, January 2026). Its publication in *Big Data and Cognitive Computing* 10(2), 55, and the count of 40 studies, were not confirmed. |
+| R04 | *When Human Writing Looks Artificial: Perceived AI-Likeness as a Property of Text* (2026) | **Not found here.** No record under this title in this environment's searches. **Outside this environment** (owner's supplemental check, 14 December): Tatiana A. Litvinova and Olga V. Dekhnich; DOI 10.18413/2313-8912-2026-12-3-0-1. |
+| R05 | *What Distinguishes AI-Generated from Human Writing? A Rapid Review of the Literature* (2026) | **Partly here.** Found as a preprint (Preprints.org, January 2026); the journal publication and the count of 40 studies were not confirmed here. **Outside this environment** (owner's supplemental check, 14 December): published 8 February 2026 by Georgios P. Georgiou in *Big Data and Cognitive Computing* 10(2), 55, DOI 10.3390/bdcc10020055; the published review includes 40 studies. |
 | R06 | Wilson & Rose, *A Genre, Scoring, and Authorship Analysis of AI-Generated and Human-Written Refusal Emails*, BPCQ, 2025 | Confirmed: generated texts were formulaic and largely followed the same moves, whatever the audience. |
 | R07 | Doshi & Hauser, *Generative AI enhances individual creativity but reduces the collective diversity of novel content*, Science Advances 10(28), 2024 | Confirmed. |
-| R08 | *The shrinking landscape of linguistic diversity in the age of large language models*, Nature Human Behaviour, 2026 | Confirmed: more than 880,000 texts. **Discrepancy:** the addendum says three studies, the preprint says four; the journal's own count was not seen. |
+| R08 | *The shrinking landscape of linguistic diversity in the age of large language models*, Nature Human Behaviour, 2026 | Confirmed here: more than 880,000 texts. The addendum says three studies, the preprint four; the journal's own count was not seen here. **Outside this environment** (owner's supplemental check, 14 December): the published abstract (PubMed 42637911) reports three studies, seven datasets and more than 880,000 texts; the preprint describes four studies. The two versions are kept distinct: cite the published one. |
 | R09 | Liang et al., *GPT detectors are biased against non-native English writers*, Patterns, 2023 | Confirmed: seven detectors; more than half of the non-native essays tested were flagged as generated. |
 | R10 | Nielsen Norman Group, *Good from Afar, But Far from Good: AI Prototyping in Real Design Contexts*, 2025 | Confirmed. The full title is longer than the addendum's. |
 | R11 | Goree, Doosti, Crandall & Su, *Investigating the Homogenization of Web Design: A Mixed-Methods Approach*, CHI 2021 | Confirmed: about 200,000 images from 10,000 sites; growing similarity, layout most. The interview count was not seen. |
@@ -114,11 +123,97 @@ The addendum cites sixteen sources and asks that any source that cannot be opene
 | R15 | Raj, Berg & Seamans, *The artificial intelligence disclosure penalty*, Journal of Experimental Psychology: General 155(4), 2026 | Confirmed: 16 preregistered experiments, 27,491 participants; mediated by perceived authenticity. |
 | R16 | Park et al., *Bridging Gulfs in UI Generation through Semantic Guidance*, CHI 2026 | Confirmed. |
 
+**Supplemental verification, 14 December.** The owner reopened the three disputed sources outside this environment (with ChatGPT) and supplied the results above. They are recorded as the owner's check, not as checks made here: this environment still could not open any of the sixteen pages, and its own results stand beside the owner's in each row.
+
 Nothing on the site depends on these sources. If any of them ever supports public copy, read the paper first.
 
 ## C1 editorial ledger
 
-*In progress; filled when the audit completes.*
+The ledger is [`editorial-ledger.json`](editorial-ledger.json). It holds 248 entries for the built site at `accee64`, across 34 routes: every prerendered page, the shared header and footer, the 404 page, the metadata files, the structured data and `llms.txt`. The significant decisions it raises are gathered in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md).
+
+### How it was made
+
+- **Reviewers.** Four reviewers, each an AI model starting from a fresh context with read-only access, took a share of the routes:
+  - A: the landing, profile, practice, service, contact and writing pages;
+  - B: the Work collection and four cases;
+  - C: five cases;
+  - D: the Observatory, the Atlas, `/system/` and the two specimens.
+
+  The parent session reviewed the shared footer, the header and the 404 page itself (E).
+- **The brief.** Each reviewer had:
+  - the seven dimensions;
+  - the evidence rules;
+  - the register of owner-approved wording;
+  - the text of every route as built.
+
+  Its rules: introduce no names, invent no facts, figures or quotations, and propose wording only from facts already on the page or in its record. Where a better sentence would need a new fact, the entry names the fact instead. No detection, no scores, no vocabulary lists.
+- **Excerpts.** Every excerpt was copied from its source file, and the test still checks that each one is there.
+- **Merging.** The parent merged the batches and set each entry's provenance from the records:
+  - the DEC records that quote the owner;
+  - the released case records;
+  - the draft records that show where an assistant proposed wording;
+  - for anything else, whether `main` contains the excerpt.
+
+### Provenance and approval
+
+Origin uses the owner's categories of 14 December, plus one category for the gap. Approval is recorded separately, because the owner's merge approved a release; it did not say who wrote a sentence.
+
+| Origin | Meaning | Entries |
+|---|---|---|
+| owner-authored | The owner's own words, as given | 16 |
+| owner-approved | Drafted by someone else; the owner approved the exact wording | 1 |
+| collaborative | Developed between the owner and an assistant; the owner chose, corrected or directed the wording | 18 |
+| factual-record | A released case record, bound by digest; sentence-level drafting is not recorded | 69 |
+| generated-proposal | Drafted by an assistant without the owner's wording | 29 |
+| unrecorded | No record says who wrote it | 115 |
+
+| Approval | Meaning | Entries |
+|---|---|---|
+| wording-approved | A record approves the exact wording | 29 |
+| release-approved | In a digest-bound release the owner approved by merging | 72 |
+| merged | Released by the owner's merge, with no wording record | 127 |
+| unmerged | Only on unmerged branches | 20 |
+
+**Unrecorded** is the largest group: interface and page copy merged before anyone kept a record of drafting. It means that no record says who wrote it, not that an assistant did. Only the owner's memory or the session histories could recover its origin, and the ledger does not guess.
+
+### What it found
+
+| | |
+|---|---|
+| Dispositions | strong 107 · revise 137 · unreviewed 2 · not applicable 2 |
+| Status | recorded 103 · proposed 130 · deferred 14 · implemented 1 |
+| Owner decision needed | 144 |
+| Gate | C3 24 · C5 15 · C6 150 · C7 17 · C8 41 · C9 1 |
+| Dimension | EI1 9 · EI2 13 · EI3 18 · EI4 38 · EI5 34 · EI6 44 · EI7 92 |
+
+Counts locate the work; they do not measure it. Most findings concern provenance and representation, not phrasing:
+
+- status tags, labels and descriptions that say more than their records (EI7);
+- one case template used for every kind of work (EI5);
+- first-person reflections an assistant drafted, and blurred contributions (EI4);
+- figures whose form claims more than the record (EI6).
+
+Repeated formula comes mostly from templates printing the same sentence in several slots, not from the writing of single sentences (EI1 and EI2, 22 entries together). The passages the reviewers rated strong are the specific ones: tables of who did what, stated limits, encodings that say what they do not measure, and the owner's own sentences. [DEC-14](DEC-14-EDITORIAL-DECISIONS.md#passages-to-protect) lists the ones a template change could flatten.
+
+### What the test holds
+
+`tests/editorial-ledger.spec.ts` checks the ledger against the source:
+
+- every entry has every field, with values from the stated sets;
+- every excerpt is still in its source file, except an entry the owner's decision implemented, whose old text must be gone;
+- every route exists in the build;
+- the owner's own words are asked about, never rewritten: an owner-authored entry proposes nothing, or asks a question;
+- a proposal waits for the owner, and an implemented entry records the owner's decision.
+
+Approval is not treated as permanence. The test stops a reviewer rewriting the owner's words; it does not stop the owner.
+
+### Implemented: the footer's process paragraph
+
+C1-E-001 observed that the footer disclosed AI assistance in the code and in structure, but not that assistants also draft wording. The owner decided on 14 December and supplied the paragraph, now in `src/components/ExperimentNote.tsx`:
+
+> My writing, research, observations and creative interests inform the development of Producing Curiosity. I work with AI to investigate questions, explore relationships, develop language, construct experiments and implement ideas. I direct the inquiry, challenge interpretations, examine what is produced and determine what carries forward. The website itself is part of that investigation.
+
+It replaces: "My writing, research and observations inform the design. Agents suggest structures and connections; I review their interpretation. We build small examples, inspect them, record sources and uncertainties, and revise." The implementation paragraph ("developed with LLM assistance") and the approval sentence ("published only after my approval") are unchanged, as the owner asked, and `tests/experiment-note.spec.ts` checks all three without JavaScript. The paragraph is recorded as owner-authored (C1-E-006). One consequence went back to the owner: *The idea* now makes the same point a sentence earlier (C1-E-007).
 
 ## C2 interaction review
 
@@ -169,10 +264,10 @@ The addendum's eight review gates, numbered EA1–EA8 here, alongside A01–A15.
 |---|---|---|---|
 | EA1 | The exact approved headline is intact wherever it appears | CONDITIONAL | The specimen carries it, with and without JavaScript (tested). The homepage, metadata and tests change at C5. |
 | EA2 | Factual claims and release digests change only through review | PASS | No case record, release approval or claim changes on this branch. |
-| EA3 | Each significant edit has a purpose and a traceable source; new first-person claims are authorized | CONDITIONAL | No public copy changes here. The ledger traces existing copy to its records. The unmerged specimen copy awaits the owner. |
+| EA3 | Each significant edit has a purpose and a traceable source; new first-person claims are authorized | CONDITIONAL | The one public edit, the footer paragraph, is the owner's own wording, by the owner's decision (C1-E-001). The ledger traces existing copy to its records, and the first-person reflections an assistant drafted go back to the owner ([DEC-14 §7](DEC-14-EDITORIAL-DECISIONS.md#7-first-person-reflections-an-assistant-drafted)). The unmerged specimen copy awaits the owner. |
 | EA4 | No compulsory template, uniform card treatment or unsupported symbolism introduced | CONDITIONAL | Nothing introduced here; the construction register states every element's intention. The ledger's EI5 findings on existing pages go to C6. |
 | EA5 | Each lens says what changes, what stays and what can be examined | CONDITIONAL | The contracts do. Whether the page's own lens text does is in the ledger. |
-| EA6 | Provenance and AI-assistance wording are truthful; no detector evasion or falsified imperfection | CONDITIONAL | No such work here. The footer discloses AI assistance in development; whether it should also name drafting of wording is an owner decision. |
+| EA6 | Provenance and AI-assistance wording are truthful; no detector evasion or falsified imperfection | CONDITIONAL | The footer now states the division of responsibility in the owner's words: AI used to investigate, explore, develop language, construct and implement; the owner directs, challenges, examines and decides what carries forward. The implementation and approval sentences stay. Every ledger entry records its origin. Open: whether pages disclose individual assisted lines ([DEC-14 §7](DEC-14-EDITORIAL-DECISIONS.md#7-first-person-reflections-an-assistant-drafted)). |
 | EA7 | Research and technical checks are recorded with revision, conditions and limits | PASS | Sources above with method and limits; checks below with revision. |
 | EA8 | Unresolved issues stay visible and assigned; passing tests do not establish expressive integrity | PASS | Each ledger item names its gate; the criteria are reported separately. |
 
@@ -191,7 +286,7 @@ The addendum proposes a small comparative study. **It has not been run.** It ext
 ## Limitations
 
 - **Who reviewed.** The ledger's reviewers are AI models, the same kind of system that drafted much of the copy they read. Starting each from a fresh context gives some independence, but not much. Their dispositions are evidence for the owner, not a verdict.
-- **Sources.** Checked through search, not read. See the table above.
+- **Sources.** Checked here through search, not read; the owner's supplemental check of R04, R05 and R08 was made outside this environment. See the table above.
 - **Scope.** The ledger covers the built site at `accee64`: every prerendered route, the shared header and footer, the 404 page and the metadata files. It does not cover the private Field Notes capture, the password-protected deep dives or private drafts.
 - **No measurement of voice.** Nothing here measures authorship or human-likeness, and nothing should.
 
@@ -201,4 +296,4 @@ The addendum proposes a small comparative study. **It has not been run.** It ext
 
 ## Rollback
 
-This branch adds documents, a ledger and one test. Nothing in the built site changes. To roll back, delete the branch, or revert its commit; PR #55 is untouched.
+This branch adds documents, the ledger and its test, and changes one paragraph of the footer. To roll back the footer alone, revert the paragraph in `src/components/ExperimentNote.tsx` and the assertion in `tests/experiment-note.spec.ts`, and set C1-E-001 back to proposed. To roll back the whole step, delete the branch; PR #55 is untouched.
