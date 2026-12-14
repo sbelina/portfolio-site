@@ -327,13 +327,21 @@ test('without JavaScript: the still and the list say everything, with every link
   }
 })
 
-test('live: four arrangements that redraw over nine works or the first four; labels of at least 44px, inside the stage and apart; studies and scope views redraw', async ({ browser }) => {
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
-    const { context, page, errors } = await open(browser, { viewport })
+/**
+ * The live figure, split so that each test stays well inside the default timeout on every engine: WebKit in CI ran
+ * the single earlier test in 29.1s and then timed out at 30s on identical code. No assertion is dropped.
+ */
+async function openLive(browser: Browser, viewport: { width: number; height: number }) {
+  const opened = await open(browser, { viewport })
+  await opened.page.goto(`${origin}${route}`)
+  await live(opened.page)
+  await hold(opened.page)
+  return opened
+}
+for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+  test(`live at ${viewport.width}: four arrangements as pressed buttons that redraw over nine works; labels of at least 44px, inside the stage and apart; a thread numbers its elements`, async ({ browser }) => {
+    const { context, page, errors } = await openLive(browser, viewport)
     try {
-      await page.goto(`${origin}${route}`)
-      await live(page)
-      await hold(page)
       const frames = new Set<string>()
       for (const mode of fieldModes) {
         await button(page, new RegExp(`^${copy.modes[mode].label}`)).click()
@@ -349,15 +357,6 @@ test('live: four arrangements that redraw over nine works or the first four; lab
           await expect(page.locator('.pc-qf-thread > li')).toHaveCount(followed.elements.length)
           expect(await works(page)).toEqual([followed.slug])
           await expect(page.locator('.pc-qf-step:visible')).toHaveCount(followed.elements.reduce((sum, element) => sum + element.domains.length, 0))
-          // Each scope view draws differently; emphasis offers the followed work's questions.
-          const scoped = new Set<string>()
-          for (const scope of scopeViews) { await button(page, copy.scopes[scope].label).click(); await expect(figure(page)).toHaveAttribute('data-scope', scope); scoped.add(await frame(page)) }
-          expect(scoped.size).toBe(scopeViews.length)
-          await expect(page.locator('.pc-spiral-console fieldset', { hasText: copy.emphasisLegend }).getByRole('button')).toHaveCount(followed.elements.filter(element => element.kind === 'question').length)
-          const before = await frame(page)
-          await page.locator('.pc-spiral-console fieldset', { hasText: copy.emphasisLegend }).getByRole('button').last().click()
-          expect(await frame(page)).not.toBe(before)
-          await labelsFit(page, 'thread, emphasis')
         }
         if (mode === 'visitor') {
           const question = perspectives.find(item => item.id === 'measure-misses')!
@@ -369,24 +368,51 @@ test('live: four arrangements that redraw over nine works or the first four; lab
         }
       }
       expect(frames.size).toBe(fieldModes.length)
-      // Angle studies, in the anchoring-question arrangement: each redraws, and the labels still fit.
+      // The links are real: native navigation to the case study.
+      await button(page, new RegExp(`^${copy.modes.question.label}`)).click()
+      await expect(page.locator(`.pc-spiral-points a[href="${casePath('claims-operations')}"]`)).toHaveText(caseNames['claims-operations'])
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  })
+
+  test(`live at ${viewport.width}: each scope view redraws one followed work; emphasis offers its questions; labels still fit`, async ({ browser }) => {
+    const { context, page, errors } = await openLive(browser, viewport)
+    try {
+      const followed = fieldInvestigations.find(item => item.slug === 'enterprise-ai')!
+      await button(page, new RegExp(`^${copy.modes.thread.label}`)).click()
+      await button(page, caseNames[followed.slug]).click()
+      const scoped = new Set<string>()
+      for (const scope of scopeViews) { await button(page, copy.scopes[scope].label).click(); await expect(figure(page)).toHaveAttribute('data-scope', scope); scoped.add(await frame(page)) }
+      expect(scoped.size).toBe(scopeViews.length)
+      const emphasize = page.locator('.pc-spiral-console fieldset', { hasText: copy.emphasisLegend }).getByRole('button')
+      await expect(emphasize).toHaveCount(followed.elements.filter(element => element.kind === 'question').length)
+      const before = await frame(page)
+      await emphasize.last().click()
+      expect(await frame(page)).not.toBe(before)
+      await labelsFit(page, 'thread, emphasis')
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  })
+
+  test(`live at ${viewport.width}: each angle study redraws with labels apart; the first four, as reviewed, are one choice away`, async ({ browser }) => {
+    const { context, page, errors } = await openLive(browser, viewport)
+    try {
       await button(page, new RegExp(`^${copy.modes.question.label}`)).click()
       const angled = new Set<string>()
       for (const angle of angleStudies) { await button(page, copy.angles[angle].label).click(); await expect(figure(page)).toHaveAttribute('data-angle', angle); await page.waitForTimeout(150); angled.add(await frame(page)); await labelsFit(page, `angle ${angle}`) }
       expect(angled.size).toBe(angleStudies.length)
-      // The first four, as reviewed: the same field with four works, one choice away.
       await button(page, copy.sets.four).click()
       await expect(figure(page)).toHaveAttribute('data-set', 'four')
       expect(await works(page)).toEqual([...firstFour].sort())
       await labelsFit(page, 'four')
       await button(page, copy.sets.nine).click()
-      // The links are real: native navigation to the case study.
-      await expect(page.locator(`.pc-spiral-points a[href="${casePath('claims-operations')}"]`)).toHaveText(caseNames['claims-operations'])
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      await expect(figure(page)).toHaveAttribute('data-set', 'nine')
+      expect(await works(page)).toEqual(fieldInvestigations.map(item => item.slug).sort())
       expect(errors).toEqual([])
     } finally { await context.close() }
-  }
-})
+  })
+}
 
 test('a visitor’s own question stays on the page: shown as text, brings forward only the chosen works, and is never stored, counted or sent', async ({ browser }) => {
   const { context, page, errors } = await open(browser)
