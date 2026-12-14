@@ -173,7 +173,9 @@ The ledger is [`editorial-ledger.json`](editorial-ledger.json). It holds 248 ent
 
 ### Provenance and approval
 
-Origin uses the owner's categories of 14 December, plus one category for the gap. Approval is recorded separately, because the owner's merge approved a release; it did not say who wrote a sentence.
+*Revised 14 December under the owner's rulings 1–3 ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)); the ledger is now schema version 2, and its header records the migration.* The ruling: "Represent authorship, factual support, editorial approval, release approval and implementation status independently." So each entry carries them as separate fields. A sentence can be collaborative, factually supported, editorially approved and not yet published at once.
+
+**Authorship.** Origin is one of the owner's five categories, or null where no record says who wrote the passage. The owner, ruling 1: "Unrecorded provenance describes a limitation of documentation. It is not an authorship category or judgment of validity." A second field says how well the origin is documented, and assigned origins stay provisional where the records are indirect (ruling 3).
 
 | Origin | Meaning | Entries |
 |---|---|---|
@@ -182,23 +184,32 @@ Origin uses the owner's categories of 14 December, plus one category for the gap
 | collaborative | Developed between the owner and an assistant; the owner chose, corrected or directed the wording | 18 |
 | factual-record | A released case record, bound by digest; sentence-level drafting is not recorded | 69 |
 | generated-proposal | Drafted by an assistant without the owner's wording | 29 |
-| unrecorded | No available record says who wrote it: a limitation of the records, not of the passage | 115 |
+| *none (null)* | No available record says who wrote it | 115 |
 
-| Approval | Meaning | Entries |
+| Origin documentation | Meaning | Entries |
 |---|---|---|
-| wording-approved | A record approves the exact wording | 29 |
-| release-approved | In a digest-bound release the owner approved by merging | 72 |
-| merged | Released by the owner's merge, with no wording record | 127 |
-| unmerged | Only on unmerged branches | 20 |
+| documented | A record says who wrote it | 46 |
+| provisional | Assigned from indirect records: collaborative and factual-record | 87 |
+| none-found | No record found; origin is null | 115 |
 
-**Unrecorded** is the largest group: interface and page copy merged before anyone kept a record of drafting. The owner's ruling governs how to read it: "Absence from the available records establishes a limitation of the records, not necessarily of the claim." An unrecorded passage is not thereby unsupported, invented or invalid, and not thereby an assistant's. Only the owner's memory or the session histories could recover its origin, and the ledger does not guess. The category itself was the assistant's addition to the owner's five and is in the owner's review queue.
+**Approvals, publication and support.** Migrated mechanically from the single approval field of version 1.
+
+| Property | Values | Entries |
+|---|---|---|
+| Editorial approval | approved (a record approves the exact wording) · none recorded | 29 · 219 |
+| Release approval | approved (in a digest-bound release record) · not applicable | 82 · 166 |
+| Publication | merged (the owner's merge approves publication, not authorship) · unmerged | 228 · 20 |
+| Factual support | not assessed: the C1 review assessed expression and provenance, not support | 248 |
+| Implementation status | recorded · proposed · ruled · deferred · implemented | see below |
+
+The 115 passages with no authorship record are mostly interface and page copy merged before anyone recorded who drafted what. They are not thereby unsupported, invented, invalid, or an assistant's. Only the owner's memory or the session histories could recover their origin, and the ledger does not guess.
 
 ### What it found
 
 | | |
 |---|---|
 | Dispositions | strong 107 · revise 137 · unreviewed 2 · not applicable 2 |
-| Status | recorded 103 · proposed 130 · deferred 14 · implemented 1 |
+| Status | recorded 103 · proposed 129 · deferred 15 · implemented 1 (C1-D-037 deferred to PR #54's branch, 14 December) |
 | Owner decision needed | 144 |
 | Gate | C3 24 · C5 15 · C6 150 · C7 17 · C8 41 · C9 1 |
 | Dimension | EI1 9 · EI2 13 · EI3 18 · EI4 38 · EI5 34 · EI6 44 · EI7 92 |
@@ -216,13 +227,13 @@ Repeated formula comes mostly from templates printing the same sentence in sever
 
 `tests/editorial-ledger.spec.ts` checks the ledger against the source:
 
-- every entry has every field, with values from the stated sets;
-- every excerpt is still in its source file, except an entry the owner's decision implemented, whose old text must be gone;
+- every entry has every field, with values from the stated sets; origin is one of the owner's five categories, or null with "none-found";
+- every excerpt is still in its source file unless the owner's decision implemented a change; then the new text must be in the source, and a replacement must have removed the old text;
 - every route exists in the build;
-- the owner's own words are asked about, never rewritten: an owner-authored entry proposes nothing, or asks a question;
-- a proposal waits for the owner, and an implemented entry records the owner's decision.
+- a proposal for the owner's own words is a question or a clearly labelled alternative ("Alternative for the owner’s decision:"), never an unlabelled rewrite (ruling 4);
+- a proposal waits for the owner, and a ruled or implemented entry records the owner's decision.
 
-Approval is not treated as permanence. The test stops a reviewer rewriting the owner's words; it does not stop the owner.
+Ruling 4: "Tests protect approved language against unauthorized changes. They must not prevent reviewers from proposing clearly identified alternatives." The test protects by holding each excerpt to its source; it does not stop the owner, and it does not stop a reviewer from offering an alternative the owner can take or leave.
 
 ### Implemented: the footer's process paragraph
 
@@ -281,18 +292,18 @@ Every element of the spiral, what it is for, its evidence kind and what it must 
 
 ## Acceptance for the addendum
 
-The addendum's eight review gates, numbered EA1–EA8 here, alongside A01–A15. Status at this branch's head.
+The addendum's eight review gates, numbered EA1–EA8 here, alongside A01–A15. *Revised 14 December under owner ruling 7: "Report completed activities, automated validation, reviewer judgments and owner acceptance separately."* The reviewer's judgment is the assistant's; it is not acceptance. Owner acceptance is recorded only where the owner gave it.
 
-| ID | Requirement, in short | Status | Evidence, or what is missing |
-|---|---|---|---|
-| EA1 | The exact approved headline is intact wherever it appears | CONDITIONAL | The specimen carries it, with and without JavaScript (tested). The homepage, metadata and tests change at C5. |
-| EA2 | Factual claims and release digests change only through review | PASS | No case record, release approval or claim changes on this branch. |
-| EA3 | Each significant edit has a purpose and a traceable source; new first-person claims are authorized | CONDITIONAL | The one public edit, the footer paragraph, is the owner's own wording, by the owner's decision (C1-E-001). The ledger traces existing copy to its records, and the first-person reflections an assistant drafted go back to the owner ([DEC-14 §7](DEC-14-EDITORIAL-DECISIONS.md#7-first-person-reflections-an-assistant-drafted)). The unmerged specimen copy awaits the owner. |
-| EA4 | No compulsory template, uniform card treatment or unsupported symbolism introduced | CONDITIONAL | Nothing introduced here; the construction register states every element's intention. The ledger's EI5 findings on existing pages go to C6. |
-| EA5 | Each lens says what changes, what stays and what can be examined | CONDITIONAL | The contracts do. Whether the page's own lens text does is in the ledger. |
-| EA6 | Provenance and AI-assistance wording are truthful; no detector evasion or falsified imperfection | CONDITIONAL | The footer now states the division of responsibility in the owner's words: AI used to investigate, explore, develop language, construct and implement; the owner directs, challenges, examines and decides what carries forward. The implementation and approval sentences stay. Every ledger entry records its origin. Open: whether pages disclose individual assisted lines ([DEC-14 §7](DEC-14-EDITORIAL-DECISIONS.md#7-first-person-reflections-an-assistant-drafted)). |
-| EA7 | Research and technical checks are recorded with revision, conditions and limits | PASS | Sources above with method and limits; checks below with revision. |
-| EA8 | Unresolved issues stay visible and assigned; passing tests do not establish expressive integrity | PASS | Each ledger item names its gate; the criteria are reported separately. |
+| ID | Requirement, in short | Done | Automated validation | Reviewer's judgment (AI) | Owner acceptance |
+|---|---|---|---|---|---|
+| EA1 | The exact approved headline is intact wherever it appears | The specimen carries it | Tested with and without JavaScript | Met on the specimen; the homepage, metadata and tests change at C5 | Not given |
+| EA2 | Factual claims and release digests change only through review | No case record, release approval or claim changes on this branch | The full suite and the build's artifact audit pass at the last verified revision | Met | Not given |
+| EA3 | Each significant edit has a purpose and a traceable source; new first-person claims are authorized | The footer paragraph is the owner's wording (C1-E-001); the ledger traces existing copy; assistant-drafted reflections go back to the owner ([DEC-14 §7](DEC-14-EDITORIAL-DECISIONS.md#7-first-person-reflections-an-assistant-drafted)) | The ledger test holds each excerpt and each implementation to its source | Partly met: specimen wording written to carry out the 14 December rulings is new and awaits review | The footer wording (the owner supplied it); the C3 rulings of 14 December |
+| EA4 | No compulsory template, uniform card treatment or unsupported symbolism introduced | Nothing introduced; the construction register states each element's intention | None applies | Met here; the ledger's EI5 findings on existing pages go to C6 | F3's function ruled, 14 December |
+| EA5 | Each lens says what changes, what stays and what can be examined | Contracts written for all six lenses | Each lens is tested to draw something different and state what it shows | Partly met: the page's lens text is revised under decision 2 and awaits review | Decision 2 ruled, 14 December |
+| EA6 | Provenance and AI-assistance wording are truthful; no detector evasion or falsified imperfection | The footer states the division of responsibility in the owner's words; every ledger entry records its origin, or that none is recorded | The footer's three sentences are tested without JavaScript | Partly met: whether pages disclose individual assisted lines is open ([DEC-14 §7](DEC-14-EDITORIAL-DECISIONS.md#7-first-person-reflections-an-assistant-drafted)) | The footer wording; rulings 1 and 2 on provenance |
+| EA7 | Research and technical checks are recorded with revision, conditions and limits | Sources recorded with method and limits; checks with revision | None applies | Met | Ruling 10: supplemental verification kept with its provenance and limits |
+| EA8 | Unresolved issues stay visible and assigned; passing tests do not establish expressive integrity | Each ledger item names its gate; the criteria are reported separately | The ledger test checks every item has a gate and a status | Met | Ruling 7 sets this reporting form |
 
 ## C9 evaluation study (not run)
 
@@ -310,7 +321,7 @@ The addendum proposes a small comparative study. **It has not been run.** It ext
 
 - **Who reviewed.** The ledger's reviewers are AI models, the same kind of system that drafted much of the copy they read. Starting each from a fresh context gives some independence, but not much. Their dispositions are evidence for the owner, not a verdict.
 - **Sources.** Checked here through search, not read; the owner's supplemental check of R04, R05 and R08 was made outside this environment. See the table above.
-- **Scope.** The ledger covers the built site at `accee64`: every prerendered route, the shared header and footer, the 404 page and the metadata files. It does not cover the private Field Notes capture, the password-protected deep dives or private drafts.
+- **Scope.** The ledger covers the built site at `accee64`: every prerendered route, the shared header and footer, the 404 page and the metadata files. **Excluded, not evaluated** (owner ruling 8): the private Field Notes capture, the password-protected deep dives, private drafts and staged cases in `private/`, and the private directives. Nothing is said about their expression or provenance.
 - **No measurement of voice.** Nothing here measures authorship or human-likeness, and nothing should.
 
 ## Verification
