@@ -370,6 +370,47 @@ The addendum proposes a small comparative study. **It has not been run.** It ext
 
 ## Verification
 
+### The C3 rulings, `4b4091b`
+
+Run on 14 December, on the working tree committed as `4b4091b`. Reported by criterion; none of these results says anything about expressive integrity, which is the owner's judgment, or about whether the new wording is accepted.
+
+**Computational**
+
+- `npm run build`: passed; 26 routes prerendered, and the public artifact audit passed (120 files).
+- `npm run check:deploy`: passed (Worker dry run).
+- Full Chromium suite, with the employer-name check list: **498 passed, 1 failed** (4.8 minutes). The failure is the homepage case of `experiment-note.spec.ts`: at 320px, Enter on the footer note's summary did not open it.
+  - Repeated ten times on this commit, that case failed twice.
+  - Repeated ten times on `accee64`, before any change in this PR, it failed three times, at the same assertion.
+  - It predates this PR, which does not change the homepage or the note's behaviour. The test already records the same intermittent failure in other browsers as under investigation.
+  - It is neither fixed nor skipped here. CI retries a failed test once.
+- TypeScript: the project (`tsc --noEmit`) and the three changed specs passed.
+
+**Epistemic**
+
+- The ledger test passed: each implemented entry's new text is in its source, and approved language is unchanged.
+- The specimen tests passed:
+  - every placement says it classifies nothing;
+  - F3's crossings are schematic and spatial, and its course is artistic;
+  - without JavaScript, the reading lists every destination with its placement, and the domain sections hold no links.
+- In the built pages, the domains with the height paragraph, the destinations list, both decision histories, Still open and F3's "Its elements" render.
+- A search of the diff for restricted names, counts and contact details found nothing.
+
+**Accessibility**
+
+- The suite's automated checks passed on the specimen pages: axe, contrast, keyboard paths and target sizes. No manual check was made: neither a screen reader on the new headings and lists, nor zoom.
+
+**Documents**
+
+- Links, anchors and code fences in the four changed records: 0 problems.
+
+**Not verified**
+
+- How the specimens look after the change; the owner's review of the preview covers this.
+- The owner's acceptance of the new wording.
+- Live production behaviour, since nothing was deployed.
+
+### The footer paragraph and ledger, `6bf0893`
+
 Run on 14 December, on the working tree committed as `6bf0893` (the footer change and ledger from `a1fb7a3`, plus these records). Reported by criterion; none of these results says anything about expressive integrity, which is the owner's judgment.
 
 **Computational**
@@ -401,4 +442,4 @@ Run on 14 December, on the working tree committed as `6bf0893` (the footer chang
 
 ## Rollback
 
-This branch adds documents, the ledger and its test, and changes one paragraph of the footer. To roll back the footer alone, revert the paragraph in `src/components/ExperimentNote.tsx` and the assertion in `tests/experiment-note.spec.ts`, and set C1-E-001 back to proposed. To roll back the whole step, delete the branch; PR #55 is untouched.
+This branch adds documents, the ledger and its test, and changes one paragraph of the footer. To roll back the footer alone, revert the paragraph in `src/components/ExperimentNote.tsx` and the assertion in `tests/experiment-note.spec.ts`, and set C1-E-001 back to proposed. To roll back the C3 rulings' implementation alone, revert `4b4091b`; its twelve ledger entries return with it to their earlier status (eleven *proposed*, one *recorded*), and the rulings stay recorded in DEC-14. To roll back the whole step, delete the branch; PR #55 is untouched.
