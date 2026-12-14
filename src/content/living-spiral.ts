@@ -87,6 +87,7 @@ export type SpiralFixture = keyof typeof spiralFixtures
 export const spiralCopy = {
   kicker: 'Spiral · S01–S08 construction specimens · 13 December 2026 · for review by Sami Belina, not the homepage',
   studiesLink: 'The three studies it is built from',
+  questionsLink: 'Question field: placing work by its questions',
   label: 'FIG · Living spiral, construction specimens · an expressive model, not data · placed for navigation, not classified',
   still: 'A spiral of fine spectral and silver lines rising out of a dense bed of material, gathering to a waist, passing through graduated rings and opening at the top, with the site’s destinations marked as ringed points.',
   canvas: 'Living spiral: material rising from a dense bed through graduated rings and opening at the top, with the site’s destinations marked. Use the arrow keys to turn the view. The links on it, and the lists after it, go to the same places.',

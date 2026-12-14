@@ -430,6 +430,16 @@ function destinationAt(view: SpiralView, point: SpiralPointModel, out: Float64Ar
   axisAt(point.h, view.t, view.conditions.wind, out)
   out[0] += r * Math.cos(point.theta); out[2] += r * Math.sin(point.theta); out[1] += .012 * Math.sin(view.t * .5 + point.theta * 3)
 }
+/**
+ * A place fixed in the environment at height h and bearing theta, `scale` times the body's radius there plus `offset`
+ * from the swaying axis (destinations sit at 1.02 and .03, the reading paths at 1.14 and .05). Other figures built on
+ * the spiral, such as the question field, place their elements with it, so they move with the body's sway and form.
+ */
+export function spiralPointAt(view: SpiralView, h: number, theta: number, scale: number, offset: number, out: Float64Array) {
+  const r = radiusOf(view, h) * scale + offset
+  axisAt(h, view.t, view.conditions.wind, out)
+  out[0] += r * Math.cos(theta); out[2] += r * Math.sin(theta)
+}
 function arrowhead(sink: SpiralSink, x0: number, y0: number, x1: number, y1: number, tone: number, width: number, alpha: number) {
   const angle = Math.atan2(y1 - y0, x1 - x0), xy = scratch.marks
   for (let side = 0; side < 2; side++) { const a = angle + (side ? .45 : -.45); xy[side * 4] = x1; xy[side * 4 + 1] = y1; xy[side * 4 + 2] = x1 - Math.cos(a) * 10; xy[side * 4 + 3] = y1 - Math.sin(a) * 10 }
@@ -745,8 +755,12 @@ export type SpiralStillId = keyof typeof SPIRAL_STILLS
 const hex = (rgb: RGB) => '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('')
 const n1 = (x: number) => (Math.round(x * 10) / 10).toString()
 
-/** The rest frame as a standalone SVG, coloured with the build's token values (an image cannot read CSS variables). */
-export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId): string {
+/**
+ * The rest frame as a standalone SVG, coloured with the build's token values (an image cannot read CSS variables).
+ * `over` lets another figure built on the spiral (the question field) draw its own marks in place of the registered
+ * points, in the lens it chooses.
+ */
+export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId, over?: { lens: SpiralLens; draw: (view: SpiralView, stage: Stage, sink: SpiralSink) => void }): string {
   const frame = SPIRAL_STILLS[still], { width, height } = frame, stage = spiralStage(width, height, frame.composition, frame.region)
   const fill = palette.tones.map(hex), defs: string[] = [], shapes: string[] = [], dots = new Map<string, string[]>()
   const flush = () => { for (const [style, parts] of dots) shapes.push(`<path ${style} d="${parts.join('')}"/>`); dots.clear() }
@@ -775,10 +789,10 @@ export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still
     },
     ring(x, y, r, tone, w, alpha) { flush(); shapes.push(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="none" stroke="${fill[tone]}" stroke-width="${n1(w)}" stroke-opacity="${alpha.toFixed(2)}"/>`) },
   }
-  const view = spiralRest()
+  const view = over ? { ...spiralRest(), lens: over.lens } : spiralRest()
   renderSpiral(model, view, stage, sink, SPIRAL_DETAIL.still)
   flush()
-  renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)
+  if (over) over.draw(view, stage, sink); else renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)
   flush()
   const lift = `<radialGradient id="lift" cx="${n1(stage.cx / width)}" cy="${n1(stage.cy / height)}" r=".6"><stop offset="0" stop-color="${hex(palette.lift)}"/><stop offset="1" stop-color="${hex(palette.ground)}"/></radialGradient>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" data-revision="${model.revision}"><defs>${lift}${defs.join('')}</defs><rect width="${width}" height="${height}" fill="url(#lift)"/>${shapes.join('')}</svg>`

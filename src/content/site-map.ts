@@ -20,6 +20,8 @@ export const foundationPages = {
   studies: { path: '/system/field-studies/', title: 'Field studies', description: 'Construction studies for the homepage’s living field: three working specimens and what each keeps, changes and states. Proposals for review by Sami Belina.', indexable: false },
   // Their synthesis (13 December 2026), for owner review: noindex, linked only from the field studies.
   spiral: { path: '/system/living-spiral/', title: 'Living spiral', description: 'A construction specimen for the homepage: one living environment rising from what exists, through how we understand it, into what else is possible. For review by Sami Belina.', indexable: false },
+  // A comparative specimen built on the spiral (14 December 2026), for owner review: noindex, linked only from the spiral.
+  questions: { path: '/system/question-field/', title: 'Question field', description: 'A construction specimen built on the living spiral: four investigations placed by the questions they investigate, compared with their reading order. For review by Sami Belina.', indexable: false },
 } as const
 
 /** The Work collection's search description; the count comes from the approved release. */

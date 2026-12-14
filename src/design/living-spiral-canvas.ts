@@ -11,7 +11,8 @@
  * direction of its point, so nothing a visitor could follow disappears when the view changes.
  */
 import { conditionsFrom, placeLabels, type Bounds, type LabelBox, type Observation } from '../construction/living-field'
-import { OPENING_RANGE, SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_PITCH_LIMIT, SPIRAL_TONES, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, studyBlend, viewpointPitch, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralSink, type SpiralStudies, type SpiralStudyId, type ZoneId } from '../construction/living-spiral'
+import { OPENING_RANGE, SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_PITCH_LIMIT, SPIRAL_TONES, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, studyBlend, viewpointPitch, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralModel, type SpiralSink, type SpiralStudies, type SpiralStudyId, type SpiralView, type ZoneId } from '../construction/living-spiral'
+import type { Stage } from '../construction/living-field'
 import { parseColour, readRamp, type RGB } from '../construction/materials'
 import { FIELD_BUDGET, RATIO_CAP, nextStep, overBudget, type BudgetStep } from './living-field-canvas'
 
@@ -50,6 +51,17 @@ export type SpiralMountOptions = {
   studies: SpiralStudies
   paused: boolean
   onStep: (step: BudgetStep, quality: SpiralQuality) => void
+  /**
+   * Another figure's marks over the spiral's body, in place of its registered points (the question field, 14 December
+   * 2026). It positions its own labels and draws its own marks; the body, motion, camera, zones, pause and frame budget
+   * stay the spiral's.
+   */
+  overlay?: SpiralOverlay
+}
+export type SpiralOverlay = {
+  /** Called once per frame before `render`: where each label's point is. */
+  positions(model: SpiralModel, view: SpiralView, stage: Stage): readonly { id: string; x: number; y: number }[]
+  render(model: SpiralModel, view: SpiralView, stage: Stage, labels: ReadonlyMap<string, readonly [number, number]>, active: string | null, sink: SpiralSink): void
 }
 
 /** How quickly a glide closes on its target (per second): about 1.2 s to settle. */
@@ -197,9 +209,11 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     renderSpiral(model, view, geometry, sink, SPIRAL_DETAIL[quality])
     flush()
     const inset = 8, bounds = { left: region.left + inset, top: Math.max(region.top, placement.labelTop ?? 0) + inset, right: region.right - inset, bottom: region.bottom - inset }
-    const positions = spiralPositions(model, view, geometry)
+    const overlay = options.overlay
+    const positions = overlay ? overlay.positions(model, view, geometry) : spiralPositions(model, view, geometry)
     labels = layoutLabels(positions, zoneAnchors(model, view, geometry), bounds)
-    renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
+    if (overlay) overlay.render(model, view, geometry, labels, active, sink)
+    else renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
     flush()
     return performance.now() - began
   }

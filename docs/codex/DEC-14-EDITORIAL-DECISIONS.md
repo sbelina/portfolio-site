@@ -22,6 +22,7 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 | Gate | Decisions | Due |
 |---|---|---|
 | C3 · specimens | [1](#1-the-specimen-pages-speak-to-the-owner-not-to-visitors), [2](#2-what-the-spirals-shape-may-be-read-as), [3](#3-f3s-function-and-the-stale-labels-on-system) | **Ruled 14 December** ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)) |
+| C3 · specimens, continued | [17](#17-where-a-work-sits-question-oriented-placement) | At the C3 review of the question field ([direction](#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation)) |
 | C5 · landing | [4](#4-the-homepages-names-for-things) | When a landing is built from the spiral |
 | C6 · site-wide | [5](#5-one-case-template-for-every-kind-of-work) to [13](#13-the-footer-says-one-thing-twice) | After C5, before C9 |
 | C7 · writing | [14](#14-field-notes-and-the-illustrations) | At each piece's review |
@@ -157,6 +158,92 @@ The implementation follows this record, in separate commits on this branch, and 
 - **Ruling 6, applied:** C3 kept only construction matters. Every C3 ledger entry concerns a construction specimen; twelve are implemented, C1-D-037 is deferred to PR #54, and none was moved to another gate. Decisions 4–16 stay at their own gates.
 - **Ruling 5, applied:** gate assignments are recorded as reversible. Moving an entry is a change to its `gate` field, with the reason in the record.
 - **What implementing does not do:** an entry marked implemented records that the ruling was carried out and with what text. It is not the owner's acceptance of that text, which is given separately (ruling 7).
+
+## The owner's direction of 14 December: C2 refinement and C3 continuation
+
+*Received on 14 December, after the C3 rulings were implemented at `c1b3415`. Recorded before implementation. Branch `claude/question-field-1797258795`, started from `c1b3415`. PR #56 stays at `c1b3415`, PRs #54 and #55 are unchanged, and nothing is merged or deployed.*
+
+**What it is.** An owner-directed refinement of PC-WD-04, chiefly §§2, 5, 6, 7 and 10.3 and gates C2–C3. It is recorded in the existing reconciliation ([DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#owner-directed-refinement-14-december-question-oriented-organization)) and in this record. It is not a second roadmap. The owner has not approved C3 for advancement to the integrated landing.
+
+### The direction, verbatim
+
+> Owner direction — C2 refinement and C3 continuation
+>
+> Preserve the current candidate at c1b3415 and the CI results associated with each revision. I am not yet approving C3 for advancement to the integrated landing.
+>
+> While reviewing the specimen, I identified an opportunity to develop the spatial organization of the environment: where the work and projects sit should be informed by the questions being investigated.
+>
+> Treat this as an owner-directed refinement of PC-WD-04, particularly §§2, 5, 6, 7, 10.3 and the C2–C3 gates. Record it within the existing directive reconciliation and decision records. Do not establish a competing roadmap.
+>
+> Investigate the distinction between:
+>
+> * Subjects and phenomena.
+> * Originating questions and uncertainties.
+> * Investigations and their subsequent questions.
+> * Discoveries, creations and interventions.
+> * Published representations of the work.
+> * Questions visitors bring to the environment.
+>
+> Examine how the existing canonical content and computational language can represent these relationships. Extend existing records only where a demonstrated need exists.
+>
+> Develop question-oriented spatial organization
+>
+> The spiral’s three dimensions should accommodate questions concerning what exists, how we understand it and what else is possible.
+>
+> Investigate whether the position of a work can be informed by its originating question, with additional questions and developments extending across the field.
+>
+> An investigation may participate across all three domains. Spatial placement must not establish rank, achievement, fixed taxonomy or unsupported causality.
+>
+> Keep the website route registry, canonical content identities, professional practice areas, evidence records and curated reading paths distinct from the question-oriented representation.
+>
+> Curated reading paths should traverse the environment rather than determine the underlying location of every work.
+>
+> Construction research
+>
+> Develop a comparative interactive specimen using a small set of existing investigations with sufficiently documented questions.
+>
+> Compare:
+>
+> 1. The existing reading-order placement.
+> 2. Question-oriented placement.
+> 3. Representation of an investigation with multiple questions across the domains.
+> 4. A visitor-selected question that reveals relevant investigations through a different perspective.
+>
+> Evaluate potential meanings for altitude, angular position, proximity, trajectories, intersections and changing perspectives. Treat these mappings as construction proposals, not established measurements.
+>
+> Use documented questions where available. Distinguish original questions from reconstructed questions and newly proposed questions. Do not manufacture historical inquiry or semantic relationships.
+>
+> Maintain native navigation, stable identities, accessible reading equivalents, expressive integrity and all existing safeguards.
+>
+> C3 review
+>
+> Present actual working specimens, desktop and mobile compositions, motion and still states, construction recipes, the meaning and limits of each mapping, and a retain/change/reject comparison.
+>
+> Explain what the construction reveals that the current specimen does not.
+>
+> Continue authorized reversible development. Bring consequential spatial, semantic and aesthetic decisions to me at C3. Do not advance the new composition into the integrated homepage until I review it.
+>
+> Preserve PRs #54, #55 and #56 and the current release boundaries. No merge or production deployment.
+
+### The preserved candidate and its CI
+
+The candidate the owner reviewed is `c1b3415`, the head of PR #56. Each revision's checks ran on GitHub Actions (`build`) and Cloudflare Workers Builds, which built a preview only:
+
+| Revision | What it holds | `build` (GitHub Actions) | Workers Builds (preview) |
+|---|---|---|---|
+| `431e84d` | Ledger schema 2 and its test, under the assumption rulings | success, 14 December 14:16 UTC | success |
+| `4b4091b` | The C3 rulings carried out on the specimen pages (decisions 1–3) | success, 14 December 14:20 UTC: 1,411 passed, 18 skipped, none failed | success |
+| `c1b3415` | The verification record for `4b4091b` | success, 14 December 14:29 UTC | success |
+
+The local Chromium run on `4b4091b` is in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md#the-c3-rulings-4b4091b): 498 passed, 1 failed. The failure is an intermittent that predates the PR.
+
+### How it is carried out
+
+- **The candidate stays where it is.** PR #56 stays at `c1b3415`. This work is on a successor branch from that commit, and nothing on #54, #55 or #56 changes.
+- **Investigate before building.** The six distinctions are mapped onto the canonical content and the construction language. A record is extended only where that mapping shows a gap ([findings](DEC-13-LIVING-SPIRAL.md#six-distinctions-in-the-existing-records)).
+- **One comparative specimen**, noindex and linked only from the spiral specimen. It uses a few investigations whose questions are documented, and compares the four arrangements the owner listed. Every question is marked *original*, *reconstructed* or *proposed*, with the case text it rests on.
+- **Every mapping is a proposal.** The meanings of altitude, angle, proximity, trajectories, intersections and perspective are offered for review. None is a measurement or a stated relationship.
+- **Consequential choices come to C3.** The specimen is not built into the homepage.
 
 ## C3 · decide with the specimens
 

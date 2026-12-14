@@ -10,8 +10,13 @@
  * motion can never pass for a revision or an observation. Operator registration, branching and replay stay in the
  * experiment until a surface needs them.
  *
- * Three kinds of link, never interchangeable:
+ * Four kinds of link, never interchangeable:
  * - semantic: a relationship stated by the site's content or structure, which may be read as a fact, with its evidence;
+ * - proposed: a relationship offered for the owner's review (added 14 December 2026 for the question field: a question
+ *   reconstructed from a case, a step whose order the case does not record, a visitor's question and the work it might
+ *   bring forward). It is never read as stated until the owner approves it, and it is never an observation. The
+ *   content model's relationships already distinguish a proposal (`reviewState: 'proposed'`); this is the same
+ *   distinction in the construction language;
  * - simulated: a rule of the model (a filament belongs to its system), which is art or mathematics, never a claim;
  * - spatial: nearness in a view, which says nothing at all.
  *
@@ -23,13 +28,13 @@ import { revisionOf } from './identity'
 export type Json = null | boolean | number | string | readonly Json[] | { readonly [key: string]: Json }
 export type Signal = { readonly value: Json; readonly unit: string | null; readonly evidence: EvidenceKind; readonly sources: readonly string[] }
 export type Entity = { readonly id: string; readonly kind: string; readonly signals: Readonly<Record<string, Signal>> }
-export type LinkSpace = 'semantic' | 'simulated' | 'spatial'
+export type LinkSpace = 'semantic' | 'proposed' | 'simulated' | 'spatial'
 export type Link = { readonly id: string; readonly from: string; readonly to: string; readonly kind: string; readonly space: LinkSpace; readonly evidence: EvidenceKind; readonly rationale: string }
 export type Snapshot = { readonly schema: 2; readonly id: string; readonly revision: string; readonly parent: string | null; readonly branch: string; readonly entities: readonly Entity[]; readonly links: readonly Link[] }
 export type SnapshotDraft = Omit<Snapshot, 'schema' | 'revision'>
 
 const evidenceKinds: readonly EvidenceKind[] = ['artistic', 'mathematical', 'schematic', 'observed', 'hypothetical']
-const spaces: readonly LinkSpace[] = ['semantic', 'simulated', 'spatial']
+const spaces: readonly LinkSpace[] = ['semantic', 'proposed', 'simulated', 'spatial']
 const identifier = /^[a-z][a-z0-9-]*$/
 
 export const signal = (value: Json, unit: string | null = null, evidence: EvidenceKind = 'mathematical', sources: readonly string[] = []): Signal => ({ value, unit, evidence, sources })
@@ -47,8 +52,8 @@ const revisionOfDraft = (draft: SnapshotDraft) => revisionOf({ schema: 2, id: dr
 /**
  * Fails closed: returns the problems found, empty when valid. A snapshot is valid only when its revision matches its
  * content, identities are unique and well formed, every link resolves and says why it exists, every signal is JSON
- * with a known evidence kind, every observation names its sources, and no artistic link is presented as a stated
- * relationship.
+ * with a known evidence kind, every observation names its sources, no artistic link is presented as a stated
+ * relationship, and no proposal is presented as an observation.
  */
 export function checkSnapshot(snapshot: Snapshot): string[] {
   const problems: string[] = []
@@ -73,6 +78,7 @@ export function checkSnapshot(snapshot: Snapshot): string[] {
     if (!link.kind || !link.rationale.trim()) problems.push(`${link.id}: a link says what it is and why it exists`)
     if (!spaces.includes(link.space) || !evidenceKinds.includes(link.evidence)) problems.push(`${link.id}: unknown space or evidence`)
     if (link.space === 'semantic' && (link.evidence === 'artistic' || link.evidence === 'hypothetical')) problems.push(`${link.id}: a stated relationship cannot be artistic or hypothetical`)
+    if (link.space === 'proposed' && link.evidence === 'observed') problems.push(`${link.id}: a proposal is not an observation`)
   }
   return problems
 }
@@ -105,3 +111,5 @@ export function observe(subject: Snapshot, entityId: string, key: string, value:
 
 /** The relationships a reader may be told about: semantic links only, each with its direction, evidence and rationale. */
 export const statedLinks = (subject: Snapshot) => subject.links.filter(link => link.space === 'semantic')
+/** The relationships offered for review: never to be told as stated. */
+export const proposedLinks = (subject: Snapshot) => subject.links.filter(link => link.space === 'proposed')

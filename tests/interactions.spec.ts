@@ -13,7 +13,7 @@ test('every class in the current-edition stylesheets is used somewhere (no dead 
   // Classes assembled at runtime, e.g. `effect-${effect}` or `pc-document--${kind}`.
   const dynamicPrefixes = [...sources.matchAll(/([a-z][\w-]*-)\$\{/g)].map(match => match[1])
   const unused = new Set<string>()
-  for (const file of ['src/design/foundation.css', 'src/design/system.css', 'src/design/motion.css', 'src/design/field.css', 'src/design/living-field.css', 'src/design/field-studies.css', 'src/design/living-spiral.css', 'src/design/tokens.css', 'src/reading/reading.css', 'src/components/intro.css']) {
+  for (const file of ['src/design/foundation.css', 'src/design/system.css', 'src/design/motion.css', 'src/design/field.css', 'src/design/living-field.css', 'src/design/field-studies.css', 'src/design/living-spiral.css', 'src/design/question-field.css', 'src/design/tokens.css', 'src/reading/reading.css', 'src/components/intro.css']) {
     const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     for (const [, name] of css.matchAll(/\.([a-zA-Z][\w-]*)/g)) {
       const literal = new RegExp(`(^|[^\\w-])${name.replace(/-/g, '\\-')}($|[^\\w-])`).test(sources)

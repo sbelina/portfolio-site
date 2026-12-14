@@ -39,6 +39,10 @@ import { domainsSubject, familiesSubject, pathsSubject, studyModel, studyPalette
 import { spiralModel, spiralPalette, spiralStillSvg, spiralSubject } from '../src/construction/living-spiral'
 import { spiralPlacements, zoneNames } from '../src/content/living-spiral'
 import { spiralStillPaths } from '../src/design/LivingSpiral'
+import { questionStillPaths } from '../src/design/QuestionField'
+import { questionFieldModel, questionFieldStillSvg, questionFieldSubject } from '../src/construction/question-field'
+import { fieldInvestigations, visitorQuestions } from '../src/content/question-field'
+import { caseNames } from '../src/content/primary-evidence'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
@@ -79,6 +83,14 @@ for (const alias of projection.aliases) if (alias.kind === 'fragment') {
 }
 const reading = { fixture, entries: projection.entries.filter(entry => entry.kind === 'investigation').map(({ id, path, slug, title, summary, investigation }) => ({ id, path, slug, title, summary, ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation ? { visual: investigation.visual, composition: investigation.composition } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.descriptor ? { descriptor: investigation.descriptor } : {}),
   ...(investigation?.figures?.some(figure => figure.headline) ? { headlines: investigation.figures.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier })) } : {}) })), fragmentRedirects }
+// The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
+const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
+const questionHrefs = new Map(questionFieldData.cases.map(item => [item.slug, item.href]))
+const questionFieldInput = {
+  investigations: fieldInvestigations.filter(item => questionHrefs.has(item.slug)).map(item => ({ ...item, href: questionHrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
+  visitors: visitorQuestions.map(item => ({ ...item, relevant: item.relevant.filter(link => questionHrefs.has(link.slug)) })).filter(item => item.relevant.length),
+  paths: questionFieldData.paths.map(item => ({ id: item.id, label: item.label, cases: item.cases.map(entry => ({ slug: entry.slug })) })),
+}
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
 const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
 if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
@@ -142,7 +154,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'questions' ? { questions: questionFieldData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })
@@ -198,6 +210,12 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
   for (const still of ['wide', 'portrait'] as const) {
     const target = path.join(output, spiralStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, spiralStillSvg(spiral, spiralColours, still))
+  }
+  // The question field's stills (/system/question-field/, noindex): the question arrangement over the same spiral.
+  const questions = questionFieldModel(questionFieldSubject(questionFieldInput), spiral)
+  for (const still of ['wide', 'portrait'] as const) {
+    const target = path.join(output, questionStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(target, questionFieldStillSvg(spiral, questions, spiralColours, still))
   }
 }
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
