@@ -436,6 +436,31 @@ See the PR description for the exact runs. In short, against this build:
 
 WebKit and Firefox run in CI. Review stills and motion clips at 1440 and 375 were taken locally, sent to the owner with the PR, and not committed.
 
+### The question field, 14 December (`b0e63c9`, records `f62221d`)
+
+Reported by criterion. Passing checks establish technical stability only.
+
+- **Computational.**
+  - `npm run build` passed: 27 routes, and the public artifact audit passed (127 files).
+  - `npm run check:deploy` passed.
+  - TypeScript passed: the project and the changed specs.
+  - Full Chromium suite: 507 passed, 1 failed. The failure was the image register: the test asked for a source, rights and alt record for the two new stills. They are now in the register above, and that spec passed on re-run (5 of 5, same build).
+  - Not run: WebKit and Firefox. They run in CI on a pull request, and this branch has none.
+- **Epistemic.**
+  - Every excerpt is checked word for word against the approved release.
+  - Original labels are the cases' own words. Reconstructed questions are marked, and each cites its source.
+  - Reconstructed steps and visitor links are proposals in the subject. A proposal marked observed is refused.
+  - Case identities, routes and paths are read only, and heights never change between arrangements.
+- **Accessibility, automated only.**
+  - At 1440 and 375, the links and zone names on the figure are at least 44px, inside the stage and apart.
+  - There is no sideways scroll.
+  - Under reduced motion nothing loops, and every arrangement still changes.
+  - The page reads without JavaScript.
+  - If the renderer fails, the still and the list remain.
+  - No screen reader or zoom pass was made.
+- **Expressive integrity.** The owner's judgment; not yet given.
+- **Review stills and clips** at 1440 and 390 were taken locally, from the production build. They are on the owner's review page, not committed.
+
 ## Rollback
 
 The specimen is additive. Reverting its commit removes the page, its images and its tests; the field studies, PR #54 and the homepage are unaffected.
