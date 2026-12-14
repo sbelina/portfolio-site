@@ -347,6 +347,97 @@ Provenance, wording authorship, approval and representational use are recorded s
 - **The discovery-form study** is recorded in DEC-13-EXPRESSIVE-INTEGRITY as a C1/C6 observation, with its implications for C2–C4. No case is rewritten.
 - **The I01–I43 reconciliation and the D01–D05 evaluation** are recorded in DEC-13-LIVING-SPIRAL beside the gate ledger. Each status there is an observation of this revision, not an architectural guarantee.
 
+## The owner's C3 rulings of 14 December: the question field continues
+
+*Received on 14 December, after the second question-field review (`43713fd`; review page at revision `249e212`). Recorded before implementation, on the same branch, `claude/question-field-1797258795` (draft PR #57, stacked on PR #56).*
+
+The reviewed state is preserved: the branch at `249e212` and that commit's Workers preview, the four-case composition kept reachable on the specimen, and its verification records. C3 stays open. Nothing here is merged or deployed by an agent.
+
+### The rulings, verbatim
+
+> C3 — Question field continuation and rulings
+>
+> Retain the question-oriented geography as the intended direction. The current specimen establishes useful construction discoveries, but I am not yet approving the final spatial composition.
+>
+> 1. Question scope
+>
+> Retain ring size and dotted connections as experimental representations.
+>
+> Question scope is contextual. The knowledge model admits overlapping inquiries, multiple broader relationships and different depths of investigation.
+>
+> A two-level hierarchy is one possible projection of those relationships, rather than a required structure of knowledge.
+>
+> Investigate size, containment, connectivity and selective emphasis as alternative representations of scope.
+>
+> 2. Questions and geography
+>
+> Preserve interpretive questions as attributed interpretations. My own formulations can be introduced alongside them.
+>
+> Distinguish historical originating questions from present interpretive anchors. An approved source passage supports interpretation; it does not independently establish that an inferred question was historically articulated.
+>
+> Continue investigating angular position and proximity. Alphabetical meridians provide a construction baseline, but the question-oriented geography should explore additional dimensions of the questions and subjects represented.
+>
+> Spatial projection has no operation capable of establishing semantic relationships, rank, causality or historical provenance.
+>
+> 3. Discovery forms
+>
+> Retain the finding concerning the influence of the case template.
+>
+> Develop a representation contract capable of accommodating heterogeneous discoveries, including distinctions, mechanisms, relationships, decompositions, absences, capabilities, creations and questions.
+>
+> These are examples of possible expressions, rather than a compulsory classification system.
+>
+> Investigate this during C4 and reconcile existing editorial representations at C6 through the established approval process.
+>
+> Preserve Related. Not equivalent. as an expression of my intellectual practice.
+>
+> 4. Visitor questions
+>
+> Support questions originating from different sources, including my work, attributed interpretations, generative proposals and visitors themselves.
+>
+> Visitor-introduced questions can operate within temporary local perspectives. Persistent collection requires an independently authorized consent and storage operation.
+>
+> A visitor perspective has no capability to alter canonical knowledge.
+>
+> 5. Construction scope
+>
+> Extend the question-field research specimen to the remaining five published investigations.
+>
+> Evaluate whether its construction accommodates the differences between them without forcing artificial similarities or unsupported historical accounts.
+>
+> Compare the resulting compositions, density, label behavior, navigation, motion and mobile experience.
+>
+> 6. Authority boundary
+>
+> Prepare a reviewable proposal for structurally separating agent development capabilities from owner-controlled release authorization.
+>
+> Identify GitHub administrative and bypass privileges, branch protection, merge authorization and Cloudflare production deployment capabilities.
+>
+> Explain which permission changes require my intervention. Preserve preview development, testing and reversible construction work.
+>
+> The authority to alter the production authorization boundary remains separately controlled.
+>
+> Checkpoint
+>
+> Record these as refinements of the existing C2–C3 research, with architectural implications for C4 and editorial implications for C6.
+>
+> Preserve the current specimens and PR ancestry. C3 remains open for my evaluation of the actual experience. No integrated landing or production release is approved.
+
+### What the rulings decide, and what they leave open
+
+- **Decided.**
+  - Question-oriented geography stays the intended direction.
+  - Ring size and dotted connections stay, as experiments.
+  - Interpretive questions stay, attributed to whoever interpreted.
+  - "Related. Not equivalent." stays, as the owner's practice.
+  - The specimen extends to all nine published investigations.
+- **Not decided.**
+  - The final spatial composition.
+  - Any discovery classification. The forms named are examples.
+  - Any persistent collection of visitors' questions. That needs its own consent and storage authorization.
+  - Any change to the authority boundary. Claude prepares a proposal only, and changes no permission.
+- **Recorded as.** Refinements of the C2–C3 research. The architectural implications go to C4, the editorial implications to C6. They are listed in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md).
+
 ## C3 · decide with the specimens
 
 ### 1. The specimen pages speak to the owner, not to visitors
@@ -401,6 +492,8 @@ Provenance, wording authorship, approval and representational use are recorded s
 ### 17. Where a work sits: question-oriented placement
 
 **Ruled 14 December** ([verbatim](#the-decisions-verbatim)): "Continue developing question-oriented spatial representation as the intended organization of work within the exploratory field. Retain reading order as an independent navigational operation." The question field stays a research specimen; no integrated landing is approved. The ruling chose none of the options below as written. It takes (a) as the direction and keeps (b)'s reading order as an operation of its own. It answers (c) with: "The ability to represent an inquiry spatially is independent of whether its originating question was documented contemporaneously." The options are kept as considered.
+
+**Continued 14 December** ([C3 rulings](#the-owners-c3-rulings-of-14-december-the-question-field-continues)): "Retain the question-oriented geography as the intended direction. … I am not yet approving the final spatial composition." A work is placed by a present interpretive anchor, which is kept distinct from a historical originating question.
 
 *Added 14 December, at the owner's [direction](#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation). Decided with the question field specimen on `/system/question-field/` (branch `claude/question-field-1797258795`, draft PR #57).*
 
