@@ -32,6 +32,25 @@ See [the integrated development and SEO release](INTEGRATED-SEO-RELEASE.md), [SE
 
 **Active creative directive, 9 December:** the [Unified Website Directive v2.1](PC-WD-02-WEBSITE-DIRECTIVE.md) (public copy) is the single creative, design, content-structure and technical restructuring directive; [its reconciliation record](DEC-09-WEBSITE-DIRECTIVE-V21.md) holds the route ledger, conflicts, decision register, V19 measurements, gate status and rollback. The architecture itself is in [CONSTRUCTION.md](../design-system/CONSTRUCTION.md). [The G5 validation of G3 and G4](DEC-10-G5-VALIDATION.md) (10 December) records the combined build's regression, accessibility, performance and privacy checks, the merge order for PRs #48 and #49, and what remains untested. [The G3 revision](DEC-10-G3-REVISION.md) (10–11 December) corrects one date and drops the company's size from the foresight line (PR #51), then shows the career as one record in two views, by time and by Test, Show, Enable (PR #52), and links each move on Practice to it (PR 3).
 
+**Review candidate, 13 December:** [the living field](DEC-13-LIVING-FIELD.md) integrates the owner's PC-EX-01 landing candidate as the homepage figure, on the Phase II system language and the route registry, with a same-origin weather route; it retires the Threshold entrance. It governs nothing until the owner merges it; its open decisions are listed at the end.
+
+**Successor candidate, 13 December:** [field studies](DEC-13-FIELD-STUDIES.md) develops three alternatives to the living field (swept families, curated paths, three domains) as working specimens on a noindex page, `/system/field-studies/`, from principles in two private owner references. It is stacked on the living-field candidate, changes no public page, and governs nothing until the owner decides; its provisional checkpoints stand in for a directive (PC-WD-04) that was named but never supplied.
+
+**Construction specimen, 13 December:** [the living spiral](DEC-13-LIVING-SPIRAL.md) brings the three studies together, as the owner decided the same day: F1 is its construction, F2 its navigation (the paths become a lens), and F3 its organization. It is one three-dimensional environment rising from what exists, through how we understand it, into what else is possible, with its own phone composition. It lives on the noindex `/system/living-spiral/`, now with the master directive's construction studies S01–S08 as live switches against the first build. It also has six lenses and one bounded hypothesis. The specimens wait at gate C3 for the owner. The homepage is unchanged until the owner approves a landing (C5).
+
+**Master directive PC-WD-04, received 13 December (private; no public copy):** it governs the successor to PR #54 through gates C0–C10, with owner checkpoints at C3 and C9. It sets the homepage H1, the spiral, the Explore landing with Read site, motion, lenses and weather. For those, it supersedes conflicting homepage copy and the Threshold.
+
+It does not supersede:
+
+- the evidence and privacy rules;
+- content identity and accessibility;
+- approved claims and the release workflow;
+- canonical routes;
+- the typefaces and the semantic colours;
+- the intro contract.
+
+Its gate ledger, acceptance status and C1 seed audit are in [DEC-13-LIVING-SPIRAL.md](DEC-13-LIVING-SPIRAL.md).
+
 Historical, superseded by v2.1: the [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) (handoff PC-BA-01: construction modules, Claims lenses, role map and contents rail). Its implementation stays; its hero sequence and execution plan no longer govern.
 
 The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.

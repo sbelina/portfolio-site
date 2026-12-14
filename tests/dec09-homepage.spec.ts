@@ -8,7 +8,7 @@ import { areaStartingPoints } from '../src/content/engagement'
  * background"; "Evidence: my account" did nothing on every case; the homepage "still feels way too long", with a
  * recommended order (identity, value and contact; selected work; capabilities and deliverables; professional
  * experience; practice and intellectual work; next steps). The handoff of the same day (T01, E09) moved the cosmos
- * back to the intro only and gave the hero the Threshold figure.
+ * back to the intro only and gave the hero the Threshold figure; the living field replaced it on 13 December.
  */
 const origin = 'http://127.0.0.1:4175'
 const turning = (page: import('@playwright/test').Page) => page.evaluate(() => document.getAnimations().filter(animation => (animation as CSSAnimation).animationName === 'pc-cosmos-turn').length)
@@ -31,30 +31,27 @@ test('the homepage follows the owner’s order: professional evidence first, the
   expect(home).not.toContain('pc-interlude')
 })
 
-test('the hero sits on the observatory surface beside the Threshold figure, which never adds sideways scrolling', async ({ browser }) => {
-  // Handoff T01 (9 December): the homepage figure is the helical Threshold, a still first; the swirling cosmos
-  // stays in the /lab/ intro. tests/construction.spec.ts covers the figure's motion gate and fallbacks.
+test('the hero sits on the observatory surface over the living field, which never adds sideways scrolling', async ({ browser }) => {
+  // PC-EX-01 living-field candidate (13 December) replaced the Threshold as the homepage figure; the swirling cosmos
+  // stays in the /lab/ intro. tests/living-field.spec.ts covers the field's motion, controls and fallbacks.
   for (const width of [320, 375, 768, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'no-preference' })
     try {
       const page = await context.newPage()
+      await page.route('**/api/conditions**', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"status":"unavailable"}' }))
       await page.goto(`${origin}/`)
       const hero = page.locator('.pc-hero')
       await expect(hero).toHaveAttribute('data-surface', 'observatory')
       await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
-      // Above 961px, with motion allowed, the entrance runs once and settles on the still, or gives way to it on an
-      // engine too slow to draw it (directive v2.1 §6; tests/construction.spec.ts covers both); below, the still is
-      // the figure from the start.
-      const figure = hero.locator('.pc-threshold')
-      await expect(figure).toHaveAttribute('data-entrance', width > 961 ? /running|settled|failed/ : 'none')
-      await expect(figure).toHaveAttribute('data-entrance', /^(settled|none|failed)$/, { timeout: 12_000 })
-      await expect(figure).toHaveAttribute('data-mode', 'still')
-      await expect(figure.locator('.pc-threshold-still')).toBeVisible()
+      const figure = hero.locator('.pc-living')
+      await expect(figure).toHaveAttribute('data-mode', 'live')
+      await expect(figure.locator('.pc-living-canvas')).toBeVisible()
       // The words come first and stay reachable.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'See the case studies' })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width)).toBe(true)
-      // Nothing on the homepage turns on its own (E09: nothing moves just to decorate).
+      // No CSS animation turns on the homepage. The field's motion is drawn, can be paused, and stops off screen
+      // (the owner's living-field candidate supersedes E09 here; docs/codex/DEC-13-LIVING-FIELD.md).
       expect(await turning(page)).toBe(0)
     } finally { await context.close() }
   }

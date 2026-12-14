@@ -6,7 +6,9 @@
 @import './system.css';
 @import './motion.css';
 @import './field.css';
-@import './threshold.css';
+@import './living-field.css';
+@import './field-studies.css';
+@import './living-spiral.css';
 @import '../construction/construction.css';
 @import '../components/public-navigation.css';
 @import '../components/experiment-note.css';
@@ -329,27 +331,36 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .build-index .pc-pattern .pc-fold-body > .pc-text-link { margin-top: 1.5rem; }
 .build-index > .pc-band--thinking { border-top: 1px solid var(--line); padding-top: clamp(2.5rem, 5vw, 4rem); }
 /* The hero is a full-width observatory band (owner, 9 December). The words come first in the document. At 961px and
-   below the Threshold follows them as a 4:3 figure. Above 961px (website directive v2.1 §6) the Threshold is the band's
-   background, from screen edge to screen edge, and the words sit on the band's own ground: a solid scrim of the paper
-   colour runs under the whole copy column and clears a little past it, before the art's point and opening, so the
-   measured contrast of the words never depends on the art. The page clips the art at the screen edge, so it never adds
-   sideways scrolling. */
+   below the living field follows them: its stage runs from screen edge to screen edge, its destinations sit on it once
+   it is live (listed under it before), and its console stacks under it. Above 961px (PC-EX-01 living-field candidate,
+   13 December) the field is the band's background and the band is a two-row grid: the words, with the field's region
+   beside them, then the console under both. The words sit on the band's own ground: a solid scrim of the paper colour
+   runs under the whole copy column and clears a little past it, so the measured contrast of the words never depends
+   on the art. Positioned parts of the figure are placed against the band, so the stage and the live destinations
+   share one box. The page clips the art at the screen edge, so it never adds sideways scrolling. */
 .build-index > .pc-hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); padding-block: clamp(2.5rem, 6vw, 5rem); }
-.pc-site:has(.pc-threshold) { overflow-x: clip; }
+.pc-site:has(:is(.pc-living, .pc-spiral)) { overflow-x: clip; }
 .build-index > .pc-hero .pc-hero-copy { max-width: 46rem; }
+.build-index > .pc-hero .pc-living-stage, .build-index > .pc-hero .pc-living[data-mode="live"] .pc-living-points { margin-inline: calc(50% - 50vw); }
 @media (width > 961px) {
   .build-index > .pc-hero {
     /* The main column's gutter and inner width, and where the copy starts from the screen's left edge. */
     --hero-gutter: clamp(1.25rem, 5vw, 2rem);
     --hero-copy: min(43rem, (min(100vw, 80rem) - 2 * var(--hero-gutter)) * .56);
     --hero-inset: calc(50vw - min(100vw, 80rem) / 2 + var(--hero-gutter));
-    padding-block: clamp(3rem, 4.5vw, 4rem);
+    /* Room under the words for the console, kept the same before and after the field is live. */
+    --living-console: 15rem;
+    grid-template-columns: var(--hero-copy) minmax(0, 1fr); grid-template-rows: auto minmax(var(--living-console), auto); column-gap: 1.5rem; row-gap: var(--space-6);
+    padding-block: clamp(3rem, 4.5vw, 4rem) clamp(2rem, 3vw, 3rem);
   }
-  .build-index > .pc-hero .pc-hero-copy { position: relative; z-index: 1; max-width: var(--hero-copy); }
-  .build-index > .pc-hero .pc-threshold { position: absolute; z-index: 0; inset: 0 calc(50% - 50vw); display: block; }
-  .build-index > .pc-hero .pc-threshold-stage { position: absolute; inset: 0; aspect-ratio: auto; }
-  .build-index > .pc-hero .pc-threshold-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--paper) calc(var(--hero-inset) + var(--hero-copy) + 1.5rem), transparent calc(var(--hero-inset) + var(--hero-copy) + 1.5rem + clamp(4rem, 9vw, 9rem))); }
-  .build-index > .pc-hero .pc-threshold-caption { position: absolute; z-index: 1; right: var(--hero-inset); bottom: var(--space-4); max-width: calc(100vw - 2 * var(--hero-inset) - var(--hero-copy) - 10.5rem); padding: var(--space-1) var(--space-2); background: var(--paper); flex-direction: column; align-items: flex-end; }
+  .build-index > .pc-hero .pc-hero-copy { position: relative; z-index: 1; grid-area: 1 / 1; max-width: var(--hero-copy); }
+  .build-index > .pc-hero .pc-living { position: static; grid-area: 1 / 1 / 3 / 3; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+  .build-index > .pc-hero :is(.pc-living-stage, .pc-living[data-mode="live"] .pc-living-points) { position: absolute; grid-area: auto; inset: 0 calc(50% - 50vw); margin: 0; aspect-ratio: auto; }
+  .build-index > .pc-hero .pc-living-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--paper) calc(var(--hero-inset) + var(--hero-copy) + 1.5rem), transparent calc(var(--hero-inset) + var(--hero-copy) + 1.5rem + clamp(4rem, 9vw, 9rem))); }
+  .build-index > .pc-hero .pc-living[data-mode="still"] .pc-living-points { grid-area: 2 / 1; align-self: end; position: relative; z-index: 2; }
+  .build-index > .pc-hero .pc-living-console { grid-area: 2 / 1 / 3 / 3; display: grid; grid-template-columns: subgrid; align-items: end; position: relative; z-index: 3; }
+  .build-index > .pc-hero .pc-living-inspector { grid-column: 2; justify-self: end; width: min(100%, 24rem); }
+  .build-index > .pc-hero .pc-living-caption { position: absolute; z-index: 2; top: var(--space-5); right: var(--hero-inset); max-width: 16rem; text-align: right; }
 }
 .build-index .pc-section-heading { margin-bottom: 1.5rem; }
 .pc-main .pc-lead, .pc-main .pc-cta-lead, .pc-main .pc-pattern-lead { font-size: 1.25rem; line-height: 1.55; }

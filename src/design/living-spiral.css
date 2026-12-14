@@ -1,0 +1,120 @@
+/*
+ * The living spiral specimen (src/design/LivingSpiral.tsx, /system/living-spiral/; 13 December 2026, for owner
+ * review). The still and the reading alternative after the band are the complete resting state; the canvas covers the
+ * still only once it has drawn (data-mode="live"), and the destinations, cases and zone names then sit on it, placed
+ * by the renderer. Nothing fades.
+ *
+ * Compositions: on a wide screen the band is the spiral's ground, the words sit on a solid scrim at the left and the
+ * console runs under both; on a phone the words come first, then a portrait stage in which the spiral is scaled to
+ * the width (its bed and crown run past the edges) and the zone names line the left edge; tablets get a wide stage.
+ */
+@layer pc-components {
+  .pc-spiral-specimen a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+  .pc-spiral-band {
+    --band-gutter: clamp(1.25rem, 5vw, 2rem);
+    --band-inset: max(var(--band-gutter), calc(50vw - 40rem + var(--band-gutter)));
+    position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-5);
+    /* The document column is left-aligned and narrower than the page, so the band reaches the viewport's edges from
+       the page column's edge (the same gutter as .pc-main), not from its own centre. */
+    width: 100vw; margin-inline: calc(min(100vw, 80rem) / 2 - 50vw - var(--band-gutter)) 0; padding-block: clamp(1.5rem, 4vw, 3rem); background: var(--paper); color: var(--ink);
+  }
+  .pc-spiral-copy { min-width: 0; padding-inline: var(--band-inset); }
+  .pc-spiral-copy .pc-identity { margin-bottom: var(--space-3); }
+  .pc-spiral-copy h1 { max-width: 19ch; margin: 0 0 var(--space-5); font-size: clamp(1.75rem, 3.3vw, 3.2rem); line-height: 1.12; text-wrap: balance; }
+  .pc-spiral-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin: 0; }
+
+  .pc-spiral { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; min-width: 0; }
+  .pc-spiral-bypass:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pc-spiral-bypass:focus { position: absolute; z-index: 5; top: var(--space-2); left: var(--band-inset); display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-4); background: var(--ink); color: var(--paper); }
+
+  .pc-spiral-stage { position: relative; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper); }
+  .pc-spiral-stage picture, .pc-spiral-still, .pc-spiral-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pc-spiral-still { object-fit: cover; object-position: 74% 50%; }
+  .pc-spiral-canvas { display: none; touch-action: pan-y; cursor: grab; }
+  .pc-spiral-canvas:active { cursor: grabbing; }
+  .pc-spiral-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .pc-spiral[data-mode="live"] .pc-spiral-canvas { display: block; }
+  .pc-spiral[data-mode="live"] .pc-spiral-still { visibility: hidden; }
+
+  /* Labels on the live figure, each placed by the renderer (a translate from the stage's corner). A label is at least
+     44px tall. A docked label (its point is out of view) shows an arrow toward its point instead of a dot. */
+  .pc-spiral-points { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .pc-spiral-points :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+  .pc-spiral-points :is(a, .pc-spiral-zone) { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid color-mix(in oklab, var(--line) 55%, transparent); border-radius: var(--radius); background: color-mix(in oklab, var(--paper) 72%, transparent); color: var(--ink); font: 600 .8125rem/1.2 var(--font-main); white-space: nowrap; text-decoration: none; pointer-events: auto; cursor: pointer; }
+  .pc-spiral-points :is(a, .pc-spiral-zone)::before { content: ""; flex: none; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--ramp-silver-5); box-shadow: 0 0 0 .15rem var(--signal-art); }
+  .pc-spiral-points .pc-spiral-zone { color: var(--muted); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-spiral-points .pc-spiral-zone::before { width: .75rem; height: 1px; border-radius: 0; background: currentColor; box-shadow: none; }
+  .pc-spiral-points .pc-spiral-zone[aria-pressed="true"] { border-color: var(--signal); background: var(--panel-2); color: var(--signal); }
+  .pc-spiral-points :is(a, .pc-spiral-zone):is(:hover, :focus-visible) { z-index: 1; border-color: var(--signal); }
+  .pc-spiral-points :is(a, .pc-spiral-zone)[data-dock]::before { width: .5rem; height: .4375rem; border-radius: 0; background: var(--signal); box-shadow: none; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .pc-spiral-points :is(a, .pc-spiral-zone)[data-dock="down"]::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .pc-spiral-order { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--signal-art); color: var(--paper); font-size: .6875rem; }
+
+  /* The console: lenses, path, tools, form and weather, then what is being inspected. Only there once live. */
+  .pc-spiral-console { display: grid; gap: var(--space-4); min-width: 0; padding-inline: var(--band-inset); font-size: .8125rem; line-height: 1.45; }
+  .pc-spiral-console p { margin: 0; }
+  .pc-spiral-panel, .pc-spiral-inspector { display: grid; gap: var(--space-2); min-width: 0; }
+  .pc-spiral-panel { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+  .pc-spiral-detail, .pc-spiral-motion, .pc-spiral-weather p, .pc-spiral-inspector p { color: var(--muted); }
+  .pc-spiral-set, .pc-spiral-tools, .pc-spiral-weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+  .pc-spiral-set legend { float: left; margin-right: var(--space-2); padding: 0; color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-spiral-console :is(button, select) { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+  .pc-spiral-console :is(button, select):hover { border-color: var(--signal); color: var(--signal); }
+  .pc-spiral-console select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pc-spiral-console button[aria-pressed="true"] { border-color: var(--signal); background: var(--panel-2); color: var(--signal); }
+  .pc-spiral-tools label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
+  .pc-spiral-inspector { align-content: start; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--signal); background: var(--panel); }
+  .pc-spiral-kind { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-spiral-console .pc-spiral-title { color: var(--ink); font: 600 var(--step-1)/1.25 var(--font-second); }
+  .pc-spiral-status, .pc-spiral-note { font-size: .75rem; }
+  .pc-spiral-weather p { flex: 1 1 12rem; }
+  .pc-spiral-weather .pc-spiral-note { flex-basis: 100%; }
+  .pc-spiral-caption { padding-inline: var(--band-inset); color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+  /* The hypothesis (Possibilities lens), the construction studies, the fixtures and the evidence of a mark. */
+  .pc-spiral-hypothesis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+  .pc-spiral-hypothesis label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
+  .pc-spiral-hypothesis input { width: min(100%, 14rem); min-height: 2.75rem; accent-color: var(--signal); }
+  .pc-spiral-hypothesis output { color: var(--ink); }
+  .pc-spiral-hypothesis p { flex-basis: 100%; color: var(--muted); }
+  .pc-spiral-console button:disabled { opacity: .55; cursor: default; }
+  .pc-spiral-studies { display: grid; gap: var(--space-2); min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .pc-spiral-studies summary { min-height: 2.75rem; padding-block: var(--space-2); color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .pc-spiral-studies > p { color: var(--muted); }
+  .pc-spiral-studies[open] { gap: var(--space-3); }
+  .pc-spiral-baseline { color: var(--muted); font-size: .6875rem; font-weight: 600; letter-spacing: .08em; }
+  .pc-spiral-fixtures { flex-basis: 100%; }
+  .pc-spiral-evidence { display: grid; gap: var(--space-1); margin: 0; padding-left: 1.1rem; color: var(--muted); }
+
+  /* The reading alternative and the notes. */
+  .pc-spiral-zones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-5); margin-block: var(--space-4) var(--space-6); }
+  .pc-spiral-zones section { min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .pc-spiral-zones :is(h3, h4) { margin: 0 0 var(--space-2); }
+  .pc-spiral-zones :is(ul, ol) { margin: var(--space-3) 0 0; padding-left: 1.1rem; }
+  .pc-spiral-zones li { margin-bottom: var(--space-2); }
+  .pc-spiral-zones li > span { color: var(--muted); }
+  .pc-spiral-built { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-5); margin: var(--space-4) 0 0; }
+  .pc-spiral-built div { min-width: 0; }
+  .pc-spiral-built dt { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-spiral-built dd { margin: var(--space-1) 0 0; }
+
+  /* Phones: a portrait stage (the phone composition) and the portrait still. */
+  @media (max-width: 39.99rem) {
+    .pc-spiral-stage { aspect-ratio: 2 / 3; }
+    .pc-spiral-still { object-position: 50% 50%; }
+  }
+  /* Wide screens: the spiral is the band's ground; the words sit on a solid scrim at the left; the console runs under. */
+  @media (width > 961px) {
+    .pc-spiral-band {
+      --band-copy: min(38rem, (min(100vw, 80rem) - 2 * var(--band-gutter)) * .48);
+      grid-template-columns: calc(var(--band-inset) + var(--band-copy)) minmax(0, 1fr); grid-template-rows: clamp(34rem, 78svh, 52rem) auto;
+      padding-block: 0 var(--space-5);
+    }
+    .pc-spiral-copy { position: relative; z-index: 3; grid-area: 1 / 1; align-self: center; padding-inline: var(--band-inset) 0; }
+    .pc-spiral { grid-area: 1 / 1 / 3 / 3; grid-template-columns: subgrid; grid-template-rows: subgrid; row-gap: var(--space-5); }
+    .pc-spiral-stage { grid-area: 1 / 1 / 2 / 3; aspect-ratio: auto; }
+    .pc-spiral-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, var(--paper) calc(var(--band-inset) + var(--band-copy) + 1rem), transparent calc(var(--band-inset) + var(--band-copy) + clamp(4rem, 8vw, 8rem))); }
+    .pc-spiral-console { grid-area: 2 / 1 / 3 / 3; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: var(--space-5); align-items: start; }
+    .pc-spiral-caption { position: absolute; z-index: 2; top: var(--space-4); right: var(--band-inset); max-width: 16rem; padding: 0; text-align: right; }
+  }
+}

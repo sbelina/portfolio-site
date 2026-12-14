@@ -241,6 +241,54 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "pc-living-about-investigations",
+      "destination": "/#pc-living-about-investigations",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-practice",
+      "destination": "/#pc-living-about-practice",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-writing",
+      "destination": "/#pc-living-about-writing",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-observatory",
+      "destination": "/#pc-living-about-observatory",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-about",
+      "destination": "/#pc-living-about-about",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-collaborate",
+      "destination": "/#pc-living-about-collaborate",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-contact",
+      "destination": "/#pc-living-about-contact",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-living-about-atlas",
+      "destination": "/#pc-living-about-atlas",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "selected-work",
       "destination": "/#selected-work",
       "source": "new reading gateway/bootstrap",

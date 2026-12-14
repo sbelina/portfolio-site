@@ -1,0 +1,60 @@
+/*
+ * The living field (src/design/LivingField.tsx). The still and the list of destinations are the complete resting state;
+ * the canvas covers the still only once it has drawn (data-mode="live"), and the same links then sit on the field as its
+ * labels. Nothing fades. The homepage places the figure in its hero band (foundation.css); here it is the figure itself.
+ * Phones get a taller stage, so the labels have room; tablets a wider one.
+ */
+@layer pc-components {
+  .pc-living { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; min-width: 0; }
+  .pc-living-bypass:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pc-living-bypass:focus { position: absolute; z-index: 5; top: var(--space-2); left: 0; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--space-4); background: var(--ink); color: var(--paper); }
+
+  .pc-living-stage { position: relative; grid-row: 1; grid-column: 1; min-height: 0; aspect-ratio: 5 / 6; overflow: hidden; background: var(--paper); }
+  .pc-living-still, .pc-living-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pc-living-still { object-fit: cover; object-position: 72% 50%; }
+  .pc-living-canvas { display: none; touch-action: pan-y; cursor: grab; }
+  .pc-living-canvas:active { cursor: grabbing; }
+  .pc-living-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+  .pc-living[data-mode="live"] .pc-living-canvas { display: block; }
+  .pc-living[data-mode="live"] .pc-living-still { visibility: hidden; }
+
+  /* Destinations: a plain list of links beside the still; on the live field, the same links as labels, each placed by
+     the renderer (a translate from the stage's corner). A label is at least 44px tall, so it is an easy target. */
+  .pc-living-points { grid-row: 2; grid-column: 1; min-width: 0; }
+  .pc-living-points ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .pc-living-list-label { margin: 0 0 var(--space-2); color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-living-points a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: var(--space-1) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in oklab, var(--paper) 88%, transparent); font-size: .8125rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+  .pc-living-points a::before { content: ""; flex: none; margin-right: var(--space-2); width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--ramp-silver-5); box-shadow: 0 0 .6rem .2rem var(--signal-art); }
+  .pc-living-points a:is(:hover, :focus-visible) { border-color: var(--signal); }
+  .pc-living[data-mode="live"] .pc-living-points { grid-row: 1; position: relative; z-index: 2; pointer-events: none; }
+  .pc-living[data-mode="live"] .pc-living-list-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pc-living[data-mode="live"] .pc-living-points a { position: absolute; top: 0; left: 0; pointer-events: auto; }
+  .pc-living[data-mode="live"] .pc-living-points a:is(:hover, :focus-visible) { z-index: 1; }
+
+  /* The console: lenses and tools, then what is being inspected and the weather. Only there once the field is live. */
+  .pc-living-console { display: grid; gap: var(--space-4); min-width: 0; font-size: .8125rem; line-height: 1.45; }
+  .pc-living-console p { margin: 0; }
+  .pc-living-panel, .pc-living-inspector { display: grid; gap: var(--space-2); min-width: 0; }
+  .pc-living-panel { padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+  .pc-living-lens-detail, .pc-living-motion, .pc-living-weather p, .pc-living-inspector p { color: var(--muted); }
+  .pc-living-tools, .pc-living-lenses, .pc-living-weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; }
+  .pc-living-lenses { margin: 0; padding: 0; border: 0; }
+  .pc-living-lenses legend { float: left; margin-right: var(--space-2); padding: 0; color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-living-console :is(button, select) { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+  .pc-living-console :is(button, select):hover { border-color: var(--signal); color: var(--signal); }
+  .pc-living-console select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pc-living-console button[aria-pressed="true"] { border-color: var(--signal); color: var(--signal); background: var(--panel-2); }
+  .pc-living-tools label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
+  .pc-living-tools input { width: 6.5rem; accent-color: var(--signal); }
+  .pc-living-inspector { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--signal); background: color-mix(in oklab, var(--paper) 92%, transparent); }
+  .pc-living-kind { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-living-console .pc-living-title { color: var(--ink); font: 600 var(--step-1)/1.25 var(--font-second); }
+  .pc-living-status, .pc-living-note { font-size: .75rem; }
+  .pc-living-weather p { flex: 1 1 12rem; }
+  .pc-living-weather .pc-living-note { flex-basis: 100%; }
+
+  .pc-living-caption { color: var(--muted); font-size: .8125rem; line-height: 1.45; }
+
+  @media (min-width: 40rem) { .pc-living-stage { aspect-ratio: 16 / 10; } }
+  @media (width > 961px) { .pc-living-console { gap: var(--space-4) 1.5rem; } }
+}
