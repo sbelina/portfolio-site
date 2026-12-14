@@ -334,6 +334,28 @@ Every element of the spiral, what it is for, its evidence kind and what it must 
 | Spectral palette | A twelve-step spectral ramp whose lightness rises and falls | Spectral richness kept (decision 6) | Art | A measurement scale: nothing is encoded, so there is no legend |
 | Viewpoints (S01) | A change of projection | Seeing the form as rings within rings, or as heights | View only | A change in the subject |
 
+### The question field (14 December)
+
+At Sami Belina's direction of 14 December, the question field on `/system/question-field/` places four investigations by the questions they investigate, over the spiral's body ([refinement](DEC-13-LIVING-SPIRAL.md#owner-directed-refinement-14-december-question-oriented-organization)). Its kinds are carried in its subject (`src/construction/question-field.ts`).
+
+**Provenance of its words:**
+- Excerpts from the cases are the owner-approved case text, verbatim, and a test checks them against the release.
+- Labels of original elements are the same words.
+- Reconstructed questions, the three visitors' questions and all other page copy are generated proposals by Claude, for the owner's review.
+- The analysis sections are Claude's observations, attributed on the page as such.
+
+| Element | Built from | Intention | Kind | Not to be read as |
+|---|---|---|---|---|
+| Where a work sits (ember ring) | The originating question's place; in the baseline, the reading path's strand | Where an inquiry starts, as a proposal | Place: hypothetical. Link: schematic | A rank, a classification or an achievement |
+| An element's height | The domain it concerns, in the spiral's bands | What exists, how we understand it, what else is possible | Hypothetical, proposed by Claude | Maturity, importance, progress or time |
+| An element's angle | The investigation's meridian, alphabetical; the order the case lists it | Separation | Art | Similarity, subject, practice area or path |
+| Question rings, solid and dashed | The case's own words, or Claude's reconstruction | Whose wording it is, visibly | Words: schematic, or hypothetical | A question the owner asked, where it is dashed |
+| Steps, solid and dashed | The order the case records, or Claude's reconstruction | How one inquiry moved between domains | Recorded: schematic. Reconstructed: proposed | Cause, or progress |
+| A change returning to what exists | The case's status (in use) and its record of what changed | A possibility that became part of what exists | Schematic | A measured effect |
+| Reading paths (ember lines) | `workPaths` order among the cases shown | The curated order, traveling through the field | Order: schematic. Course: art | A place for the work, or anything stated by the course |
+| A visitor's question and its dashed steel lines | Three questions and six links written by Claude | Whether a question from outside can gather work across the paths | Proposed | A question a visitor asked, or a relationship the site states |
+| A perspective | Meridians moved for a visitor's question or a followed investigation | Bringing work forward to be read together | View only | A relationship between the work brought forward |
+
 ## Acceptance for the addendum
 
 The addendum's eight review gates, numbered EA1–EA8 here, alongside A01–A15. *Revised 14 December under owner ruling 7: "Report completed activities, automated validation, reviewer judgments and owner acceptance separately."* The reviewer's judgment is the assistant's; it is not acceptance. Owner acceptance is recorded only where the owner gave it.

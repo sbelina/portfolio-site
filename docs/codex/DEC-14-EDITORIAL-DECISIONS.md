@@ -296,6 +296,44 @@ The local Chromium run on `4b4091b` is in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-E
 - **Recommendation (AI).** None on F3 until the owner states its function. Correct the type label and F1's name.
 - **Ledger.** C1-D-043, C1-D-044, C1-D-045, C1-D-036. C1-D-037 is assigned to PR #54's branch.
 
+### 17. Where a work sits: question-oriented placement
+
+*Added 14 December, at the owner's [direction](#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation). Open. Decide with the question field specimen on `/system/question-field/` (branch `claude/question-field-1797258795`).*
+
+- **Context.**
+  - In the living spiral, each case sits on its reading path's strand, at a height set by its order in the path.
+  - The question field places four investigations instead by the domain their originating question concerns. It draws each investigation's later questions, discoveries and changes across the domains.
+  - It compares four arrangements: the reading-order baseline, placement by originating question, one investigation across the domains, and a visitor's question. The meaning and limits of each mapping are on the page and in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#owner-directed-refinement-14-december-question-oriented-organization).
+- **What the construction showed.** Claude's observations, for the owner to weigh:
+  - Where a work starts is not where it comes in the reading.
+  - Inquiry moves both up and down between domains. One case records a change becoming part of what exists.
+  - Every discovery is written as a distinction, which may reflect the case template as much as the work.
+  - Next questions exist in the records only as limits or as what would be done differently.
+  - A visitor's question can gather work across both paths. Every such link is a proposal.
+- **Why it matters.** Placement is an editorial claim about the work (PC-WD-04 §10.3). It must not rank or classify (the rulings of 14 December). It must keep the reading paths as traversals (the direction).
+- **Options.**
+  - (a) **A work's place follows its originating question.** The paths travel through the field and no longer place anything. This needs an originating question for every case shown, in the owner's words or approved by the owner.
+  - (b) **Keep reading order for the figure; offer the question field as a way of looking.** For example, a lens or an arrangement a visitor chooses, beside the spiral. The paths keep placing the cases in the default view.
+  - (c) **Hold until the questions are the owner's.** Two of the four originating questions here, and all four open questions, are Claude's reconstructions. The owner could supply or approve them for some or all nine cases before choosing (a) or (b).
+- **Facts only the owner can supply.**
+  - The originating questions for claims operations ("Where do the problems surface?") and Vote Huntsville ("Does the official information answer residents' questions in the order they arise?"), whose wording is Claude's.
+  - Whether each element's domain reads true.
+  - Whether the other five cases' questions can be stated.
+  - Where visitors' questions may come from: the owner's own, collected with consent, or none.
+- **Related choices** (the page's retain/change/reject table, with Claude's recommendation on each):
+  - a question across two domains, joined;
+  - recorded and reconstructed steps drawn differently;
+  - angle as separation only;
+  - a visitor's question turning work to the front;
+  - an optional field for originating and next questions in the case records (it would change released records, so it goes through a release);
+  - the new `proposed` kind of link in the construction language.
+- **What a change touches.**
+  - *Construction:* the spiral's recipe.
+  - *Content:* new questions, in the owner's words.
+  - *Case records:* only if the schema gains a questions field.
+  - *Interface:* nothing until C5.
+- **Recommendation (AI).** (c), then (a): ask for the owner's originating questions first, because placement by question is only as good as the questions. Keep (b)'s reading-order view as the baseline in the meantime. This is a recommendation, not a decision.
+
 ## C5 · the landing
 
 ### 4. The homepage's names for things

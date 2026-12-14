@@ -78,8 +78,8 @@ From 13 December every gate also carries the owner's authorship and expressive-i
 |---|---|---|---|---|
 | C0 · baseline and authority | CONDITIONAL | `main` is 33a83bc and PR #54's head is 76b8a03, both unchanged. PR #55 adds 2850844 and 5e1193d on top of 76b8a03, then this commit. Baseline captures at 1440 and 375 come from the field-studies step. The precedence is recorded here, in AGENTS.md and in the decisions log. The build writes 31 pages, including the two noindex specimens. | Not yet done: a full anchor inventory beyond the homepage's ids, and an open-obligation ledger merged from the earlier records. The C1 ledger needs both. | Source and authority matrix with the addendum; test counts kept as evidence for their exact revision ([C0](DEC-13-EXPRESSIVE-INTEGRITY.md#c0-baseline-for-this-cycle)). |
 | C1 · editorial audit | **Review activity complete.** Owner acceptance: rulings on the C3 decisions and the assumptions, 14 December; other decisions open | The ledger covers 248 entries across 34 routes at `accee64`, including every page, JSON-LD, `llms.txt`, alt text and the 404 page. Its test holds each excerpt to its source. The seed audit below is folded into it. | 144 entries need an owner decision. The significant ones are gathered by gate in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md). One is implemented by the owner's decision: the footer's process paragraph. | Origin in the owner's five categories of 14 December, or none where no record says (ruling 1); authorship, factual support, editorial approval, release approval, publication and implementation kept separate (ruling 2); EI dimension, disposition and proposal ([ledger](DEC-13-EXPRESSIVE-INTEGRITY.md#c1-editorial-ledger)). Approval guards against revision without the owner; it does not freeze the owner's language. |
-| C2 · experience and information design | IN PROGRESS | The six lens contracts below. The zone grouping, and how labels behave on phones, are recorded as proposals. The Read site proposal is below. | Not yet done: a link map, an equivalence plan and state diagrams for the integrated landing. If the Read and Explore route forms trade off against each other, that is the owner's decision. | Each lens states what changes, what stays, what can be examined and what it leaves out (below); interaction review ([C2](DEC-13-EXPRESSIVE-INTEGRITY.md#c2-interaction-review)). |
-| C3 · visual and mathematical specimens | **OWNER REVIEW; decisions 1–3 ruled 14 December** ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)) | S01–S08 as live switches on `/system/living-spiral/`. Stills and 6-second clips at 1440 and 375 for S1 and for the candidates (sent with the PR, not committed). The parameter sheet and the retain/change/reject table are below. Invariants are tested. | The owner's direction on the defaults and trade-offs. No production composition is built before that review. | A construction intention for every element, with its evidence kind and what it must not be read as ([register](DEC-13-EXPRESSIVE-INTEGRITY.md#c3-construction-register)). |
+| C2 · experience and information design | IN PROGRESS. Refined by the owner's direction of 14 December ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation)) | The six lens contracts below. The zone grouping, and how labels behave on phones, are recorded as proposals. The Read site proposal is below. The question-oriented representation is kept apart from the route registry, case identities, practice areas, evidence and paths ([refinement](#owner-directed-refinement-14-december-question-oriented-organization)). | Not yet done: a link map, an equivalence plan and state diagrams for the integrated landing. If the Read and Explore route forms trade off against each other, that is the owner's decision. Whether a work's place follows its question is [decision 17](DEC-14-EDITORIAL-DECISIONS.md#17-where-a-work-sits-question-oriented-placement). | Each lens states what changes, what stays, what can be examined and what it leaves out (below); interaction review ([C2](DEC-13-EXPRESSIVE-INTEGRITY.md#c2-interaction-review)). The question field marks every question original, reconstructed or proposed. |
+| C3 · visual and mathematical specimens | **OWNER REVIEW.** Decisions 1–3 ruled 14 December ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). Not approved for advancement to the landing (owner, 14 December). | S01–S08 as live switches on `/system/living-spiral/`, at `c1b3415`, the preserved candidate (CI per revision in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-preserved-candidate-and-its-ci)). The question field on `/system/question-field/`: the comparative specimen, its recipe, the meaning and limits of each mapping, and a retain/change/reject table ([refinement](#owner-directed-refinement-14-december-question-oriented-organization)). Stills and clips at 1440 and 375 are sent with the review, not committed. Invariants are tested. | The owner's direction on the defaults, the trade-offs and decision 17. No production composition is built before that review. | A construction intention for every element, with its evidence kind and what it must not be read as ([register](DEC-13-EXPRESSIVE-INTEGRITY.md#c3-construction-register)). |
 | C4 · architecture and renderer | NOT STARTED | Canvas 2D stays the renderer. Headless frame intervals and the throttled step-down are below. | Not yet done: the transfer proof across three domains, a comparative benchmark, and a GPU study (only with evidence). | Subject, evidence, view, artistic intent and simulation stay separate; no detector metrics. |
 | C5 · integrated landing | NOT STARTED | — | Waits for C3. | Exact headline intact everywhere it appears; lenses behave differently; interpretability, motion, stable targets, error and no-JS paths checked. |
 | C6 · site-wide editorial integration | NOT STARTED | Two changes made ahead of it: the weather privacy note (A10), and the footer's process paragraph in the owner's wording (14 December). | The C1 ledger is complete. Waits for C5 and the owner's decisions in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md) §5–13. | Only approved revisions; diffs, subtraction ledger, protected-claim checks and a voice and genre review. |
@@ -203,6 +203,85 @@ Matches of PC-WD-04's seed list in the current tree, read in context. Nothing he
 | Website directive v2.1 (PC-WD-02): section order and shares. | The homepage is unchanged, so its measured shares stand. An integrated landing is re-measured at 1440 and 375. |
 | Evidence rules. | The spiral states only what the site's records state. Which zone a destination belongs in is a proposal: `hypothetical` in the subject, "Proposed zone" in the inspector, and an open item on the page. |
 | Decision 5: the homepage stays an entrance to the whole site. | Every destination is a link on the figure and in the reading alternative. The band keeps "See the case studies" and "Contact me". The paths are a lens, not the figure. |
+
+## Owner-directed refinement, 14 December: question-oriented organization
+
+*Sami Belina's direction of 14 December is quoted in full in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation). The work is on branch `claude/question-field-1797258795`, from `c1b3415`. The direction refines PC-WD-04 within its gates C2–C3. It is not a second roadmap. The owner has not approved C3 for advancement to the integrated landing, and nothing here touches the homepage.*
+
+The direction, in the owner's words: "where the work and projects sit should be informed by the questions being investigated."
+
+### Where it sits in PC-WD-04
+
+The directive is private, so this table names its sections and does not quote them.
+
+| Directive section | What the refinement asks | How this step treats it |
+|---|---|---|
+| §2 · one intellectual architecture | The spiral's three dimensions should hold questions about what exists, how we understand it and what else is possible. | Each question and development is placed in the domain it concerns. One question can concern two domains, and an inquiry can return to a lower domain. |
+| §5 · one record, many contexts | Keep the route registry, case identities, practice areas, evidence records and curated paths apart from the question-oriented representation. | The specimen reads the approved cases through a construction record that points into them, and writes nothing back. A test holds every excerpt to the approved text. |
+| §6 · the living spiral | Placement must not establish rank, achievement, fixed taxonomy or unsupported causality. | Height is the domain. Angle and nearness state nothing. A step records order, not cause. |
+| §7 · visitor agency, lenses and navigation | Represent the questions visitors bring; keep native navigation and reading equivalence. | A visitor's question changes the perspective; it is a view operation. Every investigation on the figure is a native link. The list after the figure gives everything, without JavaScript. |
+| §10.3 · other representations | Keep published representations of the work distinct; a representation that implies a relationship is an editorial claim. | The case page is the published representation. The figure is labelled as a second one. No edge is drawn from resemblance. |
+| Gates C2–C3 | Information design (C2) and specimens for the owner's review (C3). | Recorded in the [gate ledger](#gate-ledger-pc-wd-04-13) above. The new composition stays out of the homepage until the owner reviews it. |
+
+### Six distinctions in the existing records
+
+The direction asked how the existing canonical content and computational language can represent six distinctions, and to extend a record only where a need is shown. Each was checked against the four published cases used here.
+
+| Distinction | Where it lives now | What the specimen needed | Extended? |
+|---|---|---|---|
+| Subjects and phenomena | `observedCondition`, `decision.stakes` and the summary. No subject entity exists, and `topicIds` is empty on every case. No two of these cases share a subject. | Quote the situation and place it in the bed. | No |
+| Originating questions and uncertainties | No field holds a question. The AI accessibility case words its question in `brief.tension`; the telematics summary reports the question Sami Belina was asked. For claims operations and Vote Huntsville, the question is only implied by an aim stated in `investigation` and `summary`. Every case records the explanation people held, in `decision.prevailing`. | A question record that points into the case, marked original or reconstructed. | No schema change. A construction record, `src/content/question-field.ts`. |
+| Investigations and later questions | Later questions sit in `title`, `relationshipDiscovered` and `brief.result`. Open questions appear only in `limitations` and `differently`. | Steps in order, each marked recorded or reconstructed. | The construction language, below |
+| Discoveries, creations and interventions | `relationshipDiscovered`, `response` and `consequence`, with `status.kind` (in use, adopted, recurring and so on) for what persists. | Read them as kinds. A change the case records as still in use is drawn returning to what exists. | No |
+| Published representations | The case route (`entryPath`) and its aliases; the spiral's figure. | Link to the route; label the figure as a representation. | No |
+| Questions visitors bring | Not recorded, and under the privacy rules nothing should be recorded without consent. | Three questions proposed by Claude. Every link from them is a proposal. | The construction language, below |
+
+**The extension shown to be needed.** The construction language (`src/construction/system.ts`) had three kinds of link: stated, simulated and spatial. A step Claude reconstructed, a reconstructed question's tie to its case, and a visitor's question's links could each have been drawn only as stated, which would be wrong, or as spatial, which says nothing. The language now has a fourth kind, `proposed`: never read as stated, never an observation (`checkSnapshot` refuses one marked observed), and listed apart by `proposedLinks`. The content model already makes the same distinction for relationships (`reviewState: 'proposed'`, `provenance: 'assistant_suggestion'`), so it needed no change.
+
+**Not extended, and why.**
+- *A field for originating and next questions in the case schema.* The need is shown: all four open questions, and two of the four originating questions, had to be reconstructed. But it would change released, digest-bound records, so it goes to the owner as part of [decision 17](DEC-14-EDITORIAL-DECISIONS.md#17-where-a-work-sits-question-oriented-placement), through a release.
+- *A subject registry.* No two cases here share a subject, so nothing yet needs one.
+
+### The comparative specimen
+
+| Layer | Where | What it does |
+|---|---|---|
+| Record | `src/content/question-field.ts` | Four investigations and 30 elements, each pointing into its case: 4 situations, 4 explanations people held, 13 questions, 4 discoveries, 3 things made, 1 change, and 1 change still in place. Of the 13 questions, 6 are original and 7 reconstructed; 4 are originating, 5 later and 4 left open. There are 26 steps, 12 recorded and 14 reconstructed, and 3 visitor questions making 6 proposed links. Also holds the page's words and review sections. |
+| Recipe | `src/construction/question-field.ts`, `question-field-modes.ts` | The subject (37 stated links, 27 proposed, plus spatial placements), the model, the four arrangements, the frame and the stills. Pure TypeScript, no DOM. |
+| Renderer | `src/design/living-spiral-canvas.ts` (an `overlay` option), `src/construction/living-spiral.ts` (`spiralPointAt`, and a still writer that accepts another figure's marks) | The spiral's renderer draws the body, motion, camera and zones, with its pause, visibility, frame budget and step-down. The question field draws its own marks and places its own labels. The spiral's own page is unchanged. |
+| Page | `src/design/QuestionField.tsx`, `question-field.css`; `/system/question-field/` | Noindex, off the menu, linked only from the spiral's page. Without JavaScript: the still and the list. Live: four arrangements; the investigation picker; the visitor's questions; pause; reset; a legend. |
+| Stills | `/art/questions/wide.svg`, `/art/questions/portrait.svg` | The question arrangement, from the live recipe, at build time. |
+| Tests | `tests/question-field.spec.ts` | Every excerpt checked against the approved release; statement and proposal kept apart; failing closed; kinds kept distinct; heights unchanged and perspective limited to meridians; the page without JavaScript, live at 1440 and 375, under reduced motion, and on renderer failure. |
+
+**Parameters** (art unless stated):
+- *Bands:* the spiral's zone bands (what exists .06–.30, how we understand it .42–.64, what else is possible .76–.97). One investigation's elements in a band are spread evenly up it.
+- *Meridians:* .35 + i·2π/4 rad, alphabetical by address.
+- *Fan along a meridian:* (e − (N−1)/2)·.15 rad. The investigation being followed spreads 2.6 times wider.
+- *Surface:* 1.04 × the body's radius + .03.
+- *The baseline's anchors:* on their path's strand, 1.14 × radius + .05, the spiral's own reading-path radius.
+- *Perspective:* the investigations brought forward sit 1.15 rad apart round the front, which is the bearing nearest the viewer when the choice is made (yaw − π/2). The others sit 1.0 rad apart round the back.
+- *Glide:* anchors, meridians and spread close at 2.4 per second while motion runs, and at once when it is paused or reduced.
+- *Body:* the spiral at its candidate settings (Spiral · S01–S05 defaults). The baseline uses the Relationships lens, so the double helix carries the paths. The other arrangements use the Knowledge lens's quieter light.
+
+**The meaning and limits of each mapping** are a table on the page, "What each mapping means, and what it does not", with the alternatives considered. In short:
+- **Altitude** is the domain; within a band, height only separates.
+- **Angle** separates, and a perspective may change it.
+- **Proximity** says nothing.
+- **Trajectories** are recorded or reconstructed order, not cause.
+- **Intersections** are drawn, not stated.
+- **Perspective** moves meridians only.
+
+### What I observed while building
+
+- **The camera could not turn to a visitor's question.** It cannot face two investigations on opposite meridians, and both of the first two visitor questions paired investigations on opposite sides. Since angle states nothing, the perspective moves the meridians instead, and the camera stays where it is. Turning the camera is rejected.
+- **A followed investigation seen edge-on was unreadable:** its steps stacked into one vertical line. Following it now brings it to the front and spreads it out.
+- **Labels of work behind the body covered the work in front.** In the thread and visitor arrangements they leave the figure; the console and the list keep every link.
+- **The first draft bundled the spiral's recipe into every foundation page**, through one runtime import of the arrangement names. The names are now a module of their own, and the recipe loads only with the renderer.
+- **Thirty elements shown at once could not be read.** The default arrangement shows each investigation's situation and originating question; a thread shows one investigation in full.
+
+### What it reveals, and the comparison
+
+The specimen page sets out what the construction shows that the living spiral does not, with Claude's observations attributed as such. It also has the retain/change/reject table, with Claude's recommendation on each choice. The consequential decisions are [decision 17](DEC-14-EDITORIAL-DECISIONS.md#17-where-a-work-sits-question-oriented-placement) for the owner at C3.
 
 ## What was built
 
@@ -340,6 +419,8 @@ The homepage gains nothing.
 |---|---|---|---|
 | `/art/spiral/wide.svg` | Generated at build time from `src/construction/living-spiral.ts`, coloured from the tokens | The site's own code; no third-party material | "A spiral of fine spectral and silver lines rising out of a dense bed of material, gathering to a waist, passing through graduated rings and opening at the top, with the site’s destinations marked as ringed points." |
 | `/art/spiral/portrait.svg` | The same, in the phone composition (a `<picture>` source under 40rem) | The same | The same, on the same image element. |
+| `/art/questions/wide.svg` | Generated at build time from `src/construction/question-field.ts` over the spiral's recipe (the question arrangement), coloured from the tokens. Added 14 December for the [question field](#owner-directed-refinement-14-december-question-oriented-organization) | The site's own code; no third-party material. The words it places are not in the image | "A still of the question field: four investigations placed by their originating questions on the living spiral. The list after the figure gives everything it shows." |
+| `/art/questions/portrait.svg` | The same, in the phone composition (a `<picture>` source under 40rem) | The same | The same, on the same image element. |
 
 The owner's references are not in the repository and are not reproduced.
 
