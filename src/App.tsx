@@ -80,6 +80,8 @@ export default function App({ reading = emptyHomeReading }: { reading?: HomeRead
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     if (navigation?.type === 'back_forward') return
     const frame = requestAnimationFrame(() => {
+      // Never take focus from where the visitor has already put it: only an untouched page moves focus to its start.
+      if (document.activeElement && document.activeElement !== document.body) return
       const destination = document.getElementById(window.location.hash.slice(1) || 'index')
       destination?.focus({ preventScroll: true })
       destination?.scrollIntoView({ behavior: 'instant', block: 'start' })
