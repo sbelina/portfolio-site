@@ -42,7 +42,7 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 ### 2. What the spiral's shape may be read as
 
 - **Context.**
-  - Height follows the headline's three phrases from bed to crown, so the zones can read as a ranking or a sequence.
+  - Height follows the order of the owner's decision 4 of 13 December, which describes the spiral as "emerging from the dense, heterogeneous material of what exists, rising through the structures of how we understand it, and opening into what else is possible." The order from bed to crown is the owner's. Which section sits in each zone is the assistant's proposal, and no record says what the order means for a section placed in it, so the zones can read as a ranking or a sequence.
   - The two reading paths are drawn as a double helix, which suggests that cases at the same height are paired.
   - The *Explore possibilities* lens is called "a bounded hypothesis", but what it changes is one drawing parameter: how far the body opens, from 60% to 160%.
   - The source panel's title, "What this is made of", introduces a list of evidence classes.
