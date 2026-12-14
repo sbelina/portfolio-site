@@ -295,6 +295,95 @@ The ≠ form makes these read as one kind.
 
   It should be tested against heterogeneous records, including creative and exploratory kinds, which I03 and I07 already ask to keep their own grammar. Changing released case records would go through a release.
 
+## A representation contract for heterogeneous discoveries (C4 investigation, ruled 14 December)
+
+*Sami Belina's C3 ruling 3, 14 December ([verbatim](DEC-14-EDITORIAL-DECISIONS.md#the-owners-c3-rulings-of-14-december-the-question-field-continues)):*
+
+> "Retain the finding concerning the influence of the case template. Develop a representation contract capable of accommodating heterogeneous discoveries, including distinctions, mechanisms, relationships, decompositions, absences, capabilities, creations and questions. These are examples of possible expressions, rather than a compulsory classification system. Investigate this during C4 and reconcile existing editorial representations at C6 through the established approval process. Preserve Related. Not equivalent. as an expression of my intellectual practice."
+
+*Claude's proposal for C4 follows. Nothing is adopted. No case record, schema, card or figure changes now.*
+
+**The finding is retained.** The interaction described above stays the record of where the ≠ form comes from: the owner's framing, a template that requires it, and drafting that extended it.
+
+**The earlier implication is corrected.** The C4 implication above proposed "an optional, typed discovery form (distinction, mechanism, grouping …)". A typed list of forms would be a compulsory classification by another name. The ruling sets examples, not categories, so the contract below has no list of forms.
+
+### Principles
+
+1. **The finding comes first.** A discovery is its statement, in the case's approved words, with its evidence. Everything else is optional.
+2. **How it is expressed is open.** The expression's label is free words, such as "a distinction", "an absence" or "a way of working", written by whoever expresses it and carrying their provenance. No list of allowed labels exists, and no label is required.
+3. **The structure describes the parts, not a type.** An expression may hold:
+   - terms, for something related or distinguished (any number, not always two);
+   - steps, for a mechanism or a sequence;
+   - parts, for a decomposition or a grouping;
+   - what was expected and not found, for an absence;
+   - what now exists, for a creation or a capability;
+   - what it opens, for a question.
+
+   An expression may combine these, or hold none.
+4. **A drawing shows only what the expression holds.**
+   - An expression with no structure is drawn as its statement alone, never as an inferred pair.
+   - A two-term drawing appears only when the expression holds two terms and the owner approved them.
+   - The ≠ glyph is kept for distinctions the owner approved as distinctions.
+5. **"Related. Not equivalent." stays the owner's.** It remains an expression of the owner's intellectual practice: the site's signature and the ≠ titles the owner approved. The contract keeps it as one expression among others, and never as the template's default.
+6. **Provenance stays apart.** For the expression, as for questions, these are recorded separately:
+   - who expressed it (the case's words, the owner's, Claude's reading);
+   - whether it is approved;
+   - what evidence supports it.
+
+### A shape to test at C4
+
+This is not code and not adopted. It shows what the contract would hold, beside the existing `relationshipDiscovered`, not in place of it:
+
+```ts
+type DiscoveryExpression = {
+  statement: string                     // the finding, in the case's approved words
+  evidence: readonly string[]           // statement ids, as now
+  expression?: {
+    label?: string                      // free words; never an enum
+    terms?: readonly string[]           // related or distinguished terms, any number
+    steps?: readonly string[]           // a mechanism or sequence
+    parts?: readonly string[]           // a decomposition or grouping
+    absent?: string                     // what was expected and not found
+    made?: string                       // what now exists: a creation or capability
+    opens?: string                      // a question the finding opens
+    wording: 'case' | 'owner' | 'claude'
+    approval: 'owner' | 'none'
+  }
+}
+```
+
+### Tested against the ten discoveries in the question field
+
+The specimen shows one reading for each discovery, in free words (`form`). The table below sets each reading beside the parts the shape would hold. All of it is Claude's reading, for review.
+
+| Case | Statement (approved) | Claude's reading of how it is expressed | Parts it would hold |
+|---|---|---|---|
+| Claims operations | Delivered ≠ verified | a mechanism of timing: when sufficiency was checked | terms (2); steps (when the check happens) |
+| Telematics | Usability ≠ recommendation | a measured contrast between two instruments | terms (2) |
+| AI accessibility | Automation ≠ judgment | a limit of an instrument | terms (2); made (*human in the lead*) |
+| Vote Huntsville | Voting categories ≠ residents' questions | a mismatch of organization | terms (2); parts (several offices behind one question) |
+| Brand trust | Agreement ≠ trust | a separation within an instrument | terms (2) |
+| Enterprise AI | 38 proposals ≠ 38 needs | a grouping | parts (eight areas) |
+| Operational automation | Repetition ≠ judgment | a decomposition | parts (identical fields; security inputs and choices) |
+| Knowledge binder | Available ≠ findable | a gap in findability | absent (one place to look) |
+| Knowledge publishing (tags) | Same quarter ≠ same tag | a mechanism of matching | steps (a report matches spellings) |
+| Knowledge publishing (audit) | published ≠ representative | an absence | absent (nonvisible and cognitive disabilities) |
+
+What this shows (counted from the table):
+- Two of the ten readings need only two terms (telematics, brand trust).
+- Three hold two terms and something a pair cannot hold: steps, parts or something made.
+- Five need no pair at all, only parts, steps or an absence.
+- Every one is written with ≠ in the case. Two of them (the knowledge binder and the representation audit) report what was missing.
+- No reading needed a category the shape does not have, and none needed a list of forms.
+
+### What reconciles at C6, through approval
+
+Each of these is the owner's decision at C6. Released case records change only through a release:
+- whether `relationshipDiscovered` keeps its name;
+- whether the `visual` two-term pair stays required;
+- whether the card's ≠ drawing is drawn only for distinctions the owner approved;
+- which of the cases' ≠ titles and accents stay as the owner's expression.
+
 ## C3 rulings implemented
 
 *Recorded first, implemented after, in separate commits on this branch ([the rulings](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). The rulings were recorded in `c8b13ff`, the ledger and its test changed in `431e84d`, and the specimens changed in the commit after it.*

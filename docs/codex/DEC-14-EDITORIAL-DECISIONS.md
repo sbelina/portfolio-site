@@ -436,7 +436,18 @@ The reviewed state is preserved: the branch at `249e212` and that commit's Worke
   - Any discovery classification. The forms named are examples.
   - Any persistent collection of visitors' questions. That needs its own consent and storage authorization.
   - Any change to the authority boundary. Claude prepares a proposal only, and changes no permission.
-- **Recorded as.** Refinements of the C2–C3 research. The architectural implications go to C4, the editorial implications to C6. They are listed in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md).
+- **Recorded as.** Refinements of the C2–C3 research. The architectural implications go to C4, the editorial implications to C6. They are listed in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#the-owners-c3-rulings-of-14-december-refinements-of-the-c2c3-research).
+
+### How they are carried out
+
+All of it is on the same branch (`579c435` and the records after it):
+- **Scope.** A question sits within any number of broader questions, at any depth, with no circles. Size, connection, containment and emphasis are compared as views of those relationships.
+- **Anchors.** Each work is placed by one present interpretive anchor. A historical originating question is admitted only with a record made at the time; none is available. The owner's own wording is admitted with its record, beside an interpretation. An interpretation no longer says who asked; the first two versions did, and that is corrected.
+- **Angle.** Two angle studies sit beside the alphabetical baseline. Every projection is tested as read-only.
+- **Discoveries.** A representation contract with no list of forms is proposed for C4, in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md#a-representation-contract-for-heterogeneous-discoveries-c4-investigation-ruled-14-december). C6 reconciles the cases through approval.
+- **Visitor questions.** Perspectives come from four sources. A visitor's own question stays in the page only.
+- **Scope of the specimen.** All nine investigations, with the first four one choice away. The comparison is in DEC-13-LIVING-SPIRAL.
+- **Authority boundary.** A proposal only: [DEC-14-AUTHORITY-BOUNDARY](DEC-14-AUTHORITY-BOUNDARY.md).
 
 ## C3 · decide with the specimens
 

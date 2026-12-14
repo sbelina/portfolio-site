@@ -416,6 +416,110 @@ Each gate now carries its constraints and reports their status as above, beside 
 - a lens and arrangement registry with declared contracts (I16, I23);
 - the discovery-form extension test (C1/C6 observation).
 
+## The owner's C3 rulings of 14 December: refinements of the C2–C3 research
+
+*Recorded verbatim before implementation ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-c3-rulings-of-14-december-the-question-field-continues), `c53a3b1`) and carried out in `579c435` on the same branch (draft PR #57). The reviewed state stays reachable in two ways: as `249e212` with its own Workers preview, and on the specimen as "The first four (as reviewed)". C3 stays open. Nothing is merged or deployed by Claude.*
+
+### What each ruling became in the specimen
+
+| Ruling | In the construction | Boundary and evidence | Left to the owner |
+|---|---|---|---|
+| 1. Question scope | A question sits `within` any number of broader questions of the same work, at any depth, with no circles. Depth is derived from those relationships. Five scope views are drawn from them: size and connection (as reviewed), size, connection, containment and emphasis. `scope` became `focus`, Claude's reading of what a question asks about, and no longer sets size. | The subject constructor refuses self-nesting, circles and nesting across works (tests). Depth comes out 0–3, and the AI accessibility evaluation goes three deep. One question, enterprise AI's "Which challenge areas did teams choose, and why?", sits within two inquiries. | Which views to keep (size and connection are retained as experiments) |
+| 2. Questions and geography | Each work is placed by one `places` anchor: a present interpretive anchor, a construction choice. A historical originating question is a separate field, admitted only for a contemporaneous question with its record. None is available, so none is shown. The owner's own wording is admitted with the record of where she wrote it, beside an interpretation and never in its place. Angle studies: alphabetical (baseline), how the anchoring question opens (read mechanically), and what the inquiry examines (Claude's reading). | Admission refuses a historical origin without contemporaneous provenance, and owner wording without its record (tests). Every projection reads the frozen model; a test runs every arrangement, angle study, scope view and perspective and finds the subject's links, the model and the heights unchanged. | The anchors, domains and readings Claude chose; any formulation of the owner's own; whether either angle study says something about the work |
+| 3. Discovery forms | Each discovery's form is free words, as Claude's reading. A representation contract for heterogeneous discoveries, with no list of forms, is proposed for C4 ([DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md#a-representation-contract-for-heterogeneous-discoveries-c4-investigation-ruled-14-december)). | Tested on paper against the ten discoveries | C4 investigation; C6 reconciliation through approval |
+| 4. Visitor questions | Perspectives from four sources: the work (the case's own words), an attributed interpretation, generative proposals, and a visitor's own question. The visitor's own is held in the page's state only, with the works the visitor chooses; the site matches nothing. | It never enters the subject (refused if it tries) or the model. A browser test types markup into it and finds it shown as text, with no request, no storage and no cookie, and gone after reloading. | Any persistent collection: a separate consent and storage authorization, not proposed here |
+| 5. Construction scope | All nine published investigations, with the first four one choice away. Every new excerpt is checked word for word against the release. | Record tests over all nine | The composition |
+| 6. Authority boundary | A proposal, [DEC-14-AUTHORITY-BOUNDARY](DEC-14-AUTHORITY-BOUNDARY.md) | Read-only observations, dated | Every change it lists |
+
+A correction made on the way: the first two versions recorded an `asker` on interpretive questions, for example "asked by Sami Belina" on "Where do the problems surface?". That said who asked an inferred question, which is a historical claim. Interpretations now carry no asker. A test holds this, and an asker appears only where the case itself says who asked.
+
+### The nine investigations against the four: what the construction accommodated
+
+Counted from the record (`src/content/question-field.ts`):
+
+| | Questions (case's later words / attributed interpretations) | Steps (recorded / reconstructed) | Deepest nesting | Broad questions within no other | Placed in |
+|---|---|---|---|---|---|
+| Claims operations | 1 / 3 | 4 / 4 | 1 | 2 | what exists |
+| Telematics | 3 / 1 | 2 / 4 | 1 | 2 | what exists |
+| AI accessibility | 3 / 1 | 5 / 3 | 3 | 1 | what else is possible |
+| Vote Huntsville | 0 / 3 | 2 / 5 | 1 | 2 | how we understand it |
+| Brand trust | 0 / 4 | 2 / 6 | 1 | 2 | how we understand it |
+| Enterprise AI | 1 / 4 | 3 / 5 | 2 | 2 | how we understand it |
+| Operational automation | 0 / 4 | 2 / 8 | 2 | 1 | what exists |
+| Knowledge binder | 0 / 3 | 0 / 7 | 1 | 1 | how we understand it |
+| Knowledge publishing | 0 / 5 | 2 / 8 | 2 | 2 | what exists |
+
+- **No forced similarity.**
+  - Works have one or two broad questions and nest one to three deep.
+  - A work may record no step in order (the knowledge binder).
+  - A work may hold two lines of inquiry behind one prevailing explanation (knowledge publishing).
+  - A work may name a question without its words (enterprise AI's "the institution's question", shown as a reference, with retrospective provenance).
+  - Not everything in a work is inquiry. The next quarter's learning collections in knowledge publishing answer no recorded question and are left unplaced.
+- **No unsupported history.**
+  - The five added works state no question of their own. All 21 of their questions but one are attributed interpretations; the one is the case's reference to "the institution's question".
+  - Their recorded steps are only those the case orders in its own text.
+- **One discovery is not a distinction of understanding.** Nine of the ten discoveries sit in how we understand it. The representation audit's absence sits in what exists.
+
+### Composition, density, labels, navigation, motion and the phone
+
+Measured on the production build behind the Worker (Chromium, local), 14 December:
+
+| Width | Works | Arrangement | Labels on the figure | Share of the stage under labels | Focusable controls in the figure |
+|---|---|---|---|---|---|
+| 1440 | four | anchoring question | 7 | 5% | 21 |
+| 1440 | nine | anchoring question | 12 | 10% | 26 |
+| 1440 | nine | one investigation | 4 | 3% | 29 |
+| 1440 | nine | a perspective (three works) | 6 | 5% | 32 |
+| 375 | four | anchoring question | 7 | 21% | 21 |
+| 375 | nine | anchoring question | 12 | 38% | 26 |
+| 375 | nine | one investigation | 4 | 12% | 29 |
+
+- **Labels.**
+  - At 375 on the spiral's own 2:3 stage, twelve labels of 44px did not all fit apart: a domain's name overlapped a work's label (caught by the label test).
+  - The specimen's phone stage is now 9:16 (375 × 667). With it, the labels stayed apart in every arrangement and angle study, at four timings at both widths.
+  - Docking or abbreviated labels were not needed.
+- **Density.** At nine works and 375px wide, labels cover 38% of the stage, against 21% at four. The figure is legible, but the body behind is mostly covered. The arrangements that follow one work or one perspective bring it back down to 12–19%.
+- **Navigation.** Nine works add five links and the controls for sets, angle and scope; the figure has 23 to 32 tab stops, against 18 to 24 with the first four.
+  - The list after the figure is the same for every arrangement, and it is the complete reading path.
+  - No skip link was added inside the console. Whether one is needed is a C9 question for people using keyboards and screen readers.
+- **Motion.** The question field's own drawing cost per frame (Node, 300 frames, median / 95th percentile):
+  - four works: 0.07 / 0.29 ms;
+  - nine works: 0.22 / 0.27 ms (anchoring question) and 0.24 / 0.34 ms (one investigation).
+
+  The spiral's body dominates the frame budget either way. The headless browser held 16.7 ms frames for both sets; that is the display's own frame rate, so it shows only that neither set slowed the page.
+- **The phone.** The taller stage makes the page longer by about 105px. The console's new controls (works shown, angle, scope, your own question) add one fieldset at a time, only in the arrangement that uses them.
+
+### Implications for C4 (architecture) and C6 (editorial)
+
+**C4, to validate:**
+- Question relationships as a graph (within any number, at any depth, acyclic), with depth derived. Never a stored size or level.
+- Provenance admission in the content model, carried over from the specimen's constructor:
+  - a historical origin only with a record made at the time;
+  - the owner's wording only with its record;
+  - an asker only where the source says who asked.
+- Projection as a read-only operation over a frozen model, with angle studies and scope views as declared projections. Tested adversarially across subject types (I35's transfer test).
+- The discovery representation contract (free expression, structural parts, no list of forms).
+- A visitor-perspective operation with no write path. Any persistent collection is a separately authorized capability with its own consent and storage, never an extension of this one.
+
+**C6, through the owner's approval:**
+- The cases' discovery expressions, `relationshipDiscovered`, the required two-term `visual` and the card's ≠ drawing, reconciled with the contract.
+- Whether a case gains a recorded anchoring or next question. Twenty-eight of thirty-six questions here had to be interpreted.
+- The owner's own formulations, where the owner wants them, beside the interpretations.
+
+### The specimen against I03, I04, I08, I09, I16, I24, I35 and I42: what changed
+
+Each status is an observation of `579c435`, not a guarantee:
+- **I04, I08, I24.** The read-only test now covers every arrangement, angle study, scope view and perspective, including a visitor's own question: 420 states. Projections return numbers only.
+- **I09.** Each work resolves to its one case route. A work now takes part through any number of question handles and one placing anchor.
+- **I16.** The arrangements, angle studies and scope views are declared, with their operations, in `question-field-modes.ts`. There is still no code-level contract registry (C4).
+- **I35.** Admission now also covers:
+  - historical origin (contemporaneous with a record only);
+  - the owner's wording (with its record);
+  - nesting (no circles, same work only);
+  - one placing anchor per work.
+- **I03, I42.** Unchanged in kind. The nine works show the construction admitting works with no recorded step order and with a question named without its words.
+- **I01, I30, I36, I43.** Still UNENFORCED. The [authority-boundary proposal](DEC-14-AUTHORITY-BOUNDARY.md) lists what the owner would change, and their status is to be read again after any change.
+
 ## What was built
 
 | Layer | Where | What it does |
