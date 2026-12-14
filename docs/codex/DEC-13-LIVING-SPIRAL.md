@@ -487,6 +487,7 @@ Measured on the production build behind the Worker (Chromium, local), 14 Decembe
   - nine works: 0.22 / 0.27 ms (anchoring question) and 0.24 / 0.34 ms (one investigation).
 
   The spiral's body dominates the frame budget either way. The headless browser held 16.7 ms frames for both sets; that is the display's own frame rate, so it shows only that neither set slowed the page.
+- **Containment.** It grows heavy when a broader question and one within it sit in different domains. In enterprise AI, the institution's question (what else is possible) holds "Which challenge areas did teams choose, and why?" (how we understand it), and on a phone that circle crosses most of the stage. Size and connection do not have this cost.
 - **The phone.** The taller stage makes the page longer by about 105px. The console's new controls (works shown, angle, scope, your own question) add one fieldset at a time, only in the arrangement that uses them.
 
 ### Implications for C4 (architecture) and C6 (editorial)
