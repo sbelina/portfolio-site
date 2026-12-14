@@ -594,6 +594,46 @@ Reported by criterion. Passing checks establish technical stability only.
 - **Expressive integrity.** The owner's judgment; not yet given.
 - **Review stills and clips** at 1440 and 390 were taken locally, from the production build. They are on the owner's review page, not committed.
 
+The records above stay as they were taken: 507 passed and 1 failed on that build, then the targeted rerun passed 5 of 5. CI on PR #57 at `ba460f9`: the build passed, 1438 passed and 18 skipped across the browsers, and the Atlas, studio and inquiry-studio suites passed (22, 11 and 1).
+
+### The question field after the owner's 14 December decisions
+
+Each record belongs to its revision. Passing checks establish technical stability only.
+
+**Intermediate, `f623db0`.**
+
+- The full Chromium suite: 508 passed, 1 failed.
+- The failure was `tests/experiment-note.spec.ts` on `/`, the fixture homepage. It was intermittent and older than this work:
+  - repeated ten times, it failed 2 of 10 at `f623db0` and 3 of 10 at `accee64`;
+  - the homepage's first focus move ran after the visitor had already put focus somewhere, and took it away.
+- The fix is in `43713fd`: an untouched page still moves focus to its start, and a page where focus has moved is left alone. With it, the file's three tests passed 60 of 60 runs (20 repeats each).
+
+**Final code revision, `43713fd`.**
+
+- **Computational.**
+  - `npm run build` passed. It covers `tsc -b`, 27 routes and the public artifact audit (127 files, no fixture or private canaries).
+  - `npm run check:deploy` passed.
+  - TypeScript passed:
+    - `tsc --noEmit -p tsconfig.app.json` and `-p tsconfig.node.json`;
+    - the changed specs under `--strict`.
+  - The full Chromium suite: 509 passed, 0 failed (4.1 minutes).
+  - WebKit, Firefox and the other suites run in CI. The record for the head that carries this note is in the PR description.
+- **Epistemic.**
+  - Excerpts are checked word for word against the approved release.
+  - The provenance admission refuses, in the subject and in the tests:
+    - a question without a provenance;
+    - a contemporaneous question without a historical record;
+    - wording that contradicts its provenance;
+    - scope or nesting on anything that is not a question;
+    - nesting across works;
+    - two broadest originating questions for one work.
+  - The model is frozen. Every arrangement, a visitor's question included, leaves its serialized form unchanged.
+- **Accessibility, automated only.** As above, at 1440 and 375. The focus fix is a real accessibility repair on the fixture homepage. No screen reader or zoom pass was made.
+- **Expressive integrity.** The owner's judgment; not yet given.
+- **Review stills and clips** were taken locally from this build at 1440 and 390. They are on the owner's review page, not committed.
+
+`e4ee666` and later commits change records only.
+
 ## Rollback
 
 The specimen is additive. Reverting its commit removes the page, its images and its tests; the field studies, PR #54 and the homepage are unaffected.
