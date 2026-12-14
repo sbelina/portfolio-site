@@ -739,6 +739,32 @@ Each record belongs to its revision. Passing checks establish technical stabilit
 
 `e4ee666` and later commits change records only.
 
+### The question field after the owner's C3 rulings (`579c435`, records `3573837`)
+
+Passing checks establish technical stability only. The records above stay as taken.
+
+- **Computational.**
+  - `npm run build` passed: `tsc -b`, 27 routes, and the public artifact audit (127 files, no fixture or private canaries).
+  - `npm run check:deploy` passed.
+  - TypeScript passed for the app, node and the changed spec under `--strict`.
+  - The full Chromium suite on `3573837`: **511 passed, 0 failed** (4.6 minutes).
+  - The question field's 12 tests passed 36 of 36 over three repeats.
+  - On the way, the label test failed once on the phone. On the spiral's 2:3 stage, a domain's name overlapped a work's label. The specimen's phone stage became 9:16, and the labels then stayed apart in every arrangement and angle study, at four timings at both widths.
+  - WebKit, Firefox and the other suites run in CI; the result for the head is in the PR description.
+- **Epistemic.**
+  - Every excerpt across all nine works is checked word for word against the approved release.
+  - Admission refuses a historical origin without a record made at the time, the owner's wording without its record, nesting in a circle or across works, and more or fewer than one placing anchor.
+  - An interpretation never names who asked.
+  - A test over 420 combinations of arrangement, angle study, scope view and perspective finds the subject's links, the model and every height unchanged.
+- **Accessibility, automated only.**
+  - Labels are 44px and apart, inside the stage, at 1440 and 375.
+  - There is no sideways scroll. Reduced motion stops the loop and keeps every arrangement changing.
+  - The list reads without JavaScript, and a renderer failure keeps the still.
+  - A visitor's own question has a labelled field and labelled checkboxes, and its text is shown as text.
+  - No screen reader, zoom pass or review with people was made.
+- **Expressive integrity.** The owner's judgment; not yet given.
+- **Review stills and clips** were taken locally from this build at 1440 and 375. They are on the owner's review page, not committed.
+
 ## Rollback
 
 The specimen is additive. Reverting its commit removes the page, its images and its tests; the field studies, PR #54 and the homepage are unaffected.
