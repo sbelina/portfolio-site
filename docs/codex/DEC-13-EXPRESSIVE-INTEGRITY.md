@@ -31,6 +31,19 @@ Earlier the same day the owner asked that #54 and #55 be kept as milestones rath
 - Approval: "Previous approval establishes provenance and protects against unauthorized revision; it does not make every approved expression permanently immutable."
 - The decisions: "Bring forward the significant editorial decisions together, with their context and rationale, at the appropriate checkpoint. Preserve the current branch ancestry and release safeguards." ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md).)
 
+### The owner's rulings of 14 December, on opening PR #56
+
+Verbatim:
+
+- "Do not make further editorial changes in response to automated feedback without my approval."
+- "“Unrecorded” must not imply unsupported, invented or invalid. Absence from the available records establishes a limitation of the records, not necessarily of the claim."
+- "P8 remains an interpretation, not an established principle of my practice."
+- "F3 must be evaluated according to its intended function before being classified as art or diagram."
+- "Keep the Threshold correction within its appropriate branch."
+- "Do not merge or deploy. We are moving from implementation verification to editorial adjudication."
+
+The owner also placed the eleven assumptions listed in PR #56 in the review queue, split into those necessary for implementation and those that set new editorial or epistemic rules ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#review-queue-assumptions-the-owner-has-not-authorized)).
+
 **Precedence.** The addendum adds requirements to the gates in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#gate-ledger-pc-wd-04-13); its last column carries them. It does not replace the master directive's spatial direction, the owner decisions, the evidence, privacy and release rules, accessibility, the typefaces and semantic colours, or the intro contract. It authorizes no change of branch topology, merge, deployment or publication.
 
 ## Four review criteria
@@ -165,7 +178,7 @@ Origin uses the owner's categories of 14 December, plus one category for the gap
 | collaborative | Developed between the owner and an assistant; the owner chose, corrected or directed the wording | 18 |
 | factual-record | A released case record, bound by digest; sentence-level drafting is not recorded | 69 |
 | generated-proposal | Drafted by an assistant without the owner's wording | 29 |
-| unrecorded | No record says who wrote it | 115 |
+| unrecorded | No available record says who wrote it: a limitation of the records, not of the passage | 115 |
 
 | Approval | Meaning | Entries |
 |---|---|---|
@@ -174,7 +187,7 @@ Origin uses the owner's categories of 14 December, plus one category for the gap
 | merged | Released by the owner's merge, with no wording record | 127 |
 | unmerged | Only on unmerged branches | 20 |
 
-**Unrecorded** is the largest group: interface and page copy merged before anyone kept a record of drafting. It means that no record says who wrote it, not that an assistant did. Only the owner's memory or the session histories could recover its origin, and the ledger does not guess.
+**Unrecorded** is the largest group: interface and page copy merged before anyone kept a record of drafting. The owner's ruling governs how to read it: "Absence from the available records establishes a limitation of the records, not necessarily of the claim." An unrecorded passage is not thereby unsupported, invented or invalid, and not thereby an assistant's. Only the owner's memory or the session histories could recover its origin, and the ledger does not guess. The category itself was the assistant's addition to the owner's five and is in the owner's review queue.
 
 ### What it found
 

@@ -6006,9 +6006,9 @@
    "EI_dimension": "EI7",
    "disposition": "revise",
    "observation": "S04's caption ends by pointing to the Threshold. The Threshold entrance is retired (AGENTS.md; the living field replaced it on 13 December) and no current page renders it, so the sentence points visitors to something they cannot see.",
-   "proposed_change": "Candidate: cut the sentence, or name a current figure that uses the setback rule (fact needed: whether any does).",
+   "proposed_change": "Belongs to PR #54's branch (claude/living-field-integration), where the Threshold is retired; on main the Threshold still renders and the caption is true. Owner, 14 December: \"Keep the Threshold correction within its appropriate branch.\" Candidate there: cut the sentence, or name a current figure that uses the setback rule (fact needed: whether any does). No change on this branch.",
    "reason": "Stale provenance: the cited use no longer exists publicly.",
-   "evidence_boundary": "n/a",
+   "evidence_boundary": "true on main (src/design/Threshold.tsx renders there); stale only on the #54 stack",
    "protected_requirements": [
     "noindex specimen status"
    ],
@@ -6166,9 +6166,9 @@
    "EI_dimension": "EI6",
    "disposition": "revise",
    "observation": "F3's States calls the path art, but the same study says the diagram \"explains the practice instead of mapping the site\", its canvas label calls it \"one inquiry path through all three\", and the construction record gives it a meaning (DEC-13-FIELD-STUDIES.md P8: \"Revisiting is a loop. An inquiry path that turns back once says *returned to this* without words.\"). The path is an expressive figure with an intended meaning about the practice: \"art\" alone under-describes it, while \"explains the practice\" over-states a sequence (enter, cross, turn back, leave) the owner has not stated.",
-   "proposed_change": "Candidate States: \"The three names. The path is an expressive figure of an inquiry that returns once, not a record of any case or a stated order of the practice; the fibers and the point of overlap are art.\" (from the record's P8 and the existing wording).",
-   "reason": "EI6: the construction intention should be named as intention, neither hidden as decoration nor promoted to a stated method.",
-   "evidence_boundary": "must not present the enter–cross–return–leave order as the owner's stated method",
+   "proposed_change": "Question for the owner first: what is F3 for? Owner decision 3 (13 December) develops F3's domains as \"the intellectual organization of the environment\"; the specimen's own copy calls it both art and a diagram that \"explains the practice\". Classify the path as art, diagram or expressive figure only after its intended function is settled (owner, 14 December). The meaning \"returned to this\" (P8) is an assistant's interpretation of the owner's reference image, not an established principle of the owner's practice, and is not to be used as the stated intention.",
+   "reason": "EI6: a construction intention should be stated as the owner intends it; the page now makes two incompatible claims about one path.",
+   "evidence_boundary": "must not present the path's course or the enter–cross–return–leave order as the owner's stated method, and must not present P8 as the owner's principle",
    "protected_requirements": [
     "owner-approved domain names (13 Dec)",
     "evidence rules"
@@ -6746,7 +6746,7 @@
   "collaborative": "Developed between the owner and an assistant: the owner chose, corrected or directed the wording.",
   "factual-record": "A released case record, bound by digest in content/public-release.json; sentence-level drafting is not recorded.",
   "generated-proposal": "Drafted by an assistant without the owner's wording.",
-  "unrecorded": "No record says who wrote it."
+  "unrecorded": "No available record says who wrote it. This is a limitation of the records, not of the passage or its claim: it does not mean unsupported, invented or invalid (owner, 14 December). The category itself was proposed by an assistant and is in the owner's review queue (DEC-14)."
  },
  "approvals": {
   "wording-approved": "A record approves the exact wording.",

@@ -21,7 +21,7 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 
 | Gate | Decisions | Due |
 |---|---|---|
-| C3 · specimens | [1](#1-the-specimen-pages-speak-to-the-owner-not-to-visitors), [2](#2-what-the-spirals-shape-may-be-read-as), [3](#3-f3s-path-and-the-stale-labels-on-system) | With the review of S01–S08 |
+| C3 · specimens | [1](#1-the-specimen-pages-speak-to-the-owner-not-to-visitors), [2](#2-what-the-spirals-shape-may-be-read-as), [3](#3-f3s-function-and-the-stale-labels-on-system) | With the review of S01–S08 |
 | C5 · landing | [4](#4-the-homepages-names-for-things) | When a landing is built from the spiral |
 | C6 · site-wide | [5](#5-one-case-template-for-every-kind-of-work) to [13](#13-the-footer-says-one-thing-twice) | After C5, before C9 |
 | C7 · writing | [14](#14-field-notes-and-the-illustrations) | At each piece's review |
@@ -52,17 +52,26 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 - **Recommendation.** (a) now. Whether to rename can wait for the C5 landing.
 - **Ledger.** C1-D-049, C1-D-050, C1-D-051, C1-D-052.
 
-### 3. F3's path, and the stale labels on /system/
+### 3. F3's function, and the stale labels on /system/
 
+*Revised 14 December after the owner's rulings: "F3 must be evaluated according to its intended function before being classified as art or diagram." "P8 remains an interpretation, not an established principle of my practice." "Keep the Threshold correction within its appropriate branch."*
+
+- **First question: what is F3 for?** The record already holds the owner's answer at one level. Decision 3 of 13 December develops "F3's domains as the intellectual organization of the environment". Decision 4 asks for "one continuous environment, not three stacked objects or a flat diagram". Those settle the domains' role in the spiral. They do not say what F3 is for as a figure of its own on `/system/field-studies/`, or what its path is for. Classifying the path as art, diagram or expressive figure waits for that answer.
 - **Context.**
-  - F3's own States call its path art. Elsewhere the same study says the diagram "explains the practice", and its canvas label calls it "one inquiry path through all three".
-  - Ringed points and the ember line mean a destination and a stated order in F1 and F2, and something else in F3.
-  - F1 names one section differently from the destination list beside it.
-  - On `/system/`, the type specimen is still labelled "System-font specimen / no licensed typeface claimed", on a page that names Spline Sans and Montserrat. S04's caption still points to the retired Threshold.
-- **Why.** These are representations that contradict each other on one page (EI6, EI7).
-- **Options.** For F3, either label the path as an expressive figure of an inquiry, not a stated order of the practice (the wording comes from the record's principle P8), or keep "explains the practice" and say what in the practice it is drawn from. The `/system/` labels are corrections of stale text; the candidate wording is in the ledger.
-- **Recommendation.** Label F3 as expressive, and make the two `/system/` corrections.
-- **Ledger.** C1-D-043, C1-D-044, C1-D-045, C1-D-036, C1-D-037.
+  - F3's own copy makes two claims. Its *States* say "The fibers, the path and the point of overlap are art; the path does not describe a case." Its *Changes* say "A diagram instead of a field: flat, labelled and slower. It explains the practice instead of mapping the site." Its canvas label reads "one inquiry path through all three".
+  - The domains, the path, its single loop and the ring at the overlap are all in the owner's second reference image. The meaning given to the loop, P8's "*returned to this*", is the assistant's interpretation. "Explains the practice" is the assistant's observation (DEC-13-FIELD-STUDIES, *Observed*). Neither is the owner's statement.
+  - Ringed points and the ember line mean a destination and a stated order in F1 and F2, and an overlap and an unstated course in F3.
+  - F1 names one section ("the Observatory") differently from the destination list beside it ("Experiments").
+  - On `/system/`, the type specimen is still labelled "System-font specimen / no licensed typeface claimed", under a sample set in Montserrat, on a page that names Spline Sans and Montserrat.
+- **Why.** A figure's construction intention should be the owner's, stated as such (EI6). Marks that change meaning between adjacent figures, and names that differ within one figure, invite false readings (EI7).
+- **Options for F3, once its function is stated.**
+  - (a) If it is a diagram of how the practice is organized: say what it is drawn from, in the owner's words, and treat the path as part of the diagram.
+  - (b) If it is a study of the spiral's organization: say so, with the domains named and the path described as the reference's course, without a meaning.
+  - (c) If it is an expressive figure: label it as art, and cut "explains the practice".
+- **Other corrections.** F1's name and the type label are corrections of stale or inconsistent text; the candidate wording is in the ledger. The ring in F3 can be clarified in text, or drawn with a different mark (a C3 design change).
+- **The Threshold caption (C1-D-037) is not part of this decision on this branch.** It is true on `main`, where the Threshold still renders, and stale only on the PR #54 stack. It stays with PR #54's branch, `claude/living-field-integration`, and is decided there.
+- **Recommendation (AI).** None on F3 until the owner states its function. Correct the type label and F1's name.
+- **Ledger.** C1-D-043, C1-D-044, C1-D-045, C1-D-036. C1-D-037 is assigned to PR #54's branch.
 
 ## C5 · the landing
 
@@ -254,6 +263,35 @@ Smaller corrections at C6, each with candidate wording in the ledger:
 The footer says that no experiment has been evaluated with readers, and that whether they help understanding is an open question. That sentence changes only after a C9 round has run, and then says what was found. About's stacking question (decision 11) is a candidate task for the same round.
 
 - **Ledger.** C1-E-003, C1-A-022.
+
+## Review queue: assumptions the owner has not authorized
+
+These are the eleven assumptions listed in PR #56, in its numbering, placed here at the owner's request on 14 December. The assistant introduced each one while building this step. Implementing an assumption does not authorize it. Each stays as it is until the owner rules, and any of them can be reversed.
+
+### New editorial or epistemic rules
+
+These change what a category, a status or a check means. They need the owner's ruling before they govern anything.
+
+| # | The assumption | What it would make a rule | Where it is in force now | The owner's ruling so far |
+|---|---|---|---|---|
+| 1 | "Unrecorded", a sixth origin beside the owner's five | That the lack of an authorship record is a status of its own | The ledger (115 entries), AGENTS.md, DEC-13 | **Constrained, 14 December:** "“Unrecorded” must not imply unsupported, invented or invalid. Absence from the available records establishes a limitation of the records, not necessarily of the claim." Applied to the ledger's definition, AGENTS.md and DEC-13. Whether to keep the category: open. |
+| 2 | A separate approval field with four values (wording-approved, release-approved, merged, unmerged) | That a merge approves publication but not authorship, and that a release approval and a merge are different kinds of approval | The ledger; AGENTS.md | Open. The principle that approval establishes provenance is the owner's; the four values are not. |
+| 4 | What the ledger test enforces | That a reviewer may only ask about the owner's own words, never propose rewording them, and that nothing counts as implemented without a recorded owner decision | `tests/editorial-ledger.spec.ts`, which runs in CI; AGENTS.md describes it | Open. |
+| 7 | Gate and acceptance statuses | That C1 is "ledger complete", and that EA2, EA7 and EA8 pass | DEC-13 records | Open. These are the assistant's assessments of its own work. |
+
+### Necessary for implementation
+
+These are choices without which the ledger could not have been built. They make no rule, and each could be redone differently.
+
+| # | The assumption | Why it was needed | What would change it |
+|---|---|---|---|
+| 3 | The origin given to each entry, read from the records: the DEC records quoting the owner, the release records, the draft records, and whether `main` holds the excerpt | Every entry needs an origin. "Factual-record" means a released case record whose sentence-level drafting is unrecorded, not that the owner wrote it. | The owner's correction of any entry; a fuller record of who drafted what. |
+| 5 | The gate given to each entry, and the grouping into sixteen decisions | Each proposal needs a place to be decided. | The owner regrouping or re-gating. |
+| 6 | "The appropriate checkpoint" read as C3 for the whole set, with only decisions 1–3 holding up work | The set had to be brought somewhere. | The owner naming another checkpoint. |
+| 8 | The ledger's scope: the build at `accee64`, without the private Field Notes capture, the deep dives or private drafts | Private material is out of public review. | Adding surfaces. |
+| 9 | The method: four AI reviewers with fresh contexts, and the parent session for the footer, header and 404 page. Batch A hit a rate limit after writing its full output, which was checked against the source and used. | The review had to be done by someone. Their agreement is correlated: it is not independent confirmation. | A human reading. |
+| 10 | The owner's supplemental source checks recorded as supplied; their pages were not opened here | The network blocks those hosts. | Opening them. |
+| 11 | The owner's paragraph shows wherever the shared footer does; the earlier sentence that repeats it was left and asked about (decision 13) | The footer is one component. | Decision 13. |
 
 ## Passages to protect
 

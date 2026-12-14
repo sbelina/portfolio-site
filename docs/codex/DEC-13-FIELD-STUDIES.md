@@ -62,6 +62,8 @@ The owner asked (13 December) to adopt "the attached PC-WD-04 master directive" 
 
 The two images are owner-supplied, private and not committed. What follows is what I observed in them and the principle I took from each, worded so it can be built without the pictures.
 
+*Status, 14 December.* P1–P8 are the assistant's interpretations of the owner's references, written to build from. They are not established principles of the owner's practice. The owner, on P8: "P8 remains an interpretation, not an established principle of my practice." What the images show (the two paragraphs below) is kept apart from what was taken from them (the table).
+
 **Reference 1: swept forms and trajectories.** Three overlapping forms, each one closed profile curve repeated as nested contours that twist and taper gradually, so that each reads as a ruled surface with moiré where the contours turn edge-on. Fine hairlines in a pale spectral gradient by contour (cyan to lavender to peach), with sparse stipple along some contours. Two thick ember trajectories cross the forms: a long S-curve, and a long diagonal from bottom left to top right. Registered points (a pale core in an ember ring) sit on the trajectories; grey, unringed points sit inside the forms. Ember is the only saturated, thick element, in a wide composition with generous negative space.
 
 **Reference 2: three domains and one path.** Three overlapping circles on black, named *What exists* (cool slate), *How we understand it* (warm khaki) and *What else is possible* (sage), each holding faint branching fibres in its own hue. A small ember ring and dot mark the triple overlap. One continuous ember path threads all three domains, loops back once at the right, and descends.
