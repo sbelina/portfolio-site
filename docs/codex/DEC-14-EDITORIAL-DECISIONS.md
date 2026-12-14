@@ -22,7 +22,7 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 | Gate | Decisions | Due |
 |---|---|---|
 | C3 · specimens | [1](#1-the-specimen-pages-speak-to-the-owner-not-to-visitors), [2](#2-what-the-spirals-shape-may-be-read-as), [3](#3-f3s-function-and-the-stale-labels-on-system) | **Ruled 14 December** ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)) |
-| C3 · specimens, continued | [17](#17-where-a-work-sits-question-oriented-placement) | At the C3 review of the question field ([direction](#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation)) |
+| C3 · specimens, continued | [17](#17-where-a-work-sits-question-oriented-placement) | **Ruled 14 December** ([decisions](#the-owners-decisions-of-14-december-structural-revision-v2-decision-17-and-the-discovery-finding)); the resulting construction, spatial, interaction and aesthetic decisions come to the next C3 review |
 | C5 · landing | [4](#4-the-homepages-names-for-things) | When a landing is built from the spiral |
 | C6 · site-wide | [5](#5-one-case-template-for-every-kind-of-work) to [13](#13-the-footer-says-one-thing-twice) | After C5, before C9 |
 | C7 · writing | [14](#14-field-notes-and-the-illustrations) | At each piece's review |
@@ -245,6 +245,108 @@ The local Chromium run on `4b4091b` is in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-E
 - **Every mapping is a proposal.** The meanings of altitude, angle, proximity, trajectories, intersections and perspective are offered for review. None is a measurement or a stated relationship.
 - **Consequential choices come to C3.** The specimen is not built into the homepage.
 
+## The owner's decisions of 14 December: Structural Revision v2, decision 17 and the discovery finding
+
+*Received on 14 December, after the first question-field review. Recorded before implementation, on branch `claude/question-field-1797258795` (draft PR #57, stacked on PR #56). The owner merged PR #55 into PR #54's branch at 16:16 UTC (`f22b063`), then PR #54 into `main` (`db1dd50`). PR #56 (`c1b3415`) and PR #57 stay open and stacked. Nothing here is merged or deployed by an agent.*
+
+### The decisions, verbatim
+
+> Adopt PC-WD-04 Structural Revision v2 and the second-pass replacement register alongside the original replacement register and expressive-integrity research addendum.
+>
+> The second review removes the provision allowing behavioral prohibitions to operate as shorthand for structural invariants. It introduces I36–I43 and distinguishes structural enforcement from design intentions, research procedures and human judgment.
+>
+> Reconcile I01–I43 against the actual implementation. For each constraint, report:
+>
+> * The named enforcement boundary.
+> * Available operations and capabilities.
+> * Admitted states and transformations.
+> * Positive and adversarial verification evidence.
+> * Enforcement status: enforced at the named boundary, partial, unenforced or not checked.
+> * Remaining external dependencies and human judgments.
+>
+> A prompt, convention, type declaration or successful test does not independently establish an architectural guarantee.
+>
+> Incorporate these requirements into the existing C0–C10 gates. Preserve the current C2–C3 question-oriented construction research and carry its discoveries into C4 architecture validation.
+>
+> Continue from the current reviewed successor of PR #56. Preserve existing work, ancestry, decisions and release safeguards. The new directive refines the conditions of development; it does not authorize restarting the project.
+>
+> Evaluate D01–D05 independently of computational enforcement. Preserve my authority over expressive, intellectual and release decisions.
+>
+> Yes, open the draft PR stacked on #56. Preserve the existing branches, specimens and revision-specific verification records.
+>
+> Decision 17 — Question-oriented geography
+>
+> Continue developing question-oriented spatial representation as the intended organization of work within the exploratory field. Retain reading order as an independent navigational operation.
+>
+> The ability to represent an inquiry spatially is independent of whether its originating question was documented contemporaneously.
+>
+> Distinguish contemporaneous, retrospective, interpretive and generative questions. Preserve their provenance, authorship and approval independently of their representational usefulness.
+>
+> An unavailable historical question represents a limitation of documentation. It does not prevent the work from participating in an interpretive or exploratory representation.
+>
+> My confirmation of a retrospective question cannot establish that it was the question I originally articulated.
+>
+> Construction development
+>
+> Investigate representing multiple questions associated with one canonical work, including broader investigative intentions and narrower questions about particular conditions, measurements or mechanisms.
+>
+> Visitor questions provide representational perspectives. Their operations cannot mutate canonical knowledge, historical questions, evidence status or documented relationships.
+>
+> Continue examining how questions connect works across curated reading paths.
+>
+> New research finding
+>
+> Your observation that every discovery is expressed as a distinction deserves further investigation.
+>
+> Determine whether this pattern originates in my work, its editorial representation, the case-study template or their interaction.
+>
+> Examine whether the current content architecture can accommodate heterogeneous forms of discovery without requiring them to be expressed through the same rhetorical or epistemic structure.
+>
+> Record this as a C1/C6 expressive-integrity observation with implications for C2–C4. It does not authorize rewriting existing cases.
+>
+> Structural reconciliation
+>
+> Reconcile the specimen with PC-WD-04 Structural Revision v2, particularly I03, I04, I08, I09, I16, I24, I35 and I42.
+>
+> Identify the actual enforcement boundaries, available transformations, verification evidence and remaining limitations.
+>
+> Verification and review
+>
+> Run the complete regression suite against the final corrected revision. Preserve the earlier 507/508 result and the successful targeted rerun as separate verification records.
+>
+> Bring the resulting construction, spatial meaning, interaction and aesthetic decisions to C3 owner review.
+>
+> The question field remains a research specimen. No integrated landing approval, merge or production deployment is authorized.
+
+### Sources and their provenance
+
+The two documents are kept privately in `private/directives/`, which git ignores; this repository names them and does not quote them.
+- Structural Revision v2: SHA-256 `de63d5c3e70c2964c5405013c9a0e6db8c72de5e317f76e32a3b863675df1fd3`. It names the original master, `b93bfcb5…`, as its basis.
+- The second-pass replacement register: SHA-256 `6b8957254933bbf016ff0ebb0f7f9d63d757c9e25427cc417b18321afd704d9c`. Its stated basis is the first structural revision, `8dfb12a3…`, which is not available here.
+- **Not in this environment:** the first structural revision and the original (first-pass) replacement register. Structural Revision v2 restates I01–I35 inline, and the reconciliation reads them from it. Anything only in the first-pass register is a recorded gap.
+
+### How the question categories relate to I35
+
+Structural Revision v2 §6.6 and I35 admit four provenance states for a question: unknown, reconstructed, proposed and documented. The owner's categories refine them, and the owner's decision governs:
+
+| Owner's category (14 December) | Meaning in this work | I35 state |
+|---|---|---|
+| Contemporaneous | Articulated at the time of the work, in a record made then | Documented; requires a source-bearing historical question record. None is available in this repository. |
+| Retrospective | Stated later, in the approved case text, about what was being asked | Documented in a later record. It is not evidence of the original wording, and the owner's confirmation cannot make it so. |
+| Interpretive | Claude's wording of something the case documents, such as an aim, a limit or a next step | Reconstructed |
+| Generative | A new question opening a perspective, such as a visitor's question | Proposed |
+| (unavailable) | The historical question is not recorded | Unknown: a limitation of documentation, never filled in by invention |
+
+Provenance, wording authorship, approval and representational use are recorded separately. Approving a question establishes approval, not its provenance.
+
+### How it is carried out
+
+- **Decision 17 is ruled.** Question-oriented geography is the intended organization of work in the exploratory field. Reading order stays as an independent navigational operation, and the specimen continues as research.
+- **The question record** gains the owner's four categories, with wording authorship and approval as separate fields. It also gains questions at two scopes, a broader intention and narrower questions about a condition, a measurement or a mechanism, all attached to one canonical work.
+- **Visitor perspectives** become a read-only operation, tested adversarially.
+- **The discovery-form study** is recorded in DEC-13-EXPRESSIVE-INTEGRITY as a C1/C6 observation, with its implications for C2–C4. No case is rewritten.
+- **The I01–I43 reconciliation and the D01–D05 evaluation** are recorded in DEC-13-LIVING-SPIRAL beside the gate ledger. Each status there is an observation of this revision, not an architectural guarantee.
+
 ## C3 · decide with the specimens
 
 ### 1. The specimen pages speak to the owner, not to visitors
@@ -298,7 +400,9 @@ The local Chromium run on `4b4091b` is in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-E
 
 ### 17. Where a work sits: question-oriented placement
 
-*Added 14 December, at the owner's [direction](#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation). Open. Decide with the question field specimen on `/system/question-field/` (branch `claude/question-field-1797258795`).*
+**Ruled 14 December** ([verbatim](#the-decisions-verbatim)): "Continue developing question-oriented spatial representation as the intended organization of work within the exploratory field. Retain reading order as an independent navigational operation." The question field stays a research specimen; no integrated landing is approved. The ruling chose none of the options below as written. It takes (a) as the direction and keeps (b)'s reading order as an operation of its own. It answers (c) with: "The ability to represent an inquiry spatially is independent of whether its originating question was documented contemporaneously." The options are kept as considered.
+
+*Added 14 December, at the owner's [direction](#the-owners-direction-of-14-december-c2-refinement-and-c3-continuation). Decided with the question field specimen on `/system/question-field/` (branch `claude/question-field-1797258795`, draft PR #57).*
 
 - **Context.**
   - In the living spiral, each case sits on its reading path's strand, at a height set by its order in the path.
