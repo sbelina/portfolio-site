@@ -279,9 +279,142 @@ The direction asked how the existing canonical content and computational languag
 - **The first draft bundled the spiral's recipe into every foundation page**, through one runtime import of the arrangement names. The names are now a module of their own, and the recipe loads only with the renderer.
 - **Thirty elements shown at once could not be read.** The default arrangement shows each investigation's situation and originating question; a thread shows one investigation in full.
 
+### Decision 17 carried out (14 December)
+
+The owner ruled that question-oriented geography is the intended organization of work in the exploratory field, with reading order kept as an independent navigational operation ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-decisions-of-14-december-structural-revision-v2-decision-17-and-the-discovery-finding)). The specimen now holds:
+
+- **Provenance in the owner's four categories**, with wording and approval kept apart.
+  - 7 of the 15 questions are retrospective: the cases' own words, approved as case text.
+  - 8 are interpretive: Claude's words, unreviewed.
+  - The 3 visitor questions are generative.
+  - None is contemporaneous. The subject constructor refuses one without a historical record made at the time, and refuses wording that disagrees with its provenance.
+  - The record now holds 32 elements and 29 steps: 13 steps recorded in the cases and 16 reconstructed.
+  - For each broadest question, the list says that its first articulation is not recorded, a limit of documentation.
+- **Several questions per work.** Each work has a broader intention and narrower questions about a condition, a measurement or a mechanism. A narrower question sits `within` a broader one, and that link is proposed, because it is Claude's reading.
+  - In the figure, an intention is a larger ring and a narrower question a smaller one, joined by a dotted silver line.
+  - The AI accessibility question becomes its intention, "Could AI-assisted development keep accessibility intact", and a narrower measurement question within it, "what would automated checks miss?".
+  - Vote Huntsville gains an interpretive mechanism question resting on the case's own line, "One question could depend on several offices".
+- **Read-only visitor perspectives.** The model is frozen, and adversarial tests try to write into it through a perspective, a frame and a draw.
+- **Questions across paths.** Each visitor question says which reading paths it gathers work from.
+- **Discovery forms.** Each discovery shows Claude's reading of its form, marked as such ([observation](DEC-13-EXPRESSIVE-INTEGRITY.md#c1c6-observation-every-discovery-is-written-as-a-distinction-14-december)).
+
 ### What it reveals, and the comparison
 
 The specimen page sets out what the construction shows that the living spiral does not, with Claude's observations attributed as such. It also has the retain/change/reject table, with Claude's recommendation on each choice. The consequential decisions are [decision 17](DEC-14-EDITORIAL-DECISIONS.md#17-where-a-work-sits-question-oriented-placement) for the owner at C3.
+
+## Structural Revision v2 (14 December): I01–I43 against the implementation
+
+*Adopted by the owner on 14 December with the second-pass register ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-decisions-of-14-december-structural-revision-v2-decision-17-and-the-discovery-finding)). Both documents are private and are named here by their identifiers, not quoted. Reconciled against branch `claude/question-field-1797258795` at `cf807c1` and its successors in PR #57, by Claude. Each status is an observation of this revision. A passing test establishes the tested case only, and a convention, prompt or type declaration is not enforcement.*
+
+**Status words.**
+- **ENFORCED** at the named boundary: the system refuses the inadmissible case there.
+- **PARTIAL**: enforced for some inputs or layers, procedural for others.
+- **UNENFORCED**: procedural only.
+- **NOT CHECKED**: not examined in this step.
+
+**What the development identity can actually do.** This governs every boundary below: "Where an agent retains unrestricted shell, repository, or infrastructure access, the relevant guarantee is UNENFORCED until the external capability boundary exists."
+- **The session's repository token has admin permission.** It can push to any branch and merge any pull request.
+- **`main` has no protection and no rulesets.** The release rule that the owner merges is therefore a convention, followed but not enforced.
+- **The environment holds a Cloudflare network secret with KV edit scope.**
+- **The container gives an unrestricted shell.**
+
+Closing these needs the owner's action: protect `main` and restrict who can merge, scope the tokens, and keep production promotion to the owner's account. Until then, I01, I30, I36 and I43 cannot be more than UNENFORCED.
+
+| Constraint | Boundary | Operations available | Admitted states and transformations | Evidence (positive / adversarial) | Status | External dependencies and human judgment |
+|---|---|---|---|---|---|---|
+| I01 Authority-bound release | Repository refs and release promotion | Push to any branch, merge, deploy (token, KV secret) | Owner merges; agents push successor branches | Owner merges recorded from actual events (#54 `db1dd50`, #55 `f22b063`) / none: no refusal exists | UNENFORCED | Branch protection, scoped tokens, the owner's promotion |
+| I02 Public projection allowlist | Build: projection and `audit-public.ts` | Commit any file | Approved public records; `private/` gitignored | Audit passes (127 files); canaries rejected / no test of a committed private file | PARTIAL | Human review of commits and screenshots |
+| I03 Intrinsic value, genre independence | Content schema | Edit schema and records | Approved non-poetry entries require `contribution`; the question field needs no business fields | Specimen elements optional / none | PARTIAL | Owner on case template (decision 5) and the discovery-form study |
+| I04 Representation–semantics independence | Construction subject (`checkSnapshot`); frozen question-field model | Frame functions read; the subject constructor alone writes | Spatial and proposed links state nothing; semantic links cannot be artistic or hypothetical | Spatial placements and proposals tested / a semantic artistic link and writes into the frozen model are refused | ENFORCED at the subject and model for constructed figures; PARTIAL overall | Readers may still read height as rank (C9) |
+| I05 Evidence vs positioning | Content records | Edit records | Distinct statement kinds, figure basis | — | NOT CHECKED | — |
+| I06 Canonical wording, independent approvals | Ledger schema 2, `editorial-ledger.spec.ts` | Edit any text | Approved wording changes only with an owner decision in the ledger | Ledger test / proposals without the owner fail the test | PARTIAL (test time) | Owner's wording decisions |
+| I07 Editorial truth, preserved history | Release digests; statement kinds; question-field excerpts | Edit text, prepare a release | Verbatim excerpts; proposals distinct from outcomes | Excerpts checked against the release / a changed excerpt fails | PARTIAL | Owner on grammars per kind (I03) |
+| I08 No geometry-to-knowledge write path | Construction language (`proposed`, `spatial`); projection (`approved` only) | No function converts spatial or proposed into semantic | Reviewed relationships only enter the projection | Projection refuses unapproved records / proposals never in `statedLinks`; an observed proposal is refused | ENFORCED at the subject and projection; PARTIAL against raw edits | Owner reviews relationships |
+| I09 Canonical identity, nonexclusive contexts | Entry IDs, `entryPath`, route manifest | Edit routes | One record, many contexts; work handles resolve to one route | Manifest test; question-field hrefs equal the case path / no orphan test of the specimen | PARTIAL | — |
+| I10 Unencoded artistic material | Palette test; spiral palette | Edit tokens | No legend, no encoding | Palette test / colour literals fail | PARTIAL | Owner on spectral range (D03) |
+| I11 Access independent of choreography | Prerendered HTML | Script runs after content | Links and text before the renderer | No-JS tests / renderer failure keeps the still | ENFORCED by prerender, tested | Continuity is a design judgment |
+| I12 Stable targets, any modality | Native links and buttons; label layout | — | Labels held on focus; docked when off frame | 44px and non-overlap tests / none for list fallback | PARTIAL | An ordinary-list fallback is not built |
+| I13 Finite projection | `NEAR`, bounded detail | — | Clamped depth, fixed buffers | Deterministic frames tested / no non-finite fuzzing | PARTIAL | — |
+| I14 Separate clocks, learning claims | View time apart from snapshots | — | Animation time never written to a record | Spiral tests / — | PARTIAL | Learning claims need C9 |
+| I15 Agency without gates | Landing and specimens | — | No score, objective or gate | By absence / not tested adversarially | PARTIAL | — |
+| I16 Lens operations, immutable subject | Lens contracts in records; question-field arrangements | Lenses and arrangements read the model | Arrangements change the view; the question-field model is frozen | Arrangement tests / writes refused (question field) | PARTIAL: no lens registry in code; the spiral's typed arrays are not frozen | C4 registry |
+| I17 Registry-bound routes | `site-map.ts`, release paths | — | Hrefs from registries | Href tests / — | PARTIAL | Two route lists (I36) |
+| I18 Read/Explore separation | Lazy renderer; still; low data skips it | — | The Read site control is not built | No-JS, low-data path / — | PARTIAL (Read mode C2, not built) | Owner on route form |
+| I19 Intervention isolation | Possibilities experiment; question-field perspective | View state only | Baseline restored; frozen model | Experiment and perspective tests / writes refused | PARTIAL | — |
+| I20 Location minimization | Weather Worker | — | Rounded coordinates; coarse cache key persists | Earlier weather tests / — | PARTIAL; platform logging NOT CHECKED | Cloudflare logging configuration |
+| I21 Weather transport | Worker parameter validation | — | Registered shapes only | Earlier tests / — | PARTIAL; not rechecked here | — |
+| I22 Weather independence | Renderer and page state | — | Weather optional | Pages work with no weather / — | PARTIAL | — |
+| I23 Extensible domain registry | — | — | One subject builder per figure; the question field rides the spiral by an overlay | — | UNENFORCED (no registry) | C4 |
+| I24 Read-only renderer | Renderers take a model and a sink; no write endpoints in the browser | Draw only | Question-field model frozen | Draws leave the model unchanged / writes refused | ENFORCED for the question-field model; PARTIAL for the spiral's arrays | C4 |
+| I25 Observation admission | `observe()`; `checkSnapshot` | `snapshot()` accepts an observed signal with sources directly | Observed signals must name sources | Observation tests / an unsourced observation is refused | PARTIAL | — |
+| I26 Dependency boundary | Lockfile, `npm ci` | Add dependencies | No dependency added in this step | `package.json` unchanged since `c1b3415` / — | PARTIAL (procedural) | Owner on new dependencies |
+| I27 Resource lifecycle | Canvas adapter controller | — | Runs only visible, on screen, allowed; teardown | Pause, budget, failure tests / — | PARTIAL (no Read state) | — |
+| I28 Intro state | Intro state machine | — | Four activations; Start only | `current-intro.spec.ts` / waiting cannot dive | ENFORCED by the state machine, tested | — |
+| I29 Private evidence separation | `private/` gitignored; employer scan | Commit any file | — | Scans pass / named canaries rejected | PARTIAL | Human review of identifying combinations |
+| I30 Approval not from generation | Release manifest; owner merge | Agent can merge (no protection) | Approval is the owner's merge | Owner merges observed / no refusal exists | UNENFORCED | Branch protection |
+| I31 Publication gate | Release loader | Prepare a release | Approved digests only | Build stops on a changed record / — | PARTIAL | Owner's merge |
+| I32 Verification apart from acceptance | Records | — | Status words separate from owner acceptance | Gate ledger / — | PARTIAL (procedural) | — |
+| I33 No unchecked substitution | Verification records | — | Command, revision and result recorded | **Correction:** earlier records cited `tsc --noEmit -p .` as a TypeScript check; the root config lists no files, so it checked nothing. The app was typechecked by `tsc -b` inside every `npm run build` that passed. From now on, `tsc -p tsconfig.app.json` is cited | PARTIAL | — |
+| I34 Accessibility not automated | Records | — | Automated and manual kept apart | Automated checks / manual NOT RUN | PARTIAL | Manual screen reader and zoom (C9) |
+| I35 Question/projection separation | Question-field subject constructor and frozen model | Placement reads associations and frame | Provenance in the owner's categories; contemporaneous needs a historical record; views only | Arrangement, perspective and route tests / a contemporaneous question without a record, wording against provenance and writes into the model are refused | ENFORCED at the constructor and model; PARTIAL against raw edits of the record (tests hold excerpts to the release) | C4 transfer test to another subject type, not done |
+| I36 Canonical authority, scoped extension | Records; one kernel (`system.ts`) | Admin token | Merged status read from actual events | Merges verified by API / — | UNENFORCED (token); two route lists (`public-routes.ts`, `site-map.ts`) kept consistent by a test | Branch protection |
+| I37 Scoped content mutation | Release digests; counts from records | Edit any file | — | Build counts from records / — | PARTIAL | — |
+| I38 Semantic controls, motion admission | HTML controls; canvas marks have no handles | — | Motion gated by preference, visibility, pause | Reduced-motion and label tests / — | PARTIAL | Comfort and flash need human review |
+| I39 Bounded temporal transitions | Loop `dt` capped at 0.05 s; fixed buffers | — | Fresh baseline on resume | Budget tests / no large-delta test | PARTIAL | Real-device budgets |
+| I40 Consent-bound observation | No study capture; tests use fixtures, no geolocation | — | — | Fixture routes in tests / — | PARTIAL | Study protocol (C9) |
+| I41 Artifact-bound measurement | Records bind commits | Rebuild `dist` anytime | No artifact digest or lease | Suites run on recorded commits / no lease | UNENFORCED (no lease); records PARTIAL | — |
+| I42 Model capability, alternative histories | Subject signals declare evidence kinds | — | Recorded and reconstructed steps stay distinct; two routes to one discovery (Vote Huntsville) both kept | Step-space tests / none for capability metadata | PARTIAL: no explicit dimension or solver metadata | C4 |
+| I43 Dependency-scoped authorization | Records | Agent can write anything | C5 waits on C3 (procedural) | — | UNENFORCED | Branch protection; the owner's C3 decision |
+
+### The specimen against I03, I04, I08, I09, I16, I24, I35 and I42
+
+| Constraint | The question field's boundary | Transformations it admits | Verification | What remains |
+|---|---|---|---|---|
+| I03 | The record has no required business, client or outcome field. A creation is a kind of its own, and a work takes part with only a situation and a question. | Read case text; add interpretive or generative questions | Excerpt and provenance tests | The case schema itself still requires `contribution` and a two-term `visual` (discovery-form observation) |
+| I04 | Height, angle and nearness come from frame functions over a frozen model. Placements are spatial links, nesting and reconstructed steps are proposals, and only quoted case elements and recorded steps are stated. | View changes only | Frames and draws leave the model unchanged; writes refused | Human reading of hierarchy (C9) |
+| I08 | No function in `question-field.ts` makes a semantic link from position, nearness or a visitor's question. | Proposals with a rationale | Visitor links and nesting are never stated (test) | Owner review of each proposal before any public use |
+| I09 | Every question handle resolves to its one case route. A work takes part through several question handles. | — | Hrefs equal the case path; one broadest originating question per work | No orphan test across the projection |
+| I16 | Four arrangements, each with a declared operation in its copy. They read a frozen model. | Meridians, spread, lens of the body | Arrangement tests; writes refused | No code-level contract registry (C4) |
+| I24 | `renderQuestionField` and the spiral's renderer take a model and a sink and draw. | Draw | A full draw over every arrangement leaves the model's JSON unchanged | The spiral's own typed arrays are not frozen |
+| I35 | The subject constructor admits questions by provenance, and the model is frozen. Placement outputs a view mapping. | View mapping only | Refusals for a contemporaneous question without a record, for wording against provenance, for writes; mode, visitor and route tests | Transfer to another subject type (C4); camera and layout invariance tested only through modes |
+| I42 | Recorded and reconstructed steps are distinct link spaces; two routes to one discovery stay two. Positions are art. | — | Step-space tests | No declared capability metadata object |
+
+### D01–D05: reviewed apart from enforcement
+
+These are the owner's judgments. Claude's observations below are evidence for them, not a verdict.
+
+| Review | Evidence offered | Status |
+|---|---|---|
+| D01 Authorial specificity | Provenance shown per question. All page copy is Claude's proposal. The discovery-form observation is an EI2 and EI5 question about the cases' own wording. | Owner review pending |
+| D02 Reading hierarchy | Desktop and phone stills, the no-JS list, the reading-order baseline kept apart | Owner review pending; reader comprehension NOT RUN |
+| D03 Material, spectral and motion expression | Clips and stills of the arrangements over the spiral at its candidate settings | Owner review pending |
+| D04 Construction scope and utility | Four arrangements compared; camera turning rejected; dense all-at-once view rejected | Owner review pending |
+| D05 Comprehension, agency, credibility, accessibility | Automated checks only | NOT RUN with people; manual accessibility NOT RUN |
+
+### The gates carry the constraints
+
+Each gate now carries its constraints and reports their status as above, beside the four criteria of the authorship addendum. No new roadmap is added.
+
+| Gate | Constraints and reviews |
+|---|---|
+| C0 | I01, I36, I43 |
+| C1 | I06, I07, I32, I37, D01 |
+| C2 | I04, I09, I11, I12, I15, I17, I18, I35, I38 |
+| C3 | I04, I08, I10, I13, I16, I19, I35, I42, D02, D03, D04 |
+| C4 | I13, I16, I23, I24, I25, I26, I27, I39, I41, I42 |
+| C5 | I11, I12, I17, I18, I22, I27 |
+| C6 | I03, I05, I06, I07, I37 |
+| C7 | I29, I31 |
+| C8 | I28, I42 |
+| C9 | I14, I32, I34, I40, D05 |
+| C10 | I01, I30, I33, I41 |
+
+**What C4 inherits from the question field:**
+- I35's transfer test to another subject type;
+- provenance admission moved from the specimen's constructor into the content model;
+- a frozen model for every renderer, including the spiral's arrays (I24);
+- a lens and arrangement registry with declared contracts (I16, I23);
+- the discovery-form extension test (C1/C6 observation).
 
 ## What was built
 
