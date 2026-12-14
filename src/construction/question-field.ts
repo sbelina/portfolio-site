@@ -46,11 +46,15 @@ const TAU = 2 * Math.PI
 
 export { fieldModes, type FieldMode }
 export type ElementKind = 'phenomenon' | 'assumption' | 'question' | 'discovery' | 'creation' | 'intervention' | 'condition'
-export type ElementStatus = 'original' | 'reconstructed' | 'proposed'
+/** Whose words: the case's own, verbatim, or Claude's. Provenance and approval are recorded beside it, independently. */
+export type Wording = 'case' | 'claude'
+export type QuestionScope = 'intention' | 'condition' | 'measurement' | 'mechanism'
+/** Sami Belina's categories (14 December). Contemporaneous admission needs a source-bearing historical record (I35). */
+export type QuestionProvenance = 'contemporaneous' | 'retrospective' | 'interpretive' | 'generative'
 export type QuestionFieldInput = {
   investigations: readonly {
     slug: string; href: string; name: string
-    elements: readonly { id: string; kind: ElementKind; role?: 'originating' | 'subsequent' | 'open'; status: ElementStatus; label: string; domains: readonly ZoneId[] }[]
+    elements: readonly { id: string; kind: ElementKind; role?: 'originating' | 'subsequent' | 'open'; wording: Wording; provenance?: QuestionProvenance; historicalRecord?: { locator: string; date: string }; scope?: QuestionScope; within?: string; label: string; domains: readonly ZoneId[] }[]
     steps: readonly { from: string; to: string; basis: 'documented' | 'reconstructed' }[]
   }[]
   visitors: readonly { id: string; label: string; relevant: readonly { slug: string; element: string; domain?: ZoneId; why: string }[] }[]
@@ -78,18 +82,35 @@ export function questionFieldSubject(input: QuestionFieldInput): Snapshot {
     for (const element of investigation.elements) {
       if (!element.domains.length || element.domains.some(domain => !zoneIds.includes(domain))) throw new Error(`${element.id} needs a known domain`)
       if (ids.has(element.id)) throw new Error(`${element.id} is listed twice`)
+      // Provenance admission (I35, decision 17): a question states one of the owner's four categories, and its words
+      // must agree with it. Only a source-bearing record made at the time admits a contemporaneous question; a later
+      // statement, or an approval, cannot. Elements other than questions are quoted from the case.
+      if (element.kind === 'question') {
+        if (!element.provenance) throw new Error(`${element.id}: a question states its provenance`)
+        if (element.provenance === 'contemporaneous' && !(element.historicalRecord?.locator && element.historicalRecord.date)) throw new Error(`${element.id}: a contemporaneous question needs a historical record made at the time`)
+        if ((element.provenance === 'retrospective' || element.provenance === 'contemporaneous') !== (element.wording === 'case')) throw new Error(`${element.id}: its wording does not agree with its provenance`)
+      } else if (element.wording !== 'case' || element.provenance || element.scope || element.within) throw new Error(`${element.id}: only a question has a provenance, a scope or Claude's wording`)
       ids.add(element.id)
       entities.push({ id: element.id, kind: element.kind, signals: {
-        label: signal(element.label, null, element.status === 'original' ? 'schematic' : 'hypothetical', [`release:${investigation.slug}`]),
-        status: signal(element.status, null, 'schematic', ['question-field']),
+        label: signal(element.label, null, element.wording === 'case' ? 'schematic' : 'hypothetical', [`release:${investigation.slug}`]),
+        wording: signal(element.wording, null, 'schematic', ['question-field']),
+        provenance: signal(element.provenance ?? null, null, 'schematic', element.historicalRecord ? [element.historicalRecord.locator] : ['question-field']),
+        scope: signal(element.scope ?? null, null, 'hypothetical', [DOMAIN]),
         role: signal(element.role ?? null, null, 'schematic', ['question-field']),
         domains: signal([...element.domains], null, 'hypothetical', [DOMAIN]),
       } })
-      links.push(element.status === 'original'
+      links.push(element.wording === 'case'
         ? { id: `${investigation.slug}-records-${element.id}`, from: investigation.slug, to: element.id, kind: 'records', space: 'semantic', evidence: 'schematic', rationale: `The case records this ${element.kind} in its own words.` }
         : { id: `${investigation.slug}-records-${element.id}`, from: investigation.slug, to: element.id, kind: 'records', space: 'proposed', evidence: 'hypothetical', rationale: `Claude's wording of a question the case documents; the case text it rests on is cited.` })
       for (const domain of element.domains) links.push({ id: `zone-${domain}-places-${element.id}`, from: `zone-${domain}`, to: element.id, kind: 'places', space: 'spatial', evidence: 'hypothetical', rationale: 'A height for the domain the element concerns, proposed for review; it ranks nothing.' })
     }
+    // A narrower question sits within a broader one of the same work: Claude's reading, so a proposal.
+    for (const element of investigation.elements) if (element.within) {
+      const broader = investigation.elements.find(item => item.id === element.within)
+      if (!broader || broader.kind !== 'question' || element.kind !== 'question') throw new Error(`${element.id} sits within something that is not a question of the same work`)
+      links.push({ id: `${element.id}-within-${broader.id}`, from: element.id, to: broader.id, kind: 'within', space: 'proposed', evidence: 'hypothetical', rationale: 'Claude reads this question as narrower than, and part of, the broader one.' })
+    }
+    if (investigation.elements.filter(element => element.role === 'originating' && !element.within).length !== 1) throw new Error(`${investigation.slug} needs exactly one broadest originating question`)
     for (const step of investigation.steps) {
       if (!ids.has(step.from) || !ids.has(step.to)) throw new Error(`a step names something absent: ${step.from} → ${step.to}`)
       links.push(step.basis === 'documented'
@@ -123,7 +144,7 @@ export const MERIDIAN = .35, SWING = .15
 export const SURFACE = { scale: 1.04, offset: .03 } as const, STRAND = { scale: 1.14, offset: .05 } as const
 
 /** `fan` is the part's bearing relative to its investigation's meridian; `theta` its bearing in the field's own arrangement. */
-export type FieldPart = { id: string; element: string; investigation: string; kind: ElementKind; role: string | null; status: ElementStatus; domain: ZoneId; h: number; fan: number; theta: number }
+export type FieldPart = { id: string; element: string; investigation: string; kind: ElementKind; role: string | null; wording: Wording; scope: QuestionScope | null; domain: ZoneId; h: number; fan: number; theta: number }
 export type FieldAnchor = { h: number; theta: number; scale: number; offset: number }
 export type QuestionFieldModel = {
   id: string; revision: string
@@ -133,6 +154,8 @@ export type QuestionFieldModel = {
   steps: readonly { from: string; to: string; investigation: string; stated: boolean }[]
   /** A question about two domains: its parts, joined. */
   spans: readonly { investigation: string; parts: readonly string[] }[]
+  /** A narrower question and the broader one it sits within (a proposal). */
+  within: readonly { from: string; to: string; investigation: string }[]
   paths: readonly { id: string; members: readonly string[] }[]
   visitors: readonly { id: string; relevant: readonly { investigation: string; part: string }[] }[]
 }
@@ -159,12 +182,12 @@ export function questionFieldModel(subject: Snapshot, spiral: SpiralModel | null
       const ids = domains.map(domain => {
         const band = ZONE_BANDS[domain], list = byDomain.get(domain)!, k = list.indexOf(id), h = band[0] + (band[1] - band[0]) * (k + .5) / list.length
         const fan = (e - (members.length - 1) / 2) * SWING
-        const part: FieldPart = { id: domains.length > 1 ? `${id}@${domain}` : id, element: id, investigation: slug, kind: element.kind as ElementKind, role, status: value<ElementStatus>(subject, id, 'status'), domain, h, fan, theta: meridian + fan }
+        const part: FieldPart = { id: domains.length > 1 ? `${id}@${domain}` : id, element: id, investigation: slug, kind: element.kind as ElementKind, role, wording: value<Wording>(subject, id, 'wording'), scope: value<QuestionScope | null>(subject, id, 'scope'), domain, h, fan, theta: meridian + fan }
         parts.push(part)
         return part.id
       })
       if (ids.length > 1) spans.push({ investigation: slug, parts: ids })
-      if (role === 'originating' && !origin) origin = ids[0]
+      if (role === 'originating' && !subject.links.some(link => link.kind === 'within' && link.from === id) && !origin) origin = ids[0]
     })
     const point = spiral?.points.find(item => item.kind === 'case' && item.id === slug)
     investigations.push({ slug, href: value<string>(subject, slug, 'href'), name: value<string>(subject, slug, 'name'), meridian, origin, reading: point ? { h: point.h, theta: point.theta, ...STRAND } : null })
@@ -189,7 +212,13 @@ export function questionFieldModel(subject: Snapshot, spiral: SpiralModel | null
     })
     return { id: entity.id.replace(/^visitor-/, ''), relevant }
   })
-  return { id: subject.id, revision: subject.revision, investigations, parts, steps, spans, paths, visitors }
+  const within = subject.links.filter(link => link.kind === 'within').map(link => ({ from: partsOf(link.from)[0].id, to: nearest(link.to, partsOf(link.from)[0].h).id, investigation: partsOf(link.from)[0].investigation }))
+  // Frozen all the way down: a perspective, a frame or a renderer reads the model and can write nothing back into it.
+  return deepFreeze({ id: subject.id, revision: subject.revision, investigations, parts, steps, spans, within, paths, visitors })
+}
+function deepFreeze<T>(value: T): T {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) { for (const inner of Object.values(value)) deepFreeze(inner); Object.freeze(value) }
+  return value
 }
 
 /**
@@ -274,15 +303,19 @@ function straightDashes(sink: SpiralSink, x0: number, y0: number, x1: number, y1
 }
 
 /**
- * Each kind of element has its own mark, so kind never depends on colour alone: a question is an open ring (dashed if
- * Claude reconstructed its wording); the explanation people held, a steel ring; a phenomenon, a small silver point; a
+ * Each kind of element has its own mark, so kind never depends on colour alone: a question is an open ring, larger for
+ * a broader intention, smaller for a narrower question, and dashed where the wording is Claude's (interpretive or
+ * generative); the explanation people held, a steel ring; a phenomenon, a small silver point; a
  * discovery, a luminous point; something made or changed, a point inside a ring, in the hue of the domain it reached.
  */
 function mark(sink: SpiralSink, part: FieldPart, x: number, y: number, alpha: number) {
   switch (part.kind) {
-    case 'question':
-      if (part.status === 'original') sink.ring(x, y, 7.5, TONE.core, 2, alpha); else dashedRing(sink, x, y, 7.5, TONE.core, 2, alpha)
+    case 'question': {
+      // A broader intention is a larger ring; a narrower question about a condition, measurement or mechanism, a smaller one.
+      const r = part.scope === 'intention' ? 9.5 : 6
+      if (part.wording === 'case') sink.ring(x, y, r, TONE.core, 2, alpha); else dashedRing(sink, x, y, r, TONE.core, 2, alpha)
       sink.dot(x, y, 2, TONE.core, alpha); return
+    }
     case 'assumption': sink.ring(x, y, 6, TONE.measure, 2, alpha); return
     case 'phenomenon': sink.dot(x, y, 3.4, TONE.silver, alpha); return
     case 'discovery': sink.dot(x, y, 4.6, TONE.core, alpha); return
@@ -319,6 +352,16 @@ export function renderQuestionField(model: QuestionFieldModel, view: SpiralView,
     if (state.mode === 'thread' ? !shownThread(step.investigation) : !(a.kind === 'phenomenon' && b.role === 'originating')) continue
     const n = across(view, stage, { h: a.h, theta: screen.theta(a), ...SURFACE }, { h: b.h, theta: screen.theta(b), ...SURFACE }, 36, xy)
     if (step.stated) sink.line(xy, n, TONE.core, 1.3, .85); else dashedLine(sink, xy, n, TONE.core, 1.3, .75)
+  }
+  // A narrower question and the broader one it sits within: a fine dotted silver line along the body (Claude's reading).
+  if (state.mode === 'thread') for (const link of model.within) {
+    if (!shownThread(link.investigation)) continue
+    const a = model.parts.find(part => part.id === link.from)!, b = model.parts.find(part => part.id === link.to)!
+    const n = across(view, stage, { h: a.h, theta: screen.theta(a), ...SURFACE }, { h: b.h, theta: screen.theta(b), ...SURFACE }, 24, xy)
+    const m2 = scratch.marks
+    let k = 0
+    for (let i = 0; i + 1 < n && k < 100; i += 3, k++) { m2[4 * k] = xy[2 * i]; m2[4 * k + 1] = xy[2 * i + 1]; m2[4 * k + 2] = xy[2 * i] + (xy[2 * i + 2] - xy[2 * i]) * .4; m2[4 * k + 3] = xy[2 * i + 1] + (xy[2 * i + 3] - xy[2 * i + 1]) * .4 }
+    sink.marks(m2, k, TONE.silver, 1.1, .7)
   }
   for (const span of model.spans) {
     if (state.mode === 'reading' || (state.mode === 'thread' && !shownThread(span.investigation))) continue

@@ -2,7 +2,8 @@ import { expect, test, type Browser, type BrowserContextOptions, type Page } fro
 import { readFile } from 'node:fs/promises'
 import { checkSnapshot, proposedLinks, snapshot, statedLinks } from '../src/construction/system'
 import { spiralModel, spiralSubject, type SpiralInput } from '../src/construction/living-spiral'
-import { SURFACE, anchorFor, fieldModes, frontOf, meridiansFor, questionFieldModel, questionFieldSubject, spreadsFor, type QuestionFieldInput } from '../src/construction/question-field'
+import { SURFACE, anchorFor, fieldModes, fieldScreen, frontOf, meridiansFor, questionFieldModel, questionFieldSubject, renderQuestionField, spreadsFor, type QuestionFieldInput } from '../src/construction/question-field'
+import { spiralRest, spiralStage, type SpiralSink } from '../src/construction/living-spiral'
 import { fieldInvestigations, plainWords, questionFieldCopy as copy, visitorQuestions, type CaseField } from '../src/content/question-field'
 import { spiralPlacements, zoneNames } from '../src/content/living-spiral'
 import { caseNames } from '../src/content/primary-evidence'
@@ -49,25 +50,37 @@ test('every excerpt is the approved case text, verbatim; an original element sho
     expect(entry?.editorialState, investigation.slug).toBe('approved')
     for (const element of investigation.elements) {
       for (const source of element.sources) expect(caseText(investigation.slug, source.field), `${element.id} ${source.field}`).toContain(source.excerpt)
-      if (element.status === 'original') expect(element.sources.some(source => plainWords(source.excerpt).includes(element.label)), element.id).toBe(true)
+      if (element.wording === 'case') expect(element.sources.some(source => plainWords(source.excerpt).includes(element.label)), element.id).toBe(true)
     }
     for (const step of investigation.steps) if (step.source) expect(caseText(investigation.slug, step.source.field), `${step.from} → ${step.to}`).toContain(step.source.excerpt)
   }
   for (const question of visitorQuestions) for (const item of question.relevant) expect(caseText(item.slug, item.source.field), `${question.id} ${item.slug}`).toContain(item.source.excerpt)
 })
 
-test('questions are original, reconstructed or proposed, and say so: each investigation has one originating question; only questions are reworded', () => {
+test('provenance, wording and approval are recorded apart; no question claims to be contemporaneous; one work holds several questions at two scopes', () => {
   for (const investigation of fieldInvestigations) {
-    expect(investigation.elements.filter(element => element.role === 'originating'), investigation.slug).toHaveLength(1)
+    // One broadest originating question per work; narrower questions sit within a question of the same work.
+    expect(investigation.elements.filter(element => element.role === 'originating' && !element.within), investigation.slug).toHaveLength(1)
+    expect(investigation.elements.filter(element => element.kind === 'question').length, investigation.slug).toBeGreaterThan(2)
     for (const element of investigation.elements) {
-      if (element.kind !== 'question') { expect(element.status, element.id).toBe('original'); expect(element.role, element.id).toBeUndefined() }
-      // A reconstruction is Claude's question; it is worded as a question and rests on cited case text.
-      if (element.status === 'reconstructed') { expect(element.label, element.id).toMatch(/\?$/); expect(element.sources.length, element.id).toBeGreaterThan(0) }
-      expect(element.status, element.id).not.toBe('proposed')
+      if (element.within) expect(investigation.elements.find(other => other.id === element.within)?.kind, element.id).toBe('question')
+      if (element.kind !== 'question') {
+        expect([element.wording, element.approval, element.provenance, element.scope, element.role], element.id).toEqual(['case', 'case-text', undefined, undefined, undefined])
+        continue
+      }
+      // No source-bearing historical record is available here, so no question may claim to be contemporaneous.
+      expect(['retrospective', 'interpretive'], element.id).toContain(element.provenance)
+      if (element.provenance === 'retrospective') expect([element.wording, element.approval], element.id).toEqual(['case', 'case-text'])
+      // An interpretive question is Claude's, worded as a question, resting on cited case text, and not approved.
+      else { expect([element.wording, element.approval], element.id).toEqual(['claude', 'none']); expect(element.label, element.id).toMatch(/\?$/); expect(element.sources.length, element.id).toBeGreaterThan(0) }
+      expect(element.scope, element.id).toBeDefined()
       expect(element.domains.length, element.id).toBeGreaterThan(0)
     }
+    // A work holds both scopes: a broader intention and at least one narrower question.
+    expect(investigation.elements.some(element => element.scope === 'intention'), investigation.slug).toBe(true)
+    expect(investigation.elements.some(element => element.scope && element.scope !== 'intention'), investigation.slug).toBe(true)
   }
-  for (const question of visitorQuestions) { expect(question.status).toBe('proposed'); expect(question.relevant.length).toBeGreaterThan(1) }
+  for (const question of visitorQuestions) { expect([question.provenance, question.wording, question.approval]).toEqual(['generative', 'claude', 'none']); expect(question.relevant.length).toBeGreaterThan(1) }
 })
 
 // ── The construction ────────────────────────────────────────────────────────────────────────────────────────────
@@ -79,7 +92,9 @@ test('the subject keeps statement and proposal apart: reconstructed wording, rec
   for (const investigation of fieldInvestigations) {
     for (const element of investigation.elements) {
       const membership = subject.links.find(link => link.kind === 'records' && link.to === element.id)!
-      expect([membership.space, membership.evidence], element.id).toEqual(element.status === 'original' ? ['semantic', 'schematic'] : ['proposed', 'hypothetical'])
+      expect([membership.space, membership.evidence], element.id).toEqual(element.wording === 'case' ? ['semantic', 'schematic'] : ['proposed', 'hypothetical'])
+      // That a narrower question sits within a broader one is Claude's reading: a proposal, never stated.
+      if (element.within) expect(subject.links.find(link => link.id === `${element.id}-within-${element.within}`)?.space, element.id).toBe('proposed')
       // The domain an element is placed in is a spatial placement, proposed; it states nothing.
       for (const domain of element.domains) expect(subject.links.find(link => link.id === `zone-${domain}-places-${element.id}`)?.space).toBe('spatial')
     }
@@ -103,6 +118,20 @@ test('the subject fails closed: no originating question, no domain, a step or a 
   expect(() => questionFieldSubject({ ...input, investigations: [{ ...one, elements: one.elements.map((element, i) => i ? element : { ...element, domains: [] }) }] })).toThrow(/known domain/)
   expect(() => questionFieldSubject({ ...input, investigations: [{ ...one, steps: [...one.steps, { from: 'nothing', to: one.elements[0].id, basis: 'documented' }] }] })).toThrow(/names something absent/)
   expect(() => questionFieldSubject({ ...input, visitors: [{ id: 'x', label: 'x', relevant: [{ slug: 'nowhere', element: 'nothing', why: 'x' }] }] })).toThrow(/names something absent/)
+  // Provenance admission: no historical record, no contemporaneous question; an approval or a later statement cannot stand in.
+  const question = one.elements.findIndex(element => element.kind === 'question')
+  const withQuestion = (change: object) => ({ ...input, visitors: [], investigations: [{ ...one, elements: one.elements.map((element, i) => i === question ? { ...element, ...change } : element) }] })
+  expect(() => questionFieldSubject(withQuestion({ provenance: 'contemporaneous', wording: 'case' }))).toThrow(/historical record made at the time/)
+  expect(() => questionFieldSubject(withQuestion({ provenance: 'retrospective', wording: 'claude' }))).toThrow(/does not agree with its provenance/)
+  expect(() => questionFieldSubject(withQuestion({ provenance: 'interpretive', wording: 'case' }))).toThrow(/does not agree with its provenance/)
+  expect(() => questionFieldSubject(withQuestion({ provenance: undefined }))).toThrow(/states its provenance/)
+  // With a record made at the time, a contemporaneous question is admitted, and the record is its source.
+  const admitted = questionFieldSubject(withQuestion({ provenance: 'contemporaneous', wording: 'case', historicalRecord: { locator: 'private:probe', date: '2024-01-01' } }))
+  expect(admitted.entities.find(entity => entity.id === one.elements[question].id)?.signals.provenance.sources).toEqual(['private:probe'])
+  // Only a question has a provenance or a scope; a narrower question sits within a question of the same work; one broadest origin.
+  expect(() => questionFieldSubject({ ...input, investigations: [{ ...one, elements: one.elements.map((element, i) => i ? element : { ...element, scope: 'intention' as const }) }] })).toThrow(/only a question/)
+  expect(() => questionFieldSubject({ ...input, investigations: [{ ...one, elements: one.elements.map(element => element.within ? { ...element, within: one.elements[0].id } : element) }] })).toThrow(/not a question of the same work/)
+  expect(() => questionFieldSubject({ ...input, investigations: [{ ...one, elements: one.elements.map(element => element.within ? { ...element, within: undefined, role: 'originating' as const } : element) }] })).toThrow(/exactly one broadest originating question/)
 })
 
 test('kinds stay distinct: case identities, routes and the reading paths are read, not written; the spiral is untouched; paths traverse in their order', () => {
@@ -144,8 +173,31 @@ test('heights never change between arrangements; a perspective moves meridians o
       }
     }
   }
-  // A question about two domains has a part in each, at each domain's height, joined.
-  expect(model.spans).toEqual([{ investigation: 'accessibility-ai', parts: ['accessibility-question@possible', 'accessibility-question@understand'] }])
+  // A question about two domains has a part in each, at each domain's height, joined (here, as a fixture).
+  const two = { ...input, investigations: input.investigations.map(item => item.slug !== 'accessibility-ai' ? item : { ...item, elements: item.elements.map(element => element.id === 'accessibility-intention' ? { ...element, domains: ['possible', 'understand'] as const } : element) }) }
+  expect(questionFieldModel(questionFieldSubject(two), spiral).spans).toEqual([{ investigation: 'accessibility-ai', parts: ['accessibility-intention@possible', 'accessibility-intention@understand'] }])
+  expect(model.spans).toEqual([])
+})
+
+test('a visitor’s perspective is read-only: the model is frozen, and choosing, framing and drawing change no record, question, status or relationship', () => {
+  const subject = questionFieldSubject(input), model = questionFieldModel(subject, spiral)
+  const before = JSON.stringify(model), revision = subject.revision
+  // Adversarial: a write into the model, a part, a step or a visitor's links is refused at run time.
+  expect(Object.isFrozen(model) && Object.isFrozen(model.parts) && Object.isFrozen(model.parts[0]) && Object.isFrozen(model.visitors[0].relevant)).toBe(true)
+  expect(() => { (model.parts[0] as { h: number }).h = 9 }).toThrow(TypeError)
+  expect(() => { (model.steps as unknown as { stated: boolean }[]).push({ stated: true } as never) }).toThrow(TypeError)
+  expect(() => { (model.visitors[0].relevant as unknown as { part: string }[])[0].part = 'elsewhere' }).toThrow(TypeError)
+  expect(() => { (subject.links as unknown[]).push({}) }).toThrow(TypeError)
+  // Every perspective, frame and draw reads only.
+  const sink: SpiralSink = { haze() {}, dot() {}, line() {}, marks() {}, ring() {} }
+  for (const mode of fieldModes) for (const visitor of [null, ...model.visitors.map(item => item.id)]) {
+    const state = { mode, investigation: model.investigations[2].slug, visitor }, view = spiralRest(), stage = spiralStage(1000, 700, 'wide')
+    const meridians = meridiansFor(model, state, frontOf(view.yaw)), spreads = spreadsFor(model, state)
+    const anchors = new Map(model.investigations.map(item => [item.slug, anchorFor(model, item.slug, mode, meridians.get(item.slug), spreads.get(item.slug))]))
+    renderQuestionField(model, view, stage, state, fieldScreen(model, view, stage, anchors, meridians, spreads), anchors, new Map(), null, sink, [10, 10])
+  }
+  expect(JSON.stringify(model)).toBe(before)
+  expect(questionFieldSubject(input).revision).toBe(revision)
 })
 
 // ── The page ────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -193,7 +245,9 @@ test('without JavaScript: the still and the list say everything, with every link
         for (const element of investigation.elements) await expect(section.locator(`#pc-qf-${element.id}`)).toContainText(element.label)
       }
       for (const question of visitorQuestions) await expect(reading).toContainText(question.label)
-      await expect(reading.getByText(copy.status.proposed, { exact: true })).toHaveCount(visitorQuestions.length)
+      await expect(reading.getByText(copy.generative, { exact: true })).toHaveCount(visitorQuestions.length)
+      // Each broadest originating question says that its first articulation is not recorded: a limit of documentation.
+      await expect(reading.getByText(copy.historical, { exact: false })).toHaveCount(fieldInvestigations.length)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       expect(errors).toEqual([])
     } finally { await context.close() }
@@ -241,7 +295,7 @@ test('live: four arrangements as pressed buttons that redraw; links and zone nam
           const question = visitorQuestions[1]
           await button(page, question.label).click()
           await expect(page.locator('.pc-qf-visitor')).toContainText(question.label)
-          await expect(page.locator('.pc-qf-visitor')).toContainText(copy.status.proposed)
+          await expect(page.locator('.pc-qf-visitor')).toContainText(copy.generative)
           expect((await labels(page)).filter(box => !box.id.startsWith('zone-')).map(box => box.id).sort()).toEqual([...new Set(question.relevant.map(item => item.slug))].sort())
         }
       }

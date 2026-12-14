@@ -191,6 +191,7 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
   const ordered = thread ? inquiryOrder(thread) : []
   const asked = fieldInput.visitors.find(item => item.id === visitor)
   const numberOf = new Map(ordered.map((element, index) => [element.id, index + 1]))
+  const pathLabel = (slug: string) => data.paths.find(path => path.cases.some(entry => entry.slug === slug))?.label
   // Following one investigation, or a visitor's question, the others turn behind the body: their labels leave the
   // figure (the console and the list keep every link), so they never cover the work in front.
   const onFigure = (slug: string) => mode === 'thread' ? slug === thread?.slug : mode === 'visitor' ? !!asked?.relevant.some(item => item.slug === slug) : true
@@ -203,7 +204,7 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
         <img className="pc-spiral-still" src={publicPath(questionStillPaths.wide)} alt={copy.still} width={1600} height={900} decoding="async"/>
       </picture>
       {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img" aria-label={copy.canvas}/> : null}
-      {live && mode === 'visitor' && asked ? <p className="pc-qf-visitor" ref={visitorLabel}><span className="pc-spiral-kind">{copy.status.proposed}</span> {asked.label}</p> : null}
+      {live && mode === 'visitor' && asked ? <p className="pc-qf-visitor" ref={visitorLabel}><span className="pc-spiral-kind">{copy.generative}</span> {asked.label}</p> : null}
       {live ? <nav className="pc-spiral-points" aria-label={copy.points}>
         <div className="pc-spiral-group">
           {zoneOrder.map(id => <button key={id} type="button" className="pc-spiral-zone" aria-pressed={zone === id} {...pointer(zoneKey(id))} onClick={() => chooseZone(zone === id ? null : id)}>{zoneNames[id]}</button>)}
@@ -247,12 +248,13 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
           <p className="pc-spiral-title">{caseNames[thread.slug]}</p>
           <ol className="pc-qf-thread">{ordered.map(element => <li key={element.id}><span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.label}</li>)}</ol>
         </> : mode === 'visitor' && asked ? <>
-          <p className="pc-spiral-kind">{copy.status.proposed}</p>
+          <p className="pc-spiral-kind">{copy.generative}</p>
           <p className="pc-spiral-title">{asked.label}</p>
           <ul className="pc-qf-thread">{asked.relevant.map(item => <li key={item.element}><span className="pc-qf-what">{caseNames[item.slug]}</span> {item.why}</li>)}</ul>
+          <p>{copy.gathers([...new Set(asked.relevant.map(item => pathLabel(item.slug)).filter((label): label is string => !!label))])}</p>
         </> : <>
           <p className="pc-spiral-kind">{copy.modes[mode].label}</p>
-          <ul className="pc-qf-thread">{investigations.map(item => { const origin = item.elements.find(element => element.role === 'originating')!; return <li key={item.slug}><span className="pc-qf-what">{caseNames[item.slug]}</span> {origin.label} <span className="pc-qf-status">({copy.status[origin.status]})</span></li> })}</ul>
+          <ul className="pc-qf-thread">{investigations.map(item => { const origin = item.elements.find(element => element.role === 'originating')!; return <li key={item.slug}><span className="pc-qf-what">{caseNames[item.slug]}</span> {origin.label} <span className="pc-qf-status">({origin.provenance ? copy.provenance[origin.provenance] : copy.wording[origin.wording]})</span></li> })}</ul>
         </>}
         <p className="pc-spiral-status">{copy.statusLine}</p>
       </div>
@@ -260,6 +262,12 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
     <figcaption className="pc-spiral-caption">{review.caption}</figcaption>
   </figure>
 }
+
+/** A question's provenance, wording, approval and scope, each said apart (Sami Belina, 14 December). */
+const questionLine = (element: FieldElement) => [
+  element.provenance ? copy.provenance[element.provenance] : null, copy.wording[element.wording], copy.approval[element.approval],
+  element.scope ? copy.scope[element.scope] : null, element.asker ? copy.asker[element.asker] : null,
+].filter(Boolean).join('; ')
 
 /** A case text excerpt as the case shows it, with its verbal stress. */
 const Excerpt = ({ text }: { text: string }) => <q className="pc-qf-excerpt"><Stressed text={text}/></q>
@@ -286,9 +294,9 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
     </div>
     <h3>{copy.reading.questionTitle}</h3>
     <ul className="pc-qf-list">{investigations.map(item => {
-      const origin = item.elements.find(element => element.role === 'originating')!, path = pathOf(item.slug), present = path?.cases.filter(entry => shown.has(entry.slug)) ?? []
+      const origin = item.elements.find(element => element.role === 'originating' && !element.within)!, path = pathOf(item.slug), present = path?.cases.filter(entry => shown.has(entry.slug)) ?? []
       return <li key={item.slug}>
-        <a href={publicPath(cases.get(item.slug)!.href)}>{caseNames[item.slug]}</a>: “{origin.label}” <span className="pc-qf-status">({copy.status[origin.status]}{origin.asker ? `; ${copy.asker[origin.asker]}` : ''}). {copy.domainLine(origin.domains.map(id => zoneNames[id]))}.</span>
+        <a href={publicPath(cases.get(item.slug)!.href)}>{caseNames[item.slug]}</a>: “{origin.label}” <span className="pc-qf-status">({questionLine(origin)}). {copy.domainLine(origin.domains.map(id => zoneNames[id]))}. {copy.historical}</span>
         {path ? <span className="pc-qf-status"> {present.length > 1 ? copy.inPath(path.label, present.findIndex(entry => entry.slug === item.slug) + 1, present.length) : copy.notInPath}.</span> : null}
       </li>
     })}</ul>
@@ -301,8 +309,8 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
         <ol className="pc-qf-list">{ordered.map(element => {
           const into = item.steps.filter(step => step.to === element.id)
           return <li key={element.id} id={`pc-qf-${element.id}`}>
-            <span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.kind === 'question' && element.status === 'reconstructed' ? element.label : `“${element.label}”`}
-            <span className="pc-qf-status"> {element.kind === 'question' ? `${copy.status[element.status]}${element.asker ? `; ${copy.asker[element.asker]}` : ''}. ` : ''}{copy.domainLine(element.domains.map(id => zoneNames[id]))}: {element.why}</span>
+            <span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.wording === 'claude' ? element.label : `“${element.label}”`}
+            <span className="pc-qf-status"> {element.kind === 'question' ? `${questionLine(element)}. ` : ''}{copy.domainLine(element.domains.map(id => zoneNames[id]))}: {element.why}{element.within ? ` ${copy.within(plainWords(item.elements.find(other => other.id === element.within)!.label))}` : ''}{element.form ? ` ${copy.form(element.form)}` : ''}</span>
             <ul className="pc-qf-sources">{element.sources.map(source => <li key={source.field + source.excerpt}>{copy.reading.source} {copy.field[source.field]}: <Excerpt text={source.excerpt}/></li>)}
               {into.map(step => <li key={step.from}>{copy.stepLine[step.basis]}, after {plainWords(item.elements.find(other => other.id === step.from)!.label)}{step.source ? <>: <Excerpt text={step.source.excerpt}/></> : '.'}</li>)}
             </ul>
@@ -314,7 +322,7 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
     <h3>{copy.reading.visitorTitle}</h3>
     <p>{copy.reading.visitorIntro}</p>
     <ul className="pc-qf-list">{visitorQuestions.map(question => <li key={question.id}>
-      <span className="pc-qf-what">{copy.status.proposed}</span> {question.label}
+      <span className="pc-qf-what">{copy.generative}</span> {question.label} <span className="pc-qf-status">{copy.gathers([...new Set(question.relevant.filter(item => shown.has(item.slug)).map(item => pathOf(item.slug)?.label).filter((label): label is string => !!label))])}</span>
       <ul className="pc-qf-sources">{question.relevant.filter(item => shown.has(item.slug)).map(item => <li key={item.element}>
         <a href={`#pc-qf-${item.element}`}>{caseNames[item.slug]}</a>: {item.why} {copy.reading.source} {copy.field[item.source.field]}: <Excerpt text={item.source.excerpt}/>
       </li>)}</ul>

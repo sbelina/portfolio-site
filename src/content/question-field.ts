@@ -11,18 +11,28 @@ import type { ZoneId } from '../construction/living-spiral'
  * there verbatim (tests/question-field.spec.ts checks each against the approved release). Nothing here adds to a case,
  * changes its identity or states a relationship between cases.
  *
- * Whose words:
- * - Excerpts are the approved case text, verbatim.
- * - An *original* question is one the case records as a question; its label is the case's own words.
- * - A *reconstructed* question is Claude's interrogative wording of something the case documents (a stated aim, a
- *   limitation, a next step). The case text it rests on is cited; the wording is a proposal.
- * - A *proposed* question is new: the visitors' questions below. Claude wrote them for review; they are not Sami
- *   Belina's words and no record says a visitor asked them.
- * - What kind each element is, and which domain a question asks about, is Claude's reading of the case, offered for
- *   review. It is a construction proposal, not a classification of the work.
+ * Three things are recorded apart, as Sami Belina ruled on 14 December (docs/codex/DEC-14-EDITORIAL-DECISIONS.md):
+ * - provenance, in the owner's categories: *contemporaneous* (articulated at the time, in a record made then; none is
+ *   available here), *retrospective* (stated later, in the approved case text), *interpretive* (Claude's wording of
+ *   something the case documents: an aim, a limit, a next step) and *generative* (a new question opening a
+ *   perspective, such as a visitor's);
+ * - wording: the case's own words (`case`), verbatim, or Claude's (`claude`);
+ * - approval: approved as published case text (`case-text`), or none (`none`).
+ * They are independent of each other and of how useful a question is to the figure. Approving a retrospective
+ * question does not make it the question as first articulated: “My confirmation of a retrospective question cannot
+ * establish that it was the question I originally articulated.” Where the question as first articulated is not
+ * recorded, that is a limit of documentation; the work still takes part in the figure through an interpretive one.
+ *
+ * Questions also have a scope: the broader *intention* of an investigation, or a narrower question about a particular
+ * *condition*, *measurement* or *mechanism*, attached `within` a broader one. Several questions belong to one canonical
+ * work. What kind each element is, its domain, its scope, what it sits within, and a discovery's *form*, are Claude's
+ * readings of the case, offered for review: construction proposals, not classifications of the work.
  */
 
-export type QuestionStatus = 'original' | 'reconstructed' | 'proposed'
+export type QuestionProvenance = 'contemporaneous' | 'retrospective' | 'interpretive' | 'generative'
+export type Wording = 'case' | 'claude'
+export type Approval = 'case-text' | 'none'
+export type QuestionScope = 'intention' | 'condition' | 'measurement' | 'mechanism'
 /** Where an excerpt comes from: a case's own field, by name. */
 export type CaseField = 'title' | 'summary' | 'observedCondition' | 'workingExplanation' | 'investigation' | 'relationshipDiscovered' | 'response' | 'consequence' | 'limitations' | 'differently' | 'brief.tension' | 'brief.call' | 'brief.result' | 'decision.stakes' | 'decision.prevailing'
 export type CaseSource = { field: CaseField; excerpt: string }
@@ -44,11 +54,21 @@ export type FieldElement = {
   kind: FieldKind
   /** For a question: where it sits in the inquiry. */
   role?: QuestionRole
-  /** For a question: original, reconstructed or proposed. Other kinds are quoted, so always original. */
-  status: QuestionStatus
+  /** For a question: its provenance, in the owner's categories. */
+  provenance?: QuestionProvenance
+  /** Whose words the label is: the case's, verbatim, or Claude's. Every element other than a question is the case's. */
+  wording: Wording
+  /** Whether the words shown are approved, as published case text. Approval says nothing about provenance. */
+  approval: Approval
+  /** For a question: a broader intention, or a narrower question about a condition, a measurement or a mechanism. */
+  scope?: QuestionScope
+  /** For a narrower question: the broader question it sits within (Claude's reading). */
+  within?: string
+  /** For a discovery: the form of finding the case describes, in Claude's reading. Interpretive; not a property of the case. */
+  form?: string
   /** Who asked, where the case says: Sami Belina, others, or both together. */
   asker?: 'sami' | 'others' | 'shared'
-  /** The words shown. Original elements show the excerpt's words; a reconstructed question shows Claude's wording. */
+  /** The words shown: the excerpt's own words, or Claude's wording of an interpretive question. */
   label: string
   /** The domain or domains the element concerns (a proposal). A question may concern two. */
   domains: readonly ZoneId[]
@@ -60,7 +80,7 @@ export type FieldElement = {
 export type FieldStep = { from: string; to: string; basis: 'documented' | 'reconstructed'; source?: CaseSource }
 export type FieldInvestigation = { slug: string; elements: readonly FieldElement[]; steps: readonly FieldStep[] }
 /** A question a visitor might bring, and the investigations it would bring forward. Every link here is a proposal. */
-export type VisitorQuestion = { id: string; label: string; status: 'proposed'; relevant: readonly { slug: string; element: string; domain?: ZoneId; why: string; source: CaseSource }[] }
+export type VisitorQuestion = { id: string; label: string; provenance: 'generative'; wording: 'claude'; approval: 'none'; relevant: readonly { slug: string; element: string; domain?: ZoneId; why: string; source: CaseSource }[] }
 
 const q = (field: CaseField, excerpt: string): CaseSource => ({ field, excerpt })
 
@@ -73,15 +93,15 @@ export const fieldInvestigations: readonly FieldInvestigation[] = [
   {
     slug: 'claims-operations',
     elements: [
-      { id: 'claims-phenomenon', kind: 'phenomenon', status: 'original', label: 'Total-loss claims could be paid before anyone confirmed the paperwork was sufficient.', domains: ['exists'], why: 'The situation as it ran.', sources: [q('summary', 'Total-loss claims could be paid *before* anyone confirmed the paperwork was sufficient.')] },
-      { id: 'claims-assumption', kind: 'assumption', status: 'original', label: 'The errors read as a customer problem: people filling in title and transfer paperwork wrongly.', domains: ['understand'], why: 'The explanation people held.', sources: [q('decision.prevailing', 'The errors read as a customer problem: people filling in title and transfer paperwork wrongly.')] },
-      { id: 'claims-where', kind: 'question', role: 'originating', status: 'reconstructed', asker: 'sami', label: 'Where do the problems surface?', domains: ['exists'], why: 'It asks about the process as it ran.', sources: [q('investigation', 'I began without an assignment.'), q('summary', 'I traced where problems surfaced')] },
-      { id: 'claims-finished', kind: 'question', role: 'subsequent', status: 'reconstructed', asker: 'sami', label: 'Where does each team believe the work is finished?', domains: ['understand'], why: 'It asks how each team understood the state of the work.', sources: [q('investigation', 'to see where each one believed the work was finished')] },
-      { id: 'claims-discovery', kind: 'discovery', status: 'original', label: 'Delivered ≠ verified.', domains: ['understand'], why: 'A distinction between two descriptions of the same work.', sources: [q('relationshipDiscovered', '==Delivered ≠ verified.==')] },
-      { id: 'claims-when', kind: 'question', role: 'subsequent', status: 'original', asker: 'sami', label: 'a question of when sufficiency was checked', domains: ['exists'], why: 'It returns to the process itself: when a check happens.', sources: [q('relationshipDiscovered', 'The gap was a question of **when sufficiency was checked**, not who had authority.')] },
-      { id: 'claims-intervention', kind: 'intervention', status: 'original', label: 'leadership chose to verify before paying', domains: ['possible'], why: 'A different order of work, chosen by leadership on Sami Belina’s recommendation.', sources: [q('response', 'Review timing: leadership chose to verify before paying.'), q('brief.call', 'recommended verifying before paying')] },
-      { id: 'claims-condition', kind: 'condition', status: 'original', label: 'problems are found before a claim looks finished', domains: ['exists'], why: 'The case records the change as still in place: what was possible became part of what exists.', sources: [q('consequence', '**problems are found before a claim looks finished**')] },
-      { id: 'claims-open', kind: 'question', role: 'open', status: 'reconstructed', asker: 'sami', label: 'Did moving the check change how much rework there is?', domains: ['understand'], why: 'It asks for a measurement the case says was not made.', sources: [q('differently', 'Then the effect of moving the checkpoint could have been measured instead of estimated.')] },
+      { id: 'claims-phenomenon', kind: 'phenomenon', wording: 'case', approval: 'case-text', label: 'Total-loss claims could be paid before anyone confirmed the paperwork was sufficient.', domains: ['exists'], why: 'The situation as it ran.', sources: [q('summary', 'Total-loss claims could be paid *before* anyone confirmed the paperwork was sufficient.')] },
+      { id: 'claims-assumption', kind: 'assumption', wording: 'case', approval: 'case-text', label: 'The errors read as a customer problem: people filling in title and transfer paperwork wrongly.', domains: ['understand'], why: 'The explanation people held.', sources: [q('decision.prevailing', 'The errors read as a customer problem: people filling in title and transfer paperwork wrongly.')] },
+      { id: 'claims-where', kind: 'question', role: 'originating', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'intention', asker: 'sami', label: 'Where do the problems surface?', domains: ['exists'], why: 'It asks about the process as it ran.', sources: [q('investigation', 'I began without an assignment.'), q('summary', 'I traced where problems surfaced')] },
+      { id: 'claims-finished', kind: 'question', role: 'subsequent', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'condition', within: 'claims-where', asker: 'sami', label: 'Where does each team believe the work is finished?', domains: ['understand'], why: 'It asks how each team understood the state of the work.', sources: [q('investigation', 'to see where each one believed the work was finished')] },
+      { id: 'claims-discovery', kind: 'discovery', wording: 'case', approval: 'case-text', form: 'a mechanism of timing: when sufficiency was checked', label: 'Delivered ≠ verified.', domains: ['understand'], why: 'A distinction between two descriptions of the same work.', sources: [q('relationshipDiscovered', '==Delivered ≠ verified.==')] },
+      { id: 'claims-when', kind: 'question', role: 'subsequent', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'mechanism', within: 'claims-where', asker: 'sami', label: 'a question of when sufficiency was checked', domains: ['exists'], why: 'It returns to the process itself: when a check happens.', sources: [q('relationshipDiscovered', 'The gap was a question of **when sufficiency was checked**, not who had authority.')] },
+      { id: 'claims-intervention', kind: 'intervention', wording: 'case', approval: 'case-text', label: 'leadership chose to verify before paying', domains: ['possible'], why: 'A different order of work, chosen by leadership on Sami Belina’s recommendation.', sources: [q('response', 'Review timing: leadership chose to verify before paying.'), q('brief.call', 'recommended verifying before paying')] },
+      { id: 'claims-condition', kind: 'condition', wording: 'case', approval: 'case-text', label: 'problems are found before a claim looks finished', domains: ['exists'], why: 'The case records the change as still in place: what was possible became part of what exists.', sources: [q('consequence', '**problems are found before a claim looks finished**')] },
+      { id: 'claims-open', kind: 'question', role: 'open', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'measurement', asker: 'sami', label: 'Did moving the check change how much rework there is?', domains: ['understand'], why: 'It asks for a measurement the case says was not made.', sources: [q('differently', 'Then the effect of moving the checkpoint could have been measured instead of estimated.')] },
     ],
     steps: [
       { from: 'claims-phenomenon', to: 'claims-where', basis: 'documented', source: q('investigation', 'I kept a log of recurring exceptions, then clarified the process') },
@@ -97,13 +117,13 @@ export const fieldInvestigations: readonly FieldInvestigation[] = [
   {
     slug: 'telematics',
     elements: [
-      { id: 'telematics-phenomenon', kind: 'phenomenon', status: 'original', label: 'Participants were leaving a large discount program built around a usage-based insurance app.', domains: ['exists'], why: 'The situation as it ran.', sources: [q('observedCondition', 'Participants were leaving a large discount program built around a usage-based insurance app.')] },
-      { id: 'telematics-why', kind: 'question', role: 'originating', status: 'original', asker: 'others', label: 'why participants were leaving a large discount program', domains: ['exists'], why: 'It asks about what people were doing.', sources: [q('summary', 'I was asked why participants were leaving a large discount program built around a usage-based insurance app.')] },
-      { id: 'telematics-assumption', kind: 'assumption', status: 'original', label: 'Update the application.', domains: ['understand'], why: 'The explanation people held, as a plan.', sources: [q('decision.prevailing', 'Update the application.')] },
-      { id: 'telematics-recommend', kind: 'question', role: 'subsequent', status: 'original', asker: 'sami', label: 'Whether people would recommend it was another question.', domains: ['understand'], why: 'It separates two measures of the same experience.', sources: [q('title', 'Whether people would ==recommend== it was another question.')] },
-      { id: 'telematics-discovery', kind: 'discovery', status: 'original', label: 'Usability ≠ recommendation.', domains: ['understand'], why: 'A distinction between two instruments’ answers.', sources: [q('relationshipDiscovered', '==Usability ≠ recommendation.==')] },
-      { id: 'telematics-moved', kind: 'question', role: 'subsequent', status: 'original', asker: 'shared', label: 'The question moved from the app to the program', domains: ['exists'], why: 'It returns to the program and its users as they are.', sources: [q('brief.result', 'The question moved from the app to the program'), q('response', 'Recognizing that the issue was broader than the app, I took the report to the marketing analytics team.')] },
-      { id: 'telematics-open', kind: 'question', role: 'open', status: 'reconstructed', asker: 'sami', label: 'What could the app and program offer that they did not yet?', domains: ['possible'], why: 'It asks what else is possible, which the case says the follow-up did not.', sources: [q('limitations', 'a future-state view would have let the teams design for what the app and program did not yet offer.')] },
+      { id: 'telematics-phenomenon', kind: 'phenomenon', wording: 'case', approval: 'case-text', label: 'Participants were leaving a large discount program built around a usage-based insurance app.', domains: ['exists'], why: 'The situation as it ran.', sources: [q('observedCondition', 'Participants were leaving a large discount program built around a usage-based insurance app.')] },
+      { id: 'telematics-why', kind: 'question', role: 'originating', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'intention', asker: 'others', label: 'why participants were leaving a large discount program', domains: ['exists'], why: 'It asks about what people were doing.', sources: [q('summary', 'I was asked why participants were leaving a large discount program built around a usage-based insurance app.')] },
+      { id: 'telematics-assumption', kind: 'assumption', wording: 'case', approval: 'case-text', label: 'Update the application.', domains: ['understand'], why: 'The explanation people held, as a plan.', sources: [q('decision.prevailing', 'Update the application.')] },
+      { id: 'telematics-recommend', kind: 'question', role: 'subsequent', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'measurement', within: 'telematics-why', asker: 'sami', label: 'Whether people would recommend it was another question.', domains: ['understand'], why: 'It separates two measures of the same experience.', sources: [q('title', 'Whether people would ==recommend== it was another question.')] },
+      { id: 'telematics-discovery', kind: 'discovery', wording: 'case', approval: 'case-text', form: 'a measured contrast between two instruments', label: 'Usability ≠ recommendation.', domains: ['understand'], why: 'A distinction between two instruments’ answers.', sources: [q('relationshipDiscovered', '==Usability ≠ recommendation.==')] },
+      { id: 'telematics-moved', kind: 'question', role: 'subsequent', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'intention', asker: 'shared', label: 'The question moved from the app to the program', domains: ['exists'], why: 'It returns to the program and its users as they are.', sources: [q('brief.result', 'The question moved from the app to the program'), q('response', 'Recognizing that the issue was broader than the app, I took the report to the marketing analytics team.')] },
+      { id: 'telematics-open', kind: 'question', role: 'open', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'intention', within: 'telematics-moved', asker: 'sami', label: 'What could the app and program offer that they did not yet?', domains: ['possible'], why: 'It asks what else is possible, which the case says the follow-up did not.', sources: [q('limitations', 'a future-state view would have let the teams design for what the app and program did not yet offer.')] },
     ],
     steps: [
       { from: 'telematics-phenomenon', to: 'telematics-why', basis: 'documented', source: q('summary', 'I was asked why participants were leaving') },
@@ -117,19 +137,21 @@ export const fieldInvestigations: readonly FieldInvestigation[] = [
   {
     slug: 'accessibility-ai',
     elements: [
-      { id: 'accessibility-phenomenon', kind: 'phenomenon', status: 'original', label: 'Teams adopting AI-assisted development could treat passing automated checks as proof of accessibility and skip human review.', domains: ['exists'], why: 'The situation the experiment addressed.', sources: [q('decision.stakes', 'Teams adopting AI-assisted development could treat passing automated checks as proof of accessibility and skip human review.')] },
-      { id: 'accessibility-question', kind: 'question', role: 'originating', status: 'original', asker: 'sami', label: 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?', domains: ['possible', 'understand'], why: 'One question in two parts: a way of working that might be possible, and what an instrument can tell.', sources: [q('brief.tension', 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?'), q('investigation', 'I originated the idea')] },
-      { id: 'accessibility-assumption', kind: 'assumption', status: 'original', label: 'Passing automated checks means the work is accessible.', domains: ['understand'], why: 'The explanation people held.', sources: [q('decision.prevailing', 'Passing automated checks means the work is accessible.')] },
-      { id: 'accessibility-prototype', kind: 'creation', status: 'original', label: 'We built a front-end-only Pomodoro prototype', domains: ['possible'], why: 'Something made to test the question.', sources: [q('investigation', 'We built a front-end-only Pomodoro prototype by iterating between a coding agent and an accessibility agent, and removed accessibility code on purpose to test the check.')] },
-      { id: 'accessibility-discovery', kind: 'discovery', status: 'original', label: 'Automation ≠ judgment.', domains: ['understand'], why: 'A distinction between what a check settles and what a person judges.', sources: [q('relationshipDiscovered', '==Automation ≠ judgment.==')] },
-      { id: 'accessibility-states', kind: 'question', role: 'subsequent', status: 'original', asker: 'shared', label: 'the Focus and Break states might be hard to tell apart visually', domains: ['exists'], why: 'It asks how the two states actually appear to people.', sources: [q('relationshipDiscovered', 'flagged that the Focus and Break states *might* be hard to tell apart visually'), q('summary', 'A planned human review still raised a question the automated checks did not settle.')] },
-      { id: 'accessibility-lead', kind: 'creation', status: 'original', label: 'human in the lead, not human in the loop', domains: ['possible'], why: 'A way of working, named in the case.', sources: [q('response', 'I call this *human in the lead*, not *human in the loop*.')] },
-      { id: 'accessibility-open', kind: 'question', role: 'open', status: 'reconstructed', asker: 'sami', label: 'How do people with the relevant visual differences see the two states?', domains: ['exists'], why: 'It asks what simulation could not show.', sources: [q('differently', 'Include people with the relevant visual differences in the review, instead of relying on simulation alone.')] },
+      { id: 'accessibility-phenomenon', kind: 'phenomenon', wording: 'case', approval: 'case-text', label: 'Teams adopting AI-assisted development could treat passing automated checks as proof of accessibility and skip human review.', domains: ['exists'], why: 'The situation the experiment addressed.', sources: [q('decision.stakes', 'Teams adopting AI-assisted development could treat passing automated checks as proof of accessibility and skip human review.')] },
+      { id: 'accessibility-intention', kind: 'question', role: 'originating', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'intention', asker: 'sami', label: 'Could AI-assisted development keep accessibility intact', domains: ['possible'], why: 'A way of working that might be possible.', sources: [q('brief.tension', 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?'), q('investigation', 'I originated the idea')] },
+      { id: 'accessibility-checks', kind: 'question', role: 'originating', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'measurement', within: 'accessibility-intention', asker: 'sami', label: 'what would automated checks miss?', domains: ['understand'], why: 'What an instrument can and cannot tell.', sources: [q('brief.tension', 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?')] },
+      { id: 'accessibility-assumption', kind: 'assumption', wording: 'case', approval: 'case-text', label: 'Passing automated checks means the work is accessible.', domains: ['understand'], why: 'The explanation people held.', sources: [q('decision.prevailing', 'Passing automated checks means the work is accessible.')] },
+      { id: 'accessibility-prototype', kind: 'creation', wording: 'case', approval: 'case-text', label: 'We built a front-end-only Pomodoro prototype', domains: ['possible'], why: 'Something made to test the question.', sources: [q('investigation', 'We built a front-end-only Pomodoro prototype by iterating between a coding agent and an accessibility agent, and removed accessibility code on purpose to test the check.')] },
+      { id: 'accessibility-discovery', kind: 'discovery', wording: 'case', approval: 'case-text', form: 'a limit of an instrument: what automation settles and what a person judges', label: 'Automation ≠ judgment.', domains: ['understand'], why: 'A distinction between what a check settles and what a person judges.', sources: [q('relationshipDiscovered', '==Automation ≠ judgment.==')] },
+      { id: 'accessibility-states', kind: 'question', role: 'subsequent', wording: 'case', approval: 'case-text', provenance: 'retrospective', scope: 'condition', within: 'accessibility-checks', asker: 'shared', label: 'the Focus and Break states might be hard to tell apart visually', domains: ['exists'], why: 'It asks how the two states actually appear to people.', sources: [q('relationshipDiscovered', 'flagged that the Focus and Break states *might* be hard to tell apart visually'), q('summary', 'A planned human review still raised a question the automated checks did not settle.')] },
+      { id: 'accessibility-lead', kind: 'creation', wording: 'case', approval: 'case-text', label: 'human in the lead, not human in the loop', domains: ['possible'], why: 'A way of working, named in the case.', sources: [q('response', 'I call this *human in the lead*, not *human in the loop*.')] },
+      { id: 'accessibility-open', kind: 'question', role: 'open', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'condition', within: 'accessibility-states', asker: 'sami', label: 'How do people with the relevant visual differences see the two states?', domains: ['exists'], why: 'It asks what simulation could not show.', sources: [q('differently', 'Include people with the relevant visual differences in the review, instead of relying on simulation alone.')] },
     ],
     steps: [
-      { from: 'accessibility-phenomenon', to: 'accessibility-question', basis: 'reconstructed' },
-      { from: 'accessibility-assumption', to: 'accessibility-question', basis: 'reconstructed' },
-      { from: 'accessibility-question', to: 'accessibility-prototype', basis: 'documented', source: q('investigation', 'removed accessibility code on purpose to test the check') },
+      { from: 'accessibility-phenomenon', to: 'accessibility-intention', basis: 'reconstructed' },
+      { from: 'accessibility-intention', to: 'accessibility-checks', basis: 'documented', source: q('brief.tension', 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?') },
+      { from: 'accessibility-assumption', to: 'accessibility-checks', basis: 'reconstructed' },
+      { from: 'accessibility-intention', to: 'accessibility-prototype', basis: 'documented', source: q('investigation', 'removed accessibility code on purpose to test the check') },
       { from: 'accessibility-prototype', to: 'accessibility-discovery', basis: 'documented', source: q('relationshipDiscovered', 'The accessibility agent detected the removal and **restored the code**.') },
       { from: 'accessibility-discovery', to: 'accessibility-states', basis: 'documented', source: q('relationshipDiscovered', 'Separately, a planned human review using simulated deuteranopia flagged') },
       { from: 'accessibility-states', to: 'accessibility-lead', basis: 'documented', source: q('response', 'Here, the human review raised a question the automated checks did not settle.') },
@@ -139,17 +161,20 @@ export const fieldInvestigations: readonly FieldInvestigation[] = [
   {
     slug: 'civic-service',
     elements: [
-      { id: 'civic-phenomenon', kind: 'phenomenon', status: 'original', label: 'Voting information was organized by office and service category, while residents’ questions followed the practical steps they faced.', domains: ['exists'], why: 'The situation as it ran.', sources: [q('observedCondition', 'Voting information was organized *by office* and service category, while residents’ questions followed *the practical steps* they faced.')] },
-      { id: 'civic-assumption', kind: 'assumption', status: 'original', label: 'The information exists, so residents can find it.', domains: ['understand'], why: 'The explanation people held.', sources: [q('decision.prevailing', 'The information exists, so residents can find it.')] },
-      { id: 'civic-question', kind: 'question', role: 'originating', status: 'reconstructed', asker: 'shared', label: 'Does the official information answer residents’ questions in the order they arise?', domains: ['understand'], why: 'It asks how information is organized against the questions people bring.', sources: [q('investigation', 'We gathered residents’ questions door to door'), q('investigation', 'We then audited official information against those questions, step by step.')] },
-      { id: 'civic-discovery', kind: 'discovery', status: 'original', label: 'Voting categories ≠ residents’ questions. One question could depend on several offices.', domains: ['understand'], why: 'A distinction between how information is sorted and how questions arise.', sources: [q('relationshipDiscovered', '==Voting categories ≠ residents’ questions.== One question could depend on **several offices**.')] },
-      { id: 'civic-creation', kind: 'creation', status: 'original', label: 'one shared, plain-language answer source', domains: ['possible'], why: 'Something made: one source organized around residents’ questions.', sources: [q('response', 'I helped build one shared, plain-language answer source, and three kinds of infrastructure around it.')] },
-      { id: 'civic-open', kind: 'question', role: 'open', status: 'reconstructed', asker: 'sami', label: 'What does “residents reached” mean for each channel?', domains: ['understand'], why: 'It asks for a definition the case says was missing.', sources: [q('differently', 'Define reach and track it per channel from the start, so “residents reached” has one clear meaning.')] },
+      { id: 'civic-phenomenon', kind: 'phenomenon', wording: 'case', approval: 'case-text', label: 'Voting information was organized by office and service category, while residents’ questions followed the practical steps they faced.', domains: ['exists'], why: 'The situation as it ran.', sources: [q('observedCondition', 'Voting information was organized *by office* and service category, while residents’ questions followed *the practical steps* they faced.')] },
+      { id: 'civic-assumption', kind: 'assumption', wording: 'case', approval: 'case-text', label: 'The information exists, so residents can find it.', domains: ['understand'], why: 'The explanation people held.', sources: [q('decision.prevailing', 'The information exists, so residents can find it.')] },
+      { id: 'civic-question', kind: 'question', role: 'originating', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'intention', asker: 'shared', label: 'Does the official information answer residents’ questions in the order they arise?', domains: ['understand'], why: 'It asks how information is organized against the questions people bring.', sources: [q('investigation', 'We gathered residents’ questions door to door'), q('investigation', 'We then audited official information against those questions, step by step.')] },
+      { id: 'civic-offices', kind: 'question', role: 'subsequent', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'mechanism', within: 'civic-question', asker: 'shared', label: 'How many offices does one of residents’ questions depend on?', domains: ['exists'], why: 'It asks how the institutions are actually arranged behind one question.', sources: [q('investigation', 'We then audited official information against those questions, step by step.'), q('relationshipDiscovered', 'One question could depend on **several offices**.')] },
+      { id: 'civic-discovery', kind: 'discovery', wording: 'case', approval: 'case-text', form: 'a mismatch of organization: sorted by office, asked by step', label: 'Voting categories ≠ residents’ questions. One question could depend on several offices.', domains: ['understand'], why: 'A distinction between how information is sorted and how questions arise.', sources: [q('relationshipDiscovered', '==Voting categories ≠ residents’ questions.== One question could depend on **several offices**.')] },
+      { id: 'civic-creation', kind: 'creation', wording: 'case', approval: 'case-text', label: 'one shared, plain-language answer source', domains: ['possible'], why: 'Something made: one source organized around residents’ questions.', sources: [q('response', 'I helped build one shared, plain-language answer source, and three kinds of infrastructure around it.')] },
+      { id: 'civic-open', kind: 'question', role: 'open', wording: 'claude', approval: 'none', provenance: 'interpretive', scope: 'measurement', asker: 'sami', label: 'What does “residents reached” mean for each channel?', domains: ['understand'], why: 'It asks for a definition the case says was missing.', sources: [q('differently', 'Define reach and track it per channel from the start, so “residents reached” has one clear meaning.')] },
     ],
     steps: [
       { from: 'civic-phenomenon', to: 'civic-question', basis: 'documented', source: q('investigation', 'We gathered residents’ questions door to door') },
       { from: 'civic-assumption', to: 'civic-question', basis: 'reconstructed' },
       { from: 'civic-question', to: 'civic-discovery', basis: 'documented', source: q('investigation', 'We then audited official information against those questions, step by step.') },
+      { from: 'civic-question', to: 'civic-offices', basis: 'reconstructed' },
+      { from: 'civic-offices', to: 'civic-discovery', basis: 'reconstructed' },
       { from: 'civic-discovery', to: 'civic-creation', basis: 'reconstructed' },
       { from: 'civic-creation', to: 'civic-open', basis: 'reconstructed' },
     ],
@@ -162,15 +187,15 @@ export const fieldInvestigations: readonly FieldInvestigation[] = [
  * behind it; every link is a proposal, not a relationship the site states.
  */
 export const visitorQuestions: readonly VisitorQuestion[] = [
-  { id: 'looks-finished', status: 'proposed', label: 'When does work that looks finished turn out not to be?', relevant: [
+  { id: 'looks-finished', provenance: 'generative', wording: 'claude', approval: 'none', label: 'When does work that looks finished turn out not to be?', relevant: [
     { slug: 'claims-operations', element: 'claims-discovery', why: 'A claim could look finished before its paperwork was found sufficient.', source: q('observedCondition', 'then went back to customers to fix, after the claim appeared finished.') },
     { slug: 'accessibility-ai', element: 'accessibility-states', why: 'The checks passed, and a question was still open.', source: q('summary', 'A planned human review still raised a question the automated checks did not settle.') },
   ] },
-  { id: 'measure-misses', status: 'proposed', label: 'What can a measure miss?', relevant: [
+  { id: 'measure-misses', provenance: 'generative', wording: 'claude', approval: 'none', label: 'What can a measure miss?', relevant: [
     { slug: 'telematics', element: 'telematics-discovery', why: 'A usable app and a recommended program were measured apart.', source: q('relationshipDiscovered', '==Usability ≠ recommendation.==') },
-    { slug: 'accessibility-ai', element: 'accessibility-question', domain: 'understand', why: 'The investigation asked what automated checks would miss.', source: q('brief.tension', 'what would automated checks miss?') },
+    { slug: 'accessibility-ai', element: 'accessibility-checks', why: 'The investigation asked what automated checks would miss.', source: q('brief.tension', 'what would automated checks miss?') },
   ] },
-  { id: 'sorted-differently', status: 'proposed', label: 'What happens when information is sorted differently from the questions people bring?', relevant: [
+  { id: 'sorted-differently', provenance: 'generative', wording: 'claude', approval: 'none', label: 'What happens when information is sorted differently from the questions people bring?', relevant: [
     { slug: 'civic-service', element: 'civic-discovery', why: 'Official information was sorted by office; residents’ questions followed their steps.', source: q('workingExplanation', 'Complete information can still be hard to use when it is sorted the way institutions are organized, not the way questions arise.') },
     { slug: 'telematics', element: 'telematics-phenomenon', why: 'The interface sent people looking for answers that were not there.', source: q('investigation', 'That showed where the interface’s cues led people to search for answers that were not there.') },
   ] },
@@ -192,8 +217,8 @@ export const questionFieldCopy = {
   modes: {
     reading: { label: 'Reading order', note: '(baseline)', detail: 'As the living spiral places them now. Each case sits on its reading path’s strand of the double helix, at a height set by where it comes in that path. The height tells you the reading order, and nothing about the case’s questions.' },
     question: { label: 'By originating question', note: '', detail: 'Each investigation sits where its originating question is: at the height of the domain that question asks about, on the investigation’s own meridian. A thin line runs to it from the situation it started from, a silver point in the bed. The ember lines are the reading paths, traveling through the cases wherever they now sit.' },
-    thread: { label: 'One investigation, across the domains', note: '', detail: 'Follow one inquiry: the situation, the explanation people held, the questions, what was discovered, and what was made or changed. A solid step is recorded in the case; a dashed step is Claude’s reconstruction. The numbers match the list.' },
-    visitor: { label: 'A visitor’s question', note: '', detail: 'Choose a question a visitor might bring. From that question’s perspective, the investigations it concerns turn to the front and the others go behind. No heights change. Dashed steel lines run to what each link rests on. Claude wrote these questions and links as proposals; they are not Sami Belina’s words or statements by the site.' },
+    thread: { label: 'One investigation, across the domains', note: '', detail: 'Follow one inquiry: the situation, the explanation people held, its broader intention and the narrower questions within it, what was discovered, and what was made or changed. A solid step is recorded in the case; a dashed step is Claude’s reconstruction. The numbers match the list.' },
+    visitor: { label: 'A visitor’s question', note: '', detail: 'Choose a question a visitor might bring. From that question’s perspective, the investigations it concerns turn to the front and the others go behind; it changes nothing they record. No heights change. Dashed steel lines run to what each link rests on. Claude wrote these generative questions and links as proposals; they are not Sami Belina’s words or statements by the site.' },
   },
   modesLegend: 'Arrangement',
   investigationsLegend: 'Investigation',
@@ -210,8 +235,10 @@ export const questionFieldCopy = {
     title: 'What each mark is',
     items: [
       ['Ember ring', 'where a work sits in this arrangement; its label links to the case study'],
-      ['Ring', 'a question, in the case’s own words'],
-      ['Dashed ring', 'a question in Claude’s wording, reconstructed from the case'],
+      ['Ring', 'a question in the case’s own words, stated later in the case (retrospective)'],
+      ['Dashed ring', 'a question in Claude’s words: interpretive, from what the case documents'],
+      ['Larger or smaller ring', 'a broader intention, or a narrower question about a condition, a measurement or a mechanism'],
+      ['Dotted silver line', 'a narrower question sitting within a broader one (Claude’s reading)'],
       ['Steel ring', 'the explanation people held before the investigation'],
       ['Silver point', 'the situation the investigation started from'],
       ['Bright point', 'a discovery'],
@@ -224,7 +251,15 @@ export const questionFieldCopy = {
   },
   kind: { phenomenon: 'Situation', assumption: 'Explanation people held', question: 'Question', discovery: 'Discovery', creation: 'Made', intervention: 'Changed', condition: 'Still in place' } as const,
   role: { originating: 'originating', subsequent: 'later', open: 'left open' } as const,
-  status: { original: 'the case’s own words', reconstructed: 'reconstructed by Claude from the case', proposed: 'proposed by Claude' } as const,
+  provenance: { contemporaneous: 'contemporaneous: recorded at the time', retrospective: 'retrospective: stated later, in the approved case', interpretive: 'interpretive: Claude’s wording of what the case documents', generative: 'generative: a new question, proposed by Claude' } as const,
+  wording: { case: 'the case’s own words', claude: 'Claude’s words' } as const,
+  approval: { 'case-text': 'approved as case text', none: 'not reviewed by Sami Belina' } as const,
+  scope: { intention: 'a broader intention', condition: 'about a condition', measurement: 'about a measurement', mechanism: 'about a mechanism' } as const,
+  generative: 'Generative · proposed by Claude',
+  historical: 'The question as first articulated is not recorded: a limit of documentation, not of the work.',
+  form: (form: string) => `Form of finding, in Claude’s reading: ${form}.`,
+  within: (label: string) => `Sits within: ${label} (Claude’s reading).`,
+  gathers: (paths: readonly string[]) => paths.length > 1 ? `Gathers work from ${paths.join(' and ')}.` : `Gathers work from ${paths[0] ?? 'one path'}.`,
   asker: { sami: 'asked by Sami Belina', others: 'asked of Sami Belina', shared: 'asked with others' } as const,
   field: {
     title: 'the title', summary: 'the summary', observedCondition: 'the situation', workingExplanation: 'the working explanation', investigation: 'the investigation', relationshipDiscovered: 'the relationship discovered',
