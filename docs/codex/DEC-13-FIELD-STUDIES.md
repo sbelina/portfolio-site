@@ -103,6 +103,8 @@ The baseline is the living field in PR #54: three systems of moving filaments, e
 
 **F3 · Three domains (P3, P6, P7, P8).** The second reference as a working diagram: three bounded domains with their own fibres, one inquiry path that passes through all three and loops once, and a ringed point at the overlap. A choice brings one domain forward. *Observed:* it explains the practice rather than mapping anything; it is flat and calm, so it costs least to draw; its three names echo the guiding principle on About. *Could go:* About, beside the guiding principle, or the opening of Practice.
 
+*Ruled 14 December* ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)): "F3 is a conceptual construction study of relationships among the three domains of inquiry. Its overlap expresses coexistence and the possibility of traversing domains. The spiral develops this model spatially and developmentally." "The path can communicate traversability without prescribing a universal investigative sequence. Do not establish a philosophical meaning for every turn, loop or intersection without supporting owner direction." "Evaluate each element according to its communicative function. Diagrammatic representation and artistic expression may coexist within one figure." The observation above that F3 "explains the practice" is superseded by this ruling; P8 stays an interpretation.
+
 **Not built: a synthesis.** F1 in the hero, F2 in Selected work and F3 on About would give each section one figure that states one thing. That is a page-structure decision for the owner, not a study.
 
 ## Measurements

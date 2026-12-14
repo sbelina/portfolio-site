@@ -44,6 +44,10 @@ Verbatim:
 
 The owner also placed the eleven assumptions listed in PR #56 in the review queue, split into those necessary for implementation and those that set new editorial or epistemic rules ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#review-queue-assumptions-the-owner-has-not-authorized)).
 
+### The owner's rulings of 14 December on C3 and the assumptions
+
+After reading the C3 review, the owner ruled on decisions 1–3 and on all eleven assumptions, and asked that the rulings be recorded before implementation. They are quoted in full, with the owner's supporting tables and the record's provenance, in [DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions). The owner's framing: "the implementation is beginning to confuse the intellectual organization of the environment with the information architecture of the website. Those should inform one another without becoming equivalent." What was carried out: [C3 rulings implemented](#c3-rulings-implemented).
+
 **Precedence.** The addendum adds requirements to the gates in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#gate-ledger-pc-wd-04-13); its last column carries them. It does not replace the master directive's spatial direction, the owner decisions, the evidence, privacy and release rules, accessibility, the typefaces and semantic colours, or the intro contract. It authorizes no change of branch topology, merge, deployment or publication.
 
 ## Four review criteria
@@ -227,6 +231,12 @@ C1-E-001 observed that the footer disclosed AI assistance in the code and in str
 > My writing, research, observations and creative interests inform the development of Producing Curiosity. I work with AI to investigate questions, explore relationships, develop language, construct experiments and implement ideas. I direct the inquiry, challenge interpretations, examine what is produced and determine what carries forward. The website itself is part of that investigation.
 
 It replaces: "My writing, research and observations inform the design. Agents suggest structures and connections; I review their interpretation. We build small examples, inspect them, record sources and uncertainties, and revise." The implementation paragraph ("developed with LLM assistance") and the approval sentence ("published only after my approval") are unchanged, as the owner asked, and `tests/experiment-note.spec.ts` checks all three without JavaScript. The paragraph is recorded as owner-authored (C1-E-006). One consequence went back to the owner: *The idea* now makes the same point a sentence earlier (C1-E-007).
+
+## C3 rulings implemented
+
+*Recorded first, implemented after, in separate commits on this branch ([the rulings](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). This section lists each change when it lands.*
+
+Pending at the commit that records the rulings.
 
 ## C2 interaction review
 

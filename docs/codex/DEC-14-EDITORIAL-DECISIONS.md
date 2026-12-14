@@ -1,6 +1,6 @@
 # DEC-14 · Editorial decisions from the C1 ledger
 
-*14 December 2026. Branch `claude/expressive-integrity-1797197667`, from PR #55's verified head `accee64`. Nothing here is merged or deployed. Each option below is a candidate, and nothing changes until the owner chooses it.*
+*14 December 2026. Branch `claude/expressive-integrity-1797197667`, from PR #55's verified head `accee64`. Nothing here is merged or deployed. Each option below is a candidate, and nothing changes until the owner chooses it. The owner ruled on decisions 1–3 and on the eleven assumptions on 14 December: [the rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions).*
 
 The owner, 14 December: "Bring forward the significant editorial decisions together, with their context and rationale, at the appropriate checkpoint." This record gathers them from the [C1 ledger](editorial-ledger.json), which holds 248 entries across 34 routes. The method, the provenance counts and the limits of the review are in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md#c1-editorial-ledger).
 
@@ -21,16 +21,144 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 
 | Gate | Decisions | Due |
 |---|---|---|
-| C3 · specimens | [1](#1-the-specimen-pages-speak-to-the-owner-not-to-visitors), [2](#2-what-the-spirals-shape-may-be-read-as), [3](#3-f3s-function-and-the-stale-labels-on-system) | With the review of S01–S08 |
+| C3 · specimens | [1](#1-the-specimen-pages-speak-to-the-owner-not-to-visitors), [2](#2-what-the-spirals-shape-may-be-read-as), [3](#3-f3s-function-and-the-stale-labels-on-system) | **Ruled 14 December** ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)) |
 | C5 · landing | [4](#4-the-homepages-names-for-things) | When a landing is built from the spiral |
 | C6 · site-wide | [5](#5-one-case-template-for-every-kind-of-work) to [13](#13-the-footer-says-one-thing-twice) | After C5, before C9 |
 | C7 · writing | [14](#14-field-notes-and-the-illustrations) | At each piece's review |
 | C8 · Observatory | [15](#15-relationships-drawn-without-saying-what-they-are) | At the C8 gate |
 | C9 · evaluation | [16](#16-what-readers-found) | After a reader round |
 
+## The owner's rulings of 14 December on C3 and the assumptions
+
+*Recorded before implementation, at the owner's instruction. Decisions 1–3 and assumptions 1–11 below are ruled. Decisions 4–16 are unchanged and stay at their gates.*
+
+**Provenance of this record.** The owner sent the rulings on 14 December after reading the C3 review page. The formal ruling, headed "C3 decisions and assumption rulings", is quoted in full below, followed by the owner's supporting tables from the same message. The message's closing note says its recommendations "are based on the uploaded review and your previously established direction", and that they were made from a Markdown copy of the review, without the screenshots: "I have evaluated the conceptual and editorial decisions, not independently assessed the specimens’ rendered appearance." The rulings are the owner's decisions because the owner issued them. Who drafted their wording is not recorded, which is a limit of this record (assumption 1).
+
+The owner framed the issue: "I think the most important issue is that the implementation is beginning to confuse the intellectual organization of the environment with the information architecture of the website. Those should inform one another without becoming equivalent." And the principle to keep: "The enduring principle I would establish is that the spiral organizes the experience of inquiry, while the content architecture preserves the identities and relationships of everything available to investigate."
+
+### The ruling, verbatim
+
+> **C3 decisions and assumption rulings**
+>
+> **Decision 1 — Voice and identifiers**
+>
+> Distinguish private review communication, public documentation, visitor instructions, my authored expressions and AI-generated interpretations.
+>
+> Use named attribution where authorship matters rather than repeatedly referring to me as “the owner.” Public specimen documentation should be intelligible to an unfamiliar visitor.
+>
+> Namespace the study identifiers while preserving their original identities and references. Move decided items into the decision history.
+>
+> **Decision 2 — Meaning of the spiral**
+>
+> The spiral represents emergence and development through what exists, how we understand it and what else is possible.
+>
+> Altitude expresses this conceptual development. It does not establish rank, importance, completion, chronology or exclusive content classification.
+>
+> Investigations, creative works and other subjects may participate across all three domains. Do not permanently classify entire website sections into individual zones.
+>
+> Distinguish spatial placement for navigation from intellectual relationships and documented semantic membership.
+>
+> Possibilities can become part of what exists, providing material for subsequent inquiry.
+>
+> Approve clarification of the reading paths and their crossings. Replace “published form” with “baseline form.” Describe manipulation of geometric parameters as experiments in form unless an actual hypothesis is being investigated. Distinguish provenance, construction and interpretation from factual evidence.
+>
+> **Decision 3 — F3**
+>
+> F3 is a conceptual construction study of relationships among the three domains of inquiry.
+>
+> Its overlap expresses coexistence and the possibility of traversing domains. The spiral develops this model spatially and developmentally.
+>
+> The path can communicate traversability without prescribing a universal investigative sequence. Do not establish a philosophical meaning for every turn, loop or intersection without supporting owner direction.
+>
+> Evaluate each element according to its communicative function. Diagrammatic representation and artistic expression may coexist within one figure.
+>
+> Correct the typeface label and the inconsistent F1 naming. Preserve the Threshold correction in its appropriate branch.
+>
+> **Assumptions**
+>
+> 1. Unrecorded provenance describes a limitation of documentation. It is not an authorship category or judgment of validity.
+> 2. Represent authorship, factual support, editorial approval, release approval and implementation status independently.
+> 3. Origin assignments remain provisional where documentation is incomplete.
+> 4. Tests protect approved language against unauthorized changes. They must not prevent reviewers from proposing clearly identified alternatives.
+> 5. Gate assignments and decision groupings are reversible organizational choices.
+> 6. C3 should resolve matters consequential to construction. Other editorial decisions belong at their relevant checkpoints.
+> 7. Report completed activities, automated validation, reviewer judgments and owner acceptance separately.
+> 8. Preserve the audit’s scope and document excluded surfaces.
+> 9. AI-assisted review generates observations and candidate interpretations; it does not constitute independent human validation.
+> 10. Preserve the provenance and limitations of supplemental research verification.
+> 11. Resolve footer redundancy at the editorial checkpoint.
+>
+> Preserve expressive integrity without freezing the development of my language or thinking.
+>
+> Record these decisions before implementation. Do not make additional editorial changes in response to automated feedback without my approval. Maintain the existing branch ancestry and release safeguards.
+
+### The owner's supporting tables, from the same message
+
+**Voice** (decision 1):
+
+| Context | Appropriate voice |
+|---|---|
+| Private development review | Direct address to you |
+| Public construction documentation | Descriptive third person, with named attribution where relevant |
+| Your authored reflections | Your first-person voice |
+| Visitor interaction instructions | Direct address to the visitor |
+| AI-generated interpretations | Explicit attribution as interpretations |
+
+The owner's example: "rather than “Name: the owner’s, approved 13 December,” use: Domain names: Sami Belina, 13 December 2026." And: "Spiral · S01 and Construction · S01 can coexist, including in technical documentation." And: "Decided items should move from Still open into a decision history. Their provenance remains intact."
+
+**Vocabulary** (decision 2):
+
+| Existing wording | Recommended wording |
+|---|---|
+| Published form | Reference form or baseline form |
+| Bounded hypothesis | Bounded experiment in form |
+| Evidence for each part | Sources, construction and interpretation |
+| Double helix | Retain, with its actual reading-order relationship explained |
+
+"A hypothesis can be investigated through a computational model. Changing a drawing parameter alone does not necessarily constitute testing a hypothesis."
+
+On zones, the owner: "I would reject that grouping as a permanent classification." "Furthermore, what becomes possible can subsequently become part of what exists. A creation, intervention or discovery becomes material for another inquiry." "Altitude expresses conceptual emergence. It does not express importance, completion, chronology or exclusive membership." "Content destinations can have spatial positions for navigational purposes, but those positions should remain distinct from their intellectual relationships." The owner illustrated the point with one published investigation traversing all three domains; the example stays in the session record and adds no claim here.
+
+**F3 and the spiral** (decision 3):
+
+| F3 | Living spiral |
+|---|---|
+| Overlap | Emergence |
+| Coexistence | Development |
+| Relationships among domains | Transformation across domains |
+| Conceptual proximity | Spatial and temporal perspective |
+
+"A figure can contain both diagrammatic and expressive elements. Classification should occur at the level of the relevant element and its communicative function."
+
+**Assumptions** (the owner's dispositions):
+
+| ID | The owner's recommendation |
+|---|---|
+| 1 | Revise. Treat unrecorded provenance as a condition of available documentation, not an authorship category equivalent to human or AI authorship. |
+| 2 | Revise. Separate authorship, editorial approval, release approval and implementation status. These are independent properties. |
+| 3 | Accept provisional origin assignments, with supporting records and explicit uncertainty. |
+| 4 | Revise. Tests should prevent unauthorized alteration, not prohibit proposing revisions to your language. |
+| 5 | Accept the gate assignments as reversible organizational decisions. |
+| 6 | Restrict C3 blockers to decisions that materially affect construction and its interpretation. |
+| 7 | Revise. Distinguish completed review activity, technical validation and owner acceptance. |
+| 8 | Accept the defined scope, with private surfaces recorded as excluded rather than evaluated. |
+| 9 | Accept AI-assisted review as a method of generating observations, not independent confirmation. |
+| 10 | Accept supplemental research verification with its provenance and access limitations. |
+| 11 | Accept the shared footer implementation; resolve redundant language at the editorial checkpoint. |
+
+"For example, a sentence can simultaneously be collaboratively authored, factually supported, editorially approved and not yet published. Those characteristics should not compete for one classification."
+
+**The illustration the owner supplied.** One image came with the message, captioned "Conceptual illustration of developmental altitude, overlapping domains and returning inquiry—not a proposed final layout." It shows a cone of fine spectral lines rising from a dotted bed, with the three domain names at three heights on dashed guides. One ember path winds from a ringed point in *What exists*, through ringed points at the middle, to a ringed point at *What else is possible*. A dashed steel arc labelled "Return" runs from the crown back down to the bed. The line under it reads "One inquiry can traverse the entire field." The image is not committed. The message also refers to a second illustration ("F3’s conceptual function: coexistence, overlap and traversability. Illustrative reconstruction, not the actual specimen."), which did not arrive with it.
+
+### How the rulings are carried out
+
+The implementation follows this record, in separate commits on this branch, and is listed in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md#c3-rulings-implemented). New wording written to carry out a ruling is a proposal for the owner's review, like all specimen copy. The Threshold caption (C1-D-037) stays with PR #54's branch.
+
 ## C3 · decide with the specimens
 
 ### 1. The specimen pages speak to the owner, not to visitors
+
+**Ruled 14 December:** named attribution where authorship matters; public documentation intelligible to an unfamiliar visitor; namespaced study identifiers; decided items moved to a decision history ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). The options below are kept as considered.
 
 - **Context.** The spiral page says "Name: yours, approved 13 December.", "Zone: proposed, pending your review." and "the words are yours". The field-studies page opens its first open item with "Decided 13 December", repeating its own lead. The spiral page's "S01–S05 above" means console studies that appear only when JavaScript runs, while `/system/` uses S01–S05 for different specimens.
 - **Why.** A noindex page is still publicly reachable, so any visitor is told the zone names are theirs (EI4, EI7). The copy is the assistant's, on unmerged branches.
@@ -40,6 +168,8 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 - **Ledger.** C1-D-053, C1-D-046, C1-D-054.
 
 ### 2. What the spiral's shape may be read as
+
+**Ruled 14 December:** altitude expresses conceptual development, not rank, importance, completion, chronology or exclusive classification; no section is permanently classified into one zone; placement for navigation is kept apart from intellectual relationships; "baseline form" and "experiments in form" replace "published form" and "hypothesis"; the reading paths and their crossings are clarified ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). The fact needed below is answered. The options are kept as considered.
 
 - **Context.**
   - Height follows the order of the owner's decision 4 of 13 December, which describes the spiral as "emerging from the dense, heterogeneous material of what exists, rising through the structures of how we understand it, and opening into what else is possible." The order from bed to crown is the owner's. Which section sits in each zone is the assistant's proposal, and no record says what the order means for a section placed in it, so the zones can read as a ranking or a sequence.
@@ -53,6 +183,8 @@ C3 is the owner checkpoint open now, so the whole set comes forward there. Only 
 - **Ledger.** C1-D-049, C1-D-050, C1-D-051, C1-D-052.
 
 ### 3. F3's function, and the stale labels on /system/
+
+**Ruled 14 December:** F3 is a conceptual construction study of relationships among the three domains of inquiry; its overlap expresses coexistence and the possibility of traversing domains; the path communicates traversability, not a universal sequence, and its turns carry no established meaning without the owner's direction; each element is classified by its communicative function. The type label and F1's naming are corrected; the Threshold correction stays on PR #54's branch ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). The options below are kept as considered.
 
 *Revised 14 December after the owner's rulings: "F3 must be evaluated according to its intended function before being classified as art or diagram." "P8 remains an interpretation, not an established principle of my practice." "Keep the Threshold correction within its appropriate branch."*
 
@@ -265,6 +397,8 @@ The footer says that no experiment has been evaluated with readers, and that whe
 - **Ledger.** C1-E-003, C1-A-022.
 
 ## Review queue: assumptions the owner has not authorized
+
+**Ruled 14 December** ([rulings](#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)): 1, 2, 4 and 7 revised; 3, 5, 8, 9, 10 and 11 accepted with the stated conditions; 6 restricts C3's blockers to matters consequential to construction. The tables below are kept as they stood when the owner ruled.
 
 These are the eleven assumptions listed in PR #56, in its numbering, placed here at the owner's request on 14 December. The assistant introduced each one while building this step. Implementing an assumption does not authorize it. Each stays as it is until the owner rules, and any of them can be reversed.
 

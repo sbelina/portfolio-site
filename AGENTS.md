@@ -48,7 +48,7 @@ What it does not supersede:
 - the intro contract;
 - the rule that the owner merges.
 
-Gate ledger, acceptance status and reconciliation: [DEC-13-LIVING-SPIRAL.md](docs/codex/DEC-13-LIVING-SPIRAL.md).
+Gate ledger, acceptance status and reconciliation: [DEC-13-LIVING-SPIRAL.md](docs/codex/DEC-13-LIVING-SPIRAL.md). Owner, 14 December: "the spiral organizes the experience of inquiry, while the content architecture preserves the identities and relationships of everything available to investigate." The spiral's height expresses the development of understanding, not rank, chronology or membership: never classify a site section into one zone, and keep a destination's place in a figure (for navigation) apart from its stated relationships ([rulings](docs/codex/DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)).
 
 ## Authorship and expressive integrity — 13 December 2026
 
@@ -58,12 +58,12 @@ The owner adopted a research addendum to PC-WD-04 on authorship and expressive i
 - **Review for seven dimensions (EI1–EI7):** linguistic uniformity, rhetorical formula, semantic generality, weak authorial presence, structural homogeneity, representational superficiality and unclear provenance. Record observations and a disposition (strong, revise, unreviewed, not applicable), never a score.
 - **Never optimize against AI detectors.** Don't use banned-word lists or punctuation rules, and don't manufacture anecdotes, uncertainty, mistakes or awkwardness to seem human. Plain or accessible language is never treated as artificial.
 - **Use the owner's own statements, observations, questions, references and decisions as primary material,** and keep approved wording exact unless the owner revises it. Owner, 14 December: "Previous approval establishes provenance and protects against unauthorized revision; it does not make every approved expression permanently immutable." Don't publish private reflections because they inform the design.
-- **Record provenance in the owner's categories:** owner-authored, owner-approved, collaborative, factual record, or generated proposal; *unrecorded* where no available record says (a category proposed by an assistant and still in the owner's review queue). Owner, 14 December: "“Unrecorded” must not imply unsupported, invented or invalid. Absence from the available records establishes a limitation of the records, not necessarily of the claim." Approval (a wording record, a release, a merge) is recorded separately: a merge approves publication, not authorship.
+- **Record provenance in the owner's categories:** owner-authored, owner-approved, collaborative, factual record, or generated proposal. Owner, 14 December: "Unrecorded provenance describes a limitation of documentation. It is not an authorship category or judgment of validity." Where no record says who wrote something, say so, and keep any assigned origin provisional. "Represent authorship, factual support, editorial approval, release approval and implementation status independently": a merge approves publication, not authorship.
 - **Let different kinds of work keep different forms** within one functional design system and one evidence contract.
 - **Give every visual and computational element an inspectable construction intention.** Label art as art, and keep artistic, mathematical, schematic, observed and hypothetical representations distinct.
 - **Keep attribution truthful,** with AI assistance disclosed. Never claim sole human authorship.
 
-Record, research sources (and what could be verified), the interaction review and the construction register: [DEC-13-EXPRESSIVE-INTEGRITY.md](docs/codex/DEC-13-EXPRESSIVE-INTEGRITY.md). The C1 ledger is `docs/codex/editorial-ledger.json`; `tests/editorial-ledger.spec.ts` keeps each excerpt traceable to its source, lets the ledger ask about the owner's words but never rewrite them, and holds every proposal for the owner's decision. The significant decisions, by gate: [DEC-14-EDITORIAL-DECISIONS.md](docs/codex/DEC-14-EDITORIAL-DECISIONS.md).
+Record, research sources (and what could be verified), the interaction review and the construction register: [DEC-13-EXPRESSIVE-INTEGRITY.md](docs/codex/DEC-13-EXPRESSIVE-INTEGRITY.md). The C1 ledger is `docs/codex/editorial-ledger.json`; `tests/editorial-ledger.spec.ts` keeps each excerpt traceable to its source and protects approved language against unauthorized change; reviewers may propose clearly identified alternatives to the owner's words, and every proposal waits for the owner's decision (owner, 14 December). The significant decisions, by gate: [DEC-14-EDITORIAL-DECISIONS.md](docs/codex/DEC-14-EDITORIAL-DECISIONS.md).
 
 ## Interface and accessibility
 
