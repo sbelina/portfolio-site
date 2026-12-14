@@ -292,7 +292,34 @@ The addendum proposes a small comparative study. **It has not been run.** It ext
 
 ## Verification
 
-*Filled at commit.*
+Run on 14 December, on the working tree committed as `6bf0893` (the footer change and ledger from `a1fb7a3`, plus these records). Reported by criterion; none of these results says anything about expressive integrity, which is the owner's judgment.
+
+**Computational**
+
+- `npm run build`: passed; 26 routes prerendered, and the public artifact audit passed.
+- `npm run check:deploy`: passed (Worker dry run).
+- Full Chromium suite: **499 passed**, none failed, flaky or skipped (4.1 minutes). That is the 496 recorded at `accee64` plus the ledger's three. The run used the employer-name check list.
+- TypeScript: the project (`tsc --noEmit`) and the two changed specs, which no tsconfig covers, passed.
+
+**Epistemic**
+
+- The ledger test passed: every excerpt is in its source, every route is in the build, and the owner's words are not rewritten.
+- `experiment-note.spec.ts` confirms the owner's paragraph and the unchanged implementation and approval sentences, without JavaScript.
+- A search of the new documents and the ledger for restricted names, counts and contact details found nothing.
+
+**Accessibility**
+
+- The suite's automated checks (axe, contrast, keyboard paths) passed. No manual check was made for this step; the only visible change is one footer paragraph.
+
+**Documents**
+
+- Links, anchors and code fences in the changed records, AGENTS.md and the index: 0 problems.
+
+**Not verified**
+
+- A human review of the ledger's dispositions.
+- The owner's judgment on the sixteen decisions.
+- Live production behaviour, since nothing was deployed.
 
 ## Rollback
 
