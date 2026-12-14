@@ -7,6 +7,8 @@
 @import './motion.css';
 @import './field.css';
 @import './living-field.css';
+@import './field-studies.css';
+@import './living-spiral.css';
 @import '../construction/construction.css';
 @import '../components/public-navigation.css';
 @import '../components/experiment-note.css';
@@ -337,7 +339,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
    on the art. Positioned parts of the figure are placed against the band, so the stage and the live destinations
    share one box. The page clips the art at the screen edge, so it never adds sideways scrolling. */
 .build-index > .pc-hero { position: relative; isolation: isolate; grid-template-columns: minmax(0, 1fr); background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); padding-block: clamp(2.5rem, 6vw, 5rem); }
-.pc-site:has(.pc-living) { overflow-x: clip; }
+.pc-site:has(:is(.pc-living, .pc-spiral)) { overflow-x: clip; }
 .build-index > .pc-hero .pc-hero-copy { max-width: 46rem; }
 .build-index > .pc-hero .pc-living-stage, .build-index > .pc-hero .pc-living[data-mode="live"] .pc-living-points { margin-inline: calc(50% - 50vw); }
 @media (width > 961px) {

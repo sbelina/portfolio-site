@@ -76,6 +76,8 @@ Added: the registry, the field content, the system language, the recipe, the ren
 |---|---|---|---|
 | `/art/living-field-rest.svg` | Generated at build time from the site's own construction (`src/construction/living-field.ts`), colored from the tokens | The site's own code; no third-party material | "Three overlapping systems of fine colored filaments and dust on a dark ground, with the site’s destinations marked as points of light." |
 
+*Register note, 13 December: the field studies candidate ([record](DEC-13-FIELD-STUDIES.md#image-register)) adds three generated images on its noindex specimens page; if the owner merges it, the register has four entries.*
+
 ## Verification
 
 Ran in this container (Node and lockfile as pinned; Chromium from the environment):

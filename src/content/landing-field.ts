@@ -90,6 +90,8 @@ export const fieldCopy = {
     waiting: 'Waiting for location permission',
     denied: 'Location not shared · Madison instead',
     unsupported: 'No US weather station for this location · the field uses its own conditions',
-    note: 'Weather changes the field’s motion and color; it predicts nothing. A shared location is rounded to about a kilometer, used once and not stored.',
+    // Corrected 13 December (PC-WD-04 §8): the Worker's edge cache keys a station lookup by the rounded coordinates for
+    // up to a day, so “not stored” overstated it. New copy, flagged for owner review.
+    note: 'Weather changes the field’s motion and color; it predicts nothing. A shared location is rounded to about a kilometer and used to find the nearest weather station. The rounded coordinates can stay in this site’s edge cache for up to a day; no cookies are set and no log of them is written.',
   },
 } as const
