@@ -576,7 +576,7 @@ Reported by criterion. Passing checks establish technical stability only.
 - **Computational.**
   - `npm run build` passed: 27 routes, and the public artifact audit passed (127 files).
   - `npm run check:deploy` passed.
-  - TypeScript passed: the project and the changed specs.
+  - TypeScript passed: the project and the changed specs. *(Corrected 14 December: the project check cited was `tsc --noEmit -p .`, which checks no files. The app was typechecked by `tsc -b` inside `npm run build`, which passed; see I33.)*
   - Full Chromium suite: 507 passed, 1 failed. The failure was the image register: the test asked for a source, rights and alt record for the two new stills. They are now in the register above, and that spec passed on re-run (5 of 5, same build).
   - Not run: WebKit and Firefox. They run in CI on a pull request, and this branch has none.
 - **Epistemic.**

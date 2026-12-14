@@ -457,7 +457,7 @@ Run on 14 December, on the working tree committed as `4b4091b`. Reported by crit
   - Repeated ten times on `accee64`, before any change in this PR, it failed three times, at the same assertion.
   - It predates this PR, which does not change the homepage or the note's behaviour. The test already records the same intermittent failure in other browsers as under investigation.
   - It is neither fixed nor skipped here. CI retries a failed test once.
-- TypeScript: the project (`tsc --noEmit`) and the three changed specs passed.
+- TypeScript: the project (`tsc --noEmit`) and the three changed specs passed. *(Corrected 14 December: `tsc --noEmit -p .` checks no files under the root solution tsconfig. The app's typecheck in that run was the `tsc -b` inside `npm run build`, which passed. See I33 in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#structural-revision-v2-14-december-i01i43-against-the-implementation).)*
 
 **Epistemic**
 
@@ -492,7 +492,7 @@ Run on 14 December, on the working tree committed as `6bf0893` (the footer chang
 - `npm run build`: passed; 26 routes prerendered, and the public artifact audit passed.
 - `npm run check:deploy`: passed (Worker dry run).
 - Full Chromium suite: **499 passed**, none failed, flaky or skipped (4.1 minutes). That is the 496 recorded at `accee64` plus the ledger's three. The run used the employer-name check list.
-- TypeScript: the project (`tsc --noEmit`) and the two changed specs, which no tsconfig covers, passed.
+- TypeScript: the project (`tsc --noEmit`) and the two changed specs, which no tsconfig covers, passed. *(Corrected 14 December: `tsc --noEmit -p .` checks no files under the root solution tsconfig. The app's typecheck in that run was the `tsc -b` inside `npm run build`, which passed. See I33 in [DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#structural-revision-v2-14-december-i01i43-against-the-implementation).)*
 
 **Epistemic**
 
