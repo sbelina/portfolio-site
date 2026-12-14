@@ -449,6 +449,41 @@ All of it is on the same branch (`579c435` and the records after it):
 - **Scope of the specimen.** All nine investigations, with the first four one choice away. The comparison is in DEC-13-LIVING-SPIRAL.
 - **Authority boundary.** A proposal only: [DEC-14-AUTHORITY-BOUNDARY](DEC-14-AUTHORITY-BOUNDARY.md).
 
+## The owner's adoption of Structural Revision v3, Origination (14 December)
+
+*Received on 14 December, after the C3 rulings above were carried out (PR #57 head `b78eb69`). Recorded before implementation, on the same branch, `claude/question-field-1797258795`. The two documents are private and are kept in `private/directives/`, which git ignores; this repository names them and does not quote them.*
+
+### The adoption, verbatim
+
+> Adopt PC-WD-04 Structural Revision v3 — Origination, and its accompanying revision register as the consolidated refinement of the master directive.
+>
+> Section 3.3 establishes the site-wide editorial and construction language for orange as idea origination and an introduction to my why/how. It includes specific requirements for the homepage, all nine investigations, Practice, About, Notes, publications, Observatory, Atlas, further experiences, collaboration, contact and shared surfaces.
+>
+> It supersedes the earlier automatic accent-turn convention while preserving authored expressions, approved factual records, existing functional color roles and artistic spectral richness.
+>
+> Reconcile I44 alongside I01–I43. Editorial selection and presentation occupy separate capability boundaries from historical origination, question provenance, authorship, factual support and release authorization.
+>
+> Develop the origination comparison within the current C2–C3 research. Compare the actual existing presentation, an origination-led alternative and a selective ordinary-text treatment while holding factual content constant.
+>
+> The proposed passages are candidates for construction and editorial review. Preserve the specific character of each work and the possibility of introductions through observations, questions, experiences, intentions and creative impulses.
+>
+> Continue from the current verified successor of PR #57, preserving ancestry through PRs #56, #55 and #54. Incorporate the changes into the existing C0–C10 gates.
+>
+> The expressive-integrity addendum and both earlier structural replacement registers remain applicable.
+>
+> Bring meaningful composition and editorial decisions forward through actual rendered specimens. C3 remains open for my review; existing release authorization boundaries remain in force.
+
+### Sources and their provenance
+
+- PC-WD-04 Structural Revision v3, Origination: SHA-256 `53b5ff8166ee4e60962e48371d33a16b5dac5d5fa80d1aae762b399b5d2fe780`. It names Structural Revision v2 (`de63d5c3…`) as its input and the original master (`b93bfcb5…`) as its basis.
+- Its revision register, R3-01 to R3-29 and the I44 contract: SHA-256 `cb81ae4296b8c64cdc2b2efe28082d404366c527107c79cc9f9a29dbed3216bc`.
+- Both earlier replacement registers remain applicable. The first-pass register is still not available in this environment, as recorded above.
+- **The directive's own candidate passages are not reproduced.** It offers a candidate introduction for each of the nine cases. AGENTS.md keeps PC-WD-04 private and out of publication copy, and the specimen pages are publicly reachable (noindex). So the specimens on those pages use exact spans of the approved case text, or a candidate attributed to Claude. The directive's own candidates appear only on the owner's private review page. The owner can authorize their use on the specimens.
+
+### How it is carried out
+
+Recorded in [DEC-14-ORIGINATION](DEC-14-ORIGINATION.md): the I44 reconciliation, the inventory of the orange already on the site, the origination study, and the gates.
+
 ## C3 · decide with the specimens
 
 ### 1. The specimen pages speak to the owner, not to visitors
