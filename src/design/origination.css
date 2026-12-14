@@ -1,0 +1,41 @@
+/*
+ * The origination study (src/design/OriginationStudy.tsx, on /system/living-spiral/#origination; PC-WD-04 Structural
+ * Revision v3 §3.3, 14 December 2026, for owner review) and the editorial-origination role it compares. Only an
+ * admitted selection (src/construction/origination.ts) is given `.pc-origin`; no rule here colours text because of
+ * its words, its position or its weight. Nothing fades.
+ */
+@layer pc-components {
+  /* The editorial-origination role, bound to the ember token on the element itself, so each surface (paper, graphite)
+     resolves its own accessible value. A proposed alias, not a new colour. */
+  .pc-origin { --editorial-origination: var(--signal); color: var(--editorial-origination); }
+  .pc-origin-lead { max-width: 36rem; margin: 0 0 var(--space-2); font-size: var(--step-0); font-weight: 600; line-height: 1.4; }
+  .pc-spiral-copy .pc-origin-lead { font-size: var(--step-1); }
+  .pc-origin-lead--hero { margin-bottom: var(--space-3); }
+  .pc-origin-attribution { margin: var(--space-2) 0 0; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* The study: three treatments of one surface side by side, each on its own ground. */
+  .pc-origination-intro, .pc-origination-rules { max-width: 46rem; }
+  .pc-origination-rules { display: grid; gap: var(--space-2); }
+  .pc-origination-controls { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+  .pc-origination-surface { min-width: 0; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .pc-origination-surface h3 { margin: 0 0 var(--space-2); }
+  .pc-origination-note { max-width: 46rem; margin: var(--space-2) 0; color: var(--muted); font-size: .9375rem; }
+  .pc-origination-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+  .pc-origination-cell { display: grid; align-content: start; gap: var(--space-2); min-width: 0; margin: 0; padding: var(--space-4); border: 1px solid var(--soft-line); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+  .pc-origination-cell figcaption { color: var(--muted); font-size: .8125rem; }
+  .pc-origination-column { display: block; color: var(--ink); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .pc-origin-specimen .pc-kicker { margin: 0 0 var(--space-2); }
+  .pc-origin-heading { margin: 0; font: 600 clamp(1.2rem, 1.05rem + .5vw, 1.5rem)/1.2 var(--font-second); letter-spacing: -.01em; text-wrap: balance; }
+  .pc-origin-heading--hero { font-size: var(--step-2); }
+  .pc-origin-body { margin: var(--space-2) 0 0; color: var(--ink); }
+  .pc-origin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+  .pc-origin-field { flex: 1 1 12rem; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--muted); }
+  .pc-origin-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius); background: var(--ink); color: var(--paper); font-weight: 600; }
+  /* A link as the site focuses it, shown in its focused state so the focus role can be compared with the origination role. */
+  .pc-origin-focus { outline: 3px solid var(--focus); outline-offset: 2px; color: var(--ink); }
+  /* The question field's inspector: the proposed introduction to the work being followed. */
+  .pc-qf-origin { margin: var(--space-2) 0; font-weight: 600; }
+  @media (max-width: 61rem) {
+    .pc-origination-row { grid-template-columns: minmax(0, 1fr); }
+  }
+}

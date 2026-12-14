@@ -8,13 +8,15 @@ import { fieldCopy, fieldDestinations, statedMemberships } from '../content/land
 import { professionalIdentity } from '../content/recruiter'
 import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
 import { Stressed } from '../content/emphasis'
+import { HeroHeadline, HeroLead, OriginationStudy, type HeroTreatment, type OriginDisplays } from './OriginationStudy'
 import type { SpiralController, SpiralQuality } from './living-spiral-canvas'
 import type { BudgetStep } from './living-field-canvas'
 import { describeObservation, requestConditions, type WeatherQuery } from './living-field-weather'
 
 /** The two stills, one per composition, written by scripts/prerender.tsx from the same recipe as the live renderer. */
 export const spiralStillPaths = { wide: '/art/spiral/wide.svg', portrait: '/art/spiral/portrait.svg' } as const
-export type SpiralData = { caseCount: number; paths: StudyPath[] }
+/** `origins`: the origination study's selections as the projection admitted them (scripts/prerender.tsx). */
+export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays }
 
 const motionQuery = '(prefers-reduced-motion: reduce)'
 /** Above this width the spiral is the band's background, beside the words; below it, a figure of its own. */
@@ -337,17 +339,21 @@ function SpiralReading({ data }: { data: SpiralData }) {
 
 /**
  * The specimen page (/system/living-spiral/, noindex): the band as the homepage entrance could carry it (identity,
- * Sami Belina's headline, the two actions and the spiral), then the reading alternative, how it is built, the decision
- * history and what is still open. It is a specimen for review; the homepage is unchanged.
+ * Sami Belina's headline, the two actions and the spiral), then the reading alternative, how it is built, the origination study
+ * (PC-WD-04 Structural Revision v3 §3.3), the decision history and what is still open. It is a specimen for review; the homepage is unchanged.
  */
 export function SpiralSpecimen({ data }: { data?: SpiralData }) {
   const spiral = data ?? { caseCount: 0, paths: [] }
+  // The band's H1 as published unless the origination study shows another treatment of it, live.
+  const [hero, setHero] = useState<HeroTreatment>('published')
+  const origins = spiral.origins ?? {}
   return <>
     <p className="pc-kicker pc-spiral-specimen">{spiralCopy.kicker} · <a href={publicPath('/system/field-studies/')}>{spiralCopy.studiesLink}</a> · <a href={publicPath('/system/question-field/')}>{spiralCopy.questionsLink}</a></p>
     <section className="pc-spiral-band" aria-labelledby="pc-spiral-title">
       <div className="pc-spiral-copy">
         <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-        <h1 id="pc-spiral-title"><Stressed text={spiralHeadline} heading/></h1>
+        <HeroLead hero={hero} origins={origins}/>
+        <h1 id="pc-spiral-title"><HeroHeadline text={spiralHeadline} hero={hero} origins={origins}/></h1>
         <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a></p>
       </div>
       <LivingSpiral data={spiral}/>
@@ -357,6 +363,7 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
       <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
       <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
     </section>
+    <OriginationStudy origins={origins} hero={hero} setHero={setHero}/>
     <section className="pc-section" aria-labelledby="pc-spiral-history">
       <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
       <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>

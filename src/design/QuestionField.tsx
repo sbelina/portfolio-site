@@ -6,6 +6,8 @@ import { SPIRAL_DEFAULTS } from '../construction/living-spiral-studies'
 import type { StudyPath } from '../construction/field-studies'
 import { LOCAL_PERSPECTIVE, angleStudies, fieldModes, fieldSets, scopeViews, type AngleStudy, type FieldMode, type FieldSet, type ScopeView } from '../construction/question-field-modes'
 import type { FieldState, QuestionFieldInput } from '../construction/question-field'
+import type { OriginDisplay } from '../construction/origination'
+import { noOrigin } from '../content/origination'
 import { fieldDestinations, statedMemberships } from '../content/landing-field'
 import { spiralPlacements, zoneNames, zoneOrder } from '../content/living-spiral'
 import { caseNames } from '../content/primary-evidence'
@@ -16,7 +18,8 @@ import type { BudgetStep } from './living-field-canvas'
 
 /** The two stills (the question arrangement), written by scripts/prerender.tsx from the live renderer's recipe. */
 export const questionStillPaths = { wide: '/art/questions/wide.svg', portrait: '/art/questions/portrait.svg' } as const
-export type QuestionFieldData = { caseCount: number; paths: StudyPath[]; cases: { slug: string; href: string; title: string }[] }
+/** `origins`: each work's proposed introduction as the projection admitted it (PC-WD-04 Structural Revision v3 §3.3.6). */
+export type QuestionFieldData = { caseCount: number; paths: StudyPath[]; cases: { slug: string; href: string; title: string }[]; origins?: Readonly<Record<string, OriginDisplay>> }
 
 const motionQuery = '(prefers-reduced-motion: reduce)'
 const WIDE = '(width > 961px)'
@@ -333,6 +336,7 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
         {mode === 'thread' && thread ? <>
           <p className="pc-spiral-kind">{copy.modes.thread.label}</p>
           <p className="pc-spiral-title">{caseNames[thread.slug]}</p>
+          <OriginLine display={data.origins?.[`inspector:${thread.slug}`]} slug={thread.slug}/>
           <ol className="pc-qf-thread">{ordered.map(element => <li key={element.id}><span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.label}</li>)}</ol>
         </> : mode === 'visitor' && localShown ? <>
           <p className="pc-spiral-kind">{copy.source.yours}</p>
@@ -353,6 +357,15 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
     </div> : null}
     <figcaption className="pc-spiral-caption">{review.caption}</figcaption>
   </figure>
+}
+
+/**
+ * A work's proposed introduction (I44): the case's own words, in the origination role only when the projection admitted
+ * the selection, with who proposed it. Without one, the work reads in ordinary text, and the reason is given.
+ */
+function OriginLine({ display, slug }: { display: OriginDisplay | undefined; slug: string }) {
+  if (display && display.kind !== 'ordinary') return <p className="pc-qf-origin"><span className="pc-origin">{display.text}</span>{display.kind === 'review-proposal' ? <span className="pc-origin-attribution"> {display.attribution}</span> : null}</p>
+  return noOrigin[slug] ? <p className="pc-qf-status">{noOrigin[slug]}</p> : null
 }
 
 /** A question's provenance, wording, approval and focus, each said apart (Sami Belina, 14 December); who asked only where the case says. */
@@ -399,6 +412,7 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
       const labelOf = (id: string) => plainWords(item.elements.find(other => other.id === id)!.label)
       return <section key={item.slug} className="pc-qf-case" aria-labelledby={`pc-qf-thread-${item.slug}`}>
         <h4 id={`pc-qf-thread-${item.slug}`}>{caseNames[item.slug]}</h4>
+        <OriginLine display={data.origins?.[`inspector:${item.slug}`]} slug={item.slug}/>
         <ol className="pc-qf-list">{ordered.map(element => {
           const into = item.steps.filter(step => step.to === element.id)
           return <li key={element.id} id={`pc-qf-${element.id}`}>

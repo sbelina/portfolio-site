@@ -42,6 +42,7 @@ import { spiralStillPaths } from '../src/design/LivingSpiral'
 import { questionStillPaths } from '../src/design/QuestionField'
 import { questionFieldModel, questionFieldStillSvg, questionFieldSubject } from '../src/construction/question-field'
 import { fieldInvestigations, perspectives } from '../src/content/question-field'
+import { originDisplays, originRegistry } from '../src/content/origination'
 import { caseNames } from '../src/content/primary-evidence'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
@@ -85,6 +86,11 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
   ...(investigation?.figures?.some(figure => figure.headline) ? { headlines: investigation.figures.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier })) } : {}) })), fragmentRedirects }
 // The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
 const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
+// The origination study and the question field's introductions (PC-WD-04 Structural Revision v3 §3.3, I44): every
+// selection admitted here, at the public projection, against the approved entries and their current revisions. The
+// specimen pages are review surfaces: an unadopted selection shows as an attributed proposal there, and nowhere else.
+const origins = originDisplays(originRegistry(projection.entries), 'review')
+Object.assign(questionFieldData, { origins })
 const questionHrefs = new Map(questionFieldData.cases.map(item => [item.slug, item.href]))
 const questionFieldInput = {
   investigations: fieldInvestigations.filter(item => questionHrefs.has(item.slug)).map(item => ({ ...item, href: questionHrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
@@ -154,7 +160,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'questions' ? { questions: questionFieldData } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' ? { questions: questionFieldData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })
