@@ -41,7 +41,7 @@ import { spiralPlacements, zoneNames } from '../src/content/living-spiral'
 import { spiralStillPaths } from '../src/design/LivingSpiral'
 import { questionStillPaths } from '../src/design/QuestionField'
 import { questionFieldModel, questionFieldStillSvg, questionFieldSubject } from '../src/construction/question-field'
-import { fieldInvestigations, visitorQuestions } from '../src/content/question-field'
+import { fieldInvestigations, perspectives } from '../src/content/question-field'
 import { caseNames } from '../src/content/primary-evidence'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
@@ -88,7 +88,7 @@ const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths
 const questionHrefs = new Map(questionFieldData.cases.map(item => [item.slug, item.href]))
 const questionFieldInput = {
   investigations: fieldInvestigations.filter(item => questionHrefs.has(item.slug)).map(item => ({ ...item, href: questionHrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
-  visitors: visitorQuestions.map(item => ({ ...item, relevant: item.relevant.filter(link => questionHrefs.has(link.slug)) })).filter(item => item.relevant.length),
+  visitors: perspectives.filter(item => !item.from || questionHrefs.has(item.from.slug)).map(item => ({ ...item, relevant: item.relevant.filter(link => questionHrefs.has(link.slug)) })).filter(item => item.relevant.length),
   paths: questionFieldData.paths.map(item => ({ id: item.id, label: item.label, cases: item.cases.map(entry => ({ slug: entry.slug })) })),
 }
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.

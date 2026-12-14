@@ -1,15 +1,15 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from 'react'
 import { publicPath } from '../public-path'
 import type { Bounds } from '../construction/living-field'
 import type { SpiralInput, ZoneId } from '../construction/living-spiral'
 import { SPIRAL_DEFAULTS } from '../construction/living-spiral-studies'
 import type { StudyPath } from '../construction/field-studies'
-import { fieldModes, type FieldMode } from '../construction/question-field-modes'
+import { LOCAL_PERSPECTIVE, angleStudies, fieldModes, fieldSets, scopeViews, type AngleStudy, type FieldMode, type FieldSet, type ScopeView } from '../construction/question-field-modes'
 import type { FieldState, QuestionFieldInput } from '../construction/question-field'
 import { fieldDestinations, statedMemberships } from '../content/landing-field'
 import { spiralPlacements, zoneNames, zoneOrder } from '../content/living-spiral'
 import { caseNames } from '../content/primary-evidence'
-import { fieldInvestigations, plainWords, questionFieldCopy as copy, questionFieldReview as review, visitorQuestions, type FieldElement, type FieldInvestigation } from '../content/question-field'
+import { fieldInvestigations, firstFour, perspectives, plainWords, questionFieldCopy as copy, questionFieldReview as review, type FieldElement, type FieldInvestigation } from '../content/question-field'
 import { Stressed } from '../content/emphasis'
 import type { SpiralController, SpiralQuality } from './living-spiral-canvas'
 import type { BudgetStep } from './living-field-canvas'
@@ -21,6 +21,8 @@ export type QuestionFieldData = { caseCount: number; paths: StudyPath[]; cases: 
 const motionQuery = '(prefers-reduced-motion: reduce)'
 const WIDE = '(width > 961px)'
 const PORTRAIT = '(max-width: 39.99rem)'
+/** The longest question a visitor can bring: long enough for a question, short enough to sit on the figure. */
+const LOCAL_LENGTH = 160
 type Phase = 'still' | 'mounting' | 'live'
 type Cause = 'renderer' | 'context-lost' | 'frame-budget' | 'density' | 'detail'
 const zoneKey = (zone: ZoneId) => `zone-${zone}`
@@ -37,26 +39,37 @@ function inquiryOrder(investigation: FieldInvestigation): FieldElement[] {
 const lowData = () => {
   try { return matchMedia('(prefers-reduced-data: reduce)').matches || !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData } catch { return false }
 }
+/** The construction's input for a set of works: their elements, the perspectives that reach them, and the paths. */
+function fieldInputFor(investigations: readonly FieldInvestigation[], hrefs: ReadonlyMap<string, string>, paths: readonly StudyPath[]): QuestionFieldInput {
+  const present = new Set(investigations.map(item => item.slug))
+  return {
+    investigations: investigations.map(item => ({ ...item, href: hrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
+    visitors: perspectives.filter(item => !item.from || present.has(item.from.slug)).map(item => ({ ...item, relevant: item.relevant.filter(link => present.has(link.slug)) })).filter(item => item.relevant.length),
+    paths: paths.map(path => ({ id: path.id, label: path.label, cases: path.cases.map(entry => ({ slug: entry.slug })) })),
+  }
+}
 
 /**
  * The question field's figure (14 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md). Complete without JavaScript:
  * the still of the question arrangement, and the list after it, which gives everything every arrangement shows. Once
  * the page is readable, the living spiral's renderer mounts with the question field drawn over its body; the
  * investigations sit on it as links, the domains' names change the field of view, and the console chooses the
- * arrangement. The spiral's rules hold: motion only when allowed and on screen, pause, the frame budget, the still on
- * any failure. Low data skips the renderer.
+ * arrangement, the works shown, the angle study and the scope view. The spiral's rules hold: motion only when allowed
+ * and on screen, pause, the frame budget, the still on any failure. Low data skips the renderer.
+ *
+ * A visitor's own question lives in this component's state and nowhere else: it is not stored, counted or sent, and it
+ * never enters the construction's subject or model, which are frozen.
  */
 function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
   const spiralInput = useMemo((): SpiralInput => ({ points: destinations, placements: spiralPlacements, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
   const hrefs = useMemo(() => new Map(data.cases.map(item => [item.slug, item.href])), [data.cases])
-  const investigations = useMemo(() => fieldInvestigations.filter(item => hrefs.has(item.slug)), [hrefs])
-  const fieldInput = useMemo((): QuestionFieldInput => ({
-    investigations: investigations.map(item => ({ ...item, href: hrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
-    visitors: visitorQuestions.map(item => ({ ...item, relevant: item.relevant.filter(link => hrefs.has(link.slug)) })).filter(item => item.relevant.length),
-    paths: data.paths.map(path => ({ id: path.id, label: path.label, cases: path.cases.map(entry => ({ slug: entry.slug })) })),
-  }), [investigations, hrefs, data.paths])
+  const sets = useMemo(() => {
+    const all = fieldInvestigations.filter(item => hrefs.has(item.slug))
+    return { nine: all, four: all.filter(item => (firstFour as readonly string[]).includes(item.slug)) } satisfies Record<FieldSet, readonly FieldInvestigation[]>
+  }, [hrefs])
+  const inputs = useMemo(() => ({ nine: fieldInputFor(sets.nine, hrefs, data.paths), four: fieldInputFor(sets.four, hrefs, data.paths) }), [sets, hrefs, data.paths])
   const stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), visitorLabel = useRef<HTMLParagraphElement>(null)
   const anchors = useRef(new Map<string, HTMLElement>())
   const controller = useRef<SpiralController | null>(null)
@@ -66,13 +79,22 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
   const [mode, setMode] = useState<FieldMode>('question')
-  const [chosen, setChosen] = useState<string>(investigations[0]?.slug ?? '')
-  const [visitor, setVisitor] = useState<string>(fieldInput.visitors[0]?.id ?? '')
+  const [set, setSet] = useState<FieldSet>('nine')
+  const [angle, setAngle] = useState<AngleStudy>('alphabetical')
+  const [scope, setScope] = useState<ScopeView>('size-connection')
+  const [chosen, setChosen] = useState<string>(sets.nine[0]?.slug ?? '')
+  const [emphasis, setEmphasis] = useState<string | null>(null)
+  const [visitor, setVisitor] = useState<string>(inputs.nine.visitors[0]?.id ?? '')
+  // A visitor's own question: the words and works being chosen, and the question once brought (both only here).
+  const [draft, setDraft] = useState('')
+  const [draftWorks, setDraftWorks] = useState<string[]>([])
+  const [local, setLocal] = useState<{ label: string; works: string[] } | null>(null)
   const [zone, setZone] = useState<ZoneId | null>(null)
   const [portrait, setPortrait] = useState(false)
   const [, setQuality] = useState<SpiralQuality>('full')
+  const investigations = sets[set], fieldInput = inputs[set]
   // The state the overlay reads each frame; the page writes it and asks for a new layout.
-  const state = useRef<FieldState & { fresh: boolean }>({ mode: 'question', investigation: chosen, visitor, fresh: true })
+  const state = useRef<FieldState & { set: FieldSet; fresh: boolean }>({ mode: 'question', investigation: chosen, visitor, set, angle, scope, emphasis, local, fresh: true })
 
   useEffect(() => {
     if (typeof ResizeObserver === 'undefined' || typeof IntersectionObserver === 'undefined' || typeof requestAnimationFrame === 'undefined' || lowData()) return
@@ -104,17 +126,21 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
     }
     let mounted: SpiralController | null = null
     try {
-      const model = field.questionFieldModel(field.questionFieldSubject(fieldInput), modules.current.spiral.spiralModel(modules.current.spiral.spiralSubject(spiralInput)))
+      const spiralModel = modules.current.spiral.spiralModel(modules.current.spiral.spiralSubject(spiralInput))
+      // The nine and the first four are two models of two subjects; the page shows one at a time.
+      const models = { nine: field.questionFieldModel(field.questionFieldSubject(inputs.nine), spiralModel), four: field.questionFieldModel(field.questionFieldSubject(inputs.four), spiralModel) }
       // What the overlay keeps between frames: each investigation's meridian and anchor as they glide to their targets.
-      const meridians = new Map(model.investigations.map(item => [item.slug, item.meridian])), spreads = new Map(model.investigations.map(item => [item.slug, 1]))
-      const places = new Map(model.investigations.map(item => [item.slug, field.anchorFor(model, item.slug, state.current.mode)]))
+      const start = models[state.current.set]
+      const meridians = new Map(models.nine.investigations.map(item => [item.slug, item.meridian])), spreads = new Map(models.nine.investigations.map(item => [item.slug, 1]))
+      const places = new Map(models.nine.investigations.map(item => [item.slug, field.anchorFor(models.nine, item.slug, state.current.mode)]))
+      for (const item of start.investigations) places.set(item.slug, field.anchorFor(start, item.slug, state.current.mode))
       let front = 0, last: number | null = null, screen: ReturnType<typeof field.fieldScreen> | null = null, origin: readonly [number, number] | null = null
       mounted = renderer.mountLivingSpiral({
         canvas: canvasElement, stage: stageElement, input: spiralInput, anchors: anchors.current, layout, form: 'cone', studies: SPIRAL_DEFAULTS, paused,
         onStep: (step: BudgetStep, now: SpiralQuality) => { setCause(step === 'pause' ? 'frame-budget' : step); setQuality(now); if (step === 'pause') setPaused(true) },
         overlay: {
           positions(_, view, geometry) {
-            const now = state.current
+            const now = state.current, model = models[now.set]
             if (now.fresh) { front = field.frontOf(view.yaw); now.fresh = false }
             const widths = field.spreadsFor(model, now)
             const dt = last === null ? 0 : Math.max(0, view.t - last), k = view.moving ? 1 - Math.exp(-dt * 2.4) : 1
@@ -126,7 +152,8 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
               const to = field.anchorFor(model, item.slug, now.mode, targets.get(item.slug), widths.get(item.slug)), from = places.get(item.slug)!
               places.set(item.slug, field.glideAnchor(from, to, k))
             }
-            screen = field.fieldScreen(model, view, geometry, places, meridians, spreads)
+            const shownPlaces = new Map(model.investigations.map(item => [item.slug, places.get(item.slug)!]))
+            screen = field.fieldScreen(model, view, geometry, shownPlaces, meridians, spreads)
             const box = visitorLabel.current?.getBoundingClientRect(), base = stageElement.getBoundingClientRect()
             origin = now.mode === 'visitor' && box && box.width ? [box.left - base.left + Math.min(box.width, 18), box.bottom - base.top] : null
             const shown = now.mode === 'thread' ? model.parts.filter(part => part.investigation === now.investigation) : []
@@ -136,7 +163,8 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
             ]
           },
           render(_, view, geometry, labels, active, sink) {
-            if (screen) field.renderQuestionField(model, view, geometry, state.current, screen, places, labels, active, sink, origin)
+            const now = state.current, model = models[now.set]
+            if (screen) field.renderQuestionField(model, view, geometry, now, screen, new Map(model.investigations.map(item => [item.slug, places.get(item.slug)!])), labels, active, sink, origin)
           },
         },
       })
@@ -158,7 +186,7 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
     document.fonts?.ready.then(() => controller.current?.measure()).catch(() => {})
     teardown.current = stop
     setPhase('live')
-  }, [phase, spiralInput, fieldInput, paused])
+  }, [phase, spiralInput, inputs, paused])
   useEffect(() => () => teardown.current?.(), [])
   useEffect(() => {
     let query: MediaQueryList
@@ -167,15 +195,24 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
     update(); query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
-  // The arrangement, the chosen investigation and the visitor's question are read by the overlay each frame.
+  // Choosing a set keeps the followed investigation and the perspective only if they are in it.
+  const thread = investigations.find(item => item.slug === chosen) ?? investigations[0]
+  const perspective = visitor === LOCAL_PERSPECTIVE ? null : fieldInput.visitors.find(item => item.id === visitor) ?? fieldInput.visitors[0]
+  const visitorId = visitor === LOCAL_PERSPECTIVE && local ? LOCAL_PERSPECTIVE : perspective?.id ?? ''
+  const localShown = visitorId === LOCAL_PERSPECTIVE && local ? { label: local.label, works: local.works.filter(slug => investigations.some(item => item.slug === slug)) } : null
+  const emphasized = emphasis && thread?.elements.some(element => element.id === emphasis && element.kind === 'question') ? emphasis : thread?.elements.find(element => element.places)?.id ?? null
+  // The arrangement and every choice are read by the overlay each frame.
   useEffect(() => {
-    const fresh = (mode === 'visitor' && (state.current.mode !== 'visitor' || state.current.visitor !== visitor)) || (mode === 'thread' && (state.current.mode !== 'thread' || state.current.investigation !== chosen))
-    state.current = { mode, investigation: chosen, visitor, fresh: fresh || state.current.fresh }
+    const before = state.current
+    const fresh = (mode === 'visitor' && (before.mode !== 'visitor' || before.visitor !== visitorId || before.local !== localShown)) || (mode === 'thread' && (before.mode !== 'thread' || before.investigation !== thread?.slug)) || before.set !== set
+    state.current = { mode, investigation: thread?.slug ?? null, visitor: visitorId, set, angle, scope, emphasis: emphasized, local: localShown, fresh: fresh || before.fresh }
     if (phase !== 'live' || !modules.current) return
     controller.current?.setLens(modules.current.field.bodyLens(mode))
     controller.current?.setPath(null)
     controller.current?.measure()
-  }, [phase, mode, chosen, visitor, portrait])
+  // localShown is derived from local, visitorId and the set, which are listed.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, mode, thread?.slug, visitorId, local, set, angle, scope, emphasized, portrait])
 
   const live = phase !== 'still'
   const chooseZone = (next: ZoneId | null) => { setZone(next); controller.current?.setZone(next) }
@@ -187,16 +224,23 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
     onPointerLeave: (event: ReactPointerEvent<HTMLElement>) => { if (document.activeElement !== event.currentTarget) inspect(id, false) },
     onFocus: () => inspect(id, true), onBlur: () => inspect(id, false),
   })
-  const thread = investigations.find(item => item.slug === chosen) ?? investigations[0]
   const ordered = thread ? inquiryOrder(thread) : []
-  const asked = fieldInput.visitors.find(item => item.id === visitor)
   const numberOf = new Map(ordered.map((element, index) => [element.id, index + 1]))
   const pathLabel = (slug: string) => data.paths.find(path => path.cases.some(entry => entry.slug === slug))?.label
-  // Following one investigation, or a visitor's question, the others turn behind the body: their labels leave the
-  // figure (the console and the list keep every link), so they never cover the work in front.
-  const onFigure = (slug: string) => mode === 'thread' ? slug === thread?.slug : mode === 'visitor' ? !!asked?.relevant.some(item => item.slug === slug) : true
+  const forward = mode === 'visitor' ? (localShown ? localShown.works : [...new Set(perspective?.relevant.map(item => item.slug) ?? [])]) : []
+  // Following one investigation, or a perspective, the others turn behind the body: their labels leave the figure (the
+  // console and the list keep every link), so they never cover the work in front.
+  const onFigure = (slug: string) => investigations.some(item => item.slug === slug) && (mode === 'thread' ? slug === thread?.slug : mode === 'visitor' ? forward.includes(slug) : true)
+  const bringYours = (event: FormEvent) => {
+    event.preventDefault()
+    const label = draft.trim().slice(0, LOCAL_LENGTH), works = draftWorks.filter(slug => investigations.some(item => item.slug === slug))
+    if (!label || !works.length) return
+    setLocal({ label, works }); setVisitor(LOCAL_PERSPECTIVE)
+  }
+  const clearYours = () => { setLocal(null); setDraft(''); setDraftWorks([]); setVisitor(fieldInput.visitors[0]?.id ?? '') }
+  const anchorOf = (item: FieldInvestigation) => item.elements.find(element => element.places)!
 
-  return <figure className="pc-spiral pc-qf" data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-arrangement={mode} data-zone={zone ?? 'whole'}>
+  return <figure className="pc-spiral pc-qf" data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-arrangement={mode} data-set={set} data-angle={angle} data-scope={scope} data-zone={zone ?? 'whole'}>
     <a className="pc-spiral-bypass" href="#question-reading">{copy.bypass}</a>
     <div className="pc-spiral-stage" ref={stage}>
       <picture>
@@ -204,13 +248,15 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
         <img className="pc-spiral-still" src={publicPath(questionStillPaths.wide)} alt={copy.still} width={1600} height={900} decoding="async"/>
       </picture>
       {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img" aria-label={copy.canvas}/> : null}
-      {live && mode === 'visitor' && asked ? <p className="pc-qf-visitor" ref={visitorLabel}><span className="pc-spiral-kind">{copy.generative}</span> {asked.label}</p> : null}
+      {live && mode === 'visitor' && (localShown || perspective) ? <p className="pc-qf-visitor" ref={visitorLabel}>
+        <span className="pc-spiral-kind">{localShown ? copy.source.yours : copy.source[perspective!.source ?? 'generative']}</span> {localShown ? localShown.label : perspective!.label}
+      </p> : null}
       {live ? <nav className="pc-spiral-points" aria-label={copy.points}>
         <div className="pc-spiral-group">
           {zoneOrder.map(id => <button key={id} type="button" className="pc-spiral-zone" aria-pressed={zone === id} {...pointer(zoneKey(id))} onClick={() => chooseZone(zone === id ? null : id)}>{zoneNames[id]}</button>)}
         </div>
         <ul aria-label={copy.investigationsLegend}>
-          {investigations.map(item => <li key={item.slug} hidden={!onFigure(item.slug)}><a href={publicPath(hrefs.get(item.slug)!)} {...pointer(item.slug)}>{caseNames[item.slug]}</a></li>)}
+          {sets.nine.map(item => <li key={item.slug} hidden={!onFigure(item.slug)}><a href={publicPath(hrefs.get(item.slug)!)} {...pointer(item.slug)}>{caseNames[item.slug]}</a></li>)}
         </ul>
         {thread ? <ol aria-hidden="true" hidden={mode !== 'thread'}>
           {ordered.flatMap(element => partIds(element).map(id => <li key={id}><span className="pc-qf-step" ref={register(id)}>{numberOf.get(element.id)}</span></li>))}
@@ -224,14 +270,55 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
           {fieldModes.map(id => <button type="button" key={id} aria-pressed={mode === id} onClick={() => setMode(id)}>{copy.modes[id].label}{copy.modes[id].note ? <span className="pc-spiral-baseline"> {copy.modes[id].note}</span> : null}</button>)}
         </fieldset>
         <p className="pc-spiral-detail" aria-live="polite">{copy.modes[mode].detail}</p>
-        {mode === 'thread' ? <fieldset className="pc-spiral-set">
-          <legend>{copy.investigationsLegend}</legend>
-          {investigations.map(item => <button type="button" key={item.slug} aria-pressed={chosen === item.slug} onClick={() => setChosen(item.slug)}>{caseNames[item.slug]}</button>)}
-        </fieldset> : null}
-        {mode === 'visitor' ? <fieldset className="pc-spiral-set">
-          <legend>{copy.visitorsLegend}</legend>
-          {fieldInput.visitors.map(item => <button type="button" key={item.id} aria-pressed={visitor === item.id} onClick={() => setVisitor(item.id)}>{item.label}</button>)}
-        </fieldset> : null}
+        <fieldset className="pc-spiral-set">
+          <legend>{copy.sets.legend}</legend>
+          {fieldSets.map(id => <button type="button" key={id} aria-pressed={set === id} onClick={() => setSet(id)}>{copy.sets[id]}</button>)}
+        </fieldset>
+        {mode === 'question' ? <>
+          <fieldset className="pc-spiral-set">
+            <legend>{copy.angles.legend}</legend>
+            {angleStudies.map(id => <button type="button" key={id} aria-pressed={angle === id} onClick={() => setAngle(id)}>{copy.angles[id].label}</button>)}
+          </fieldset>
+          <p className="pc-qf-note">{copy.angles[angle].detail}</p>
+        </> : null}
+        {mode === 'thread' ? <>
+          <fieldset className="pc-spiral-set">
+            <legend>{copy.investigationsLegend}</legend>
+            {investigations.map(item => <button type="button" key={item.slug} aria-pressed={thread?.slug === item.slug} onClick={() => { setChosen(item.slug); setEmphasis(null) }}>{caseNames[item.slug]}</button>)}
+          </fieldset>
+          <fieldset className="pc-spiral-set">
+            <legend>{copy.scopes.legend}</legend>
+            {scopeViews.map(id => <button type="button" key={id} aria-pressed={scope === id} onClick={() => setScope(id)}>{copy.scopes[id].label}</button>)}
+          </fieldset>
+          <p className="pc-qf-note">{copy.scopes[scope].detail}</p>
+          {scope === 'emphasis' && thread ? <fieldset className="pc-spiral-set">
+            <legend>{copy.emphasisLegend}</legend>
+            {ordered.filter(element => element.kind === 'question').map(element => <button type="button" key={element.id} aria-pressed={emphasized === element.id} onClick={() => setEmphasis(element.id)}>{numberOf.get(element.id)}. {plainWords(element.label)}</button>)}
+          </fieldset> : null}
+        </> : null}
+        {mode === 'visitor' ? <>
+          <fieldset className="pc-spiral-set">
+            <legend>{copy.visitorsLegend}</legend>
+            {fieldInput.visitors.map(item => <button type="button" key={item.id} aria-pressed={visitorId === item.id} onClick={() => setVisitor(item.id)}><span className="pc-qf-source">{copy.source[item.source ?? 'generative']}</span> {item.label}</button>)}
+            {local ? <button type="button" aria-pressed={visitorId === LOCAL_PERSPECTIVE} onClick={() => setVisitor(LOCAL_PERSPECTIVE)}><span className="pc-qf-source">{copy.source.yours}</span> {local.label}</button> : null}
+          </fieldset>
+          <form className="pc-qf-local" onSubmit={bringYours}>
+            <fieldset>
+              <legend>{copy.local.legend}</legend>
+              <label className="pc-qf-input">{copy.local.label} <input type="text" value={draft} maxLength={LOCAL_LENGTH} autoComplete="off" spellCheck onChange={event => setDraft(event.currentTarget.value)}/></label>
+              <fieldset className="pc-qf-works">
+                <legend>{copy.local.works}</legend>
+                {investigations.map(item => <label key={item.slug}><input type="checkbox" checked={draftWorks.includes(item.slug)} onChange={event => { const on = event.currentTarget.checked; setDraftWorks(works => on ? [...works, item.slug] : works.filter(slug => slug !== item.slug)) }}/> {caseNames[item.slug]}</label>)}
+              </fieldset>
+              <p className="pc-qf-note">{copy.local.note}</p>
+              <div className="pc-spiral-tools">
+                <button type="submit" disabled={!draft.trim() || !draftWorks.length}>{copy.local.apply}</button>
+                {local || draft || draftWorks.length ? <button type="button" onClick={clearYours}>{copy.local.clear}</button> : null}
+              </div>
+              {!draft.trim() || !draftWorks.length ? <p className="pc-qf-note">{copy.local.none}</p> : null}
+            </fieldset>
+          </form>
+        </> : null}
         <div className="pc-spiral-tools">
           {reduced ? null : <button type="button" onClick={() => { const next = !paused; setPaused(next); if (!next && cause === 'frame-budget') setCause(null); controller.current?.setPaused(next) }}>{paused ? copy.play : copy.pause}</button>}
           <button type="button" onClick={() => { controller.current?.resetView(); setZone(null) }}>{copy.reset}</button>
@@ -247,14 +334,19 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
           <p className="pc-spiral-kind">{copy.modes.thread.label}</p>
           <p className="pc-spiral-title">{caseNames[thread.slug]}</p>
           <ol className="pc-qf-thread">{ordered.map(element => <li key={element.id}><span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.label}</li>)}</ol>
-        </> : mode === 'visitor' && asked ? <>
-          <p className="pc-spiral-kind">{copy.generative}</p>
-          <p className="pc-spiral-title">{asked.label}</p>
-          <ul className="pc-qf-thread">{asked.relevant.map(item => <li key={item.element}><span className="pc-qf-what">{caseNames[item.slug]}</span> {item.why}</li>)}</ul>
-          <p>{copy.gathers([...new Set(asked.relevant.map(item => pathLabel(item.slug)).filter((label): label is string => !!label))])}</p>
+        </> : mode === 'visitor' && localShown ? <>
+          <p className="pc-spiral-kind">{copy.source.yours}</p>
+          <p className="pc-spiral-title">{localShown.label}</p>
+          <ul className="pc-qf-thread">{localShown.works.map(slug => <li key={slug}>{caseNames[slug]}</li>)}</ul>
+          <p>{copy.local.chosen}</p>
+        </> : mode === 'visitor' && perspective ? <>
+          <p className="pc-spiral-kind">{copy.source[perspective.source ?? 'generative']}</p>
+          <p className="pc-spiral-title">{perspective.label}</p>
+          <ul className="pc-qf-thread">{perspective.relevant.map(item => <li key={item.element}><span className="pc-qf-what">{caseNames[item.slug]}</span> {item.why}</li>)}</ul>
+          <p>{copy.gathers([...new Set(perspective.relevant.map(item => pathLabel(item.slug)).filter((label): label is string => !!label))])}</p>
         </> : <>
           <p className="pc-spiral-kind">{copy.modes[mode].label}</p>
-          <ul className="pc-qf-thread">{investigations.map(item => { const origin = item.elements.find(element => element.role === 'originating')!; return <li key={item.slug}><span className="pc-qf-what">{caseNames[item.slug]}</span> {origin.label} <span className="pc-qf-status">({origin.provenance ? copy.provenance[origin.provenance] : copy.wording[origin.wording]})</span></li> })}</ul>
+          <ul className="pc-qf-thread">{investigations.map(item => { const anchor = anchorOf(item); return <li key={item.slug}><span className="pc-qf-what">{caseNames[item.slug]}</span> {anchor.label} <span className="pc-qf-status">({anchor.provenance ? copy.provenance[anchor.provenance] : copy.wording[anchor.wording]})</span></li> })}</ul>
         </>}
         <p className="pc-spiral-status">{copy.statusLine}</p>
       </div>
@@ -263,10 +355,10 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
   </figure>
 }
 
-/** A question's provenance, wording, approval and scope, each said apart (Sami Belina, 14 December). */
+/** A question's provenance, wording, approval and focus, each said apart (Sami Belina, 14 December); who asked only where the case says. */
 const questionLine = (element: FieldElement) => [
   element.provenance ? copy.provenance[element.provenance] : null, copy.wording[element.wording], copy.approval[element.approval],
-  element.scope ? copy.scope[element.scope] : null, element.asker ? copy.asker[element.asker] : null,
+  element.focus ? copy.focus[element.focus] : null, element.asker ? copy.asker[element.asker] : null,
 ].filter(Boolean).join('; ')
 
 /** A case text excerpt as the case shows it, with its verbal stress. */
@@ -294,9 +386,9 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
     </div>
     <h3>{copy.reading.questionTitle}</h3>
     <ul className="pc-qf-list">{investigations.map(item => {
-      const origin = item.elements.find(element => element.role === 'originating' && !element.within)!, path = pathOf(item.slug), present = path?.cases.filter(entry => shown.has(entry.slug)) ?? []
+      const anchor = item.elements.find(element => element.places)!, path = pathOf(item.slug), present = path?.cases.filter(entry => shown.has(entry.slug)) ?? []
       return <li key={item.slug}>
-        <a href={publicPath(cases.get(item.slug)!.href)}>{caseNames[item.slug]}</a>: “{origin.label}” <span className="pc-qf-status">({questionLine(origin)}). {copy.domainLine(origin.domains.map(id => zoneNames[id]))}. {copy.historical}</span>
+        <a href={publicPath(cases.get(item.slug)!.href)}>{caseNames[item.slug]}</a>: “{anchor.label}” <span className="pc-qf-status">({questionLine(anchor)}). {copy.domainLine(anchor.domains.map(id => zoneNames[id]))}. {copy.anchorLine} {copy.historical} {copy.examines(item.examines)}</span>
         {path ? <span className="pc-qf-status"> {present.length > 1 ? copy.inPath(path.label, present.findIndex(entry => entry.slug === item.slug) + 1, present.length) : copy.notInPath}.</span> : null}
       </li>
     })}</ul>
@@ -304,15 +396,16 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
     <p>{copy.reading.threadIntro}</p>
     {investigations.map(item => {
       const ordered = inquiryOrder(item)
+      const labelOf = (id: string) => plainWords(item.elements.find(other => other.id === id)!.label)
       return <section key={item.slug} className="pc-qf-case" aria-labelledby={`pc-qf-thread-${item.slug}`}>
         <h4 id={`pc-qf-thread-${item.slug}`}>{caseNames[item.slug]}</h4>
         <ol className="pc-qf-list">{ordered.map(element => {
           const into = item.steps.filter(step => step.to === element.id)
           return <li key={element.id} id={`pc-qf-${element.id}`}>
-            <span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.wording === 'claude' ? element.label : `“${element.label}”`}
-            <span className="pc-qf-status"> {element.kind === 'question' ? `${questionLine(element)}. ` : ''}{copy.domainLine(element.domains.map(id => zoneNames[id]))}: {element.why}{element.within ? ` ${copy.within(plainWords(item.elements.find(other => other.id === element.within)!.label))}` : ''}{element.form ? ` ${copy.form(element.form)}` : ''}</span>
+            <span className="pc-qf-what">{copy.kind[element.kind]}{element.role ? `, ${copy.role[element.role]}` : ''}</span> {element.wording === 'case' ? `“${element.label}”` : element.label}
+            <span className="pc-qf-status"> {element.kind === 'question' ? `${questionLine(element)}. ` : ''}{copy.domainLine(element.domains.map(id => zoneNames[id]))}: {element.why}{element.within?.length ? ` ${copy.within(element.within.map(labelOf))}` : ''}{element.form ? ` ${copy.form(element.form)}` : ''}</span>
             <ul className="pc-qf-sources">{element.sources.map(source => <li key={source.field + source.excerpt}>{copy.reading.source} {copy.field[source.field]}: <Excerpt text={source.excerpt}/></li>)}
-              {into.map(step => <li key={step.from}>{copy.stepLine[step.basis]}, after {plainWords(item.elements.find(other => other.id === step.from)!.label)}{step.source ? <>: <Excerpt text={step.source.excerpt}/></> : '.'}</li>)}
+              {into.map(step => <li key={step.from}>{copy.stepLine[step.basis]}, after {labelOf(step.from)}{step.source ? <>: <Excerpt text={step.source.excerpt}/></> : '.'}</li>)}
             </ul>
           </li>
         })}</ol>
@@ -321,11 +414,12 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
     })}
     <h3>{copy.reading.visitorTitle}</h3>
     <p>{copy.reading.visitorIntro}</p>
-    <ul className="pc-qf-list">{visitorQuestions.map(question => <li key={question.id}>
-      <span className="pc-qf-what">{copy.generative}</span> {question.label} <span className="pc-qf-status">{copy.gathers([...new Set(question.relevant.filter(item => shown.has(item.slug)).map(item => pathOf(item.slug)?.label).filter((label): label is string => !!label))])}</span>
-      <ul className="pc-qf-sources">{question.relevant.filter(item => shown.has(item.slug)).map(item => <li key={item.element}>
-        <a href={`#pc-qf-${item.element}`}>{caseNames[item.slug]}</a>: {item.why} {copy.reading.source} {copy.field[item.source.field]}: <Excerpt text={item.source.excerpt}/>
-      </li>)}</ul>
+    <ul className="pc-qf-list">{perspectives.filter(question => question.relevant.some(item => shown.has(item.slug))).map(question => <li key={question.id}>
+      <span className="pc-qf-what">{copy.source[question.source]}</span> {question.label} <span className="pc-qf-status">{copy.gathers([...new Set(question.relevant.filter(item => shown.has(item.slug)).map(item => pathOf(item.slug)?.label).filter((label): label is string => !!label))])}</span>
+      <ul className="pc-qf-sources">{question.from ? <li><a href={`#pc-qf-${question.from.element}`}>{caseNames[question.from.slug]}</a>: {copy.provenance[question.provenance]}; {copy.wording[question.wording]}.</li> : null}
+        {question.relevant.filter(item => shown.has(item.slug)).map(item => <li key={item.element}>
+          <a href={`#pc-qf-${item.element}`}>{caseNames[item.slug]}</a>: {item.why} {copy.reading.source} {copy.field[item.source.field]}: <Excerpt text={item.source.excerpt}/>
+        </li>)}</ul>
     </li>)}</ul>
   </section>
 }

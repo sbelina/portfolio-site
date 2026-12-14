@@ -1,8 +1,9 @@
 /*
  * The question field specimen (src/design/QuestionField.tsx, /system/question-field/; 14 December 2026, for owner
  * review). It reuses the living spiral's band, stage, labels and console (living-spiral.css); these rules add what the
- * question field has of its own: the numbered marks of one investigation's elements, the visitor's question on the
- * stage, the console's lists, the list after the figure, and the review tables. Nothing fades.
+ * question field has of its own: the numbered marks of one investigation's elements, the question brought to the
+ * stage, the console's lists and notes, a visitor's own question, the list after the figure, and the review tables.
+ * Nothing fades.
  */
 @layer pc-components {
   .pc-qf-intro { max-width: 34rem; margin: 0; color: var(--muted); }
@@ -15,12 +16,29 @@
   @media (width > 961px) {
     .pc-qf-visitor { left: calc(var(--band-inset) + var(--band-copy) + var(--space-5)); max-width: 18rem; }
   }
+  /* Phones: nine works and three domains need more height than the spiral's own 2:3 stage to keep 44px labels apart. */
+  @media (max-width: 39.99rem) {
+    .pc-qf .pc-spiral-stage { aspect-ratio: 9 / 16; }
+  }
   .pc-qf-legend dl { display: grid; gap: var(--space-2); margin: 0; }
   .pc-qf-legend dt { color: var(--ink); font-weight: 600; }
   .pc-qf-legend dd { margin: 0; color: var(--muted); }
   .pc-qf-thread { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.25rem; color: var(--ink); }
   .pc-qf-what { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .pc-qf-status { color: var(--muted); }
+  /* What a choice does, under its buttons; and where a question comes from, inside its button. */
+  .pc-qf-note { max-width: 40rem; margin: 0; color: var(--muted); font-size: .9375rem; }
+  .pc-qf-source { display: block; color: var(--muted); font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* A visitor's own question: a text field and the works it should bring forward. Kept on the page only. */
+  .pc-qf-local fieldset { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: var(--space-3) 0 0; border: 0; border-top: 1px solid var(--line); }
+  .pc-qf-local legend { padding: 0; color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .pc-qf-input { display: grid; gap: var(--space-1); color: var(--ink); font-weight: 600; }
+  .pc-qf-input input { width: 100%; min-width: 0; min-height: 44px; box-sizing: border-box; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); color: var(--ink); font: 400 1rem/1.4 var(--font-main); }
+  .pc-qf-input input:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .pc-qf-local .pc-qf-works { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); padding-top: var(--space-1); border-top: 0; }
+  .pc-qf-works label { display: inline-flex; align-items: center; gap: var(--space-1); min-height: 44px; color: var(--ink); }
+  .pc-qf-works input { width: 1.25rem; height: 1.25rem; accent-color: var(--signal); }
 
   /* The list after the figure. */
   .pc-qf-list { display: grid; gap: var(--space-3); margin: var(--space-3) 0 var(--space-5); padding-left: 1.25rem; }
