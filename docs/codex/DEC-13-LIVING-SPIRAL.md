@@ -365,6 +365,7 @@ Closing these needs the owner's action: protect `main` and restrict who can merg
 | I41 Artifact-bound measurement | Records bind commits | Rebuild `dist` anytime | No artifact digest or lease | Suites run on recorded commits / no lease | UNENFORCED (no lease); records PARTIAL | — |
 | I42 Model capability, alternative histories | Subject signals declare evidence kinds | — | Recorded and reconstructed steps stay distinct; two routes to one discovery (Vote Huntsville) both kept | Step-space tests / none for capability metadata | PARTIAL: no explicit dimension or solver metadata | C4 |
 | I43 Dependency-scoped authorization | Records | Agent can write anything | C5 waits on C3 (procedural) | — | UNENFORCED | Branch protection; the owner's C3 decision |
+| I44 Editorial origination presentation, admitted independently (Revision v3, 14 December) | `admitOriginSelection` at the public projection; `.pc-origin` only on admitted displays | Admit, place, render; no write to cases, statements, questions, provenance or releases | ordinary · review-proposal · origination (adopted only; none) | `tests/origination.spec.ts`: proposals admitted with exact words, adoption by fixture / unknown role, context, entry or statement refused; stale revision, invented words, a candidate in public and an unheld authority refused; frozen displays; no public page carries the role | PARTIAL; the adopting authority UNENFORCED | The owner's adoption per selection (I30); other code can still print orange (122 legacy spans); [DEC-14-ORIGINATION](DEC-14-ORIGINATION.md) |
 
 ### The specimen against I03, I04, I08, I09, I16, I24, I35 and I42
 
@@ -397,17 +398,17 @@ Each gate now carries its constraints and reports their status as above, beside 
 
 | Gate | Constraints and reviews |
 |---|---|
-| C0 | I01, I36, I43 |
-| C1 | I06, I07, I32, I37, D01 |
-| C2 | I04, I09, I11, I12, I15, I17, I18, I35, I38 |
-| C3 | I04, I08, I10, I13, I16, I19, I35, I42, D02, D03, D04 |
-| C4 | I13, I16, I23, I24, I25, I26, I27, I39, I41, I42 |
-| C5 | I11, I12, I17, I18, I22, I27 |
-| C6 | I03, I05, I06, I07, I37 |
+| C0 | I01, I36, I43, I44 (orange inventory) |
+| C1 | I06, I07, I32, I37, I44 (origination audit), D01 |
+| C2 | I04, I09, I11, I12, I15, I17, I18, I35, I38, I44 (selection and role contract) |
+| C3 | I04, I08, I10, I13, I16, I19, I35, I42, I44 (origination study), D02, D03, D04 |
+| C4 | I13, I16, I23, I24, I25, I26, I27, I39, I41, I42, I44 (admission in the content model) |
+| C5 | I11, I12, I17, I18, I22, I27, I44 (the selected hero introduction) |
+| C6 | I03, I05, I06, I07, I37, I44 (site-wide selections; legacy accents reviewed one by one) |
 | C7 | I29, I31 |
 | C8 | I28, I42 |
-| C9 | I14, I32, I34, I40, D05 |
-| C10 | I01, I30, I33, I41 |
+| C9 | I14, I32, I34, I40, I44 (finding-first against origin-first, with people), D05 |
+| C10 | I01, I30, I33, I41, I44 (selection versions in the release) |
 
 **What C4 inherits from the question field:**
 - I35's transfer test to another subject type;
