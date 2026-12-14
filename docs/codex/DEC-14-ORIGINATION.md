@@ -121,6 +121,8 @@ The ground can be switched between paper and graphite. The band above shows any 
 - The identity kicker in orange competes with an orange lead (C1 above).
 - A phrase inside the governing H1 ("what else is possible") gives the accent a meaning, but can read as ranking the third domain.
 - On Contact, orange adds nothing to a functional heading.
+- In the question field's inspector, the orange step labels ("Situation", "Question, an anchor in this reading") compete with the orange introduction directly above them. It is the label question in its sharpest form.
+- Enterprise AI's introduction is the same sentence as its first step, the situation, so the inspector shows it twice. An introduction taken from a field the inspector already lists should either replace that line or come from another field. That is a choice for the owner, not made here.
 
 The retain/change/reject table is on the page.
 
