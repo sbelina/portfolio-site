@@ -243,6 +243,58 @@ C1-E-001 observed that the footer disclosed AI assistance in the code and in str
 
 It replaces: "My writing, research and observations inform the design. Agents suggest structures and connections; I review their interpretation. We build small examples, inspect them, record sources and uncertainties, and revise." The implementation paragraph ("developed with LLM assistance") and the approval sentence ("published only after my approval") are unchanged, as the owner asked, and `tests/experiment-note.spec.ts` checks all three without JavaScript. The paragraph is recorded as owner-authored (C1-E-006). One consequence went back to the owner: *The idea* now makes the same point a sentence earlier (C1-E-007).
 
+## C1/C6 observation: every discovery is written as a distinction (14 December)
+
+*Sami Belina, 14 December: "Determine whether this pattern originates in my work, its editorial representation, the case-study template or their interaction. … Record this as a C1/C6 expressive-integrity observation with implications for C2–C4. It does not authorize rewriting existing cases." The finding came from building the question field ([DEC-13-LIVING-SPIRAL](DEC-13-LIVING-SPIRAL.md#owner-directed-refinement-14-december-question-oriented-organization)). This section is Claude's investigation and interpretation, for the owner's judgment (EI2 rhetorical formula, EI5 structural homogeneity). No case is changed.*
+
+**The observation.** All nine published cases open their "relationship discovered" with the same form, an accented `==X ≠ Y.==`:
+- Delivered ≠ verified
+- Agreement ≠ trust
+- 38 proposals ≠ 38 needs
+- Usability ≠ recommendation
+- Voting categories ≠ residents' questions
+- Automation ≠ judgment
+- Repetition ≠ judgment
+- Available ≠ findable
+- Same quarter ≠ same tag
+
+**Where it comes from: the evidence in this repository.**
+
+| Possible source | What the record shows | Who |
+|---|---|---|
+| The work | Whether the investigations themselves found distinctions cannot be settled here: the case texts were written afterwards, and contemporaneous records are private. The case bodies do describe other kinds of finding, listed below. | Not determinable from the public record |
+| The owner's representation of the work | The owner's portfolio deck already pairs four cases this way: "agreement ≠ trust · delivered ≠ verified · 38 proposals ≠ 38 needs · passing checks ≠ accessible" ([deck foundation](../design-system/DECK-FOUNDATION.md)). "Related. Not equivalent." is the owner's intellectual signature (AGENTS.md). The repository's first import, on 28 October under the owner's account, already proposes a "Delivered ≠ Complete" pattern. The owner adopted "Delivered ≠ verified" on 23 November, and approved the ≠ title pattern on 7 December ([DEC-07](DEC-07-APPLIED-RESEARCH-AMENDMENT.md)). | Owner-authored deck; owner decisions |
+| The case template | The schema, added on 30 October under the owner's account and with no record of who wrote the code, names the field `relationshipDiscovered`. That name presupposes the discovery is a relationship. Every case must also carry a `visual` with a left and a right term, so a binary pair is required whatever the finding. Every card draws "a structure drawing with its ≠ pair" (C1-B-001). | Unrecorded authorship (the code); the structure is a template constraint |
+| Drafting within the template | Five of the nine pairs were first written in Claude's commits between 23 and 30 November, extending the deck's four to the later cases: Usability ≠ recommendation, Repetition ≠ judgment, Available ≠ findable and Same quarter ≠ same tag. Voting categories ≠ residents' questions predates them (first import). They were published when the owner merged. A generated line gives all nine cases one origin ("Every case study here began where two related things had been taken for one", C1-A-012, EI5 *revise*). | Generated proposals, owner-approved for publication |
+
+**Interpretation (Claude's, for review): it is the interaction.** The form starts in the owner's own framing: the deck, and the signature "Related. Not equivalent." A template then requires it of every case, through a field named for relationships, a mandatory two-term visual and a card that draws the pair. Drafting extended it from the deck's four cases to all nine. Each layer reinforces the others, so the published form alone cannot show whether a given case's finding was a distinction or something else.
+
+**The case bodies record other forms of discovery.** Under the ≠ headline, the texts describe findings of different kinds (Claude's reading):
+- Claims operations: *a mechanism of timing* ("a question of when sufficiency was checked").
+- Telematics: *a measured contrast between two instruments* (SUS against NPS).
+- Enterprise AI: *a grouping* (38 proposals into eight challenge areas).
+- Operational automation: *a decomposition* (most of each entry identical).
+- Knowledge publishing: *an absence* (nonvisible and cognitive disabilities not represented).
+- Vote Huntsville: *a mismatch of organization* (sorted by office, asked by step).
+
+The ≠ form makes these read as one kind.
+
+**Can the content architecture accommodate other forms?**
+- *Partly.* `relationshipDiscovered` is free text, and statements already separate epistemic kinds: direct observation, measured result, interpretation and the rest.
+- *But the structure favors one form.* The field's name, the required two-term `visual`, the card's ≠ drawing and the accent styling all presume a binary distinction.
+- *The visual is not wholly uniform.* The composition enum (boundary, comparison, network, revision) gives some variety, but every composition still carries a left and a right term.
+- *No case needs to change for this to be addressed.*
+
+**Implications (not authorized changes):**
+- **C1/C6.** The owner's decision on whether the ≠ form should remain universal, characteristic or optional. Related: decision 5 (one case template for every kind of work) and C1-A-012.
+- **C2.** The question field calls these elements discoveries, never distinctions. Each shows a *form* only as Claude's interpretive reading, marked as such, and never as a property of the case.
+- **C3.** Whether discovery marks in a figure should vary by form, once forms are recorded with the owner's approval and not inferred.
+- **C4.** A content-model extension to test, not adopt:
+  - an optional, typed discovery form (distinction, mechanism, grouping, measurement, absence, decomposition, sequence and others), each with its own representation;
+  - a `visual` that is not always a pair.
+
+  It should be tested against heterogeneous records, including creative and exploratory kinds, which I03 and I07 already ask to keep their own grammar. Changing released case records would go through a release.
+
 ## C3 rulings implemented
 
 *Recorded first, implemented after, in separate commits on this branch ([the rulings](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). The rulings were recorded in `c8b13ff`, the ledger and its test changed in `431e84d`, and the specimens changed in the commit after it.*
