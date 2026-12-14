@@ -1,18 +1,22 @@
 import { expect, test } from '@playwright/test'
 import { access, readFile } from 'node:fs/promises'
 
-// The C1 editorial ledger (docs/codex/DEC-13-EXPRESSIVE-INTEGRITY.md): every item quotes the source it reviews, keeps its
-// origin and disposition apart, and never proposes rewording approved or authored text. It is a review record, not an
-// approval: these checks keep it traceable; they cannot judge voice.
+// The C1 editorial ledger (docs/codex/DEC-13-EXPRESSIVE-INTEGRITY.md): every item quotes the source it reviews and keeps
+// its origin, its approval and its disposition apart. Approval establishes provenance and guards against revision
+// without the owner; it does not freeze the owner's language (owner, 14 December). So the ledger may ask the owner about
+// their own words, never rewrite them, and every proposal waits for the owner. It is a review record, not an approval:
+// these checks keep it traceable; they cannot judge voice.
 
 type Item = Record<string, unknown>
-const fields = ['id', 'route', 'source_file', 'revision', 'work_type', 'original_excerpt_or_specimen', 'origin', 'owner_or_source_reference', 'intended_purpose', 'EI_dimension', 'disposition', 'observation', 'proposed_change', 'reason', 'evidence_boundary', 'protected_requirements', 'owner_decision_needed', 'validation_method', 'validation_result', 'status', 'gate']
+const fields = ['id', 'route', 'source_file', 'revision', 'work_type', 'original_excerpt_or_specimen', 'origin', 'approval', 'owner_or_source_reference', 'intended_purpose', 'EI_dimension', 'disposition', 'observation', 'proposed_change', 'reason', 'evidence_boundary', 'protected_requirements', 'owner_decision_needed', 'validation_method', 'validation_result', 'status', 'gate']
 const enums: Record<string, readonly string[]> = {
   work_type: ['landing', 'profile', 'practice', 'case-study', 'collection', 'essay', 'illustration', 'experiment', 'construction-specimen', 'contact', 'service', 'metadata'],
-  origin: ['approved-copy', 'authored-work', 'assistant-revision', 'unknown-origin'],
+  // The owner's categories (14 December), and "unrecorded" where no record says who wrote it.
+  origin: ['owner-authored', 'owner-approved', 'collaborative', 'factual-record', 'generated-proposal', 'unrecorded'],
+  approval: ['wording-approved', 'release-approved', 'merged', 'unmerged'],
   EI_dimension: ['EI1', 'EI2', 'EI3', 'EI4', 'EI5', 'EI6', 'EI7'],
   disposition: ['strong', 'revise', 'unreviewed', 'not-applicable'],
-  status: ['recorded', 'proposed', 'deferred'],
+  status: ['recorded', 'proposed', 'deferred', 'implemented'],
   gate: ['C3', 'C5', 'C6', 'C7', 'C8', 'C9'],
 }
 
@@ -44,15 +48,19 @@ test('every ledger item has exactly the ledger fields, with allowed values and a
 test('every excerpt is quoted exactly from its source file, and every route is a built page or site-wide', async () => {
   for (const item of (await load()).items) {
     const source = await readFile(item.source_file as string, 'utf8')
-    expect(source.includes(item.original_excerpt_or_specimen as string), `${item.id}: excerpt not found in ${item.source_file}`).toBe(true)
+    // An implemented change keeps the wording it replaced as its record, and that wording must be gone.
+    const present = source.includes(item.original_excerpt_or_specimen as string)
+    if (item.status === 'implemented') expect(present, `${item.id}: implemented, but the old wording is still in ${item.source_file}`).toBe(false)
+    else expect(present, `${item.id}: excerpt not found in ${item.source_file}`).toBe(true)
     expect(await published(item.route as string), `${item.id}: ${item.route} is not a built page`).toBe(true)
   }
 })
 
-test('approved wording and authored work are never reworded, and every proposal waits for the owner', async () => {
+test("the owner's own words are asked about, never rewritten, and every proposal waits for the owner", async () => {
   for (const item of (await load()).items) {
-    if (item.origin === 'approved-copy' || item.origin === 'authored-work') expect(item.proposed_change as string, `${item.id} proposes rewording protected text`).toMatch(/^none/)
+    if (item.origin === 'owner-authored' && item.status !== 'implemented') expect(item.proposed_change as string, `${item.id} drafts new wording for the owner's own words`).toMatch(/^(none|Question for the owner)/)
     if (item.status === 'proposed') expect(item.owner_decision_needed, `${item.id} proposes a change without the owner`).toBe(true)
+    if (item.status === 'implemented') expect(item.owner_decision_needed, `${item.id} is implemented, so its decision is made`).toBe(false)
     if (item.disposition === 'strong') expect(item.status, `${item.id}`).not.toBe('proposed')
   }
 })

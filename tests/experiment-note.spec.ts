@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test'
 
+const processStatement = 'My writing, research, observations and creative interests inform the development of Producing Curiosity. I work with AI to investigate questions, explore relationships, develop language, construct experiments and implement ideas. I direct the inquiry, challenge interpretations, examine what is produced and determine what carries forward. The website itself is part of that investigation.'
+
 for (const route of ['/', '/investigations/']) {
   test(`experiment note opens by keyboard and reflows on ${route}`, async ({ page, browserName }) => {
     test.fixme(route === '/' && browserName !== 'chromium', 'Intermittent on the legacy fixture homepage (all engines, most often WebKit/Firefox): the note closes or ignores Enter. Under investigation; see docs/codex/EDGE-CASE-PROTOTYPE.md')
@@ -31,6 +33,11 @@ test('experiment explanation remains available without JavaScript', async ({ bro
     const note = page.locator('footer .experiment-note')
     await note.locator('summary').click()
     await expect(note.getByRole('heading', { name: 'The implementation' })).toBeVisible()
+    // The owner's wording for the process, 14 December (DEC-13-EXPRESSIVE-INTEGRITY, C1-E-001), with the separate
+    // implementation disclosure and the publication approval kept beside it.
+    await expect(note).toContainText(processStatement)
+    await expect(note).toContainText('developed with LLM assistance')
+    await expect(note).toContainText('published only after my approval')
   }
   await context.close()
 })

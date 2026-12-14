@@ -14,7 +14,7 @@ export function ExperimentNote({ atlasProof = false, inquirySpace = false }: { a
         <p>If a multidisciplinary approach is applied to website development, and the creator understands the language and methods being combined, can prompting a large language model produce new forms of web experience and communication? Every page stays readable by keyboard, without animation and without JavaScript.</p>
         <p className="experiment-note__status">None of the experiments here has been evaluated with readers yet, so whether they help understanding is an open question.</p>
         <h2>The process</h2>
-        <p>My writing, research and observations inform the design. Agents suggest structures and connections; I review their interpretation. We build small examples, inspect them, record sources and uncertainties, and revise.</p>
+        <p>My writing, research, observations and creative interests inform the development of Producing Curiosity. I work with AI to investigate questions, explore relationships, develop language, construct experiments and implement ideas. I direct the inquiry, challenge interpretations, examine what is produced and determine what carries forward. The website itself is part of that investigation.</p>
         <h2>The implementation</h2>
         <p>React, TypeScript and Vite on a Cloudflare Worker, developed with LLM assistance. Content is versioned and published only after my approval. Automated checks cover the technical side; human reading and accessibility review continue.</p>
         <p>Earlier editions are retired from public view and kept privately. The asterisk mark is a placeholder.</p>
