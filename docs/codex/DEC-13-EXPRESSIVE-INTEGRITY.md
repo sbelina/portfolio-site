@@ -56,7 +56,7 @@ The owner's words, 13 December: "Passing CI establishes technical stability. The
 
 | Criterion | The owner's question | How it is checked here | Who decides |
 |---|---|---|---|
-| Computational integrity | "Does the system behave according to its governing principles?" | Tests of stated invariants (identity, finite geometry, forward clocks, lens and hypothesis isolation), frame measurements, the build and the suites, each tied to a revision. | The checks, reported as run. |
+| Computational integrity | "Does the system behave according to its governing principles?" | Tests of stated invariants (identity, finite geometry, forward clocks, lens and experiment isolation), frame measurements, the build and the suites, each tied to a revision. | The checks, reported as run. |
 | Epistemic integrity | "Are evidence, interpretation, representation and possibility appropriately distinguished?" | Evidence kinds in the subject (artistic, mathematical, schematic, observed, hypothetical); the C1 ledger's origin field; the evidence rules; claims compared with released records. | Review, then the owner for anything public. |
 | Expressive integrity | "Does the work retain your particular voice, creative intentions and intellectual identity?" | The seven dimensions below, recorded as observations with a disposition, never as a probability. | **The owner.** An assistant's review is evidence for the owner, not approval. |
 | Accessibility | (standing requirement) | Automated checks (axe, palette contrast, keyboard paths in the suites) and manual checks, reported separately. | Automated checks alone do not establish conformance. |
@@ -245,9 +245,52 @@ It replaces: "My writing, research and observations inform the design. Agents su
 
 ## C3 rulings implemented
 
-*Recorded first, implemented after, in separate commits on this branch ([the rulings](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). This section lists each change when it lands.*
+*Recorded first, implemented after, in separate commits on this branch ([the rulings](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)). The rulings were recorded in `c8b13ff`, the ledger and its test changed in `431e84d`, and the specimens changed in the commit after it.*
 
-Pending at the commit that records the rulings.
+Each change below carries out a ruling. Where a ledger candidate matched the ruling, the entry is marked implemented with its new text, and the ledger test holds that text to the source. Nothing was changed in response to automated or AI review alone. All new wording is a proposal for the owner's review, like all specimen copy.
+
+**Decision 1: voice and identifiers**
+
+- *Named attribution* replaces direct address and "the owner" in public specimen copy:
+  - the spiral's sources lines ("Domain name: Sami Belina, 13 December 2026.", C1-D-053);
+  - the accent item ("the words are Sami Belina’s");
+  - both specimen kickers, the two pages' descriptions in `src/content/site-map.ts`, and the `/system/` construction kicker;
+  - F3's facets and its column in the comparison table.
+- *An AI interpretation labelled as one:* F3's echo of About's guiding principle now reads "An interpretation, offered for review" (C1-D-047). The quoted principle is unchanged.
+- *Namespaced identifiers:* the console's legends and status lines read **Spiral · S01**–**S05**, and the Still open item names **Spiral · S01**–**S08** (C1-D-054). The `/system/` specimen headings read **Construction · S01**–**S05**. The short codes stay in the records and the code. F1–F3 are unique and unchanged.
+- *Decision history:* both specimen pages have a Decision history section before Still open. Each decided item moved there with its date and Sami Belina's name (C1-D-046 on the field studies). On the spiral page the zone question became a 14 December entry, and a narrower open item remains: where each destination is placed for navigation.
+
+**Decision 2: what the spiral's height means**
+
+- *Height is development, not classification:*
+  - the Examine form lens line, the zones' sources lines and How it is built (F3 · Organization) say so;
+  - the reading alternative opens its domains with a paragraph on what height means, ending "Decided by Sami Belina, 14 December 2026." (added beside the zone descriptions, which are unchanged; C1-D-049).
+- *Placement apart from relationships:*
+  - `spiralZones` is now `spiralPlacements`, documented as a position for navigation that classifies nothing;
+  - in the model, the placement's source and the `places` link's rationale say so, and the test checks it (evidence stays hypothetical, space spatial);
+  - the inspector, the Inspect understanding lens and the figure's per-height link lists name the placement as navigation;
+  - the inspector shows a stated membership before the placement.
+- *The reading alternative restructured:* the three domains with their descriptions and no links, then every destination apart from them in the site's order, each saying where the figure places it, then the paths and the stated relationship. The no-JavaScript test checks both halves.
+- *Reading paths:* the double helix is kept and explained in the reading alternative and in Trace connections. Each strand holds one path's cases in reading order, the height follows that order and ranks no case, and where the strands cross is drawn, not stated (C1-D-050).
+- *Vocabulary:*
+  - "baseline form" replaces "published form", and "experiment in form" replaces "hypothesis" (C1-D-051) in the control, its status lines, How it is built, the CSS class (`pc-spiral-experiment`), the comments and the tests;
+  - "Sources, construction and interpretation" replaces "evidence for each part" and titles the inspector's panel (C1-D-052).
+
+**Decision 3: F3**
+
+- *A conceptual construction study:* F3's label, its column in the comparison table and its Changes facet now say so. "It explains the practice" is gone.
+- *Classified by element:* a new Elements facet says what each element communicates (C1-D-043):
+  - the overlap is diagrammatic;
+  - the ring marks the overlap and is not a destination (C1-D-044);
+  - the path shows traversability, not a required sequence, and its turns carry no stated meaning;
+  - the fibers are art.
+- *In the model:* the path's crossings into each domain are schematic and spatial, never semantic; its exact course stays artistic (tested).
+- *In the spiral:* the "In the spiral" facet says the spiral develops this model spatially and developmentally.
+- *F1's naming:* "the Atlas of Inquiry is one of the Experiments pages", and the arrow runs from Experiments (C1-D-045).
+- *The typeface label:* "Headline sample in Montserrat; alphabet in Spline Sans; both under the SIL Open Font License" (C1-D-036).
+- *The Threshold:* C1-D-037 is deferred to PR #54's branch; nothing changed here.
+
+**Not changed:** the headline and its proposed accent, the zone descriptions, the S1 baseline marker, F1–F3's codes, the zones' order and camera, the figure's geometry and the stills. Under ruling 6, every C3 ledger entry concerns a construction specimen, so none was moved to another gate. Under ruling 5, gate assignments stay reversible.
 
 ## C2 interaction review
 
@@ -261,7 +304,7 @@ The addendum's interaction review, applied to the spiral specimen at `accee64`. 
 | Motion | Identical loops | Own clocks per strand, bounded ripple, glides that deform rather than cut; pause; reduced motion holds a still. | Comfort judged by a person (A09). |
 | Zoom | Magnifying an image | Each zone has its own camera; points keep identity across fields of view (tested). | 200% browser zoom and 320px (A08). |
 | Weather | Implying prediction | Observed or labelled synthetic; one value per fixture; "predicts nothing". | A real Worker-to-weather request on an authorized preview (A10). |
-| Investigation | A set reveal presented as discovery | The studies are authored variations, labelled S01–S08; the one open operation is a bounded hypothesis with Restore. | Nothing further on the specimen. |
+| Investigation | A set reveal presented as discovery | The studies are authored variations, labelled Spiral · S01–S08; the one open operation is a bounded experiment in form with Restore (named so 14 December). | Nothing further on the specimen. |
 
 ## C3 construction register
 
@@ -278,14 +321,15 @@ Every element of the spiral, what it is for, its evidence kind and what it must 
 | Returns (S03) | Six threads from the crown to the bed | A possibility can become a condition again | Art | A recorded cycle or a causal loop between particular items |
 | Risers | Grains drawn up, changing material as they rise | Material transformed by the rise | Art | Data points |
 | The ember line | One line from the bed to the crown, in the turn colour | The inquiry rising through the zones | Art (hidden in Inspect understanding, so it is never mistaken for a statement) | A measured path or a particular investigation |
-| Destination points | Routes from the site map, placed on the spiral | Navigation: every point is a real link | Link: schematic. Place: art. Zone: hypothetical | A ranking, or a claim about the destination |
-| Reading paths and case rings | `workPaths` orders, drawn as a double helix | The owner's two curated reading orders | Order: schematic. Shape: art | Anything stated by the helix's shape, crossings or nearness |
+| Destination points | Routes from the site map, placed on the spiral | Navigation: every point is a real link | Link: schematic. Place: art. Placement height: hypothetical, for navigation | A ranking, a classification, or a claim about the destination |
+| Reading paths and case rings | `workPaths` orders, drawn as a double helix | Sami Belina's two curated reading orders; each strand holds one path, rising in its reading order | Order: schematic. Shape: art | Anything stated by the helix's shape, crossings or nearness; a case's height ranks nothing |
 | Stated arrows | The site's stated relations | The only relationships the figure claims | Schematic | Evidence strength |
-| Proposed-zone leaders | Dashed steel leaders | Where each destination is proposed to sit | Hypothetical, pending the owner | A decided classification |
+| Placement leaders | Dashed steel leaders | Where each destination is placed so it can be found (navigation) | Hypothetical, pending review | A classification or a stated relationship (ruled 14 December) |
+| The three zones' heights | Bands along the axis, named in Sami Belina's words | The development of understanding: what exists, how we understand it, what else is possible (ruled 14 December) | Names: schematic. Bands: art | Rank, importance, completion, chronology, or a classification of the site's sections |
 | Zone hazes | Zone tone; density from humidity | The zones as regions of one environment | Art, driven by an observed or synthetic value | Air quality or any measured field |
 | Weather mapping | Observed conditions through the Worker, or a labelled fixture | Temperature turns the spectrum by up to three of twelve steps; humidity thickens haze and bed; wind sways axis and fibers | Input: observed or synthetic. Mapping: art | A forecast; colour is not a temperature scale |
 | Time trails | Each strand 1.4 s earlier by its own clock | Rates differ | Model time | History or observation time |
-| Possibilities outline | The published form in dashed steel | The baseline a hypothesis is compared against | Hypothetical, bounded | A plan or a prediction |
+| Possibilities outline | The baseline form in dashed steel | The baseline an experiment in form is compared against | Hypothetical, bounded | A plan, a prediction or a tested hypothesis |
 | Core haze (S05) | A faint light up the axis, strongest at the waist | A source for the brightest marks | Art | Insight or importance |
 | Spectral palette | A twelve-step spectral ramp whose lightness rises and falls | Spectral richness kept (decision 6) | Art | A measurement scale: nothing is encoded, so there is no legend |
 | Viewpoints (S01) | A change of projection | Seeing the form as rings within rings, or as heights | View only | A change in the subject |

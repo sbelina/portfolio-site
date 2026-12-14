@@ -7347,12 +7347,15 @@
     "typefaces (owner choice, 28 Nov 2026)",
     "licences in public/licenses/"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 3 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Correct the typeface label.” The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; checked .pc-type-sample in src/design/foundation.css; exact excerpt found in source",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "Headline sample in Montserrat; alphabet in Spline Sans; both under the SIL Open Font License"
+   },
    "gate": "C3"
   },
   {
@@ -7576,12 +7579,15 @@
     "owner-approved domain names (13 Dec)",
     "evidence rules"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 3 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Evaluate each element according to its communicative function. Diagrammatic representation and artistic expression may coexist within one figure.” F3 gains an Elements facet; its construction model marks the path’s crossings schematic (spatial) and keeps its course artistic. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "The overlap is diagrammatic: the domains coexist, and an inquiry can cross from one to another. The ringed point marks where all three overlap; it is not a destination. The path shows that one inquiry can traverse all three domains, not a sequence every inquiry must follow; its turns and its loop carry no stated meaning. The fibers are art."
+   },
    "gate": "C3"
   },
   {
@@ -7609,12 +7615,15 @@
     "evidence rules",
     "accessibility"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 3 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): classify each element by its function. The ring is described as the mark of the overlap, not a destination, in the text alternative and in the Elements facet. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt kept, new text present beside it",
+   "status": "implemented",
+   "implementation": {
+    "kind": "added",
+    "text": "It marks the overlap; it is not a destination."
+   },
    "gate": "C3"
   },
   {
@@ -7642,12 +7651,15 @@
     "canonical routes",
     "stated memberships from site-map.ts"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 3 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Correct … the inconsistent F1 naming.” Both sentences now use the visible label, Experiments; the figure text reads “an arrow runs from Experiments to the Atlas of Inquiry.” The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "the one stated relationship: the Atlas of Inquiry is one of the Experiments pages."
+   },
    "gate": "C3"
   },
   {
@@ -7674,12 +7686,15 @@
    "protected_requirements": [
     "owner decisions 13 Dec (DEC-13-LIVING-SPIRAL.md)"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 1 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Move decided items into the decision history.” The item moved from Still open to a Decision history section, with the decision’s date and Sami Belina’s name. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "13 December 2026 · Sami Belina: the three studies are complementary parts of one living environment, not alternatives, and the three domain names are approved for public use."
+   },
    "gate": "C3"
   },
   {
@@ -7708,11 +7723,14 @@
     "reference images stay private"
    ],
    "owner_decision_needed": false,
-   "owner_decision": "",
+   "owner_decision": "Owner, 14 December 2026, decision 1 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): AI-generated interpretations are explicitly attributed as interpretations (the owner’s voice table). The echo of About’s principle is now labelled an interpretation offered for review; the quoted principle is unchanged and exact. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); quoted principle matches DEC-08 register",
-   "status": "recorded",
-   "implementation": null,
+   "validation_result": "excerpt present (1); quoted principle matches DEC-08 register; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "An interpretation, offered for review: they echo the guiding principle on About, “I investigate what else is possible through understanding what already exists.”"
+   },
    "gate": "C3"
   },
   {
@@ -7775,12 +7793,15 @@
     "canonical routes",
     "noindex specimen status"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 2 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Altitude expresses this conceptual development. It does not establish rank, importance, completion, chronology or exclusive content classification.” The zone descriptions are unchanged; the reading alternative now lists the domains apart from the destinations, with this paragraph on what height means. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt kept, new text present beside it",
+   "status": "implemented",
+   "implementation": {
+    "kind": "added",
+    "text": "Height in the figure expresses how understanding develops. It does not rank anything, mark completion or order events in time, and it does not sort the site’s sections: an investigation can take part in all three domains, and what becomes possible can become part of what exists, material for the next inquiry. Decided by Sami Belina, 14 December 2026."
+   },
    "gate": "C3"
   },
   {
@@ -7808,12 +7829,15 @@
     "workPaths (AGENTS.md)",
     "evidence rules"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 2 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Approve clarification of the reading paths and their crossings.” The double helix is kept and its reading-order relationship explained. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt kept, new text present beside it",
+   "status": "implemented",
+   "implementation": {
+    "kind": "added",
+    "text": "Each strand holds one path’s cases, ringed in reading order as it rises; the height follows that order and ranks no case. The two paths share no case: where the strands cross or sit side by side is drawn, not stated."
+   },
    "gate": "C3"
   },
   {
@@ -7841,12 +7865,15 @@
     "PC-WD-04 six-lens requirement (private; DEC-13-LIVING-SPIRAL.md)",
     "noindex specimen status"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 2 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Replace “published form” with “baseline form.” Describe manipulation of geometric parameters as experiments in form unless an actual hypothesis is being investigated.” The control, its status lines, the built list and the tests follow. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "A bounded experiment in form: change how far the body opens above the waist and compare it with the baseline form, outlined in steel."
+   },
    "gate": "C3"
   },
   {
@@ -7873,12 +7900,15 @@
    "protected_requirements": [
     "evidence rules"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 2 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Distinguish provenance, construction and interpretation from factual evidence”; the owner’s vocabulary table replaces “Evidence for each part” with “Sources, construction and interpretation”, which is also the panel’s title now. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "Point to a destination to see the sources, construction and interpretation of each part of it."
+   },
    "gate": "C3"
   },
   {
@@ -7906,12 +7936,15 @@
     "owner-approved zone names (13 Dec)",
     "publication boundaries (noindex is not privacy)"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 1 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Domain names: Sami Belina, 13 December 2026.” Named attribution replaces direct address; the destination’s placement line is a position for navigation, not a classification (decision 2). The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "zone: ['Domain name: Sami Belina, 13 December 2026.', 'Height: the development of understanding, not a rank or a timeline.', 'Material and motion: drawn as art.'],"
+   },
    "gate": "C3"
   },
   {
@@ -7938,12 +7971,15 @@
    "protected_requirements": [
     "PC-WD-04 study numbering (private)"
    ],
-   "owner_decision_needed": true,
-   "owner_decision": "",
+   "owner_decision_needed": false,
+   "owner_decision": "Owner, 14 December 2026, decision 1 (DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions): “Namespace the study identifiers while preserving their original identities and references.” The console’s codes read Spiral · S01–S05 and the /system/ headings Construction · S01–S05. The new wording carries out the ruling and awaits the owner’s review, like all specimen copy.",
    "validation_method": "read both route texts and src/construction/ConstructionSpecimens.tsx; exact excerpt found in source",
-   "validation_result": "excerpt present (1); no origin record",
-   "status": "proposed",
-   "implementation": null,
+   "validation_result": "excerpt present (1); no origin record; implemented 14 December: excerpt absent, new text present",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "(Spiral · S01–S05 in the console above, shown when JavaScript runs; Spiral · S06 the Inspect understanding and Explore possibilities lenses; Spiral · S07 the labels and zone navigation; Spiral · S08 the fixtures)"
+   },
    "gate": "C3"
   },
   {

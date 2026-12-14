@@ -6,7 +6,7 @@ import { OPENING_RANGE, SPIRAL_BASELINE, SPIRAL_DEFAULTS, SPIRAL_STUDIES, spiral
 import type { StudyPath } from '../construction/field-studies'
 import { fieldCopy, fieldDestinations, statedMemberships } from '../content/landing-field'
 import { professionalIdentity } from '../content/recruiter'
-import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralStudyCopy, spiralZones, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
+import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
 import { Stressed } from '../content/emphasis'
 import type { SpiralController, SpiralQuality } from './living-spiral-canvas'
 import type { BudgetStep } from './living-field-canvas'
@@ -34,14 +34,14 @@ const lowData = () => {
  * The living spiral (13 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md): the band's figure. Complete without
  * JavaScript: the still for the visitor's screen, and the reading alternative after the band, which lists everything
  * the figure marks. Once the page is readable the Canvas renderer mounts; the destinations then sit on the spiral as
- * links, the zones' names become the controls that change the field of view, and the console offers six lenses, the
- * reading paths, form, the construction studies (S01–S05), one bounded hypothesis, pause, the weather and its fixtures. The living field's rules hold: motion only when allowed and on screen, pause, the
+ * links, the domains' names become the controls that change the field of view, and the console offers six lenses, the
+ * reading paths, form, the construction studies (Spiral · S01–S05), one bounded experiment in form, pause, the weather and its fixtures. The living field's rules hold: motion only when allowed and on screen, pause, the
  * frame budget, and the still on any failure.
  */
 export function LivingSpiral({ data }: { data: SpiralData }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
-  const input = useMemo((): SpiralInput => ({ points: destinations, placements: spiralZones, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
+  const input = useMemo((): SpiralInput => ({ points: destinations, placements: spiralPlacements, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
   const stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), consoleRef = useRef<HTMLDivElement>(null)
   const anchors = useRef(new Map<string, HTMLElement>())
   const controller = useRef<SpiralController | null>(null)
@@ -164,9 +164,9 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
 
   const live = phase !== 'still'
   const chooseZone = (next: ZoneId | null) => { setZone(next); controller.current?.setZone(next); setInspected(next ? zoneKey(next) : null) }
-  const hypothesize = (next: number) => { setOpening(next); controller.current?.setOpening(next) }
-  // Leaving Possibilities drops the hypothesis: the published form is what every other lens shows.
-  const chooseLens = (next: SpiralLens) => { setLens(next); controller.current?.setLens(next); if (next !== 'possibilities' && opening !== 1) hypothesize(1) }
+  const tryForm = (next: number) => { setOpening(next); controller.current?.setOpening(next) }
+  // Leaving Possibilities ends the experiment in form: the baseline form is what every other lens shows.
+  const chooseLens = (next: SpiralLens) => { setLens(next); controller.current?.setLens(next); if (next !== 'possibilities' && opening !== 1) tryForm(1) }
   const study = <K extends SpiralStudyId>(key: K, choice: SpiralStudies[K]) => { setStudies(now => ({ ...now, [key]: choice })); setStudied(key); controller.current?.setStudy(key, choice) }
   const studyAll = (to: Readonly<SpiralStudies>) => { for (const key of spiralStudyIds) controller.current?.setStudy(key, to[key]); setStudies({ ...to }); setStudied(null) }
   const choosePath = (next: string) => { setPath(next); controller.current?.setPath(next) }
@@ -198,7 +198,7 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
     const copy = spiralStudyCopy[key], choice = (copy.choices as Record<string, { label: string; detail: string }>)[studies[key]]
     return spiralCopy.studies.now(copy.code, copy.label, choice.label, choice.detail)
   }
-  const evidence = lens !== 'knowledge' ? null : inspectedZone ? spiralCopy.evidence.zone : caseOf ? spiralCopy.evidence.case : target ? spiralCopy.evidence.destination : null
+  const sources = lens !== 'knowledge' ? null : inspectedZone ? spiralCopy.sources.zone : caseOf ? spiralCopy.sources.case : target ? spiralCopy.sources.destination : null
 
   return <figure className="pc-spiral" data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
     <a className="pc-spiral-bypass" href="#spiral-reading">{spiralCopy.bypass}</a>
@@ -211,8 +211,8 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
       {live ? <nav className="pc-spiral-points" aria-label={spiralCopy.points}>
         {zoneOrder.map(id => <div key={id} className="pc-spiral-group">
           <button type="button" className="pc-spiral-zone" aria-pressed={zone === id} aria-label={spiralCopy.zoneHint(zoneNames[id])} {...pointer(zoneKey(id))} onClick={() => chooseZone(zone === id ? null : id)}>{zoneNames[id]}</button>
-          <ul hidden={portrait && zone !== id}>
-            {destinations.filter(destination => spiralZones[destination.id] === id).map(destination => <li key={destination.id} hidden={lens === 'relationships' && !endpoints.has(destination.id)}>
+          <ul hidden={portrait && zone !== id} aria-label={spiralCopy.placedList(zoneNames[id])}>
+            {destinations.filter(destination => spiralPlacements[destination.id] === id).map(destination => <li key={destination.id} hidden={lens === 'relationships' && !endpoints.has(destination.id)}>
               <a href={publicPath(destination.href)} aria-label={destination.experimental ? `${destination.label} — experimental` : undefined} aria-describedby={`pc-spiral-about-${destination.id}`} {...pointer(destination.id)}>
                 {destination.label}{destination.experimental ? <span aria-hidden="true">*</span> : null}
               </a>
@@ -234,11 +234,11 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
           {spiralLenses.map(id => <button type="button" key={id} aria-pressed={lens === id} onClick={() => chooseLens(id)}>{spiralLensCopy[id].label}</button>)}
         </fieldset>
         <p className="pc-spiral-detail" aria-live="polite">{spiralLensCopy[lens].detail}</p>
-        {lens === 'possibilities' ? <div className="pc-spiral-hypothesis">
-          <label>{spiralCopy.hypothesis.label} <input type="range" min={OPENING_RANGE[0] * 100} max={OPENING_RANGE[1] * 100} step={5} value={percent} aria-valuetext={spiralCopy.hypothesis.value(percent)} onChange={event => hypothesize(Number(event.currentTarget.value) / 100)}/></label>
-          <output>{spiralCopy.hypothesis.value(percent)}</output>
-          <button type="button" disabled={opening === 1} onClick={() => hypothesize(1)}>{spiralCopy.hypothesis.restore}</button>
-          <p aria-live="polite">{opening === 1 ? spiralCopy.hypothesis.none : spiralCopy.hypothesis.shown(percent)}</p>
+        {lens === 'possibilities' ? <div className="pc-spiral-experiment">
+          <label>{spiralCopy.experiment.label} <input type="range" min={OPENING_RANGE[0] * 100} max={OPENING_RANGE[1] * 100} step={5} value={percent} aria-valuetext={spiralCopy.experiment.value(percent)} onChange={event => tryForm(Number(event.currentTarget.value) / 100)}/></label>
+          <output>{spiralCopy.experiment.value(percent)}</output>
+          <button type="button" disabled={opening === 1} onClick={() => tryForm(1)}>{spiralCopy.experiment.restore}</button>
+          <p aria-live="polite">{opening === 1 ? spiralCopy.experiment.none : spiralCopy.experiment.shown(percent)}</p>
         </div> : null}
         {lens === 'relationships' && data.paths.length ? <fieldset className="pc-spiral-set">
           <legend>{spiralCopy.paths}</legend>
@@ -259,7 +259,7 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
           <summary>{spiralCopy.studies.title}</summary>
           <p>{spiralCopy.studies.intro}</p>
           {spiralStudyIds.map(key => <fieldset key={key} className="pc-spiral-set">
-            <legend>{spiralStudyCopy[key].code} {spiralStudyCopy[key].label}</legend>
+            <legend>{spiralStudyCopy[key].code} · {spiralStudyCopy[key].label}</legend>
             {(SPIRAL_STUDIES[key] as readonly string[]).map(choice => <button type="button" key={choice} aria-pressed={studies[key] === choice} onClick={() => study(key, choice as SpiralStudies[typeof key])}>
               {(spiralStudyCopy[key].choices as Record<string, { label: string }>)[choice].label}{SPIRAL_BASELINE[key] === choice ? <span className="pc-spiral-baseline"> {spiralCopy.studies.baseline}</span> : null}
             </button>)}
@@ -287,9 +287,9 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
         <p className="pc-spiral-title">{inspectedZone ? zoneNames[inspectedZone] : caseOf ? caseOf.name : target ? target.label : spiralCopy.orientation.title}</p>
         {inspectedZone ? <p>{zoneDescriptions[inspectedZone]}</p>
           : caseOf && pathOf ? <p>{spiralCopy.inPath(pathOf.label, pathOf.cases.indexOf(caseOf) + 1, pathOf.cases.length)}</p>
-          : target ? <><p>{target.description}</p><p>{spiralCopy.proposed(zoneNames[spiralZones[target.id]])}</p>{sectionLabel ? <p>{spiralCopy.memberOf(sectionLabel)}</p> : null}</>
+          : target ? <><p>{target.description}</p>{sectionLabel ? <p>{spiralCopy.memberOf(sectionLabel)}</p> : null}<p>{spiralCopy.placed(zoneNames[spiralPlacements[target.id]])}</p></>
           : <p>{spiralCopy.orientation.text}</p>}
-        {evidence ? <><p className="pc-spiral-kind">{spiralCopy.evidence.title}</p><ul className="pc-spiral-evidence">{evidence.map(line => <li key={line}>{line}</li>)}</ul></> : null}
+        {sources ? <><p className="pc-spiral-kind">{spiralCopy.sources.title}</p><ul className="pc-spiral-evidence">{sources.map(line => <li key={line}>{line}</li>)}</ul></> : null}
         <p className="pc-spiral-status">{spiralCopy.status}</p>
       </div>
     </div> : null}
@@ -297,23 +297,32 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
   </figure>
 }
 
-/** The reading alternative: everything the figure marks, in reading order, with every link. Complete without JavaScript. */
+/**
+ * The reading alternative: everything the figure marks, in reading order, with every link. Complete without JavaScript.
+ * The domains and the destinations are listed apart: a destination's height is where to find it in the figure, said
+ * beside it, not membership of a domain (Sami Belina, 14 December 2026).
+ */
 function SpiralReading({ data }: { data: SpiralData }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
   return <section className="pc-section pc-spiral-reading" id="spiral-reading" aria-labelledby="pc-spiral-reading">
     <h2 id="pc-spiral-reading"><Stressed text={spiralCopy.reading.title} heading/></h2>
     <p>{spiralCopy.reading.intro}</p>
+    <h3><Stressed text={spiralCopy.reading.domainsTitle} heading/></h3>
+    <p>{spiralCopy.reading.altitude}</p>
     <div className="pc-spiral-zones">
       {zoneOrder.map(id => <section key={id} aria-labelledby={`pc-spiral-zone-${id}`}>
-        <h3 id={`pc-spiral-zone-${id}`}>{zoneNames[id]}</h3>
+        <h4 id={`pc-spiral-zone-${id}`}>{zoneNames[id]}</h4>
         <p>{zoneDescriptions[id]}</p>
-        <ul>{destinations.filter(destination => spiralZones[destination.id] === id).map(destination => <li key={destination.id}>
-          <a href={publicPath(destination.href)}>{destination.label}{destination.experimental ? <span aria-hidden="true">*</span> : null}</a>
-          <span> {destination.description}</span>
-        </li>)}</ul>
       </section>)}
     </div>
+    <h3><Stressed text={spiralCopy.reading.destinationsTitle} heading/></h3>
+    <p>{spiralCopy.reading.destinationsIntro}</p>
+    <ul className="pc-spiral-destinations">{destinations.map(destination => <li key={destination.id}>
+      <a href={publicPath(destination.href)}>{destination.label}{destination.experimental ? <span aria-hidden="true">*</span> : null}</a>
+      <span> {destination.description}</span>
+      <span> {spiralCopy.placed(zoneNames[spiralPlacements[destination.id]])}</span>
+    </li>)}</ul>
     <h3><Stressed text={spiralCopy.reading.pathsTitle} heading/></h3>
     <p>{spiralCopy.reading.pathsIntro}</p>
     <div className="pc-spiral-zones">
@@ -328,8 +337,8 @@ function SpiralReading({ data }: { data: SpiralData }) {
 
 /**
  * The specimen page (/system/living-spiral/, noindex): the band as the homepage entrance could carry it (identity,
- * the owner's headline, the two actions and the spiral), then the reading alternative, how it is built and what is
- * still open. It is a specimen for owner review; the homepage is unchanged.
+ * Sami Belina's headline, the two actions and the spiral), then the reading alternative, how it is built, the decision
+ * history and what is still open. It is a specimen for review; the homepage is unchanged.
  */
 export function SpiralSpecimen({ data }: { data?: SpiralData }) {
   const spiral = data ?? { caseCount: 0, paths: [] }
@@ -347,6 +356,10 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
     <section className="pc-section" aria-labelledby="pc-spiral-built">
       <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
       <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+    <section className="pc-section" aria-labelledby="pc-spiral-history">
+      <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
+      <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="pc-spiral-open">
       <h2 id="pc-spiral-open"><Stressed text={spiralCopy.open.title} heading/></h2>

@@ -154,6 +154,10 @@ On zones, the owner: "I would reject that grouping as a permanent classification
 
 The implementation follows this record, in separate commits on this branch, and is listed in [DEC-13-EXPRESSIVE-INTEGRITY](DEC-13-EXPRESSIVE-INTEGRITY.md#c3-rulings-implemented). New wording written to carry out a ruling is a proposal for the owner's review, like all specimen copy. The Threshold caption (C1-D-037) stays with PR #54's branch.
 
+- **Ruling 6, applied:** C3 kept only construction matters. Every C3 ledger entry concerns a construction specimen; twelve are implemented, C1-D-037 is deferred to PR #54, and none was moved to another gate. Decisions 4–16 stay at their own gates.
+- **Ruling 5, applied:** gate assignments are recorded as reversible. Moving an entry is a change to its `gate` field, with the reason in the record.
+- **What implementing does not do:** an entry marked implemented records that the ruling was carried out and with what text. It is not the owner's acceptance of that text, which is given separately (ruling 7).
+
 ## C3 · decide with the specimens
 
 ### 1. The specimen pages speak to the owner, not to visitors

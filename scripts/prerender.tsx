@@ -37,7 +37,7 @@ import { studyStillPath } from '../src/design/FieldStudies'
 import { domainNames, studyPaths } from '../src/content/field-studies'
 import { domainsSubject, familiesSubject, pathsSubject, studyModel, studyPalette, studyStillSvg } from '../src/construction/field-studies'
 import { spiralModel, spiralPalette, spiralStillSvg, spiralSubject } from '../src/construction/living-spiral'
-import { spiralZones, zoneNames } from '../src/content/living-spiral'
+import { spiralPlacements, zoneNames } from '../src/content/living-spiral'
 import { spiralStillPaths } from '../src/design/LivingSpiral'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
@@ -193,7 +193,7 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
     await writeFile(still, studyStillSvg(studyModel(subject), study, tones, anchors.ground))
   }
   // The living spiral's two stills (/system/living-spiral/, noindex): wide and portrait, from the live renderer's recipe.
-  const spiral = spiralModel(spiralSubject({ points: destinations, placements: spiralZones, relations: statedMemberships(destinations), paths: studyPaths(reading.entries), zones: zoneNames }))
+  const spiral = spiralModel(spiralSubject({ points: destinations, placements: spiralPlacements, relations: statedMemberships(destinations), paths: studyPaths(reading.entries), zones: zoneNames }))
   const spiralColours = spiralPalette({ ...anchors, cyanotype: rampAnchors('cyanotype').map(colour) })
   for (const still of ['wide', 'portrait'] as const) {
     const target = path.join(output, spiralStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })

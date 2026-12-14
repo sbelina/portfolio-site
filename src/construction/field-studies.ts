@@ -8,8 +8,11 @@
  *   the site's destinations as ringed points on them. Same content as the living field; only the construction changes.
  * - F2 · Paths through the field: the same families, crossed by the owner's two curated reading paths through the
  *   cases (`workPaths`), each case a ringed point on its path, in the path's order.
- * - F3 · Three domains: what exists, how we understand it and what else is possible, as overlapping bounded domains
- *   with one inquiry path through all three and the point where all three overlap.
+ * - F3 · Three domains: a conceptual construction study of relationships among what exists, how we understand it and
+ *   what else is possible, as overlapping bounded domains with one inquiry path through all three and the point where
+ *   all three overlap. Each element is classified by what it communicates (Sami Belina, 14 December 2026): the names
+ *   are stated; the overlap and the path's passage through every domain are diagram (schematic, spatial); the exact
+ *   circles, fibers and course of the path are art.
  *
  * Layers, as in the living field: an immutable system-language subject per study (geometry signals are artistic;
  * addresses, names and orders are schematic, with their sources; stated orders and memberships are semantic links);
@@ -123,15 +126,15 @@ export function pathsSubject(paths: readonly StudyPath[]): Snapshot {
   return snapshot({ id: 'field-study-paths', parent: null, branch: 'field-studies', entities, links })
 }
 
-/** F3: three domains named in the owner's words (from the owner's reference), with art fibers, an art inquiry path and the overlap point. Fails closed on a missing name. */
+/** F3: three domains named in Sami Belina's words (from the second reference image), with art fibers, a path whose passage through every domain is diagram and whose course is art, and the overlap point. Fails closed on a missing name. */
 export function domainsSubject(names: Readonly<Record<DomainId, string>>): Snapshot {
   const entities: Entity[] = DOMAINS.map(domain => {
     if (!names[domain.id]) throw new Error(`no name for the domain ${domain.id}`)
-    return { id: `domain-${domain.id}`, kind: 'domain', signals: { label: signal(names[domain.id], null, 'schematic', ['owner reference, 13 December 2026']), circle: art([domain.x, domain.y, domain.r]), at: art([...domain.at]) } }
+    return { id: `domain-${domain.id}`, kind: 'domain', signals: { label: signal(names[domain.id], null, 'schematic', ['Sami Belina’s reference, 13 December 2026']), circle: art([domain.x, domain.y, domain.r]), at: art([...domain.at]) } }
   })
   entities.push({ id: 'inquiry', kind: 'inquiry', signals: { route: art(INQUIRY_ROUTE as unknown as Json) } })
   entities.push({ id: 'overlap', kind: 'point', signals: { seed: art(STUDY_SEED) } })
-  const links: Link[] = DOMAINS.map(domain => ({ id: `inquiry-crosses-${domain.id}`, from: 'inquiry', to: `domain-${domain.id}`, kind: 'crosses', space: 'spatial', evidence: 'artistic', rationale: 'Drawn to pass through every domain; it states nothing about a case.' }))
+  const links: Link[] = DOMAINS.map(domain => ({ id: `inquiry-crosses-${domain.id}`, from: 'inquiry', to: `domain-${domain.id}`, kind: 'crosses', space: 'spatial', evidence: 'schematic', rationale: 'Diagram: the path passes through every domain to show that one inquiry can traverse all three, not a sequence every inquiry follows. Its exact course is art; it states nothing about a case.' }))
   return snapshot({ id: 'field-study-domains', parent: null, branch: 'field-studies', entities, links })
 }
 

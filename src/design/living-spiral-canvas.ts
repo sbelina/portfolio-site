@@ -5,7 +5,7 @@
  * that cannot keep up steps down with the same frame budget: fewer pixels, then light detail, then motion pauses.
  *
  * The field of view changes by gliding, never by cutting, while motion runs: looking at a zone eases the camera's
- * height, scale and tilt toward that zone; a change of form, of a construction study or of the hypothesis deforms
+ * height, scale and tilt toward that zone; a change of form, of a construction study or of the experiment in form deforms
  * the spiral from one state to the other. With motion off, each happens in one frame. Every registered point keeps its place in the environment through all of it,
  * and its label follows it. A label whose point leaves the frame docks at the frame's top or bottom edge, in the
  * direction of its point, so nothing a visitor could follow disappears when the view changes.
@@ -23,7 +23,7 @@ export type SpiralController = {
   setForm(form: Form): void
   /** One construction study's choice (S01–S05); the frame deforms toward it rather than cutting. */
   setStudy<K extends SpiralStudyId>(study: K, choice: SpiralStudies[K]): void
-  /** The Possibilities lens's hypothesis: how far the body opens above the waist (1: the published form). */
+  /** The Possibilities lens's experiment in form: how far the body opens above the waist (1: the baseline form). */
   setOpening(opening: number): void
   /** The weather's observation (null: the spiral's own conditions); encoded here, so the page never loads the recipe. */
   setObservation(observation: Observation | null): void

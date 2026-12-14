@@ -71,12 +71,12 @@
   .pc-spiral-weather p { flex: 1 1 12rem; }
   .pc-spiral-weather .pc-spiral-note { flex-basis: 100%; }
   .pc-spiral-caption { padding-inline: var(--band-inset); color: var(--muted); font-size: .8125rem; line-height: 1.45; }
-  /* The hypothesis (Possibilities lens), the construction studies, the fixtures and the evidence of a mark. */
-  .pc-spiral-hypothesis { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
-  .pc-spiral-hypothesis label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
-  .pc-spiral-hypothesis input { width: min(100%, 14rem); min-height: 2.75rem; accent-color: var(--signal); }
-  .pc-spiral-hypothesis output { color: var(--ink); }
-  .pc-spiral-hypothesis p { flex-basis: 100%; color: var(--muted); }
+  /* The experiment in form (Possibilities lens), the construction studies, the fixtures and the evidence of a mark. */
+  .pc-spiral-experiment { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); min-width: 0; }
+  .pc-spiral-experiment label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
+  .pc-spiral-experiment input { width: min(100%, 14rem); min-height: 2.75rem; accent-color: var(--signal); }
+  .pc-spiral-experiment output { color: var(--ink); }
+  .pc-spiral-experiment p { flex-basis: 100%; color: var(--muted); }
   .pc-spiral-console button:disabled { opacity: .55; cursor: default; }
   .pc-spiral-studies { display: grid; gap: var(--space-2); min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
   .pc-spiral-studies summary { min-height: 2.75rem; padding-block: var(--space-2); color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
@@ -93,6 +93,10 @@
   .pc-spiral-zones :is(ul, ol) { margin: var(--space-3) 0 0; padding-left: 1.1rem; }
   .pc-spiral-zones li { margin-bottom: var(--space-2); }
   .pc-spiral-zones li > span { color: var(--muted); }
+  /* The destinations, apart from the domains: where each sits in the figure is said beside it, not grouped under one. */
+  .pc-spiral-destinations { margin: var(--space-3) 0 var(--space-6); padding-left: 1.1rem; }
+  .pc-spiral-destinations li { margin-bottom: var(--space-2); }
+  .pc-spiral-destinations li > span { color: var(--muted); }
   .pc-spiral-built { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4) var(--space-5); margin: var(--space-4) 0 0; }
   .pc-spiral-built div { min-width: 0; }
   .pc-spiral-built dt { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }

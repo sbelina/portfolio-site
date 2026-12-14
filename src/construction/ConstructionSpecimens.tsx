@@ -12,7 +12,7 @@ import { publicPath } from '../public-path'
  */
 export function ConstructionSpecimens({ enhanced }: { enhanced: boolean }) {
   return <section className="pc-section pc-construction" id="construction" aria-labelledby="construction-title">
-    <p className="pc-kicker">Construction specimens · candidates for owner review</p>
+    <p className="pc-kicker">Construction · S01–S05 specimens · candidates for review by Sami Belina</p>
     <h2 id="construction-title">One subject, <em className="pc-accent">many</em> frames.</h2>
     <p>Reusable construction for figures across the site: a persistent subject, a frame that observes it, an optional analysis, an encoding and a material development. Changing the frame never changes the subject; changing the material never changes the values. These are mathematical and artistic specimens, not case evidence.</p>
     <HelixSpecimen enhanced={enhanced}/>
@@ -36,7 +36,7 @@ function HelixSpecimen({ enhanced }: { enhanced: boolean }) {
   // One scale for all three views (equal projected units): the widest extent is the oblique view, about 160 units.
   const size = 220, scale = (size / 2 - 8) / 160
   return <figure className="pc-specimen" id="specimen-helix" aria-labelledby="specimen-helix-title">
-    <h3 id="specimen-helix-title">S01 · The same trajectory family, three projections</h3>
+    <h3 id="specimen-helix-title">Construction · S01 · The same trajectory family, three projections</h3>
     <p className="pc-specimen-label">FIG · Mathematical specimen · not a model of a career, a case or an organization</p>
     <div className="pc-specimen-row">{angles.map(angle => <svg key={angle} className="pc-specimen-plot" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Projection at ${angle} degrees${angle === 0 ? ': every trajectory retraces a circle' : angle === 90 ? ': each trajectory becomes a sine wave' : ': the axial separation appears'}`}>
       {subject.trajectories.map(trajectory => <polyline key={trajectory.id} fill="none" strokeWidth={count > 10 ? .8 : 1.4} style={{ stroke: rampCss('mineral', .25 + .6 * trajectory.index / Math.max(1, count - 1)) }} points={trajectory.points.map(p => { const s = toScreen(orthographic(p, deg(angle)), scale, size / 2, size / 2); return `${s.x.toFixed(1)},${s.y.toFixed(1)}` }).join(' ')}/>)}
@@ -63,7 +63,7 @@ function ConicSpecimen({ enhanced }: { enhanced: boolean }) {
   const levels = relation === 'conic-sum' ? [160, 190, 230, 280, 340, 410] : [-120, -80, -40, 0, 40, 80, 120]
   const W = 400, H = 280, X = (x: number) => x - conicGrid.x0, Y = (y: number) => conicGrid.y1 - y
   return <figure className="pc-specimen" id="specimen-conic" aria-labelledby="specimen-conic-title">
-    <h3 id="specimen-conic-title">S02 · Two fixed points, two relationships</h3>
+    <h3 id="specimen-conic-title">Construction · S02 · Two fixed points, two relationships</h3>
     <p className="pc-specimen-label">FIG · Mathematical specimen · level sets of an explicit function</p>
     <svg className="pc-specimen-plot pc-specimen-plot--wide" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={relation === 'conic-sum' ? 'Level sets of the summed distances: nested ellipses around the two points' : 'Level sets of the difference of distances: hyperbola branches between the two points'}>
       {levels.map((level, n) => <path key={level} fill="none" strokeWidth="1.2" style={{ stroke: rampCss('silver', .35 + .6 * n / (levels.length - 1)) }} d={contour(samples, conicGrid, level).map(([x1, y1, x2, y2]) => `M${X(x1).toFixed(1)} ${Y(y1).toFixed(1)}L${X(x2).toFixed(1)} ${Y(y2).toFixed(1)}`).join('')}/>)}
@@ -102,7 +102,7 @@ function InterferenceSpecimen({ enhanced }: { enhanced: boolean }) {
   const X = (x: number) => (x - fieldGrid.x0) / (fieldGrid.x1 - fieldGrid.x0) * 400, Y = (y: number) => (fieldGrid.y1 - y) / (fieldGrid.y1 - fieldGrid.y0) * 250
   const ramp = ramps[rampId]
   return <figure className="pc-specimen" id="specimen-interference" aria-labelledby="specimen-interference-title" data-ramp={rampId} data-revision={field.revision} data-checksum={checksum(samples)}>
-    <h3 id="specimen-interference-title">S03 · A continuous field, developed four ways</h3>
+    <h3 id="specimen-interference-title">Construction · S03 · A continuous field, developed four ways</h3>
     <p className="pc-specimen-label">FIG · Idealized wave model · not heat, risk or any measurement</p>
     <div className="pc-specimen-field">
       {enhanced ? <canvas ref={canvas} className="pc-specimen-canvas" role="img" aria-label={`Intensity of two interfering sources, developed with the ${ramp.label} ramp`}/> : null}
@@ -139,7 +139,7 @@ function DecoSpecimen() {
     <circle className="pc-deco-opening" cx={focus.x} cy={focus.y} r="9"/>
   </svg>
   return <figure className="pc-specimen" id="specimen-deco" aria-labelledby="specimen-deco-title">
-    <h3 id="specimen-deco-title">S04 · Order before ornament</h3>
+    <h3 id="specimen-deco-title">Construction · S04 · Order before ornament</h3>
     <p className="pc-specimen-label">FIG · Artistic construction · geometry first, colour second</p>
     <div className="pc-specimen-row">{draw(false)}{draw(true)}</div>
     <figcaption><p>A setback corner (three steps, each 0.618 of the last), a fan of fifteen rays from an off-centre opening (denser toward the centre line), and nine flutes whose spacing widens by 18% each time. The left drawing works in monochrome; the right develops the same paths on the cobalt surface. The Threshold's corners use the same setback rule.</p></figcaption>
@@ -149,7 +149,7 @@ function DecoSpecimen() {
 /** S05 · An editorial surface and a readable evidence unit: context, claim, explanation, figure, limits, source. */
 function EditorialSpecimen() {
   return <figure className="pc-specimen" id="specimen-surface" aria-labelledby="specimen-surface-title">
-    <h3 id="specimen-surface-title">S05 · A developed surface that still reads</h3>
+    <h3 id="specimen-surface-title">Construction · S05 · A developed surface that still reads</h3>
     <p className="pc-specimen-label">FIG · Editorial specimen · wording from the released claims case</p>
     <div className="pc-cobalt pc-evidence-unit">
       <p className="pc-evidence-unit-context">Claims operations · the relationship found</p>

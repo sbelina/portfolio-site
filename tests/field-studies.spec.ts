@@ -12,7 +12,7 @@ import { foundationPages, menuDestinations } from '../src/content/site-map'
 
 /**
  * The field studies (13 December 2026; docs/codex/DEC-13-FIELD-STUDIES.md): three construction studies for the living
- * field on a noindex specimens page, for owner review. Pure checks first: each study's subject is an immutable
+ * field on a noindex specimens page, for review. Pure checks first: each study's subject is an immutable
  * system-language snapshot that states only what the site's records state (destinations and membership; the curated
  * paths and their order; the owner's three names), everything else is art, and a frame never touches the model. Then
  * the page, against the production build behind the Worker: complete without JavaScript, live once loaded, with the
@@ -81,13 +81,15 @@ test('F2 states each curated path’s cases in its order, by their approved name
   expect(studyPaths([{ slug: 'civic-service', path: '/investigations/civic-service/' }, { slug: 'claims-operations', path: '/investigations/claims-operations/' }]).map(path => path.cases.map(item => item.slug))).toEqual([['civic-service'], ['claims-operations']])
 })
 
-test('F3 states the owner’s three names and nothing else; the inquiry path is art and names no case', () => {
+test('F3 states Sami Belina’s three names and nothing else; the path’s passage through every domain is diagram, its course art, and it names no case', () => {
   const subject = domainsSubject(domainNames)
   expect(checkSnapshot(subject)).toEqual([])
   expect(domainOrder.map(id => domainNames[id])).toEqual(['What exists', 'How we understand it', 'What else is possible'])
   expect(subject.entities.filter(entity => entity.kind === 'domain').map(entity => [entity.id, entity.signals.label.value, entity.signals.label.evidence])).toEqual(DOMAINS.map(domain => [`domain-${domain.id}`, domainNames[domain.id], 'schematic']))
   expect(statedLinks(subject)).toEqual([])
-  expect(subject.links.every(link => link.evidence === 'artistic' && link.space === 'spatial')).toBe(true)
+  // Classified by element (ruled 14 December 2026): the crossings are diagram, never a stated relationship; the course is art.
+  expect(subject.links.map(link => [link.to, link.kind, link.space, link.evidence])).toEqual(DOMAINS.map(domain => [`domain-${domain.id}`, 'crosses', 'spatial', 'schematic']))
+  expect(subject.entities.find(entity => entity.id === 'inquiry')!.signals.route.evidence).toBe('artistic')
   expect(() => domainsSubject({ ...domainNames, possible: '' })).toThrow(/no name/)
 })
 
