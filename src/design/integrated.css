@@ -131,13 +131,45 @@
   .pc-int-return:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   /* Instruments sit in the passage they explain. */
   .pc-int-instrument { margin: var(--space-4) 0; }
-  /* AI accessibility: a check, and a question still open. */
-  .pc-int-checks-text { fill: var(--ink); }
   .pc-int-open-ring { fill: none; stroke: var(--unresolved); stroke-width: 2; }
-  .pc-int-checks .pc-int-checks-sign { fill: var(--muted); font: 800 28px/1 var(--font-second); }
-  .pc-int-checks[data-state="together"] .pc-int-checks-sign { visibility: hidden; }
-  /* Vote Huntsville: the same pieces, arranged by office, then in the order a resident asks. */
-  .pc-int-piece { fill: var(--ink); }
+  /* Claims: the consequence before the change, a loop of rework over the work (coral: friction). */
+  .pc-int-order-loop path { fill: none; stroke: var(--pressure); stroke-width: 1.5; stroke-dasharray: 3 3; }
+  .pc-int-order-loop text { fill: var(--ink); font: 700 11px/1 var(--font-main); }
+  .pc-int-order[data-state="after"] .pc-int-order-loop path { stroke: var(--soft-line); }
+  .pc-int-order[data-state="after"] .pc-int-order-loop text { fill: var(--muted); }
+  /* AI accessibility: a loop inside a boundary; the open question outside; people leading from outside both. */
+  .pc-int-boundary-line { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .pc-int-boundary-loop { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+  .pc-int-boundary-text { fill: var(--ink); font: 600 13px/1 var(--font-main); }
+  .pc-int-boundary .pc-int-boundary-sign { fill: var(--ink); font: 800 28px/1 var(--font-second); }
+  .pc-int-boundary-person { fill: var(--ink); }
+  .pc-int-boundary[data-state="inside"] .pc-int-boundary-sign { visibility: hidden; }
+  .pc-int-boundary[data-state="inside"] .pc-int-open-ring, .pc-int-boundary:is([data-state="inside"], [data-state="apart"]) .pc-int-boundary-person { stroke: var(--soft-line); fill: var(--panel); }
+  .pc-int-boundary[data-state="inside"] .pc-int-boundary-out, .pc-int-boundary:is([data-state="inside"], [data-state="apart"]) .pc-int-boundary-lead { fill: var(--muted); }
+  /* Vote Huntsville: one question branching to several offices, then converging into the steps a resident takes. */
+  .pc-int-piece { fill: var(--ink); transform: var(--to); }
+  .pc-int-convergence[data-state="before"] .pc-int-piece { transform: var(--from); }
+  .pc-int-converge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .pc-int-convergence[data-state="before"] .pc-int-converge, .pc-int-convergence:not([data-state="before"]) .pc-int-branches { display: none; }
+  /* Vote Huntsville's culmination: the same table, scattered by office, then rearranged around residents' questions. */
+  .pc-int-residents { max-width: 64ch; margin: var(--space-4) 0; padding: var(--space-4); border: 1px solid var(--line); background: var(--panel); }
+  .pc-int-residents-title { margin: 0 0 var(--space-3); font: 700 var(--step-1)/1.2 var(--font-second); }
+  .pc-int-residents-switch { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .pc-int-residents-switch button { min-height: 2.5rem; padding: .35rem .8rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 .875rem/1.2 var(--font-main); cursor: pointer; }
+  .pc-int-residents-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .pc-int-residents-switch button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pc-int-residents-list { margin: 0; padding: 0; list-style: none; }
+  .pc-int-residents-barrier { font-weight: 700; }
+  .pc-int-residents-record { color: var(--muted); font-size: .8125rem; }
+  .pc-int-residents[data-arrangement="office"] .pc-int-residents-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); padding: var(--space-2) 0; }
+  .pc-int-residents[data-arrangement="office"] li { padding: var(--space-2); border: 1px dashed var(--line); background: var(--paper); font-size: .875rem; }
+  .pc-int-residents[data-arrangement="office"] li:nth-child(odd) { transform: translateY(.6rem) rotate(-1.5deg); }
+  .pc-int-residents[data-arrangement="office"] li:nth-child(3n) { transform: translateY(-.4rem) rotate(1.2deg); }
+  .pc-int-residents[data-arrangement="office"] :is(.pc-int-residents-response, .pc-int-residents-record) { display: none; }
+  .pc-int-residents[data-arrangement="questions"] .pc-int-residents-list { display: grid; gap: var(--space-2); padding-left: var(--space-4); border-left: 3px solid var(--ink); }
+  .pc-int-residents[data-arrangement="questions"] li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .15rem var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--soft-line); }
+  .pc-int-residents[data-arrangement="questions"] .pc-int-residents-record { grid-column: 2; }
+  .pc-int-governance { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--space-2); font-size: .9375rem; }
 
   /* The published page: the contents rail orients, so where you are is a strip at the top of the reading at every width. */
   .pc-int-body[data-layout="strip"] { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
@@ -156,11 +188,18 @@
   .pc-int-discovery { margin: var(--space-2) 0 var(--space-3); font: 800 clamp(1.75rem, 5vw, 3rem)/1.05 var(--font-second); letter-spacing: -.035em; text-wrap: balance; }
   .pc-int-know h3 { margin: var(--space-4) 0 var(--space-1); font-size: var(--step-0); }
 
+  @media (max-width: 40rem) {
+    .pc-int-residents[data-arrangement="office"] .pc-int-residents-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pc-int-residents[data-arrangement="questions"] li { grid-template-columns: minmax(0, 1fr); }
+    .pc-int-residents[data-arrangement="questions"] .pc-int-residents-record { grid-column: 1; }
+  }
+
   @media (forced-colors: active) {
     .pc-int-passage[data-reached], .pc-int-margin, .pc-int-open { border-left-color: CanvasText; }
     .pc-int-smark, .pc-int-order-mark circle { fill: CanvasText; stroke: CanvasText; }
     .pc-int-order text, .pc-int-branch-figure text { fill: CanvasText; }
-    .pc-int-order-arrow, .pc-int-branch-line { stroke: CanvasText; }
+    .pc-int-order-arrow, .pc-int-branch-line, .pc-int-order-loop path, .pc-int-boundary-line, .pc-int-boundary-loop, .pc-int-converge { stroke: CanvasText; }
+    .pc-int-piece, .pc-int-boundary-person, .pc-int-boundary-text, .pc-int-order-loop text { fill: CanvasText; }
   }
 }
 

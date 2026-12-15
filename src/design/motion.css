@@ -231,6 +231,10 @@
     @supports (transform: translate(1px, 1px)) {
       .pc-int-order-mark { transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
       .pc-int-piece { transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+      /* Vote Huntsville's rearrangement moves each item to its new place; nothing fades (old views drop at once). */
+      ::view-transition-group(*.pc-resident) { animation-duration: .7s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+      ::view-transition-old(*.pc-resident) { animation: none; opacity: 0; }
+      ::view-transition-new(*.pc-resident) { animation: none; }
       .pc-int-branch[open] .pc-int-branch-figure g { animation: pc-int-branch .5s cubic-bezier(.215, .61, .355, 1) both; }
       .pc-int-branch[open] .pc-int-branch-figure g + g { animation-delay: .08s; }
     }

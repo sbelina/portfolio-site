@@ -52,6 +52,16 @@ export const integratedCopy = {
   howIKnow: 'How I know',
   implications: 'What the change implies',
   arrangement: 'An arrangement, not a count.',
+  arrangementLabel: 'Arrange the same information',
+  /** Editorial governance, revealed where a reader can ask how the page was made. */
+  governance: {
+    title: 'How this reading is made',
+    case: (revision: number) => `The case text, and every statement with its limit, are the approved release at revision ${revision}.`,
+    questions: (own: number, claude: number) => `Of its questions, ${own} ${own === 1 ? 'is' : 'are'} in the case’s own words and ${claude} in Claude’s interpretive wording, which Sami Belina has not approved as their own.`,
+    links: 'Each link to another investigation is a proposal by Claude, and is marked where it appears.',
+    figures: 'The figure beside the reading is a conceptual drawing by Claude from the case’s own labels. It shows order and arrangement, not measurements.',
+    made: 'This reading was composed with AI assistance (Claude) under Sami Belina’s direction, and is published only when Sami Belina approves it.',
+  },
   question: {
     invite: 'A question this opens',
     concerns: (n: number) => `It concerns ${n} other investigation${n === 1 ? '' : 's'}, and each link is a proposal.`,

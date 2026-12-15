@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { Investigation } from '../content/investigation'
 import { publicPath } from '../public-path'
@@ -96,26 +97,32 @@ function ElementNote({ element }: { element: FieldElement }) {
 }
 
 /**
- * The order of work, Claims' own expression: two steps whose order the change reversed. The check marks verification and
- * moves from after payment to before it when the reading reaches the change. Without JavaScript it rests at the result.
+ * Claims' own expression: sequence, timing, movement and consequence. Two steps whose order the change reversed; the
+ * check (verification) moves from after payment to before it when the reading reaches the change. Before, the
+ * blueprint's own last stage loops back over the work as its consequence. Without JavaScript it rests at the result.
  */
-function OrderOfWork({ views, after }: { views: readonly { id: string; label: string }[]; after: boolean | null }) {
-  const rows = views.map(view => { const [name, steps = ''] = view.label.split(': '); return { id: view.id, name, steps: steps.split(' → ') } })
+function OrderOfWork({ blueprint, after }: { blueprint: NonNullable<Investigation['blueprint']>; after: boolean | null }) {
+  const rows = blueprint.views.map(view => { const [name, steps = ''] = view.label.split(': '); return { id: view.id, name, steps: steps.split(' → ') } })
   if (rows.length !== 2 || rows.some(row => row.steps.length !== 2)) return null
+  const consequence = blueprint.views[0].stages.find(stage => /rework/i.test(stage.label))
   const state = after === null ? 'resting' : after ? 'after' : 'before'
   const verifyAt = (row: number) => rows[row].steps.findIndex(step => /verif/i.test(step))
-  const x = (step: number) => 84 + step * 96
+  const x = (step: number) => 84 + step * 96, y = (row: number) => 44 + row * 38
   return <figure className="pc-int-order" data-state={state}>
     <p className="pc-int-figure-title">{c.order.title} <span className="pc-int-tag">{c.order.tag}</span></p>
-    <svg viewBox="0 0 244 78" role="img" aria-label={c.order.describe(after)}>
+    <svg viewBox="0 0 244 98" role="img" aria-label={`${c.order.describe(after)}${consequence ? ` Before the change, the work could loop back: ${consequence.label.toLowerCase()}${consequence.note ? `, ${consequence.note.toLowerCase()}` : ''}.` : ''}`}>
+      {consequence ? <g className="pc-int-order-loop">
+        <path d={`M${x(1) + 14} ${y(0) - 12}C${x(1) + 10} ${y(0) - 40} ${x(0) + 6} ${y(0) - 40} ${x(0) + 10} ${y(0) - 14}m-4 -5l4 5l4 -5`}/>
+        <text x={(x(0) + x(1)) / 2 + 12} y={y(0) - 31} textAnchor="middle">{consequence.label}</text>
+      </g> : null}
       {rows.map((row, n) => <g key={row.id} className="pc-int-order-row" data-current={(state === 'before' ? n === 0 : n === 1) || undefined}>
-        <text className="pc-int-order-name" x={0} y={24 + n * 38}>{row.name}</text>
-        {row.steps.map((step, k) => <text key={step} x={x(k)} y={24 + n * 38}>{step}</text>)}
-        <path className="pc-int-order-arrow" d={`M${x(0) + 46} ${19 + n * 38}H${x(1) - 24}m-5 -4l5 4l-5 4`}/>
+        <text className="pc-int-order-name" x={0} y={y(n)}>{row.name}</text>
+        {row.steps.map((step, k) => <text key={step} x={x(k)} y={y(n)}>{step}</text>)}
+        <path className="pc-int-order-arrow" d={`M${x(0) + 46} ${y(n) - 5}H${x(1) - 24}m-5 -4l5 4l-5 4`}/>
       </g>)}
       <g className="pc-int-order-mark" style={{ '--to-x': `${x(verifyAt(1)) - x(verifyAt(0))}px`, '--to-y': '38px' } as React.CSSProperties}>
-        <circle cx={x(verifyAt(0)) - 11} cy={19} r={6.5}/>
-        <path d={`M${x(verifyAt(0)) - 14.3} ${19}l2.4 2.5l4.4 -4.8`}/>
+        <circle cx={x(verifyAt(0)) - 11} cy={y(0) - 5} r={6.5}/>
+        <path d={`M${x(verifyAt(0)) - 14.3} ${y(0) - 5}l2.4 2.5l4.4 -4.8`}/>
       </g>
     </svg>
     <p className="pc-int-figure-note">{c.order.note}</p>
@@ -153,39 +160,80 @@ function QuestionBranch({ slug, related, field }: { slug: string; related: NonNu
 }
 
 /**
- * AI accessibility's own expression: the checks passed (a check), and the question they were not written for stays open
- * (a violet ring). At the discovery the two are set apart by ≠. The labels are the case's approved visual.
+ * AI accessibility's own expression: loops, boundaries, perception and human judgment. The automated check runs in a loop
+ * inside the boundary of what it was written for; the question it does not settle sits outside, and people lead from
+ * outside both. Labels are the case's approved visual and its own term. Emphasis follows the reading: the boundary
+ * first, the open question at the discovery, the person leading at the response.
  */
-function ChecksAndQuestion({ visual, discovered }: { visual: Investigation['visual']; discovered: boolean | null }) {
-  const state = discovered === null ? 'resting' : discovered ? 'apart' : 'together'
-  return <figure className="pc-int-order pc-int-checks" data-state={state}>
+function Boundary({ visual, lead, stage }: { visual: Investigation['visual']; lead: string | null; stage: 'resting' | 'inside' | 'apart' | 'lead' }) {
+  return <figure className="pc-int-order pc-int-boundary" data-state={stage}>
     <p className="pc-int-figure-title">{plainText(visual.left)} · {plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
-    <svg viewBox="0 0 244 78" role="img" aria-label={`${plainText(visual.left)}, and ${plainText(visual.right).toLowerCase()} is a separate matter. ${plainText(visual.explanation)}`}>
-      <g className="pc-int-order-mark"><circle cx={14} cy={20} r={6.5}/><path d="M10.7 20l2.4 2.5l4.4 -4.8"/></g>
-      <text className="pc-int-checks-text" x={30} y={25}>{plainText(visual.left)}</text>
-      <circle className="pc-int-open-ring" cx={14} cy={58} r={6.5}/>
-      <text className="pc-int-checks-text" x={30} y={63}>{plainText(visual.right)}</text>
-      <text className="pc-int-checks-sign" x={200} y={47} textAnchor="middle">≠</text>
+    <svg viewBox="0 0 300 110" role="img" aria-label={`${plainText(visual.left)}: an automated check, looping inside the boundary of what it was written for. ${plainText(visual.right)}: a separate question, outside it.${lead ? ` People set the questions: ${lead}.` : ''} ${plainText(visual.explanation)}`}>
+      <rect className="pc-int-boundary-line" x={4} y={14} width={150} height={82}/>
+      <path className="pc-int-boundary-loop" d="M44 55a14 14 0 1 1 -4 -10m1 -6l3 6l-6 2"/>
+      <g className="pc-int-order-mark"><circle cx={30} cy={55} r={6.5}/><path d="M26.7 55l2.4 2.5l4.4 -4.8"/></g>
+      <text className="pc-int-boundary-text" x={56} y={59}>{plainText(visual.left)}</text>
+      <text className="pc-int-boundary-sign" x={170} y={62} textAnchor="middle">≠</text>
+      <circle className="pc-int-open-ring" cx={190} cy={40} r={7}/>
+      <text className="pc-int-boundary-text pc-int-boundary-out" x={203} y={44}>{plainText(visual.right)}</text>
+      {lead ? <><circle className="pc-int-boundary-person" cx={190} cy={80} r={6}/><text className="pc-int-boundary-text pc-int-boundary-lead" x={203} y={84}>{lead}</text></> : null}
     </svg>
     <p className="pc-int-figure-note">{plainText(visual.explanation)}</p>
   </figure>
 }
 
 /**
- * Vote Huntsville's own expression: the same pieces of information, first arranged by office, then reorganized into the
- * order a resident asks in. Conceptual: an arrangement, not a count. The labels are the case's approved visual.
+ * Vote Huntsville's own expression: branching, a resident's journey, convergence. Before, one resident's question
+ * branches to several offices; after, the same pieces converge into one source and line up as the steps a resident
+ * takes. Conceptual: an arrangement, not a count. Labels are the case's approved visual and discovery.
  */
-function Reorganized({ visual, after }: { visual: Investigation['visual']; after: boolean | null }) {
+function Convergence({ visual, note, after }: { visual: Investigation['visual']; note: string; after: boolean | null }) {
   const state = after === null ? 'resting' : after ? 'after' : 'before'
-  const pieces = [0, 1, 2, 3, 4, 5]
-  const by = (n: number) => state === 'before' ? { x: 40 + (n % 3) * 70, y: 22 + Math.floor(n / 3) * 22 } : { x: 18 + n * 40, y: 44 }
-  return <figure className="pc-int-order pc-int-reorganized" data-state={state}>
+  const offices = [18, 48, 78]
+  return <figure className="pc-int-order pc-int-convergence" data-state={state}>
     <p className="pc-int-figure-title">{state === 'before' ? plainText(visual.left) : plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
-    <svg viewBox="0 0 244 78" role="img" aria-label={`${plainText(visual.left)}, then ${plainText(visual.right).toLowerCase()}. ${plainText(visual.explanation)} An arrangement, not a count.`}>
-      {state !== 'before' ? <path className="pc-int-order-arrow" d="M18 44H218"/> : null}
-      {pieces.map(n => { const at = by(n); return <circle key={n} className="pc-int-piece" cx={0} cy={0} r={6} style={{ transform: `translate(${at.x}px, ${at.y}px)` }}/> })}
+    <svg viewBox="0 0 244 96" role="img" aria-label={`${plainText(visual.left)}: one resident's question branches to several offices. ${plainText(visual.right)}: the same pieces converge into one source and follow the resident's steps. ${note} ${c.arrangement}`}>
+      <circle className="pc-rv-mark pc-rv-mark--ring" cx={14} cy={48} r={8}/>
+      <g className="pc-int-branches">{offices.map(oy => <path key={oy} className="pc-int-branch-line" pathLength={1} d={`M24 48C70 48 70 ${oy} 112 ${oy}`}/>)}</g>
+      <path className="pc-int-converge" d="M24 48H226"/>
+      {offices.map((oy, n) => <circle key={oy} className="pc-int-piece" cx={0} cy={0} r={6} style={{ '--from': `translate(120px, ${oy}px)`, '--to': `translate(${120 + n * 48}px, 48px)` } as React.CSSProperties}/>)}
     </svg>
-    <p className="pc-int-figure-note">{plainText(visual.explanation)} {c.arrangement}</p>
+    <p className="pc-int-figure-note">{note} {c.arrangement}</p>
+  </figure>
+}
+
+/**
+ * Vote Huntsville's culmination, at what was done: the case's own table of what residents ran into, first scattered as
+ * information is when it is organized by office, then rearranged around residents' questions, each with what was done
+ * and what the record shows. It happens once as the reading arrives, and either arrangement can be chosen again.
+ * Without JavaScript it rests rearranged.
+ */
+function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<Investigation['artifacts']>[number]; visual: Investigation['visual']; reached: boolean | null }) {
+  const [arrangement, setArrangement] = useState<'office' | 'questions' | null>(null)
+  const [chosen, setChosen] = useState(false)
+  useEffect(() => { if (reached === null) return; if (!chosen) setArrangement(reached ? 'questions' : 'office') }, [reached, chosen])
+  const rows = artifact.table?.rows ?? []
+  const shown = arrangement ?? 'questions'
+  const choose = (next: 'office' | 'questions') => {
+    setChosen(true)
+    const swap = () => setArrangement(next)
+    const doc = document as Document & { startViewTransition?: (update: () => void) => unknown }
+    if (doc.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) doc.startViewTransition(() => flushSync(swap))
+    else swap()
+  }
+  return <figure className="pc-int-residents" data-arrangement={shown} aria-labelledby="pc-int-residents-title">
+    <p className="pc-int-figure-title">{artifact.label}</p>
+    <p className="pc-int-residents-title" id="pc-int-residents-title">{artifact.title}</p>
+    {arrangement !== null ? <div className="pc-int-residents-switch" role="group" aria-label={c.arrangementLabel}>
+      <button type="button" aria-pressed={shown === 'office'} onClick={() => choose('office')}>{plainText(visual.left)}</button>
+      <button type="button" aria-pressed={shown === 'questions'} onClick={() => choose('questions')}>{plainText(visual.right)}</button>
+    </div> : null}
+    <ol className="pc-int-residents-list">{rows.map((row, n) => <li key={row[0]} style={{ viewTransitionName: `pc-resident-${n}`, viewTransitionClass: 'pc-resident' } as React.CSSProperties}>
+      <span className="pc-int-residents-barrier">{row[0]}</span>
+      <span className="pc-int-residents-response">{row[1]}</span>
+      <span className="pc-int-residents-record">{row[2]}</span>
+    </li>)}</ol>
+    <p className="pc-sr-only" aria-live="polite">{arrangement === null ? '' : shown === 'office' ? plainText(visual.left) : plainText(visual.right)}</p>
   </figure>
 }
 
@@ -236,9 +284,15 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
   const upcoming = current + 1 <= chapters.length ? current + 1 : null
   const remember = () => setReturnTo(scrollY)
   const goBack = () => { if (returnTo !== null) { scrollTo({ top: returnTo }); setReturnTo(null) } }
-  const expression = slug === 'claims-operations' && inv.blueprint ? <OrderOfWork views={inv.blueprint.views} after={after}/>
-    : slug === 'accessibility-ai' ? <ChecksAndQuestion visual={inv.visual} discovered={discovered}/>
-    : slug === 'civic-service' ? <Reorganized visual={inv.visual} after={after}/> : null
+  const lead = inv.response?.match(/\*(human in the lead)\*/)?.[1] ?? null
+  const discoveryNote = plainText(inv.relationshipDiscovered?.replace(/^==.+?==\s*/, '') ?? '')
+  const stage = reached === null ? 'resting' : after ? 'lead' : discovered ? 'apart' : 'inside'
+  const expression = slug === 'claims-operations' && inv.blueprint ? <OrderOfWork blueprint={inv.blueprint} after={after}/>
+    : slug === 'accessibility-ai' ? <Boundary visual={inv.visual} lead={lead} stage={stage}/>
+    : slug === 'civic-service' ? <Convergence visual={inv.visual} note={discoveryNote} after={after}/> : null
+  const residents = slug === 'civic-service' ? inv.artifacts?.find(item => item.id === 'barriers' && item.table) : undefined
+  const questions = elements.filter(element => element.kind === 'question')
+  const inCaseWords = questions.filter(element => element.wording === 'case').length
 
   const contextual = (key: Key) => {
     if (published) return publishedContext(key)
@@ -286,6 +340,7 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
       <QuestionBranch slug={slug} related={related} field={false}/>
     </>
     if (key === 'response') return <>
+      {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}
       {inv.blueprint ? <ProcessDial blueprint={inv.blueprint}/> : null}
       {decision ? <DecisionLayer decision={decision}/> : null}
       {inv.artifacts?.length ? <Layer title={c.artifacts}><CaseArtifacts artifacts={inv.artifacts}/></Layer> : null}
@@ -354,6 +409,13 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
           <ul>{areasOf(slug).map(area => <li key={area.id}><a href={publicPath(workHref(area.id))}>{area.label}</a></li>)}</ul>
         </div> : null}
         {path && next ? <p className="pc-int-next"><span className="pc-int-label">{c.further.path(path.label)}</span> <a href={publicPath(next.path)}>{caseNames[next.slug] ?? plainText(next.title)}</a></p> : null}
+        <Layer title={c.governance.title}><ul className="pc-int-governance">
+          <li>{c.governance.case(entry.revision)}</li>
+          {questions.length ? <li>{c.governance.questions(inCaseWords, questions.length - inCaseWords)}</li> : null}
+          {leadsFrom(slug).length ? <li>{c.governance.links}</li> : null}
+          {expression ? <li>{c.governance.figures}</li> : null}
+          <li>{c.governance.made}</li>
+        </ul></Layer>
         <p><a href={published ? '#reading-title' : '#encounter'}>{c.back} <span aria-hidden="true">↑</span></a></p>
       </section>
     </div>
