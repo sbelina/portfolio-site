@@ -39,6 +39,10 @@ test('Specimen A: every composition keeps the H1’s words; equal weight singles
       await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
       const band = page.locator('.pc-spiral-band'), h1 = page.locator('#pc-spiral-title'), controls = page.locator('.pc-composition')
       const headline = plainText(originStatements['spiral.headline'].text)
+      // Progressive disclosure (DEC-15): three whole compositions in view; single properties and construction on request.
+      await expect(controls.locator('button:visible')).toHaveCount(3)
+      await expect(page.locator('.pc-composition-more')).not.toHaveAttribute('open', /.*/)
+      await expect(page.locator('.pc-spiral-studies')).not.toHaveAttribute('open', /.*/)
       for (const preset of ['As built', 'Proposed, introduction in ink', 'Proposed, introduction in orange']) {
         await controls.getByRole('button', { name: preset, exact: true }).click()
         expect(words(await h1.innerText())).toBe(headline)
@@ -234,5 +238,46 @@ test('figure note: closed by default; its asterisk sits on the graphic’s botto
       await expect(page.locator('.pc-figure-note')).toHaveCount(0)
     }
     expect(errors).toEqual([])
+  } finally { await context.close() }
+})
+
+// ── Specimen B's visuals (Sami Belina, 15 December 2026: a blueprint visual, and visuals connected to the text) ───────
+
+test('Specimen B: the blueprint is drawn from the release, one mark per cell, turned on a phone; the fork and the pinned thread follow the records; the case page is unchanged', async ({ browser }) => {
+  const blueprint = claims.investigation!.blueprint!, decision = claims.investigation!.decision!
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+    const { context, page, errors } = await open(browser, { viewport })
+    try {
+      await page.goto(`${origin}${compositionPaths.claims}`)
+      const variant = viewport.width > 640 ? '.bp-map--wide' : '.bp-map--narrow'
+      for (const view of blueprint.views) {
+        const drawing = page.locator(`.bp-view[data-view="${view.id}"] ${variant}`)
+        await expect(drawing).toBeVisible()
+        // One mark per documented cell, of the cell's own kind; nothing counted or added.
+        const cells = view.stages.flatMap(stage => stage.cells)
+        await expect(drawing.locator('.bp-node')).toHaveCount(cells.length)
+        await expect(drawing.locator('.bp-node--failure')).toHaveCount(cells.filter(cell => cell.mark === 'failure').length)
+        await expect(drawing.locator('.bp-node--change')).toHaveCount(cells.filter(cell => cell.mark === 'change').length)
+        await expect(drawing.locator('.bp-stage')).toHaveCount(view.stages.length)
+        const titles = await drawing.locator('.bp-node title').allTextContents()
+        for (const cell of cells) expect(titles.some(title => title.endsWith(cell.text)), cell.text).toBe(true)
+      }
+      // The table keeps every cell, behind its disclosure; the key and provenance sit in the figure note.
+      await expect(page.locator('.blueprint-cells')).not.toHaveAttribute('open', /.*/)
+      await expect(page.locator('.bp-figure .pc-figure-note-body')).toContainText(blueprint.provenance)
+      // The decision as a fork, numbered as its options.
+      await expect(page.locator('.bp-fork [data-status]')).toHaveCount(decision.alternatives.length)
+      expect(await page.locator('.bp-fork [data-status]').evaluateAll(items => items.map(item => item.getAttribute('data-status')))).toEqual(decision.alternatives.map(item => item.status))
+      // The pinned panel's process thread, one per state.
+      await expect(page.locator('.pc-pin-figure')).toHaveCount(2)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  }
+  const { context, page } = await open(browser)
+  try {
+    await page.goto(`${origin}/investigations/claims-operations/`)
+    await expect(page.locator('.bp-figure, .bp-fork, .pc-pin-figure, .blueprint-cells')).toHaveCount(0)
+    await expect(page.locator('.blueprint table').first()).toBeVisible()
   } finally { await context.close() }
 })

@@ -255,14 +255,15 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
           <button type="button" aria-pressed={zone === null} onClick={() => chooseZone(null)}>{spiralCopy.whole}</button>
           <button type="button" onClick={() => controller.current?.rotate(.28)}>{spiralCopy.rotate}</button>
           <button type="button" onClick={() => { controller.current?.resetView(); setZone(null); setInspected(null) }}>{spiralCopy.reset}</button>
-          <label>{spiralCopy.detail} <select value={quality} onChange={event => { const value = event.currentTarget.value === 'light' ? 'light' : 'full'; setQuality(value); controller.current?.setQuality(value) }}><option value="full">Full</option><option value="light">Light</option></select></label>
         </div>
-        <fieldset className="pc-spiral-set">
-          <legend>{spiralCopy.form}</legend>
-          {forms.map(id => <button type="button" key={id} aria-pressed={form === id} onClick={() => { setForm(id); controller.current?.setForm(id) }}>{spiralCopy.forms[id]}</button>)}
-        </fieldset>
-        <details className="pc-spiral-studies" open>
+        {/* Construction choices wait behind one disclosure, closed (DEC-15: the specimen offered too many choices at once). */}
+        <details className="pc-spiral-studies">
           <summary>{spiralCopy.studies.title}</summary>
+          <fieldset className="pc-spiral-set">
+            <legend>{spiralCopy.form}</legend>
+            {forms.map(id => <button type="button" key={id} aria-pressed={form === id} onClick={() => { setForm(id); controller.current?.setForm(id) }}>{spiralCopy.forms[id]}</button>)}
+          </fieldset>
+          <div className="pc-spiral-tools"><label>{spiralCopy.detail} <select value={quality} onChange={event => { const value = event.currentTarget.value === 'light' ? 'light' : 'full'; setQuality(value); controller.current?.setQuality(value) }}><option value="full">Full</option><option value="light">Light</option></select></label></div>
           <p>{spiralCopy.studies.intro}</p>
           {spiralStudyIds.map(key => <fieldset key={key} className="pc-spiral-set">
             <legend>{spiralStudyCopy[key].code} · {spiralStudyCopy[key].label}</legend>
@@ -413,9 +414,9 @@ function BandControls({ band, setBand, origins }: { band: BandComposition; setBa
   const same = (preset: Readonly<BandComposition>) => bandProperties.every(property => band[property] === preset[property])
   // An introduction is offered only where the projection admitted its statement.
   const available = (intro: IntroId) => intro === 'none' || !!origins[intro.startsWith('principle') ? 'hero:principle' : 'hero:lead']
-  return <details className="pc-composition" open>
-    <summary>{compositionCopy.summary}</summary>
-    <p>{compositionCopy.intro}</p>
+  // Three whole compositions first; one property at a time only on request (progressive disclosure, DEC-15).
+  return <div className="pc-composition" role="group" aria-labelledby="pc-composition-title">
+    <p className="pc-composition-title" id="pc-composition-title">{compositionCopy.summary}</p>
     {enhanced ? <>
       <fieldset className="pc-spiral-set">
         <legend>{compositionCopy.presetsLegend}</legend>
@@ -423,16 +424,20 @@ function BandControls({ band, setBand, origins }: { band: BandComposition; setBa
         <button type="button" aria-pressed={same(BAND_PROPOSED)} onClick={() => setBand({ ...BAND_PROPOSED })}>{compositionCopy.presets.proposed}</button>
         <button type="button" aria-pressed={same(BAND_PROPOSED_ORIGIN)} onClick={() => setBand({ ...BAND_PROPOSED_ORIGIN })}>{compositionCopy.presets.proposedOrigin}</button>
       </fieldset>
-      {bandProperties.map(property => <fieldset key={property} className="pc-spiral-set">
-        <legend>{compositionCopy.legends[property]}</legend>
-        {(bandOptions[property] as readonly string[]).filter(value => property !== 'intro' || available(value as IntroId)).map(value => <button type="button" key={value} aria-pressed={band[property] === value} onClick={() => setBand({ ...band, [property]: value })}>{label(property, value)}</button>)}
-      </fieldset>)}
       <p className="pc-composition-changed" aria-live="polite">{changed.length ? compositionCopy.changed(changed) : compositionCopy.unchanged}</p>
-      <ul className="pc-composition-notes">
-        {band.material === 'optical' ? <li>{compositionCopy.notes.material}</li> : null}
-        {band.headline === 'equal' ? <li>{compositionCopy.notes.equal}</li> : null}
-        {band.labels === 'neutral' ? <li>{compositionCopy.notes.neutral}</li> : null}
-      </ul>
+      <details className="pc-composition-more">
+        <summary>{compositionCopy.more}</summary>
+        <p>{compositionCopy.intro}</p>
+        {bandProperties.map(property => <fieldset key={property} className="pc-spiral-set">
+          <legend>{compositionCopy.legends[property]}</legend>
+          {(bandOptions[property] as readonly string[]).filter(value => property !== 'intro' || available(value as IntroId)).map(value => <button type="button" key={value} aria-pressed={band[property] === value} onClick={() => setBand({ ...band, [property]: value })}>{label(property, value)}</button>)}
+        </fieldset>)}
+        <ul className="pc-composition-notes">
+          {band.material === 'optical' ? <li>{compositionCopy.notes.material}</li> : null}
+          {band.headline === 'equal' ? <li>{compositionCopy.notes.equal}</li> : null}
+          {band.labels === 'neutral' ? <li>{compositionCopy.notes.neutral}</li> : null}
+        </ul>
+      </details>
     </> : <p>{compositionCopy.noScript}</p>}
-  </details>
+  </div>
 }

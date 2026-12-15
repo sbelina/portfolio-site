@@ -11,6 +11,7 @@ import { CaseArtifacts } from './CaseArtifacts'
 import { CaseLenses } from './CaseLenses'
 import { claimsLenses } from '../content/case-lenses'
 import { checkpointContract } from '../content/instruments'
+import { DecisionFork, ProcessThread } from './BlueprintMap'
 type Field = 'observedCondition' | 'workingExplanation' | 'investigation' | 'relationshipDiscovered' | 'response' | 'consequence' | 'notOwned' | 'measurement' | 'limitations'
 /**
  * Every case answers four questions, in this order, then says what I'd do differently.
@@ -76,7 +77,7 @@ const optionLabels = { considered: 'Considered', recommended: 'Recommended', cho
 export const implicationLabels = { resource: 'Resource implication', observed_change: 'Observed change', measured: 'Measured result', unproven: 'Not established' } as const
 
 /** The institutional decision layer: stakes, options, ownership, what changed and how far each implication is established. */
-export function DecisionLayer({ decision }: { decision: NonNullable<Investigation['decision']> }) {
+export function DecisionLayer({ decision, composed = false }: { decision: NonNullable<Investigation['decision']>; composed?: boolean }) {
   return <section id="decision" className="investigation-decision" aria-labelledby="investigation-decision-title">
     <h2 id="investigation-decision-title">The decision</h2>
     <dl className="investigation-decision-facts">
@@ -84,7 +85,8 @@ export function DecisionLayer({ decision }: { decision: NonNullable<Investigatio
       <div><dt>The explanation people held</dt><dd><Stressed text={decision.prevailing}/></dd></div>
     </dl>
     <h3>Options, and what became of each</h3>
-    <ul className="investigation-options">{decision.alternatives.map(item => <li key={item.option} data-status={item.status}><span className="investigation-option-status">{optionLabels[item.status]}</span> <strong>{item.option}.</strong> <Stressed text={item.note}/></li>)}</ul>
+    {composed ? <DecisionFork decision={decision}/> : null}
+    <ul className="investigation-options" data-numbered={composed || undefined}>{decision.alternatives.map(item => <li key={item.option} data-status={item.status}><span className="investigation-option-status">{optionLabels[item.status]}</span> <strong>{item.option}.</strong> <Stressed text={item.note}/></li>)}</ul>
     <dl className="investigation-decision-facts">
       <div><dt>Who decided</dt><dd><Stressed text={decision.ownership}/></dd></div>
       <div><dt>What changed in practice</dt><dd><Stressed text={decision.implementation}/></dd></div>
@@ -186,14 +188,14 @@ export function InvestigationNarrative({ narrative, evidence, composition }: { n
   return <div className="investigation-narrative">
     {/* Claims shows its change in the pinned before-and-after figure; the other cases get the same idea up front. */}
     {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
-    {narrative.decision ? <DecisionLayer decision={narrative.decision}/> : null}
+    {narrative.decision ? <DecisionLayer decision={narrative.decision} composed={c3}/> : null}
     {layers ? <LayerStack {...layers}/> : null}
     {narrative.method ? <MethodProfile method={narrative.method}/> : null}
     {narrative.figures?.length ? <FigureStrip figures={narrative.figures}/> : null}
     {narrative.blueprint ? <ProcessDial blueprint={narrative.blueprint} noted={c3}/> : null}
-    {narrative.blueprint ? <ServiceBlueprint blueprint={narrative.blueprint}/> : null}
+    {narrative.blueprint ? <ServiceBlueprint blueprint={narrative.blueprint} composed={c3}/> : null}
     {before && after
-      ? <PinnedStory states={[{ id: 'before', label: before.label, summary: before.summary }, { id: 'after', label: after.label, summary: after.summary }]} sectionState={pinnedStates}>{questionSections}</PinnedStory>
+      ? <PinnedStory states={[{ id: 'before', label: before.label, summary: before.summary }, { id: 'after', label: after.label, summary: after.summary }]} sectionState={pinnedStates} figure={c3 ? id => <ProcessThread view={id === 'before' ? before : after}/> : undefined}>{questionSections}</PinnedStory>
       : questionSections}
     {narrative.artifacts?.length ? <CaseArtifacts artifacts={narrative.artifacts}/> : null}
     {narrative.differently ? <section id="differently" className="investigation-question investigation-differently"><h2>What I’d do differently</h2><p><Stressed text={narrative.differently}/></p></section> : null}

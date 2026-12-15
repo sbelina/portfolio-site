@@ -113,9 +113,11 @@
   .pc-spiral-band[data-headline="equal"] h1 { font-weight: 300; letter-spacing: -.03em; }
   .pc-dimension { font-weight: 760; letter-spacing: -.045em; }
   .pc-composition { max-width: 62rem; margin: 0 0 var(--space-5); padding: var(--space-3) 0; border-block: 1px solid var(--line); font-size: .8125rem; line-height: 1.45; }
-  .pc-composition summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
-  .pc-composition > :not(summary) { margin: var(--space-2) 0 0; }
-  .pc-composition > p, .pc-composition-notes { max-width: 62ch; color: var(--muted); }
+  .pc-composition-title { margin: 0; font-weight: 600; }
+  .pc-composition > * + * { margin: var(--space-2) 0 0; }
+  .pc-composition-more > summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--muted); cursor: pointer; }
+  .pc-composition-more > :not(summary) { margin: var(--space-2) 0 0; }
+  .pc-composition-more > p, .pc-composition-notes { max-width: 62ch; color: var(--muted); }
   .pc-composition legend { margin-right: var(--space-2); color: var(--muted); }
   .pc-composition-changed { color: var(--ink); }
   .pc-composition-notes { padding-left: 1.1rem; }

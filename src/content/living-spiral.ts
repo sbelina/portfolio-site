@@ -96,7 +96,7 @@ export const spiralCopy = {
   lenses: 'Lenses',
   paths: 'Path',
   studies: {
-    title: 'Construction studies',
+    title: 'Construction: form, detail and studies',
     intro: 'Each study changes one thing against the specimen as first built (marked S1), on the same destinations, seed and camera. The spiral changes in place; nothing else does.',
     baseline: 'S1',
     restore: 'All S1',
@@ -191,8 +191,9 @@ export const spiralCopy = {
  */
 export const compositionCopy = {
   summary: 'Specimen A · compose the band',
-  intro: 'Change one property at a time, or choose a whole composition. The H1, the links and the figure stay the same in every option. The introductions are statements already published, one on Practice and one on About, admitted as proposals; none is approved for the homepage.',
+  intro: 'Each choice below changes one property. The H1, the links and the figure stay the same in every option. The introductions are statements already published, one on Practice and one on About, admitted as proposals; none is approved for the homepage.',
   presetsLegend: 'Compositions',
+  more: 'Change one property at a time',
   presets: { built: 'As built', proposed: 'Proposed, introduction in ink', proposedOrigin: 'Proposed, introduction in orange' },
   legends: { intro: 'Introduction', headline: 'The H1', material: 'Material', labels: 'Labels' },
   intros: { none: 'None', philosophy: 'Research philosophy, in ink', 'philosophy-origin': 'Research philosophy, in orange', principle: 'Guiding principle, in ink', 'principle-origin': 'Guiding principle, in orange' },

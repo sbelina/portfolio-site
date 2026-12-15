@@ -371,6 +371,8 @@ test('Trace connections labels the chosen path’s cases in order; lenses and fo
       if (lens === 'knowledge' || lens === 'structure') expect(await frame(page), lens).not.toBe(before)
     }
     const coned = await frame(page)
+    // Form sits with the construction studies, behind one closed disclosure (DEC-15).
+    await page.locator('.pc-spiral-studies > summary').click()
     await tool(page, 'Vortex').click()
     await expect(tool(page, 'Vortex')).toHaveAttribute('aria-pressed', 'true')
     expect(await frame(page)).not.toBe(coned)
@@ -391,6 +393,8 @@ test('the construction studies switch in place against S1, keep every label, and
     await page.goto(`${origin}${route}`)
     await live(page)
     await hold(page)
+    await expect(page.locator('.pc-spiral-studies')).not.toHaveAttribute('open', /.*/)
+    await page.locator('.pc-spiral-studies > summary').click()
     for (const key of spiralStudyIds) await expect(study(key, SPIRAL_DEFAULTS[key])).toHaveAttribute('aria-pressed', 'true')
     const candidates = await frame(page), whole = (await labels(page)).length
     await tool(page, spiralCopy.studies.restore).click()

@@ -33,4 +33,53 @@
   .checkpoint-contract dd { margin: 0; font-size: .9375rem; }
   @media (max-width: 40rem) { .checkpoint-contract dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
   @media (forced-colors: active) { .investigation-center-sign, .investigation-margin-kind { color: CanvasText; } .investigation-margin { border-left-color: CanvasText; } }
+
+  /*
+   * Specimen B's visuals (Sami Belina, 15 December 2026: "B needs a blueprint visual, and added other visuals connected
+   * to the walls of text"): the blueprint drawn, the decision as a fork, the process thread in the pinned panel.
+   * Shape carries meaning (circle step, triangle failure point, diamond change); colour repeats it.
+   */
+  .bp-figure { margin: var(--space-5) 0 var(--space-4); }
+  .bp-figure-label { margin: 0 0 var(--space-3); font-size: .8125rem; color: var(--reading-muted); }
+  .bp-graphic { padding: var(--space-3) var(--space-3) var(--space-2); border: 1px solid var(--reading-line); }
+  .bp-view + .bp-view { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--reading-line); }
+  .bp-view-label { margin: 0 0 var(--space-2); font: 700 1rem/1.3 var(--font-second); }
+  .bp-map { display: block; width: 100%; height: auto; overflow: visible; }
+  .bp-map--narrow { display: none; }
+  @media (max-width: 40rem) { .bp-map--wide { display: none; } .bp-map--narrow { display: block; } }
+  .bp-noted { fill: var(--reading-panel); }
+  .bp-lane, .bp-stage { fill: var(--reading-ink); font: 600 12.5px/1 var(--font-main); }
+  .bp-lane--narrow { font-size: 11px; }
+  .bp-stage--narrow { font-size: 12px; }
+  .bp-step { font-weight: 800; }
+  .bp-note, .bp-line-label { fill: var(--reading-muted); font: 500 11px/1 var(--font-main); }
+  .bp-line { stroke: var(--reading-muted); stroke-width: 1; stroke-dasharray: 4 4; }
+  .bp-thread { fill: none; stroke: var(--reading-muted); stroke-width: 1.25; }
+  .bp-node { fill: var(--reading-ink); }
+  .bp-node--failure { fill: var(--reading-pressure); }
+  .bp-node--change { fill: var(--reading-holds); }
+  .bp-map .bp-node { cursor: help; }
+  .bp-readout { min-height: 3em; margin: var(--space-2) 0 0; padding-right: 3.75rem; font-size: .875rem; color: var(--reading-muted); }
+  .bp-key { display: grid; gap: var(--space-2); margin: 0 0 var(--space-2); padding: 0; list-style: none; font-size: .9375rem; }
+  .bp-key li { display: flex; gap: var(--space-2); align-items: flex-start; }
+  .bp-key-mark { flex: none; width: 1.1rem; height: 1.1rem; margin-top: .15rem; }
+  .blueprint-cells { margin-top: var(--space-3); border-top: 1px solid var(--reading-line); }
+  .blueprint-cells > summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+  .bp-fork { display: block; width: 100%; max-width: 40rem; height: auto; margin: var(--space-2) 0 var(--space-3); }
+  .bp-branch { fill: none; stroke: var(--reading-ink); stroke-width: 1.5; }
+  .bp-branch--not { stroke: var(--reading-muted); stroke-dasharray: 5 4; }
+  .bp-node--not { fill: var(--reading-paper); stroke: var(--reading-muted); stroke-width: 1.5; stroke-dasharray: 3 2; }
+  .bp-fork-n { fill: var(--reading-paper); font: 800 10px/1 var(--font-main); }
+  .bp-fork [data-status="not_chosen"] .bp-fork-n, .bp-fork [data-status="considered"] .bp-fork-n { fill: var(--reading-ink); }
+  .bp-fork-label { fill: var(--reading-ink); font: 600 13px/1 var(--font-main); }
+  .investigation-options[data-numbered] { counter-reset: option; }
+  .investigation-options[data-numbered] > li::before { counter-increment: option; content: counter(option); display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; margin-right: var(--space-2); border-radius: 50%; background: var(--reading-ink); color: var(--reading-paper); font-size: .6875rem; font-weight: 800; vertical-align: .1em; }
+  .investigation-options[data-numbered] > li[data-status="not_chosen"]::before { background: transparent; color: var(--reading-ink); outline: 1.5px dashed var(--reading-muted); }
+  .bp-thread-mini { display: block; width: 100%; height: auto; margin: var(--space-2) 0; }
+  .bp-thread-mini .bp-stage { font-size: 12px; font-weight: 500; }
+  .bp-thread-mini .bp-stage--noted { font-weight: 700; }
+  .pc-pin[data-enhanced] .pc-pin-figure:not([aria-current]) { display: none; }
+  /* With a figure, the panel shows only the current state's summary (the other is a reading away). */
+  .pc-pin[data-enhanced]:has(.pc-pin-figure) .pc-pin-state:not([aria-current]) { display: none; }
+  @media (forced-colors: active) { .bp-node, .bp-lane, .bp-stage, .bp-fork-label { fill: CanvasText; } .bp-noted { fill: Canvas; stroke: CanvasText; } .bp-thread, .bp-line, .bp-branch { stroke: CanvasText; } }
 }

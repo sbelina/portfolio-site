@@ -168,6 +168,75 @@ The Atlas's own caption on `/lab/atlas/` is a candidate too.
 1. The asterisk already marks the experiments in the menu (Experiments\*, Atlas of Inquiry\*) and is the provisional logo. A reader may read the figure's asterisk as "experimental".
 2. Some legends carry an evidence caveat. The Atlas's "Approximate semantic dissimilarity, not measured similarity…" is one. Behind the asterisk, that caveat needs a click to read. It is still in the graphic's own accessible description, so a screen reader announces it with the figure. Whether caveats go behind the mark, or only legends, is the owner's call.
 
+## The owner's review of A and B (15 December)
+
+Verbatim:
+
+> A is overwhelming with choices- find the research for why. B needs a blueprint visual, and added other visuals connected to the walls of text.
+
+### Why A overwhelmed: what the research says
+
+- **Measured.** The production build at `d182064` was checked at 1440 × 900 with the browser's own visibility test.
+
+  | | Controls on the page | In the first screen | Composition panel | Spiral console |
+  |---|---|---|---|---|
+  | Before | 58 | 18 | 16 | 29 |
+  | After | 28 | 6 | 3 | 12 |
+
+  - Before, the composition panel alone allowed 5 × 4 × 2 × 2 = 80 combinations. The console's studies, lenses and forms multiplied that further.
+  - After, the composition panel shows three whole compositions, and the console keeps the six lenses, its four tools and the weather.
+- **Choice overload is real when moderators are present.** Chernev, Böckenholt and Goodman (2015, *Journal of Consumer Psychology*; 99 observations, N = 7,202) found that four factors make large assortments overwhelming:
+  - choice-set complexity;
+  - decision-task difficulty;
+  - preference uncertainty;
+  - a goal of minimizing effort.
+
+  A review page has all four:
+  - its options are multi-attribute compositions;
+  - the task is to judge one against another;
+  - the preferred direction is what is being discovered;
+  - a review is done in passing.
+- **The effect depends on context.** Scheibehenne, Greifeneder and Todd (2010, *Journal of Consumer Research*; 63 conditions, N = 5,036) found a mean effect near zero but wide variance. More options are not always worse. They are worse under the conditions above. The jam study, where 30% bought from 6 jams and 3% from 24 (Iyengar and Lepper, 2000), is the famous example. It has not always replicated, so it is cited here as an illustration, not proof.
+- **Working memory holds about four chunks.** Cowan (2001, *Behavioral and Brain Sciences*) puts the limit at about four in adults, the range being three to five. Comparing two compositions on four properties already fills it.
+- **Each added option costs time.** Hick (1952) and Hyman (1953) found choice reaction time grows with the logarithm of the number of alternatives. The law has exceptions and is easily misapplied, so it is supporting evidence here, not the case for "less".
+- **Progressive disclosure is the established remedy** (Nielsen Norman Group): show the primary options, and put the secondary ones behind a clearly marked control. People learn and decide better when the core comes first.
+
+**Applied.**
+- Specimen A shows three whole compositions. "Change one property at a time" opens the single-property controls.
+- The console's form, level of detail and construction studies sit behind one closed "Construction" disclosure.
+- Nothing was removed: every option remains one activation away.
+- Tests: `tests/compositions.spec.ts` checks that three choices are in view and both disclosures are closed. `tests/living-spiral.spec.ts` opens the disclosure before using the studies, with every assertion kept.
+
+### B: a blueprint visual, and visuals connected to the text
+
+Measured before at 1440 px. The page was 20 screens. The longest passages had no figure:
+
+| Passage | Words |
+|---|---|
+| The decision | 317 |
+| The blueprint table | 352 |
+| How I knew | 417 |
+| What I did | 184 |
+| What was the problem | 180 |
+| What changed | 145 |
+| Artifacts | 400 |
+
+Three visuals were added (`src/reading/BlueprintMap.tsx`). Each is drawn only from the released record:
+
+1. **The service blueprint as a diagram.**
+   - **Layout.** Lanes are rows and stages are columns, with the lines of interaction and visibility. Before sits above after, so the moved check is read by comparison. On a phone the diagram turns, stages down and lanes across (§16).
+   - **Marks.** One mark per documented cell, by shape: a circle for a step, a triangle for a failure point, a diamond for a change. Colour (friction, learning) repeats the shape and never replaces it.
+   - **Annotations.** A shaded column is a stage the blueprint annotates. A thread joins the stages in order, passing each at its change, else its failure point, else its first cell.
+   - **Reading the cells.** Pointing at a mark reads its cell in the line beneath. Every mark has a title, and the full table stays behind "Read every cell, as a table". The key and the provenance sit in the figure note.
+2. **The decision as a fork.** The explanation people held branches to the three options: solid and filled for chosen, dashed and hollow for not chosen. The options list beside it carries the same numbers.
+3. **A process thread in the pinned panel** beside the four questions. It shows the stages of the current view, with each stage's documented failure points and changes, and switches from before to after as the reader passes the sections. The panel then shows only the current summary.
+
+Tests check one mark per released cell, of the cell's own kind, in both views and both orientations. They also check that the fork follows the options' statuses and that the published case carries none of this.
+
+**Not added.**
+- Visuals for *Working artifacts* (400 words) and *How I know*: the artifacts are their own records, and a figure there needs the owner's choice of what to show.
+- Any visual that would count, time or rank anything.
+
 ## Instrument candidates (§12.1): not built
 
 | Case | Candidate mechanism | What its contract would have to settle first |
@@ -211,3 +280,4 @@ The Atlas's own caption on `/lab/atlas/` is a candidate too.
 5. **The Atlas.** Keep or drop the art layer. Keep or change the relationship colours. Decide whether route marking moves to `/lab/atlas/`.
 6. **Instruments.** Which of the candidates above to develop next, if any.
 7. **Figure notes.** Whether the asterisk note applies to every figure legend on the site, including the published pages, and whether evidence caveats go behind it or stay visible.
+8. **B's visuals on the published case.** Whether the blueprint diagram, the decision fork and the pinned process thread replace the table-first presentation on `/investigations/claims-operations/`, and whether the same pattern should be built for the other eight cases.
