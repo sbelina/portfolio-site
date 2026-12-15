@@ -168,7 +168,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' ? { questions: questionFieldData } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' || kind === 'revelation' ? { questions: questionFieldData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })

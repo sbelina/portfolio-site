@@ -4,6 +4,7 @@ import { plainText } from '../src/construction/origination'
 import { originStatements } from '../src/content/origination'
 import { checkpointContract } from '../src/content/instruments'
 import { releaseStore } from '../content/release/cases'
+import { fieldInvestigations, perspectives, plainWords } from '../src/content/question-field'
 
 /**
  * The three integrated composition specimens (PC-WD-04 Creative and Experiential Amendment §20, proposed 15 December
@@ -280,4 +281,59 @@ test('Specimen B: the blueprint is drawn from the release, one mark per cell, tu
     await expect(page.locator('.bp-figure, .bp-fork, .pc-pin-figure, .blueprint-cells')).toHaveCount(0)
     await expect(page.locator('.blueprint table').first()).toBeVisible()
   } finally { await context.close() }
+})
+
+// ── Intentional revelation (Sami Belina, 15 December 2026; DEC-16) ────────────────────────────────────────────────
+
+test('revelation specimens: noindex; every layer in the page without JavaScript; each layer says what it holds; nothing beyond the records', async ({ browser }) => {
+  const path = '/system/compositions/intentional-revelation/'
+  {
+    const { context, page } = await open(browser, { javaScriptEnabled: false })
+    try {
+      await page.goto(`${origin}${path}`)
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+      // R1: four nested layers, closed, each summary naming what it holds; R2: every element lit; R3: every question with its works.
+      await expect(page.locator('.pc-rv-layer')).toHaveCount(4)
+      await expect(page.locator('.pc-rv-layer[open]')).toHaveCount(0)
+      for (const summary of await page.locator('.pc-rv-layer > summary .pc-rv-inside').allTextContents()) expect(summary.trim().length).toBeGreaterThan(0)
+      const claims = fieldInvestigations.find(item => item.slug === 'claims-operations')!
+      await expect(page.locator('.pc-rv-node')).toHaveCount(claims.elements.length)
+      await expect(page.locator('.pc-rv-node[data-lit]')).toHaveCount(claims.elements.length)
+      await expect(page.locator('section[aria-labelledby="pc-rv-r3"] .pc-rv-lead')).toHaveCount(3)
+      // Every element shown is the record's own label, and every interpretive question carries its attribution.
+      // A ≠ is printed with its spoken form (“is not”) beside it, for screen readers; read the pair as the sign.
+      const lines = (await page.locator('.pc-rv-passages > li').allTextContents()).map(line => line.replace(/≠\s*is not/g, '≠'))
+      claims.elements.forEach((element, n) => {
+        expect(lines[n]).toContain(plainWords(element.label))
+        if (element.provenance === 'interpretive') expect(lines[n]).toContain('Claude’s words')
+      })
+    } finally { await context.close() }
+  }
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+    const { context, page, errors } = await open(browser, { viewport })
+    try {
+      await page.goto(`${origin}${path}`)
+      // R1 by keyboard: each Enter opens one more layer, and the gauge says how deep.
+      const layers = page.locator('.pc-rv-layer')
+      for (let n = 0; n < 4; n++) {
+        // A layer's summary becomes focusable once the layer around it has opened; wait for it, as a reader would.
+        const summary = layers.nth(n).locator('> summary')
+        await expect(summary).toBeVisible()
+        await summary.focus()
+        await expect(summary).toBeFocused()
+        await page.keyboard.press('Enter')
+        await expect(layers.nth(n)).toHaveJSProperty('open', true)
+        await expect(layers.nth(n).locator('> summary .pc-rv-depth')).toHaveAttribute('aria-label', `Depth ${n + 1} of 4`)
+      }
+      // R3: nothing is offered but three questions until one is chosen; then only the works it concerns come forward.
+      const r3 = page.locator('section[aria-labelledby="pc-rv-r3"]')
+      await expect(r3.locator('.pc-rv-works li')).toHaveCount(0)
+      await r3.getByRole('button', { name: 'What can a measure miss?' }).click()
+      const relevant = perspectives.find(item => item.id === 'measure-misses')!.relevant
+      await expect(r3.locator('.pc-rv-works li')).toHaveCount(relevant.length)
+      await expect(r3.locator('.pc-rv-arm')).toHaveCount(relevant.length)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  }
 })

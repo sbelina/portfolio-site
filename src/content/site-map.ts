@@ -21,6 +21,8 @@ export const foundationPages = {
   // Their synthesis (13 December 2026), for owner review: noindex, linked only from the field studies.
   spiral: { path: '/system/living-spiral/', title: 'Living spiral', description: 'A construction specimen for the homepage: one living environment rising from what exists, through how we understand it, into what else is possible. For review by Sami Belina.', indexable: false },
   // A comparative specimen built on the spiral (14 December 2026), for owner review: noindex, linked only from the spiral.
+  // Comparative specimens of intentional revelation (Sami Belina, 15 December 2026), for owner review: noindex, linked from the spiral.
+  revelation: { path: '/system/compositions/intentional-revelation/', title: 'Intentional revelation', description: 'Comparative specimens for review by Sami Belina: the same approved records revealed by the visitor’s depth, by reading and by interest.', indexable: false },
   questions: { path: '/system/question-field/', title: 'Question field', description: 'A construction specimen built on the living spiral: nine investigations placed by the questions they investigate, compared with their reading order. For review by Sami Belina.', indexable: false },
 } as const
 

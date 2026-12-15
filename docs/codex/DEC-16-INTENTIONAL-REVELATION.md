@@ -1,0 +1,184 @@
+# Intentional revelation: comparative specimens (15 December 2026)
+
+**Status:** the owner's direction of 15 December, received with PR #57 at `596dcfd`. It extends the existing design direction: intentional revelation becomes a governing principle across the website, and attentional integrity joins the gate criteria. The owner asked for comparative specimens and their implications *before* any site-wide change. This record authorizes no merge, no deployment and no change to published pages. C3 remains open.
+
+## The owner's direction, verbatim
+
+Sent as one message. SHA-256 `f1817c34dd1ee6aeee154b47ec85c62504d2bdff9811a5b430e9113e5c73242d`. A copy is kept in `private/directives/` with the other directives.
+
+> document:
+> Then we have the governing design principle for Producing Curiosity:
+>
+> Intentional revelation.
+>
+> Not minimalism. Not maximum transparency. Not an unrestricted playground. An authored experience that rewards curiosity with increasing depth.
+>
+> And importantly, this applies across the entire website, not just the question field.
+>
+> Element	What it enables
+> Composition	Directs attention.
+> Typography	Establishes hierarchy and communicates tone.
+> Color	Expresses the character of the thinking.
+> Motion	Reveals, connects and reorients.
+> Nesting	Makes depth available without imposing it.
+> Geography	Makes relationships discoverable.
+> Evidence	Makes understanding inspectable.
+> Interaction	Gives the visitor agency within an intentional experience.
+>
+> The directive for Claude
+>
+> Producing Curiosity — Intentional Revelation
+>
+> Extend the existing design direction with intentional revelation as a governing principle across the website.
+>
+> The website is not an interface for exposing everything known. It is an authored experience through which visitors encounter, investigate and develop an understanding of my capabilities, thinking, qualities and values.
+>
+> Author the encounter. Enable the exploration. Preserve the depth.
+>
+> Authorship and agency
+>
+> I retain control over what is communicated, its framing, the hierarchy of attention and the primary narrative. Visitors retain agency over what interests them, which opportunities they pursue and how deeply they explore.
+>
+> The underlying information architecture must support the experience without becoming the experience itself.
+>
+> Expressive structure
+>
+> Explore nested elements, contextual annotations, spatial relationships, selective illumination, layered compositions, typographic hierarchy, motion and alternate perspectives.
+>
+> These are expressive possibilities, not mandatory components or a new standardized template.
+>
+> Provide perceptible hints that further understanding is available. Make their discovery rewarding. Essential meaning, material qualifications and accessible navigation must never depend upon discovering a hidden interaction.
+>
+> Attentional integrity
+>
+> Add attentional integrity to the existing computational, epistemic and expressive integrity criteria.
+>
+> Evaluate:
+>
+> * What is being communicated at any given moment?
+> * What receives attention, and why?
+> * What is available but appropriately withheld from immediate presentation?
+> * What invites further investigation?
+> * What understanding does that investigation make possible?
+> * Does the experience demonstrate my capabilities without requiring me to explicitly name them?
+>
+> Distinguish complexity that enriches understanding from complexity that burdens access to understanding.
+>
+> Implications for C3
+>
+> Retain the nine investigations and their underlying question records. Do not assume they must be simultaneously presented.
+>
+> Reframe the composition experiments around the conditions under which revealing an investigation, question, relationship or perspective becomes meaningful.
+>
+> Preserve previous experiments as comparative specimens. Do not treat this direction as approval of their compositions, interpretations or release.
+>
+> Explore how the question field can emerge contextually from the authored experience rather than requiring visitors to first understand the field itself.
+>
+> Next study
+>
+> Develop comparative specimens of intentional revelation using existing approved content and the established expressive direction.
+>
+> Investigate the experience at different depths of engagement, across desktop and mobile, including keyboard access and reduced motion.
+>
+> Evaluate comprehension, orientation, curiosity, discoverability and cognitive demand. Distinguish computational verification from human evaluation.
+>
+> Present the specimens and their implications for my judgment before implementing site-wide changes.
+>
+> Do not introduce another rigid visual taxonomy, duplicate existing architecture unnecessarily, merge changes or deploy.
+>
+> The objective is not to demonstrate how much information the website can contain.
+>
+> The objective is to demonstrate what becomes possible through thoughtfully communicating it.
+>
+> The experience we’re aiming for
+>
+> Come for the work.Stay for the thinking.Leave with new questions.
+>
+> We’re designing for the experience of discovery rather than the consumption of information. And that is itself an expression of your expertise.
+
+## How it is carried out
+
+**Page:** `/system/compositions/intentional-revelation/` (noindex; `src/design/RevelationStudies.tsx`, `src/design/revelation.css`, specimen copy in `src/content/revelation.ts`).
+
+**Material.** Every specimen reveals the same records, the question field's (`src/content/question-field.ts`): one investigation (Claims operations, first in the owner's featured order), its situation, the explanation people held, its questions, discovery, change and what is still in place, and three questions that connect investigations. Those records point into the approved case texts, and tests hold them there. The page adds no content and states no new relationship. Only the **condition under which the next layer appears** differs, as the direction asks.
+
+**Earlier experiments.** All of them stay as comparative specimens; this direction approves none of their compositions.
+
+| Specimen | Condition for revealing more | Expressive means used |
+|---|---|---|
+| R0 · Everything at once (baseline) | None: all nine works, their questions and relationships at once | The existing question field, unchanged |
+| R1 · By the visitor's depth | The visitor asks for the next layer | Nesting: four native disclosures, one inside the other. Each summary says what it holds, and a depth gauge (●○○○) says how deep it is |
+| R2 · By reading | The visitor reaches the passage | Selective illumination: a figure beside the text lights each element as its passage is read. What lies ahead stays drawn, quieter |
+| R3 · By interest | The visitor chooses a question | Geography emerging: the investigations a question concerns come forward, each with the passage that connects it. Each connection is marked as a proposal |
+
+### Measured: computational verification
+
+These are measurements, not human evaluation. Taken on the production build, at 1440 × 900 and 375 × 812, counting words and controls in view.
+
+| | Words | Controls | Height at 1440 / 375 (px) |
+|---|---|---|---|
+| R1, depth 0 (the encounter) | 72 | 3 | 403 / 552 |
+| R1, depth 1 (the anchoring question) | 132 | 4 | 521 / 765 |
+| R1, depth 2 (how the understanding developed) | 292 | 5 | 961 / 1,709 |
+| R1, depth 3 (where the question leads) | 338 | 8 | 1,301 / 2,411 |
+| R1, depth 4 (the whole field) | 371 | 9 | 1,397 / 2,629 |
+| R3, no question chosen | 70 | 3 | 268 / 403 |
+| R3, a question chosen | 126 | 6 | 596 / 759 |
+| R3, a work chosen | 155 | 7 | 650 / 895 |
+
+- **R2:** with the section's heading at the bottom of the screen, nothing is lit yet. At the sixth passage, 6 of 9 elements are lit.
+- **R0, for comparison:** the question field opens with the whole figure and its full console.
+- **Robustness:**
+  - Without JavaScript, every layer is in the page: R1's four disclosures, all 9 of R2's elements lit, and R3's three questions each with their works.
+  - Lighting in R2 is a change of state, not motion, so it is the same with reduced motion.
+  - No horizontal scrolling at either width, and no script errors.
+- **Keyboard:** each R1 layer opens with Enter on its summary. R3's questions and works are buttons.
+- **Tests:** `tests/compositions.spec.ts`, "revelation specimens", checks:
+  - every element shown is its record's label;
+  - every interpretive question carries its attribution;
+  - each layer names what it holds;
+  - opening by keyboard works at both widths;
+  - R3 brings forward exactly the works a question concerns.
+
+  It passes on Chromium (repeated), WebKit and Firefox.
+
+### Attentional integrity: an agent's reading, evidence for the owner's judgment
+
+| | What is communicated first | What is available but withheld | What invites more, and what it makes possible | Risk |
+|---|---|---|---|---|
+| R0 | Everything: nine works, their questions, their relationships, every control | Nothing | Exploration for a visitor who already understands the field | Complexity that burdens access: the field must be understood before it helps |
+| R1 | One work: its title and the situation it found | The question, how understanding developed, where it leads, the field | Each summary names what it holds and how deep it is. A visitor who opens all four can follow an inquiry from situation to open question, then to other work | Depth is in the page, but a visitor who never opens a layer never meets the question. A layer that states an outcome must carry its qualification in the same layer |
+| R2 | The inquiry's whole shape (the figure), and the passage being read | Nothing is withheld; what is ahead is only quieter | The figure shows how far through the inquiry the reader is and what remains | Needs a long passage to be meaningful. On a phone the figure sits above the text, so the lighting is seen less |
+| R3 | Three questions | Every work, until a question is chosen | Choosing a question brings forward the works it concerns and why. Choosing a work adds the question it is placed by | Three questions are a curated entry, an authored choice. The connections are Claude's proposals and say so |
+
+**Capabilities shown without being named.** R1 and R3 show the practice in action, reasoning from a situation to a question to a change, and connecting work by shared questions, without stating "I investigate…".
+
+### What needs people: human evaluation, not run
+
+Comprehension, orientation, curiosity, discoverability and cognitive demand cannot be established by automated checks. A small protocol to run with 5–8 people, specimens counterbalanced:
+
+1. **Orientation:** after 10 seconds on a specimen's first view, "What is this, and what could you do here?"
+2. **Comprehension:** "What did the Claims investigation find, and what does it say it did not establish?"
+3. **Discoverability:** "Find how this work connects to another investigation." Record success, time and steps.
+4. **Curiosity:** "What would you look at next, and why?" Also a 1–5 interest rating.
+5. **Cognitive demand:** the Single Ease Question after each task.
+
+Report observations by specimen, never a score of the specimen's quality.
+
+### Implications for the owner's judgment (proposals, not implemented)
+
+- **The question field could emerge contextually, as the direction asks.** R3 is the most direct form: the field begins as a few questions and grows from the one chosen. R1's last layer arrives at the field after one inquiry has been followed. Either could be how the homepage or Explore introduces the field, instead of presenting R0 first.
+- **Where each condition fits:**
+  - R1 suits case pages and the Work index, where evidence and qualification are already layered (*How I know*, the figure notes).
+  - R2 suits long narrative passages: a case's *How I knew*, essays.
+  - R3 suits entries into exploration.
+- **The guarantee to keep everywhere:** essential meaning and material qualifications stay in the layer that states the claim, and no layer is reachable only by a hidden gesture.
+- **Not proposed:** a new template or taxonomy. These are three conditions, used where each enriches understanding.
+
+### Owner decisions
+
+1. Which conditions to develop further (R1, R2, R3, or a combination), and for which surfaces.
+2. Whether the question field should be introduced through R3's question-first entry, or reached at the end of R1's depth.
+3. Which three questions to offer first. These are Claude's selection: two generative proposals and one question from the work.
+4. Whether to run the evaluation protocol, and with whom.
+

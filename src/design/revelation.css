@@ -1,0 +1,66 @@
+/*
+ * Intentional revelation (src/design/RevelationStudies.tsx; Sami Belina, 15 December 2026): comparative specimens on
+ * /system/compositions/intentional-revelation/. Depth is shown, never hidden: a gauge says how far in a layer sits, a
+ * summary says what it holds, and every layer is in the page. Lighting in R2 is a change of state, not motion.
+ */
+@layer pc-components {
+  .pc-document--revelation h1 { max-width: 22ch; }
+  .pc-rv-intro { max-width: 65ch; font-size: var(--step-1); line-height: 1.5; }
+  .pc-rv-specimen { max-width: 62rem; margin: var(--space-7) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+  .pc-rv-specimen > h2 { margin: 0 0 var(--space-2); }
+  .pc-rv-condition { max-width: 62ch; margin: 0 0 var(--space-4); color: var(--muted); }
+  .pc-rv-attribution { color: var(--muted); font-size: .875rem; }
+  .pc-rv-question { font-weight: 600; }
+  .pc-rv-question-large { margin: var(--space-3) 0 var(--space-1); font: 600 var(--step-2)/1.2 var(--font-second); letter-spacing: -.02em; }
+  .pc-rv-excerpt { quotes: '“' '”'; }
+  .pc-rv-kind { display: inline-block; min-width: 10rem; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* R1: a card whose layers nest; each summary carries a depth gauge and says what it holds. */
+  .pc-rv-card { max-width: 46rem; padding: var(--space-4) var(--space-5); border: 1px solid var(--line); background: var(--panel); }
+  .pc-rv-name { margin: 0; color: var(--muted); font-size: .8125rem; font-weight: 600; }
+  .pc-rv-work { margin: var(--space-1) 0 var(--space-3); font-size: var(--step-2); }
+  .pc-rv-layer { margin: var(--space-3) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--line); }
+  .pc-rv-layer > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: 2.75rem; cursor: pointer; list-style: none; }
+  .pc-rv-layer > summary::-webkit-details-marker { display: none; }
+  .pc-rv-layer > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pc-rv-layer[open] > summary .pc-rv-layer-title { text-decoration: none; }
+  .pc-rv-layer-title { font-weight: 700; }
+  .pc-rv-inside { color: var(--muted); font-size: .875rem; }
+  .pc-rv-depth { display: inline-flex; gap: 3px; }
+  .pc-rv-depth > span { width: .5rem; height: .5rem; border: 1.5px solid var(--ink); border-radius: 50%; }
+  .pc-rv-depth > span[data-on] { background: var(--ink); }
+  .pc-rv-thread { margin: var(--space-2) 0 0; padding-left: 1.4rem; display: grid; gap: var(--space-2); }
+  .pc-rv-lead { margin: var(--space-3) 0 0; }
+  .pc-rv-lead ul { margin: var(--space-1) 0 0; padding-left: 1.2rem; }
+  .pc-rv-read { margin: var(--space-4) 0 0; }
+
+  /* R2: passages beside a figure that lights what has been read. */
+  .pc-rv-reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem); gap: var(--space-6); align-items: start; }
+  .pc-rv-passages { margin: 0; padding-left: 1.4rem; display: grid; gap: var(--space-5); }
+  .pc-rv-passages > li { opacity: 1; }
+  .pc-rv-why { margin: var(--space-1) 0 0; color: var(--muted); font-size: .9375rem; }
+  .pc-rv-figure { position: sticky; top: calc(var(--site-header-height, 0px) + var(--space-4)); margin: 0; padding: var(--space-3); border: 1px solid var(--line); background: var(--panel); }
+  .pc-rv-figure-title { margin: 0 0 var(--space-2); font-weight: 700; }
+  .pc-rv-figure svg { display: block; width: 100%; height: auto; }
+  .pc-rv-spine { stroke: var(--line); stroke-width: 1.5; }
+  .pc-rv-mark { fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; }
+  .pc-rv-mark--held { fill: var(--paper); }
+  .pc-rv-mark--ring { fill: var(--panel); stroke-width: 2.5; }
+  .pc-rv-node text { fill: var(--ink); font: 600 12px/1 var(--font-main); }
+  .pc-rv-figure[data-enhanced] .pc-rv-node:not([data-lit]) .pc-rv-mark { fill: var(--panel); stroke: var(--soft-line); }
+  .pc-rv-figure[data-enhanced] .pc-rv-node:not([data-lit]) text { fill: var(--muted); }
+  @media (max-width: 900px) { .pc-rv-reading { grid-template-columns: minmax(0, 1fr); } .pc-rv-figure { position: static; order: -1; } }
+
+  /* R3: a question chosen; the investigations it concerns come forward. */
+  .pc-rv-choices { margin: 0 0 var(--space-3); }
+  .pc-rv-emerging { min-height: 3rem; }
+  .pc-rv-emerge { display: block; width: 100%; max-width: 40rem; height: auto; margin: var(--space-2) 0; }
+  .pc-rv-proposal { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .pc-rv-arm text { fill: var(--ink); font: 600 13px/1 var(--font-main); }
+  .pc-rv-arm[data-chosen] .pc-rv-proposal { stroke: var(--ink); stroke-dasharray: none; }
+  .pc-rv-works { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .pc-rv-works button { margin-right: var(--space-2); }
+  .pc-rv-workline { margin: var(--space-1) 0 0 var(--space-4); }
+
+  @media (forced-colors: active) { .pc-rv-mark { fill: CanvasText; stroke: CanvasText; } .pc-rv-depth > span[data-on] { background: CanvasText; } .pc-rv-node text, .pc-rv-arm text { fill: CanvasText; } }
+}

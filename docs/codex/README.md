@@ -55,6 +55,8 @@ Its gate ledger, acceptance status and C1 seed audit are in [DEC-13-LIVING-SPIRA
 
 **Origination, 14 December:** orange introduces the owner's why and how (PC-WD-04 Structural Revision v3, adopted). The inventory of orange already on the site, I44's selection and admission contract, the origination study and the gates: [DEC-14-ORIGINATION.md](DEC-14-ORIGINATION.md).
 
+**Intentional revelation, 15 December (the owner's direction):** a governing principle across the site, attentional integrity as a gate criterion, and comparative specimens of revealing investigations, questions, relationships and perspectives at different depths: [DEC-16-INTENTIONAL-REVELATION.md](DEC-16-INTENTIONAL-REVELATION.md).
+
 **Creative and Experiential Amendment, 15 December (proposed for owner review):** the reconciliation of the amendment and its eight visual references against the branch, under three headings: what exists, what needs a localized extension, and what is missing. Also the three integrated C3 specimens (the homepage band, Claims operations, the Atlas), the instrument contract and candidates, and the owner decisions: [DEC-15-CREATIVE-AMENDMENT.md](DEC-15-CREATIVE-AMENDMENT.md).
 
 **Authority boundary, 14 December:** a proposal, for the owner, to separate agent development capabilities from owner-controlled release authorization, with what was observed and what only the owner can change: [DEC-14-AUTHORITY-BOUNDARY.md](DEC-14-AUTHORITY-BOUNDARY.md). It changes nothing by itself.
