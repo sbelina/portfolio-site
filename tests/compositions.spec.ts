@@ -337,3 +337,49 @@ test('revelation specimens: noindex; every layer in the page without JavaScript;
     } finally { await context.close() }
   }
 })
+
+test('revelation R4: an authored foreground; three sibling layers, closed, each naming what it holds; opened in any order; the evidence layer keeps every released statement with its limit', async ({ browser }) => {
+  const path = '/system/compositions/intentional-revelation/'
+  const released = claims.investigation!.statements
+  {
+    const { context, page } = await open(browser, { javaScriptEnabled: false })
+    try {
+      await page.goto(`${origin}${path}`)
+      const r4 = page.locator('section[aria-labelledby="pc-rv-r4"]')
+      // The foreground is the case's own approved summary; nothing beneath it is open, and nothing is nested in anything else.
+      await expect(r4.locator('.pc-rv-foreground')).toContainText(words(plainText(claims.summary)))
+      await expect(r4.locator('.pc-rv-access-layer')).toHaveCount(3)
+      await expect(r4.locator('.pc-rv-access-layer[open]')).toHaveCount(0)
+      await expect(r4.locator('.pc-rv-access-layer .pc-rv-access-layer')).toHaveCount(0)
+      for (const summary of await r4.locator('.pc-rv-access-layer > summary .pc-rv-inside').allTextContents()) expect(summary.trim().length).toBeGreaterThan(0)
+      // Every released statement is in the evidence layer, in the release's order, with its own limitation beside it.
+      const items = r4.locator('.pc-rv-access-layer').nth(1).locator('ul').first().locator('> li')
+      await expect(items).toHaveCount(released.length)
+      for (const [n, statement] of released.entries()) {
+        await expect(items.nth(n).locator('.pc-rv-limit')).toHaveText(`Limit: ${statement.limitation}`)
+        expect(words(await items.nth(n).textContent() ?? '')).toContain(words(plainText(statement.text)))
+      }
+      await expect(r4.locator('.pc-rv-orbits')).toHaveAttribute('aria-label', 'Layers opened so far: 0 of 3.')
+    } finally { await context.close() }
+  }
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+    const { context, page, errors } = await open(browser, { viewport })
+    try {
+      await page.goto(`${origin}${path}`)
+      const r4 = page.locator('section[aria-labelledby="pc-rv-r4"]')
+      const layers = r4.locator('.pc-rv-access-layer')
+      // Relationships first, then Inquiry, by keyboard: no layer waits for another, and the orbits name what has been opened.
+      for (const [n, expected] of [[2, '1 of 3 (Relationships)'], [0, '2 of 3 (Inquiry, Relationships)']] as const) {
+        const summary = layers.nth(n).locator('> summary')
+        await summary.focus()
+        await expect(summary).toBeFocused()
+        await page.keyboard.press('Enter')
+        await expect(layers.nth(n)).toHaveJSProperty('open', true)
+        await expect(r4.locator('.pc-rv-orbits')).toHaveAttribute('aria-label', `Layers opened so far: ${expected}.`)
+      }
+      await expect(layers.nth(1)).toHaveJSProperty('open', false)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  }
+})

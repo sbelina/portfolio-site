@@ -2,6 +2,7 @@ import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
 import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
 import { compositionPaths, publicStaticRoutes } from '../src/public-routes'
+import { revelationSlug } from '../src/content/revelation'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
@@ -91,6 +92,13 @@ const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths
 // specimen pages are review surfaces: an unadopted selection shows as an attributed proposal there, and nowhere else.
 const origins = originDisplays(originRegistry(projection.entries), 'review')
 Object.assign(questionFieldData, { origins })
+// Intentional revelation, R4 (DEC-16): the foreground and the evidence layer, from the approved Claims entry as released.
+const revelationEntry = projection.entries.find(entry => entry.slug === revelationSlug)
+const revelationData = revelationEntry?.investigation ? {
+  summary: revelationEntry.summary,
+  statements: revelationEntry.investigation.statements.map(({ id, kind, text, limitation }) => ({ id, kind, text, limitation })),
+  implications: revelationEntry.investigation.decision?.implications.map(({ kind, text }) => ({ kind, text })) ?? [],
+} : undefined
 const questionHrefs = new Map(questionFieldData.cases.map(item => [item.slug, item.href]))
 const questionFieldInput = {
   investigations: fieldInvestigations.filter(item => questionHrefs.has(item.slug)).map(item => ({ ...item, href: questionHrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
@@ -168,7 +176,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' || kind === 'revelation' ? { questions: questionFieldData } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })

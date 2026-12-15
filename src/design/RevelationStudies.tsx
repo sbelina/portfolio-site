@@ -5,6 +5,7 @@ import { caseNames } from '../content/primary-evidence'
 import { fieldInvestigations, perspectives, questionFieldCopy as qcopy, type FieldElement, type FieldInvestigation } from '../content/question-field'
 import { revelationCopy as copy, revelationQuestions, revelationSlug } from '../content/revelation'
 import { FigureNote } from './FigureNote'
+import { implicationLabels, kindLabels } from '../reading/InvestigationNarrative'
 import type { QuestionFieldData } from './QuestionField'
 
 /**
@@ -184,7 +185,7 @@ function ByInterest({ cases }: { cases: Cases }) {
 }
 
 /** The specimen page (/system/compositions/intentional-revelation/, noindex). */
-export function RevelationStudies({ data }: { data?: QuestionFieldData }) {
+export function RevelationStudies({ data, revelation }: { data?: QuestionFieldData; revelation?: RevelationData }) {
   const cases = data?.cases ?? []
   const investigation = fieldInvestigations.find(item => item.slug === revelationSlug)!
   return <>
@@ -199,5 +200,68 @@ export function RevelationStudies({ data }: { data?: QuestionFieldData }) {
     <ByDepth investigation={investigation} cases={cases}/>
     <ByReading investigation={investigation}/>
     <ByInterest cases={cases}/>
+    <ByAccess investigation={investigation} cases={cases} data={revelation}/>
   </>
+}
+
+/** R4's data: the foreground and the evidence layer, from the approved release entry at prerender. */
+export type RevelationData = {
+  summary: string
+  statements: readonly { id: string; kind: keyof typeof kindLabels; text: string; limitation: string }[]
+  implications: readonly { kind: keyof typeof implicationLabels; text: string }[]
+}
+type Layer = 'inquiry' | 'evidence' | 'relationships'
+const layerOrder: readonly Layer[] = ['inquiry', 'evidence', 'relationships']
+
+/**
+ * The orbits: the foreground at the centre, a ring for each layer of access. A ring brightens once its layer has been
+ * opened, in whatever order. It marks what has been visited, not progress through a sequence; a faint ring is a layer
+ * not yet opened.
+ */
+function Orbits({ opened }: { opened: ReadonlySet<Layer> }) {
+  return <svg className="pc-rv-orbits" viewBox="0 0 120 120" role="img" aria-label={`${copy.r4.orbit}: ${opened.size} of ${layerOrder.length}${opened.size ? ` (${layerOrder.filter(layer => opened.has(layer)).map(layer => copy.r4.layers[layer].title).join(', ')})` : ''}.`}>
+    {layerOrder.map((layer, n) => <ellipse key={layer} className="pc-rv-orbit" data-open={opened.has(layer) || undefined} cx={60} cy={60} rx={24 + n * 16} ry={14 + n * 10} transform="rotate(-24 60 60)"/>)}
+    <circle className="pc-rv-core" cx={60} cy={60} r={7}/>
+  </svg>
+}
+
+/** R4 · an authored foreground; inquiry, evidence and relationships beneath it, as siblings, opened in any order. */
+export function ByAccess({ investigation, cases, data }: { investigation: FieldInvestigation; cases: Cases; data?: RevelationData }) {
+  const [opened, setOpened] = useState<ReadonlySet<Layer>>(new Set())
+  const toggle = (layer: Layer) => (event: React.SyntheticEvent<HTMLDetailsElement>) => { const open = event.currentTarget.open; if (open) setOpened(now => new Set([...now, layer])) }
+  const work = cases.find(item => item.slug === investigation.slug)
+  const questions = investigation.elements.filter(element => element.kind === 'question')
+  const leads = leadsFrom(investigation.slug)
+  const others = new Set(leads.flatMap(item => item.others.map(link => link.slug)))
+  const L = copy.r4.layers
+  return <section className="pc-rv-specimen" aria-labelledby="pc-rv-r4">
+    <h2 id="pc-rv-r4">{copy.r4.title}</h2>
+    <p className="pc-rv-condition">{copy.r4.condition}</p>
+    <div className="pc-rv-access">
+      <Orbits opened={opened}/>
+      <article className="pc-rv-foreground" aria-label={copy.r4.foreground}>
+        <p className="pc-rv-name">{caseNames[investigation.slug]}</p>
+        {work ? <h3 className="pc-rv-work"><a href={publicPath(work.href)}><Stressed text={work.title} heading/></a></h3> : null}
+        {data ? <p><Stressed text={data.summary}/></p> : null}
+      </article>
+    </div>
+    <div className="pc-rv-access-layers">
+      <details className="pc-rv-access-layer" onToggle={toggle('inquiry')}>
+        <summary><span className="pc-rv-layer-title">{L.inquiry.title}</span> <span className="pc-rv-inside">{L.inquiry.inside(questions.length)}</span></summary>
+        <ul>{questions.map(element => <li key={element.id}><span className="pc-rv-question">{element.label}</span> <span className="pc-rv-attribution">({attribution(element)})</span></li>)}</ul>
+      </details>
+      <details className="pc-rv-access-layer" onToggle={toggle('evidence')}>
+        <summary><span className="pc-rv-layer-title">{L.evidence.title}</span> <span className="pc-rv-inside">{L.evidence.inside(data?.statements.length ?? 0, data?.implications.length ?? 0)}</span></summary>
+        <ul>{data?.statements.map(statement => <li key={statement.id}><span className="pc-rv-kind">{kindLabels[statement.kind]}</span> <Stressed text={statement.text}/> <span className="pc-rv-attribution pc-rv-limit">Limit: {statement.limitation}</span></li>)}</ul>
+        <ul>{data?.implications.map(item => <li key={item.text} data-kind={item.kind}><span className="pc-rv-kind">{implicationLabels[item.kind]}</span> <Stressed text={item.text}/></li>)}</ul>
+      </details>
+      <details className="pc-rv-access-layer" onToggle={toggle('relationships')}>
+        <summary><span className="pc-rv-layer-title">{L.relationships.title}</span> <span className="pc-rv-inside">{L.relationships.inside(others.size)}</span></summary>
+        {leads.map(({ perspective, others: links }) => <div key={perspective.id} className="pc-rv-lead">
+          <p className="pc-rv-question">{perspective.label} <span className="pc-rv-attribution">({qcopy.source[perspective.source]})</span></p>
+          <ul>{links.map(link => { const other = cases.find(item => item.slug === link.slug); return <li key={link.slug + link.element}>{other ? <a href={publicPath(other.href)}>{caseNames[link.slug]}</a> : caseNames[link.slug]}: {link.why}</li> })}</ul>
+        </div>)}
+      </details>
+    </div>
+  </section>
 }

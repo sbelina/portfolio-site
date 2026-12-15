@@ -62,5 +62,22 @@
   .pc-rv-works button { margin-right: var(--space-2); }
   .pc-rv-workline { margin: var(--space-1) 0 0 var(--space-4); }
 
-  @media (forced-colors: active) { .pc-rv-mark { fill: CanvasText; stroke: CanvasText; } .pc-rv-depth > span[data-on] { background: CanvasText; } .pc-rv-node text, .pc-rv-arm text { fill: CanvasText; } }
+  /* R4: an authored foreground with the orbits beside it; three sibling layers beneath, opened in any order. */
+  .pc-rv-access { display: grid; grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr); gap: var(--space-5); align-items: center; max-width: 52rem; }
+  .pc-rv-orbits { display: block; width: 100%; height: auto; }
+  .pc-rv-orbit { fill: none; stroke: var(--soft-line); stroke-width: 1.25; }
+  .pc-rv-orbit[data-open] { stroke: var(--ink); stroke-width: 2; }
+  .pc-rv-core { fill: var(--ink); }
+  .pc-rv-foreground .pc-rv-work { margin-bottom: var(--space-2); }
+  .pc-rv-foreground p:last-child { max-width: 60ch; margin: 0; }
+  .pc-rv-access-layers { display: grid; gap: var(--space-2); max-width: 52rem; margin-top: var(--space-4); }
+  .pc-rv-access-layer { padding: 0 var(--space-3); border: 1px solid var(--line); background: var(--panel); }
+  .pc-rv-access-layer > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: 2.75rem; cursor: pointer; }
+  .pc-rv-access-layer > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .pc-rv-access-layer ul { display: grid; gap: var(--space-3); margin: 0 0 var(--space-3); padding: 0; list-style: none; max-width: 68ch; }
+  .pc-rv-access-layer .pc-rv-kind { display: block; min-width: 0; }
+  .pc-rv-limit { display: block; }
+  @media (max-width: 40rem) { .pc-rv-access { grid-template-columns: minmax(4.5rem, 6rem) minmax(0, 1fr); gap: var(--space-3); } }
+
+  @media (forced-colors: active) { .pc-rv-orbit, .pc-rv-orbit[data-open] { stroke: CanvasText; } .pc-rv-core { fill: CanvasText; } .pc-rv-mark { fill: CanvasText; stroke: CanvasText; } .pc-rv-depth > span[data-on] { background: CanvasText; } .pc-rv-node text, .pc-rv-arm text { fill: CanvasText; } }
 }

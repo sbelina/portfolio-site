@@ -110,6 +110,27 @@ Sent as one message. SHA-256 `f1817c34dd1ee6aeee154b47ec85c62504d2bdff9811a5b430
 | R1 · By the visitor's depth | The visitor asks for the next layer | Nesting: four native disclosures, one inside the other. Each summary says what it holds, and a depth gauge (●○○○) says how deep it is |
 | R2 · By reading | The visitor reaches the passage | Selective illumination: a figure beside the text lights each element as its passage is read. What lies ahead stays drawn, quieter |
 | R3 · By interest | The visitor chooses a question | Geography emerging: the investigations a question concerns come forward, each with the passage that connects it. Each connection is marked as a proposal |
+| R4 · Layers of access, in any order | The visitor opens any layer, in any order | An authored foreground (the case's approved title and summary). Beneath it are three sibling disclosures: inquiry, evidence (every released statement with its limit, and the decision's implications) and relationships. A ring for each layer darkens once that layer has been opened |
+
+### The owner's two references for R4 (15 December)
+
+After R1–R3, the owner sent two images with no text. They are uploads, not committed, and recorded by SHA-256 only:
+
+| SHA-256 | Shows |
+|---|---|
+| `87929f7f2c7f9354a42c9ad628a230d97be1b2b84afd10e34b5123eec080a96f` | The intended experience, drawn as orbits: what draws a visitor in at the centre, what awaits discovery around it |
+| `f3f0ed08daddec4cf9830e58aa5687f64446f1297b7c7a179a96af584b52020d` | The architecture beneath that experience: four layers, narrative, inquiry, evidence and relationships |
+
+**Taken from them:**
+- The layers are layers of access, not four required sections of a page.
+- The deeper layers have no prescribed order.
+- The foreground is the owner's authored narrative.
+
+R1 nests its layers, so it imposes an order: the evidence can't be reached before the question. R4 tests the references' structure instead. R1 stays for comparison.
+
+**Not taken:**
+- **Wording.** The images' wording reads as commentary addressed to the owner, so none of it is site copy. R4's condition is written in this record's own words.
+- **Colours.** One image says its colours are illustrative, not proposed semantic assignments, so R4 assigns no colour to any layer. The rings use ink and the soft line.
 
 ### Measured: computational verification
 
@@ -125,14 +146,21 @@ These are measurements, not human evaluation. Taken on the production build, at 
 | R3, no question chosen | 70 | 3 | 268 / 403 |
 | R3, a question chosen | 126 | 6 | 596 / 759 |
 | R3, a work chosen | 155 | 7 | 650 / 895 |
+| R4, nothing opened (the foreground) | 129 | 4 | 557 / 825 |
+| R4, inquiry only | 223 | 4 | 810 / 1,295 |
+| R4, evidence only | 486 | 4 | 1,875 / 2,789 |
+| R4, relationships only | 169 | 6 | 678 / 1,081 |
+| R4, all three | 620 | 6 | 2,195 / 3,430 |
 
+- **Counting:** each row counts the whole specimen, its heading and condition included (for R4, 61 of the 129 words).
+- **R4's evidence layer** is the longest single layer on the page: 10 statements, each with its limit, and 3 implications.
 - **R2:** with the section's heading at the bottom of the screen, nothing is lit yet. At the sixth passage, 6 of 9 elements are lit.
 - **R0, for comparison:** the question field opens with the whole figure and its full console.
 - **Robustness:**
-  - Without JavaScript, every layer is in the page: R1's four disclosures, all 9 of R2's elements lit, and R3's three questions each with their works.
+  - Without JavaScript, every layer is in the page: R1's four disclosures, all 9 of R2's elements lit, R3's three questions each with their works, and R4's three layers, closed, with every released statement in the evidence layer.
   - Lighting in R2 is a change of state, not motion, so it is the same with reduced motion.
   - No horizontal scrolling at either width, and no script errors.
-- **Keyboard:** each R1 layer opens with Enter on its summary. R3's questions and works are buttons.
+- **Keyboard:** each R1 and R4 layer opens with Enter on its summary. R3's questions and works are buttons. R4's rings are one image whose text names the layers opened so far ("Layers opened so far: 2 of 3 (Inquiry, Relationships)").
 - **Tests:** `tests/compositions.spec.ts`, "revelation specimens", checks:
   - every element shown is its record's label;
   - every interpretive question carries its attribution;
@@ -142,6 +170,12 @@ These are measurements, not human evaluation. Taken on the production build, at 
 
   It passes on Chromium (repeated), WebKit and Firefox.
 
+  "revelation R4" checks:
+  - the foreground is the case's approved summary;
+  - the three layers are siblings, closed, each naming what it holds;
+  - every released statement is in the evidence layer, in the release's order, with its own limitation;
+  - opened by keyboard out of order (relationships first, then inquiry), the rings' text names exactly the layers opened, and the evidence layer stays closed.
+
 ### Attentional integrity: an agent's reading, evidence for the owner's judgment
 
 | | What is communicated first | What is available but withheld | What invites more, and what it makes possible | Risk |
@@ -150,6 +184,7 @@ These are measurements, not human evaluation. Taken on the production build, at 
 | R1 | One work: its title and the situation it found | The question, how understanding developed, where it leads, the field | Each summary names what it holds and how deep it is. A visitor who opens all four can follow an inquiry from situation to open question, then to other work | Depth is in the page, but a visitor who never opens a layer never meets the question. A layer that states an outcome must carry its qualification in the same layer |
 | R2 | The inquiry's whole shape (the figure), and the passage being read | Nothing is withheld; what is ahead is only quieter | The figure shows how far through the inquiry the reader is and what remains | Needs a long passage to be meaningful. On a phone the figure sits above the text, so the lighting is seen less |
 | R3 | Three questions | Every work, until a question is chosen | Choosing a question brings forward the works it concerns and why. Choosing a work adds the question it is placed by | Three questions are a curated entry, an authored choice. The connections are Claude's proposals and say so |
+| R4 | The foreground: one work's title and what it found, as approved | The inquiry, the evidence and the relationships, each behind its own summary | Each summary names what it holds and how much. A visitor can go to the evidence without the questions, or to other work without either | The foreground states an outcome ("in use in all four offices") whose limit is in the evidence layer, not beside it. The guarantee below asks for a material qualification in the layer that states the claim; whether this one is material is the owner's judgment. Opened, the evidence layer adds 357 words |
 
 **Capabilities shown without being named.** R1 and R3 show the practice in action, reasoning from a situation to a question to a change, and connecting work by shared questions, without stating "I investigate…".
 
@@ -173,7 +208,9 @@ Report observations by specimen, never a score of the specimen's quality.
   - R2 suits long narrative passages: a case's *How I knew*, essays.
   - R3 suits entries into exploration.
 - **The guarantee to keep everywhere:** essential meaning and material qualifications stay in the layer that states the claim, and no layer is reachable only by a hidden gesture.
-- **Not proposed:** a new template or taxonomy. These are three conditions, used where each enriches understanding.
+- **Order is a choice, not a default.** R1 decides what comes before what. R4 decides only what comes first: the foreground is authored, and the rest is the visitor's to take in any order. R4 matches the references; R1 suits a passage whose meaning depends on sequence.
+- **R4 suits case pages,** whose *How I know* sections already separate evidence from narrative, and the Work index.
+- **Not proposed:** a new template or taxonomy. These are four conditions, used where each enriches understanding.
 
 ### Owner decisions
 
@@ -181,4 +218,6 @@ Report observations by specimen, never a score of the specimen's quality.
 2. Whether the question field should be introduced through R3's question-first entry, or reached at the end of R1's depth.
 3. Which three questions to offer first. These are Claude's selection: two generative proposals and one question from the work.
 4. Whether to run the evaluation protocol, and with whom.
+5. Whether R4's layers of access, in any order, replace R1's nesting where order isn't needed.
+6. Whether a foreground claim may keep its qualification in the evidence layer, or must carry it beside the claim.
 

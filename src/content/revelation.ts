@@ -46,5 +46,16 @@ export const revelationCopy = {
     none: 'Choose a question to see the investigations it concerns.',
     allNote: 'Without JavaScript, each question is shown with every investigation it concerns.',
   },
+  r4: {
+    title: 'R4 · Layers of access, in any order',
+    condition: 'Condition: an authored foreground, and beneath it three layers the visitor may open in any order: the inquiry, the evidence, and the relationships to other work. Nothing has to be read before anything else. Each ring stands for a layer: it darkens once that layer has been opened, and stays faint until then.',
+    foreground: 'The foreground',
+    layers: {
+      inquiry: { title: 'Inquiry', inside: (n: number) => `${n} questions, and how each is held` },
+      evidence: { title: 'Evidence', inside: (n: number, m: number) => `${n} statements with their limits; ${m} implication${m === 1 ? '' : 's'}` },
+      relationships: { title: 'Relationships', inside: (n: number) => `${n} other investigation${n === 1 ? '' : 's'}, by shared questions` },
+    },
+    orbit: 'Layers opened so far',
+  },
   attribution: 'Interpretive and generative questions are Claude’s readings, attributed and not reviewed; a present anchor is never the question first asked.',
 } as const

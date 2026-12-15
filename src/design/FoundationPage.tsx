@@ -25,7 +25,7 @@ import { foundationPages } from '../content/site-map'
 import { FieldStudies, type StudiesData } from './FieldStudies'
 import { SpiralSpecimen, type SpiralData } from './LivingSpiral'
 import { QuestionFieldSpecimen, type QuestionFieldData } from './QuestionField'
-import { RevelationStudies } from './RevelationStudies'
+import { RevelationStudies, type RevelationData } from './RevelationStudies'
 
 export { foundationPages }
 export type FoundationKind = keyof typeof foundationPages
@@ -444,7 +444,7 @@ function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; 
  * Data a foundation page reads from the approved case records. The prerender passes it in and writes it into the page
  * as JSON, so the client hydrates from the same values (src/design/client.tsx).
  */
-export type FoundationData = { practiceExample?: PracticeExample; studies?: StudiesData; spiral?: SpiralData; questions?: QuestionFieldData }
+export type FoundationData = { practiceExample?: PracticeExample; studies?: StudiesData; spiral?: SpiralData; questions?: QuestionFieldData; revelation?: RevelationData }
 
 export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data?: FoundationData }) {
   const [enhanced, setEnhanced] = useState(false)
@@ -454,6 +454,6 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   const openPiece = kind === 'observatory' && piece.visible
   return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'studies' || kind === 'spiral' || kind === 'questions' ? 'observatory' : surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
     <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>
-    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }
