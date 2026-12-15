@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { publicPath } from '../public-path'
+import { compositionPaths } from '../public-routes'
 import { Stressed } from '../content/emphasis'
 import { caseNames } from '../content/primary-evidence'
 import { fieldInvestigations, perspectives, questionFieldCopy as qcopy, type FieldElement, type FieldInvestigation } from '../content/question-field'
@@ -183,6 +184,7 @@ export function RevelationStudies({ data, revelation }: { data?: QuestionFieldDa
     <h1>{copy.title}</h1>
     <p className="pc-rv-intro">{copy.intro}</p>
     <p className="pc-rv-attribution">{copy.attribution}</p>
+    <p className="pc-rv-intro">{copy.integrated.text} <a href={publicPath(compositionPaths.integrated)}>{copy.integrated.link}</a></p>
     <section className="pc-rv-specimen pc-rv-baseline" aria-labelledby="pc-rv-r0">
       <h2 id="pc-rv-r0">{copy.baseline.title}</h2>
       <p>{copy.baseline.text} <a href={publicPath('/system/question-field/')}>{copy.baseline.link}</a></p>

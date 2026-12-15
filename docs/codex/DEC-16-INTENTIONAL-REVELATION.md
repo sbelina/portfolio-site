@@ -312,3 +312,55 @@ SHA-256 of the text as kept `f32299e8b1bced8b494a8f0aeeea713f0a942384f3946b6fc33
 5. **Scope.** The integration is a composition of one investigation, Claims operations, on a noindex address, beside the existing specimens. Published pages, the homepage and the case's own page are unchanged.
 6. **Writing.** No record relates the Claims investigation to a piece of writing, so the composition does not invent one.
 
+### The integrated composition
+
+**Page:** `/system/compositions/integrated/claims-operations/` (noindex). Code: `src/reading/IntegratedInvestigation.tsx`, `src/design/integrated.css`, the composition's own labels in `src/content/integrated.ts`, and its motion in `src/design/motion.css`. Linked from the specimens page and to it. It is built from the same approved entry as Specimen B, at its released revision. The published case page is unchanged.
+
+**How each capability is used, according to what this investigation communicates.** Claims is a change in the order of work: verification moved before payment.
+- **The encounter (authored).** The case's approved title, descriptor and summary, set large and complete on their own. The summary's outcome claim ("still in use in all four offices") has its qualifier one line beneath it, from the case's headline figure: "Measures distribution and continued use. Effectiveness was not measured." The contribution is one disclosure away. Two invitations lead in: to the reading, and to the question the work opens.
+- **Reading directs attention (R2).** Each passage's left rule darkens as it is reached; the text never changes. Beside the reading, the inquiry's elements fill in, and each links to its passage. *The order of work* is this case's own expression: two steps whose order the change reversed. Its rows are the blueprint's approved labels ("Before: pay → verify", "After: verify → pay"). The check, in the verification colour, slides to its place before payment when the reading reaches *What I did*. On phones, the same figure and the current chapter form a strip at the top of the reading.
+- **Contextual depth (R1).** What bears on a passage opens beside it:
+  - the method, at *How I knew*;
+  - the options considered, what was not owned and the service blueprint, at *What I did*;
+  - the measurements and limitations, at *What changed*.
+- **Evidence at the claim (R4).** Every released statement sits as one line under the passage it supports, marked by kind: a filled circle for what was seen, a ringed dot for an interpretation, a square for what was decided or recorded, a violet ring for an open question. Each opens to my part, its limit and its source with the source's own limit. The "Not established" limits stay visible beside the outcome, not behind a disclosure.
+- **Emerging interest opens other work (R3).** At the discovery ("Delivered ≠ verified.", set as Specimen B sets it), the question the field connects it by opens in place. It is marked as a generative proposal by Claude. It says why this work belongs to it, then which other investigations it concerns: dashed, because each link is a proposal. It links on to the question field.
+- **Where this leads (sustained).** The open question (Claude's wording, attributed), what I'd do differently, the practice areas the case shows (to Work, filtered), the next case on its reading path, and a way back to the beginning.
+- **Without JavaScript:** every passage is reached and every mark filled. The order figure rests at the result, and each disclosure opens natively. Motion only moves: the check, and the question's investigations sliding out. It runs only under `prefers-reduced-motion: no-preference`.
+
+**Measured** (production build). These are counts, not human evaluation:
+
+| | 1440 × 900 | 375 × 812 |
+|---|---|---|
+| The encounter | 81 words | 81 words |
+| First screen | 6 controls | 2 controls |
+| The page, disclosures closed | 1,138 words, 38 controls, 4,700 px | 1,017 words, 29 controls, 7,028 px |
+| Every disclosure opened | 2,612 words, 43 controls, 10,034 px | 2,440 words, 34 controls, 16,971 px |
+
+No horizontal scrolling at either width, and no script errors.
+
+**Test:** `tests/compositions.spec.ts`, "integrated composition", checks:
+- noindex;
+- the encounter is the approved summary, with its qualifier;
+- every released statement is under its own passage, with its own limit, and none is added;
+- the unproven limits are visible;
+- the question opens exactly the two works the record names;
+- every element is in the thread;
+- the order figure rests at the result without script, and turns from *before* to *after* at the change;
+- the invitation opens the question;
+- no overflow at 1440 and 375.
+
+**An agent's reading, evidence for the owner's judgment:**
+- **Attentional.** First comes the claim and what it means, then the way in. Withheld until asked for: method, options, ownership, blueprint, measurements, the evidence details and the connected work. Each says what it holds. The risk is density in *What I did*, where three layers and two statements meet one long passage.
+- **Expressive.** The order-of-work figure is specific to this case and would not suit another. Other investigations would need their own expression, not this one copied.
+- **Epistemic.** Every claim's evidence is beside it, and provenance is said separately for each kind: the case's words, Claude's wording, generative proposals, reconstructed figures.
+- **Computational.** The specs, at the end of this record's verification.
+- **Not run:** human evaluation, the screen-reader pass and the zoom pass.
+
+### Owner decisions on the integration
+
+7. Whether accessibility stays a separately reported gate criterion beside the four integrities (recommended: yes).
+8. Whether this composition's use of the four capabilities is the direction to develop, and what to change in it.
+9. Which investigation to compose next, to test that the expression changes with the character of the work. A suggestion: AI accessibility, whose question stayed open, or Vote Huntsville, whose change was a structure of information.
+10. Whether the composition's labels (`src/content/integrated.ts`, Claude's wording) are acceptable, or which to rewrite.
+

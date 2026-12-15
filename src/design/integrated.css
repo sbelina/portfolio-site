@@ -113,7 +113,9 @@
     .pc-int-aside { grid-column: 1; grid-row: auto; top: 0; z-index: 5; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); background: var(--paper); }
     .pc-int-text { grid-column: 1; grid-row: auto; }
     .pc-int-order { grid-row: span 2; padding: var(--space-2); }
-    .pc-int-order .pc-int-figure-title { margin-bottom: var(--space-1); }
+    .pc-int-order .pc-int-figure-title { margin-bottom: var(--space-1); font-size: .625rem; letter-spacing: .04em; white-space: nowrap; }
+    .pc-int-order .pc-int-tag { font-size: .5625rem; }
+    .pc-int-back { font-size: .8125rem; }
     .pc-int-order .pc-int-figure-note, .pc-int-thread { display: none; }
     .pc-int-here { display: block; margin: 0; font-size: .875rem; font-weight: 700; }
     .pc-int-passage { padding-left: var(--space-3); }

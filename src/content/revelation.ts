@@ -12,6 +12,7 @@ export const revelationCopy = {
   kicker: 'Intentional revelation · comparative specimens · 15 December 2026 · for review by Sami Belina, not the homepage',
   title: 'When does showing more become meaningful?',
   intro: 'Sami Belina asked, on 15 December, for specimens of intentional revelation: an authored encounter that rewards curiosity with depth. The three specimens below reveal the same approved material, the question field’s records of one investigation and of the questions that connect investigations. Only the condition under which the next layer appears differs. Every layer is in the page without JavaScript, and nothing is shown that the case pages and the question field do not already state.',
+  integrated: { text: 'The owner approved these four as capabilities to integrate. Their integration, on one investigation:', link: 'Claims operations, an integrated composition' },
   baseline: {
     title: 'R0 · Everything at once (the baseline)',
     text: 'The question field places all nine investigations, their questions and their relationships in one figure, with every control available from the start. It stays as it is, for comparison.',
