@@ -500,6 +500,9 @@ test('Explore conditions: fixtures change one condition at a time and say they a
     await tool(page, spiralLensCopy.knowledge.label).click()
     await expect(page.locator('.pc-spiral-fixtures')).toHaveCount(0)
     const point = page.locator(`.pc-spiral-points [data-point="${destinations[0].id}"]`)
+    // This checks the keyboard path: take the pointer off the figure first. Focus scrolls the page, and a pointer
+    // left where the last click landed can end up over a domain label, whose hover then rightly takes the inspector.
+    await page.mouse.move(1, 1)
     await point.focus()
     await expect(page.locator('.pc-spiral-evidence li')).toHaveText([...spiralCopy.sources.destination])
     await expect(page.locator('.pc-spiral-inspector')).toContainText(spiralCopy.placed(zoneNames[spiralPlacements[destinations[0].id]]))
