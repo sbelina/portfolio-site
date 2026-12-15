@@ -2,6 +2,10 @@
 
 Producing Curiosity is Sami Belina's applied human systems research and strategy portfolio and field journal. **Test → Show → Enable** is the professional practice; **Related. Not equivalent.** is the intellectual signature; **How I Know** is the evidence commitment. Help visitors understand the questions, evidence, decisions, contributions, and limits behind the work.
 
+## Governing specification
+
+Sami Belina adopted **PC-WD-04 Active Directive**. Apply the owner's subsequent scoped rulings and the directive ahead of conflicting historical guidance below. Retain evidence, privacy, authorship and release safeguards. Keep the private sources outside Git. See the [reconciliation and review scope](docs/codex/ENCOUNTER-REVIEW.md). Evaluate expressive, attentional, epistemic and computational integrity and accessibility independently. Proposals and passing checks confer no approval to publish.
+
 ## Start here
 
 Read [the Codex context index](docs/codex/README.md), then the documents relevant to the requested task. For page architecture or content editing, read the full [IA and backend brief](docs/codex/IA-AND-BACKEND-BRIEF.md), [product context](docs/codex/PRODUCT-CONTEXT.md), and [implementation plan](docs/codex/IMPLEMENTATION-PLAN.md).

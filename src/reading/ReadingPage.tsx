@@ -13,7 +13,7 @@ import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
-import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork } from '../content/primary-evidence'
+import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
@@ -203,7 +203,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
-      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published/> : entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
+      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published section={here}/> : entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
@@ -219,6 +219,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       {showExtraEvidence ? <section id="evidence" className="reading-extra-evidence"><h2>Evidence and provenance</h2>{extraEvidence.map(evidence => <EvidenceDisclosure evidence={evidence} key={evidence.id} />)}</section> : null}
       <Connections entry={entry} projection={page.projection} />
       {page.related && entry.slug ? <NextActions slug={entry.slug} related={page.related}/> : null}
+      {!page.fixture && !page.candidate && !page.composition && selectedSlugs.some(slug => slug === entry.slug) ?
+        <p className="reading-back"><a href={publicPath('/#selected-work')}>Selected investigations on the homepage</a></p> : null}
       <p className="reading-back">{inquiry && page.inquirySpacePath ? <a href={publicPath(page.inquirySpacePath)}>← Return to {inquirySpaceTitle}</a> : <a href={publicPath("/investigations/")}>← All case studies</a>}</p>
     </article>
   )

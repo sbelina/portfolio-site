@@ -4,7 +4,7 @@ import { PracticeInMotion } from './design/PracticeInMotion'
 import { RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
-import { caseLabel, caseLabels, caseNames, practiceExampleOf, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
+import { caseLabel, caseLabels, caseNames, practiceExampleOf, selectedInvestigations, selectedSlugs, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
@@ -50,6 +50,28 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
     window.addEventListener('hashchange', followLegacyFragment)
     return () => { window.removeEventListener('hashchange', followLegacyFragment); window.removeEventListener('hashchange', openTarget) }
   }, [])
+  // Both the header and the live field can settle after native fragment navigation.
+  // Follow their layout only until the visitor takes control. Preserve browser Back restoration.
+  useEffect(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (location.hash !== '#selected-work' || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
+    const section = document.getElementById('selected-work')
+    const header = document.querySelector('.pc-header')
+    const hero = document.querySelector('.pc-hero')
+    if (!section || !header || !hero) return
+    const observer = new ResizeObserver(() => {
+      if (header.getBoundingClientRect().bottom > 0 && location.hash === '#selected-work')
+        section.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    observer.observe(header)
+    observer.observe(hero)
+    const controller = new AbortController()
+    const cancel = () => { observer.disconnect(); controller.abort() }
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange', 'pagehide']) {
+      window.addEventListener(event, cancel, { signal: controller.signal, passive: true })
+    }
+    return cancel
+  }, [])
   return <><CurrentShell route="/">
     <div className="build-index">
       {/* 1 · Identity, value and contact (owner, 9 December) over the living field (PC-EX-01 living-field candidate,
@@ -77,7 +99,10 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           <p className="pc-selected-title" style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></p>
           <p><Stressed text={entry.summary}/></p>
           {entry.status ? <p className="pc-selected-status"><CaseStatus status={entry.status}/></p> : null}
-          <p className="pc-selected-links"><a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Read the case study: {(entry.slug && caseNames[entry.slug]) ?? plainText(entry.title)}</a></p>
+          <p className="pc-selected-links">
+            <a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Read the case study: {(entry.slug && caseNames[entry.slug]) ?? plainText(entry.title)}</a>
+            {entry.slug && selectedSlugs.some(slug => slug === entry.slug) ? <a href={publicPath(entry.path + '#how-i-knew')}>How I knew<span className="pc-sr-only"> · {caseNames[entry.slug]}</span></a> : null}
+          </p>
         </li>)}</ul>
         {/* Two curated paths (evidence directive, 9 December; D02): plain links to anchors on Work. */}
         {paths.length ? <div className="pc-paths">
