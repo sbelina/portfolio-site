@@ -457,7 +457,7 @@ export function QuestionFieldSpecimen({ data }: { data?: QuestionFieldData }) {
     <section className="pc-section" aria-labelledby="pc-qf-mappings">
       <h2 id="pc-qf-mappings"><Stressed text={review.mappings.title} heading/></h2>
       <p>{review.mappings.intro}</p>
-      <div className="pc-qf-table"><table>
+      <div className="pc-qf-table" role="region" aria-labelledby="pc-qf-mappings" tabIndex={0}><table>
         <thead><tr>{review.mappings.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
         <tbody>{review.mappings.rows.map(([term, ...cells]) => <tr key={term}><th scope="row">{term}</th>{cells.map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody>
       </table></div>
@@ -475,7 +475,7 @@ export function QuestionFieldSpecimen({ data }: { data?: QuestionFieldData }) {
     <section className="pc-section" aria-labelledby="pc-qf-compare">
       <h2 id="pc-qf-compare"><Stressed text={review.compare.title} heading/></h2>
       <p>{review.compare.intro}</p>
-      <div className="pc-qf-table"><table>
+      <div className="pc-qf-table" role="region" aria-labelledby="pc-qf-compare" tabIndex={0}><table>
         <thead><tr>{review.compare.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
         <tbody>{review.compare.rows.map(([term, ...cells]) => <tr key={term}><th scope="row">{term}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
       </table></div>

@@ -21,6 +21,7 @@
   }
   .pc-spiral-copy { min-width: 0; padding-inline: var(--band-inset); }
   .pc-spiral-copy .pc-identity { margin-bottom: var(--space-3); }
+  .pc-spiral-copy .pc-spiral-studies { margin-top: var(--space-4); }
   .pc-spiral-copy h1 { max-width: 19ch; margin: 0 0 var(--space-5); font-size: clamp(1.75rem, 3.3vw, 3.2rem); line-height: 1.12; text-wrap: balance; }
   .pc-spiral-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin: 0; }
 
@@ -59,10 +60,11 @@
   .pc-spiral-detail, .pc-spiral-motion, .pc-spiral-weather p, .pc-spiral-inspector p { color: var(--muted); }
   .pc-spiral-set, .pc-spiral-tools, .pc-spiral-weather { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
   .pc-spiral-set legend { float: left; margin-right: var(--space-2); padding: 0; color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-  .pc-spiral-console :is(button, select) { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
-  .pc-spiral-console :is(button, select):hover { border-color: var(--signal); color: var(--signal); }
+  :is(.pc-spiral-console, .pc-spiral-copy) :is(button, select) { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+  :is(.pc-spiral-console, .pc-spiral-copy) :is(button, select):hover { border-color: var(--signal); color: var(--signal); }
   .pc-spiral-console select:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .pc-spiral-console button[aria-pressed="true"] { border-color: var(--signal); background: var(--panel-2); color: var(--signal); }
+  :is(.pc-spiral-console, .pc-spiral-copy) button[aria-pressed="true"] { border-color: var(--signal); background: var(--panel-2); color: var(--signal); }
+  .pc-spiral-copy button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
   .pc-spiral-tools label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.75rem; color: var(--muted); }
   .pc-spiral-inspector { align-content: start; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--signal); background: var(--panel); }
   .pc-spiral-kind { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }

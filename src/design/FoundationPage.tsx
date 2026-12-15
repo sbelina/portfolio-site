@@ -453,7 +453,7 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible
   return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'studies' || kind === 'spiral' || kind === 'questions' ? 'observatory' : surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
-    <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>
+    {data.spiral?.encounter ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
     {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }

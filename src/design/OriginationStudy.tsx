@@ -113,9 +113,9 @@ export function OriginationStudy({ origins, hero, setHero }: { origins: OriginDi
       </li> })}
       {Object.entries(noOrigin).map(([slug, why]) => <li key={slug}><span className="pc-qf-what">{caseNames[slug]}</span> <span className="pc-qf-status">{why}</span></li>)}
     </ul>
-    <h3><Stressed text={copy.compare.title} heading/></h3>
+    <h3 id="pc-origin-compare"><Stressed text={copy.compare.title} heading/></h3>
     <p>{copy.compare.intro}</p>
-    <div className="pc-qf-table"><table>
+    <div className="pc-qf-table" role="region" aria-labelledby="pc-origin-compare" tabIndex={0}><table>
       <thead><tr>{copy.compare.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
       <tbody>{copy.compare.rows.map(([term, ...cells]) => <tr key={term}><th scope="row">{term}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
     </table></div>
