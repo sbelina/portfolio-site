@@ -1,7 +1,7 @@
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
-import { IntegratedInvestigation } from './IntegratedInvestigation'
+import { IntegratedBody, IntegratedInvestigation, integratedContents, integratedSlugs } from './IntegratedInvestigation'
 import { CaseStatus } from './CaseStatus'
 import { professionalFunctions, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
@@ -153,8 +153,11 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const here = useCurrentSection('.reading-contents a[href^="#"]')
   const mark = (id: string) => here === id ? 'location' as const : undefined
   const roles = entry.kind === 'investigation' && !page.fixture && !page.candidate && entry.slug ? caseRoles[entry.slug] : undefined
+  // The integrated reading (owner, 15 December; DEC-16) on the investigations composed that way; every other case keeps its narrative.
+  const integrated = !!entry.investigation && !!entry.slug && !page.fixture && !page.candidate && !page.composition && integratedSlugs.includes(entry.slug)
+  const contents = entry.investigation ? integrated ? integratedContents(entry.investigation) : narrativeContents(entry.investigation) : []
   return (
-    <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`} data-composition={page.composition}>
+    <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`} data-composition={page.composition ?? (integrated ? 'integrated' : undefined)}>
       {page.composition ? <p className="reading-specimen-notice" role="note">Specimen B · a composition for review by Sami Belina, not the published page. The words are the approved case at revision {entry.revision}; only how they are composed differs. <a href={publicPath(entry.path)}>Read the published case</a></p> : null}
       <nav className="reading-breadcrumbs" aria-label="Breadcrumb">
         <a href={publicPath("/")}>Home</a><span aria-hidden="true">/</span>
@@ -182,7 +185,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         {showContribution ? <section className="reading-contribution" id="contribution" aria-labelledby="reading-contribution-title">
           <h2 id="reading-contribution-title">Contribution and scope</h2>
           <p><Stressed text={entry.contribution!}/></p>
-          {entry.kind === 'investigation' && !page.fixture && !page.candidate ? <CaseScope slug={entry.slug} howIKnow={!!entry.investigation && narrativeContents(entry.investigation).some(item => item.id === 'how-i-know')}/> : null}
+          {entry.kind === 'investigation' && !page.fixture && !page.candidate ? <CaseScope slug={entry.slug} howIKnow={contents.some(item => item.id === 'how-i-know')}/> : null}
           {roles ? <RoleMap roles={roles}/> : null}
         </section> : null}
       </header>
@@ -192,7 +195,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         <h2>In this reading</h2>
         <ol>
           {showContribution ? <li><a href="#contribution" aria-current={mark('contribution')}>Contribution and scope</a></li> : null}
-          {entry.investigation ? narrativeContents(entry.investigation).map(item => <li key={item.id}><a href={`#${item.id}`} aria-current={mark(item.id)}>{item.title}</a></li>) : null}
+          {entry.investigation ? contents.map(item => <li key={item.id}><a href={`#${item.id}`} aria-current={mark(item.id)}>{item.title}</a></li>) : null}
           {entry.blocks.map((block, index) => <li key={block.id}><a href={`#${blockAnchor(block, entry)}`} aria-current={mark(blockAnchor(block, entry))}>{blockLabel(block, index, page.projection)}</a></li>)}
           {showExtraEvidence ? <li><a href="#evidence" aria-current={mark('evidence')}>Evidence and provenance</a></li> : null}
           {page.projection.relationships.some(item => item.fromId === entry.id || item.toId === entry.id) ? <li><a href="#connections" aria-current={mark('connections')}>Explained connections</a></li> : null}
@@ -200,7 +203,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
-      {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
+      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published/> : entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>

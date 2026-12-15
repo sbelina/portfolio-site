@@ -40,6 +40,18 @@ export const integratedCopy = {
   },
   thread: { title: 'The inquiry, as you read it', note: 'A filled mark is a step you have reached. Each opens its passage.' },
   back: 'Back to the beginning',
+  /** Navigation: where you are, what comes next, and the way back from wherever you went. */
+  where: 'Where you are in the inquiry',
+  nextUp: 'Next',
+  returnTo: 'Return to where you were',
+  /** Evidence and depth. */
+  instrument: 'Instrument · move the check yourself, as a conceptual model',
+  lenses: 'Three lenses on the process before the change',
+  artifacts: 'Working artifacts',
+  /** The published page's own label for its evidence section. */
+  howIKnow: 'How I know',
+  implications: 'What the change implies',
+  arrangement: 'An arrangement, not a count.',
   question: {
     invite: 'A question this opens',
     concerns: (n: number) => `It concerns ${n} other investigation${n === 1 ? '' : 's'}, and each link is a proposal.`,

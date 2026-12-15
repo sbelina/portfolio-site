@@ -390,3 +390,23 @@ The five governing principles carry forward, with accessibility throughout and e
 
 **Release, same day.** The owner asked for the work to go live today. PR #57 is retargeted to `main` so that one merge by the owner publishes it. What goes live is the noindex specimens under `/system/` and these records; published pages are unchanged. The choreography (8) and the next compositions (9) are not yet built.
 
+### Into the published portfolio (owner, 15 December: "Bring forward the resulting public-facing experience for my release review and authorization")
+
+The integrated reading now composes three published case pages: Claims operations, AI accessibility and Vote Huntsville (`integratedSlugs`, `src/reading/IntegratedInvestigation.tsx`). Every other case keeps its narrative. The case page's frame is unchanged: header, short read, contents rail, contribution and role map, deep dive, connections and next steps. Its reading is integrated:
+- passages mark when reached;
+- each statement sits at its claim, with my part, its limit and its source;
+- the discovery is set at full scale on its own ground, and the question it opens leads to other investigations;
+- a strip at the top of the reading orients: the case's own figure, where you are, what comes next, a way back to the beginning, and a return to where you were after jumping.
+
+Each case has its own expression:
+- **Claims:** the order of work turns at the change. The lenses and the checkpoint instrument stay at the discovery. The process walk-through is the experiential before and after, and the service blueprint is one disclosure away.
+- **AI accessibility:** "Checks passed" carries a check, "Question settled" stays an open ring, and ≠ sets them apart at the discovery.
+- **Vote Huntsville:** the same pieces of information, arranged by office, are reorganized into the order a resident asks in. It is an arrangement, not a count.
+
+**Subtraction ledger (published Claims page):**
+- The layer stack ("Observed, interpreted, decided") and the pinned before-and-after panel leave the page. Evidence at each claim and the order-of-work figure replace them; both remain on Specimen B.
+- The service blueprint moves into a disclosure.
+- Nothing is removed from AI accessibility or Vote Huntsville: their before-and-after, decision, method and artifacts all remain.
+
+**Checks:** build, `check:deploy`, and the full Chromium suite (535 of 535). Three tests that asserted the Claims page was unchanged now check the same features where they live: the blueprint behind its disclosure, the contents beside the integrated reading, and the layer stack and pinned panel on Specimen B. Not run: a screen-reader pass, a zoom pass beyond the 320 px / 200% reflow test, and evaluation with people.
+

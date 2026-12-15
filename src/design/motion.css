@@ -230,6 +230,7 @@
   @media (prefers-reduced-motion: no-preference) {
     @supports (transform: translate(1px, 1px)) {
       .pc-int-order-mark { transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+      .pc-int-piece { transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
       .pc-int-branch[open] .pc-int-branch-figure g { animation: pc-int-branch .5s cubic-bezier(.215, .61, .355, 1) both; }
       .pc-int-branch[open] .pc-int-branch-figure g + g { animation-delay: .08s; }
     }

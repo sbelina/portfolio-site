@@ -279,6 +279,9 @@ test('Specimen B: the blueprint is drawn from the release, one mark per cell, tu
   try {
     await page.goto(`${origin}/investigations/claims-operations/`)
     await expect(page.locator('.bp-figure, .bp-fork, .pc-pin-figure, .blueprint-cells')).toHaveCount(0)
+    // The published page keeps the full blueprint one disclosure away, for further investigation (owner, 15 December).
+    const blueprintLayer = page.locator('summary', { hasText: 'Service blueprint: before and after' })
+    if (await blueprintLayer.count()) await blueprintLayer.click()
     await expect(page.locator('.blueprint table').first()).toBeVisible()
   } finally { await context.close() }
 })

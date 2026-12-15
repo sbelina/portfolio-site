@@ -113,7 +113,7 @@
     .pc-int-aside { grid-column: 1; grid-row: auto; top: 0; z-index: 5; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); background: var(--paper); }
     .pc-int-text { grid-column: 1; grid-row: auto; }
     .pc-int-order { grid-row: span 2; padding: var(--space-2); }
-    .pc-int-order .pc-int-figure-title { margin-bottom: var(--space-1); font-size: .625rem; letter-spacing: .04em; white-space: nowrap; }
+    .pc-int-order .pc-int-figure-title { margin-bottom: var(--space-1); font-size: .625rem; letter-spacing: .04em; }
     .pc-int-order .pc-int-tag { font-size: .5625rem; }
     .pc-int-back { font-size: .8125rem; }
     .pc-int-order .pc-int-figure-note, .pc-int-thread { display: none; }
@@ -122,6 +122,39 @@
     .pc-int-claim > summary { flex-wrap: wrap; padding: var(--space-1) 0; }
     .pc-int-claim-text { flex-basis: 100%; }
   }
+
+  /* The discovery is the intellectual moment of the reading: more room, its own ground, the statement at full scale. */
+  .pc-int-passage--discovery { margin-block: var(--space-6); padding: var(--space-5) var(--space-5) var(--space-4); border-left-width: 4px; background: var(--panel); }
+  /* Navigation language: quiet, small, always in the same place. */
+  .pc-int-next-up { display: block; font-size: .875rem; font-weight: 700; }
+  .pc-int-return { justify-self: start; min-height: 2.5rem; padding: .4rem .8rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font: 700 .875rem/1.2 var(--font-main); cursor: pointer; }
+  .pc-int-return:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  /* Instruments sit in the passage they explain. */
+  .pc-int-instrument { margin: var(--space-4) 0; }
+  /* AI accessibility: a check, and a question still open. */
+  .pc-int-checks-text { fill: var(--ink); }
+  .pc-int-open-ring { fill: none; stroke: var(--unresolved); stroke-width: 2; }
+  .pc-int-checks .pc-int-checks-sign { fill: var(--muted); font: 800 28px/1 var(--font-second); }
+  .pc-int-checks[data-state="together"] .pc-int-checks-sign { visibility: hidden; }
+  /* Vote Huntsville: the same pieces, arranged by office, then in the order a resident asks. */
+  .pc-int-piece { fill: var(--ink); }
+
+  /* The published page: the contents rail orients, so where you are is a strip at the top of the reading at every width. */
+  .pc-int-body[data-layout="strip"] { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+  .pc-int-body[data-layout="strip"] .pc-int-aside { grid-column: 1; grid-row: auto; top: 0; z-index: 5; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+  .pc-int-body[data-layout="strip"] .pc-int-text { grid-column: 1; grid-row: auto; }
+  .pc-int-body[data-layout="strip"] .pc-int-order { grid-row: span 2; padding: var(--space-2); }
+  .pc-int-body[data-layout="strip"] .pc-int-order .pc-int-figure-title { margin-bottom: var(--space-1); font-size: .625rem; letter-spacing: .04em; }
+  .pc-int-body[data-layout="strip"] .pc-int-order .pc-int-tag { font-size: .5625rem; }
+  .pc-int-body[data-layout="strip"] .pc-int-back { font-size: .8125rem; }
+  .pc-int-body[data-layout="strip"] .pc-int-order .pc-int-figure-note, .pc-int-body[data-layout="strip"] .pc-int-thread { display: none; }
+  .pc-int-body[data-layout="strip"] .pc-int-here { display: block; margin: 0; font-size: .875rem; font-weight: 700; }
+  .pc-int-body[data-layout="strip"] .pc-int-passage { padding-left: var(--space-3); }
+  .pc-int-body[data-layout="strip"] .pc-int-claim > summary { flex-wrap: wrap; padding: var(--space-1) 0; }
+  .pc-int-body[data-layout="strip"] .pc-int-claim-text { flex-basis: 100%; }
+
+  .pc-int-discovery { margin: var(--space-2) 0 var(--space-3); font: 800 clamp(1.75rem, 5vw, 3rem)/1.05 var(--font-second); letter-spacing: -.035em; text-wrap: balance; }
+  .pc-int-know h3 { margin: var(--space-4) 0 var(--space-1); font-size: var(--step-0); }
 
   @media (forced-colors: active) {
     .pc-int-passage[data-reached], .pc-int-margin, .pc-int-open { border-left-color: CanvasText; }
