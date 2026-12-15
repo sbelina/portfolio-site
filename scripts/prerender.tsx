@@ -123,7 +123,7 @@ for (const id of baselineAnchors) if (!home.includes(`id="${id}"`) && (fixture |
 await writeFile(path.join(output, 'index.html'), home)
 await prerenderHiddenWork(output, fixture)
 await prerenderEdgeCase(output)
-await prerenderAtlas(output, encounter)
+await prerenderAtlas(output)
 const inquiryProjection = fixture ? projection : inquiryIllustrationProjection()
 await prerenderInquirySpace(output, inquiryProjection, fixture)
 const illustrativeEntries = fixture ? [] : inquiryProjection.entries
@@ -182,7 +182,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins, ...(encounter ? { encounter: true } : {}) } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' || kind === 'encounter' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins, ...(encounter || kind === 'encounter' ? { encounter: true } : {}) } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })

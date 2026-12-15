@@ -110,6 +110,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
           <ul className="pc-path-list">{paths.map(path => <li key={path.id}><a href={publicPath(pathHref(path.id))}><strong>{path.label}</strong> <span className="pc-area-count">{path.slugs.length} case studies</span></a><span>{path.question}</span></li>)}</ul>
         </div> : null}
         <a className="pc-text-link" href={publicPath('/investigations/')}>See all {investigations.length} case studies</a>
+        <p><a className="pc-text-link" href={publicPath('/system/compositions/encounter/')}>Explore the work through the living spiral*</a></p>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
       {/* 3 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">

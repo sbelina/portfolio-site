@@ -352,6 +352,7 @@ function QuestionFieldFigure({ data }: { data: QuestionFieldData }) {
           <p className="pc-spiral-kind">{copy.modes[mode].label}</p>
           <ul className="pc-qf-thread">{investigations.map(item => { const anchor = anchorOf(item); return <li key={item.slug}><span className="pc-qf-what">{caseNames[item.slug]}</span> {anchor.label} <span className="pc-qf-status">({anchor.provenance ? copy.provenance[anchor.provenance] : copy.wording[anchor.wording]})</span></li> })}</ul>
         </>}
+        {thread && mode !== 'visitor' ? <p><a href={`#pc-qf-thread-${thread.slug}`}>Inspect the sources for {caseNames[thread.slug]}</a></p> : null}
         <p className="pc-spiral-status">{copy.statusLine}</p>
       </div>
     </div> : null}
@@ -412,6 +413,7 @@ function QuestionFieldReading({ data }: { data: QuestionFieldData }) {
       const labelOf = (id: string) => plainWords(item.elements.find(other => other.id === id)!.label)
       return <section key={item.slug} className="pc-qf-case" aria-labelledby={`pc-qf-thread-${item.slug}`}>
         <h4 id={`pc-qf-thread-${item.slug}`}>{caseNames[item.slug]}</h4>
+        <a className="pc-text-link" href={publicPath(cases.get(item.slug)!.href)}>Read the investigation</a>
         <OriginLine display={data.origins?.[`inspector:${item.slug}`]} slug={item.slug}/>
         <ol className="pc-qf-list">{ordered.map(element => {
           const into = item.steps.filter(step => step.to === element.id)
@@ -453,6 +455,7 @@ export function QuestionFieldSpecimen({ data }: { data?: QuestionFieldData }) {
       </div>
       <QuestionFieldFigure data={field}/>
     </section>
+    <p><a className="pc-text-link" href={publicPath('/system/compositions/atlas-of-inquiry/#compare-frames')}>Explore how weighting changes distance in a fictional Atlas</a></p>
     <QuestionFieldReading data={field}/>
     <section className="pc-section" aria-labelledby="pc-qf-mappings">
       <h2 id="pc-qf-mappings"><Stressed text={review.mappings.title} heading/></h2>

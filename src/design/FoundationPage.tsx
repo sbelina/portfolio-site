@@ -109,6 +109,7 @@ function Practice({ example }: { example?: PracticeExample }) {
       <dl className="pc-positioning-list">{positioningPoints.map(point => <div key={point.term}><dt>{point.term}</dt><dd>{point.detail}</dd></div>)}</dl>
     </section>
     <section className="pc-section" aria-labelledby="inquiry-title"><p className="pc-kicker">A recurring reasoning practice</p><h2 id="inquiry-title">Notice → Frame → Model → Test → Interrogate → Revise</h2><p>Test. Show. Enable. describes what the work delivers to other people. This loop describes how the reasoning moves along the way; they are not competing processes to memorize.</p><p>A flexible loop, not a rigid sequence. Evidence can send the inquiry back to an earlier question. All six moves are available to read here without operating a model.</p><dl className="pc-inquiry-list">{inquiry.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl></section>
+    <p><a className="pc-text-link" href={publicPath('/system/question-field/#pc-qf-thread-claims-operations')}>Follow the Claims inquiry through its questions and sources</a></p>
     <StrandLine caption="FIG · Conceptual illustration · the thread I follow through the strands; not data"/>
     <section className="pc-section pc-agenda" aria-labelledby="agenda-title"><p className="pc-kicker">Research agenda</p><h2 id="agenda-title">Questions I keep <em className="pc-accent">returning</em> to.</h2>
       <p>Continuing research interests, not established theories. Each links to the work where the question first came up, and to the writing and experiments that explore it.</p>
@@ -179,6 +180,7 @@ function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: 
     <p className="pc-lead">A separate place for curiosity to operate: experiments that test ways of exploring questions and connections.</p>
     <p className="pc-boundary">The experiments below are invented or illustrative, and none of them is needed to read the rest of the site. The asterisk marks an experiment. The connections field maps my own work and writing.</p>
     <ConnectionsField/>
+    <p><a className="pc-text-link" href={publicPath('/system/compositions/encounter/#entanglement')}>Entanglement* · Turn one chain to inspect a crossing</a></p>
     <ul className="pc-observatory-index"><IntroductionPiece enhanced={enhanced} start={startIntro}/>{observatory.map(item => <li key={item.href}>
       <p className="pc-kicker">{item.kind}</p>
       <h2><a href={publicPath(item.href)} aria-label={item.experimental ? `${item.title} — experimental` : undefined}>{item.title}{item.experimental ? <span aria-hidden="true">*</span> : null}</a></h2>
@@ -351,6 +353,7 @@ function Writing() {
     <p className="pc-lead">Essays, notes and earlier work: the thinking behind the case studies, kept separate from them.</p>
     <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The others are descriptions and excerpts; their full texts will be published here once they are recovered from their originals, and nothing is reconstructed from summaries.</p>
     <LensInterlude/>
+    <p><a className="pc-text-link" href={publicPath('/system/compositions/encounter/#entanglement')}>Try the distinction between seeing a crossing and finding a connection</a></p>
     <section className="pc-section" aria-labelledby="writing-notes-title"><h2 id="writing-notes-title">Field notes and essays</h2>
       <ul className="pc-writing-list">{writings.map(item => <li key={item.id} id={item.id}><p className="pc-kicker">{item.kind}</p><h3>{item.id === conjunctionConjecture.slug ? <a href={publicPath(conjunctionConjecture.path)}>{item.title}</a> : item.title}</h3><p className="pc-writing-subtitle">{item.subtitle}</p><blockquote><p>{item.excerpt}</p></blockquote><p>{item.context}</p></li>)}</ul>
     </section>
@@ -452,8 +455,8 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   const piece = useIntroPiece()
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible
-  return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'studies' || kind === 'spiral' || kind === 'questions' ? 'observatory' : surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
+  return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'studies' || kind === 'spiral' || kind === 'encounter' || kind === 'questions' ? 'observatory' : surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
     {data.spiral?.encounter ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
-    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' || kind === 'encounter' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }

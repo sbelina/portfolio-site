@@ -221,7 +221,7 @@ test('the public projection shows no origination: only the review specimens carr
   await walk('dist')
   for (const file of pages) {
     const html = await readFile(file, 'utf8'), route = '/' + path.relative('dist', file).replace(/index\.html$/, '')
-    if (/class="[^"]*\bpc-origin\b/.test(html)) expect(['/system/living-spiral/', '/system/question-field/'], route).toContain(route)
+    if (/class="[^"]*\bpc-origin\b/.test(html)) expect(['/system/living-spiral/', '/system/question-field/', '/system/compositions/encounter/'], route).toContain(route)
   }
   for (const surface of studySurfaces) await expect(readFile(`dist${surface.route}index.html`, 'utf8')).resolves.toContain('<html')
 })

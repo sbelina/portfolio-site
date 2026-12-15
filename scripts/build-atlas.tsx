@@ -10,7 +10,7 @@ import { atlasDescription } from '../src/content/site-map'
 import { compositionPaths } from '../src/public-routes'
 
 /** Writes only the owner-authorized illustrative Atlas, never root files or private content. */
-export async function prerenderAtlas(output:string, encounter=false) {
+export async function prerenderAtlas(output:string) {
   const input=layoutInput()
   const layout=computeSemanticLayout(input)
   // The site's own typefaces, from the same files the main site loads.
@@ -25,7 +25,7 @@ export async function prerenderAtlas(output:string, encounter=false) {
   // Specimen C (Creative and Experiential Amendment §20, proposed 15 December 2026): the same Atlas, composed optically, for owner review.
   const specimen=path.join(output,compositionPaths.atlas.slice(1))
   await mkdir(specimen,{recursive:true})
-  await writeFile(path.join(specimen,'index.html'),'<!doctype html>\n'+renderToStaticMarkup(<html lang="en" data-edition="current"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, follow"/><meta name="color-scheme" content="light"/>{preloads.map(href=><link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin=""/>)}<title>Atlas of Inquiry* — Specimen C, a composition for review · Producing Curiosity</title><meta name="description" content={atlasDescription}/><style>{styles}</style></head><body><AtlasProof account={fixture} layout={layout} composition="optical" comparison={encounter ? computeSemanticLayout(methodsFrame()) : undefined}/></body></html>))
+  await writeFile(path.join(specimen,'index.html'),'<!doctype html>\n'+renderToStaticMarkup(<html lang="en" data-edition="current"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, follow"/><meta name="color-scheme" content="light"/>{preloads.map(href=><link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin=""/>)}<title>Atlas of Inquiry* — Specimen C, a composition for review · Producing Curiosity</title><meta name="description" content={atlasDescription}/><style>{styles}</style></head><body><AtlasProof account={fixture} layout={layout} composition="optical" comparison={computeSemanticLayout(methodsFrame())}/></body></html>))
   await writeFile(path.join(directory,'input.json'),JSON.stringify({illustrative:true,marker:fixtureMarker,input},null,2)+'\n')
   await writeFile(path.join(directory,'layout.json'),JSON.stringify({illustrative:true,marker:fixtureMarker,...layout},null,2)+'\n')
 }

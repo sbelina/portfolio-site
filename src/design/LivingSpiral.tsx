@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { ProjectionStudy } from './ProjectionStudy'
 import { publicPath } from '../public-path'
 import type { Bounds } from '../construction/living-field'
 import type { Form, SpiralInput, SpiralMaterial, ZoneId } from '../construction/living-spiral'
@@ -242,6 +243,18 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
           <button type="button" onClick={() => { controller.current?.resetView(); setZone(null); setInspected(null) }}>{spiralCopy.reset}</button>
         </div>
         {reduced ? <p className="pc-spiral-motion">{spiralCopy.reduced}</p> : cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
+        {data.encounter && chosen ? <>
+          <div className="pc-spiral-tools">
+            <button type="button" aria-pressed={lens === 'relationships'} onClick={() => chooseLens(lens === 'relationships' ? 'structure' : 'relationships')}>Trace a reading path</button>
+            <button type="button" aria-pressed={form === 'vortex'} onClick={() => {
+              const next = form === 'cone' ? 'vortex' : 'cone'
+              setForm(next); controller.current?.setForm(next)
+            }}>Open into a vortex</button>
+          </div>
+          <p className="pc-spiral-detail" role="status">{form === 'cone' ? 'Cone' : 'Vortex'} · {lens === 'relationships'
+            ? chosen.label + ' · ' + chosen.cases.map(entry => entry.name).join(' → ')
+            : 'Change the form. The destinations and reading order stay the same.'}</p>
+        </> : null}
         <SpiralOptions compact={data.encounter}>
           <fieldset className="pc-spiral-set">
             <legend>{spiralCopy.lenses}</legend>
@@ -379,7 +392,21 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
       </div>
       <LivingSpiral data={spiral} material={band.material}/>
     </section>
+    {spiral.encounter ? <section className="pc-section" aria-labelledby="trace-title">
+      <p className="pc-kicker">Follow one inquiry</p>
+      <h2 id="trace-title">What does “complete” tell us?</h2>
+      <p><a href={publicPath('/investigations/claims-operations/#pc-int-relationshipDiscovered')}>Start with delivery and verification</a>. Then <a href={publicPath('/system/question-field/#pc-qf-thread-claims-operations')}>trace the questions behind the change</a>.</p>
+      <p>Change the order of the investigations in the <a href={publicPath('/system/question-field/')}>question field</a>. What becomes easier to see?</p>
+      <details className="pc-spiral-studies">
+        <summary>Try the same idea elsewhere</summary>
+        <p><a href={publicPath('/investigations/accessibility-ai/#pc-int-relationshipDiscovered')}>What did the automated check leave open?</a></p>
+        <p><a href={publicPath('/investigations/civic-service/#pc-int-relationshipDiscovered')}>Rearrange information around residents’ questions</a></p>
+        <p><a href={publicPath('/practice/#inquiry-title')}>Follow the research practice</a> · <a href={publicPath('/writing/#how-i-got-here')}>Read about geometry and poetry</a></p>
+      </details>
+      <p><a className="pc-text-link" href="#entanglement">Investigate a crossing from another angle ↓</a></p>
+    </section> : null}
     <SpiralReading data={spiral}/>
+    {spiral.encounter ? <ProjectionStudy/> : null}
     <section className="pc-section" aria-labelledby="pc-spiral-built">
       <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
       <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>

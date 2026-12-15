@@ -75,6 +75,7 @@ function CompareFrames({ baseline, alternative, title }: {
       </article>
     })}
     <a href="#pair-ledger">Inspect the original classifications and fit</a>
+    <p><a href={publicPath('/system/compositions/encounter/#entanglement')}>Compare a change of viewpoint with a change of weights</a></p>
   </section>
 }
 
