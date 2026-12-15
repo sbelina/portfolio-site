@@ -199,7 +199,7 @@ Verbatim:
 - **The effect depends on context.** Scheibehenne, Greifeneder and Todd (2010, *Journal of Consumer Research*; 63 conditions, N = 5,036) found a mean effect near zero but wide variance. More options are not always worse. They are worse under the conditions above. The jam study, where 30% bought from 6 jams and 3% from 24 (Iyengar and Lepper, 2000), is the famous example. It has not always replicated, so it is cited here as an illustration, not proof.
 - **Working memory holds about four chunks.** Cowan (2001, *Behavioral and Brain Sciences*) puts the limit at about four in adults, the range being three to five. Comparing two compositions on four properties already fills it.
 - **Each added option costs time.** Hick (1952) and Hyman (1953) found choice reaction time grows with the logarithm of the number of alternatives. The law has exceptions and is easily misapplied, so it is supporting evidence here, not the case for "less".
-- **Progressive disclosure is the established remedy** (Nielsen Norman Group): show the primary options, and put the secondary ones behind a clearly marked control. People learn and decide better when the core comes first.
+- **Disclosure in stages is the established remedy** (Nielsen Norman Group): show the primary options, and put the secondary ones behind a clearly marked control. People learn and decide better when the core comes first.
 
 **Applied.**
 - Specimen A shows three whole compositions. "Change one property at a time" opens the single-property controls.

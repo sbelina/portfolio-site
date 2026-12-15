@@ -414,7 +414,7 @@ function BandControls({ band, setBand, origins }: { band: BandComposition; setBa
   const same = (preset: Readonly<BandComposition>) => bandProperties.every(property => band[property] === preset[property])
   // An introduction is offered only where the projection admitted its statement.
   const available = (intro: IntroId) => intro === 'none' || !!origins[intro.startsWith('principle') ? 'hero:principle' : 'hero:lead']
-  // Three whole compositions first; one property at a time only on request (progressive disclosure, DEC-15).
+  // Three whole compositions first; one property at a time only on request (disclosure in stages, DEC-15).
   return <div className="pc-composition" role="group" aria-labelledby="pc-composition-title">
     <p className="pc-composition-title" id="pc-composition-title">{compositionCopy.summary}</p>
     {enhanced ? <>

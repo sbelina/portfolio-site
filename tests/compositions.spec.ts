@@ -39,7 +39,7 @@ test('Specimen A: every composition keeps the H1’s words; equal weight singles
       await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
       const band = page.locator('.pc-spiral-band'), h1 = page.locator('#pc-spiral-title'), controls = page.locator('.pc-composition')
       const headline = plainText(originStatements['spiral.headline'].text)
-      // Progressive disclosure (DEC-15): three whole compositions in view; single properties and construction on request.
+      // Disclosure in stages (DEC-15): three whole compositions in view; single properties and construction on request.
       await expect(controls.locator('button:visible')).toHaveCount(3)
       await expect(page.locator('.pc-composition-more')).not.toHaveAttribute('open', /.*/)
       await expect(page.locator('.pc-spiral-studies')).not.toHaveAttribute('open', /.*/)
