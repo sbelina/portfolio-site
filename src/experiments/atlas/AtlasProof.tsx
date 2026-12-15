@@ -36,7 +36,49 @@ function sheaf([x0, y0, w, h]: readonly number[], count = 26, samples = 150) {
 
 const number = (value:number) => value.toFixed(3)
 const percent = (value:number) => `${Math.round(value*100)}%`
-export function AtlasProof({account,layout,textOnly=false,composition}:{account:AtlasFixture;layout:SemanticLayout;textOnly?:boolean;composition?:Composition}) {
+function CompareFrames({ baseline, alternative, title }: {
+  baseline: SemanticLayout; alternative: SemanticLayout; title: (id: string) => string
+}) {
+  const anchor = 'fixture-changed-rule'
+  const rows = ['fixture-green-card', 'fixture-repeated-request']
+  return <section id="compare-frames" aria-labelledby="frames-title">
+    <p className="atlas-kicker">Synthetic study · Six cases · Two perspectives</p>
+    <h2 id="frames-title">What moves when the method matters more?</h2>
+    <p>Keep the six cases and their tags fixed. Exchange the weights for question and method. All other weights stay the same. The drawing above keeps the original weights.</p>
+    {rows.map((id, index) => {
+      const pair = (layout: SemanticLayout) => layout.pairs.find(p => p.fromId === anchor && p.toId === id)!
+      const first = pair(baseline), second = pair(alternative)
+      return <article key={id}>
+        <h3>{title(anchor)} ↔ {title(id)}</h3>
+        <p>Question overlap {percent(first.scores.question)} · Method overlap {percent(first.scores.methods)}</p>
+        <details>
+          <summary>{index ? 'Try the second pair. Will its target change?' : 'Predict which weighting brings the pair closer, then compare'}</summary>
+          {[baseline, alternative].map(frame => {
+            const item = pair(frame)
+            return <div key={frame.inputDigest}>
+              <p><strong>Question {percent(frame.weights.question)} · Method {percent(frame.weights.methods)}</strong></p>
+              <svg viewBox="0 0 304 28" width="100%" style={{ maxWidth: "32rem" }} aria-hidden="true">
+                <path d="M6 14H298" stroke="currentColor" strokeDasharray="2 4"/>
+                <path d={`M6 14h${292 * item.targetDistance}`} stroke="currentColor" strokeWidth="2"/>
+                <circle cx={6 + 292 * item.targetDistance} cy="14" r="5" fill="currentColor"/>
+                <path d={`M${6 + 292 * item.fittedDistance} 2v24`} stroke="currentColor" strokeWidth="2"/>
+              </svg>
+              <p>Target {number(item.targetDistance)} · Fitted {number(item.fittedDistance)} · Error {item.signedResidual > 0 ? '+' : ''}{number(item.signedResidual)}</p>
+            </div>
+          })}
+          <p>Each line runs from zero difference to one. The tick marks the distance in the two-dimensional fit. Error is fitted distance minus target.</p>
+          <p className="atlas-limit">{index
+            ? 'Both overlaps are equal. Exchanging their weights leaves the target alone. The fit can still move because it balances all fifteen pairs.'
+            : 'Only the method tags overlap out of these two dimensions. Giving them more weight brings the target closer. The cases and their findings stay the same.'}</p>
+          <a href={'#' + anchor}>Read {title(anchor)}</a> · <a href={'#' + id}>Read {title(id)}</a>
+        </details>
+      </article>
+    })}
+    <a href="#pair-ledger">Inspect the original classifications and fit</a>
+  </section>
+}
+
+export function AtlasProof({account,layout,textOnly=false,composition,comparison}:{comparison?:SemanticLayout;account:AtlasFixture;layout:SemanticLayout;textOnly?:boolean;composition?:Composition}) {
   const optical = composition==='optical' && !textOnly
   const cases = layout.caseIds.map(id=>account.cases.find(item=>item.id===id)!)
   const identifier = (id:string) => String.fromCharCode(65+cases.findIndex(item=>item.id===id))
@@ -88,6 +130,7 @@ export function AtlasProof({account,layout,textOnly=false,composition}:{account:
             : <figcaption>Approximate semantic dissimilarity, not measured similarity, causal distance or evidential confidence. Orientation is arbitrary; no north, region boundary or quantitative contour is asserted. <a href="#pair-ledger">Read every pair and its distortion below</a>.</figcaption>}</figure>
         </div><p className="atlas-mobile-note">Use the full-size case index and distance accounts below. The diagram adds no information required for reading.</p>
       </section> : <section className="atlas-comparator"><h2>The same account, without spatial placement</h2><p>This comparator retains every case, classification, relationship, route and numerical layout diagnostic below. It omits only the spatial diagram and its filter. No reader comparison has been conducted.</p></section>}
+      {comparison ? <CompareFrames baseline={layout} alternative={comparison} title={title}/> : null}
       <section id="case-index" aria-labelledby="case-title"><h2 id="case-title">Read the investigations</h2><nav aria-label="Fictional case index"><ul className="atlas-case-links">{cases.map(entry=><li key={entry.id}><a href={`#${entry.id}`}>{identifier(entry.id)} · {entry.title}</a></li>)}</ul></nav>
         {cases.map(entry=><article key={entry.id} id={entry.id} className="atlas-case" tabIndex={-1}><p className="atlas-kicker">{identifier(entry.id)} / Fictional investigation</p><h3>{entry.title}</h3><p><strong>Recorded observation:</strong> {entry.observation}</p><p><strong>Interpretation:</strong> {entry.interpretation}</p><p className="atlas-limit"><strong>Boundary:</strong> {entry.limitation}</p><blockquote>{entry.sourcePassage}</blockquote><details><summary>Inspect the classification of {entry.title}</summary><dl>{dimensions.map(dimension=><React.Fragment key={dimension}><dt>{dimension}</dt><dd>{entry.profile[dimension].join(' · ')}</dd></React.Fragment>)}</dl><p>The tags are author-assigned for this synthetic proof, not findings established by the source passage.</p></details><p><a href="#case-index">Return to case index ↑</a> · <a href="#pair-ledger">Inspect pair comparisons ↓</a></p></article>)}
       </section>

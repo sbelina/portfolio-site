@@ -39,3 +39,24 @@ The successor adds the rework loop, automated boundary, convergence, rearrangeab
 2. Compare the new homepage route into the method with the full reading. Decide whether the similarly named method and limits destinations are sufficiently distinct before extending the pattern.
 
 The existing C3 specimens remain available for comparison. No new relationship is asserted. To withdraw the review use the unchanged PR head at `f0b9fcc`.
+
+## Mathematical continuity • development checkpoint 2
+
+Sami directed that the mathematical and intellectual continuity material inform development under the Active Directive. Its examples and the broader research question are proposals. Source images, historical sources and the detailed reference index stay outside Git. No new authority over claims, release, classification or research participation follows from this checkpoint.
+
+**C0–C2.** PR 58 at `f0b9fcc` builds on PR 57 at `b05e5ad`. The first local reconciliation is `b01f444`. Preserve the approved projection, native routes, reading order, evidence boundaries, question provenance and independent opt-in intro. Review-only changes use `npm run build:candidate -- --encounter` with the approved projection. This mode rejects a staged candidate module and uses the existing noindex output.
+
+**C3.** Compare the admitted lead in orange, ink and absent on [the spiral](/system/living-spiral/). Keep headline, optical material and neutral labels fixed. The proposed default is orange. Motion controls precede optional lenses. The reading link, work and contact are native links. Keyboard users can scroll comparison tables. Original Specimen A remains in the ordinary build.
+
+**C4 and C8 study.** In the encounter build only, [compare synthetic pairs](/system/compositions/atlas-of-inquiry/#compare-frames). Keep all six case IDs and fifteen tag comparisons fixed. Exchange question and method weights to test sensitivity to shared methods. Preserve the primary drawing and its calculation record. The alternate fit uses the same solver and a distinct rubric revision. The two examples invite prediction and transfer. Participant learning has not been measured.
+
+| Capability | Implementation and boundary |
+| --- | --- |
+| Living form | `src/construction/living-spiral.ts` implements seeded strands, local clocks, height profiles, displaced axis, deformation, substrate and projection. Keep the existing construction. The projector clamps near depth. Explicit omission of invalid segments and curvature-based sampling remain open. |
+| Geography and perspective | `question-field-modes.ts` and `question-field.ts` provide four arrangements, scope displays and local perspective. Preserve qualitative links. `src/experiments/atlas/{fixture,layout}.ts` use synthetic Jaccard overlap with a weighted dissimilarity and report projection residuals. Unscored pairs stop fitting. |
+| Development and revelation | `IntegratedInvestigation.tsx` resolves a question by ID and explains each branch in text. The path is editorial. Historical recurrence or persistent hypothetical histories require separate records. |
+| Learning | The checkpoint instrument and the spiral opening already let the reader change one thing and compare. The Atlas now tests the same interaction principle through native disclosure. Chain topology and participant outcomes remain unverified. |
+
+**Decision record.** On a fixed fixture, expect a methods-first comparison to shorten the target for Changed rule and Green card. The target moves from 0.750 to 0.550. For Changed rule and Repeated request equal overlaps hold the target at 0.400, while the fitted distance moves from 0.305 to 0.280. The fit accounts for all pairs. Keep target and fitted values separately inspectable wherever a projection may suggest a relationship. Codex proposes this interpretation for owner review. Test the distinction with unfamiliar readers before claiming transfer. See `atlas-tests/layout.spec.ts`.
+
+**C5–C7 and C9–C10.** Landing adoption, wider migration, publication, human evaluation and production release remain open. Remove the preview flag to restore ordinary specimens. The unchanged upstream commit is the complete rollback point.

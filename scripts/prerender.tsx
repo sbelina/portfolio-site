@@ -123,7 +123,7 @@ for (const id of baselineAnchors) if (!home.includes(`id="${id}"`) && (fixture |
 await writeFile(path.join(output, 'index.html'), home)
 await prerenderHiddenWork(output, fixture)
 await prerenderEdgeCase(output)
-await prerenderAtlas(output)
+await prerenderAtlas(output, encounter)
 const inquiryProjection = fixture ? projection : inquiryIllustrationProjection()
 await prerenderInquirySpace(output, inquiryProjection, fixture)
 const illustrativeEntries = fixture ? [] : inquiryProjection.entries

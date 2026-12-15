@@ -112,3 +112,13 @@ export function layoutInput(account = fixture) {
     }))),
   }
 }
+
+// Sensitivity study for the synthetic fixture. Keep every assigned tag and relationship fixed.
+export function methodsFrame() {
+  const input = layoutInput()
+  return {
+    ...input,
+    rubricVersion: input.rubricVersion + '-methods',
+    weights: { ...input.weights, question: input.weights.methods, methods: input.weights.question },
+  }
+}

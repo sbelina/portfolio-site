@@ -135,3 +135,23 @@ test('strict runtime validation rejects invalid, ambiguous and cross-kind inputs
     expect(() => computeSemanticLayout(input)).toThrow()
   }
 })
+
+test('methods frame changes only the weighting and fit of the same synthetic cases', async () => {
+  const { layoutInput, methodsFrame } = await import('../src/experiments/atlas/fixture')
+  const original = layoutInput(), alternate = methodsFrame()
+  expect(alternate.cases).toEqual(original.cases)
+  expect(alternate.pairs).toEqual(original.pairs)
+  expect(alternate.weights).toEqual({ ...original.weights, question: original.weights.methods, methods: original.weights.question })
+  const a = computeSemanticLayout(original), b = computeSemanticLayout(alternate)
+  expect(a.inputDigest).not.toBe(b.inputDigest)
+  expect(b.caseIds).toEqual(a.caseIds)
+  expect(b.algorithm.converged).toBe(true)
+  for (const [i, pair] of a.pairs.entries()) {
+    const other = b.pairs[i]
+    expect(other.targetDistance - pair.targetDistance).toBeCloseTo(.2 * (pair.scores.question - pair.scores.methods), 10)
+    expect(other.signedResidual).toBeCloseTo(other.fittedDistance - other.targetDistance, 10)
+  }
+  const examples = a.pairs.filter(p => p.fromId === 'fixture-changed-rule')
+  expect(examples.find(p => p.toId === 'fixture-green-card')?.scores).toMatchObject({ question: 0, methods: 1 })
+  expect(examples.find(p => p.toId === 'fixture-repeated-request')?.scores).toMatchObject({ question: 1, methods: 1 })
+})
