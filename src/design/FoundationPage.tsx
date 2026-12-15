@@ -160,12 +160,12 @@ const observatory = [
  * visitor starts it by choice; its three steps and Dive keep their rules (docs/INTRO-STATES.md). The
  * sequence is also written out, so it reads without JavaScript or motion.
  */
-function IntroductionPiece({ enhanced, start }: { enhanced: boolean; start: () => void }) {
+function IntroductionPiece({ enhanced, start }: { enhanced: boolean; start: (trigger: HTMLButtonElement) => void }) {
   return <li className="pc-observatory-piece">
     <p className="pc-kicker">Interactive sequence</p>
     <h2 id="intro-piece-title">How does one produce curiosity?</h2>
     <p>Three steps and a dive: notice what doesn’t add up, test the explanation, and show where the two part. Each step waits for you.</p>
-    {enhanced ? <p><button type="button" className="pc-piece-start" onClick={start}>Start the sequence</button></p> : null}
+    {enhanced ? <p><button type="button" className="pc-piece-start" onClick={event => start(event.currentTarget)}>Start the sequence</button></p> : null}
     <details className="pc-layer"><summary>Read the sequence as text</summary><ol>
       <li>Notice what doesn’t add up: an outcome and its explanation, taken as one.</li>
       <li>Test the explanation: the explanation and what happened come apart.</li>
@@ -174,7 +174,7 @@ function IntroductionPiece({ enhanced, start }: { enhanced: boolean; start: () =
   </li>
 }
 
-function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: () => void }) {
+function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: (trigger: HTMLButtonElement) => void }) {
   return <>
     <p className="pc-kicker">The Observatory · experimental</p><h1>Experiments<span aria-hidden="true">*</span></h1>
     <p className="pc-lead">A separate place for curiosity to operate: experiments that test ways of exploring questions and connections.</p>

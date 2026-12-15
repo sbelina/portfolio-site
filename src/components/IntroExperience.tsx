@@ -280,12 +280,8 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
       data-intro-phase={phase}
     >
       <div className="intro-stage">
-        <button className="skip-link" type="button" onClick={skip} onPointerUp={(event) => {
-          if (event.pointerType === 'touch') {
-            event.preventDefault()
-            skip()
-          }
-        }}>Skip introduction</button>
+        {/* Keep the overlay in place until the native click. Closing on touch pointerup exposed the link underneath. */}
+        <button className="skip-link" type="button" onClick={skip}>Skip introduction</button>
 
         <div
           className={`intro-field effect-${effect} intro-tone--${introTone}${phase !== 'dive' && !lockRef.current ? ' intro-field--draggable' : ''}`}

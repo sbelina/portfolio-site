@@ -60,3 +60,14 @@ Sami directed that the mathematical and intellectual continuity material inform 
 **Decision record.** On a fixed fixture, expect a methods-first comparison to shorten the target for Changed rule and Green card. The target moves from 0.750 to 0.550. For Changed rule and Repeated request equal overlaps hold the target at 0.400, while the fitted distance moves from 0.305 to 0.280. The fit accounts for all pairs. Keep target and fitted values separately inspectable wherever a projection may suggest a relationship. Codex proposes this interpretation for owner review. Test the distinction with unfamiliar readers before claiming transfer. See `atlas-tests/layout.spec.ts`.
 
 **C5–C7 and C9–C10.** Landing adoption, wider migration, publication, human evaluation and production release remain open. Remove the preview flag to restore ordinary specimens. The unchanged upstream commit is the complete rollback point.
+
+## Branch review • perspectives
+
+The owner selected the orange introduction for principal comparative review and contextual invitations for deeper exploration. On the review branch the earlier local-only restriction on the **presentation** of those specimens is superseded. The ordinary build exposes the approved-content [entrance specimen](/system/compositions/encounter/) and the [two synthetic frames](/system/compositions/atlas-of-inquiry/#compare-frames) for direct branch review. The local candidate module remains separate. No draft content or private reference is part of the branch build. Publication still requires independent owner authorization.
+
+- The entrance uses the existing spiral, projection of curated reading paths, and origin admission. Compare form separately from changing the displayed path. Read without the spiral keeps native links.
+- Follow the Claims question into its source account. Change arrangement through the question field. The four arrangements and the visitor's temporary local selection retain their original contracts. Question geography describes attributed relationships. The Atlas changes the weight of synthetic tags only.
+- The writing interlude and Experiments invite a change of viewpoint. Entanglement 0.0 reuses the orthographic camera in helix.ts. The four labeled joints, three segments and depths stay fixed. The end views are available without a script. There is no physical simulation or inferred knot classification.
+- The hosted 375px touch check exposed a second activation. The overlay closed on pointerup and the following click reached the wordmark. The correction uses native button activation and restores focus to the explicit trigger. The regression checks the destination, focus and a second start.
+
+Review which invitation merits a lasting place, and whether readers can explain the difference between changing a view, changing a comparison and changing a relationship. The observation concerns a development check. It supplies no participant outcome.
