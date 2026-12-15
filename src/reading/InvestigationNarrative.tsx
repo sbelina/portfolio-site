@@ -17,13 +17,14 @@ type Field = 'observedCondition' | 'workingExplanation' | 'investigation' | 'rel
  * Every case answers four questions, in this order, then says what I'd do differently.
  * Caveats gather in How I know at the end, not up front.
  */
-const questions: { id: string; title: string; fields: readonly Field[] }[] = [
+export const caseQuestions: { id: string; title: string; fields: readonly Field[] }[] = [
   { id: 'problem', title: 'What was the problem', fields: ['observedCondition', 'workingExplanation'] },
   { id: 'how-i-knew', title: 'How I knew', fields: ['investigation', 'relationshipDiscovered'] },
   { id: 'what-i-did', title: 'What I did', fields: ['response'] },
   { id: 'what-changed', title: 'What changed', fields: ['consequence'] },
 ]
 const caveats = [['notOwned', 'What I didn’t own'], ['measurement', 'How this was measured'], ['limitations', 'Limitations']] as const
+const questions = caseQuestions
 const fields: readonly Field[] = [...questions.flatMap(question => question.fields), ...caveats.map(([key]) => key)]
 /** Only a basis that adds weight is named; rounded and owner-estimated figures carry their context line alone. */
 const basisLabels = { owner_estimate: null, approximate: null, platform_reported: 'Platform-reported', measured: 'Measured' } as const
@@ -136,7 +137,7 @@ function caseLayers(narrative: Investigation) {
  * The case's distinction set as its intellectual centre (Specimen B): the words in heavy display and ink, and the sign
  * alone carrying the accent the whole phrase has today (a legacy accent narrowed, never added).
  */
-function CenterStatement({ text }: { text: string }) {
+export function CenterStatement({ text }: { text: string }) {
   const parts = text.split('≠')
   return <>{parts.map((part, index) => <React.Fragment key={index}>{index ? <span className="investigation-center-sign">≠</span> : null}{part}</React.Fragment>)}</>
 }

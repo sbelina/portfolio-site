@@ -197,6 +197,7 @@ Comprehension, orientation, curiosity, discoverability and cognitive demand cann
 3. **Discoverability:** "Find how this work connects to another investigation." Record success, time and steps.
 4. **Curiosity:** "What would you look at next, and why?" Also a 1–5 interest rating.
 5. **Cognitive demand:** the Single Ease Question after each task.
+6. **Recall** (added with the owner's orchestration direction): a day later, "What do you remember about the Claims investigation, and about how this person works?" Unprompted, then with the specimen's headings as cues.
 
 Report observations by specimen, never a score of the specimen's quality.
 
@@ -220,4 +221,94 @@ Report observations by specimen, never a score of the specimen's quality.
 4. Whether to run the evaluation protocol, and with whom.
 5. Whether R4's layers of access, in any order, replace R1's nesting where order isn't needed.
 6. Whether a foreground claim may keep its qualification in the evidence layer, or must carry it beside the claim.
+
+## The owner's later direction: integration (15 December)
+
+Three messages followed the R1–R4 report: an image naming the governing philosophy, a direction titled "Orchestrating the experience", and a decision on the specimens. They are recorded here before anything is built on them. Copies of the two texts are kept in `private/directives/` with the other directives. The image is an upload, not committed, and recorded by SHA-256 only.
+
+### The governing philosophy (image)
+
+SHA-256 `2ef932be86ef518ef8b97071e65846a403d62e7f40a37faad121107a3eccfe56`. Transcribed:
+
+> The complete governing philosophy
+>
+> **Intentional revelation.** What becomes visible, when and why.
+> **Expressive integrity.** How the character of thinking shapes its expression.
+> **Attentional integrity.** How the experience guides and respects human attention.
+> **Epistemic integrity.** How knowledge remains trustworthy and inspectable.
+> **Computational integrity.** How technology reliably makes the experience possible.
+
+**Provenance:** sent by the owner as the complete governing philosophy. No record says who drafted the definitions, so their authorship is unrecorded; the owner sent them as theirs to govern by.
+
+### Orchestrating the experience, verbatim
+
+SHA-256 of the text as kept `f39db8e656d60dea3fef9c381612aca8893d1fc9b73d71d6372f8db9f60e4165`.
+
+> Orchestrating the experience
+>
+> Treat attention, curiosity and understanding as evolving throughout the visitor’s journey.
+>
+> Use perceptible hints, partially revealed structures, contextual invitations and expressive details to suggest that more exists beneath the immediate experience. Reward exploration with meaningful discoveries.
+>
+> Consider the cumulative effect of revealed information. Explore how elements can expand, recede, transform, reorganize or change emphasis as attention shifts. Preserve the visitor’s orientation and provide intuitive ways to return to the primary narrative.
+>
+> Design for multiple depths of engagement:
+>
+> * A brief encounter communicates my professional value.
+> * A longer encounter develops an understanding of my approach.
+> * Sustained exploration reveals the breadth, depth and interconnectedness of my thinking.
+>
+> Each depth offers a satisfying experience in its own right.
+>
+> Carry this expressive continuity across investigations, practice areas, writing and the question field. Let discoveries naturally create opportunities to encounter other parts of the website.
+>
+> Support equivalent opportunities for discovery across screen sizes, keyboard interaction, reduced motion and assistive technologies.
+>
+> Evaluate the experience through human comprehension, recall, curiosity, orientation, discoverability and cognitive demand, alongside computational verification.
+>
+> The richness of the experience comes from what becomes possible to discover, when it becomes meaningful to discover it, and how that discovery develops understanding.
+
+### The owner's decision on the specimens, verbatim
+
+SHA-256 of the text as kept `f32299e8b1bced8b494a8f0aeeea713f0a942384f3946b6fc3384086d6d2e83d`.
+
+> Yes. The revelation specimens establish the complementary capabilities we want to carry forward.
+>
+> R1 supports our architectural intention. R2 supports our expressive intention. R3 supports our intellectual intention. R4 brings them together.
+>
+> The improvement is in how we compose with them.
+>
+> Develop an integrated experience in which reading directs attention, contextual interactions reveal depth, evidence becomes accessible where claims are encountered, and emerging interests open relationships to other investigations.
+>
+> Consider placement, scale, timing, typography, color, motion, nesting and spatial organization as complementary means of guiding attention and inviting exploration. Each composition should communicate why something might be interesting through its own expressive character.
+>
+> Apply intentional revelation to epistemic information, too. Make provenance, attribution, methodological decisions and qualifications available through thoughtfully integrated elements that preserve the continuity of the experience.
+>
+> The visitor should encounter my thinking, with opportunities to discover the architecture, evidence and reasoning supporting it.
+>
+> Use the four mechanisms fluidly, according to what each investigation communicates and what further understanding it offers. Their expression should reflect the individual character of the work.
+>
+> The authored narrative establishes the encounter. The composition guides attention. The visitor’s curiosity determines the depth of exploration.
+>
+> Extend this approach through the established visual identity and expressive direction, preserving the vibrancy, intellectual rigor and playfulness we have been developing.
+>
+> Evaluate the resulting composition through attentional, expressive, epistemic and computational integrity, alongside the existing comparative specimens.
+>
+> Author the encounter. Enable the exploration. Preserve the depth.
+>
+> Yes to the capabilities demonstrated here. The next development is their integration into a cohesive, expressive experience that communicates my skills, qualities and values through the experience itself.
+> Ok
+
+### Reconciliation
+
+1. **Decisions this answers.**
+   - Decision 1 (which conditions to develop): all four, integrated rather than chosen between.
+   - Decision 5 (R4 against R1): R4 "brings them together". R1's nesting is kept as a capability used inside the integration, not replaced.
+   - Decision 6 (where a foreground claim's qualification sits): "evidence becomes accessible where claims are encountered". The integrated composition places each qualification at the claim it qualifies, the foreground included. The owner confirms this at review.
+   - Decisions 2–4 stay open.
+2. **The gate criteria.** The philosophy names intentional revelation as the principle and four integrities. These four are already gate criteria. Accessibility is the fifth reported criterion and is not in the image. It stays: PC-WD-04 does not supersede accessibility, and the orchestration direction itself asks for equivalent discovery across screen sizes, keyboard interaction, reduced motion and assistive technologies. The owner confirms whether it stays a separately reported criterion (decision 7).
+3. **The image's colours are not adopted.** A colour per principle would be a new visual taxonomy, which the 15 December direction rules out. It would also collide with existing roles: orange is the origination (Structural Revision v3), violet means unresolved, and teal means learning.
+4. **Evaluation.** The orchestration direction adds recall to the human evaluation, and the protocol above now includes it. The integration message names attentional, expressive, epistemic and computational integrity as the evaluation.
+5. **Scope.** The integration is a composition of one investigation, Claims operations, on a noindex address, beside the existing specimens. Published pages, the homepage and the case's own page are unchanged.
+6. **Writing.** No record relates the Claims investigation to a piece of writing, so the composition does not invent one.
 

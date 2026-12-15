@@ -5,6 +5,7 @@ import { caseNames } from '../content/primary-evidence'
 import { fieldInvestigations, perspectives, questionFieldCopy as qcopy, type FieldElement, type FieldInvestigation } from '../content/question-field'
 import { revelationCopy as copy, revelationQuestions, revelationSlug } from '../content/revelation'
 import { FigureNote } from './FigureNote'
+import { KindMark } from './KindMark'
 import { implicationLabels, kindLabels } from '../reading/InvestigationNarrative'
 import type { QuestionFieldData } from './QuestionField'
 
@@ -21,10 +22,10 @@ import type { QuestionFieldData } from './QuestionField'
 type Cases = QuestionFieldData['cases']
 
 /** A question's provenance, wording and approval, each said apart, as the question field says them. */
-const attribution = (element: FieldElement) => [element.provenance ? qcopy.provenance[element.provenance] : null, qcopy.wording[element.wording], qcopy.approval[element.approval]].filter(Boolean).join('; ')
+export const attribution = (element: FieldElement) => [element.provenance ? qcopy.provenance[element.provenance] : null, qcopy.wording[element.wording], qcopy.approval[element.approval]].filter(Boolean).join('; ')
 const anchorOf = (investigation: FieldInvestigation) => investigation.elements.find(element => element.places)!
 /** The perspectives that concern a work, with the other works each concerns. */
-const leadsFrom = (slug: string) => perspectives.filter(item => item.relevant.some(link => link.slug === slug)).map(item => ({ perspective: item, others: item.relevant.filter(link => link.slug !== slug) })).filter(item => item.others.length)
+export const leadsFrom = (slug: string) => perspectives.filter(item => item.relevant.some(link => link.slug === slug)).map(item => ({ perspective: item, others: item.relevant.filter(link => link.slug !== slug) })).filter(item => item.others.length)
 
 /** A visible depth gauge: how far in this layer is, and how many lie beneath, so further understanding is perceptible. */
 function Depth({ depth, of }: { depth: number; of: number }) {
@@ -76,17 +77,6 @@ function ByDepth({ investigation, cases }: { investigation: FieldInvestigation; 
       {work ? <p className="pc-rv-read"><a href={publicPath(work.href)}>{copy.r1.read}</a></p> : null}
     </article>
   </section>
-}
-
-/** One mark per kind of element: shape first, so the figure reads without colour. */
-function KindMark({ kind, x, y }: { kind: FieldElement['kind']; x: number; y: number }) {
-  const r = 7
-  if (kind === 'question') return <circle className="pc-rv-mark pc-rv-mark--ring" cx={x} cy={y} r={r}/>
-  if (kind === 'discovery') return <path className="pc-rv-mark" d={`M${x} ${y - r * 1.2}L${x + r * 1.2} ${y}L${x} ${y + r * 1.2}L${x - r * 1.2} ${y}Z`}/>
-  if (kind === 'intervention' || kind === 'creation') return <path className="pc-rv-mark" d={`M${x} ${y - r}L${x + r} ${y + r * .8}L${x - r} ${y + r * .8}Z`}/>
-  if (kind === 'condition') return <rect className="pc-rv-mark" x={x - r * .85} y={y - r * .85} width={r * 1.7} height={r * 1.7}/>
-  if (kind === 'assumption') return <circle className="pc-rv-mark pc-rv-mark--held" cx={x} cy={y} r={r * .8}/>
-  return <circle className="pc-rv-mark" cx={x} cy={y} r={r * .8}/>
 }
 
 /** R2 · the visitor reaches each passage: the figure beside the text lights what has been read. */

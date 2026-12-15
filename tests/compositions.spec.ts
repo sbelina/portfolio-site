@@ -383,3 +383,51 @@ test('revelation R4: an authored foreground; three sibling layers, closed, each 
     } finally { await context.close() }
   }
 })
+
+test('integrated composition: noindex; the approved case and the question field’s records, composed; evidence at every claim; the order of work turns at the change; nothing beyond the records', async ({ browser }) => {
+  const statements = claims.investigation!.statements
+  const record = fieldInvestigations.find(item => item.slug === 'claims-operations')!
+  {
+    const { context, page } = await open(browser, { javaScriptEnabled: false })
+    try {
+      const response = await page.goto(`${origin}${compositionPaths.integrated}`)
+      expect(response?.status()).toBe(200)
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+      // The encounter is the approved title and summary; the summary's outcome claim carries its qualifier beside it.
+      await expect(page.locator('.pc-int-summary')).toHaveText(words(plainText(claims.summary)))
+      const headline = claims.investigation!.figures!.find(figure => figure.headline)!
+      await expect(page.locator('.pc-int-encounter .pc-int-claim-body')).toContainText(headline.qualifier)
+      // Every released statement sits under the passage it supports, with its own limit; none is left out or added.
+      const passages = page.locator('.pc-int-passage .pc-int-claim')
+      await expect(passages).toHaveCount(statements.length)
+      for (const statement of statements) {
+        const claim = page.locator(`#pc-int-${statement.section} .pc-int-claim`).filter({ hasText: plainText(statement.text).slice(0, 40) })
+        await expect(claim).toHaveCount(1)
+        await expect(claim.locator('.pc-int-claim-body')).toContainText(statement.limitation)
+      }
+      // The limits of the outcome stay visible beside it; the question opens exactly the works the record names.
+      for (const item of claims.investigation!.decision!.implications.filter(item => item.kind === 'unproven')) await expect(page.locator('.pc-int-margin')).toContainText(plainText(item.text))
+      await expect(page.locator('#question li')).toHaveCount(2)
+      await expect(page.locator('.pc-int-thread li')).toHaveCount(record.elements.length)
+      await expect(page.locator('.pc-int-order')).toHaveAttribute('data-state', 'resting')
+      expect(await page.locator('.pc-int-passage[data-reached]').count()).toBe(await page.locator('.pc-int-passage').count())
+    } finally { await context.close() }
+  }
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+    const { context, page, errors } = await open(browser, { viewport })
+    try {
+      await page.goto(`${origin}${compositionPaths.integrated}`)
+      const figure = page.locator('.pc-int-order')
+      await expect(figure).toHaveAttribute('data-state', 'before')
+      await page.locator('#what-changed').scrollIntoViewIfNeeded()
+      await expect(figure).toHaveAttribute('data-state', 'after')
+      // The invitation opens the question where it lives; it brings forward the other investigations it concerns.
+      await page.evaluate(() => scrollTo(0, 0))
+      await page.getByRole('link', { name: /Follow the question it opens/ }).click()
+      await expect(page.locator('#question')).toHaveJSProperty('open', true)
+      await expect(page.locator('#question li a')).toHaveCount(2)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  }
+})

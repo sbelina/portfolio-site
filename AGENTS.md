@@ -58,6 +58,15 @@ The owner's governing principle for the whole website ([DEC-16](docs/codex/DEC-1
 - **Hints and guarantees.** Give perceptible hints that more is available. Essential meaning, material qualifications and accessible navigation never depend on discovering a hidden interaction.
 - **Expressive possibilities, not templates.** Nesting, annotation, spatial relationships, selective illumination, layering, typographic hierarchy, motion and alternate perspectives are possibilities, not mandatory components.
 - **Before site-wide change.** Comparative specimens come first, then the owner's judgment.
+- **The governing philosophy** (owner, 15 December): intentional revelation (what becomes visible, when and why), with expressive, attentional, epistemic and computational integrity. Accessibility stays a separately reported criterion until the owner decides otherwise.
+- **Depths of engagement** (owner, "Orchestrating the experience"): a brief encounter communicates the owner's professional value, a longer one develops an understanding of the approach, and sustained exploration reveals the breadth and interconnectedness of the thinking. Each depth is satisfying in its own right. Preserve orientation and a way back to the primary narrative.
+- **Integration** (owner, 15 December): R1–R4 are approved as capabilities, not compositions. The next step integrates them:
+  - reading directs attention;
+  - contextual interactions reveal depth;
+  - evidence, provenance, attribution, method and qualifications are available where claims are encountered;
+  - emerging interests open relationships to other investigations.
+
+  Use them fluidly, according to each investigation's character, never as a template. In the owner's words: "Author the encounter. Enable the exploration. Preserve the depth."
 
 ## Authorship and expressive integrity — 13 December 2026
 

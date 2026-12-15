@@ -14,6 +14,7 @@
 @import './compositions.css';
 @import './figure-note.css';
 @import './revelation.css';
+@import './integrated.css';
 @import '../construction/construction.css';
 @import '../components/public-navigation.css';
 @import '../components/experiment-note.css';

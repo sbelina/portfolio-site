@@ -28,8 +28,9 @@ export type ReadingPageData = {
   /**
    * A composition specimen for owner review (Specimen B, PC-WD-04 Creative and Experiential Amendment §20, proposed 15
    * December 2026): the same approved entry, composed differently, on a noindex /system/ address. Never set on the case's own page.
+   * `integrated` is the owner's integration of the revelation capabilities (15 December; DEC-16).
    */
-  composition?: 'c3'
+  composition?: 'c3' | 'integrated'
 }
 const metadata = ({ id, kind, path, slug, title, summary, investigation }: PublicEntry): LinkedEntry => ({ id, kind, path, slug, title, summary, ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation ? { thumb: { composition: investigation.composition, left: investigation.visual.left, right: investigation.visual.right } } : {}) })
 

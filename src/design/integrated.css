@@ -1,0 +1,134 @@
+/*
+ * The integrated composition (src/reading/IntegratedInvestigation.tsx; owner, 15 December 2026; DEC-16) on
+ * /system/compositions/integrated/claims-operations/. Attention is guided by placement and scale, not hidden content:
+ * - the encounter is set large and complete;
+ * - the reading runs beside where you are in it;
+ * - evidence sits as one quiet line under the passage it supports;
+ * - limits that qualify an outcome stay visible beside it.
+ * A passage's rule darkens once it is reached, and its text never changes.
+ */
+@layer pc-components {
+  .pc-int { max-width: 74rem; margin: 0 auto; }
+
+  /* The encounter: the authored narrative, complete on its own. */
+  .pc-int-encounter { max-width: 50rem; padding: var(--space-5) 0 var(--space-7); }
+  .pc-int-kicker { margin: 0; color: var(--muted); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .pc-int-descriptor { margin: var(--space-1) 0 0; color: var(--muted); }
+  .pc-int-encounter h1 { max-width: 15ch; margin: var(--space-3) 0 var(--space-4); font: 700 var(--step-5)/1 var(--font-second); letter-spacing: -.035em; text-wrap: balance; }
+  .pc-int-summary { max-width: 56ch; margin: 0 0 var(--space-3); font-size: var(--step-1); line-height: 1.55; }
+  .pc-int-invite { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-5); font-weight: 700; }
+
+  /* The body: the reading, with where you are in it alongside. */
+  .pc-int-body { display: grid; grid-template-columns: minmax(0, 44rem) minmax(13rem, 16rem); justify-content: space-between; align-items: start; gap: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .pc-int-aside { grid-column: 2; grid-row: 1; position: sticky; top: var(--space-4); display: grid; gap: var(--space-4); }
+  .pc-int-text { grid-column: 1; grid-row: 1; min-width: 0; }
+  .pc-int-chapter + .pc-int-chapter, .pc-int-further { margin-top: var(--space-7); }
+  .pc-int-chapter > h2, .pc-int-further > h2 { margin: 0 0 var(--space-4); font: 700 var(--step-3)/1.1 var(--font-second); letter-spacing: -.02em; }
+  .pc-int-passage { margin: 0 0 var(--space-5); padding-left: var(--space-4); border-left: 2px solid var(--soft-line); }
+  .pc-int-passage[data-reached] { border-left-color: var(--ink); }
+  .pc-int-passage > p { max-width: 64ch; line-height: 1.65; }
+  .pc-int-label { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .pc-int-muted { color: var(--muted); font-size: .875rem; }
+  .pc-int-tag { margin-left: var(--space-1); padding: 0 .35rem; border: 1px solid var(--line); font-size: .6875rem; letter-spacing: .06em; }
+
+  /* The inquiry's own structure, met in the passage, attributed. */
+  .pc-int-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; max-width: 64ch; margin: 0 0 var(--space-2); font-size: .9375rem; }
+  .pc-int-note-mark { flex: none; align-self: center; width: 1.1rem; height: 1.1rem; overflow: visible; }
+  .pc-int-note-q, .pc-int-branch-q { font-weight: 700; }
+
+  /* Evidence at the claim: one line each; open for my part, the limit and the source. */
+  .pc-int-claims { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; max-width: 64ch; margin: var(--space-3) 0 0; }
+  .pc-int-claim { min-width: 0; }
+  .pc-int-claim > summary { display: flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; cursor: pointer; list-style: none; font-size: .875rem; }
+  .pc-int-claim > summary::-webkit-details-marker { display: none; }
+  .pc-int-claim-kind { flex: 0 1 auto; min-width: 0; color: var(--muted); font-size: .6875rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .pc-int-claim-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pc-int-claim[open] .pc-int-claim-text { white-space: normal; }
+  .pc-int-claim-body { margin: 0 0 var(--space-3) calc(1rem + var(--space-2)); padding-left: var(--space-3); border-left: 1px solid var(--line); font-size: .9375rem; }
+  .pc-int-claim-body p { margin: var(--space-1) 0; }
+  .pc-int-source { color: var(--muted); font-size: .875rem; }
+  .pc-int-smark { flex: none; width: 1rem; height: 1rem; fill: var(--ink); stroke: var(--ink); stroke-width: 1.5; }
+  .pc-int-smark .pc-int-smark-open { fill: none; }
+  .pc-int-smark[data-kind="hypothesis"], .pc-int-smark[data-kind="unverified"] { fill: var(--unresolved); stroke: var(--unresolved); }
+  .pc-int-claim > summary:focus-visible, .pc-int-layer > summary:focus-visible, .pc-int-branch > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* What bears on a passage, one disclosure away. */
+  .pc-int-layer { max-width: 64ch; margin: var(--space-1) 0 0; }
+  .pc-int-layer > summary { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 2.25rem; cursor: pointer; list-style: none; font-size: .9375rem; font-weight: 700; }
+  .pc-int-layer > summary::-webkit-details-marker { display: none; }
+  .pc-int-layer > summary::before { content: '+'; display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border: 1.5px solid var(--ink); font: 700 .875rem/1 var(--font-main); }
+  .pc-int-layer[open] > summary::before { content: '−'; }
+  .pc-int-layer-body { margin-left: .6rem; padding: var(--space-2) 0 var(--space-3) var(--space-4); border-left: 1px solid var(--line); }
+  .pc-int-layer:has(.blueprint) { max-width: none; }
+  .pc-int-options { padding-left: 1.4rem; }
+  .pc-int-options > li { margin-bottom: var(--space-2); }
+  .pc-int-options > li[data-status="not_chosen"] { color: var(--muted); }
+  .pc-int-figure { margin: var(--space-1) 0; }
+
+  /* The limits that qualify the outcome, beside it and visible. */
+  .pc-int-margin { max-width: 64ch; margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border-left: 3px solid var(--unresolved); background: var(--panel); }
+  .pc-int-margin p { margin: 0; }
+
+  /* A question that opens other work: dashed, because each link is a proposal. */
+  .pc-int-branch { max-width: 64ch; margin: var(--space-4) 0 var(--space-2); padding: var(--space-3) var(--space-4); border: 1.5px dashed var(--line); background: var(--panel); }
+  .pc-int-branch > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; min-height: 2.25rem; cursor: pointer; list-style: none; }
+  .pc-int-branch > summary::-webkit-details-marker { display: none; }
+  .pc-int-branch-figure { display: block; width: 100%; max-width: 22rem; height: auto; margin: var(--space-2) 0; overflow: visible; }
+  .pc-int-branch-line { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: .035 .025; }
+  .pc-int-branch-figure text { fill: var(--ink); font: 600 13px/1 var(--font-main); }
+
+  /* Where you are: the order of work and the inquiry, beside the reading. */
+  .pc-int-figure-title { margin: 0 0 var(--space-2); color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .pc-int-figure-note { margin: var(--space-2) 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+  .pc-int-order { margin: 0; padding: var(--space-3); border: 1px solid var(--line); background: var(--panel); }
+  .pc-int-order svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .pc-int-order text { fill: var(--muted); font: 600 13px/1 var(--font-main); }
+  .pc-int-order-row[data-current] text { fill: var(--ink); }
+  .pc-int-order .pc-int-order-name { font-weight: 800; }
+  .pc-int-order-arrow { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .pc-int-order-mark circle { fill: var(--sage); }
+  .pc-int-order-mark path { fill: none; stroke: var(--panel); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .pc-int-order:is([data-state="after"], [data-state="resting"]) .pc-int-order-mark { transform: translate(var(--to-x), var(--to-y)); }
+  .pc-int-here { display: none; }
+  .pc-int-thread ol { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+  .pc-int-thread a { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); column-gap: var(--space-2); padding: .3rem .4rem; border-left: 2px solid transparent; color: var(--ink); text-decoration: none; }
+  .pc-int-thread a:hover .pc-int-thread-label { text-decoration: underline; }
+  .pc-int-thread a[aria-current] { border-left-color: var(--ink); background: var(--panel); }
+  .pc-int-thread-kind { color: var(--muted); font-size: .75rem; font-weight: 700; }
+  .pc-int-thread-label { grid-column: 2; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: .8125rem; line-height: 1.35; }
+  .pc-int-thread li:not([data-lit]) .pc-rv-mark { fill: var(--panel); stroke: var(--soft-line); }
+  .pc-int-back { font-size: .875rem; font-weight: 700; }
+
+  /* Where this leads. */
+  .pc-int-further { padding-top: var(--space-5); border-top: 1px solid var(--line); }
+  .pc-int-open { max-width: 64ch; padding: var(--space-4); border-left: 3px solid var(--unresolved); background: var(--panel); }
+  .pc-int-open h3 { margin: var(--space-4) 0 var(--space-1); font-size: var(--step-0); }
+  .pc-int-areas { margin-top: var(--space-5); }
+  .pc-int-areas ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+  .pc-int-next { margin-top: var(--space-4); }
+
+  /* Narrow screens: where you are becomes a strip at the top of the reading, and the inquiry is met in the passages. */
+  @media (max-width: 60rem) {
+    .pc-int-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+    .pc-int-aside { grid-column: 1; grid-row: auto; top: 0; z-index: 5; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .pc-int-text { grid-column: 1; grid-row: auto; }
+    .pc-int-order { grid-row: span 2; padding: var(--space-2); }
+    .pc-int-order .pc-int-figure-title { margin-bottom: var(--space-1); }
+    .pc-int-order .pc-int-figure-note, .pc-int-thread { display: none; }
+    .pc-int-here { display: block; margin: 0; font-size: .875rem; font-weight: 700; }
+    .pc-int-passage { padding-left: var(--space-3); }
+    .pc-int-claim > summary { flex-wrap: wrap; padding: var(--space-1) 0; }
+    .pc-int-claim-text { flex-basis: 100%; }
+  }
+
+  @media (forced-colors: active) {
+    .pc-int-passage[data-reached], .pc-int-margin, .pc-int-open { border-left-color: CanvasText; }
+    .pc-int-smark, .pc-int-order-mark circle { fill: CanvasText; stroke: CanvasText; }
+    .pc-int-order text, .pc-int-branch-figure text { fill: CanvasText; }
+    .pc-int-order-arrow, .pc-int-branch-line { stroke: CanvasText; }
+  }
+}
+
+/* The reading column is 54rem on case pages (an unlayered rule in reading.css); the composition needs room for the
+   reading and where you are in it side by side, so it widens the column here, unlayered, for this page alone. */
+#reading-main:has(> .pc-int) { max-width: 76rem; padding-inline: var(--space-4, 1rem); }
