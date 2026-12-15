@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import type { InstrumentContract } from '../content/instruments'
 
 type Lens = 'claims' | 'everyday'
 type Problem = 'missing' | 'altered' | 'partial'
@@ -39,14 +40,17 @@ function Steps({ steps }: { steps: Step[] }) {
  * Without JavaScript both orders are shown side by side; after hydration, native radio groups switch
  * the order, the kind of problem and the vocabulary. It encodes no measurements.
  */
-export function MoveTheCheckpoint() {
+export function MoveTheCheckpoint({ contract }: { contract?: InstrumentContract } = {}) {
   const [enhanced, setEnhanced] = useState(false)
   const [lens, setLens] = useState<Lens>('claims')
   const [late, setLate] = useState(false)
   const [problem, setProblem] = useState<Problem>('missing')
   useEffect(() => setEnhanced(true), [])
   const result = outcome(lens, late, problem)
-  return <section className="checkpoint" aria-labelledby="checkpoint-title">
+  // With a contract (Specimen B), the result is labelled as the model's and loses its tick and warning marks, so an
+  // illustrative output never reads as a realized one (§12.2).
+  const model = contract ? <span className="checkpoint-model">In this conceptual model: </span> : null
+  return <section className="checkpoint" aria-labelledby="checkpoint-title" data-contract={contract ? contract.id : undefined}>
     <p className="checkpoint-kicker">Try it</p>
     <h2 id="checkpoint-title">Move the checkpoint</h2>
     <p>The same handoff, two orders. Choose when the next step goes ahead and see where a problem surfaces.</p>
@@ -57,11 +61,12 @@ export function MoveTheCheckpoint() {
         <fieldset><legend>What’s wrong with the work</legend>{(Object.keys(problems) as Problem[]).map(key => <label key={key}><input type="radio" name="checkpoint-problem" checked={problem === key} onChange={() => setProblem(key)}/>{problems[key].label}</label>)}</fieldset>
       </div>
       <Steps steps={order(lens, late)}/>
-      <p className="checkpoint-result" data-good={result.good} aria-live="polite">{result.text}</p>
+      <p className="checkpoint-result" data-good={contract ? undefined : result.good} aria-live="polite">{model}{result.text}</p>
     </> : <div className="checkpoint-static">
-      <div><h3>{lenses.claims.early}</h3><Steps steps={order('claims', false)}/><p className="checkpoint-result" data-good="false">{outcome('claims', false, 'missing').text}</p></div>
-      <div><h3>{lenses.claims.late}</h3><Steps steps={order('claims', true)}/><p className="checkpoint-result" data-good="true">{outcome('claims', true, 'missing').text}</p></div>
+      <div><h3>{lenses.claims.early}</h3><Steps steps={order('claims', false)}/><p className="checkpoint-result" data-good={contract ? undefined : 'false'}>{model}{outcome('claims', false, 'missing').text}</p></div>
+      <div><h3>{lenses.claims.late}</h3><Steps steps={order('claims', true)}/><p className="checkpoint-result" data-good={contract ? undefined : 'true'}>{model}{outcome('claims', true, 'missing').text}</p></div>
     </div>}
     <p className="checkpoint-note">Conceptual illustration, not measured data. In this case, missing details were the most common problem, by my account.</p>
+    {contract ? <details className="checkpoint-contract"><summary>{contract.title}</summary><dl>{contract.rows.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl></details> : null}
   </section>
 }

@@ -182,3 +182,30 @@ export const spiralCopy = {
     ],
   },
 } as const
+
+/**
+ * Specimen A (PC-WD-04 Creative and Experiential Amendment §10 and §20, proposed 15 December 2026, for owner review):
+ * the band compared as a whole. Every option keeps the same words, links and figure; only how they are set changes.
+ * Specimen copy by Claude, for Sami Belina's review. The introductions are exact statements already published, admitted
+ * through I44; the amendment's own candidate wording is private and is not used here.
+ */
+export const compositionCopy = {
+  summary: 'Specimen A · compose the band',
+  intro: 'Change one property at a time, or choose a whole composition. The H1, the links and the figure stay the same in every option. The introductions are statements already published, one on Practice and one on About, admitted as proposals; none is approved for the homepage.',
+  presetsLegend: 'Compositions',
+  presets: { built: 'As built', proposed: 'Proposed, introduction in ink', proposedOrigin: 'Proposed, introduction in orange' },
+  legends: { intro: 'Introduction', headline: 'The H1', material: 'Material', labels: 'Labels' },
+  intros: { none: 'None', philosophy: 'Research philosophy, in ink', 'philosophy-origin': 'Research philosophy, in orange', principle: 'Guiding principle, in ink', 'principle-origin': 'Guiding principle, in orange' },
+  headlines: { published: 'As published', unaccented: 'Unaccented', equal: 'Three dimensions, equal weight', 'origin-span': 'One phrase in orange' },
+  materials: { instrument: 'Instrument (as built)', optical: 'Optical' },
+  labels: { built: 'Orange, as built', neutral: 'Neutral grey' },
+  properties: { intro: 'the introduction', headline: 'the H1', material: 'the material', labels: 'the labels' },
+  unchanged: 'As built: nothing is changed.',
+  changed: (items: readonly string[]) => items.length === 1 ? `Changed from as built: ${items[0]}. Only this property differs, so any difference you see comes from it.` : `Changed from as built: ${items.join(', ')}. ${items.length} properties changed together, so the effect of any one of them cannot be read from this composition alone.`,
+  notes: {
+    material: 'Optical: the same twelve hues taken further apart, deeper darks, saturated midtones and near-white highlights, with the strands’ light added together on a deeper, pigmented ground (a registered ramp anchor, not a new colour). Hue still follows each strand, never a value, rank or confidence.',
+    equal: 'Equal weight: the three dimensions in heavier type, the frame around them lighter, and no orange, so no one dimension is singled out.',
+    neutral: 'Neutral labels: the identity line in grey instead of orange, so it does not compete with an introduction.',
+  },
+  noScript: 'With JavaScript, these controls change the band in place. Without it, the band is shown as built.',
+} as const

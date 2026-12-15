@@ -484,6 +484,53 @@ All of it is on the same branch (`579c435` and the records after it):
 
 Recorded in [DEC-14-ORIGINATION](DEC-14-ORIGINATION.md): the I44 reconciliation, the inventory of the orange already on the site, the origination study, and the gates.
 
+## The owner's Creative and Experiential Amendment, proposed for review (15 December)
+
+*Received on 15 December, with PR #57 at `5f2e710`. It is recorded here before implementation, on the same branch, `claude/question-field-1797258795`. The amendment is private. It is kept in `private/directives/`, which git ignores, and this repository names it without quoting it. Its own status line reads "Proposed for owner adoption", so it is adopted as a **proposed refinement for owner review** within C0–C10. It is not yet a ruling that supersedes anything.*
+
+### The owner's message, verbatim
+
+> Adopt the supplied PC-WD-04 Creative and Experiential Amendment as the proposed refinement for owner review within the existing C0–C10 work.
+>
+> Reconcile it against the current branch before implementing. Identify what already exists, what requires a localized extension, and what genuinely remains missing.
+>
+> Do not begin another restructuring, comprehensive audit, parallel design system, or duplicated review architecture.
+>
+> Reuse the existing materials, typography, construction, interaction, evidence and editorial infrastructure.
+>
+> Produce the three integrated C3 specimens using actual website content and working components. Translate the supplied visual references into their operative compositional principles rather than reproducing them literally.
+>
+> Preserve the living interactive field, question geography, content authority, accessibility requirements, evidence contracts, existing decisions and release boundaries.
+>
+> Work toward maximum expressive capability with minimum implementation variation.
+>
+> Report concise findings, localized changes, working visual specimens, verification and decisions requiring my judgment.
+
+### Sources and their provenance
+
+- PC-WD-04 Creative and Experiential Amendment (dated 15 December 2026; baseline PR #57 at `5f2e710`). SHA-256 `ccb513babf6634c202478606a45f21bd13422c88bd5bdbd781d85cf11ffde47e`. Kept as `private/directives/PC-WD-04-creative-experiential-amendment.md`.
+- **Visual references.** The owner sent eight images in the same session, after the message, with no text. They are the amendment's art-direction specimens. They are private, are not committed, and are named here only by their SHA-256 prefixes:
+  - `94d5082a`: the visitor at the centre of six destinations;
+  - `9a92dd2c`: a homepage rendering;
+  - `9581308a`: four modes of engagement;
+  - `da2f5107`: four uses of colour;
+  - `1f923d46`: six compositions;
+  - `02b1e49d`: an Atlas card;
+  - `bb569072`: an accumulation instrument;
+  - `7a0ff676`: communicative intention at the centre of six capabilities.
+
+  The specimens translate the operative principles of these images, not their pixels. [DEC-15](DEC-15-CREATIVE-AMENDMENT.md#the-visual-references-principles-taken-and-content-left-out) lists what was taken from each image and what was left out.
+- **Its candidate wording is not reproduced.** The amendment names a candidate introduction that it calls newly proposed and unapproved. That text is private PC-WD-04 material, and the specimen pages are publicly reachable, so it appears only on the owner's private review page. The owner can authorize its use on the specimens.
+
+### How it is carried out
+
+Recorded in [DEC-15-CREATIVE-AMENDMENT](DEC-15-CREATIVE-AMENDMENT.md):
+
+- the reconciliation, under three headings: what exists, what needs a localized extension, and what is missing;
+- the three integrated specimens;
+- the instrument contract;
+- what each slice reused, changed and left open.
+
 ## C3 · decide with the specimens
 
 ### 1. The specimen pages speak to the owner, not to visitors

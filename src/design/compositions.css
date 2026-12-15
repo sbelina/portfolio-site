@@ -1,0 +1,36 @@
+/*
+ * Integrated composition specimens (PC-WD-04 Creative and Experiential Amendment §20, proposed 15 December 2026, for
+ * owner review; docs/codex/DEC-15-CREATIVE-AMENDMENT.md). Specimen B composes the approved Claims case around its
+ * distinction, on its noindex /system/ address. Every rule here keys on markup that only the specimen renders, so the
+ * case's own page is unchanged.
+ */
+@layer pc-components {
+  .reading-specimen-notice { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--reading-line); border-left-width: 4px; font-size: .875rem; line-height: 1.5; color: var(--reading-muted); }
+
+  /* The distinction as the case's intellectual centre: heavy display in ink, the sign alone keeping the accent. */
+  /* Sized to its own column (the text column narrows beside the pinned figure), so no word ever breaks. */
+  .investigation-center-frame { container-type: inline-size; margin: var(--space-5) 0 var(--space-3); }
+  .investigation-center { margin: 0; max-width: none; font: 800 clamp(1.75rem, 12.5cqi, 4.6rem)/.98 var(--font-second); letter-spacing: -.045em; text-transform: uppercase; text-wrap: balance; overflow-wrap: normal; word-break: keep-all; hyphens: none; color: var(--reading-ink); }
+  .investigation-center-sign { display: inline-block; margin-inline: .08em; color: var(--signal); font-weight: 700; }
+
+  /* The lenses and the instrument share one numbered field, read in order. */
+  .investigation-instruments { margin: var(--space-6) 0; padding: var(--space-4) 0 var(--space-2); border-top: 3px solid var(--reading-ink); }
+  .investigation-rail { display: flex; align-items: baseline; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--reading-muted); }
+  .investigation-rail span { flex: none; white-space: nowrap; font: 800 1.5rem/1 var(--font-second); letter-spacing: -.02em; color: var(--reading-ink); }
+
+  /* A limit beside the passage it qualifies: the decision's own words, marked unresolved by rule and by label. */
+  .investigation-margin { margin: var(--space-3) 0 var(--space-4); padding: var(--space-2) 0 var(--space-2) var(--space-4); border-left: 3px dashed var(--reading-unresolved); max-width: 60ch; font-size: .9375rem; line-height: 1.55; }
+  .investigation-margin p { margin: 0; }
+  .investigation-margin-kind { margin-right: var(--space-1); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--reading-unresolved); }
+
+  /* The instrument's contract and its labelled result. */
+  .checkpoint-model { font-weight: 600; }
+  .checkpoint-contract { margin-top: var(--space-4); border-top: 1px solid var(--reading-line); }
+  .checkpoint-contract summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+  .checkpoint-contract dl { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; }
+  .checkpoint-contract dl div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: var(--space-3); }
+  .checkpoint-contract dt { font-size: .8125rem; font-weight: 600; color: var(--reading-muted); }
+  .checkpoint-contract dd { margin: 0; font-size: .9375rem; }
+  @media (max-width: 40rem) { .checkpoint-contract dl div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @media (forced-colors: active) { .investigation-center-sign, .investigation-margin-kind { color: CanvasText; } .investigation-margin { border-left-color: CanvasText; } }
+}

@@ -10,6 +10,7 @@ import { BeforeAfter, MethodProfile, ProcessDial } from '../design/CaseFigures'
 import { CaseArtifacts } from './CaseArtifacts'
 import { CaseLenses } from './CaseLenses'
 import { claimsLenses } from '../content/case-lenses'
+import { checkpointContract } from '../content/instruments'
 type Field = 'observedCondition' | 'workingExplanation' | 'investigation' | 'relationshipDiscovered' | 'response' | 'consequence' | 'notOwned' | 'measurement' | 'limitations'
 /**
  * Every case answers four questions, in this order, then says what I'd do differently.
@@ -129,17 +130,49 @@ function caseLayers(narrative: Investigation) {
   return observed && interpreted && chosen ? { observed, interpreted, decided: `${chosen.option}. ${chosen.note}` } : null
 }
 
-/** The case, told in order. The page renders the short read itself, above its contents list. */
-export function InvestigationNarrative({ narrative, evidence }: { narrative: Investigation; evidence: PublicEvidence[] }) {
+/**
+ * The case's distinction set as its intellectual centre (Specimen B): the words in heavy display and ink, and the sign
+ * alone carrying the accent the whole phrase has today (a legacy accent narrowed, never added).
+ */
+function CenterStatement({ text }: { text: string }) {
+  const parts = text.split('≠')
+  return <>{parts.map((part, index) => <React.Fragment key={index}>{index ? <span className="investigation-center-sign">≠</span> : null}{part}</React.Fragment>)}</>
+}
+
+/**
+ * The case, told in order. The page renders the short read itself, above its contents list.
+ *
+ * `composition="c3"` is Specimen B (PC-WD-04 Creative and Experiential Amendment §11 and §20, proposed 15 December 2026,
+ * for owner review), used only on its noindex /system/ address. The same approved words are composed around the case's
+ * intellectual centre:
+ * - the distinction leads its passage in heavy display;
+ * - the lenses and the instrument share one numbered field;
+ * - the instrument states its contract;
+ * - the decision's own "Not established" limits sit beside what changed.
+ * No word of the case is changed.
+ */
+export function InvestigationNarrative({ narrative, evidence, composition }: { narrative: Investigation; evidence: PublicEvidence[]; composition?: 'c3' }) {
   const placed = new Set(fields.filter(key => narrative[key]))
   const loose = narrative.statements.filter(statement => !statement.section || !placed.has(statement.section as Field))
+  const c3 = composition === 'c3'
+  // The limits the decision layer already states, shown again beside the passage they qualify (§11: limitations alongside observations).
+  const unproven = c3 ? narrative.decision?.implications.filter(item => item.kind === 'unproven') ?? [] : []
   const passage = (key: Field, label: string) => {
     const threaded = narrative.statements.filter(statement => statement.section === key)
+    const center = c3 && key === 'relationshipDiscovered' ? narrative[key]!.match(/^==(.+?)==\s*([\s\S]*)$/) : null
+    const checkpoint = key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint'
+    const lenses = checkpoint && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null
     return <React.Fragment key={key}>
-      <p><Stressed text={narrative[key]!}/></p>
+      {center ? <><div className="investigation-center-frame"><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
+      {c3 && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
-      {key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint' && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null}
-      {key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint' ? <MoveTheCheckpoint/> : null}
+      {checkpoint && c3 ? <div className="investigation-instruments">
+        {lenses ? <p className="investigation-rail"><span aria-hidden="true">01</span> Lenses · what the process showed before the change</p> : null}
+        {lenses}
+        <p className="investigation-rail"><span aria-hidden="true">{lenses ? '02' : '01'}</span> Instrument · what moved, as a conceptual model</p>
+        <MoveTheCheckpoint contract={checkpointContract}/>
+      </div> : null}
+      {checkpoint && !c3 ? <>{lenses}<MoveTheCheckpoint/></> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'ask-it-differently' ? <AskItDifferently/> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'proposals-to-problems' ? <ProposalsToProblems/> : null}
     </React.Fragment>

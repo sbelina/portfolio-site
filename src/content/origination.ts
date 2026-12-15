@@ -1,4 +1,4 @@
-import { aboutLead, researchPhilosophy, stormWorkflow } from './about'
+import { aboutLead, ownerStatements, researchPhilosophy, stormWorkflow } from './about'
 import { conjunctionConjecture } from './essays/conjunction-conjecture'
 import { spiralHeadline } from './living-spiral'
 import { admitOriginSelection, plainText, type OriginContext, type OriginDisplay, type OriginRegistry, type OriginSelection, type OriginSource, type OriginSurface } from '../construction/origination'
@@ -21,6 +21,7 @@ export const originStatements = {
   'practice.philosophy': { text: researchPhilosophy, provenance: 'Sami Belina’s research philosophy (25 November), on Practice', route: '/practice/' },
   'practice.heading': { text: 'Where my work begins', provenance: 'Practice’s section heading, over the research philosophy', route: '/practice/' },
   'about.heading': { text: 'I investigate why outcomes and their explanations part ways.', provenance: 'About’s heading', route: '/about/' },
+  'about.principle': { text: ownerStatements.guidingPrinciple, provenance: 'Sami Belina’s guiding principle (8 December), on About', route: '/about/' },
   'about.lead': { text: aboutLead, provenance: 'About’s lead, Sami Belina’s words (10 December)', route: '/about/' },
   'about.storm': { text: stormWorkflow.context, provenance: 'About’s storm workflow, reconstructed from Sami Belina’s account', route: '/about/' },
   'observatory.piece': { text: 'How does one produce curiosity?', provenance: 'the Observatory piece’s title (Sami Belina, 8 December)', route: '/lab/' },
@@ -61,6 +62,8 @@ export const originSelections: readonly OriginSelection[] = [
   ...caseOrigins.map(origin => proposal(`inspector:${origin.slug}`, origin.slug, 'inspector', caseSource(origin))),
   proposal('hero:span', '/', 'hero', statementSource('spiral.headline', 'what else is possible')),
   proposal('hero:lead', '/', 'hero', statementSource('practice.philosophy', 'My work begins where existing explanations become insufficient.')),
+  // A broader introduction for the band (Creative and Experiential Amendment §10, proposed 15 December): it opens toward possibility, not only correction.
+  proposal('hero:principle', '/', 'hero', statementSource('about.principle', 'I investigate what else is possible through understanding what already exists.')),
   proposal('work-card:claims-operations', 'claims-operations', 'work-card', caseSource(originOf('claims-operations'))),
   proposal('case-header:claims-operations', 'claims-operations', 'case-header', caseSource(originOf('claims-operations'))),
   proposal('case-header:accessibility-ai', 'accessibility-ai', 'case-header', caseSource(originOf('accessibility-ai'))),

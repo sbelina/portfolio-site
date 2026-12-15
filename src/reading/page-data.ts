@@ -25,6 +25,11 @@ export type ReadingPageData = {
   inquirySpacePath?: string
   /** Other published case studies (title, path, slug) for capability-based "more work like this" links. Not relationships. */
   related?: { path: string; title: string; slug: string; status?: NonNullable<PublicEntry['investigation']>['status'] }[]
+  /**
+   * A composition specimen for owner review (Specimen B, PC-WD-04 Creative and Experiential Amendment §20, proposed 15
+   * December 2026): the same approved entry, composed differently, on a noindex /system/ address. Never set on the case's own page.
+   */
+  composition?: 'c3'
 }
 const metadata = ({ id, kind, path, slug, title, summary, investigation }: PublicEntry): LinkedEntry => ({ id, kind, path, slug, title, summary, ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation ? { thumb: { composition: investigation.composition, left: investigation.visual.left, right: investigation.visual.right } } : {}) })
 

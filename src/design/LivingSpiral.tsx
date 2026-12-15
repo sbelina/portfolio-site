@@ -1,14 +1,14 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { publicPath } from '../public-path'
 import type { Bounds } from '../construction/living-field'
-import type { Form, SpiralInput, ZoneId } from '../construction/living-spiral'
+import type { Form, SpiralInput, SpiralMaterial, ZoneId } from '../construction/living-spiral'
 import { OPENING_RANGE, SPIRAL_BASELINE, SPIRAL_DEFAULTS, SPIRAL_STUDIES, spiralLenses, spiralStudyIds, type SpiralLens, type SpiralStudies, type SpiralStudyId } from '../construction/living-spiral-studies'
 import type { StudyPath } from '../construction/field-studies'
 import { fieldCopy, fieldDestinations, statedMemberships } from '../content/landing-field'
 import { professionalIdentity } from '../content/recruiter'
-import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
+import { compositionCopy, spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
 import { Stressed } from '../content/emphasis'
-import { HeroHeadline, HeroLead, OriginationStudy, type HeroTreatment, type OriginDisplays } from './OriginationStudy'
+import { HeroHeadline, HeroLead, OriginationStudy, type HeadlineId, type HeroComposition, type IntroId, type OriginDisplays } from './OriginationStudy'
 import type { SpiralController, SpiralQuality } from './living-spiral-canvas'
 import type { BudgetStep } from './living-field-canvas'
 import { describeObservation, requestConditions, type WeatherQuery } from './living-field-weather'
@@ -40,13 +40,15 @@ const lowData = () => {
  * reading paths, form, the construction studies (Spiral · S01–S05), one bounded experiment in form, pause, the weather and its fixtures. The living field's rules hold: motion only when allowed and on screen, pause, the
  * frame budget, and the still on any failure.
  */
-export function LivingSpiral({ data }: { data: SpiralData }) {
+export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralData; material?: SpiralMaterial }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
   const input = useMemo((): SpiralInput => ({ points: destinations, placements: spiralPlacements, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
   const stage = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), consoleRef = useRef<HTMLDivElement>(null)
   const anchors = useRef(new Map<string, HTMLElement>())
   const controller = useRef<SpiralController | null>(null)
+  // The material is read when the renderer mounts and changed in place after (Specimen A); it never remounts the figure.
+  const materialNow = useRef(material)
   const renderer = useRef<typeof import('./living-spiral-canvas') | null>(null)
   const [phase, setPhase] = useState<Phase>('still')
   const [cause, setCause] = useState<Cause | null>(null)
@@ -98,7 +100,7 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
     let mounted: SpiralController | null = null
     try {
       mounted = renderer.current.mountLivingSpiral({
-        canvas: canvasElement, stage: stageElement, input, anchors: anchors.current, layout, form, studies, paused,
+        canvas: canvasElement, stage: stageElement, input, anchors: anchors.current, layout, form, studies, paused, material: materialNow.current,
         onStep: (step: BudgetStep, now: SpiralQuality) => { setCause(step === 'pause' ? 'frame-budget' : step); setQuality(now); if (step === 'pause') setPaused(true) },
       })
     } catch { mounted = null }
@@ -120,6 +122,8 @@ export function LivingSpiral({ data }: { data: SpiralData }) {
     setPhase('live')
   }, [phase, input, form, studies, paused])
   useEffect(() => () => teardown.current?.(), [])
+  // After the band's data-material has changed the ground the stage inherits, the renderer re-reads it.
+  useEffect(() => { materialNow.current = material; controller.current?.setMaterial(material) }, [material])
   useEffect(() => {
     let query: MediaQueryList
     try { query = matchMedia(PORTRAIT) } catch { return }
@@ -344,26 +348,29 @@ function SpiralReading({ data }: { data: SpiralData }) {
  */
 export function SpiralSpecimen({ data }: { data?: SpiralData }) {
   const spiral = data ?? { caseCount: 0, paths: [] }
-  // The band's H1 as published unless the origination study shows another treatment of it, live.
-  const [hero, setHero] = useState<HeroTreatment>('published')
+  // The band as built unless Specimen A or the origination study composes it otherwise, live.
+  const [band, setBand] = useState<BandComposition>(BAND_AS_BUILT)
   const origins = spiral.origins ?? {}
+  const hero: HeroComposition = { intro: band.intro, headline: band.headline }
   return <>
     <p className="pc-kicker pc-spiral-specimen">{spiralCopy.kicker} · <a href={publicPath('/system/field-studies/')}>{spiralCopy.studiesLink}</a> · <a href={publicPath('/system/question-field/')}>{spiralCopy.questionsLink}</a></p>
-    <section className="pc-spiral-band" aria-labelledby="pc-spiral-title">
+    <BandControls band={band} setBand={setBand} origins={origins}/>
+    <section className="pc-spiral-band" aria-labelledby="pc-spiral-title" data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
       <div className="pc-spiral-copy">
-        <p className="pc-kicker pc-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-        <HeroLead hero={hero} origins={origins}/>
-        <h1 id="pc-spiral-title"><HeroHeadline text={spiralHeadline} hero={hero} origins={origins}/></h1>
+        {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
+        <p className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
+        <HeroLead intro={band.intro} origins={origins}/>
+        <h1 id="pc-spiral-title"><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
         <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a></p>
       </div>
-      <LivingSpiral data={spiral}/>
+      <LivingSpiral data={spiral} material={band.material}/>
     </section>
     <SpiralReading data={spiral}/>
     <section className="pc-section" aria-labelledby="pc-spiral-built">
       <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
       <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
     </section>
-    <OriginationStudy origins={origins} hero={hero} setHero={setHero}/>
+    <OriginationStudy origins={origins} hero={hero} setHero={next => setBand(now => ({ ...now, ...next }))}/>
     <section className="pc-section" aria-labelledby="pc-spiral-history">
       <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
       <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
@@ -373,4 +380,59 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
       <ul>{spiralCopy.open.items.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
   </>
+}
+
+/** The band as a whole (Specimen A): the introduction, how the H1 is set, the figure's material and the labels. */
+export type BandComposition = HeroComposition & { material: SpiralMaterial; labels: 'built' | 'neutral' }
+export const BAND_AS_BUILT: Readonly<BandComposition> = Object.freeze({ intro: 'none', headline: 'published', material: 'instrument', labels: 'built' })
+/**
+ * Claude's two proposals, for Sami Belina's review, from the homepage reference (`9a92dd2c`; DEC-15): the optical
+ * ground, the H1 heavy with no dimension singled out, neutral labels and the research philosophy above the H1. They
+ * differ only in that introduction: in ink, as the reference sets it, or in orange, as I44 admits it.
+ */
+export const BAND_PROPOSED: Readonly<BandComposition> = Object.freeze({ intro: 'philosophy', headline: 'equal', material: 'optical', labels: 'neutral' })
+export const BAND_PROPOSED_ORIGIN: Readonly<BandComposition> = Object.freeze({ ...BAND_PROPOSED, intro: 'philosophy-origin' })
+const bandOptions = {
+  intro: ['none', 'philosophy', 'philosophy-origin', 'principle', 'principle-origin'] as readonly IntroId[],
+  headline: ['published', 'unaccented', 'equal', 'origin-span'] as readonly HeadlineId[],
+  material: ['instrument', 'optical'] as readonly SpiralMaterial[],
+  labels: ['built', 'neutral'] as const,
+}
+const bandProperties = ['intro', 'headline', 'material', 'labels'] as const
+
+/**
+ * Specimen A's controls: one property at a time (a controlled comparison) or a whole composition (an integrated one),
+ * and a live line saying what differs from the band as built (Creative and Experiential Amendment §19). Shown once
+ * JavaScript runs; without it the band is as built and a note says so.
+ */
+function BandControls({ band, setBand, origins }: { band: BandComposition; setBand: (next: BandComposition) => void; origins: OriginDisplays }) {
+  const [enhanced, setEnhanced] = useState(false)
+  useEffect(() => setEnhanced(true), [])
+  const label = (property: typeof bandProperties[number], value: string) => (compositionCopy[property === 'intro' ? 'intros' : property === 'headline' ? 'headlines' : property === 'material' ? 'materials' : 'labels'] as Record<string, string>)[value]
+  const changed = bandProperties.filter(property => band[property] !== BAND_AS_BUILT[property]).map(property => `${compositionCopy.properties[property]} (${label(property, band[property]).toLowerCase()})`)
+  const same = (preset: Readonly<BandComposition>) => bandProperties.every(property => band[property] === preset[property])
+  // An introduction is offered only where the projection admitted its statement.
+  const available = (intro: IntroId) => intro === 'none' || !!origins[intro.startsWith('principle') ? 'hero:principle' : 'hero:lead']
+  return <details className="pc-composition" open>
+    <summary>{compositionCopy.summary}</summary>
+    <p>{compositionCopy.intro}</p>
+    {enhanced ? <>
+      <fieldset className="pc-spiral-set">
+        <legend>{compositionCopy.presetsLegend}</legend>
+        <button type="button" aria-pressed={same(BAND_AS_BUILT)} onClick={() => setBand({ ...BAND_AS_BUILT })}>{compositionCopy.presets.built}</button>
+        <button type="button" aria-pressed={same(BAND_PROPOSED)} onClick={() => setBand({ ...BAND_PROPOSED })}>{compositionCopy.presets.proposed}</button>
+        <button type="button" aria-pressed={same(BAND_PROPOSED_ORIGIN)} onClick={() => setBand({ ...BAND_PROPOSED_ORIGIN })}>{compositionCopy.presets.proposedOrigin}</button>
+      </fieldset>
+      {bandProperties.map(property => <fieldset key={property} className="pc-spiral-set">
+        <legend>{compositionCopy.legends[property]}</legend>
+        {(bandOptions[property] as readonly string[]).filter(value => property !== 'intro' || available(value as IntroId)).map(value => <button type="button" key={value} aria-pressed={band[property] === value} onClick={() => setBand({ ...band, [property]: value })}>{label(property, value)}</button>)}
+      </fieldset>)}
+      <p className="pc-composition-changed" aria-live="polite">{changed.length ? compositionCopy.changed(changed) : compositionCopy.unchanged}</p>
+      <ul className="pc-composition-notes">
+        {band.material === 'optical' ? <li>{compositionCopy.notes.material}</li> : null}
+        {band.headline === 'equal' ? <li>{compositionCopy.notes.equal}</li> : null}
+        {band.labels === 'neutral' ? <li>{compositionCopy.notes.neutral}</li> : null}
+      </ul>
+    </> : <p>{compositionCopy.noScript}</p>}
+  </details>
 }

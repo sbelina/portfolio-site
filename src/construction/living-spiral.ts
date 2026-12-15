@@ -721,16 +721,30 @@ export function renderSpiralPoints(model: SpiralModel, view: SpiralView, positio
  * zone hazes keep F3's low-chroma hues; silver, the luminous core, steel for measurement and the ember are roles.
  */
 export const SPECTRUM = Array.from({ length: 12 }, (_, i) => [.13 + .07 * i, [.66, .8, .72, .9][i % 4], [.17, .12, .15, .075][i % 4]] as const)
+/**
+ * Materials (PC-WD-04 Creative and Experiential Amendment §4 and §20, proposed 15 December 2026, for owner review):
+ * how the same strands are developed. `instrument` is the material as built. `optical` takes the same twelve hues
+ * further apart. Its darks are deeper, its midtones more saturated, and every fourth hue is a near-white highlight.
+ * The canvas adds the strands' light together on a deeper ground, which is read from a registered ramp anchor (see
+ * living-spiral.css). A material never changes the subject, the samples, a mark's position or what any mark means.
+ * Hue still follows the strand's index only, so it encodes no value, rank or confidence (CH-07).
+ */
+export const spiralMaterials = ['instrument', 'optical'] as const
+export type SpiralMaterial = (typeof spiralMaterials)[number]
+const SPECTRA: Readonly<Record<SpiralMaterial, readonly (readonly [number, number, number])[]>> = {
+  instrument: SPECTRUM,
+  optical: Array.from({ length: 12 }, (_, i) => [.13 + .07 * i, [.56, .8, .64, .93][i % 4], [.23, .16, .2, .085][i % 4]] as const),
+}
 const ZONE_HUES: Readonly<Record<ZoneId, readonly [number, number, number]>> = { exists: [.3, .62, .07], understand: [.79, .64, .07], possible: [.5, .64, .065] }
 export type SpiralAnchors = { spectral: readonly RGB[]; silver: readonly RGB[]; cyanotype: readonly RGB[]; ground: RGB; turn: RGB }
-export function spiralPalette(anchors: SpiralAnchors) {
+export function spiralPalette(anchors: SpiralAnchors, material: SpiralMaterial = 'instrument') {
   const sample = (t: number) => {
     const n = anchors.spectral.length - 1, x = clamp(t, 0, 1) * n, i = Math.min(n - 1, Math.floor(x)), u = x - i
     const a = toOklab(anchors.spectral[i]), b = toOklab(anchors.spectral[i + 1])
     return [0, 1, 2].map(c => a[c] + (b[c] - a[c]) * u)
   }
   const develop = ([t, lightness, chroma]: readonly [number, number, number]) => { const [, a, b] = sample(t), c = Math.hypot(a, b) || 1; return fromOklab([lightness, a * chroma / c, b * chroma / c]) }
-  const tones: RGB[] = SPECTRUM.map(develop)
+  const tones: RGB[] = SPECTRA[material].map(develop)
   tones[TONE.dust] = anchors.silver[3]; tones[TONE.silver] = anchors.silver[4]; tones[TONE.core] = anchors.silver[5]
   tones[TONE.turn] = anchors.turn; tones[TONE.measure] = anchors.cyanotype[4]
   tones[TONE.exists] = develop(ZONE_HUES.exists); tones[TONE.understand] = develop(ZONE_HUES.understand); tones[TONE.possible] = develop(ZONE_HUES.possible)

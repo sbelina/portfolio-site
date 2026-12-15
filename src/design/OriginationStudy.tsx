@@ -4,11 +4,28 @@ import { originSpan, plainText, type OriginDisplay } from '../construction/origi
 import { caseOrigins, noOrigin, originSelections, originStatements, originationCopy as copy, studySurfaces, treatments, type StudySurface, type Treatment } from '../content/origination'
 import { caseNames } from '../content/primary-evidence'
 import { Stressed } from '../content/emphasis'
+import { domainNames, domainOrder } from '../content/field-studies'
 
 /** What the projection admitted, by selection id. Empty without data: every treatment then reads as ordinary text. */
 export type OriginDisplays = Readonly<Record<string, OriginDisplay>>
 /** How the hero in the band above is shown, chosen from the study. The published H1 is the default. */
 export type HeroTreatment = 'published' | 'origination-span' | 'origination-lead' | 'ordinary'
+/**
+ * The band's hero as two independent choices (Specimen A, Creative and Experiential Amendment §10, proposed 15 December
+ * 2026): what introduces the H1, and how the H1 is set. The study's four treatments are presets of the two.
+ */
+export type IntroId = 'none' | 'philosophy' | 'philosophy-origin' | 'principle' | 'principle-origin'
+export type HeadlineId = 'published' | 'unaccented' | 'equal' | 'origin-span'
+export type HeroComposition = { intro: IntroId; headline: HeadlineId }
+export const heroPresets: Readonly<Record<HeroTreatment, HeroComposition>> = {
+  published: { intro: 'none', headline: 'published' },
+  'origination-span': { intro: 'none', headline: 'origin-span' },
+  'origination-lead': { intro: 'philosophy-origin', headline: 'unaccented' },
+  ordinary: { intro: 'none', headline: 'unaccented' },
+}
+const presetOf = (hero: HeroComposition) => (Object.keys(heroPresets) as HeroTreatment[]).find(id => heroPresets[id].intro === hero.intro && heroPresets[id].headline === hero.headline) ?? null
+/** The three dimensions the successor H1 names, in its order; the equal treatment sets each the same way. */
+const dimensions = domainOrder.map(id => domainNames[id].toLowerCase())
 
 /** An admitted passage, or nothing: only a review proposal or an adopted selection carries the origination role. */
 const shown = (display: OriginDisplay | undefined) => display && display.kind !== 'ordinary' ? display : null
@@ -58,7 +75,7 @@ function sourceLine(selectionId: string | null) {
  * on representative surfaces in three treatments: as published, origination-led and ordinary. Complete without
  * JavaScript; with it, the ground can be switched and the band above can show any treatment of the hero, live.
  */
-export function OriginationStudy({ origins, hero, setHero }: { origins: OriginDisplays; hero: HeroTreatment; setHero: (next: HeroTreatment) => void }) {
+export function OriginationStudy({ origins, hero, setHero }: { origins: OriginDisplays; hero: HeroComposition; setHero: (next: HeroComposition) => void }) {
   const [enhanced, setEnhanced] = useState(false)
   const [ground, setGround] = useState<'site' | 'paper' | 'graphite'>('site')
   useEffect(() => setEnhanced(true), [])
@@ -74,7 +91,7 @@ export function OriginationStudy({ origins, hero, setHero }: { origins: OriginDi
       </fieldset>
       <fieldset className="pc-spiral-set">
         <legend>{copy.heroLegend}</legend>
-        {(['published', 'origination-span', 'origination-lead', 'ordinary'] as const).map(id => <button type="button" key={id} aria-pressed={hero === id} onClick={() => setHero(id)}>{copy.heroOptions[id]}</button>)}
+        {(['published', 'origination-span', 'origination-lead', 'ordinary'] as const).map(id => <button type="button" key={id} aria-pressed={presetOf(hero) === id} onClick={() => setHero(heroPresets[id])}>{copy.heroOptions[id]}</button>)}
       </fieldset>
     </div> : null}
     {studySurfaces.map(surface => <article key={surface.id} className="pc-origination-surface" aria-labelledby={`pc-origination-${surface.id}`}>
@@ -105,14 +122,31 @@ export function OriginationStudy({ origins, hero, setHero }: { origins: OriginDi
   </section>
 }
 /** The band's H1 in the chosen treatment of the hero; the published H1 unless the study changes it. */
-export function HeroHeadline({ text, hero, origins }: { text: string; hero: HeroTreatment; origins: OriginDisplays }) {
-  if (hero === 'published') return <Stressed text={text} heading/>
-  const span = shown(origins['hero:span']), parts = hero === 'origination-span' && span ? originSpan(text, span.text) : null
+export function HeroHeadline({ text, headline, origins }: { text: string; headline: HeadlineId; origins: OriginDisplays }) {
+  if (headline === 'published') return <Stressed text={text} heading/>
+  if (headline === 'equal') return <EqualDimensions text={plainText(text)}/>
+  const span = shown(origins['hero:span']), parts = headline === 'origin-span' && span ? originSpan(text, span.text) : null
   return parts ? <>{parts[0]}<span className="pc-origin">{parts[1]}</span>{parts[2]}</> : <>{plainText(text)}</>
 }
-/** The hero's lead, shown above the H1 only in the lead treatments. */
-export function HeroLead({ hero, origins }: { hero: HeroTreatment; origins: OriginDisplays }) {
-  const lead = shown(origins['hero:lead'])
-  if (!lead || (hero !== 'origination-lead')) return null
-  return <p className="pc-origin-lead pc-origin-lead--hero"><span className="pc-origin">{lead.text}</span></p>
+/**
+ * The H1 with its three dimensions set alike (weight, not colour), so none is singled out. If the words do not contain
+ * all three in order, the H1 is printed plain (fails closed).
+ */
+function EqualDimensions({ text }: { text: string }) {
+  const parts: (string | { dimension: string })[] = []
+  let rest = text
+  for (const dimension of dimensions) {
+    const at = rest.toLowerCase().indexOf(dimension)
+    if (at < 0) return <>{text}</>
+    parts.push(rest.slice(0, at), { dimension: rest.slice(at, at + dimension.length) }); rest = rest.slice(at + dimension.length)
+  }
+  parts.push(rest)
+  return <>{parts.map((part, index) => typeof part === 'string' ? part : <span key={index} className="pc-dimension">{part.dimension}</span>)}</>
+}
+/** What introduces the H1: nothing, or an admitted statement, in ink or as an introduction (orange). Fails closed to nothing. */
+export function HeroLead({ intro, origins }: { intro: IntroId; origins: OriginDisplays }) {
+  if (intro === 'none') return null
+  const lead = shown(origins[intro.startsWith('principle') ? 'hero:principle' : 'hero:lead'])
+  if (!lead) return null
+  return <p className="pc-origin-lead pc-origin-lead--hero" data-intro={intro}>{intro.endsWith('-origin') ? <span className="pc-origin">{lead.text}</span> : lead.text}</p>
 }

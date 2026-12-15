@@ -1,7 +1,7 @@
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
 import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
-import { publicStaticRoutes } from '../src/public-routes'
+import { compositionPaths, publicStaticRoutes } from '../src/public-routes'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
@@ -116,7 +116,9 @@ await prerenderAtlas(output)
 const inquiryProjection = fixture ? projection : inquiryIllustrationProjection()
 await prerenderInquirySpace(output, inquiryProjection, fixture)
 const illustrativeEntries = fixture ? [] : inquiryProjection.entries
-const routes = [...publicStaticRoutes, ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
+// Specimen B is built only from the approved release (never from fixtures or a candidate), so its address is listed only when it is built.
+const claimsSpecimen = fixture || candidate ? undefined : projection.entries.find(entry => entry.slug === 'claims-operations')
+const routes = [...publicStaticRoutes.filter(route => route !== compositionPaths.claims || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
 if (new Set(routes).size !== routes.length || projection.aliases.some(alias => alias.kind === 'path' && routes.includes(alias.path))) throw new Error('An illustrative route collides with canonical content, an alias or a static destination')
 async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, indexable = true, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
   const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))
@@ -145,6 +147,12 @@ for (const entry of projection.entries) {
   ] : []
   await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(projection, 'entry', fixture, entry.id, fixture && entry.inquirySpace ? inquirySpacePath : undefined), ...(candidate ? { candidate: true } : {}) },
     search ? `${search.title} · Sami Belina` : `${headline}${candidate ? ' — unapproved candidate' : ''} — Producing Curiosity`, search?.description ?? plainText(entry.summary), entry.path, true, { jsonLd, image })
+}
+// Specimen B (PC-WD-04 Creative and Experiential Amendment §20, proposed 15 December 2026): the approved Claims case,
+// composed for owner review on a noindex address. The case's own page is unchanged.
+{
+  if (claimsSpecimen) await page(`${compositionPaths.claims.slice(1)}index.html`, { ...readingPageData(projection, 'entry', false, claimsSpecimen.id), composition: 'c3' },
+    'Claims operations · Specimen B, a composition for review — Producing Curiosity', 'A composition specimen of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.claims, false)
 }
 for (const entry of illustrativeEntries) await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(inquiryProjection, 'entry', false, entry.id, inquirySpacePath), illustrative: true }, `${entry.title} — synthetic illustration · Producing Curiosity`, entry.summary, entry.path, false)
 await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page not found — Producing Curiosity', 'This reading is not available.')

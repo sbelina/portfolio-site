@@ -102,6 +102,24 @@
   .pc-spiral-built dt { color: var(--signal); font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
   .pc-spiral-built dd { margin: var(--space-1) 0 0; }
 
+  /*
+   * Specimen A (Creative and Experiential Amendment §10 and §20, proposed 15 December 2026): the band composed as a whole.
+   * Optical: the band's ground becomes a registered ramp anchor, deep and pigmented, and the canvas re-reads it (no new
+   * colour). Equal weight: the H1's frame is lighter and its three dimensions heavier, with no colour. Neutral labels: the
+   * identity line in grey instead of orange.
+   */
+  .pc-spiral-band[data-material="optical"] { --paper: var(--ramp-spectral-0); }
+  .pc-identity--neutral { display: block; margin: 0 0 var(--space-3); color: var(--muted); font: 600 .85rem/1.5 var(--font-main); }
+  .pc-spiral-band[data-headline="equal"] h1 { font-weight: 300; letter-spacing: -.03em; }
+  .pc-dimension { font-weight: 760; letter-spacing: -.045em; }
+  .pc-composition { max-width: 62rem; margin: 0 0 var(--space-5); padding: var(--space-3) 0; border-block: 1px solid var(--line); font-size: .8125rem; line-height: 1.45; }
+  .pc-composition summary { min-height: 2.75rem; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+  .pc-composition > :not(summary) { margin: var(--space-2) 0 0; }
+  .pc-composition > p, .pc-composition-notes { max-width: 62ch; color: var(--muted); }
+  .pc-composition legend { margin-right: var(--space-2); color: var(--muted); }
+  .pc-composition-changed { color: var(--ink); }
+  .pc-composition-notes { padding-left: 1.1rem; }
+
   /* Phones: a portrait stage (the phone composition) and the portrait still. */
   @media (max-width: 39.99rem) {
     .pc-spiral-stage { aspect-ratio: 2 / 3; }
