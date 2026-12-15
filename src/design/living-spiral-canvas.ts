@@ -247,9 +247,12 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   /** Moves the camera and the form toward their targets: by a step while motion runs, all the way when it does not. */
   const glide = (dt: number) => {
     const k = running() ? 1 - Math.exp(-dt * GLIDE) : 1
-    view.focus += (target.focus - view.focus) * k; view.zoom += (target.zoom - view.zoom) * k
-    view.pitch += (target.pitch - view.pitch) * k; view.shape += (target.shape - view.shape) * k
-    for (const key of BLENDS) view[key] += (target[key] - view[key]) * k
+    // A full step lands exactly on the target: a + (b − a) is not always b in floating point, so a paused frame would
+    // otherwise depend on where motion stopped and on the path taken since (seen as single-pixel drift in WebKit).
+    const to = (from: number, goal: number) => k === 1 ? goal : from + (goal - from) * k
+    view.focus = to(view.focus, target.focus); view.zoom = to(view.zoom, target.zoom)
+    view.pitch = to(view.pitch, target.pitch); view.shape = to(view.shape, target.shape)
+    for (const key of BLENDS) view[key] = to(view[key], target[key])
   }
   const stepDown = () => {
     const step = nextStep(ratio, quality)
