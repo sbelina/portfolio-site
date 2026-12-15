@@ -230,11 +230,20 @@
   @media (prefers-reduced-motion: no-preference) {
     @supports (transform: translate(1px, 1px)) {
       .pc-int-order-mark { transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
-      .pc-int-piece { transition: transform .9s cubic-bezier(.65, 0, .35, 1); }
+      /* Move the check as the comparison enters. Both orders remain legible throughout. */
+      @supports (animation-timeline: view()) {
+        .pc-int-body[data-layout="strip"] .pc-int-order { view-timeline-name: --order; }
+        .pc-int-body[data-layout="strip"] .pc-int-order-mark {
+          animation: pc-int-verify linear both;
+          animation-timeline: --order;
+          animation-range: entry 45% cover 45%;
+        }
+      }
       .pc-int-branch[open] .pc-int-branch-figure g { animation: pc-int-branch .5s cubic-bezier(.215, .61, .355, 1) both; }
       .pc-int-branch[open] .pc-int-branch-figure g + g { animation-delay: .08s; }
     }
   }
+  @keyframes pc-int-verify { from { transform: translate(0, 0); } to { transform: translate(var(--to-x), var(--to-y)); } }
   @keyframes pc-int-branch { from { transform: translateX(-24px); } }
 }
 
