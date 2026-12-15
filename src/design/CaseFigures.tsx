@@ -2,6 +2,7 @@ import { CaseStructure, caseStructures } from './CaseStructure'
 import React, { useEffect, useState } from 'react'
 import type { Blueprint, Investigation, Composition } from '../content/investigation'
 import { Stressed } from '../content/emphasis'
+import { FigureNote } from './FigureNote'
 
 /**
  * Case figures, each after a reference the owner supplied:
@@ -74,7 +75,8 @@ function StageDetail({ stage, lanes }: { stage: View['stages'][number]; lanes: B
 }
 
 /** The process as a dial: one segment per stage, before and after. Without JavaScript, both as step lists. */
-export function ProcessDial({ blueprint }: { blueprint: Blueprint }) {
+/** `noted`: the legend and the FIG line behind the figure note's asterisk (Specimen B; Sami Belina, 15 December 2026). */
+export function ProcessDial({ blueprint, noted = false }: { blueprint: Blueprint; noted?: boolean }) {
   const [enhanced, setEnhanced] = useState(false)
   const [viewId, setViewId] = useState<'before' | 'after'>('after')
   const [step, setStep] = useState(0)
@@ -83,12 +85,12 @@ export function ProcessDial({ blueprint }: { blueprint: Blueprint }) {
   const stages = view.stages
   const current = stages[Math.min(step, stages.length - 1)]
   const span = 360 / stages.length, gap = 4
+  const caption = <p className="pc-dial-caption">FIG · Documented process · simplified; reconstructed for this portfolio</p>
   const legend = <FigureLegend items={[{ kind: 'thread', label: 'A problem can surface here' }, { kind: 'check', label: 'Verification moved here' }, { kind: 'established', label: 'A step in the process' }]}/>
   if (!enhanced) return <section className="pc-dial" aria-labelledby="pc-dial-title">
     <h2 id="pc-dial-title">Walk the process</h2>
     <div className="pc-dial-static">{blueprint.views.map(item => <div key={item.id}><h3>{item.label}</h3><ol>{item.stages.map(stage => <li key={stage.label} data-mark={stageMark(stage)}><strong>{stage.label}</strong>{stage.note ? ` · ${stage.note}` : ''}<StageDetail stage={stage} lanes={blueprint.lanes}/></li>)}</ol></div>)}</div>
-    {legend}
-    <p className="pc-dial-caption">FIG · Documented process · simplified; reconstructed for this portfolio</p>
+    {noted ? <FigureNote>{legend}{caption}</FigureNote> : <>{legend}{caption}</>}
   </section>
   return <section className="pc-dial" aria-labelledby="pc-dial-title">
     <h2 id="pc-dial-title">Walk the process</h2>
@@ -108,8 +110,7 @@ export function ProcessDial({ blueprint }: { blueprint: Blueprint }) {
         <div className="pc-dial-steps"><button type="button" onClick={() => setStep(value => Math.max(0, value - 1))} disabled={step === 0}>Previous step</button><button type="button" onClick={() => setStep(value => Math.min(stages.length - 1, value + 1))} disabled={step >= stages.length - 1}>Next step</button></div>
       </div>
     </div>
-    {legend}
-    <p className="pc-dial-caption">FIG · Documented process · simplified; reconstructed for this portfolio</p>
+    {noted ? <FigureNote>{legend}{caption}</FigureNote> : <>{legend}{caption}</>}
   </section>
 }
 

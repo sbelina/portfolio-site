@@ -201,3 +201,38 @@ test('Specimen C: noindex; the same cases, relationships and layout as the publi
     expect(errors).toEqual([])
   } finally { await context.close() }
 })
+
+// ── The figure note: a legend behind an asterisk on the figure's corner (Sami Belina, 15 December 2026) ────────────
+
+test('figure note: closed by default; its asterisk sits on the graphic’s bottom-right corner; Enter opens the legend beneath the graphic; the published pages keep theirs open', async ({ browser }) => {
+  const { context, page, errors } = await open(browser)
+  try {
+    for (const [url, graphic] of [[compositionPaths.atlas, '.atlas-figure svg'], [compositionPaths.claims, '.pc-dial-stage']] as const) {
+      await page.goto(`${origin}${url}`)
+      const note = page.locator('.pc-figure-note').first()
+      await expect(note).not.toHaveAttribute('open', /.*/)
+      await expect(note.locator('summary')).toHaveAccessibleName(/Legend and/)
+      await note.locator('summary').scrollIntoViewIfNeeded()
+      const [box, mark] = [await page.locator(graphic).boundingBox(), await note.locator('.pc-figure-note-mark').boundingBox()]
+      // Inside the graphic, in its bottom-right corner, at least 44px square.
+      expect(mark!.x + mark!.width, url).toBeLessThanOrEqual(box!.x + box!.width)
+      expect(mark!.x + mark!.width, url).toBeGreaterThan(box!.x + box!.width - 80)
+      expect(mark!.y + mark!.height, url).toBeLessThanOrEqual(box!.y + box!.height + 1)
+      expect(mark!.y + mark!.height, url).toBeGreaterThan(box!.y + box!.height - 80)
+      expect(Math.min(mark!.width, mark!.height), url).toBeGreaterThanOrEqual(44)
+      await expect(note.locator('.pc-figure-note-body')).toBeHidden()
+      await note.locator('summary').focus()
+      await page.keyboard.press('Enter')
+      await expect(note).toHaveAttribute('open', '')
+      const body = await note.locator('.pc-figure-note-body').boundingBox()
+      expect(body!.y, url).toBeGreaterThanOrEqual(box!.y + box!.height - 1)
+    }
+    // The Atlas's legend and caveat, and the dial's legend and FIG line, are inside the notes on the specimens only.
+    await expect(page.locator('.pc-figure-note .pc-dial-caption')).toHaveCount(1)
+    for (const url of ['/lab/atlas/', '/investigations/claims-operations/']) {
+      await page.goto(`${origin}${url}`)
+      await expect(page.locator('.pc-figure-note')).toHaveCount(0)
+    }
+    expect(errors).toEqual([])
+  } finally { await context.close() }
+})

@@ -7,6 +7,9 @@ import { FigureLegend } from './CaseFigures'
  * first; JavaScript only adds a control. Styles live in motion.css. None of them encodes data.
  */
 
+/** The figure note lives in its own module (CaseFigures and the Atlas use it without this file's imports); it is one of these interactions. */
+export { FigureNote } from './FigureNote'
+
 /** 2 + E · The deck's imagery: faint strands, a lens (a check), a plane (a commitment) and the orange thread. */
 export function StrandLine({ caption = 'FIG · Conceptual illustration · strands are not data' }: { caption?: string }) {
   const ref = useRef<SVGSVGElement>(null)

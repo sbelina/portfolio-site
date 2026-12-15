@@ -90,3 +90,13 @@
 .atlas-legend-order { display:inline-grid; place-items:center; border:2px solid var(--signal); border-radius:50%; width:1.3rem!important; height:1.3rem!important; font-size:.75rem; font-weight:700; }
 @media(max-width:600px) { .atlas-routes, .atlas-map-controls > #atlas-art + label { display:none; } }
 @media(forced-colors:active) { .atlas-art { display:none; } .atlas-proof[data-composition="optical"] .atlas-edge[data-type] { stroke:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg { background:Canvas; color:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg g circle { fill:Canvas; stroke:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg g { fill:CanvasText; } }
+/* The figure note on Specimen C (owner, 15 December 2026): the asterisk sits on the figure's bottom-right corner on the
+   deep ground; these override the Atlas's own summary and caption spacing, which are unlayered. */
+.atlas-proof[data-composition="optical"] .atlas-figure { --figure-note-ground:var(--ramp-spectral-0); --figure-note-ink:var(--on-cobalt); --figure-note-focus:var(--on-cobalt-turn); }
+.atlas-proof .atlas-figure-noted { padding:0; max-width:none; }
+.atlas-proof .atlas-figure-noted .pc-figure-note-body > * { max-width:80ch; }
+.atlas-proof .pc-figure-note > summary { min-height:0; padding:0; font-weight:inherit; }
+.atlas-proof .pc-figure-note > summary:focus-visible { outline:none; }
+.atlas-proof .pc-figure-note-body { padding:1rem 0 .5rem; }
+.atlas-proof .pc-figure-note-body > p { margin:0 0 1rem; }
+@media(max-width:600px) { .atlas-proof .atlas-figure-noted .pc-figure-note > summary { height:auto; } .atlas-proof .atlas-figure-noted .pc-figure-note-mark { position:static; } }

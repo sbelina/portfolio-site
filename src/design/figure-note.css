@@ -1,0 +1,21 @@
+/*
+ * The figure note (src/design/Interactions.tsx, FigureNote; Sami Belina, 15 December 2026): a figure's legend and
+ * context behind an asterisk on the figure's bottom-right corner, opening beneath the figure. The summary is a
+ * zero-height row at the graphic's bottom edge; its mark is lifted onto the graphic's corner. A figure on another ground
+ * sets --figure-note-ground, --figure-note-ink and --figure-note-focus. Spacing falls back for pages built outside the
+ * bundle (the Atlas), which do not load system.css.
+ */
+@layer pc-components {
+  .pc-figure-note { margin: 0; }
+  .pc-figure-note > summary { position: relative; display: block; height: 0; padding: 0; list-style: none; cursor: pointer; }
+  .pc-figure-note > summary::-webkit-details-marker { display: none; }
+  .pc-figure-note > summary:focus-visible { outline: none; }
+  .pc-figure-note-mark { position: absolute; z-index: 1; right: var(--space-3, .75rem); bottom: var(--space-3, .75rem); display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid var(--figure-note-ink, var(--ink)); border-radius: 50%; background: var(--figure-note-ground, var(--paper)); color: var(--figure-note-ink, var(--ink)); font: 700 1.625rem/1 var(--font-second); }
+  .pc-figure-note-mark > [aria-hidden] { transform: translateY(.18em); }
+  .pc-figure-note > summary:focus-visible .pc-figure-note-mark { outline: 3px solid var(--figure-note-focus, var(--focus)); outline-offset: 3px; }
+  .pc-figure-note[open] .pc-figure-note-mark { background: var(--figure-note-ink, var(--ink)); color: var(--figure-note-ground, var(--paper)); }
+  .pc-figure-note-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pc-figure-note-body { padding: var(--space-3, .75rem) 0 var(--space-2, .5rem); border-top: 1px solid var(--line); }
+  .pc-figure-note-body > :first-child { margin-top: 0; }
+  @media (forced-colors: active) { .pc-figure-note-mark { border-color: ButtonText; background: ButtonFace; color: ButtonText; } .pc-figure-note[open] .pc-figure-note-mark { background: Highlight; color: HighlightText; } }
+}

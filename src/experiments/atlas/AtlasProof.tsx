@@ -6,6 +6,7 @@ import { inquirySpacePath, inquirySpaceTitle } from '../../inquiry-space/paths'
 import type { SemanticLayout } from './layout'
 import { atlasPath, dimensions, type AtlasFixture } from './fixture'
 import { rampCss } from '../../construction/materials'
+import { FigureNote } from '../../design/FigureNote'
 
 /**
  * Specimen C (PC-WD-04 Creative and Experiential Amendment §13 and §20, proposed 15 December 2026, for owner review):
@@ -76,13 +77,15 @@ export function AtlasProof({account,layout,textOnly=false,composition}:{account:
             })}
             {cases.map(entry=>{const point=position(entry.id);return <g key={entry.id} data-map-node={entry.id} data-visible-in-filter={entry.profile.question.includes('limits-of-signals')}>{optical?<><circle className="atlas-node-halo" cx={point.x} cy={-point.y} r={radius*2.1}/><circle className="atlas-node-ring" cx={point.x} cy={-point.y} r={radius*1.45} strokeWidth={span*.002}/></>:null}<circle cx={point.x} cy={-point.y} r={radius}/><text x={point.x} y={-point.y} textAnchor="middle" dominantBaseline="central" fontSize={span*.027} aria-hidden="true">{identifier(entry.id)}</text></g>})}
             {optical ? markable.map((route,index)=><g key={route.id} className="atlas-route-marks" data-route={index} aria-hidden="true">{route.caseIds.map((id,order)=>{const point=position(id);return <g key={id}><circle cx={point.x+radius*1.75} cy={-point.y-radius*1.75} r={radius*.62} strokeWidth={span*.002}/><text x={point.x+radius*1.75} y={-point.y-radius*1.75} textAnchor="middle" dominantBaseline="central" fontSize={span*.02}>{order+1}</text></g>})}</g>) : null}
-          </svg><figcaption>Approximate semantic dissimilarity, not measured similarity, causal distance or evidential confidence. Orientation is arbitrary; no north, region boundary or quantitative contour is asserted. <a href="#pair-ledger">Read every pair and its distortion below</a>.</figcaption>
-            {optical ? <ul className="atlas-legend">
+          </svg>{optical
+            ? <figcaption className="atlas-figure-noted"><FigureNote label="Legend and how to read this figure"><p>Approximate semantic dissimilarity, not measured similarity, causal distance or evidential confidence. Orientation is arbitrary; no north, region boundary or quantitative contour is asserted. <a href="#pair-ledger">Read every pair and its distortion below</a>.</p>
+            <ul className="atlas-legend">
               {drawnTypes.map(type=><li key={type}><span className="atlas-legend-swatch" data-type={type} aria-hidden="true"/>Colour: {typeLabels[type]}. {type==='informed'?'Solid with an arrowhead: documented within the fictional script.':'Dashed: an interpretation.'}</li>)}
               <li><span className="atlas-legend-ring" aria-hidden="true"/>A case. Every case is drawn the same size and brightness; none is more important.</li>
               <li><span className="atlas-legend-sheaf" aria-hidden="true"/>Art layer: a spectral sheaf built from the frame’s size alone. Where it passes, bends or brightens says nothing about any case, distance or relationship, and a crossing is not a connection.</li>
               <li><span className="atlas-legend-order" aria-hidden="true">1</span>A chosen reading route, by order only. It is an editorial sequence, not a distance or a cause.</li>
-            </ul> : null}</figure>
+            </ul></FigureNote></figcaption>
+            : <figcaption>Approximate semantic dissimilarity, not measured similarity, causal distance or evidential confidence. Orientation is arbitrary; no north, region boundary or quantitative contour is asserted. <a href="#pair-ledger">Read every pair and its distortion below</a>.</figcaption>}</figure>
         </div><p className="atlas-mobile-note">Use the full-size case index and distance accounts below. The diagram adds no information required for reading.</p>
       </section> : <section className="atlas-comparator"><h2>The same account, without spatial placement</h2><p>This comparator retains every case, classification, relationship, route and numerical layout diagnostic below. It omits only the spatial diagram and its filter. No reader comparison has been conducted.</p></section>}
       <section id="case-index" aria-labelledby="case-title"><h2 id="case-title">Read the investigations</h2><nav aria-label="Fictional case index"><ul className="atlas-case-links">{cases.map(entry=><li key={entry.id}><a href={`#${entry.id}`}>{identifier(entry.id)} · {entry.title}</a></li>)}</ul></nav>

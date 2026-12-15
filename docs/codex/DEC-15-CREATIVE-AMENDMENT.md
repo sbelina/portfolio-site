@@ -133,6 +133,41 @@ All three specimens are review-only and noindex. They render the release's own c
 - `src/experiments/atlas/AtlasProof.tsx`, `src/experiments/atlas/proof.css`, `scripts/build-atlas.tsx`, `scripts/prerender.tsx`, `src/public-routes.ts`
 - `tests/compositions.spec.ts`, `tests/interactions.spec.ts`
 
+## The owner's direction on figure legends (15 December)
+
+The owner sent it on 15 December, with a screenshot of Specimen C's caption and legend. Verbatim:
+
+> Legends such as this should be an asterisk on the top of a figure, found in the bottom right corner of the figure, that spawns a drop down or similar from under the figure div with context
+
+**Built.** `FigureNote` (`src/design/FigureNote.tsx`, re-exported from `Interactions.tsx`; styles in `src/design/figure-note.css`):
+
+- An asterisk mark (44 px) sits on the graphic's bottom-right corner.
+- It is a native `<details>`, closed by default. It opens by click, touch, Enter or Space, with no script.
+- Its accessible name says what it holds ("Legend and context for this figure").
+- When open, the legend drops down beneath the graphic and pushes what follows rather than covering it. The mark inverts.
+- Forced-colour and focus styles are included. A figure on another ground sets its own note colours.
+
+**Applied, on the specimens only.**
+
+- Specimen C: the Atlas's caveat and legend.
+- Specimen B: the process dial's legend and FIG line.
+
+The published pages keep their open legends until the owner chooses where the rule applies. `tests/compositions.spec.ts` checks placement, keyboard opening, the drop below the graphic, and that the published pages are unchanged.
+
+**Other figures with a legend** (candidates for the same treatment):
+
+- the process dial on the Claims page;
+- the layer stack (`Interactions.tsx`);
+- Practice in motion (Practice);
+- the question field's console legend.
+
+The Atlas's own caption on `/lab/atlas/` is a candidate too.
+
+**Points for the owner.**
+
+1. The asterisk already marks the experiments in the menu (Experiments\*, Atlas of Inquiry\*) and is the provisional logo. A reader may read the figure's asterisk as "experimental".
+2. Some legends carry an evidence caveat. The Atlas's "Approximate semantic dissimilarity, not measured similarity…" is one. Behind the asterisk, that caveat needs a click to read. It is still in the graphic's own accessible description, so a screen reader announces it with the figure. Whether caveats go behind the mark, or only legends, is the owner's call.
+
 ## Instrument candidates (§12.1): not built
 
 | Case | Candidate mechanism | What its contract would have to settle first |
@@ -175,3 +210,4 @@ All three specimens are review-only and noindex. They render the release's own c
    - the explorable's ✓ and ⚠ marks on the published page.
 5. **The Atlas.** Keep or drop the art layer. Keep or change the relationship colours. Decide whether route marking moves to `/lab/atlas/`.
 6. **Instruments.** Which of the candidates above to develop next, if any.
+7. **Figure notes.** Whether the asterisk note applies to every figure legend on the site, including the published pages, and whether evidence caveats go behind it or stay visible.

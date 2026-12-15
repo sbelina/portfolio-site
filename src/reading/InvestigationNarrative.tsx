@@ -190,7 +190,7 @@ export function InvestigationNarrative({ narrative, evidence, composition }: { n
     {layers ? <LayerStack {...layers}/> : null}
     {narrative.method ? <MethodProfile method={narrative.method}/> : null}
     {narrative.figures?.length ? <FigureStrip figures={narrative.figures}/> : null}
-    {narrative.blueprint ? <ProcessDial blueprint={narrative.blueprint}/> : null}
+    {narrative.blueprint ? <ProcessDial blueprint={narrative.blueprint} noted={c3}/> : null}
     {narrative.blueprint ? <ServiceBlueprint blueprint={narrative.blueprint}/> : null}
     {before && after
       ? <PinnedStory states={[{ id: 'before', label: before.label, summary: before.summary }, { id: 'after', label: after.label, summary: after.summary }]} sectionState={pinnedStates}>{questionSections}</PinnedStory>

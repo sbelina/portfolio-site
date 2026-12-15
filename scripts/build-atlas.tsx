@@ -15,7 +15,7 @@ export async function prerenderAtlas(output:string) {
   const layout=computeSemanticLayout(input)
   // The site's own typefaces, from the same files the main site loads.
   const fonts=await siteFontFaces(output), preloads=await siteFontPreloads(output)
-  const css=(await Promise.all(['src/design/tokens.css','src/components/public-navigation.css','src/components/experiment-note.css','src/experiments/atlas/proof.css'].map(file=>readFile(file,'utf8')))).join('\n')
+  const css=(await Promise.all(['src/design/tokens.css','src/components/public-navigation.css','src/components/experiment-note.css','src/design/figure-note.css','src/experiments/atlas/proof.css'].map(file=>readFile(file,'utf8')))).join('\n')
   const styles=fonts+'\n'+css
   const html=(textOnly=false)=>'<!doctype html>\n'+renderToStaticMarkup(<html lang="en" data-edition="current"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, follow"/><meta name="color-scheme" content="light"/>{preloads.map(href=><link key={href} rel="preload" href={href} as="font" type="font/woff2" crossOrigin=""/>)}<title>{`Atlas of Inquiry* — ${textOnly?'text account':'experimental prototype'} · Producing Curiosity`}</title><meta name="description" content={atlasDescription}/><style>{styles}</style></head><body><AtlasProof account={fixture} layout={layout} textOnly={textOnly}/></body></html>)
   const directory=path.join(output,atlasPath.slice(1))
