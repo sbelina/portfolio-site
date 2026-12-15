@@ -202,7 +202,7 @@ function Convergence({ visual, note, after }: { visual: Investigation['visual'];
   const state = after === null ? 'resting' : after ? 'after' : 'before'
   const offices = [18, 48, 78]
   return <figure className="pc-int-order pc-int-convergence" data-state={state}>
-    <p className="pc-int-figure-title">{state === 'before' ? plainText(visual.left) : plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
+    <p id="pc-ba-title" className="pc-int-figure-title">{state === 'before' ? plainText(visual.left) : plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
     <svg viewBox="0 0 244 96" role="img" aria-label={`${plainText(visual.left)}: one resident's question branches to several offices. ${plainText(visual.right)}: the same pieces converge into one source and follow the resident's steps. ${note} ${c.arrangement}`}>
       <circle className="pc-rv-mark pc-rv-mark--ring" cx={14} cy={48} r={8}/>
       <g className="pc-int-branches">{offices.map(oy => <path key={oy} className="pc-int-branch-line" pathLength={1} d={`M24 48C70 48 70 ${oy} 112 ${oy}`}/>)}</g>
@@ -337,7 +337,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
       {slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint' ? <div className="pc-int-instrument">
         <p className="pc-int-label">{c.instrument}</p>
         <MoveTheCheckpoint contract={checkpointContract}/>
-        {inv.blueprint ? <Layer title={c.lenses}><CaseLenses blueprint={inv.blueprint} set={claimsLenses}/></Layer> : null}
+        {inv.blueprint ? <Layer title={c.lenses}><CaseLenses blueprint={inv.blueprint} set={claimsLenses} sourceHref={publicPath(entry.path + '#how-i-know')}/></Layer> : null}
       </div> : null}
       {decision ? <Layer title={c.options}>
         <DecisionFork decision={decision}/>

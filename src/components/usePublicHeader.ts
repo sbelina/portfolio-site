@@ -42,3 +42,29 @@ export function usePublicHeader() {
 
   return { header, compactHeader, headerMeasured, oversizedHeader }
 }
+
+export function useInitialFragment(home = false) {
+  // Both the header and the live field can settle after native fragment navigation.
+  // Follow their layout only until the visitor takes control. Preserve browser Back restoration.
+  useEffect(() => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const hash = location.hash
+    if (!hash || (home && hash !== '#selected-work') || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
+    const section = document.getElementById(hash.slice(1))
+    const header = document.querySelector('.pc-header')
+    const hero = document.querySelector(home ? '.pc-hero' : '.pc-spiral-band')
+    if (!section || !header) return
+    const observer = new ResizeObserver(() => {
+      if (header.getBoundingClientRect().bottom > 0 && location.hash === hash)
+        section.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    observer.observe(header)
+    if (hero) observer.observe(hero)
+    const controller = new AbortController()
+    const cancel = () => { observer.disconnect(); controller.abort() }
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange', 'pagehide']) {
+      window.addEventListener(event, cancel, { signal: controller.signal, passive: true })
+    }
+    return cancel
+  }, [home])
+}

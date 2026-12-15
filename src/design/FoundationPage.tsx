@@ -1,3 +1,4 @@
+import { useInitialFragment } from '../components/usePublicHeader'
 import { ConstructionSpecimens } from '../construction/ConstructionSpecimens'
 import React, { useEffect, useRef, useState } from 'react'
 import { CurrentShell } from './CurrentShell'
@@ -452,6 +453,7 @@ export type FoundationData = { practiceExample?: PracticeExample; studies?: Stud
 export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data?: FoundationData }) {
   const [enhanced, setEnhanced] = useState(false)
   const [surface, setSurface] = useState<'paper' | 'observatory'>('paper')
+  useInitialFragment()
   const piece = useIntroPiece()
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible

@@ -45,3 +45,14 @@ test('no script: the same change of angle and the two weightings remain readable
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   } finally { await context.close() }
 })
+
+test('direct entry clears the measured header and both prior evidence bookmarks resolve', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 820 })
+  await page.goto(route + '#entanglement')
+  await expect(page.locator('.pc-header')).toHaveAttribute('data-measured', 'true')
+  await expect.poll(() => page.evaluate(() => document.querySelector('#crossing-title')!.getBoundingClientRect().top >= document.querySelector('.pc-header')!.getBoundingClientRect().bottom)).toBe(true)
+  await page.goto(new URL('/investigations/civic-service/#pc-ba-title', route).href)
+  await expect(page.locator('#pc-ba-title')).toBeInViewport()
+  await page.goto(new URL('/system/compositions/integrated/claims-operations/', route).href)
+  await expect(page.locator('.case-source-mark').first()).toHaveAttribute('href', '/investigations/claims-operations/#how-i-know')
+})

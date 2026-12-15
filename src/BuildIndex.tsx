@@ -1,3 +1,4 @@
+import { useInitialFragment } from './components/usePublicHeader'
 import React, { useEffect } from 'react'
 import { CurrentShell } from './design/CurrentShell'
 import { PracticeInMotion } from './design/PracticeInMotion'
@@ -50,28 +51,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
     window.addEventListener('hashchange', followLegacyFragment)
     return () => { window.removeEventListener('hashchange', followLegacyFragment); window.removeEventListener('hashchange', openTarget) }
   }, [])
-  // Both the header and the live field can settle after native fragment navigation.
-  // Follow their layout only until the visitor takes control. Preserve browser Back restoration.
-  useEffect(() => {
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (location.hash !== '#selected-work' || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
-    const section = document.getElementById('selected-work')
-    const header = document.querySelector('.pc-header')
-    const hero = document.querySelector('.pc-hero')
-    if (!section || !header || !hero) return
-    const observer = new ResizeObserver(() => {
-      if (header.getBoundingClientRect().bottom > 0 && location.hash === '#selected-work')
-        section.scrollIntoView({ block: 'start', behavior: 'instant' })
-    })
-    observer.observe(header)
-    observer.observe(hero)
-    const controller = new AbortController()
-    const cancel = () => { observer.disconnect(); controller.abort() }
-    for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange', 'pagehide']) {
-      window.addEventListener(event, cancel, { signal: controller.signal, passive: true })
-    }
-    return cancel
-  }, [])
+  useInitialFragment(true)
   return <><CurrentShell route="/">
     <div className="build-index">
       {/* 1 · Identity, value and contact (owner, 9 December) over the living field (PC-EX-01 living-field candidate,
