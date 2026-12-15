@@ -1,3 +1,4 @@
+import { ok } from 'node:assert/strict'
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { checkSnapshot, statedLinks } from '../src/construction/system'
@@ -146,7 +147,12 @@ test('each strand runs on its own clock, only ever forward; the shared spin is t
   for (let j = 0; j < strands; j++) {
     let previous = strandClock(model, j, 0, 1)
     expect(previous).toBeCloseTo(0, 12)
-    for (let t = .05; t < 240; t += .05) { const now = strandClock(model, j, t, 1); expect(now, `strand ${j} at ${t}`).toBeGreaterThan(previous); previous = now }
+    // Keep every sample and failure location without recording 67,000 separate Playwright steps.
+    for (let t = .05; t < 240; t += .05) {
+      const now = strandClock(model, j, t, 1)
+      ok(now > previous, `strand ${j} at ${t}: expected ${now} > ${previous}`)
+      previous = now
+    }
     rates.add(Math.round(strandClock(model, j, 100, 1) * 1000))
     expect(strandClock(model, j, 100, 0)).toBeCloseTo(strandClock(model, 0, 100, 0), 12)
   }
