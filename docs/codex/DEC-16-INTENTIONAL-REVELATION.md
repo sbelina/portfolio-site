@@ -364,3 +364,29 @@ No horizontal scrolling at either width, and no script errors.
 9. Which investigation to compose next, to test that the expression changes with the character of the work. A suggestion: AI accessibility, whose question stayed open, or Vote Huntsville, whose change was a structure of information.
 10. Whether the composition's labels (`src/content/integrated.ts`, Claude's wording) are acceptable, or which to rewrite.
 
+### The owner's rulings on decisions 7–10 (15 December)
+
+Recorded from the owner's message; a copy is kept privately with the other directives.
+
+- **7. Yes.** Accessibility stays an independently reported criterion, operating across intentional revelation and all four integrities. It is evaluated both through computational verification and through the human experience of encountering, understanding and exploring the work.
+- **8. Yes: this is the direction to develop.** The next improvement is editorial choreography:
+  - develop the composition around the investigation's significant intellectual moments;
+  - give discoveries expressive presence through scale, placement, proportion, typography, colour, motion and space;
+  - let the inquiry path support orientation, anticipation and revisitation;
+  - integrate evidence through contextual annotations, nested elements and inspectable artifacts;
+  - develop the before-and-after process as an experiential explanation, with the service blueprint supporting further investigation;
+  - let relationships emerge contextually from discoveries;
+  - consider how elements expand, recede, transform and reorganize;
+  - continue the vibrant, playful and rigorous identity.
+
+  Evaluate the composition by what it communicates about the owner's skills, qualities and values at each depth of engagement.
+- **9.** AI accessibility next, then Vote Huntsville: expressive continuity across substantially different kinds of work, each composition reflecting the character of its inquiry.
+- **10. Yes.** The labels are acceptable as working editorial language. Develop their tone, placement and hierarchy by function:
+  - navigational language supports orientation;
+  - evidence language supports evaluation;
+  - exploratory language invites curiosity.
+
+The five governing principles carry forward, with accessibility throughout and evaluated independently. In the owner's words: "Author the encounter. Enable the exploration. Preserve the depth."
+
+**Release, same day.** The owner asked for the work to go live today. PR #57 is retargeted to `main` so that one merge by the owner publishes it. What goes live is the noindex specimens under `/system/` and these records; published pages are unchanged. The choreography (8) and the next compositions (9) are not yet built.
+

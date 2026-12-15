@@ -58,7 +58,8 @@ The owner's governing principle for the whole website ([DEC-16](docs/codex/DEC-1
 - **Hints and guarantees.** Give perceptible hints that more is available. Essential meaning, material qualifications and accessible navigation never depend on discovering a hidden interaction.
 - **Expressive possibilities, not templates.** Nesting, annotation, spatial relationships, selective illumination, layering, typographic hierarchy, motion and alternate perspectives are possibilities, not mandatory components.
 - **Before site-wide change.** Comparative specimens come first, then the owner's judgment.
-- **The governing philosophy** (owner, 15 December): intentional revelation (what becomes visible, when and why), with expressive, attentional, epistemic and computational integrity. Accessibility stays a separately reported criterion until the owner decides otherwise.
+- **The governing philosophy** (owner, 15 December): intentional revelation (what becomes visible, when and why), with expressive, attentional, epistemic and computational integrity. Accessibility operates across all of them and is reported independently (ruling 7), evaluated both computationally and through people's experience of encountering, understanding and exploring the work.
+- **Next** (rulings 8–9): editorial choreography of each composition around its intellectual moments; then AI accessibility, then Vote Huntsville, each in its own character.
 - **Depths of engagement** (owner, "Orchestrating the experience"): a brief encounter communicates the owner's professional value, a longer one develops an understanding of the approach, and sustained exploration reveals the breadth and interconnectedness of the thinking. Each depth is satisfying in its own right. Preserve orientation and a way back to the primary narrative.
 - **Integration** (owner, 15 December): R1–R4 are approved as capabilities, not compositions. The next step integrates them:
   - reading directs attention;
