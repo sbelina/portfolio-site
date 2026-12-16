@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { checkSnapshot, statedLinks } from '../src/construction/system'
 import { toOklab, type RGB } from '../src/construction/materials'
 import { DISTANCE, SPIRAL_BASELINE, SPIRAL_DEFAULTS, SPIRAL_DETAIL, SPIRAL_STUDIES, SPIRAL_TONES, STRAND_STRIDE, TONE, ZONES, ZONE_BANDS, spiralLenses, spiralModel, spiralPalette, spiralPositions, spiralProjector, spiralRest, spiralStage, spiralStudyIds, spiralSubject, strandClock, renderSpiral, renderSpiralPoints, zoneAnchors, zoneCamera, zoneIds, type SpiralInput, type SpiralSink, type SpiralStudies, type SpiralView } from '../src/construction/living-spiral'
-import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralStudyCopy, spiralZones, zoneNames, zoneOrder } from '../src/content/living-spiral'
+import { spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneNames, zoneOrder } from '../src/content/living-spiral'
 import { studyPaths } from '../src/content/field-studies'
 import { fieldDestinations, statedMemberships } from '../src/content/landing-field'
 import { workPaths } from '../src/content/capabilities'
@@ -11,13 +11,14 @@ import { foundationPages, menuDestinations } from '../src/content/site-map'
 
 /**
  * The living spiral (13 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md): the integrated construction specimens
- * for the homepage, on a noindex page, for owner review. Pure checks first: the subject states the owner's three zone
- * names, the destinations and their links, the stated relationship and the curated paths in order; the zone each
- * destination sits in is a proposal (hypothetical), and every form is art. Every registered point keeps its identity
- * in every view, lens, form and construction study; each strand's clock only runs forward; the hypothesis never
- * touches the subject. Then the page, against the production build behind the Worker: complete without JavaScript,
- * live once loaded, with its own phone composition, the six lenses, the studies, the hypothesis, the fixtures and the
- * living field's rules (pause, reduced motion, the frame budget, failure).
+ * for the homepage, on a noindex page, for review. Pure checks first: the subject states Sami Belina's three domain
+ * names, the destinations and their links, the stated relationship and the curated paths in order; the height each
+ * destination is placed at is for navigation (hypothetical, a spatial placement that classifies nothing), and every
+ * form is art. Every registered point keeps its identity in every view, lens, form and construction study; each
+ * strand's clock only runs forward; the experiment in form never touches the subject. Then the page, against the
+ * production build behind the Worker: complete without JavaScript, with the domains and the destinations listed apart
+ * in the reading alternative; live once loaded, with its own phone composition, the six lenses, the studies, the
+ * experiment in form, the fixtures and the living field's rules (pause, reduced motion, the frame budget, failure).
  */
 const origin = 'http://127.0.0.1:4175'
 const route = foundationPages.spiral.path
@@ -25,7 +26,7 @@ const caseCount = 9
 const destinations = fieldDestinations(caseCount)
 const stated = statedMemberships(destinations)
 const paths = studyPaths(workPaths.flatMap(path => path.slugs.map(slug => ({ slug, path: `/investigations/${slug}/` }))))
-const input: SpiralInput = { points: destinations, placements: spiralZones, relations: stated, paths, zones: zoneNames }
+const input: SpiralInput = { points: destinations, placements: spiralPlacements, relations: stated, paths, zones: zoneNames }
 const headline = spiralHeadline.replace(/==/g, '')
 
 /** A sink that records every call, so a frame can be compared and inspected. */
@@ -55,7 +56,7 @@ const arrows = (calls: string[]) => calls.filter(call => call.startsWith(`m${TON
 
 // ── Subject and model ───────────────────────────────────────────────────────────────────────────────────────────
 
-test('the subject states the owner’s zone names, the destinations, the stated relationship and the paths in order; each zone is a proposal', () => {
+test('the subject states Sami Belina’s domain names, the destinations, the stated relationship and the paths in order; each placement is for navigation and states nothing', () => {
   const subject = spiralSubject(input)
   expect(checkSnapshot(subject)).toEqual([])
   expect(Object.isFrozen(subject) && Object.isFrozen(subject.entities[0])).toBe(true)
@@ -66,14 +67,16 @@ test('the subject states the owner’s zone names, the destinations, the stated 
     expect(entity.signals.href.value).toBe(destination.href)
     expect(entity.signals.href.evidence).toBe('schematic')
     expect(entity.signals.place.evidence).toBe('artistic')
-    // Which zone a destination belongs in is the owner's call: until then the placement states nothing.
-    expect(entity.signals.zone.value).toBe(spiralZones[destination.id])
+    // Where a destination is placed is for finding it (ruled 14 December 2026): a spatial placement that classifies
+    // nothing and is never a stated relationship.
+    expect(entity.signals.zone.value).toBe(spiralPlacements[destination.id])
     expect(entity.signals.zone.evidence).toBe('hypothetical')
     const place = subject.links.find(link => link.to === destination.id && link.kind === 'places')!
     expect([place.space, place.evidence]).toEqual(['spatial', 'hypothetical'])
+    expect(place.rationale).toMatch(/classifies nothing/)
   }
-  // Every proposed placement names a real destination, and every destination has one.
-  expect(Object.keys(spiralZones).sort()).toEqual(destinations.map(destination => destination.id).sort())
+  // Every placement names a real destination, and every destination has one.
+  expect(Object.keys(spiralPlacements).sort()).toEqual(destinations.map(destination => destination.id).sort())
   const semantic = statedLinks(subject)
   expect(semantic.filter(link => link.kind === 'contains').map(link => [link.from, link.to])).toEqual(stated.map(link => [link.from, link.to]))
   expect(semantic.filter(link => link.kind === 'includes').map(link => [link.from, link.to])).toEqual(paths.flatMap(path => path.cases.map(item => [path.id, item.slug])))
@@ -90,7 +93,7 @@ test('the subject fails closed: no zone name, no zone, an absent relation, three
   expect(() => spiralSubject({ ...input, paths: [paths[0], { id: 'again', label: 'Again', cases: paths[0].cases.slice(0, 1) }] })).toThrow(/in two paths/)
 })
 
-test('each destination sits in its proposed zone’s band; each path rises in its order from the bed toward the crown', () => {
+test('each destination sits in the band it is placed in, for navigation; each path rises in its reading order from the bed toward the crown', () => {
   const model = spiralModel(spiralSubject(input))
   for (const point of model.points.filter(item => item.kind === 'destination')) {
     const [from, to] = ZONE_BANDS[point.zone]
@@ -153,7 +156,7 @@ test('each strand runs on its own clock, only ever forward; the shared spin is t
   for (const z of [-DISTANCE, -DISTANCE - 1, -DISTANCE + 1e-9]) { project(.3, .2, z, out); expect(out.every(Number.isFinite), `${z}`).toBe(true) }
 })
 
-test('the lenses: destinations ringed; Trace connections rings the path’s cases and the stated ends; Knowledge marks proposals apart', () => {
+test('the lenses: destinations ringed; Trace connections rings the path’s cases and the stated ends; Knowledge marks placements apart', () => {
   const whole = draw()
   expect(whole.rings).toHaveLength(destinations.length)
   expect(arrows(whole.calls)).toBe(0)
@@ -165,23 +168,23 @@ test('the lenses: destinations ringed; Trace connections rings the path’s case
   const known = draw({ ...spiralRest(), lens: 'knowledge' })
   expect(known.rings).toHaveLength(destinations.length)
   expect(arrows(known.calls)).toBe(stated.length)
-  // One dashed steel leader per destination: its proposed zone, drawn unlike anything stated.
+  // One dashed steel leader per destination: where it is placed for navigation, drawn unlike anything stated.
   expect(known.calls.filter(call => call.startsWith(`m${TONE.measure},1.1,`))).toHaveLength(destinations.length)
   for (const lens of ['structure', 'conditions', 'time', 'possibilities'] as const) expect(draw({ ...spiralRest(), lens }).calls.filter(call => call.startsWith(`m${TONE.measure},1.1,`)), lens).toHaveLength(0)
 })
 
-test('the hypothesis is bounded and compared: it changes the drawing only, outlines the published form, and restores exactly', () => {
-  const published = draw({ ...spiralRest(), lens: 'possibilities' })
-  const hypothesis = draw({ ...spiralRest(), lens: 'possibilities', opening: 1.4 })
-  expect(hypothesis.calls).not.toEqual(published.calls)
-  // The published form's outline: dashed steel rings, only while a hypothesis is shown.
+test('the experiment in form is bounded and compared: it changes the drawing only, outlines the baseline form, and restores exactly', () => {
+  const baseline = draw({ ...spiralRest(), lens: 'possibilities' })
+  const experiment = draw({ ...spiralRest(), lens: 'possibilities', opening: 1.4 })
+  expect(experiment.calls).not.toEqual(baseline.calls)
+  // The baseline form's outline: dashed steel rings, only while an experiment in form is shown.
   const ghost = (calls: string[]) => calls.filter(call => call.startsWith(`m${TONE.measure},1.1,`)).length
-  expect(ghost(published.calls)).toBe(0)
-  expect(ghost(hypothesis.calls)).toBeGreaterThanOrEqual(4)
+  expect(ghost(baseline.calls)).toBe(0)
+  expect(ghost(experiment.calls)).toBeGreaterThanOrEqual(4)
   // Destinations, cases and stated links are the same objects; only their art places move.
-  expect(hypothesis.model.stated).toEqual(published.model.stated)
-  expect(hypothesis.model.points).toEqual(published.model.points)
-  expect(draw({ ...spiralRest(), lens: 'possibilities', opening: 1 }).calls).toEqual(published.calls)
+  expect(experiment.model.stated).toEqual(baseline.model.stated)
+  expect(experiment.model.points).toEqual(baseline.model.points)
+  expect(draw({ ...spiralRest(), lens: 'possibilities', opening: 1 }).calls).toEqual(baseline.calls)
 })
 
 test('the palette keeps spectral range: twelve hues varied in lightness and strength, plus silver, a luminous core, steel and one ember', () => {
@@ -215,7 +218,33 @@ async function open(browser: Browser, options: BrowserContextOptions = {}) {
 }
 const spiral = (page: Page) => page.locator('.pc-spiral')
 const live = (page: Page) => expect(spiral(page)).toHaveAttribute('data-mode', 'live')
-const frame = (page: Page) => page.locator('.pc-spiral-canvas').evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL())
+/**
+ * The canvas once the page has settled: a control redraws at once, and React then re-measures the labels after paint
+ * and may redraw again. Two animation frames let that land, so a frame is never read between the two.
+ */
+/**
+ * How many pixels two frames differ by. On WebKit the same drawing commands can rasterize a few pixels apart once the
+ * canvas has drawn other frames (15 December 2026: identical command streams, 19,731 calls, three pixels apart; the
+ * same with the renderer of 5f2e710), so frames are compared by count: the same within SAME pixels, changed beyond it.
+ */
+const SAME = 32
+const apart = (page: Page, a: string, b: string) => page.evaluate(async ([a, b]) => {
+  const pixels = async (src: string) => {
+    const image = new Image(); image.src = src; await image.decode()
+    const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height
+    const context = canvas.getContext('2d')!; context.drawImage(image, 0, 0)
+    return context.getImageData(0, 0, canvas.width, canvas.height).data
+  }
+  const [p, q] = [await pixels(a), await pixels(b)]
+  if (p.length !== q.length) return Number.POSITIVE_INFINITY
+  let n = 0
+  for (let i = 0; i < p.length; i += 4) if (p[i] !== q[i] || p[i + 1] !== q[i + 1] || p[i + 2] !== q[i + 2]) n++
+  return n
+}, [a, b] as const)
+const frame = async (page: Page) => {
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+  return page.locator('.pc-spiral-canvas').evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL())
+}
 const tool = (page: Page, name: string | RegExp) => page.locator('.pc-spiral-console').getByRole('button', { name, exact: typeof name === 'string' })
 const zoneButton = (page: Page, id: (typeof zoneIds)[number]) => page.locator(`.pc-spiral-points [data-point="zone-${id}"]`)
 /** Pauses the spiral if it is moving, so its labels hold still to be measured. */
@@ -223,6 +252,11 @@ const hold = async (page: Page) => {
   const play = tool(page, /^(Pause|Play)$/)
   if (await play.innerText() === 'Pause') await play.click()
   await expect(play).toHaveText('Play')
+  // Two things redraw the figure after it goes live, on their own schedule: the page's request for Madison's weather
+  // (answered by the stub in open()), and the labels' re-measurement once the web fonts load. Let both land before any
+  // frame is compared, or a frame taken before them differs from every frame after.
+  await expect(page.locator('.pc-spiral-weather [role="status"]')).toContainText('NWS observation')
+  await page.evaluate(() => document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))))
 }
 /** The labels shown on the figure, in page coordinates. */
 const labels = (page: Page) => page.locator('.pc-spiral-points :is(a, button)').evaluateAll(elements => elements.filter(element => !element.closest('[hidden]')).map(element => {
@@ -260,11 +294,17 @@ test('without JavaScript: the band reads complete, the still fits the screen, an
       await expect(page.locator('canvas')).toHaveCount(0)
       await expect(page.locator('.pc-spiral-console')).toHaveCount(0)
       const reading = page.locator('#spiral-reading')
+      // The domains are described, with what height means, and hold no destination (ruled 14 December 2026).
+      await expect(reading).toContainText(spiralCopy.reading.altitude)
       for (const id of zoneOrder) {
         const zone = reading.locator(`section[aria-labelledby="pc-spiral-zone-${id}"]`)
         await expect(zone.getByRole('heading')).toHaveText(zoneNames[id])
-        expect(await zone.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(destinations.filter(destination => spiralZones[destination.id] === id).map(destination => destination.href))
+        await expect(zone.getByRole('link')).toHaveCount(0)
       }
+      // The destinations are listed apart, in the site's order, each saying where the figure places it for finding.
+      const listed = reading.locator('.pc-spiral-destinations > li')
+      expect(await listed.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(destinations.map(destination => destination.href))
+      for (const [index, destination] of destinations.entries()) await expect(listed.nth(index)).toContainText(spiralCopy.placed(zoneNames[spiralPlacements[destination.id]]))
       for (const path of paths) {
         const list = reading.locator(`section[aria-labelledby="pc-spiral-path-${path.id}"] ol`)
         expect(await list.getByRole('link').evaluateAll(links => links.map(link => [link.getAttribute('href'), link.textContent]))).toEqual(path.cases.map(item => [item.href, item.name]))
@@ -323,7 +363,7 @@ test('375px: the phone composition: the zone names are the way in, and a chosen 
       await zoneButton(page, id).click({ timeout: 5_000 })
       await expect(zoneButton(page, id)).toHaveAttribute('aria-pressed', 'true')
       const shown = (await expectPlaced(page, id)).map(box => box.id).filter(item => !item.startsWith('zone-'))
-      expect(shown.sort(), id).toEqual(destinations.filter(destination => spiralZones[destination.id] === id).map(destination => destination.id).sort())
+      expect(shown.sort(), id).toEqual(destinations.filter(destination => spiralPlacements[destination.id] === id).map(destination => destination.id).sort())
     }
     // Every destination is still one tap away after the figure.
     await expect(page.locator('#spiral-reading').getByRole('link')).toHaveCount(destinations.length + paths.reduce((sum, path) => sum + path.cases.length, 0))
@@ -351,7 +391,7 @@ test('Trace connections labels the chosen path’s cases in order; lenses and fo
       // Beside the path's cases, only the ends of a stated relationship keep their labels.
       const labelled = (await labels(page)).map(box => box.id).filter(id => destinations.some(destination => destination.id === id))
       expect(labelled.sort()).toEqual([...ends].sort())
-      expect(await frame(page)).not.toBe(before)
+      expect(await apart(page, await frame(page), before)).toBeGreaterThan(SAME)
       await expectPlaced(page, path.label)
     }
     for (const lens of ['knowledge', 'possibilities', 'conditions', 'time', 'structure'] as const) {
@@ -359,16 +399,18 @@ test('Trace connections labels the chosen path’s cases in order; lenses and fo
       await tool(page, spiralLensCopy[lens].label).click()
       await expect(tool(page, spiralLensCopy[lens].label)).toHaveAttribute('aria-pressed', 'true')
       await expect(page.locator('.pc-spiral-detail').first()).toHaveText(spiralLensCopy[lens].detail)
-      if (lens === 'knowledge' || lens === 'structure') expect(await frame(page), lens).not.toBe(before)
+      if (lens === 'knowledge' || lens === 'structure') expect(await apart(page, await frame(page), before), lens).toBeGreaterThan(SAME)
     }
     const coned = await frame(page)
+    // Form sits with the construction studies, behind one closed disclosure (DEC-15).
+    await page.locator('.pc-spiral-studies > summary').click()
     await tool(page, 'Vortex').click()
     await expect(tool(page, 'Vortex')).toHaveAttribute('aria-pressed', 'true')
-    expect(await frame(page)).not.toBe(coned)
+    expect(await apart(page, await frame(page), coned)).toBeGreaterThan(SAME)
     const turned = await frame(page)
     await page.locator('.pc-spiral-canvas').focus()
     await page.keyboard.press('ArrowRight')
-    expect(await frame(page)).not.toBe(turned)
+    expect(await apart(page, await frame(page), turned)).toBeGreaterThan(SAME)
   } finally { await context.close() }
 })
 
@@ -382,6 +424,8 @@ test('the construction studies switch in place against S1, keep every label, and
     await page.goto(`${origin}${route}`)
     await live(page)
     await hold(page)
+    await expect(page.locator('.pc-spiral-studies')).not.toHaveAttribute('open', /.*/)
+    await page.locator('.pc-spiral-studies > summary').click()
     for (const key of spiralStudyIds) await expect(study(key, SPIRAL_DEFAULTS[key])).toHaveAttribute('aria-pressed', 'true')
     const candidates = await frame(page), whole = (await labels(page)).length
     await tool(page, spiralCopy.studies.restore).click()
@@ -395,43 +439,43 @@ test('the construction studies switch in place against S1, keep every label, and
       await expect(study(key, choice)).toHaveAttribute('aria-pressed', 'true')
       const copy = spiralStudyCopy[key], said = (copy.choices as Record<string, { label: string; detail: string }>)[choice]
       await expect(page.locator('.pc-spiral-studies .pc-spiral-detail')).toHaveText(spiralCopy.studies.now(copy.code, copy.label, said.label, said.detail))
-      expect(await frame(page), `${key} ${choice}`).not.toBe(before)
+      expect(await apart(page, await frame(page), before), `${key} ${choice}`).toBeGreaterThan(SAME)
       expect((await labels(page)).length, `${key} ${choice}`).toBe(whole)
       await expectPlaced(page, `${key} ${choice}`)
       await study(key, SPIRAL_BASELINE[key]).click()
     }
-    expect(await frame(page)).toBe(first)
+    expect(await apart(page, await frame(page), first)).toBeLessThanOrEqual(SAME)
     await tool(page, spiralCopy.studies.candidates).click()
-    expect(await frame(page)).toBe(candidates)
+    expect(await apart(page, await frame(page), candidates)).toBeLessThanOrEqual(SAME)
     expect(errors).toEqual([])
   } finally { await context.close() }
 })
 
-test('Explore possibilities: a bounded opening, compared with the published form, restored by a button or by leaving the lens', async ({ browser }) => {
+test('Explore possibilities: a bounded experiment in form, compared with the baseline form, restored by a button or by leaving the lens', async ({ browser }) => {
   const { context, page } = await open(browser)
   try {
     await page.goto(`${origin}${route}`)
     await live(page)
     await hold(page)
     await tool(page, spiralLensCopy.possibilities.label).click()
-    const published = await frame(page), slider = page.locator('.pc-spiral-hypothesis input[type="range"]'), said = page.locator('.pc-spiral-hypothesis p')
-    await expect(said).toHaveText(spiralCopy.hypothesis.none)
-    await expect(tool(page, spiralCopy.hypothesis.restore)).toBeDisabled()
+    const baseline = await frame(page), slider = page.locator('.pc-spiral-experiment input[type="range"]'), said = page.locator('.pc-spiral-experiment p')
+    await expect(said).toHaveText(spiralCopy.experiment.none)
+    await expect(tool(page, spiralCopy.experiment.restore)).toBeDisabled()
     await expect(slider).toHaveAttribute('min', '60'); await expect(slider).toHaveAttribute('max', '160')
     await slider.fill('140')
-    await expect(page.locator('.pc-spiral-hypothesis output')).toHaveText(spiralCopy.hypothesis.value(140))
-    await expect(said).toHaveText(spiralCopy.hypothesis.shown(140))
-    expect(await frame(page)).not.toBe(published)
-    // The links are the same links whatever the hypothesis.
+    await expect(page.locator('.pc-spiral-experiment output')).toHaveText(spiralCopy.experiment.value(140))
+    await expect(said).toHaveText(spiralCopy.experiment.shown(140))
+    expect(await apart(page, await frame(page), baseline)).toBeGreaterThan(SAME)
+    // The links are the same links whatever the experiment.
     await expect(page.locator('.pc-spiral-points a')).toHaveCount(destinations.length + paths.reduce((sum, path) => sum + path.cases.length, 0))
-    await tool(page, spiralCopy.hypothesis.restore).click()
-    await expect(said).toHaveText(spiralCopy.hypothesis.none)
-    expect(await frame(page)).toBe(published)
+    await tool(page, spiralCopy.experiment.restore).click()
+    await expect(said).toHaveText(spiralCopy.experiment.none)
+    expect(await apart(page, await frame(page), baseline)).toBeLessThanOrEqual(SAME)
     await slider.fill('70')
     await tool(page, spiralLensCopy.structure.label).click()
     await tool(page, spiralLensCopy.possibilities.label).click()
-    await expect(said).toHaveText(spiralCopy.hypothesis.none)
-    expect(await frame(page)).toBe(published)
+    await expect(said).toHaveText(spiralCopy.experiment.none)
+    expect(await apart(page, await frame(page), baseline)).toBeLessThanOrEqual(SAME)
   } finally { await context.close() }
 })
 
@@ -450,14 +494,18 @@ test('Explore conditions: fixtures change one condition at a time and say they a
       await expect(status).toHaveText(spiralCopy.fixtures.status(spiralFixtures[id].label, spiralFixtures[id].detail))
       await expect(status).toContainText('not an observation')
       const now = await frame(page)
-      expect(now, id).not.toBe(before)
+      expect(await apart(page, now, before), id).toBeGreaterThan(SAME)
       before = now
     }
     await tool(page, spiralLensCopy.knowledge.label).click()
     await expect(page.locator('.pc-spiral-fixtures')).toHaveCount(0)
     const point = page.locator(`.pc-spiral-points [data-point="${destinations[0].id}"]`)
+    // This checks the keyboard path: take the pointer off the figure first. Focus scrolls the page, and a pointer
+    // left where the last click landed can end up over a domain label, whose hover then rightly takes the inspector.
+    await page.mouse.move(1, 1)
     await point.focus()
-    await expect(page.locator('.pc-spiral-evidence li')).toHaveText([...spiralCopy.evidence.destination])
+    await expect(page.locator('.pc-spiral-evidence li')).toHaveText([...spiralCopy.sources.destination])
+    await expect(page.locator('.pc-spiral-inspector')).toContainText(spiralCopy.placed(zoneNames[spiralPlacements[destinations[0].id]]))
   } finally { await context.close() }
 })
 
@@ -469,7 +517,7 @@ test('Pause holds the spiral and Play resumes it; with reduced motion nothing lo
       await live(page)
       await hold(page)
       const held = await frame(page); await page.waitForTimeout(400)
-      expect(await frame(page)).toBe(held)
+      expect(await apart(page, await frame(page), held)).toBeLessThanOrEqual(SAME)
       await tool(page, 'Play').click()
       await expect(tool(page, 'Pause')).toBeVisible()
     } finally { await context.close() }
@@ -481,9 +529,9 @@ test('Pause holds the spiral and Play resumes it; with reduced motion nothing lo
     await expect(page.locator('.pc-spiral-motion')).toHaveText(spiralCopy.reduced)
     await expect(tool(page, /^(Pause|Play)$/)).toHaveCount(0)
     const first = await frame(page); await page.waitForTimeout(400)
-    expect(await frame(page)).toBe(first)
+    expect(await apart(page, await frame(page), first)).toBeLessThanOrEqual(SAME)
     await zoneButton(page, 'possible').click()
-    expect(await frame(page)).not.toBe(first)
+    expect(await apart(page, await frame(page), first)).toBeGreaterThan(SAME)
   } finally { await context.close() }
 })
 
@@ -499,7 +547,7 @@ test('a device too slow to draw the spiral steps it down, then pauses it, and sa
     await expect(page.locator('.pc-spiral-motion')).toHaveText(spiralCopy.slow)
     const before = await frame(page)
     await zoneButton(page, 'exists').click()
-    expect(await frame(page)).not.toBe(before)
+    expect(await apart(page, await frame(page), before)).toBeGreaterThan(SAME)
   } finally { await context.close() }
 })
 

@@ -51,6 +51,18 @@ It does not supersede:
 
 Its gate ledger, acceptance status and C1 seed audit are in [DEC-13-LIVING-SPIRAL.md](DEC-13-LIVING-SPIRAL.md).
 
+**Authorship and expressive-integrity addendum, 13 December (private; no public copy):** a research addendum to PC-WD-04. Its requirements are folded into gates C0–C10. Every gate reports computational integrity, epistemic integrity, expressive integrity and accessibility separately, and the owner judges expressive integrity. The site-wide C1 ledger (`editorial-ledger.json`) records each passage's origin, its review dimension and any proposal awaiting the owner. The record holds the C3 construction register and the research sources, with what could be verified: [DEC-13-EXPRESSIVE-INTEGRITY.md](DEC-13-EXPRESSIVE-INTEGRITY.md).
+
+**Origination, 14 December:** orange introduces the owner's why and how (PC-WD-04 Structural Revision v3, adopted). The inventory of orange already on the site, I44's selection and admission contract, the origination study and the gates: [DEC-14-ORIGINATION.md](DEC-14-ORIGINATION.md).
+
+**Intentional revelation, 15 December (the owner's direction):** a governing principle across the site, attentional integrity as a gate criterion, and comparative specimens of revealing investigations, questions, relationships and perspectives at different depths: [DEC-16-INTENTIONAL-REVELATION.md](DEC-16-INTENTIONAL-REVELATION.md).
+
+**Creative and Experiential Amendment, 15 December (proposed for owner review):** the reconciliation of the amendment and its eight visual references against the branch, under three headings: what exists, what needs a localized extension, and what is missing. Also the three integrated C3 specimens (the homepage band, Claims operations, the Atlas), the instrument contract and candidates, and the owner decisions: [DEC-15-CREATIVE-AMENDMENT.md](DEC-15-CREATIVE-AMENDMENT.md).
+
+**Authority boundary, 14 December:** a proposal, for the owner, to separate agent development capabilities from owner-controlled release authorization, with what was observed and what only the owner can change: [DEC-14-AUTHORITY-BOUNDARY.md](DEC-14-AUTHORITY-BOUNDARY.md). It changes nothing by itself.
+
+**Editorial decisions, 14 December:** the significant decisions the C1 ledger raises, brought forward together with their context, options and the gate each is due at (C3 now; C5–C9 later): [DEC-14-EDITORIAL-DECISIONS.md](DEC-14-EDITORIAL-DECISIONS.md). The owner's footer wording is in place; nothing else changes until the owner chooses.
+
 Historical, superseded by v2.1: the [9 December Threshold architecture record](DEC-09-THRESHOLD-RECONCILIATION.md) (handoff PC-BA-01: construction modules, Claims lenses, role map and contents rail). Its implementation stays; its hero sequence and execution plan no longer govern.
 
 The [9 December evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md) records the two curated work paths, the dated career history, Practice's six stages, the evidence corrections, the two staged cases kept outside the repository, and every deviation from the private directive. Its proposals for identity, headline, capability line and featured cases are open owner decisions; the 8 December decisions stand until the owner changes them.

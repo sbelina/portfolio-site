@@ -62,6 +62,8 @@ The owner asked (13 December) to adopt "the attached PC-WD-04 master directive" 
 
 The two images are owner-supplied, private and not committed. What follows is what I observed in them and the principle I took from each, worded so it can be built without the pictures.
 
+*Status, 14 December.* P1–P8 are the assistant's interpretations of the owner's references, written to build from. They are not established principles of the owner's practice. The owner, on P8: "P8 remains an interpretation, not an established principle of my practice." What the images show (the two paragraphs below) is kept apart from what was taken from them (the table).
+
 **Reference 1: swept forms and trajectories.** Three overlapping forms, each one closed profile curve repeated as nested contours that twist and taper gradually, so that each reads as a ruled surface with moiré where the contours turn edge-on. Fine hairlines in a pale spectral gradient by contour (cyan to lavender to peach), with sparse stipple along some contours. Two thick ember trajectories cross the forms: a long S-curve, and a long diagonal from bottom left to top right. Registered points (a pale core in an ember ring) sit on the trajectories; grey, unringed points sit inside the forms. Ember is the only saturated, thick element, in a wide composition with generous negative space.
 
 **Reference 2: three domains and one path.** Three overlapping circles on black, named *What exists* (cool slate), *How we understand it* (warm khaki) and *What else is possible* (sage), each holding faint branching fibres in its own hue. A small ember ring and dot mark the triple overlap. One continuous ember path threads all three domains, loops back once at the right, and descends.
@@ -100,6 +102,13 @@ The baseline is the living field in PR #54: three systems of moving filaments, e
 **F2 · Paths through the field (P3, P4, P5).** The owner's two curated paths become two ember trajectories across the swept surfaces: *Research & design strategy* as the S-curve, *Business process & transformation* as the diagonal. Each case is a numbered, ringed point on its path, in the path's order, linking to the case. *Observed:* this is the only study that puts the work, not the site's sections, in the figure. The two paths cross in the picture but share no case, so the figure says so. Nine case names do not fit on a phone's figure, so there they stay listed under it. *Could go:* introducing the paths in Selected work, or the hero.
 
 **F3 · Three domains (P3, P6, P7, P8).** The second reference as a working diagram: three bounded domains with their own fibres, one inquiry path that passes through all three and loops once, and a ringed point at the overlap. A choice brings one domain forward. *Observed:* it explains the practice rather than mapping anything; it is flat and calm, so it costs least to draw; its three names echo the guiding principle on About. *Could go:* About, beside the guiding principle, or the opening of Practice.
+
+*Ruled 14 December* ([DEC-14](DEC-14-EDITORIAL-DECISIONS.md#the-owners-rulings-of-14-december-on-c3-and-the-assumptions)): "F3 is a conceptual construction study of relationships among the three domains of inquiry. Its overlap expresses coexistence and the possibility of traversing domains. The spiral develops this model spatially and developmentally." "The path can communicate traversability without prescribing a universal investigative sequence. Do not establish a philosophical meaning for every turn, loop or intersection without supporting owner direction." "Evaluate each element according to its communicative function. Diagrammatic representation and artistic expression may coexist within one figure." The observation above that F3 "explains the practice" is superseded by this ruling; P8 stays an interpretation. Carried out the same day ([list](DEC-13-EXPRESSIVE-INTEGRITY.md#c3-rulings-implemented)):
+
+- F3 gains an *Its elements* facet, and the ring is named as the mark of the overlap, not a destination.
+- In the model, the path's crossings into the domains are schematic and spatial, and its course stays artistic.
+- F1 names the stated relationship by its visible label, Experiments.
+- The page moves its decided items into a decision history.
 
 **Not built: a synthesis.** F1 in the hero, F2 in Selected work and F3 on About would give each section one figure that states one thing. That is a page-structure decision for the owner, not a study.
 

@@ -10,18 +10,21 @@ import { BeforeAfter, MethodProfile, ProcessDial } from '../design/CaseFigures'
 import { CaseArtifacts } from './CaseArtifacts'
 import { CaseLenses } from './CaseLenses'
 import { claimsLenses } from '../content/case-lenses'
+import { checkpointContract } from '../content/instruments'
+import { DecisionFork, ProcessThread } from './BlueprintMap'
 type Field = 'observedCondition' | 'workingExplanation' | 'investigation' | 'relationshipDiscovered' | 'response' | 'consequence' | 'notOwned' | 'measurement' | 'limitations'
 /**
  * Every case answers four questions, in this order, then says what I'd do differently.
  * Caveats gather in How I know at the end, not up front.
  */
-const questions: { id: string; title: string; fields: readonly Field[] }[] = [
+export const caseQuestions: { id: string; title: string; fields: readonly Field[] }[] = [
   { id: 'problem', title: 'What was the problem', fields: ['observedCondition', 'workingExplanation'] },
   { id: 'how-i-knew', title: 'How I knew', fields: ['investigation', 'relationshipDiscovered'] },
   { id: 'what-i-did', title: 'What I did', fields: ['response'] },
   { id: 'what-changed', title: 'What changed', fields: ['consequence'] },
 ]
 const caveats = [['notOwned', 'What I didn’t own'], ['measurement', 'How this was measured'], ['limitations', 'Limitations']] as const
+const questions = caseQuestions
 const fields: readonly Field[] = [...questions.flatMap(question => question.fields), ...caveats.map(([key]) => key)]
 /** Only a basis that adds weight is named; rounded and owner-estimated figures carry their context line alone. */
 const basisLabels = { owner_estimate: null, approximate: null, platform_reported: 'Platform-reported', measured: 'Measured' } as const
@@ -75,7 +78,7 @@ const optionLabels = { considered: 'Considered', recommended: 'Recommended', cho
 export const implicationLabels = { resource: 'Resource implication', observed_change: 'Observed change', measured: 'Measured result', unproven: 'Not established' } as const
 
 /** The institutional decision layer: stakes, options, ownership, what changed and how far each implication is established. */
-export function DecisionLayer({ decision }: { decision: NonNullable<Investigation['decision']> }) {
+export function DecisionLayer({ decision, composed = false }: { decision: NonNullable<Investigation['decision']>; composed?: boolean }) {
   return <section id="decision" className="investigation-decision" aria-labelledby="investigation-decision-title">
     <h2 id="investigation-decision-title">The decision</h2>
     <dl className="investigation-decision-facts">
@@ -83,7 +86,8 @@ export function DecisionLayer({ decision }: { decision: NonNullable<Investigatio
       <div><dt>The explanation people held</dt><dd><Stressed text={decision.prevailing}/></dd></div>
     </dl>
     <h3>Options, and what became of each</h3>
-    <ul className="investigation-options">{decision.alternatives.map(item => <li key={item.option} data-status={item.status}><span className="investigation-option-status">{optionLabels[item.status]}</span> <strong>{item.option}.</strong> <Stressed text={item.note}/></li>)}</ul>
+    {composed ? <DecisionFork decision={decision}/> : null}
+    <ul className="investigation-options" data-numbered={composed || undefined}>{decision.alternatives.map(item => <li key={item.option} data-status={item.status}><span className="investigation-option-status">{optionLabels[item.status]}</span> <strong>{item.option}.</strong> <Stressed text={item.note}/></li>)}</ul>
     <dl className="investigation-decision-facts">
       <div><dt>Who decided</dt><dd><Stressed text={decision.ownership}/></dd></div>
       <div><dt>What changed in practice</dt><dd><Stressed text={decision.implementation}/></dd></div>
@@ -129,17 +133,49 @@ function caseLayers(narrative: Investigation) {
   return observed && interpreted && chosen ? { observed, interpreted, decided: `${chosen.option}. ${chosen.note}` } : null
 }
 
-/** The case, told in order. The page renders the short read itself, above its contents list. */
-export function InvestigationNarrative({ narrative, evidence }: { narrative: Investigation; evidence: PublicEvidence[] }) {
+/**
+ * The case's distinction set as its intellectual centre (Specimen B): the words in heavy display and ink, and the sign
+ * alone carrying the accent the whole phrase has today (a legacy accent narrowed, never added).
+ */
+export function CenterStatement({ text }: { text: string }) {
+  const parts = text.split('≠')
+  return <>{parts.map((part, index) => <React.Fragment key={index}>{index ? <span className="investigation-center-sign">≠</span> : null}{part}</React.Fragment>)}</>
+}
+
+/**
+ * The case, told in order. The page renders the short read itself, above its contents list.
+ *
+ * `composition="c3"` is Specimen B (PC-WD-04 Creative and Experiential Amendment §11 and §20, proposed 15 December 2026,
+ * for owner review), used only on its noindex /system/ address. The same approved words are composed around the case's
+ * intellectual centre:
+ * - the distinction leads its passage in heavy display;
+ * - the lenses and the instrument share one numbered field;
+ * - the instrument states its contract;
+ * - the decision's own "Not established" limits sit beside what changed.
+ * No word of the case is changed.
+ */
+export function InvestigationNarrative({ narrative, evidence, composition }: { narrative: Investigation; evidence: PublicEvidence[]; composition?: 'c3' }) {
   const placed = new Set(fields.filter(key => narrative[key]))
   const loose = narrative.statements.filter(statement => !statement.section || !placed.has(statement.section as Field))
+  const c3 = composition === 'c3'
+  // The limits the decision layer already states, shown again beside the passage they qualify (§11: limitations alongside observations).
+  const unproven = c3 ? narrative.decision?.implications.filter(item => item.kind === 'unproven') ?? [] : []
   const passage = (key: Field, label: string) => {
     const threaded = narrative.statements.filter(statement => statement.section === key)
+    const center = c3 && key === 'relationshipDiscovered' ? narrative[key]!.match(/^==(.+?)==\s*([\s\S]*)$/) : null
+    const checkpoint = key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint'
+    const lenses = checkpoint && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null
     return <React.Fragment key={key}>
-      <p><Stressed text={narrative[key]!}/></p>
+      {center ? <><div className="investigation-center-frame"><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
+      {c3 && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
-      {key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint' && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null}
-      {key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint' ? <MoveTheCheckpoint/> : null}
+      {checkpoint && c3 ? <div className="investigation-instruments">
+        {lenses ? <p className="investigation-rail"><span aria-hidden="true">01</span> Lenses · what the process showed before the change</p> : null}
+        {lenses}
+        <p className="investigation-rail"><span aria-hidden="true">{lenses ? '02' : '01'}</span> Instrument · what moved, as a conceptual model</p>
+        <MoveTheCheckpoint contract={checkpointContract}/>
+      </div> : null}
+      {checkpoint && !c3 ? <>{lenses}<MoveTheCheckpoint/></> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'ask-it-differently' ? <AskItDifferently/> : null}
       {key === 'relationshipDiscovered' && narrative.interactive === 'proposals-to-problems' ? <ProposalsToProblems/> : null}
     </React.Fragment>
@@ -153,14 +189,14 @@ export function InvestigationNarrative({ narrative, evidence }: { narrative: Inv
   return <div className="investigation-narrative">
     {/* Claims shows its change in the pinned before-and-after figure; the other cases get the same idea up front. */}
     {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
-    {narrative.decision ? <DecisionLayer decision={narrative.decision}/> : null}
+    {narrative.decision ? <DecisionLayer decision={narrative.decision} composed={c3}/> : null}
     {layers ? <LayerStack {...layers}/> : null}
     {narrative.method ? <MethodProfile method={narrative.method}/> : null}
     {narrative.figures?.length ? <FigureStrip figures={narrative.figures}/> : null}
-    {narrative.blueprint ? <ProcessDial blueprint={narrative.blueprint}/> : null}
-    {narrative.blueprint ? <ServiceBlueprint blueprint={narrative.blueprint}/> : null}
+    {narrative.blueprint ? <ProcessDial blueprint={narrative.blueprint} noted={c3}/> : null}
+    {narrative.blueprint ? <ServiceBlueprint blueprint={narrative.blueprint} composed={c3}/> : null}
     {before && after
-      ? <PinnedStory states={[{ id: 'before', label: before.label, summary: before.summary }, { id: 'after', label: after.label, summary: after.summary }]} sectionState={pinnedStates}>{questionSections}</PinnedStory>
+      ? <PinnedStory states={[{ id: 'before', label: before.label, summary: before.summary }, { id: 'after', label: after.label, summary: after.summary }]} sectionState={pinnedStates} figure={c3 ? id => <ProcessThread view={id === 'before' ? before : after}/> : undefined}>{questionSections}</PinnedStory>
       : questionSections}
     {narrative.artifacts?.length ? <CaseArtifacts artifacts={narrative.artifacts}/> : null}
     {narrative.differently ? <section id="differently" className="investigation-question investigation-differently"><h2>What I’d do differently</h2><p><Stressed text={narrative.differently}/></p></section> : null}

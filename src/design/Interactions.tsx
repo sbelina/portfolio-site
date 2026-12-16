@@ -7,6 +7,9 @@ import { FigureLegend } from './CaseFigures'
  * first; JavaScript only adds a control. Styles live in motion.css. None of them encodes data.
  */
 
+/** The figure note lives in its own module (CaseFigures and the Atlas use it without this file's imports); it is one of these interactions. */
+export { FigureNote } from './FigureNote'
+
 /** 2 + E · The deck's imagery: faint strands, a lens (a check), a plane (a commitment) and the orange thread. */
 export function StrandLine({ caption = 'FIG · Conceptual illustration · strands are not data' }: { caption?: string }) {
   const ref = useRef<SVGSVGElement>(null)
@@ -76,7 +79,7 @@ export function SourceCites({ sources, idPrefix }: { sources: readonly { id: str
  * J · A figure pinned beside the text, switching state as the reader passes each section.
  * Without JavaScript both states are shown, the current one unmarked.
  */
-export function PinnedStory({ children, states, sectionState }: { children: ReactNode; states: readonly { id: 'before' | 'after'; label: string; summary: string }[]; sectionState: Readonly<Record<string, 'before' | 'after'>> }) {
+export function PinnedStory({ children, states, sectionState, figure }: { children: ReactNode; states: readonly { id: 'before' | 'after'; label: string; summary: string }[]; sectionState: Readonly<Record<string, 'before' | 'after'>>; figure?: (state: 'before' | 'after') => ReactNode }) {
   const text = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<'before' | 'after' | undefined>(undefined)
   useEffect(() => {
@@ -93,6 +96,8 @@ export function PinnedStory({ children, states, sectionState }: { children: Reac
     <div className="pc-pinned-text" ref={text}>{children}</div>
     <aside className="pc-pin pc-stack" aria-label="The process, before and after" data-state={state} data-enhanced={state ? 'true' : undefined}>
       <span className="pc-pin-kicker">Where the case is</span>
+      {/* A figure for each state (Specimen B): only the current one is shown once the page is enhanced; both without JavaScript. */}
+      {figure ? states.map(item => <div key={item.id} className="pc-pin-figure" data-state={item.id} aria-current={state === item.id ? 'step' : undefined}>{figure(item.id)}</div>) : null}
       {states.map(item => <p key={item.id} className="pc-pin-state" data-state={item.id} aria-current={state === item.id ? 'step' : undefined}><strong>{item.label}</strong><Stressed text={item.summary}/></p>)}
     </aside>
   </div>

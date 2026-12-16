@@ -29,7 +29,7 @@
 
 .atlas-edge { stroke:var(--muted); color:var(--muted); }
 .atlas-edge--interpreted { stroke-dasharray:.025 .018; }
-.atlas-map-controls:has(>input:checked) [data-visible-in-filter="false"] { visibility:hidden; }
+.atlas-map-controls:has(>#atlas-tag-filter:checked) [data-visible-in-filter="false"] { visibility:hidden; }
 .atlas-figure figcaption { padding:1rem 0; max-width:80ch; }
 .atlas-mobile-note { display:none; }
 .atlas-case-links { display:flex; flex-wrap:wrap; padding:0; list-style:none; gap:.5rem 1.5rem; }
@@ -50,3 +50,53 @@
 @media(forced-colors:active) { .atlas-figure svg g circle { fill:Canvas; stroke:CanvasText; } .atlas-edge { stroke:CanvasText; color:CanvasText; } .atlas-figure svg text { fill:CanvasText; } }
 /* Digests read in the site face, with even-width figures, instead of the browser's monospace. */
 .atlas-proof code { font: inherit; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+/*
+ * Specimen C (PC-WD-04 Creative and Experiential Amendment §13 and §20, proposed 15 December 2026, for owner review;
+ * /system/compositions/atlas-of-inquiry/, noindex). The same model, layout and records; only the figure is developed.
+ * Ground and colours are registered ramp anchors (no new colour). Relationship colour follows the recorded type
+ * (petrol: shares a question; amber: informed), with line style as a second channel. The art layer and route marks
+ * are switched with native controls and no script.
+ */
+.atlas-specimen { border-left:3px solid var(--line); padding:.8rem 1rem; background:var(--panel); font-size:.95rem; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg { height:38rem; background:var(--ramp-spectral-0); border-color:var(--ramp-spectral-0); color:var(--on-cobalt); }
+.atlas-proof[data-composition="optical"] .atlas-art path { fill:none; opacity:.55; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg g { fill:var(--on-cobalt); }
+.atlas-proof[data-composition="optical"] .atlas-figure svg g circle { fill:var(--ramp-spectral-0); stroke:var(--on-cobalt); stroke-width:.006; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg g .atlas-node-halo { fill:var(--on-cobalt); fill-opacity:.1; stroke:none; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg g .atlas-node-ring { fill:none; stroke:var(--on-cobalt); stroke-opacity:.6; }
+.atlas-proof[data-composition="optical"] .atlas-edge[data-type="shares-question"] { stroke:var(--ramp-spectral-4); }
+.atlas-proof[data-composition="optical"] .atlas-edge[data-type="informed"] { stroke:var(--ramp-spectral-8); }
+.atlas-proof[data-composition="optical"] .atlas-flow-arrowhead { stroke:var(--ramp-spectral-8); }
+.atlas-proof[data-composition="optical"] .atlas-route-marks { visibility:hidden; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg .atlas-route-marks circle { fill:var(--ramp-spectral-0); stroke:var(--on-cobalt-turn); }
+.atlas-map-controls:has(#atlas-route-0:checked) .atlas-route-marks[data-route="0"],
+.atlas-map-controls:has(#atlas-route-1:checked) .atlas-route-marks[data-route="1"],
+.atlas-map-controls:has(#atlas-route-2:checked) .atlas-route-marks[data-route="2"],
+.atlas-map-controls:has(#atlas-route-3:checked) .atlas-route-marks[data-route="3"] { visibility:visible; }
+.atlas-map-controls:has(#atlas-art:not(:checked)) .atlas-art { display:none; }
+.atlas-routes { display:flex; flex-wrap:wrap; gap:0 1.2rem; margin:.25rem 0 .75rem; padding:0; border:0; }
+.atlas-routes legend { padding:0; font-weight:600; }
+.atlas-routes span { display:inline-flex; align-items:center; gap:.45rem; min-height:44px; }
+.atlas-routes input { width:1.2rem; height:1.2rem; accent-color:var(--signal); }
+.atlas-legend { display:grid; gap:.5rem; margin:0; padding:0; list-style:none; max-width:80ch; font-size:.95rem; }
+.atlas-legend li { display:flex; gap:.75rem; align-items:flex-start; }
+.atlas-legend li > span { flex:none; width:1.6rem; height:1.1rem; margin-top:.25rem; }
+.atlas-legend-swatch { border-radius:var(--radius); }
+.atlas-legend-swatch[data-type="shares-question"] { background:repeating-linear-gradient(90deg, var(--ramp-spectral-4) 0 6px, transparent 6px 10px); height:4px!important; margin-top:.6rem!important; }
+.atlas-legend-swatch[data-type="informed"] { background:var(--ramp-spectral-8); height:4px!important; margin-top:.6rem!important; }
+.atlas-legend-ring { border:2px solid var(--ink); border-radius:50%; width:1.1rem!important; }
+.atlas-legend-sheaf { background:linear-gradient(90deg, var(--ramp-spectral-2), var(--ramp-spectral-5), var(--ramp-spectral-8), var(--ramp-spectral-10)); height:4px!important; margin-top:.6rem!important; }
+.atlas-legend-order { display:inline-grid; place-items:center; border:2px solid var(--signal); border-radius:50%; width:1.3rem!important; height:1.3rem!important; font-size:.75rem; font-weight:700; }
+@media(max-width:600px) { .atlas-routes, .atlas-map-controls > #atlas-art + label { display:none; } }
+@media(forced-colors:active) { .atlas-art { display:none; } .atlas-proof[data-composition="optical"] .atlas-edge[data-type] { stroke:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg { background:Canvas; color:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg g circle { fill:Canvas; stroke:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg g { fill:CanvasText; } }
+/* The figure note on Specimen C (owner, 15 December 2026): the asterisk sits on the figure's bottom-right corner on the
+   deep ground; these override the Atlas's own summary and caption spacing, which are unlayered. */
+.atlas-proof[data-composition="optical"] .atlas-figure { --figure-note-ground:var(--ramp-spectral-0); --figure-note-ink:var(--on-cobalt); --figure-note-focus:var(--on-cobalt-turn); }
+.atlas-proof .atlas-figure-noted { padding:0; max-width:none; }
+.atlas-proof .atlas-figure-noted .pc-figure-note-body > * { max-width:80ch; }
+.atlas-proof .pc-figure-note > summary { min-height:0; padding:0; font-weight:inherit; }
+.atlas-proof .pc-figure-note > summary:focus-visible { outline:none; }
+.atlas-proof .pc-figure-note-body { padding:1rem 0 .5rem; }
+.atlas-proof .pc-figure-note-body > p { margin:0 0 1rem; }
+@media(max-width:600px) { .atlas-proof .atlas-figure-noted .pc-figure-note > summary { height:auto; } .atlas-proof .atlas-figure-noted .pc-figure-note-mark { position:static; } }

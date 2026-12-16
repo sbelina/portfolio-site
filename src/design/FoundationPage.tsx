@@ -24,6 +24,8 @@ import { Stressed } from '../content/emphasis'
 import { foundationPages } from '../content/site-map'
 import { FieldStudies, type StudiesData } from './FieldStudies'
 import { SpiralSpecimen, type SpiralData } from './LivingSpiral'
+import { QuestionFieldSpecimen, type QuestionFieldData } from './QuestionField'
+import { RevelationStudies, type RevelationData } from './RevelationStudies'
 
 export { foundationPages }
 export type FoundationKind = keyof typeof foundationPages
@@ -433,7 +435,7 @@ function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; 
     <section className="pc-section"><h2>State has a name.</h2><p>Orange supplies emphasis. Violet, coral, and teal retain separate semantic roles, always accompanied by words.</p><ul className="pc-state-list"><li className="pc-state pc-state--unresolved">? Unresolved question</li><li className="pc-state pc-state--friction">↶ Friction / pressure</li><li className="pc-state pc-state--learning">◇ Learning / what holds</li></ul></section>
     <section className="pc-section"><h2>Useful before interaction.</h2><p>The primary explanation stays visible. Supporting context opens in place, and closing it keeps focus on the same control.</p><details className="pc-disclosure"><summary>Inspect this illustration</summary><dl className="pc-inquiry-list"><div><dt>Source</dt><dd>Constructed for this interface specimen; no project manuscript or operational data.</dd></div><div><dt>Interpretation</dt><dd>Optional detail can extend an explanation without replacing its main statement.</dd></div><div><dt>Limitation</dt><dd>Working controls do not establish improved reader comprehension.</dd></div></dl></details></section>
     <aside className="pc-sample" data-surface="observatory" aria-label="Static observatory sample"><p className="pc-kicker">Observatory sample</p><h2>The same reading, another surface.</h2><p>Observation, interpretation, and uncertainty remain distinct when the surface changes.</p><a href={publicPath('/practice/')}>Read the inquiry practice</a></aside>
-    <section className="pc-section"><h2>Readable at every depth.</h2><p className="pc-type-sample">“What way of looking at this makes it appear true?”</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789 · punctuation: , . : ; — ≠ →</p><p className="pc-meta">System-font specimen / no licensed typeface claimed</p></section>
+    <section className="pc-section"><h2>Readable at every depth.</h2><p className="pc-type-sample">“What way of looking at this makes it appear true?”</p><p>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br/>abcdefghijklmnopqrstuvwxyz<br/>0123456789 · punctuation: , . : ; — ≠ →</p><p className="pc-meta">Headline sample in Montserrat; alphabet in Spline Sans; both under the SIL Open Font License</p></section>
     <ConstructionSpecimens enhanced={enhanced}/>
   </>
 }
@@ -442,7 +444,7 @@ function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; 
  * Data a foundation page reads from the approved case records. The prerender passes it in and writes it into the page
  * as JSON, so the client hydrates from the same values (src/design/client.tsx).
  */
-export type FoundationData = { practiceExample?: PracticeExample; studies?: StudiesData; spiral?: SpiralData }
+export type FoundationData = { practiceExample?: PracticeExample; studies?: StudiesData; spiral?: SpiralData; questions?: QuestionFieldData; revelation?: RevelationData }
 
 export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data?: FoundationData }) {
   const [enhanced, setEnhanced] = useState(false)
@@ -450,8 +452,8 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   const piece = useIntroPiece()
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible
-  return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'studies' || kind === 'spiral' ? 'observatory' : surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
+  return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'studies' || kind === 'spiral' || kind === 'questions' ? 'observatory' : surface} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
     <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>
-    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' ? <SpiralSpecimen data={data.spiral}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }

@@ -115,7 +115,7 @@ test('rights and alt register: every image is first-party with real alt text, an
       await readFile(path.join('dist', image!))
     }
   }
-  // The register (DEC-09, updated in DEC-13, the field studies record and the living spiral record) lists these page
-  // images; a new one needs its own source, rights and alt record.
-  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
+  // The register (DEC-09, updated in DEC-13, the field studies record and the living spiral record, which also
+  // registers the question field's stills) lists these page images; a new one needs its own source, rights and alt record.
+  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/questions/portrait.svg', '/art/questions/wide.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
 })

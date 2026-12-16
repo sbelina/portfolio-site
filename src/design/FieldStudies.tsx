@@ -103,7 +103,7 @@ function Study({ id, copy, input, items, groups, options }: { id: StudyId; copy:
       onFocus={() => focus(item.id, true)} onBlur={() => focus(item.id, false)}>{item.text}</a>
     : <span className="pc-study-tag" data-point={item.id} ref={register(item.id)}>{item.text}</span>
   const entry = (item: Item) => <li key={item.id}>{label(item)}{item.description ? <span className="pc-sr-only" id={`pc-study-about-${id}-${item.id}`}>{item.description}</span> : null}</li>
-  const facets = ['principle', 'keeps', 'changes', 'states', 'placement'] as const
+  const facets = (['principle', 'keeps', 'changes', 'states', 'elements', 'placement'] as const).filter(facet => copy[facet])
 
   return <section className="pc-section" id={id} aria-labelledby={`pc-study-${id}`}>
     <p className="pc-kicker">{copy.code}</p>
@@ -188,6 +188,10 @@ export function FieldStudies({ data }: { data?: StudiesData }) {
           <tbody>{studiesCopy.compare.rows.map(([head, ...cells]) => <tr key={head}><th scope="row">{head}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
         </table>
       </div>
+    </section>
+    <section className="pc-section" aria-labelledby="pc-study-history">
+      <h2 id="pc-study-history"><Stressed text={studiesCopy.history.title} heading/></h2>
+      <ul>{studiesCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="pc-study-open">
       <h2 id="pc-study-open"><Stressed text={studiesCopy.open.title} heading/></h2>

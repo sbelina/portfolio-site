@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Blueprint } from '../content/investigation'
+import { BlueprintMap } from './BlueprintMap'
 
 const markLabel = { failure: 'Failure point', change: 'Changed' } as const
 const markSymbol = { failure: '⚠\uFE0E', change: '✦' } as const
@@ -39,7 +40,26 @@ function View({ blueprint, view }: { blueprint: Blueprint; view: Blueprint['view
  * one after the other, so nothing depends on JavaScript or on the switch. Wide screens get the
  * lane-by-stage table; narrow screens get the same content as a stage-by-stage list.
  */
-export function ServiceBlueprint({ blueprint }: { blueprint: Blueprint }) {
+export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: Blueprint; composed?: boolean }) {
+  const key = <ul className="blueprint-key" aria-label="Key">
+    <li><span aria-hidden="true" className="blueprint-symbol" data-mark="failure">{markSymbol.failure}</span> Failure point: where a problem could enter or surface</li>
+    <li><span aria-hidden="true" className="blueprint-symbol" data-mark="change">{markSymbol.change}</span> Changed: what is different after</li>
+  </ul>
+  const table = <>
+    <fieldset className="blueprint-switch"><legend>Show</legend>
+      {blueprint.views.map(view => <label key={view.id}><input type="radio" name="blueprint-view" value={view.id} defaultChecked={view.id === 'after'}/> {view.label}</label>)}
+    </fieldset>
+    {[...blueprint.views].reverse().map(view => <View key={view.id} blueprint={blueprint} view={view}/>)}
+  </>
+  // Specimen B: the blueprint drawn as a diagram; the table, its key and the provenance stay, behind disclosures.
+  if (composed) return <section className="blueprint" id="blueprint" aria-labelledby="blueprint-title" data-composed="true">
+    <p className="blueprint-kicker">Service blueprint · before and after</p>
+    <h2 id="blueprint-title">{blueprint.title}</h2>
+    <p>{blueprint.caption}</p>
+    {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
+    <BlueprintMap blueprint={blueprint}/>
+    <details className="blueprint-cells"><summary>Read every cell, as a table</summary>{key}{table}</details>
+  </section>
   return <section className="blueprint" id="blueprint" aria-labelledby="blueprint-title">
     <p className="blueprint-kicker">Service blueprint · before and after</p>
     <h2 id="blueprint-title">{blueprint.title}</h2>

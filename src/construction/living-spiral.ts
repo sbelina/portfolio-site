@@ -11,8 +11,9 @@
  *   fixed in the environment; the owner's two reading paths are trajectories (a double helix) shown in the
  *   Relationships lens.
  * - F3's domains are the organization: three zones along the height, each with its own material and motion, named in
- *   the owner's words. A visitor looks at the whole or at one zone, and every point keeps its identity as the field of
- *   view changes.
+ *   Sami Belina's words. Height expresses the development of understanding, not rank, chronology or membership
+ *   (ruled 14 December 2026). A visitor looks at the whole or at one zone, and every point keeps its identity as the
+ *   field of view changes.
  *
  * Construction studies (PC-WD-04 §12; the directive is private): the specimen as first built is the baseline (S1),
  * and each study varies one thing against it on the same subject, seed and camera: the viewpoint (a real change of
@@ -21,8 +22,9 @@
  * range). Every strand, destination and path keeps its identity across studies, lenses, forms and time.
  *
  * Art and statement, as in every study: the geometry and its motion are artistic; destinations, names, links and path
- * orders are schematic, from the site's records; which zone a destination sits in is a proposal pending owner review
- * (hypothetical, carried as a spatial placement and never as a stated relationship). Layers: subject → model → view →
+ * orders are schematic, from the site's records; the height a destination is placed at is a position for finding it,
+ * proposed and pending review (hypothetical, carried as a spatial placement, never as a stated relationship or a
+ * classification). Layers: subject → model → view →
  * frame (a `SpiralSink`) → still. Pure TypeScript, no DOM.
  */
 import { seeded } from './identity'
@@ -80,7 +82,7 @@ const profileOf = (form: Form, h: number, opening: number) => {
 export const CREST_TAPER = .42
 /**
  * The radius at height h: the two forms blended by `shape`; `crest` (0 open, 1 tapered) draws the crown back in; and
- * `opening` scales how far the body opens above the waist (1 is the published form; the Possibilities lens varies it).
+ * `opening` scales how far the body opens above the waist (1 is the baseline form; the Possibilities lens varies it).
  */
 export const spiralRadius = (shape: number, h: number, crest = 0, opening = 1) =>
   (profileOf('cone', h, opening) * (1 - shape) + profileOf('vortex', h, opening) * shape) * (1 - CREST_TAPER * crest * smooth(.8, 1.12, h))
@@ -91,8 +93,9 @@ export const deformation = (h: number) => .05 + .3 * (1 - smooth(.06, .42, h)) +
 
 /**
  * Where destinations sit (art): spread evenly up the band of their zone, in the order given, on bearings that
- * alternate between the two sides of the axis so their labels have room. Which zone a destination belongs to is
- * content (src/content/living-spiral.ts), so regrouping them is a content change and the figure follows.
+ * alternate between the two sides of the axis so their labels have room. Where a destination is placed is content
+ * (src/content/living-spiral.ts), a position for navigation that classifies nothing; moving one is a content change
+ * and the figure follows.
  */
 export const ZONE_BANDS: Readonly<Record<ZoneId, readonly [number, number]>> = { exists: [.06, .3], understand: [.42, .64], possible: [.76, .97] }
 const BEARINGS = [3.35, .2, 2.9, .5, 3.75, 5.9]
@@ -134,13 +137,13 @@ const moundY = (rho: number, t: number, a: number) => BASE_Y + .02 - .13 * (1 - 
 
 // ── Subject ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** What the spiral is built from: the destinations and their proposed zones, the stated relationships, the reading paths and the zones' names. */
+/** What the spiral is built from: the destinations and where each is placed, the stated relationships, the reading paths and the zones' names. */
 export type SpiralInput = { points: readonly FieldPoint[]; placements: Readonly<Record<string, ZoneId>>; relations: readonly FieldRelation[]; paths: readonly StudyPath[]; zones: Readonly<Record<ZoneId, string>> }
-const PROPOSAL = 'proposal, 13 December 2026: pending owner review'
+const PLACEMENT = 'navigational placement, proposed 13 December 2026, pending review; it classifies nothing'
 
 /**
- * The subject. Zones carry the owner's approved names; destinations carry their link, their place (art) and their
- * proposed zone (hypothetical); paths and cases carry the owner's order (semantic links). Fails closed on a missing
+ * The subject. Zones carry Sami Belina's approved names; destinations carry their link, their place (art) and the zone
+ * they are placed in for navigation (hypothetical); paths and cases carry the curated order (semantic links). Fails closed on a missing
  * zone name, a destination with no zone, a relationship naming something absent, more
  * paths than the double helix has strands, an empty path, or a case in two paths.
  */
@@ -157,8 +160,8 @@ export function spiralSubject(input: SpiralInput): Snapshot {
     const place = places.get(point.id)
     if (!place) throw new Error(`no zone in the spiral for ${point.id}`)
     ids.add(point.id)
-    entities.push({ id: point.id, kind: 'destination', signals: { href: signal(point.href, null, 'schematic', ['site-map']), place: art({ h: place.h, theta: place.theta }), zone: signal(place.zone, null, 'hypothetical', [PROPOSAL]) } })
-    links.push({ id: `zone-${place.zone}-places-${point.id}`, from: `zone-${place.zone}`, to: point.id, kind: 'places', space: 'spatial', evidence: 'hypothetical', rationale: 'Proposed placement, pending owner review; it states nothing yet.' })
+    entities.push({ id: point.id, kind: 'destination', signals: { href: signal(point.href, null, 'schematic', ['site-map']), place: art({ h: place.h, theta: place.theta }), zone: signal(place.zone, null, 'hypothetical', [PLACEMENT]) } })
+    links.push({ id: `zone-${place.zone}-places-${point.id}`, from: `zone-${place.zone}`, to: point.id, kind: 'places', space: 'spatial', evidence: 'hypothetical', rationale: 'A position in the figure for finding this destination, pending review. It classifies nothing and states no relationship.' })
   }
   for (const relation of input.relations) {
     if (!ids.has(relation.from) || !ids.has(relation.to)) throw new Error(`a stated relationship names something outside the spiral: ${relation.from} → ${relation.to}`)
@@ -297,7 +300,7 @@ export const viewpointPitch = (viewpoint: SpiralStudies['viewpoint'], zone: Zone
 /**
  * The ephemeral view. `focus` is the height the camera centres on; `shape` blends the forms; `zone` is the zone being
  * looked at (null: the whole); `path` is the chosen reading path in the Relationships lens. `crest`, `returns`,
- * `currents`, `local` and `light` are the studies' blends; `opening` is the Possibilities lens's hypothesis (1: none).
+ * `currents`, `local` and `light` are the studies' blends; `opening` is the Possibilities lens's experiment in form (1: none).
  */
 export type SpiralView = {
   t: number; yaw: number; pitch: number; zoom: number; focus: number; shape: number; lens: SpiralLens; path: string | null; zone: ZoneId | null; conditions: Conditions; moving: boolean
@@ -427,6 +430,16 @@ function destinationAt(view: SpiralView, point: SpiralPointModel, out: Float64Ar
   axisAt(point.h, view.t, view.conditions.wind, out)
   out[0] += r * Math.cos(point.theta); out[2] += r * Math.sin(point.theta); out[1] += .012 * Math.sin(view.t * .5 + point.theta * 3)
 }
+/**
+ * A place fixed in the environment at height h and bearing theta, `scale` times the body's radius there plus `offset`
+ * from the swaying axis (destinations sit at 1.02 and .03, the reading paths at 1.14 and .05). Other figures built on
+ * the spiral, such as the question field, place their elements with it, so they move with the body's sway and form.
+ */
+export function spiralPointAt(view: SpiralView, h: number, theta: number, scale: number, offset: number, out: Float64Array) {
+  const r = radiusOf(view, h) * scale + offset
+  axisAt(h, view.t, view.conditions.wind, out)
+  out[0] += r * Math.cos(theta); out[2] += r * Math.sin(theta)
+}
 function arrowhead(sink: SpiralSink, x0: number, y0: number, x1: number, y1: number, tone: number, width: number, alpha: number) {
   const angle = Math.atan2(y1 - y0, x1 - x0), xy = scratch.marks
   for (let side = 0; side < 2; side++) { const a = angle + (side ? .45 : -.45); xy[side * 4] = x1; xy[side * 4 + 1] = y1; xy[side * 4 + 2] = x1 - Math.cos(a) * 10; xy[side * 4 + 3] = y1 - Math.sin(a) * 10 }
@@ -439,7 +452,7 @@ const ZONE_SPANS = zoneIds.map(id => [ZONES[id].from, ZONES[id].to] as const)
  * rings, bodies of material, dust); the structures (counter-wound lattice, graduated rings); the strands, whose
  * material changes as they rise; the crown (dotted rings, fraying fibers, spectral filaments); the material in motion
  * (rising and emitted particles); the threads that return to the bed; and the emphasized trajectory or, in the
- * Relationships lens, the reading paths. In the Possibilities lens, the baseline's outline while a hypothesis is shown.
+ * Relationships lens, the reading paths. In the Possibilities lens, the baseline's outline while an experiment in form is shown.
  */
 export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail = SPIRAL_DETAIL.full) {
   const project = spiralProjector(view, stage), p = scratch.p, q = scratch.q, xy = scratch.xy
@@ -617,7 +630,7 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
     if (view.moving) { const h = (t * .04) % 1 * (INQUIRY.to - INQUIRY.from) + INQUIRY.from; surfaceAt(view, t, h, INQUIRY.s, INQUIRY.lift, q); project(q[0], q[1], q[2], p); sink.dot(p[0], p[1], 2.6, TONE.core, .95) }
   }
 
-  // Possibilities (S06): while a hypothesis is shown, the published form's outline stays in place as steel rings, so
+  // Possibilities (S06): while an experiment in form is shown, the baseline form's outline stays in place as steel rings, so
   // the change is read against the baseline it came from. The baseline itself is never altered.
   if (lens === 'possibilities' && view.opening !== 1) {
     const baseline: SpiralView = { ...view, opening: 1 }
@@ -668,8 +681,8 @@ function dashed(sink: SpiralSink, x0: number, y0: number, x1: number, y1: number
  * The registered points. Destinations are ringed points (a cream core in an ember ring). In the Relationships lens the
  * stated relationships are straight ember arrows, section → member; the chosen reading path's cases take rings, and
  * destinations that are no relationship's endpoint become small silver marks. In the Knowledge lens each destination's
- * proposed zone is a dashed steel leader to that zone's axis, beside the stated arrows: proposed and stated look
- * different. Points outside the zone being looked at dim; the active point's ring grows. A leader runs to each label
+ * navigational placement is a dashed steel leader to that zone's axis, beside the stated arrows: placed and stated
+ * look different. Points outside the zone being looked at dim; the active point's ring grows. A leader runs to each label
  * the adapter placed on the figure.
  */
 export function renderSpiralPoints(model: SpiralModel, view: SpiralView, positions: readonly { id: string; x: number; y: number }[], labels: ReadonlyMap<string, readonly [number, number]>, active: string | null, sink: SpiralSink, anchors: readonly { id: ZoneId; y: number; axis: number }[] = []) {
@@ -708,16 +721,30 @@ export function renderSpiralPoints(model: SpiralModel, view: SpiralView, positio
  * zone hazes keep F3's low-chroma hues; silver, the luminous core, steel for measurement and the ember are roles.
  */
 export const SPECTRUM = Array.from({ length: 12 }, (_, i) => [.13 + .07 * i, [.66, .8, .72, .9][i % 4], [.17, .12, .15, .075][i % 4]] as const)
+/**
+ * Materials (PC-WD-04 Creative and Experiential Amendment §4 and §20, proposed 15 December 2026, for owner review):
+ * how the same strands are developed. `instrument` is the material as built. `optical` takes the same twelve hues
+ * further apart. Its darks are deeper, its midtones more saturated, and every fourth hue is a near-white highlight.
+ * The canvas adds the strands' light together on a deeper ground, which is read from a registered ramp anchor (see
+ * living-spiral.css). A material never changes the subject, the samples, a mark's position or what any mark means.
+ * Hue still follows the strand's index only, so it encodes no value, rank or confidence (CH-07).
+ */
+export const spiralMaterials = ['instrument', 'optical'] as const
+export type SpiralMaterial = (typeof spiralMaterials)[number]
+const SPECTRA: Readonly<Record<SpiralMaterial, readonly (readonly [number, number, number])[]>> = {
+  instrument: SPECTRUM,
+  optical: Array.from({ length: 12 }, (_, i) => [.13 + .07 * i, [.56, .8, .64, .93][i % 4], [.23, .16, .2, .085][i % 4]] as const),
+}
 const ZONE_HUES: Readonly<Record<ZoneId, readonly [number, number, number]>> = { exists: [.3, .62, .07], understand: [.79, .64, .07], possible: [.5, .64, .065] }
 export type SpiralAnchors = { spectral: readonly RGB[]; silver: readonly RGB[]; cyanotype: readonly RGB[]; ground: RGB; turn: RGB }
-export function spiralPalette(anchors: SpiralAnchors) {
+export function spiralPalette(anchors: SpiralAnchors, material: SpiralMaterial = 'instrument') {
   const sample = (t: number) => {
     const n = anchors.spectral.length - 1, x = clamp(t, 0, 1) * n, i = Math.min(n - 1, Math.floor(x)), u = x - i
     const a = toOklab(anchors.spectral[i]), b = toOklab(anchors.spectral[i + 1])
     return [0, 1, 2].map(c => a[c] + (b[c] - a[c]) * u)
   }
   const develop = ([t, lightness, chroma]: readonly [number, number, number]) => { const [, a, b] = sample(t), c = Math.hypot(a, b) || 1; return fromOklab([lightness, a * chroma / c, b * chroma / c]) }
-  const tones: RGB[] = SPECTRUM.map(develop)
+  const tones: RGB[] = SPECTRA[material].map(develop)
   tones[TONE.dust] = anchors.silver[3]; tones[TONE.silver] = anchors.silver[4]; tones[TONE.core] = anchors.silver[5]
   tones[TONE.turn] = anchors.turn; tones[TONE.measure] = anchors.cyanotype[4]
   tones[TONE.exists] = develop(ZONE_HUES.exists); tones[TONE.understand] = develop(ZONE_HUES.understand); tones[TONE.possible] = develop(ZONE_HUES.possible)
@@ -742,8 +769,12 @@ export type SpiralStillId = keyof typeof SPIRAL_STILLS
 const hex = (rgb: RGB) => '#' + rgb.map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('')
 const n1 = (x: number) => (Math.round(x * 10) / 10).toString()
 
-/** The rest frame as a standalone SVG, coloured with the build's token values (an image cannot read CSS variables). */
-export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId): string {
+/**
+ * The rest frame as a standalone SVG, coloured with the build's token values (an image cannot read CSS variables).
+ * `over` lets another figure built on the spiral (the question field) draw its own marks in place of the registered
+ * points, in the lens it chooses.
+ */
+export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId, over?: { lens: SpiralLens; draw: (view: SpiralView, stage: Stage, sink: SpiralSink) => void }): string {
   const frame = SPIRAL_STILLS[still], { width, height } = frame, stage = spiralStage(width, height, frame.composition, frame.region)
   const fill = palette.tones.map(hex), defs: string[] = [], shapes: string[] = [], dots = new Map<string, string[]>()
   const flush = () => { for (const [style, parts] of dots) shapes.push(`<path ${style} d="${parts.join('')}"/>`); dots.clear() }
@@ -772,10 +803,10 @@ export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still
     },
     ring(x, y, r, tone, w, alpha) { flush(); shapes.push(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="none" stroke="${fill[tone]}" stroke-width="${n1(w)}" stroke-opacity="${alpha.toFixed(2)}"/>`) },
   }
-  const view = spiralRest()
+  const view = over ? { ...spiralRest(), lens: over.lens } : spiralRest()
   renderSpiral(model, view, stage, sink, SPIRAL_DETAIL.still)
   flush()
-  renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)
+  if (over) over.draw(view, stage, sink); else renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)
   flush()
   const lift = `<radialGradient id="lift" cx="${n1(stage.cx / width)}" cy="${n1(stage.cy / height)}" r=".6"><stop offset="0" stop-color="${hex(palette.lift)}"/><stop offset="1" stop-color="${hex(palette.ground)}"/></radialGradient>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" data-revision="${model.revision}"><defs>${lift}${defs.join('')}</defs><rect width="${width}" height="${height}" fill="url(#lift)"/>${shapes.join('')}</svg>`

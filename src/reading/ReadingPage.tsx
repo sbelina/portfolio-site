@@ -1,6 +1,7 @@
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
+import { IntegratedInvestigation } from './IntegratedInvestigation'
 import { CaseStatus } from './CaseStatus'
 import { professionalFunctions, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
@@ -153,7 +154,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const mark = (id: string) => here === id ? 'location' as const : undefined
   const roles = entry.kind === 'investigation' && !page.fixture && !page.candidate && entry.slug ? caseRoles[entry.slug] : undefined
   return (
-    <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`}>
+    <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`} data-composition={page.composition}>
+      {page.composition ? <p className="reading-specimen-notice" role="note">Specimen B · a composition for review by Sami Belina, not the published page. The words are the approved case at revision {entry.revision}; only how they are composed differs. <a href={publicPath(entry.path)}>Read the published case</a></p> : null}
       <nav className="reading-breadcrumbs" aria-label="Breadcrumb">
         <a href={publicPath("/")}>Home</a><span aria-hidden="true">/</span>
         {entry.kind === 'investigation' ? <><a href={publicPath("/investigations/")}>Investigations</a><span aria-hidden="true">/</span></> : null}
@@ -198,7 +200,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
-      {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} /> : null}
+      {entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
@@ -353,6 +355,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
   const current = !page.fixture || !!entry?.inquirySpace
   let content: ReactNode
   if (page.kind === 'collection') content = <Collection projection={page.projection} fixture={page.fixture} candidate={page.candidate} />
+  else if (entry && page.composition === 'integrated' && entry.investigation && entry.slug) content = <IntegratedInvestigation entry={entry} page={page} />
   else if (entry) content = <EntryView entry={entry} page={page} />
   else content = <section className="reading-not-found"><p className="reading-kicker">404 · Page not found</p><h1 id="reading-title">This reading is not available.</h1><p>The address may have changed, or this page may not be selected for public reading.</p><p><a href={publicPath("/investigations/")}>Browse case studies</a> or <a href={publicPath("/")}>return home</a>.</p></section>
   return (

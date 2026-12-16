@@ -5,13 +5,14 @@
  * that cannot keep up steps down with the same frame budget: fewer pixels, then light detail, then motion pauses.
  *
  * The field of view changes by gliding, never by cutting, while motion runs: looking at a zone eases the camera's
- * height, scale and tilt toward that zone; a change of form, of a construction study or of the hypothesis deforms
+ * height, scale and tilt toward that zone; a change of form, of a construction study or of the experiment in form deforms
  * the spiral from one state to the other. With motion off, each happens in one frame. Every registered point keeps its place in the environment through all of it,
  * and its label follows it. A label whose point leaves the frame docks at the frame's top or bottom edge, in the
  * direction of its point, so nothing a visitor could follow disappears when the view changes.
  */
 import { conditionsFrom, placeLabels, type Bounds, type LabelBox, type Observation } from '../construction/living-field'
-import { OPENING_RANGE, SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_PITCH_LIMIT, SPIRAL_TONES, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, studyBlend, viewpointPitch, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralSink, type SpiralStudies, type SpiralStudyId, type ZoneId } from '../construction/living-spiral'
+import { OPENING_RANGE, SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_PITCH_LIMIT, SPIRAL_TONES, TONE, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, studyBlend, viewpointPitch, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralModel, type SpiralSink, type SpiralStudies, type SpiralMaterial, type SpiralStudyId, type SpiralView, type ZoneId } from '../construction/living-spiral'
+import type { Stage } from '../construction/living-field'
 import { parseColour, readRamp, type RGB } from '../construction/materials'
 import { FIELD_BUDGET, RATIO_CAP, nextStep, overBudget, type BudgetStep } from './living-field-canvas'
 
@@ -23,11 +24,13 @@ export type SpiralController = {
   setForm(form: Form): void
   /** One construction study's choice (S01–S05); the frame deforms toward it rather than cutting. */
   setStudy<K extends SpiralStudyId>(study: K, choice: SpiralStudies[K]): void
-  /** The Possibilities lens's hypothesis: how far the body opens above the waist (1: the published form). */
+  /** The Possibilities lens's experiment in form: how far the body opens above the waist (1: the baseline form). */
   setOpening(opening: number): void
   /** The weather's observation (null: the spiral's own conditions); encoded here, so the page never loads the recipe. */
   setObservation(observation: Observation | null): void
   setQuality(quality: SpiralQuality): void
+  /** The material the strands are developed in (proposed 15 December); re-reads the ground from the stage's style. */
+  setMaterial(material: SpiralMaterial): void
   rotate(yaw: number, pitch?: number): void
   resetView(): void
   setPaused(paused: boolean): void
@@ -49,7 +52,20 @@ export type SpiralMountOptions = {
   form: Form
   studies: SpiralStudies
   paused: boolean
+  /** The material the strands are developed in; the material as built when absent. */
+  material?: SpiralMaterial
   onStep: (step: BudgetStep, quality: SpiralQuality) => void
+  /**
+   * Another figure's marks over the spiral's body, in place of its registered points (the question field, 14 December
+   * 2026). It positions its own labels and draws its own marks; the body, motion, camera, zones, pause and frame budget
+   * stay the spiral's.
+   */
+  overlay?: SpiralOverlay
+}
+export type SpiralOverlay = {
+  /** Called once per frame before `render`: where each label's point is. */
+  positions(model: SpiralModel, view: SpiralView, stage: Stage): readonly { id: string; x: number; y: number }[]
+  render(model: SpiralModel, view: SpiralView, stage: Stage, labels: ReadonlyMap<string, readonly [number, number]>, active: string | null, sink: SpiralSink): void
 }
 
 /** How quickly a glide closes on its target (per second): about 1.2 s to settle. */
@@ -64,11 +80,13 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const model = spiralModel(spiralSubject(options.input))
   const style = getComputedStyle(stage)
   const colour = (name: string): RGB => parseColour(style.getPropertyValue(name)) ?? [0, 0, 0]
-  const palette = spiralPalette({ spectral: readRamp(stage, 'spectral'), silver: readRamp(stage, 'silver'), cyanotype: readRamp(stage, 'cyanotype'), ground: colour('--paper'), turn: colour('--signal-art') })
+  const develop = (material: SpiralMaterial) => { const now = getComputedStyle(stage), read = (name: string): RGB => parseColour(now.getPropertyValue(name)) ?? colour(name); return spiralPalette({ spectral: readRamp(stage, 'spectral'), silver: readRamp(stage, 'silver'), cyanotype: readRamp(stage, 'cyanotype'), ground: read('--paper'), turn: read('--signal-art') }, material) }
+  let material: SpiralMaterial = options.material ?? 'instrument'
+  const palette = develop(material)
   if (palette.tones.length !== SPIRAL_TONES) return null
   const alphaHex = Array.from({ length: 256 }, (_, n) => n.toString(16).padStart(2, '0'))
   const hex = (rgb: RGB) => '#' + rgb.map(v => alphaHex[Math.max(0, Math.min(255, Math.round(v)))]).join('')
-  const tones = palette.tones.map(hex), ground = hex(palette.ground), lift = hex(palette.lift)
+  let tones = palette.tones.map(hex), ground = hex(palette.ground), lift = hex(palette.lift)
   const withAlpha = (base: string, alpha: number) => base + alphaHex[Math.round(Math.min(1, Math.max(0, alpha)) * 255)]
 
   const studies: SpiralStudies = { ...options.studies }
@@ -104,7 +122,16 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     line(xy, count, tone, lineWidth, alpha) {
       if (count < 2) return
       flush()
-      context.strokeStyle = withAlpha(tones[tone], alpha); context.lineWidth = lineWidth
+      // Optical: the ember trajectory carries its own halo, a wide faint stroke under the line (light, not a new mark).
+      if (material === 'optical' && tone === TONE.turn) {
+        context.strokeStyle = withAlpha(tones[tone], alpha * .16); context.lineWidth = lineWidth * 5
+        context.beginPath(); context.moveTo(xy[0], xy[1])
+        for (let i = 1; i < count; i++) context.lineTo(xy[2 * i], xy[2 * i + 1])
+        context.stroke()
+      }
+      // Optical: the twelve spectral hues are stronger and slightly wider (the same lines, more light).
+      const spectral = material === 'optical' && tone < 12
+      context.strokeStyle = withAlpha(tones[tone], spectral ? alpha * 1.45 : alpha); context.lineWidth = spectral ? lineWidth * 1.2 : lineWidth
       context.beginPath(); context.moveTo(xy[0], xy[1])
       for (let i = 1; i < count; i++) context.lineTo(xy[2 * i], xy[2 * i + 1])
       context.stroke()
@@ -194,12 +221,17 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     context.fillStyle = background; context.fillRect(0, 0, width, height)
     context.lineCap = 'round'; context.lineJoin = 'round'
     view.moving = running()
+    // The optical material adds the strands' light together, so crossings brighten; the points and labels drawn after keep ordinary paint.
+    context.globalCompositeOperation = material === 'optical' ? 'lighter' : 'source-over'
     renderSpiral(model, view, geometry, sink, SPIRAL_DETAIL[quality])
     flush()
+    context.globalCompositeOperation = 'source-over'
     const inset = 8, bounds = { left: region.left + inset, top: Math.max(region.top, placement.labelTop ?? 0) + inset, right: region.right - inset, bottom: region.bottom - inset }
-    const positions = spiralPositions(model, view, geometry)
+    const overlay = options.overlay
+    const positions = overlay ? overlay.positions(model, view, geometry) : spiralPositions(model, view, geometry)
     labels = layoutLabels(positions, zoneAnchors(model, view, geometry), bounds)
-    renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
+    if (overlay) overlay.render(model, view, geometry, labels, active, sink)
+    else renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
     flush()
     return performance.now() - began
   }
@@ -215,9 +247,12 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   /** Moves the camera and the form toward their targets: by a step while motion runs, all the way when it does not. */
   const glide = (dt: number) => {
     const k = running() ? 1 - Math.exp(-dt * GLIDE) : 1
-    view.focus += (target.focus - view.focus) * k; view.zoom += (target.zoom - view.zoom) * k
-    view.pitch += (target.pitch - view.pitch) * k; view.shape += (target.shape - view.shape) * k
-    for (const key of BLENDS) view[key] += (target[key] - view[key]) * k
+    // A full step lands exactly on the target: a + (b − a) is not always b in floating point, so a paused frame would
+    // otherwise depend on where motion stopped and on the path taken since (seen as single-pixel drift in WebKit).
+    const to = (from: number, goal: number) => k === 1 ? goal : from + (goal - from) * k
+    view.focus = to(view.focus, target.focus); view.zoom = to(view.zoom, target.zoom)
+    view.pitch = to(view.pitch, target.pitch); view.shape = to(view.shape, target.shape)
+    for (const key of BLENDS) view[key] = to(view[key], target[key])
   }
   const stepDown = () => {
     const step = nextStep(ratio, quality)
@@ -290,6 +325,12 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     },
     setOpening(opening) { target.opening = Math.max(OPENING_RANGE[0], Math.min(OPENING_RANGE[1], opening)); redraw() },
     setObservation(observation) { view.conditions = { ...conditionsFrom(observation) }; redraw() },
+    setMaterial(next) {
+      material = next
+      const developed = develop(next)
+      tones = developed.tones.map(hex); ground = hex(developed.ground); lift = hex(developed.lift)
+      redraw()
+    },
     setQuality(value) { quality = value === 'light' ? 'light' : 'full'; costs.length = 0; judged = 0; redraw() },
     rotate(yaw, pitch = 0) { view.yaw += yaw; view.pitch = Math.max(-SPIRAL_PITCH_LIMIT, Math.min(SPIRAL_PITCH_LIMIT, view.pitch + pitch)); target.pitch = view.pitch; redraw() },
     resetView() { const rest = spiralRest(); view.yaw = rest.yaw; controller.setZone(null) },

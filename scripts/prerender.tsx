@@ -1,7 +1,8 @@
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
 import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
-import { publicStaticRoutes } from '../src/public-routes'
+import { compositionPaths, publicStaticRoutes } from '../src/public-routes'
+import { revelationSlug } from '../src/content/revelation'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
@@ -37,8 +38,13 @@ import { studyStillPath } from '../src/design/FieldStudies'
 import { domainNames, studyPaths } from '../src/content/field-studies'
 import { domainsSubject, familiesSubject, pathsSubject, studyModel, studyPalette, studyStillSvg } from '../src/construction/field-studies'
 import { spiralModel, spiralPalette, spiralStillSvg, spiralSubject } from '../src/construction/living-spiral'
-import { spiralZones, zoneNames } from '../src/content/living-spiral'
+import { spiralPlacements, zoneNames } from '../src/content/living-spiral'
 import { spiralStillPaths } from '../src/design/LivingSpiral'
+import { questionStillPaths } from '../src/design/QuestionField'
+import { questionFieldModel, questionFieldStillSvg, questionFieldSubject } from '../src/construction/question-field'
+import { fieldInvestigations, perspectives } from '../src/content/question-field'
+import { originDisplays, originRegistry } from '../src/content/origination'
+import { caseNames } from '../src/content/primary-evidence'
 import { rampAnchors } from './palette'
 import { loadApprovedProjection } from './release'
 import { llmsText } from './llms'
@@ -79,6 +85,26 @@ for (const alias of projection.aliases) if (alias.kind === 'fragment') {
 }
 const reading = { fixture, entries: projection.entries.filter(entry => entry.kind === 'investigation').map(({ id, path, slug, title, summary, investigation }) => ({ id, path, slug, title, summary, ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation ? { visual: investigation.visual, composition: investigation.composition } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.descriptor ? { descriptor: investigation.descriptor } : {}),
   ...(investigation?.figures?.some(figure => figure.headline) ? { headlines: investigation.figures.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier })) } : {}) })), fragmentRedirects }
+// The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
+const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
+// The origination study and the question field's introductions (PC-WD-04 Structural Revision v3 §3.3, I44): every
+// selection admitted here, at the public projection, against the approved entries and their current revisions. The
+// specimen pages are review surfaces: an unadopted selection shows as an attributed proposal there, and nowhere else.
+const origins = originDisplays(originRegistry(projection.entries), 'review')
+Object.assign(questionFieldData, { origins })
+// Intentional revelation, R4 (DEC-16): the foreground and the evidence layer, from the approved Claims entry as released.
+const revelationEntry = projection.entries.find(entry => entry.slug === revelationSlug)
+const revelationData = revelationEntry?.investigation ? {
+  summary: revelationEntry.summary,
+  statements: revelationEntry.investigation.statements.map(({ id, kind, text, limitation }) => ({ id, kind, text, limitation })),
+  implications: revelationEntry.investigation.decision?.implications.map(({ kind, text }) => ({ kind, text })) ?? [],
+} : undefined
+const questionHrefs = new Map(questionFieldData.cases.map(item => [item.slug, item.href]))
+const questionFieldInput = {
+  investigations: fieldInvestigations.filter(item => questionHrefs.has(item.slug)).map(item => ({ ...item, href: questionHrefs.get(item.slug)!, name: caseNames[item.slug] ?? item.slug })),
+  visitors: perspectives.filter(item => !item.from || questionHrefs.has(item.from.slug)).map(item => ({ ...item, relevant: item.relevant.filter(link => questionHrefs.has(link.slug)) })).filter(item => item.relevant.length),
+  paths: questionFieldData.paths.map(item => ({ id: item.id, label: item.label, cases: item.cases.map(entry => ({ slug: entry.slug })) })),
+}
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
 const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
 if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
@@ -98,7 +124,9 @@ await prerenderAtlas(output)
 const inquiryProjection = fixture ? projection : inquiryIllustrationProjection()
 await prerenderInquirySpace(output, inquiryProjection, fixture)
 const illustrativeEntries = fixture ? [] : inquiryProjection.entries
-const routes = [...publicStaticRoutes, ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
+// Specimen B is built only from the approved release (never from fixtures or a candidate), so its address is listed only when it is built.
+const claimsSpecimen = fixture || candidate ? undefined : projection.entries.find(entry => entry.slug === 'claims-operations')
+const routes = [...publicStaticRoutes.filter(route => (route !== compositionPaths.claims && route !== compositionPaths.integrated) || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
 if (new Set(routes).size !== routes.length || projection.aliases.some(alias => alias.kind === 'path' && routes.includes(alias.path))) throw new Error('An illustrative route collides with canonical content, an alias or a static destination')
 async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, indexable = true, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
   const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))
@@ -128,6 +156,15 @@ for (const entry of projection.entries) {
   await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(projection, 'entry', fixture, entry.id, fixture && entry.inquirySpace ? inquirySpacePath : undefined), ...(candidate ? { candidate: true } : {}) },
     search ? `${search.title} · Sami Belina` : `${headline}${candidate ? ' — unapproved candidate' : ''} — Producing Curiosity`, search?.description ?? plainText(entry.summary), entry.path, true, { jsonLd, image })
 }
+// Specimen B (PC-WD-04 Creative and Experiential Amendment §20, proposed 15 December 2026): the approved Claims case,
+// composed for owner review on a noindex address. The case's own page is unchanged.
+{
+  if (claimsSpecimen) await page(`${compositionPaths.claims.slice(1)}index.html`, { ...readingPageData(projection, 'entry', false, claimsSpecimen.id), composition: 'c3' },
+    'Claims operations · Specimen B, a composition for review — Producing Curiosity', 'A composition specimen of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.claims, false)
+  // The integration of the revelation capabilities (owner, 15 December 2026; DEC-16), on the same approved entry.
+  if (claimsSpecimen) await page(`${compositionPaths.integrated.slice(1)}index.html`, { ...readingPageData(projection, 'entry', false, claimsSpecimen.id), composition: 'integrated' },
+    'Claims operations · an integrated composition for review — Producing Curiosity', 'An integrated composition of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.integrated, false)
+}
 for (const entry of illustrativeEntries) await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(inquiryProjection, 'entry', false, entry.id, inquirySpacePath), illustrative: true }, `${entry.title} — synthetic illustration · Producing Curiosity`, entry.summary, entry.path, false)
 await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page not found — Producing Curiosity', 'This reading is not available.')
 // The foundation pages render into this exact marker; a template edit that moved it would otherwise empty every page silently.
@@ -142,7 +179,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })
@@ -193,11 +230,17 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
     await writeFile(still, studyStillSvg(studyModel(subject), study, tones, anchors.ground))
   }
   // The living spiral's two stills (/system/living-spiral/, noindex): wide and portrait, from the live renderer's recipe.
-  const spiral = spiralModel(spiralSubject({ points: destinations, placements: spiralZones, relations: statedMemberships(destinations), paths: studyPaths(reading.entries), zones: zoneNames }))
+  const spiral = spiralModel(spiralSubject({ points: destinations, placements: spiralPlacements, relations: statedMemberships(destinations), paths: studyPaths(reading.entries), zones: zoneNames }))
   const spiralColours = spiralPalette({ ...anchors, cyanotype: rampAnchors('cyanotype').map(colour) })
   for (const still of ['wide', 'portrait'] as const) {
     const target = path.join(output, spiralStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, spiralStillSvg(spiral, spiralColours, still))
+  }
+  // The question field's stills (/system/question-field/, noindex): the question arrangement over the same spiral.
+  const questions = questionFieldModel(questionFieldSubject(questionFieldInput), spiral)
+  for (const still of ['wide', 'portrait'] as const) {
+    const target = path.join(output, questionStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(target, questionFieldStillSvg(spiral, questions, spiralColours, still))
   }
 }
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')

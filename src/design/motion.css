@@ -222,3 +222,18 @@
   .pc-pin[data-state="before"] .pc-pin-state[data-state="before"], .pc-pin[data-state="after"] .pc-pin-state[data-state="after"] { border-left-color: var(--signal); background: var(--signal-2); }
   @media (max-width: 900px) { .pc-pinned { grid-template-columns: minmax(0, 1fr); } .pc-pin { position: static; order: -1; margin-top: var(--space-4); } }
 }
+
+/* The integrated composition (src/reading/IntegratedInvestigation.tsx): two moves, each from a complete resting state.
+   The check slides to its place before payment when the reading reaches the change, and a question's investigations
+   slide out from it when it is opened. Without motion, both are simply in place. */
+@layer pc-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (transform: translate(1px, 1px)) {
+      .pc-int-order-mark { transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+      .pc-int-branch[open] .pc-int-branch-figure g { animation: pc-int-branch .5s cubic-bezier(.215, .61, .355, 1) both; }
+      .pc-int-branch[open] .pc-int-branch-figure g + g { animation-delay: .08s; }
+    }
+  }
+  @keyframes pc-int-branch { from { transform: translateX(-24px); } }
+}
+
