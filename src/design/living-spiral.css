@@ -146,9 +146,48 @@
 }
 
 @layer pc-components {
-  .pc-turn { margin: var(--space-4) 0; max-width: 36rem; background: var(--panel); padding: var(--space-4); }
-  .pc-turn svg, .pc-turn input { display: block; width: 100%; }
-  .pc-turn input { min-height: 44px; margin: 0; accent-color: var(--signal); }
-  .pc-turn output { float: right; font-variant-numeric: tabular-nums; }
-  .pc-turn figcaption { font-size: .9375rem; color: var(--muted); }
+  /* The specimen keeps its original frame. Only Encounter admits the wider field. */
+  .pc-document--encounter .pc-spiral-band { --band-inset: max(var(--band-gutter), 4vw); }
+  .pc-spiral-stage[data-expanded] { aspect-ratio: auto; height: clamp(22rem, 78svh, 76rem); }
+  .pc-spiral-stage[data-expanded]::after { content: none; }
+  .pc-spiral-stage[data-expanded] .pc-spiral-points { display: none; }
+  .pc-document--encounter .pc-spiral-panel button:first-child { scroll-margin-bottom: var(--space-3); }
+  @media (width > 961px) {
+    .pc-document--encounter .pc-spiral-band {
+      --band-copy: min(42vw, 47rem);
+      grid-template-rows: minmax(clamp(34rem, 81svh, 68rem), auto) auto;
+    }
+    .pc-document--encounter .pc-spiral-copy { padding-block: var(--space-5); }
+    .pc-spiral-band:has([data-expanded]) .pc-spiral-copy { grid-column: 1 / -1; padding-right: var(--band-inset); }
+    .pc-spiral-band:has([data-expanded]) .pc-spiral-caption { position: static; grid-area: 3 / 1 / 4 / 3; text-align: left; max-width: none; padding-inline: var(--band-inset); }
+    .pc-spiral-band:has([data-expanded]) { grid-template-rows: auto auto auto auto; }
+    .pc-spiral-band:has([data-expanded]) .pc-spiral { grid-row: 2 / 5; }
+  }
+
+  @media (width <= 961px) {
+    .pc-document--encounter .pc-spiral-band { padding-top: var(--space-4); row-gap: 0; }
+    .pc-document--encounter .pc-spiral-actions { gap: 0 var(--space-3); font-size: .875rem; }
+    .pc-document--encounter .pc-spiral-copy .pc-spiral-studies { margin-top: 0; padding-top: 0; }
+    .pc-document--encounter .pc-spiral-copy { padding-bottom: var(--space-2); }
+  }
+  #entanglement { display: grid; gap: var(--space-5); align-items: center; }
+  #entanglement button { min-height: 44px; padding-inline: var(--space-4); color: var(--ink); background: var(--paper); border: 1px solid; font: inherit; cursor: pointer; }
+  #entanglement button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+  .pc-projection { margin: 0; background: var(--ramp-spectral-0); color: var(--on-cobalt); padding: clamp(.75rem, 2vw, 2rem); }
+  .pc-projection svg, .pc-projection input { display: block; width: 100%; }
+  .pc-projection svg { max-height: 60svh; }
+  .pc-projection input { min-height: 44px; margin: var(--space-2) 0; accent-color: var(--signal); }
+  .pc-projection output { float: right; font-variant-numeric: tabular-nums; }
+  .pc-projection figcaption { font-size: .9375rem; }
+  #entanglement details { grid-column: 1 / -1; }
+  #entanglement details .pc-projection { max-width: 32rem; }
+  @media (min-width: 58rem) {
+    #entanglement { grid-template-columns: minmax(16rem, 31%) minmax(0, 1fr); }
+  }
+  @media (forced-colors: active) {
+    .pc-projection svg path { display: none; }
+    .pc-projection svg line, .pc-projection svg circle { stroke: CanvasText; }
+    .pc-projection svg text { fill: CanvasText; }
+    .pc-projection svg circle { fill: Canvas; }
+  }
 }

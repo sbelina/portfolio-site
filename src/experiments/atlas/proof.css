@@ -59,8 +59,8 @@
  * are switched with native controls and no script.
  */
 .atlas-specimen { border-left:3px solid var(--line); padding:.8rem 1rem; background:var(--panel); font-size:.95rem; }
-.atlas-proof[data-composition="optical"] .atlas-figure svg { height:38rem; background:var(--ramp-spectral-0); border-color:var(--ramp-spectral-0); color:var(--on-cobalt); }
-.atlas-proof[data-composition="optical"] .atlas-art path { fill:none; opacity:.55; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg { height:clamp(30rem, 76svh, 64rem); background:var(--ramp-spectral-0); border-color:var(--ramp-spectral-0); color:var(--on-cobalt); }
+.atlas-proof[data-composition="optical"] .atlas-art path { fill:none; opacity:.82; }
 .atlas-proof[data-composition="optical"] .atlas-figure svg g { fill:var(--on-cobalt); }
 .atlas-proof[data-composition="optical"] .atlas-figure svg g circle { fill:var(--ramp-spectral-0); stroke:var(--on-cobalt); stroke-width:.006; }
 .atlas-proof[data-composition="optical"] .atlas-figure svg g .atlas-node-halo { fill:var(--on-cobalt); fill-opacity:.1; stroke:none; }

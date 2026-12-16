@@ -500,3 +500,22 @@
   .pc-essay-byline strong { color: var(--ink); }
   .pc-essay-back { margin-top: var(--space-7); }
 }
+
+@layer pc-components {
+  /* Take the page measure only for the instrument or interlude. Adjacent
+     sections retain their original reading measure. */
+  :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) { --document-measure: none; }
+  :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) > :not(.pc-interlude, .pc-tse, .pc-cfield, .pc-spiral-band, #entanglement) { max-width: min(100%, 60rem); }
+  .pc-document--writing .pc-interlude {
+    --interlude-space: clamp(3.5rem, 12svh, 10rem);
+    --quote-size: clamp(2rem, 4.6vw, 4.25rem);
+  }
+  #entanglement { --question-size: clamp(2rem, 4.6vw, 4.75rem); }
+  .pc-document--observatory .pc-cfield > p { max-width: 64ch; }
+  .pc-document--observatory .pc-cfield-grid { gap: var(--space-6); }
+  .pc-document--practice .pc-tse { margin-block: clamp(2rem, 6svh, 5rem); }
+  .pc-document--practice .pc-tse-text h3 { font-size: clamp(2.5rem, 5vw, 5rem); letter-spacing: -.05em; }
+  @media (min-width: 62rem) {
+    .pc-document--practice .pc-tse-stage { grid-template-columns: minmax(0, 2.2fr) minmax(19rem, 1fr); align-items: center; gap: var(--space-6); }
+  }
+}

@@ -175,7 +175,7 @@
   .pc-int-body[data-layout="strip"] { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .pc-int-body[data-layout="strip"] .pc-int-aside { grid-column: 1; grid-row: auto; top: 0; z-index: 5; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); background: var(--paper); }
   .pc-int-body[data-layout="strip"] .pc-int-text { grid-column: 1; grid-row: auto; }
-  .pc-int-body[data-layout="strip"] .pc-int-order { max-width: 26rem; margin: var(--space-4) auto; }
+  .pc-int-body[data-layout="strip"] .pc-int-order { max-width: min(45rem, max(26rem, 85svh)); margin: var(--space-6) auto; }
   .pc-int-body[data-layout="strip"] .pc-int-order .pc-int-figure-note { display: block; }
   .pc-int-body[data-layout="strip"] .pc-int-here { display: block; margin: 0; font-size: .875rem; font-weight: 700; }
   .pc-int-body[data-layout="strip"] .pc-int-back { font-size: .8125rem; }
@@ -189,9 +189,29 @@
   .pc-int-body[data-layout="strip"] .pc-int-claim > summary { flex-wrap: wrap; position: relative; padding: .75rem 2rem .75rem 0; border-top: 1px solid var(--line); }
   .pc-int-body[data-layout="strip"] .pc-int-claim > summary::after { content: ''; position: absolute; top: 1rem; right: .5rem; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .pc-int-body[data-layout="strip"] .pc-int-claim[open] > summary::after { transform: rotate(225deg); }
-  .pc-int-discovery [aria-hidden="true"] { margin-right: .18em; }
-
-  .pc-int-discovery { margin: var(--space-2) 0 var(--space-3); font: 800 clamp(1.75rem, 5vw, 3rem)/1.05 var(--font-second); letter-spacing: -.035em; text-wrap: balance; }
+  /* The proposition takes the full measure. Keep the qualification close
+     and size the long words against the actual reading column. */
+  .pc-int-body[data-layout="strip"] .pc-int-passage--discovery {
+    container-type: inline-size;
+    padding: clamp(1rem, 3vw, 3rem) clamp(.5rem, 2vw, 2rem);
+    background: transparent;
+    border-left: 0;
+    border-block: 1px solid var(--line);
+  }
+  .pc-int-passage > .pc-int-discovery {
+    margin: 0 0 var(--space-5);
+    font: 800 clamp(2rem, 17cqi, 9rem)/.98 var(--font-second);
+    letter-spacing: -.065em;
+    text-wrap: balance;
+  }
+  .pc-int-discovery .pc-turn { color: var(--ink); font-weight: inherit; }
+  .pc-int-discovery [aria-hidden="true"] { color: var(--signal); font-weight: 800; margin-right: .12em; }
+  .pc-int-discovery [aria-hidden="true"]::before { content: "\A"; white-space: pre; }
+  [data-character="accessibility-ai"] .pc-int-discovery { font-size: clamp(2rem, 13cqi, 7rem); font-weight: 540; line-height: 1.08; }
+  [data-character="accessibility-ai"] .pc-int-discovery [aria-hidden="true"] { display: block; line-height: .88; }
+  [data-character="accessibility-ai"] .pc-int-discovery [aria-hidden="true"]::before { content: none; }
+  [data-character="civic-service"] .pc-int-discovery { font-size: clamp(1.75rem, 9cqi, 5rem); letter-spacing: -.04em; font-weight: 650; line-height: 1.06; }
+  [data-character="civic-service"] .pc-int-residents { max-width: none; }
   .pc-int-know h3 { margin: var(--space-4) 0 var(--space-1); font-size: var(--step-0); }
 
   @media (max-width: 40rem) {
