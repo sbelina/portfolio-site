@@ -299,7 +299,7 @@ test.describe('the Claims case: three lenses, a role map and a contents rail', (
         await page.mouse.wheel(0, 200)
         await expect(contents.locator('a[aria-current="location"]')).toHaveText('How I know')
         if (rail) {
-          const box = (await contents.boundingBox())!, main = (await page.locator('.investigation-narrative').boundingBox())!
+          const box = (await contents.boundingBox())!, main = (await page.locator('.investigation-narrative, .pc-int-text').first().boundingBox())!
           expect(box.y).toBeGreaterThanOrEqual(0)
           expect(box.x + box.width).toBeLessThanOrEqual(main.x)
         }

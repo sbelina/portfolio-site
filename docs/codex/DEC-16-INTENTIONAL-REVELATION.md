@@ -390,3 +390,78 @@ The five governing principles carry forward, with accessibility throughout and e
 
 **Release, same day.** The owner asked for the work to go live today. PR #57 is retargeted to `main` so that one merge by the owner publishes it. What goes live is the noindex specimens under `/system/` and these records; published pages are unchanged. The choreography (8) and the next compositions (9) are not yet built.
 
+### Into the published portfolio (owner, 15 December: "Bring forward the resulting public-facing experience for my release review and authorization")
+
+The integrated reading now composes three published case pages: Claims operations, AI accessibility and Vote Huntsville (`integratedSlugs`, `src/reading/IntegratedInvestigation.tsx`). Every other case keeps its narrative. The case page's frame is unchanged: header, short read, contents rail, contribution and role map, deep dive, connections and next steps. Its reading is integrated:
+- passages mark when reached;
+- each statement sits at its claim, with my part, its limit and its source;
+- the discovery is set at full scale on its own ground, and the question it opens leads to other investigations;
+- a strip at the top of the reading orients: the case's own figure, where you are, what comes next, a way back to the beginning, and a return to where you were after jumping.
+
+Each case has its own expression:
+- **Claims:** the order of work turns at the change. The lenses and the checkpoint instrument stay at the discovery. The process walk-through is the experiential before and after, and the service blueprint is one disclosure away.
+- **AI accessibility:** "Checks passed" carries a check, "Question settled" stays an open ring, and ≠ sets them apart at the discovery.
+- **Vote Huntsville:** the same pieces of information, arranged by office, are reorganized into the order a resident asks in. It is an arrangement, not a count.
+
+**Subtraction ledger (published Claims page):**
+- The layer stack ("Observed, interpreted, decided") and the pinned before-and-after panel leave the page. Evidence at each claim and the order-of-work figure replace them; both remain on Specimen B.
+- The service blueprint moves into a disclosure.
+- Nothing is removed from AI accessibility or Vote Huntsville: their before-and-after, decision, method and artifacts all remain.
+
+**Checks:** build, `check:deploy`, and the full Chromium suite (535 of 535). Three tests that asserted the Claims page was unchanged now check the same features where they live: the blueprint behind its disclosure, the contents beside the integrated reading, and the layer stack and pinned panel on Specimen B. Not run: a screen-reader pass, a zoom pass beyond the 320 px / 200% reflow test, and evaluation with people.
+
+### The owner's direction on the three characters (15 December), verbatim
+
+A copy is kept privately with the other directives.
+
+> Yes. This is the public-facing integration I wanted to reach.
+>
+> The three investigations establish a shared foundation for intentional revelation. Each also offers a distinct expressive opportunity:
+>
+> Claims — sequence, timing, movement and consequence.
+>
+> AI accessibility — loops, boundaries, perception and human judgment.
+>
+> Vote Huntsville — branching structures, human journeys, convergence and information reorganization.
+>
+> Develop these individual expressive characteristics through the shared architecture, allowing each investigation’s intellectual discovery to shape its composition.
+>
+> Apply intentional revelation to evidence, attribution and editorial governance as well, integrating their depth into the reading experience.
+>
+> For Vote Huntsville, let the before-and-after comparison culminate in the transformation of information organization around residents’ questions.
+>
+> Carry these developments forward through our five governing principles and independent accessibility evaluation.
+>
+> The integration is a significant milestone. Bring the resulting experience and verification results forward for release authorization.
+
+### The three characters, carried out
+
+Each investigation's discovery shapes its own figure, through the shared architecture. All labels are the case's approved text; each figure is marked *Conceptual*.
+- **Claims: sequence, timing, movement and consequence.**
+  - Before the change, the blueprint's own last stage, *Rework*, loops back over the work (coral: friction).
+  - The check moves from after payment to before it when the reading reaches the change.
+  - After the change, the loop recedes.
+- **AI accessibility: loops, boundaries, perception and human judgment.**
+  - The automated check loops inside a dashed boundary: what it was written for.
+  - *Question settled* sits outside it, as an open violet ring, and ≠ appears at the discovery.
+  - The case's own term, *human in the lead*, comes forward at the response.
+- **Vote Huntsville: branching, journeys, convergence and reorganization.**
+  - One resident's question branches to several offices; at the change, the pieces converge onto one line, the steps a resident takes.
+  - **The culmination**, at *What I did*: the case's approved artifact "What residents ran into, and what we did" (FIG · Retrospective synthesis · intended benefits, not measured effects). It is first scattered *Organized by office*, then rearranged *Asked by step* as the reading arrives, with each barrier, what was done and what the record shows.
+  - Either arrangement can be chosen again with buttons. The items move to their new places without fading.
+  - Without JavaScript it rests rearranged.
+
+**Editorial governance in the reading.** *How this reading is made* (one disclosure, in *Where this leads*) states:
+- that the case text and statements are the approved release at its revision;
+- how many questions are in the case's words and how many in Claude's unapproved interpretive wording;
+- that links to other investigations are Claude's proposals;
+- that the figure is a conceptual drawing from the case's labels;
+- that the reading was composed with AI assistance under the owner's direction and is published only with the owner's approval.
+
+**Checks:**
+- Build and `check:deploy` passed.
+- The full Chromium suite passed 536 of 536.
+- The new test "published integrated readings" also passed on WebKit and Firefox.
+- No horizontal scrolling at 1440, 375, or 320 px with text at 200%.
+- Not run: a screen-reader pass, and evaluation with people. Accessibility is reported independently and needs that human evaluation.
+

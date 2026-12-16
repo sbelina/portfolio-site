@@ -6,6 +6,7 @@ import path from 'node:path'
 // layers, tokens and a handful of utilities; every effect reads completely without it.
 const origin = 'http://127.0.0.1:4175'
 const claims = `${origin}/investigations/claims-operations/`
+const specimenB = `${origin}/system/compositions/claims-operations/`
 
 test('every class in the current-edition stylesheets is used somewhere (no dead CSS)', () => {
   const walk = (dir: string): string[] => readdirSync(dir).flatMap(name => { const file = path.join(dir, name); return statSync(file).isDirectory() ? walk(file) : [file] })
@@ -50,7 +51,9 @@ test('without JavaScript every new element reads completely', async ({ browser }
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
-    await page.goto(claims)
+    // The layer stack and the pinned process left the published Claims page when its reading was integrated (owner,
+    // 15 December; DEC-16 subtraction ledger); they remain on Specimen B, where they are still checked.
+    await page.goto(specimenB)
     const layers = page.getByRole('region', { name: 'Observed, interpreted, decided' })
     await expect(layers.getByRole('listitem')).toHaveCount(3)
     await expect(layers.getByRole('button')).toHaveCount(0)
@@ -70,7 +73,7 @@ test('without JavaScript every new element reads completely', async ({ browser }
 })
 
 test('controls work by keyboard: layers, source popover and the pinned figure', async ({ page }) => {
-  await page.goto(claims)
+  await page.goto(specimenB)
   const toggle = page.getByRole('button', { name: 'Pull the layers apart' })
   await toggle.focus(); await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: 'Stack the layers' })).toHaveAttribute('aria-pressed', 'true')

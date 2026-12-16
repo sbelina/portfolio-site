@@ -279,6 +279,9 @@ test('Specimen B: the blueprint is drawn from the release, one mark per cell, tu
   try {
     await page.goto(`${origin}/investigations/claims-operations/`)
     await expect(page.locator('.bp-figure, .bp-fork, .pc-pin-figure, .blueprint-cells')).toHaveCount(0)
+    // The published page keeps the full blueprint one disclosure away, for further investigation (owner, 15 December).
+    const blueprintLayer = page.locator('summary', { hasText: 'Service blueprint: before and after' })
+    if (await blueprintLayer.count()) await blueprintLayer.click()
     await expect(page.locator('.blueprint table').first()).toBeVisible()
   } finally { await context.close() }
 })
@@ -426,6 +429,56 @@ test('integrated composition: noindex; the approved case and the question fieldâ
       await page.getByRole('link', { name: /Follow the question it opens/ }).click()
       await expect(page.locator('#question')).toHaveJSProperty('open', true)
       await expect(page.locator('#question li a')).toHaveCount(2)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      expect(errors).toEqual([])
+    } finally { await context.close() }
+  }
+})
+
+test('published integrated readings: each investigation in its own character; Vote Huntsville culminates around residentsâ€™ questions; editorial governance is in the reading', async ({ browser }) => {
+  const civic = releaseStore.entries.find(entry => entry.slug === 'civic-service')!
+  const rows = civic.investigation!.artifacts!.find(item => item.id === 'barriers')!.table!.rows
+  {
+    const { context, page } = await open(browser, { javaScriptEnabled: false })
+    try {
+      // Without JavaScript each figure rests at its result, and the culmination rests rearranged, every row complete.
+      await page.goto(`${origin}/investigations/claims-operations/`)
+      await expect(page.locator('.pc-int-order')).toHaveAttribute('data-state', 'resting')
+      await expect(page.locator('.pc-int-order-loop text')).toHaveText('Rework')
+      await page.goto(`${origin}/investigations/accessibility-ai/`)
+      await expect(page.locator('.pc-int-boundary')).toHaveAttribute('data-state', 'resting')
+      await expect(page.locator('.pc-int-boundary-lead')).toHaveText('human in the lead')
+      await page.goto(`${origin}/investigations/civic-service/`)
+      const residents = page.locator('.pc-int-residents')
+      await expect(residents).toHaveAttribute('data-arrangement', 'questions')
+      await expect(residents.locator('li')).toHaveCount(rows.length)
+      for (const [n, row] of rows.entries()) await expect(residents.locator('li').nth(n)).toHaveText(new RegExp(row.map(cell => cell.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*')))
+      // Editorial governance: what is approved, what is Claude's, and how it is published, in the reading itself.
+      const governance = page.locator('.pc-int-governance')
+      await expect(governance).toContainText(`revision ${civic.revision}`)
+      await expect(governance).toContainText('published only when Sami Belina approves it')
+    } finally { await context.close() }
+  }
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
+    const { context, page, errors } = await open(browser, { viewport })
+    try {
+      await page.goto(`${origin}/investigations/civic-service/`)
+      const residents = page.locator('.pc-int-residents'), figure = page.locator('.pc-int-convergence')
+      // Before the reading arrives: one question branching to several offices, the table scattered.
+      await expect(figure).toHaveAttribute('data-state', 'before')
+      await expect(residents).toHaveAttribute('data-arrangement', 'office')
+      await residents.scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 200)
+      await expect(residents).toHaveAttribute('data-arrangement', 'questions')
+      await expect(figure).toHaveAttribute('data-state', 'after')
+      // Either arrangement can be chosen again, by keyboard.
+      const office = residents.getByRole('button', { name: 'Organized by office' })
+      await office.focus(); await page.keyboard.press('Enter')
+      await expect(residents).toHaveAttribute('data-arrangement', 'office')
+      await expect(office).toHaveAttribute('aria-pressed', 'true')
+      await page.goto(`${origin}/investigations/accessibility-ai/`)
+      await expect(page.locator('.pc-int-boundary')).toHaveAttribute('data-state', 'inside')
+      await page.locator('#what-i-did').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, 300)
+      await expect(page.locator('.pc-int-boundary')).toHaveAttribute('data-state', 'lead')
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
       expect(errors).toEqual([])
     } finally { await context.close() }

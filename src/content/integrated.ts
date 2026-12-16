@@ -40,6 +40,28 @@ export const integratedCopy = {
   },
   thread: { title: 'The inquiry, as you read it', note: 'A filled mark is a step you have reached. Each opens its passage.' },
   back: 'Back to the beginning',
+  /** Navigation: where you are, what comes next, and the way back from wherever you went. */
+  where: 'Where you are in the inquiry',
+  nextUp: 'Next',
+  returnTo: 'Return to where you were',
+  /** Evidence and depth. */
+  instrument: 'Instrument · move the check yourself, as a conceptual model',
+  lenses: 'Three lenses on the process before the change',
+  artifacts: 'Working artifacts',
+  /** The published page's own label for its evidence section. */
+  howIKnow: 'How I know',
+  implications: 'What the change implies',
+  arrangement: 'An arrangement, not a count.',
+  arrangementLabel: 'Arrange the same information',
+  /** Editorial governance, revealed where a reader can ask how the page was made. */
+  governance: {
+    title: 'How this reading is made',
+    case: (revision: number) => `The case text, and every statement with its limit, are the approved release at revision ${revision}.`,
+    questions: (own: number, claude: number) => `Of its questions, ${own} ${own === 1 ? 'is' : 'are'} in the case’s own words and ${claude} in Claude’s interpretive wording, which Sami Belina has not approved as their own.`,
+    links: 'Each link to another investigation is a proposal by Claude, and is marked where it appears.',
+    figures: 'The figure beside the reading is a conceptual drawing by Claude from the case’s own labels. It shows order and arrangement, not measurements.',
+    made: 'This reading was composed with AI assistance (Claude) under Sami Belina’s direction, and is published only when Sami Belina approves it.',
+  },
   question: {
     invite: 'A question this opens',
     concerns: (n: number) => `It concerns ${n} other investigation${n === 1 ? '' : 's'}, and each link is a proposal.`,
