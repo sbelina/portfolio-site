@@ -84,8 +84,9 @@ test('files that cannot read CSS variables mirror the tokens exactly', () => {
 })
 
 test('the built pages give the browser toolbar the page’s own ground', () => {
+  expect(read('dist/system/index.html')).toContain(`<meta name="theme-color" content="${palette.light.paper}"`)
   for (const file of ['dist/index.html', 'dist/about/index.html', 'dist/investigations/index.html', 'dist/investigations/claims-operations/index.html']) {
-    expect(read(file), file).toContain(`<meta name="theme-color" content="${palette.light.paper}"`)
+    expect(read(file), file).toContain(`<meta name="theme-color" content="${palette.dark.paper}"`)
   }
 })
 

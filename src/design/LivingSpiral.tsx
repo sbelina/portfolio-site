@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { SelectedInquiries, type Inquiry } from './SelectedInquiries'
 import { ProjectionStudy } from './ProjectionStudy'
 import { publicPath } from '../public-path'
 import type { Bounds } from '../construction/living-field'
@@ -17,7 +18,7 @@ import { describeObservation, requestConditions, type WeatherQuery } from './liv
 /** The two stills, one per composition, written by scripts/prerender.tsx from the same recipe as the live renderer. */
 export const spiralStillPaths = { wide: '/art/spiral/wide.svg', portrait: '/art/spiral/portrait.svg' } as const
 /** `origins`: the origination study's selections as the projection admitted them (scripts/prerender.tsx). */
-export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays; encounter?: boolean }
+export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays; encounter?: boolean; inquiries?: Inquiry[] }
 
 const motionQuery = '(prefers-reduced-motion: reduce)'
 /** Above this width the spiral is the band's background, beside the words; below it, a figure of its own. */
@@ -341,7 +342,7 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
         <p className="pc-spiral-status">{spiralCopy.status}</p>
       </div>
     </div> : null}
-    <figcaption className="pc-spiral-caption">{spiralCopy.label}</figcaption>
+    <figcaption className="pc-spiral-caption">{data.encounter ? 'Living spiral · An expressive model. Positions guide navigation and carry no classification.' : spiralCopy.label}</figcaption>
   </figure>
 }
 
@@ -414,40 +415,44 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
         <h1 id="pc-spiral-title"><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
         <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a>
           {spiral.encounter ? <a className="pc-text-link" href="#spiral-reading">Read without the spiral</a> : null}
+          {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
         </p>
         {spiral.encounter ? <BandControls compact band={band} setBand={setBand} origins={origins}/> : null}
       </div>
       <LivingSpiral data={spiral} material={band.material}/>
     </section>
+    {spiral.encounter ? <SelectedInquiries items={spiral.inquiries ?? []}/> : null}
     {spiral.encounter ? <section className="pc-section" aria-labelledby="trace-title">
-      <p className="pc-kicker">Follow one inquiry</p>
-      <h2 id="trace-title">What does “complete” tell us?</h2>
-      <p><a href={publicPath('/investigations/claims-operations/#pc-int-relationshipDiscovered')}>Start with delivery and verification</a>. Then <a href={publicPath('/system/question-field/#pc-qf-thread-claims-operations')}>trace the questions behind the change</a>.</p>
-      <p>Change the order of the investigations in the <a href={publicPath('/system/question-field/')}>question field</a>. What becomes easier to see?</p>
-      <details className="pc-spiral-studies">
-        <summary>Try the same idea elsewhere</summary>
-        <p><a href={publicPath('/investigations/accessibility-ai/#pc-int-relationshipDiscovered')}>What did the automated check leave open?</a></p>
-        <p><a href={publicPath('/investigations/civic-service/#pc-int-relationshipDiscovered')}>Rearrange information around residents’ questions</a></p>
-        <p><a href={publicPath('/practice/#inquiry-title')}>Follow the research practice</a> · <a href={publicPath('/writing/#how-i-got-here')}>Read about geometry and poetry</a></p>
-      </details>
-      <p><a className="pc-text-link" href="#entanglement">Investigate a crossing from another angle ↓</a></p>
+      <h2 id="trace-title">What changes with the point of view?</h2>
+      <p><a href={publicPath('/practice/')}>Follow a change from Test to Show to Enable</a>. Or <a href={publicPath('/writing/#how-i-got-here')}>see where geometry meets poetry</a>.</p>
+      <p><a href={publicPath('/system/question-field/')}>Rearrange the investigations by question</a> or <a href={publicPath('/system/compositions/atlas-of-inquiry/#map-title')}>compare six invented cases in the Atlas</a>.</p>
+      <a className="pc-text-link" href="#entanglement">Investigate a crossing from another angle ↓</a>
     </section> : null}
-    <SpiralReading data={spiral}/>
     {spiral.encounter ? <ProjectionStudy/> : null}
-    <section className="pc-section" aria-labelledby="pc-spiral-built">
-      <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
-      <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-    </section>
-    <OriginationStudy origins={origins} hero={hero} setHero={next => setBand(now => ({ ...now, ...next }))}/>
-    <section className="pc-section" aria-labelledby="pc-spiral-history">
-      <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
-      <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
-    </section>
-    <section className="pc-section" aria-labelledby="pc-spiral-open">
-      <h2 id="pc-spiral-open"><Stressed text={spiralCopy.open.title} heading/></h2>
-      <ul>{spiralCopy.open.items.map(item => <li key={item}>{item}</li>)}</ul>
-    </section>
+    <SpiralReading data={spiral}/>
+    <ConstructionNotes compact={spiral.encounter}>
+      <section className="pc-section" aria-labelledby="pc-spiral-built">
+        <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
+        <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+      </section>
+      <OriginationStudy origins={origins} hero={hero} setHero={next => setBand(now => ({ ...now, ...next }))}/>
+      <section className="pc-section" aria-labelledby="pc-spiral-history">
+        <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
+        <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
+      <section className="pc-section" aria-labelledby="pc-spiral-open">
+        <h2 id="pc-spiral-open"><Stressed text={spiralCopy.open.title} heading/></h2>
+        <ul>{spiralCopy.open.items.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
+    </ConstructionNotes>
   </>
+}
+
+function ConstructionNotes({ compact, children }: { compact?: boolean; children: React.ReactNode }) {
+  return compact ? <details className="pc-spiral-studies">
+    <summary>Construction, editorial choices and open questions</summary>
+    {children}
+  </details> : <>{children}</>
 }
 
 /** The band as a whole (Specimen A): the introduction, how the H1 is set, the figure's material and the labels. */

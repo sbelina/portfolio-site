@@ -76,8 +76,8 @@ const candidateModule = candidate ? process.env.PC_CANDIDATE_MODULE : undefined
 const projection: PublicProjection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (candidateModule ? await (await import(pathToFileURL(path.resolve(candidateModule)).href)).candidatePreviewProjection() : (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection()) : await loadApprovedProjection()
 /** Preloading the two main faces lets text paint in its final font, so it does not reflow when the font arrives. */
 const fontPreloads = (await siteFontPreloads(output)).map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('')
-/** Every page's head: the browser toolbar takes the page's own ground (paper on current pages, the retired dark on legacy fixtures), and the main faces preload. */
-const withTheme = (html: string, current: boolean) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? palette.light.paper : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
+/** Every page's head: the browser toolbar takes the page's own ground (graphite on current pages, the retired dark on legacy fixtures), and the main faces preload. */
+const withTheme = (html: string, current: boolean, ground = palette.dark.paper) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? ground : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
 const [homeTemplate, readingTemplate, foundationTemplate] = await Promise.all([readFile(path.join(output, 'index.html'), 'utf8'), readFile(path.join(output, 'reading.html'), 'utf8'), readFile(path.join(output, 'foundation.html'), 'utf8')])
 const legacyIds = new Set([...renderToString(<App />).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
 baselineAnchors.forEach(id => legacyIds.add(id))
@@ -90,6 +90,13 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
   ...(investigation?.figures?.some(figure => figure.headline) ? { headlines: investigation.figures.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier })) } : {}) })), fragmentRedirects }
 // The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
 const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
+// C3 reads only the approved finding and situation. Missing records stay absent.
+const inquiries = ['claims-operations', 'accessibility-ai', 'civic-service'].flatMap(slug => {
+  const entry = projection.entries.find(item => item.kind === 'investigation' && item.slug === slug)
+  const discovery = entry?.investigation?.relationshipDiscovered?.match(/^==(.+?)==/)?.[1]
+  const tension = entry?.investigation?.brief?.tension
+  return entry && discovery && tension ? [{ slug, path: entry.path, discovery, tension }] : []
+})
 // The origination study and the question field's introductions (PC-WD-04 Structural Revision v3 §3.3, I44): every
 // selection admitted here, at the public projection, against the approved entries and their current revisions. The
 // specimen pages are review surfaces: an unadopted selection shows as an attributed proposal there, and nowhere else.
@@ -173,7 +180,7 @@ await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page 
 // The foundation pages render into this exact marker; a template edit that moved it would otherwise empty every page silently.
 if (!foundationTemplate.includes('<!--foundation-html--></div>')) throw new Error('Foundation prerender marker missing')
 for (const [kind, metadata] of Object.entries(foundationPages)) {
-  const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
+  const html = withTheme(foundationTemplate, true, kind === 'system' ? palette.light.paper : palette.dark.paper).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
     ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
     // A Field Notes essay: an article by the author, dated as the manuscript dates itself.
     ...(kind === 'conjunction' ? [{ '@type': 'Article', '@id': `${siteOrigin}${metadata.path}#article`, headline: conjunctionConjecture.title, alternativeHeadline: conjunctionConjecture.subtitle, description: metadata.description, url: siteOrigin + metadata.path, mainEntityOfPage: siteOrigin + metadata.path, author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateCreated: conjunctionConjecture.written, dateModified: conjunctionConjecture.revised, genre: 'Essay' }] : []),
@@ -182,7 +189,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' || kind === 'encounter' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins, ...(encounter || kind === 'encounter' ? { encounter: true } : {}) } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' || kind === 'encounter' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins, ...(encounter || kind === 'encounter' ? { encounter: true, inquiries } : {}) } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })

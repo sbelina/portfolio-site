@@ -505,7 +505,7 @@
   /* Take the page measure only for the instrument or interlude. Adjacent
      sections retain their original reading measure. */
   :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) { --document-measure: none; }
-  :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) > :not(.pc-interlude, .pc-tse, .pc-cfield, .pc-spiral-band, #entanglement) { max-width: min(100%, 60rem); }
+  :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) > :not(.pc-interlude, .pc-tse, .pc-cfield, .pc-inquiries, .pc-spiral-band, #entanglement) { max-width: min(100%, 60rem); }
   .pc-document--writing .pc-interlude {
     --interlude-space: clamp(3.5rem, 12svh, 10rem);
     --quote-size: clamp(2rem, 4.6vw, 4.25rem);
@@ -517,5 +517,27 @@
   .pc-document--practice .pc-tse-text h3 { font-size: clamp(2.5rem, 5vw, 5rem); letter-spacing: -.05em; }
   @media (min-width: 62rem) {
     .pc-document--practice .pc-tse-stage { grid-template-columns: minmax(0, 2.2fr) minmax(19rem, 1fr); align-items: center; gap: var(--space-6); }
+  }
+}
+
+@layer pc-components {
+  .pc-document--practice .pc-tse-figure {
+    --pool: var(--sage);
+    background: radial-gradient(ellipse at var(--centre, 50%) 50%, color-mix(in oklab, var(--pool) 10%, var(--paper)), var(--paper) 65%);
+    border-block: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .pc-document--practice [data-step="1"] .pc-tse-figure { --pool: var(--signal-art); --centre: 68%; }
+  .pc-document--practice [data-step="2"] .pc-tse-figure { --centre: 80%; }
+  .pc-document--writing .pc-interlude-inner:has(.pc-interlude-steps[open]) {
+    --interlude-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    --quote-size: clamp(1.8rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .pc-document--writing .pc-interlude-figure:has(.pc-interlude-steps[open]) .pc-interlude-meet {
+    filter: drop-shadow(0 0 6px var(--signal-art));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pc-document--writing .pc-interlude-inner { transition: grid-template-columns .4s var(--ease-out); }
   }
 }

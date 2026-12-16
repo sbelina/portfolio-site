@@ -110,7 +110,7 @@
    * colour). Equal weight: the H1's frame is lighter and its three dimensions heavier, with no colour. Neutral labels: the
    * identity line in grey instead of orange.
    */
-  .pc-spiral-band[data-material="optical"] { --paper: var(--ramp-spectral-0); }
+  .pc-document--spiral .pc-spiral-band[data-material="optical"] { --paper: var(--ramp-spectral-0); }
   .pc-identity--neutral { display: block; margin: 0 0 var(--space-3); color: var(--muted); font: 600 .85rem/1.5 var(--font-main); }
   .pc-spiral-band[data-headline="equal"] h1 { font-weight: 300; letter-spacing: -.03em; }
   .pc-dimension { font-weight: 760; letter-spacing: -.045em; }
@@ -189,5 +189,50 @@
     .pc-projection svg line, .pc-projection svg circle { stroke: CanvasText; }
     .pc-projection svg text { fill: CanvasText; }
     .pc-projection svg circle { fill: Canvas; }
+  }
+}
+
+@layer pc-components {
+  .pc-inquiry-entry { display: inline-flex; align-items: center; gap: var(--space-3); min-height: 44px; }
+  .pc-inquiries { margin-block: clamp(3rem, 10svh, 9rem); }
+  .pc-inquiries article { --question-size: clamp(2.3rem, 5.4vw, 5.6rem); display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.1fr); align-items: center; gap: var(--space-6); border-top: 1px solid var(--soft-line); padding-top: var(--space-6); }
+  .pc-inquiries [data-study="civic-service"] { --question-size: clamp(2.15rem, 4.35vw, 4.65rem); }
+  .pc-inquiries article:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+  @supports selector(:has(:target)) {
+    .pc-inquiries:has(article:target) article:not(:target),
+    .pc-inquiries:not(:has(article:target)) article:not(:first-child) { display: none; }
+  }
+  .pc-inquiry-copy a { margin-right: var(--space-4); }
+  .pc-inquiry-copy a:first-of-type { font-weight: 650; }
+  .pc-document--encounter .pc-spiral-copy .pc-spiral-studies summary { color: var(--muted); }
+  .pc-inquiry-index { color: var(--muted); font-size: var(--step--1); }
+  .pc-inquiry-copy p:not(.pc-inquiry-index) { max-width: 42ch; font-size: var(--step-1); line-height: 1.45; }
+  .pc-inquiry-copy h2 { text-wrap: balance; }
+  .pc-inquiry-copy h2 [aria-hidden] { color: var(--signal); margin-inline: .1em; }
+  .pc-inquiries nav { grid-column: 1 / -1; display: grid; gap: var(--space-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pc-inquiries nav a { display: flex; gap: var(--space-3); padding-block: var(--space-3); border-top: 2px solid var(--line); text-decoration: none; min-height: 44px; }
+  .pc-inquiries nav span { color: var(--muted); }
+  .pc-inquiries nav [aria-current] { border-color: var(--signal); font-weight: 700; }
+  .pc-inquiries nav [aria-current] span { color: var(--signal); }
+  .pc-filaments { margin: 0; }
+  .pc-filaments svg { display: block; width: 100%; background: radial-gradient(ellipse, var(--panel-2), transparent 69%); isolation: isolate; }
+  .pc-filaments svg > * { mix-blend-mode: screen; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pc-inquiries article:target .pc-filaments svg { animation: pc-unfold .65s var(--ease-out); }
+    @keyframes pc-unfold { from { transform: translateY(.8rem) scale(.96); } }
+  }
+  @media (max-width: 52rem) {
+    .pc-inquiries article { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: var(--space-3); }
+    .pc-filaments { grid-row: 1; }
+    .pc-document--encounter .pc-spiral-actions { column-gap: var(--space-3); }
+    .pc-inquiry-copy a { font-size: var(--step--1); margin-right: var(--space-2); }
+    .pc-filaments svg { max-height: 34svh; }
+    .pc-inquiries nav a { display: block; font-size: .875rem; line-height: 1.35; }
+    .pc-inquiries nav span { display: block; margin-bottom: var(--space-1); }
+    .pc-inquiry-copy p:not(.pc-inquiry-index) { font-size: var(--step-0); }
+  }
+  @media (forced-colors: active) {
+    .pc-filaments svg > * { stroke: CanvasText; mix-blend-mode: normal; }
+    .pc-inquiries nav [aria-current] { text-decoration: underline; }
   }
 }

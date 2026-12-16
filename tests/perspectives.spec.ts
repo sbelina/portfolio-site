@@ -97,3 +97,68 @@ test('layering projected views preserves the current chain and the angle', async
   await expect(view.locator('path')).toHaveCount(0)
   await expect(angle).toHaveValue('90')
 })
+
+test('selected inquiries keep their own finding and question thread without scripts', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 820 } })
+  try {
+    const page = await context.newPage()
+    await page.goto(route + '#inquiry-claims-operations')
+    for (const slug of ['accessibility-ai', 'civic-service', 'claims-operations']) {
+      await page.locator(`.pc-inquiries nav:visible a[href="#inquiry-${slug}"]`).press('Enter')
+      const selected = page.locator('#inquiry-' + slug)
+      await expect(selected).toBeVisible()
+      await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(1)
+      await expect(selected.locator('a[aria-current]')).toHaveAttribute('href', '#inquiry-' + slug)
+      await expect(selected.getByText('Trace the questions')).toHaveAttribute('href', '/system/question-field/#pc-qf-thread-' + slug)
+      await expect(selected.getByText('Follow the investigation')).toHaveAttribute('href', '/investigations/' + slug + '/#pc-int-relationshipDiscovered')
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+    }
+  } finally { await context.close() }
+})
+
+test('the finding keeps its qualification and an independent relationship open across a method visit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(new URL('/investigations/claims-operations/#pc-int-relationshipDiscovered', route).href)
+  const access = page.locator('.pc-int-access')
+  await access.getByText('What the investigation recorded').press('Enter')
+  const statement = access.locator('.pc-int-claim').first()
+  await expect(statement.locator('summary')).toContainText('A working record, not a controlled measure.')
+  await statement.locator('summary').press('Enter')
+  await expect(statement.locator('.pc-int-source').first()).toBeVisible()
+  await access.locator('#question summary').press('Enter')
+  const method = page.locator('.pc-int-traces a[href="#method"]')
+  await method.press('Enter')
+  await expect(page.locator('#method')).toBeInViewport()
+  await page.locator('.pc-int-return').press('Enter')
+  await expect(method).toBeFocused()
+  await expect(statement).toHaveJSProperty('open', true)
+  await expect(access.locator('#question')).toHaveJSProperty('open', true)
+})
+
+test('the optical Atlas enlarges locally without moving the page or changing its records', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto(new URL('/system/compositions/atlas-of-inquiry/', route).href)
+  const map = page.locator('.atlas-window')
+  const nodes = () => map.locator('[data-map-node]').evaluateAll(items => items.map(n => n.outerHTML))
+  const original = await nodes()
+  expect(original).toHaveLength(6)
+  await expect(page.locator('label[for=atlas-art]')).toBeVisible()
+  await page.locator('#atlas-enlarge').press('Space')
+  expect(await map.evaluate(e => e.scrollWidth > e.clientWidth)).toBe(true)
+  await page.locator('#atlas-art').press('Space')
+  await expect(map.locator('.atlas-art')).toBeHidden()
+  expect(await nodes()).toEqual(original)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+})
+
+test('the longest related investigation name fits the open phone diagram', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto(new URL('/investigations/civic-service/#pc-int-relationshipDiscovered', route).href)
+  await page.locator('#question summary').press('Enter')
+  const diagram = page.locator('.pc-int-branch-figure')
+  await expect(diagram).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  expect(await diagram.evaluate(svg => [...svg.querySelectorAll('text')].every(label =>
+    label.getBoundingClientRect().right <= svg.getBoundingClientRect().right
+  ))).toBe(true)
+})

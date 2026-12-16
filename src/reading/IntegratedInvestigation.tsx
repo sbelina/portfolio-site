@@ -156,16 +156,21 @@ function QuestionBranch({ slug, related, field }: { slug: string; related: NonNu
       <p className="pc-int-muted">{c.question.concerns(others.length)}</p>
       <svg className="pc-int-branch-figure" viewBox={`0 0 300 ${H}`} aria-hidden="true">
         <circle className="pc-rv-mark pc-rv-mark--ring" cx={14} cy={qy} r={8}/>
-        {others.map((link, n) => { const y = ROW * n + ROW / 2; return <g key={link.slug}>
-          <path className="pc-int-branch-line" pathLength={1} d={`M24 ${qy}C90 ${qy} 90 ${y} 150 ${y}`}/>
-          <circle className="pc-rv-mark" cx={160} cy={y} r={6}/>
-          <text x={174} y={y + 4}>{caseNames[link.slug] ?? link.slug}</text>
+        {others.map((link, n) => { const y = ROW * n + ROW / 2
+          const name = caseNames[link.slug] ?? link.slug
+          const split = name.length > 23 ? name.lastIndexOf(' ', 23) : -1
+          return <g key={link.slug}>
+          <path className="pc-int-branch-line" pathLength={1} d={`M24 ${qy}C60 ${qy} 60 ${y} 95 ${y}`}/>
+          <circle className="pc-rv-mark" cx={105} cy={y} r={6}/>
+          <text x={118} y={split < 0 ? y + 4 : y - 4}>{split < 0 ? name : <>
+            {name.slice(0, split)}<tspan x={118} dy={16}>{name.slice(split + 1)}</tspan>
+          </>}</text>
         </g> })}
       </svg>
       <ul>{others.map(link => { const other = related.find(item => item.slug === link.slug); return <li key={link.slug + link.element}>
         {other ? <a href={publicPath(other.path)}>{caseNames[link.slug] ?? plainText(other.title)}</a> : <strong>{caseNames[link.slug] ?? link.slug}</strong>}: {link.why}
       </li> })}</ul>
-      {field ? <p><a href={publicPath('/system/question-field/')}>{c.question.field}</a></p> : null}
+      <p><a href={publicPath('/system/question-field/' + (field ? '' : '#pc-qf-thread-' + slug))}>{c.question.field}</a></p>
     </div>
   </details>
 }
@@ -365,10 +370,8 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     const claimsCase = slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint'
     if (key === 'investigation') return inv.method ? <MethodProfile method={inv.method}/> : null
     if (key === 'relationshipDiscovered') return <>
-      {expression}
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
       {claimsCase ? <MoveTheCheckpoint/> : null}
-      <QuestionBranch slug={slug} related={related} field={false}/>
     </>
     if (key === 'response') return <>
       {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}
@@ -381,18 +384,41 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     return null
   }
 
+  // Reuse the investigation's own observations at the discovery. A statement
+  // remains attached to its original passage too. Never borrow an outcome
+  // as the basis of an interpretation.
+  const observations = inv.statements.filter(item => item.section === 'investigation')
   const passage = (key: Key) => {
     const text = inv[key]!
     const statements = inv.statements.filter(statement => statement.section === key)
     const notes = elements.filter(element => place(element) === key && (element.kind === 'question' || element.kind === 'assumption'))
     const annotations = notes.map(element => <ElementNote key={element.id} element={element}/>)
     const center = key === 'relationshipDiscovered' ? text.match(/^==(.+?)==\s*([\s\S]*)$/) : null
-    return <div key={key} className={`pc-int-passage${center ? ' pc-int-passage--discovery' : ''}`} id={anchor(key)} data-int-passage={indexOf(key)} data-reached={isReached(key) || undefined}>
-      {!published || !center ? annotations : null}
+    return <div key={key} className={`pc-int-passage${center ? ' pc-int-passage--discovery' : ''}`} id={anchor(key)} data-int-passage={indexOf(key)} data-reached={isReached(key) || undefined} data-current={published && here === indexOf(key) || undefined}>
+      {!published ? annotations : null}
       {center && published ? <><p className="pc-int-discovery"><Stressed text={`==${center[1]}==`}/></p>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</>
         : center ? <><div className="investigation-center-frame"><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={text}/></p>}
-      {statements.length ? <Claims statements={statements} evidence={evidence} showLimits={published && slug === 'accessibility-ai'}/> : null}
-      {published && center && notes.length ? <Layer title={c.thread.title}>{annotations}</Layer> : null}
+      {published && !center ? annotations : null}
+      {published && center ? <>
+        <div className="pc-int-inspection">
+          {expression}
+          <div className="pc-int-access">
+            {statements.length ? <Claims statements={statements} evidence={evidence} showLimits/> : null}
+            {notes.length ? <Layer title={c.thread.title}>{annotations}</Layer> : null}
+            {observations.length ? <Layer title={slug === 'civic-service' ? 'How residents’ questions were gathered' : 'What the investigation recorded'}>
+              <Claims statements={observations} evidence={evidence} showLimits/>
+            </Layer> : null}
+            <QuestionBranch slug={slug} related={related} field={false}/>
+          </div>
+        </div>
+        <nav className="pc-int-traces" aria-label="Explore the finding">
+          {slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint' ? <a href="#checkpoint-title" onClick={remember}>Move the checkpoint</a> : null}
+          {residents ? <a href="#pc-int-residents-title" onClick={remember}>Rearrange the information</a> : null}
+          {inv.method ? <a href="#method" onClick={remember}>Inspect the method</a> : null}
+          {caveats.length ? <a href="#how-i-know" onClick={remember}>Scope and limits</a> : null}
+          <a href={publicPath('/system/compositions/encounter/#inquiry-' + slug)}>Selected inquiries</a>
+        </nav>
+      </> : statements.length ? <Claims statements={statements} evidence={evidence} showLimits={published}/> : null}
       {contextual(key)}
     </div>
   }

@@ -8,7 +8,7 @@ import { publicPath } from '../public-path'
  * Current-edition chrome; historical replay bytes never import this component. `covered`: the Observatory's intro
  * piece is open, so the page beneath takes no focus or clicks (only the skip link stays usable, and it also closes the piece).
  */
-export function CurrentShell({ route, children, surface = 'paper', onSkipIntro, inquirySpace = false, covered = false }: { route: string; children: ReactNode; surface?: 'paper' | 'observatory'; onSkipIntro?: () => void; covered?: boolean; inquirySpace?: boolean }) {
+export function CurrentShell({ route, children, surface = 'observatory', onSkipIntro, inquirySpace = false, covered = false }: { route: string; children: ReactNode; surface?: 'paper' | 'observatory'; onSkipIntro?: () => void; covered?: boolean; inquirySpace?: boolean }) {
   const { header, compactHeader, headerMeasured, oversizedHeader } = usePublicHeader()
   const mainId = route === '/' ? 'index' : 'content'
   return <div className="pc-site" data-surface={surface}>

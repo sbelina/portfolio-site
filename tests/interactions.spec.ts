@@ -36,14 +36,16 @@ test('new code sits in cascade layers, so it cannot override existing components
 })
 
 test('derived tokens resolve on paper and observatory surfaces', async ({ page }) => {
+  // C3 carries graphite through the selected work. The explicit surface comparison stays on /system/.
+  await page.goto(`${origin}/system/`)
+  const paper = await page.locator('.pc-site').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
   await page.goto(`${origin}/`)
-  // The homepage hero is an observatory band (owner, 9 December); the sections under it are paper.
-  const paper = await page.locator('.pc-selected').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
   const dark = await page.locator('.pc-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
   expect(paper).toContain('color-mix')
   expect(dark).toContain('color-mix')
   // The same token resolves differently on the dark surface, because it derives from that surface's own colors.
   expect(dark).not.toBe(paper)
+  expect(await page.locator('.pc-selected').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())).toBe(dark)
   expect(await page.locator('.pc-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--space-4').trim())).toBe('1rem')
 })
 

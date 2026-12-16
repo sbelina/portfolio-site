@@ -25,6 +25,9 @@ html[data-edition="current"], .pc-site, .pc-sample {
   --reading-unresolved: var(--unresolved); --reading-pressure: var(--pressure); --reading-holds: var(--holds); --reading-sage: var(--sage);
 }
 html[data-edition="current"] { background: var(--paper); color: var(--ink); font-family: var(--font-main); }
+/* Match the page edges to the current shell, including the static Atlas and
+   the narrow reading column. Preserve the explicit paper comparison. */
+html[data-edition="current"]:has(.pc-site[data-surface="observatory"]),
 .pc-site[data-surface="observatory"], .pc-sample[data-surface="observatory"], .pc-night[data-surface="observatory"], .pc-interlude[data-surface="observatory"], .deep-dive-beneath[data-surface="observatory"] {
   color-scheme: dark;
   --paper: #15191b; --panel: #1d2225; --panel-2: #252b2f;

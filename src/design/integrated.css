@@ -232,3 +232,47 @@
 /* The reading column is 54rem on case pages (an unlayered rule in reading.css); the composition needs room for the
    reading and where you are in it side by side, so it widens the column here, unlayered, for this page alone. */
 #reading-main:has(> .pc-int) { max-width: 76rem; padding-inline: var(--space-4, 1rem); }
+
+@layer pc-components {
+  /* Ground, inscription and local light. Only the current passage carries
+     the fine rule. No copy is dimmed or removed on the way through. */
+  .pc-int-body[data-layout="strip"] .pc-int-passage:not(.pc-int-passage--discovery) { border-color: var(--soft-line); }
+  .pc-int-body[data-layout="strip"] .pc-int-passage[data-current]:not(.pc-int-passage--discovery) { border-color: var(--holds); }
+  .pc-int-body[data-layout="strip"] .pc-int-passage--discovery {
+    padding-inline: 0;
+    margin-block: clamp(3rem, 8svh, 7rem);
+    background: radial-gradient(ellipse 80% 25rem at 26% 10rem, color-mix(in oklab, var(--holds) 7%, transparent), transparent);
+  }
+  .pc-int-body[data-character="accessibility-ai"] .pc-int-passage--discovery { background: radial-gradient(ellipse 50% 22rem at 50% 20%, color-mix(in oklab, var(--unresolved) 12%, transparent), transparent); }
+  .pc-int-body[data-layout="strip"] .pc-int-discovery + p { font-size: var(--step-1); line-height: 1.48; max-width: 52ch; }
+  .pc-int-inspection { scroll-margin-top: 7rem; margin-block: var(--space-6); display: grid; gap: var(--space-5); grid-template-columns: minmax(0, 1fr); }
+  .pc-int-inspection .pc-int-order { border: 0; }
+  .pc-int-body[data-layout="strip"] .pc-int-inspection .pc-int-order {
+    width: 100%; max-width: none; margin: 0; align-self: start;
+    padding: var(--space-4); background: var(--panel);
+  }
+  .pc-int-inspection .pc-int-order svg { max-height: 42svh; }
+  .pc-int-access { align-self: center; }
+  .pc-int-access > details { border-top: 1px solid var(--line); margin: 0; max-width: none; padding: var(--space-2) 0; }
+  .pc-int-access > .pc-int-branch { border-inline: 0; border-bottom: 0; background: transparent; }
+  .pc-int-access > .pc-int-branch > summary { padding: var(--space-2) 0; }
+  .pc-int-access .pc-int-branch-q { flex-basis: 100%; font: 600 var(--step-1)/1.24 var(--font-second); }
+  .pc-int-access .pc-int-branch[open] .pc-int-branch-q { color: var(--unresolved); }
+  .pc-int-access > .pc-int-layer > summary { min-height: 44px; width: 100%; }
+  .pc-int-access > .pc-int-layer[open] > summary { color: var(--holds); }
+  .pc-int-access .pc-int-claims { max-width: none; margin-top: 0; }
+  .pc-int-access .pc-int-claim[open] { background: var(--panel); padding-inline: var(--space-3); }
+  .pc-int-access .pc-int-claim[open] .pc-int-claim-body { margin-left: 0; border-color: var(--holds); }
+  .pc-int-traces { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); border-block: 1px solid var(--line); margin-bottom: var(--space-5); }
+  .pc-int-traces a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
+  @container (min-width: 43rem) {
+    .pc-int-inspection { grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr); }
+    .pc-int-inspection:has(details[open]), .pc-int-inspection:has(.pc-int-boundary) { grid-template-columns: minmax(17rem, 1fr) minmax(0, 1.55fr); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pc-int-inspection { transition: grid-template-columns .35s var(--ease-out); }
+    .pc-int-passage { transition: border-color .3s var(--ease-out); }
+    .pc-int-access details[open] > div { animation: pc-come-forward .32s var(--ease-out); }
+    @keyframes pc-come-forward { from { transform: translateY(.6rem); } }
+  }
+}
