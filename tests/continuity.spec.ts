@@ -4,6 +4,16 @@ import { constructionSteps } from '../src/design/lens-geometry'
 const site = 'http://127.0.0.1:4175'
 
 test('Work keeps both records and the same question on return from a case', async ({ page }) => {
+  // The filtered opening briefly renders a single before restoring the pair.
+  // That temporary link must never take focus, even if its case ID matches.
+  await page.addInitScript(() => {
+    document.addEventListener('focusin', event => {
+      const target = event.target
+      if (target instanceof HTMLAnchorElement && target.dataset.workId && !target.closest('.pc-pair')) {
+        document.documentElement.dataset.singleFocused = 'true'
+      }
+    })
+  })
   await page.goto(site + '/investigations/?area=technology-assessment')
   const opening = page.locator('.pc-work-opening')
   const compare = opening.getByRole('button', { name: 'Compare cases' })
@@ -22,6 +32,7 @@ test('Work keeps both records and the same question on return from a case', asyn
   await expect(pair).toHaveText(reading, { useInnerText: true })
   await expect(first).toBeFocused()
   await expect(first).toBeInViewport()
+  expect(await page.locator('html').getAttribute('data-single-focused')).toBeNull()
   await compare.press('Enter')
   await expect(pair).toHaveCount(0)
   await expect(opening.locator('a')).toHaveAttribute('href', '/investigations/enterprise-ai/')

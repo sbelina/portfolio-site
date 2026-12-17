@@ -353,7 +353,10 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     history.replaceState({ ...history.state, workReturn: id }, '')
   }
   React.useEffect(() => {
-    if (!enhanced) return
+    // Applying the area remounts this opening. Its first render may contain
+    // the right case ID on a temporary single-case link. Wait for the saved
+    // selection and pair before consuming the return target.
+    if (!enhanced || selected !== history.state?.workCase || other !== history.state?.workPair) return
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     if (navigation?.type !== 'back_forward') return
     const frame = requestAnimationFrame(() => {
