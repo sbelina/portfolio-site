@@ -31,7 +31,7 @@ export const possibilities = [
 /** What an organization gets from working with me: an offer, not a measured result. */
 export const ctaOffer = [
   { title: 'A tested explanation', text: 'of what is driving the outcome, and which responses the evidence supports.' },
-  { title: 'A change people can carry', text: 'guides, training and decisions your team owns after I leave.' },
+  { title: 'A change people can carry', text: 'through guides, training and decisions your team owns after I leave.' },
 ] as const
 export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.turn}${homeHeadline.end}`
 

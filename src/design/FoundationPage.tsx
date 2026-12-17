@@ -185,7 +185,7 @@ function IntroductionPiece({ enhanced, start }: { enhanced: boolean; start: (tri
 function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: (trigger: HTMLButtonElement) => void }) {
   return <>
     <p className="pc-kicker">The Observatory · experimental</p><h1>Experiments<span aria-hidden="true">*</span></h1>
-    <p className="pc-lead">A separate place for curiosity to operate: experiments that test ways of exploring questions and connections.</p>
+    <p className="pc-lead">Turn the chain. Can you tell which strands are joined and which only appear to cross?</p>
     <p className="pc-boundary">The experiments below are invented or illustrative, and none of them is needed to read the rest of the site. The asterisk marks an experiment. The connections field maps my own work and writing.</p>
     <nav className="pc-ways" aria-label="Explore experiments">
       <a href="#entanglement">Turn the chain</a>
@@ -402,7 +402,7 @@ function Writing() {
   return <>
     <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
     <p className="pc-lead">Essays, notes and earlier work: the thinking behind the case studies, kept separate from them.</p>
-    <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The others are descriptions and excerpts; their full texts will be published here once they are recovered from their originals, and nothing is reconstructed from summaries.</p>
+    <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The other works appear as descriptions or excerpts. No text has been reconstructed from a summary.</p>
     <nav className="pc-ways" aria-label="Explore the writing">
       <a href={publicPath(conjunctionConjecture.path)}>Read the complete essay</a>
       <a href="#how-i-got-here">Geometry and poetry</a>
@@ -527,7 +527,7 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible
   return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'system' ? surface : 'observatory'} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
-    {data.spiral?.encounter ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
+    {data.spiral?.encounter || ['practice', 'writing', 'observatory', 'contact', 'about', 'work'].includes(kind) ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
     {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' || kind === 'encounter' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }

@@ -440,7 +440,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .study-scales { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1em; }
 .study-scales strong { display:block; font:550 clamp(1.65rem,3.5vw,3.2rem)/1.2 var(--font-second); letter-spacing:-.055em; }
 .study-scales [aria-current=true] strong { color:var(--study-cyan); font-weight:750; }
-.study-scales span { font-size:1rem; }
+.study-scales span { display:block; font-size:1rem; }
+.study-scales span + span { margin-top:.5rem; color:var(--muted); }
 .study-index { display:flex; gap:.4em 1em; flex-wrap:wrap; align-items:baseline; }
 .study-index [aria-current=true] { font-weight:650; font-size:1.25em; text-decoration:underline; color:var(--study-cyan); }
 .study-tags span { display:grid; gap:.5em; text-align:center; }
@@ -462,3 +463,27 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .pc-work-light .pc-traces { transform:translateY(-25%); opacity:.48; }
 .pc-work-finding > svg { filter:drop-shadow(0 0 4px var(--paper)); }
 @media(forced-colors:active) { .pc-work-light { display:none; } }
+
+/* Let the approved distinction and its structure read as one figure. */
+.pc-reading .reading-breadcrumbs { margin-bottom:1.25rem; }
+.pc-reading .reading-entry-header:has(.investigation-visual) h1 { text-wrap:balance; }
+.pc-reading .investigation-visual:has(.investigation-visual__structure) {
+  padding:clamp(1.25rem,3vw,3rem) 0;
+  border:0;
+  border-block:1px solid var(--line);
+  border-radius:0;
+  background:transparent;
+}
+.pc-reading .investigation-visual__labels {
+  font:550 clamp(1.1rem,2.2vw,2rem)/1.12 var(--font-second);
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.pc-reading .investigation-visual__labels > span { color:var(--signal); font-size:1.55em; }
+.pc-reading .investigation-visual .investigation-visual__structure {
+  max-height:15rem;
+  margin:1rem auto;
+}
+@media(max-width:30rem) {
+  .pc-reading .investigation-visual__labels { grid-template-columns:1fr; gap:.4rem; }
+}

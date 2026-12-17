@@ -166,7 +166,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         <a href={publicPath("/")}>Home</a><span aria-hidden="true">/</span>
         {entry.kind === 'investigation' ? <><a href={publicPath("/investigations/")}>Investigations</a><span aria-hidden="true">/</span></> : null}
         {inquiry && page.inquirySpacePath ? <><a href={publicPath(page.inquirySpacePath)}>{inquirySpaceTitle}</a><span aria-hidden="true">/</span></> : null}
-        <span aria-current="page"><Spoken text={plainText(entry.title)}/></span>
+        <span aria-current="page"><Spoken text={entry.kind === 'investigation' && entry.slug && !page.fixture ? caseNames[entry.slug] ?? plainText(entry.title) : plainText(entry.title)}/></span>
       </nav>
       <header className="reading-entry-header">
         <p className="reading-kicker">{inquiry ? inquiryForms[inquiry.form] : poetry ? 'Poetry' : entry.kind === 'investigation' ? (page.fixture ? 'Investigation' : `Case study${entry.investigation?.descriptor && entry.slug && caseLabels[entry.slug] ? ` · ${caseLabels[entry.slug]}` : caseLabel(entry.slug) ? ` · ${caseLabel(entry.slug)}` : ''}`) : entry.kind}{page.fixture ? ' · synthetic fixture' : page.illustrative ? ' · invented example' : page.candidate ? ' · unapproved candidate' : ''}</p>
@@ -283,7 +283,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
     {areas.length ? <p className="reading-card-areas"><span className="reading-card-label">Practice areas:</span> {areas.map(area => area.label).join(' · ')}</p> : null}
-    <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title)}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title)}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
+    <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
   </li>
 }
 
@@ -396,10 +396,16 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
   </>
   return <section ref={opening} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
     <div>
-      {!paired ? <div aria-live="polite" aria-atomic="true">
+      {!paired ? <div className="pc-work-story" aria-live="polite" aria-atomic="true">
         <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
         <h2><Stressed text={entry.title} heading/></h2>
-        <p><Stressed text={entry.brief?.tension ?? entry.summary ?? ''}/></p>
+        {entry.thumb && entry.slug && caseStructures[entry.slug] ?
+          <div className="pc-work-finding" data-subject={entry.id}>
+            <div className="pc-work-light"><Traces form="work"/></div>
+            <CaseStructure slug={entry.slug}/>
+            <p><Stressed text={entry.thumb.left}/> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <Stressed text={entry.thumb.right}/></p>
+          </div> : <Traces form="work"/>}
+        <p><Stressed text={entry.summary ?? entry.brief?.tension ?? ''}/></p>
         <a data-work-id={entry.id} onClick={remember(entry.id)} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
       </div> : null}
       {enhanced && cases.length > 1 ? <div className="pc-work-turn">
@@ -428,12 +434,7 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
         </div>)}
       </div>
       <p className="pc-work-position">Each account has its own evidence and limits. No relationship is inferred from this pairing.</p>
-    </> : entry.thumb && entry.slug && caseStructures[entry.slug] ?
-      <div className="pc-work-finding" data-subject={entry.id}>
-        <div className="pc-work-light"><Traces form="work"/></div>
-        <CaseStructure slug={entry.slug}/>
-        <p><Stressed text={entry.thumb.left}/> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <Stressed text={entry.thumb.right}/></p>
-      </div> : <Traces form="work"/>}
+    </> : null}
   </section>
 }
 
@@ -497,7 +498,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
   return (
     <div data-surface={current ? 'observatory' : undefined} className={`reading-page${current ? ' pc-site pc-reading' : ''}`}>
       <a className="reading-skip" href="#reading-main">Skip to reading</a>
-      <header className="reading-site-header"><a className="reading-wordmark" href={publicPath("/")}><span aria-hidden="true">{current ? '*' : '△'}</span> Producing Curiosity</a><PublicNavigation legacy={!current} currentPath={page.kind === 'collection' ? '/investigations/' : undefined} /></header>
+      <header className="reading-site-header"><a className="reading-wordmark" href={publicPath("/")}><span aria-hidden="true">{current ? '*' : '△'}</span> Producing Curiosity</a><PublicNavigation legacy={!current} currentPath={page.kind === 'collection' ? '/investigations/' : entry?.kind === 'investigation' && !page.fixture && !page.candidate && !page.composition ? entry.path : undefined} /></header>
       {page.fixture ? <aside className="reading-fixture" aria-label="Development fixture"><strong>Development fixture — not publication-approved content.</strong><p>This synthetic reading demonstrates templates and connections. It is not Sami’s manuscript, source evidence, or a measured project outcome. Fixtures are excluded from production builds.</p></aside> : null}
       {page.illustrative ? <aside className="reading-fixture" aria-label="Synthetic inquiry experiment"><strong>Experimental illustration — invented writing.</strong><p>This is a synthetic example, not Sami’s manuscript, project evidence or an observed response. Its revision date records the illustration; it is not a research date.</p></aside> : null}
       {current && entry?.investigation ? <div className="pc-progress" aria-hidden="true"/> : null}

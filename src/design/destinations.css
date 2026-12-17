@@ -40,8 +40,8 @@
 
 /* Work. The same filter governs close reading and the complete list. */
 .pc-reading #reading-main:has(.pc-work-opening) { max-width:76rem; padding-top:clamp(2rem,4vw,4rem); }
-.pc-reading .reading-collection-header:has(+ .pc-ways) h1 { font-size:clamp(2.75rem,7vw,7rem); line-height:1; letter-spacing:-.065em; font-weight:700; margin:.5rem 0; }
-.pc-work-opening { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:1.5rem; margin-block:2rem 4rem; }
+.pc-reading .reading-collection-header:has(+ .pc-ways) h1 { font-size:clamp(2rem,3vw,3rem); line-height:1; letter-spacing:-.045em; font-weight:700; margin:0; }
+.pc-work-opening { margin-block:1.5rem 4rem; }
 .pc-work-opening h2 { font:570 clamp(2rem,3.75vw,3.85rem)/1.07 var(--font-second); letter-spacing:-.055em; margin:1rem 0; text-wrap:balance; }
 .pc-work-opening p { line-height:1.5; max-width:48ch; }
 .pc-work-opening .pc-work-position { color:var(--muted); font-size:var(--step--1); }
@@ -94,7 +94,9 @@
 .pc-contact-form :is(select,textarea,input) { max-width:100%; }
 .pc-contact-elsewhere { margin-top:2rem; }
 @media (min-width: 54rem) {
-  .pc-work-opening { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:3vw; }
+  .pc-work-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3vw; }
+  .pc-work-story > :is(.pc-work-finding,.pc-traces) { grid-area:1/2/5; align-self:center; }
+  .pc-work-story > a { justify-self:start; }
   .pc-reading:has(.pc-work-opening) .reading-cards > li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:1rem 4vw; align-items:start; }
   .pc-reading:has(.pc-work-opening) .reading-cards > li > * { grid-column:2; margin:0; }
   .pc-reading:has(.pc-work-opening) .reading-cards > li > .pc-thumb { grid-area:1/1/6; align-self:center; width:100%; max-width:none; }
@@ -120,7 +122,7 @@
   .pc-writing-list > li > :not(h3,.pc-kicker):first-of-type { grid-row:1; }
 }
 @media (max-width: 53.99rem) {
-  .pc-work-opening .pc-traces { grid-row:1; max-height:32svh; }
+  .pc-work-opening .pc-traces { max-height:32svh; }
   .pc-biography .pc-traces, .pc-engage .pc-traces { max-height:33svh; }
   .pc-contact-invite .pc-traces { max-height:15svh; }
   .pc-contact-invite .pc-cta-offer { display:block; }
@@ -138,9 +140,7 @@
   .pc-traces :is(path,ellipse) { transition:d .55s var(--ease-out), cx .55s var(--ease-out), cy .55s var(--ease-out), rx .55s var(--ease-out), ry .55s var(--ease-out), transform .55s var(--ease-out); }
 }
 @media (forced-colors:active) { .pc-traces { display:none; } }
-.pc-document--contact > .pc-breadcrumb { grid-column:1/-1; margin-bottom:0; }
 .pc-main .pc-document--contact { row-gap:1.25rem; }
-.pc-main :is(.pc-document--about,.pc-document--work,.pc-document--writing,.pc-document--practice,.pc-document--observatory) > .pc-breadcrumb { margin-bottom:1.25rem; font-size:var(--step--1); }
 .pc-reading .reading-skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .pc-reading:has(.pc-work-opening) .reading-cards .pc-thumb svg { max-width:none; }
 .pc-reading:has(.pc-work-opening) .reading-cards .pc-thumb-pair { font-size:var(--step-1); }
@@ -278,7 +278,7 @@
 .pc-site .pc-work-turn, .pc-compare-views { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
 .pc-work-opening :is(button,select), .pc-hold-angle { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); background:var(--paper); border:1px solid var(--line); padding:.6em 1em; cursor:pointer; font:500 .94rem/1.4 var(--font-main); max-width:100%; }
 .pc-work-opening button[aria-pressed=true], .pc-document--observatory .pc-hold-angle[aria-pressed=true] { background:var(--ink); color:var(--paper); }
-.pc-site .pc-work-opening[data-paired=true] { display:block; margin:clamp(2rem,5svh,6rem) 0; }
+.pc-site .pc-work-opening[data-paired=true] { margin:clamp(2rem,5svh,6rem) 0; }
 .pc-work-opening[data-paired=true] .pc-work-turn { gap:1rem 2rem; margin-bottom:1.5rem; }
 .pc-work-turn label { min-width:0; display:flex; flex-wrap:wrap; gap:.6em; align-items:center; }
 .pc-work-turn select { width:min(100%,19rem); min-width:0; }
@@ -368,3 +368,24 @@
 .pc-writing-list #tool-vs-toy blockquote span:nth-child(3) { margin-inline-start:14%; }
 .pc-writing-list #mundane-evidence blockquote { margin-block:2.5rem; padding:0; border:none; max-width:38ch; }
 .pc-writing-list #mundane-evidence blockquote p { font-weight:350; line-height:1.65; }
+
+/* The title names the collection. The finding takes the larger measure. */
+.pc-reading .reading-collection-header:has(+ .pc-ways) {
+  display:grid;
+  gap:.45rem 3rem;
+  align-items:center;
+}
+.pc-reading .reading-collection-header:has(+ .pc-ways) p { margin:0; }
+.pc-reading .reading-collection-header:has(+ .pc-ways) .reading-summary { font-size:1rem; max-width:44ch; }
+.pc-reading .reading-collection-header + .pc-ways { margin-block:1rem; }
+.pc-reading .pc-work-opening:not([data-paired=true]) h2 { font-size:clamp(2.25rem,4.25vw,4.75rem); }
+@media(min-width:54rem) {
+  .pc-reading .reading-collection-header:has(+ .pc-ways) { grid-template-columns:1fr 1fr; }
+  .pc-reading .reading-collection-header:has(+ .pc-ways) .reading-kicker { grid-column:1/-1; }
+}
+@media(max-width:34rem) {
+  .pc-tse .pc-tse-controls:has([name=pc-tse-move]) { column-gap:.85rem; }
+  .pc-tse .pc-tse-controls:has([name=pc-tse-move]) label { gap:.3rem; font-size:1rem; }
+  .pc-tse .pc-tse-number { display:none; }
+  .pc-main .pc-document--work .pc-lead { font-size:var(--step-0); line-height:1.55; }
+}

@@ -16,9 +16,9 @@ const pattern = /(==[^=\n]+==|\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g
  * "≠" is read aloud as "is not" (directive PC-2026-12-08 §5): the sign is hidden from screen readers and the words
  * are visually hidden, so a comparison title such as "Participation ≠ access." is never heard as a symbol name.
  */
-export function Spoken({ text }: { text: string }) {
+export function Spoken({ text, signClass }: { text: string; signClass?: string }) {
   if (!text.includes('≠')) return <>{text}</>
-  return <>{text.split('≠').map((piece, index) => <React.Fragment key={index}>{index ? <><span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span></> : null}{piece}</React.Fragment>)}</>
+  return <>{text.split('≠').map((piece, index) => <React.Fragment key={index}>{index ? <><span className={signClass} aria-hidden="true">≠</span><span className="pc-sr-only">is not</span></> : null}{piece}</React.Fragment>)}</>
 }
 
 /** In headings, `heading` renders the turn as the headline accent (orange, headline weight) instead of bold. */

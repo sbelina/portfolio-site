@@ -44,6 +44,8 @@ export function ConnectionsField() {
   const [enhanced, setEnhanced] = useState(false)
   const [layer, setLayer] = useState<Layer>('core')
   const [selected, setSelected] = useState<string | null>(null)
+  const picker = useRef<HTMLSelectElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   useEffect(() => setEnhanced(true), [])
   // Depth on pointer movement: deeper layers drift less. Off under reduced motion and on touch.
@@ -75,6 +77,12 @@ export function ConnectionsField() {
     count('cfield-point', id)
   }
 
+  // Only move focus when the control used to follow a relationship disappears.
+  const follow = (id: string) => {
+    choose(id)
+    requestAnimationFrame(() => heading.current?.focus())
+  }
+
   const textList = <ul className="pc-cfield-list">{graphNodes.map(node => {
     const links = graphEdges.filter(edge => edge.source === node.id || edge.target === node.id)
     const href = destination(node)
@@ -88,7 +96,7 @@ export function ConnectionsField() {
     <h2 id="pc-cfield-title">Follow the relationship, not the category.</h2>
     <p>The work, the thinking behind it and the earlier work it grew from, in three layers. Choose a point to trace what it connects to. <strong>These are associations I drew, not evidence of cause.</strong></p>
     {enhanced ? <>
-      <fieldset className="pc-cfield-layers"><legend className="pc-sr-only">Layers shown</legend>{(Object.keys(layerNames) as Layer[]).map(value => <label key={value}><input type="radio" name="pc-cfield-layer" checked={layer === value} onChange={() => { setLayer(value); setSelected(null); count('cfield-layer', value) }}/>{layerNames[value]}</label>)}</fieldset>
+      <fieldset className="pc-cfield-layers"><legend className="pc-sr-only">Layers shown</legend>{(Object.keys(layerNames) as Layer[]).map(value => <label key={value}><input type="radio" name="pc-cfield-layer" checked={layer === value} onChange={() => { setLayer(value); if (current && layerRank[current.layer ?? 'core'] > layerRank[value]) setSelected(null); count('cfield-layer', value) }}/>{layerNames[value]}</label>)}</fieldset>
       <div className="pc-cfield-grid">
         <div className="pc-cfield-figure"><div ref={stage} className="pc-cfield-stage pc-night" data-surface="observatory" data-selected={selected ? 'true' : undefined}>
           <svg className="pc-cfield-sky" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -100,7 +108,7 @@ export function ConnectionsField() {
           </li>)}</ul>
         </div>
         <label className="pc-cfield-picker">Trace a point
-          <select value={selected ?? ''} onChange={event => event.target.value ? choose(event.target.value) : setSelected(null)}>
+          <select ref={picker} value={selected ?? ''} onChange={event => event.target.value ? choose(event.target.value) : setSelected(null)}>
             <option value="">Whole field</option>
             {visible.map(node => <option key={node.id} value={node.id}>{label(node)} · {kindNames[node.kind]}</option>)}
           </select>
@@ -108,14 +116,14 @@ export function ConnectionsField() {
         <p className="pc-cfield-caption">FIG · Editorial map · {edges.length} associations, {visible.length} points</p></div>
         <div className="pc-cfield-panel" aria-live="polite">{current ? <>
           <p className="pc-kicker">{kindNames[current.kind]}</p>
-          <h3>{label(current)}</h3>
+          <h3 ref={heading} tabIndex={-1}>{label(current)}</h3>
           <p>{detail(current)}</p>
-          {edges.some(edge => edge.source === current.id || edge.target === current.id) ? <><p className="pc-cfield-label">Connects to</p><ul className="pc-cfield-trace">{edges.filter(edge => edge.source === current.id || edge.target === current.id).map(edge => { const other = edge.source === current.id ? edge.target : edge.source; return <li key={other}><button type="button" onClick={() => choose(other)}>{statement(edge)}</button></li> })}</ul></> : null}
+          {edges.some(edge => edge.source === current.id || edge.target === current.id) ? <><p className="pc-cfield-label">Connects to</p><ul className="pc-cfield-trace">{edges.filter(edge => edge.source === current.id || edge.target === current.id).map(edge => { const other = edge.source === current.id ? edge.target : edge.source; return <li key={other}><button type="button" onClick={() => follow(other)}>{statement(edge)}</button></li> })}</ul></> : null}
           {destination(current) ? <p><a className="pc-text-link" href={publicPath(destination(current)!)}>Go to {current.kind === 'project' ? 'the case study' : 'its page'}</a></p> : null}
-          <p><button type="button" className="pc-field-quiet" onClick={() => setSelected(null)}>Clear the trace</button></p>
+          <p><button type="button" className="pc-field-quiet" onClick={() => { setSelected(null); picker.current?.focus() }}>Clear the trace</button></p>
         </> : <>
           <p className="pc-kicker">{layerNames[layer]}</p>
-          <p>Choose any point. Start with a case study, or a topic such as <button type="button" className="pc-cfield-inline" onClick={() => choose('tag-systems')}>#systems</button>, <button type="button" className="pc-cfield-inline" onClick={() => choose('tag-evidence')}>#evidence</button> or <button type="button" className="pc-cfield-inline" onClick={() => choose('tag-curiosity')}>#curiosity</button>.</p>
+          <p>Choose any point. Start with a case study, or a topic such as <button type="button" className="pc-cfield-inline" onClick={() => follow('tag-systems')}>#systems</button>, <button type="button" className="pc-cfield-inline" onClick={() => follow('tag-evidence')}>#evidence</button> or <button type="button" className="pc-cfield-inline" onClick={() => follow('tag-curiosity')}>#curiosity</button>.</p>
         </>}</div>
       </div>
     </> : null}

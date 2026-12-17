@@ -149,8 +149,8 @@ test('enlarged enhanced specimen preserves whole control words and skip targets 
     await expect(page.locator('.pc-header')).toHaveAttribute('data-measured', 'true')
     await page.getByRole('link', { name: 'Skip to main content', exact: true }).focus(); await page.keyboard.press('Enter')
     await expect(page.locator('#content')).toBeFocused()
-    const header = (await page.locator('.pc-header').boundingBox())!, crumb = (await page.locator('.pc-breadcrumb').boundingBox())!
-    expect(crumb.y).toBeGreaterThanOrEqual(header.y + header.height)
+    const header = (await page.locator('.pc-header').boundingBox())!, heading = (await page.locator('#content h1').boundingBox())!
+    expect(heading.y).toBeGreaterThanOrEqual(header.y + header.height)
     await page.goto(origin + '/')
     await expect(page.locator('.pc-cta .pc-external-arrow')).toHaveCount(1)
   } finally { await context.close() }

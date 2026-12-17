@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { practiceMoves } from './PracticeMoves'
-import { Stressed } from '../content/emphasis'
+import { Spoken, Stressed } from '../content/emphasis'
 import { CheckpointField } from './CheckpointField'
 import { count } from '../analytics'
 
@@ -104,7 +104,7 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
       <div className="pc-tse-figure pc-night" data-surface="observatory">
         <CheckpointField wait={wait} missing={missing} view={step === 0 ? 'test' : step === 1 ? inspect ? 'review' : 'record' : 'act'}/>
         <div className="pc-operation">
-          {step === 1 && example && <p><strong>{example.left} ≠ {example.right}</strong></p>}
+          {step === 1 && example && <p><strong>{example.left} <Spoken text="≠"/> {example.right}</strong></p>}
           <fieldset className="pc-tse-controls"><legend>Illustration · {prompt}</legend>
             {options.map((label, i) => <label key={i}><input type="radio" name="handoff" checked={value === !!i}
               onChange={() => { setPlaying(false); update(!!i) }}/>{label}</label>)}

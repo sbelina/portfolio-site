@@ -62,9 +62,10 @@ function Measures({ figures }: { figures: Investigation['figures'] }) {
       {[app, wider].map(figure => <div key={figure.id} aria-current={figure === (program ? wider : app)}>
         <strong>{figure.unit} {figure.value.replace('~', '≈ ')}</strong>
         <span>{figure.label}</span>
+        {figure.qualifier && <span>{figure.qualifier}</span>}
       </div>)}
     </div>
-    <p>{program ? 'With five people, one response can shift NPS substantially. What about the wider program would you investigate?' : 'Usability concerns the app. Would you recommend the program on that evidence alone?'}</p>
+    <p>{program ? 'What about the wider program would you investigate?' : 'Usability concerns the app. Would you recommend the program on that evidence alone?'}</p>
     <p>Different scales. Subtracting the scores would be meaningless. Neither explains attrition.</p>
   </>}</Pair>
 }

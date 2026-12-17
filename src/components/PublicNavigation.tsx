@@ -14,7 +14,8 @@ const currentDestinations: readonly { href: string; label: string }[] = menuDest
 export { observatoryMembers }
 const currentState = (href: string, currentPath?: string) => href === currentPath ? 'page' as const
   : href === '/lab/' && currentPath && (observatoryMembers as readonly string[]).includes(currentPath) ? 'true' as const
-  // Connections belongs to Practice in the menu: five items, no Connections link of its own.
+  : href === '/investigations/' && currentPath?.startsWith(href) ? 'true' as const
+  : href === '/writing/' && currentPath?.startsWith(href) ? 'true' as const
   : href === '/practice/' && currentPath === '/patterns/' ? 'true' as const : undefined
 
 /** Native links remain available without hydration, including on unavailable URLs. */
