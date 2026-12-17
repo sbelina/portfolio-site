@@ -6,6 +6,7 @@ import { CaseStatus } from './CaseStatus'
 import { professionalFunctions, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
+import { professionalIdentity } from '../content/recruiter'
 import { PublicNavigation } from '../components/PublicNavigation'
 import { inquiryForms, inquiryModes, pairingLevels } from '../inquiry-space/labels'
 import { inquirySpaceTitle } from '../inquiry-space/paths'
@@ -221,7 +222,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       <Connections entry={entry} projection={page.projection} />
       {page.related && entry.slug ? <NextActions slug={entry.slug} related={page.related}/> : null}
       {!page.fixture && !page.candidate && !page.composition && selectedSlugs.some(slug => slug === entry.slug) ?
-        <p className="reading-back"><a href={publicPath('/#selected-work')}>Selected investigations on the homepage</a></p> : null}
+        <p className="reading-back"><a href={publicPath('/#selected-work')}>Selected investigations on the homepage</a>
+          {entry.slug === 'brand-research' ? <> · <a href={publicPath('/#inquiry-brand-research')}>Return to the customer trust finding</a></> : null}</p> : null}
       <p className="reading-back">{inquiry && page.inquirySpacePath ? <a href={publicPath(page.inquirySpacePath)}>← Return to {inquirySpaceTitle}</a> : <a href={publicPath("/investigations/")}>← All case studies</a>}</p>
     </article>
   )
@@ -467,7 +469,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
       {page.illustrative ? <aside className="reading-fixture" aria-label="Synthetic inquiry experiment"><strong>Experimental illustration — invented writing.</strong><p>This is a synthetic example, not Sami’s manuscript, project evidence or an observed response. Its revision date records the illustration; it is not a research date.</p></aside> : null}
       {current && entry?.investigation ? <div className="pc-progress" aria-hidden="true"/> : null}
       <main id="reading-main" tabIndex={-1}>{content}</main>
-      <footer className="reading-footer"><a href={publicPath("/")}>Producing Curiosity home</a><a href={publicPath("/about/#counting")}>What this site counts</a><span>Questions are connected. Their evidence remains distinct.</span><ExperimentNote inquirySpace={!!entry?.inquirySpace} /></footer>
+      <footer className="reading-footer"><span>Sami Belina · {professionalIdentity}</span><a href={publicPath("/")}>Producing Curiosity home</a><a href={publicPath("/about/#counting")}>What this site counts</a><span>Questions are connected. Their evidence remains distinct.</span><ExperimentNote inquirySpace={!!entry?.inquirySpace} /></footer>
     </div>
   )
 }

@@ -48,10 +48,10 @@ test('Specimen A: every composition keeps the H1’s words; equal weight singles
         await controls.getByRole('button', { name: preset, exact: true }).click()
         expect(words(await h1.innerText())).toBe(headline)
       }
-      // The proposed composition: three dimensions set alike, nothing in orange in the H1.
+      // The proposed composition: two phrases set alike, nothing in orange in the H1.
       await controls.getByRole('button', { name: 'Proposed, introduction in ink', exact: true }).click()
       await expect(band).toHaveAttribute('data-material', 'optical')
-      await expect(h1.locator('.pc-dimension')).toHaveText(['what exists', 'how we understand it', 'what else is possible'])
+      await expect(h1.locator('.pc-dimension')).toHaveText(['what exists', 'what else is possible'])
       await expect(h1.locator('.pc-accent, .pc-origin')).toHaveCount(0)
       const weights = await h1.locator('.pc-dimension').evaluateAll(items => items.map(item => getComputedStyle(item).fontWeight))
       expect(new Set(weights).size).toBe(1)

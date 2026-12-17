@@ -28,7 +28,7 @@ import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration
 import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
 import { workCollectionDescription } from '../src/content/site-map'
-import { caseLabel, practiceExampleOf } from '../src/content/primary-evidence'
+import { caseLabel, practiceExampleOf, selectedSlugs } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { fieldModel, fieldPalette, fieldStillSvg, livingFieldSubject } from '../src/construction/living-field'
 import { parseColour } from '../src/construction/materials'
@@ -91,7 +91,7 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
 // The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
 const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
 // C3 reads only the approved finding and situation. Missing records stay absent.
-const inquiries = ['claims-operations', 'accessibility-ai', 'civic-service'].flatMap(slug => {
+const inquiries = selectedSlugs.flatMap(slug => {
   const entry = projection.entries.find(item => item.kind === 'investigation' && item.slug === slug)
   const discovery = entry?.investigation?.relationshipDiscovered?.match(/^==(.+?)==/)?.[1]
   const tension = entry?.investigation?.brief?.tension

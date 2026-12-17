@@ -4,7 +4,7 @@ import { originSpan, plainText, type OriginDisplay } from '../construction/origi
 import { caseOrigins, noOrigin, originSelections, originStatements, originationCopy as copy, studySurfaces, treatments, type StudySurface, type Treatment } from '../content/origination'
 import { caseNames } from '../content/primary-evidence'
 import { Stressed } from '../content/emphasis'
-import { domainNames, domainOrder } from '../content/field-studies'
+import { domainNames } from '../content/field-studies'
 
 /** What the projection admitted, by selection id. Empty without data: every treatment then reads as ordinary text. */
 export type OriginDisplays = Readonly<Record<string, OriginDisplay>>
@@ -24,8 +24,8 @@ export const heroPresets: Readonly<Record<HeroTreatment, HeroComposition>> = {
   ordinary: { intro: 'none', headline: 'unaccented' },
 }
 const presetOf = (hero: HeroComposition) => (Object.keys(heroPresets) as HeroTreatment[]).find(id => heroPresets[id].intro === hero.intro && heroPresets[id].headline === hero.headline) ?? null
-/** The three dimensions the successor H1 names, in its order; the equal treatment sets each the same way. */
-const dimensions = domainOrder.map(id => domainNames[id].toLowerCase())
+/** The entrance names the two ends of the inquiry. All three domains remain in the field. */
+const dimensions = [domainNames.exists, domainNames.possible].map(text => text.toLowerCase())
 
 /** An admitted passage, or nothing: only a review proposal or an adopted selection carries the origination role. */
 const shown = (display: OriginDisplay | undefined) => display && display.kind !== 'ordinary' ? display : null
@@ -129,8 +129,8 @@ export function HeroHeadline({ text, headline, origins }: { text: string; headli
   return parts ? <>{parts[0]}<span className="pc-origin">{parts[1]}</span>{parts[2]}</> : <>{plainText(text)}</>
 }
 /**
- * The H1 with its three dimensions set alike (weight, not colour), so none is singled out. If the words do not contain
- * all three in order, the H1 is printed plain (fails closed).
+ * The H1 with its two phrases set alike (weight, not colour), so none is singled out. If the words do not contain
+ * both in order, the H1 is printed plain (fails closed).
  */
 function EqualDimensions({ text }: { text: string }) {
   const parts: (string | { dimension: string })[] = []

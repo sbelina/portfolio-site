@@ -107,7 +107,7 @@
   /*
    * Specimen A (Creative and Experiential Amendment §10 and §20, proposed 15 December 2026): the band composed as a whole.
    * Optical: the band's ground becomes a registered ramp anchor, deep and pigmented, and the canvas re-reads it (no new
-   * colour). Equal weight: the H1's frame is lighter and its three dimensions heavier, with no colour. Neutral labels: the
+   * colour). Equal weight: the H1's frame is lighter and its two phrases heavier, with no colour. Neutral labels: the
    * identity line in grey instead of orange.
    */
   .pc-document--spiral .pc-spiral-band[data-material="optical"] { --paper: var(--ramp-spectral-0); }
@@ -199,8 +199,8 @@
   .pc-inquiries [data-study="civic-service"] { --question-size: clamp(2.15rem, 4.35vw, 4.65rem); }
   .pc-inquiries article:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   @supports selector(:has(:target)) {
-    .pc-inquiries:has(article:target) article:not(:target),
-    .pc-inquiries:not(:has(article:target)) article:not(:first-child) { display: none; }
+    .pc-inquiries:has(article:target) li:not(:has(article:target)),
+    .pc-inquiries:not(:has(article:target)) li:not(:first-child) { display: none; }
   }
   .pc-inquiry-copy a { margin-right: var(--space-4); }
   .pc-inquiry-copy a:first-of-type { font-weight: 650; }
@@ -209,7 +209,7 @@
   .pc-inquiry-copy p:not(.pc-inquiry-index) { max-width: 42ch; font-size: var(--step-1); line-height: 1.45; }
   .pc-inquiry-copy h2 { text-wrap: balance; }
   .pc-inquiry-copy h2 [aria-hidden] { color: var(--signal); margin-inline: .1em; }
-  .pc-inquiries nav { grid-column: 1 / -1; display: grid; gap: var(--space-3); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pc-inquiries nav { grid-column: 1 / -1; display: grid; gap: var(--space-3); grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pc-inquiries nav a { display: flex; gap: var(--space-3); padding-block: var(--space-3); border-top: 2px solid var(--line); text-decoration: none; min-height: 44px; }
   .pc-inquiries nav span { color: var(--muted); }
   .pc-inquiries nav [aria-current] { border-color: var(--signal); font-weight: 700; }

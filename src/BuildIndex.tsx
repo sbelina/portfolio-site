@@ -5,19 +5,17 @@ import { PracticeInMotion } from './design/PracticeInMotion'
 import { RelatedField } from './design/RelatedField'
 import { ExternalArrow } from './design/ExternalArrow'
 import { publicPath } from './public-path'
-import { caseLabel, caseLabels, caseNames, practiceExampleOf, selectedInvestigations, selectedSlugs, type InvestigationSummary } from './content/primary-evidence'
+import { caseLabels, practiceExampleOf, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
-import { CaseStatus } from './reading/CaseStatus'
 import { SpiralEntrance, SpiralReading, BAND_PROPOSED_ORIGIN, type SpiralData } from './design/LivingSpiral'
-import { SelectedInquiries } from './design/SelectedInquiries'
+import { SelectedInquiries, ProfessionalReading } from './design/SelectedInquiries'
 import { fieldComparison } from './public-routes'
 import { LivingField } from './design/LivingField'
 import { areaStartingPoints } from './content/engagement'
-import { plainText, Stressed } from './content/emphasis'
-import { CaseThumb } from './design/CaseFigures'
+import { plainText } from './content/emphasis'
 
 const explore = [
   { href: '/writing/', kicker: 'Field Notes', title: 'Writing and questions', text: 'Essays, notes and ideas still being worked out.' },
@@ -83,7 +81,6 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
           <SpiralReading data={spiral}/>
           <a href={publicPath(fieldComparison)}>See the same destinations in the living field</a>
         </details>
-        <SelectedInquiries items={spiral.inquiries ?? []}/>
       </> : <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity" id="pc-hero-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
@@ -100,17 +97,9 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
       {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
         <div className="pc-section-heading"><h2 id="pc-selected-title">Selected investigations</h2></div>
-        <ul className="pc-selected-list" data-compact={spiral ? true : undefined}>{selected.map(entry => <li key={entry.id}>
-          {entry.visual && entry.composition ? <div className="pc-case-mark"><CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/></div> : null}
-          <h3 className="pc-selected-descriptor">{entry.descriptor ?? caseLabel(entry.slug) ?? plainText(entry.title)}</h3>
-          <p className="pc-selected-title" style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></p>
-          <p><Stressed text={entry.summary}/></p>
-          {entry.status ? <p className="pc-selected-status"><CaseStatus status={entry.status}/></p> : null}
-          <p className="pc-selected-links">
-            <a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Read the case study: {(entry.slug && caseNames[entry.slug]) ?? plainText(entry.title)}</a>
-            {entry.slug && selectedSlugs.some(slug => slug === entry.slug) ? <a href={publicPath(entry.path + '#how-i-knew')}>How I knew<span className="pc-sr-only"> · {caseNames[entry.slug]}</span></a> : null}
-          </p>
-        </li>)}</ul>
+        {spiral?.inquiries?.length && selected.every(entry => spiral.inquiries!.some(item => item.slug === entry.slug))
+          ? <SelectedInquiries items={spiral.inquiries} records={selected}/>
+          : <ul className="pc-selected-list">{selected.map(entry => <li key={entry.id}><ProfessionalReading entry={entry}/></li>)}</ul>}
         {/* Two curated paths (evidence directive, 9 December; D02): plain links to anchors on Work. */}
         {paths.length ? <div className="pc-paths">
           <h3 id="pc-paths-title">Or follow one of two paths through the work</h3>

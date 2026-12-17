@@ -271,6 +271,18 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "selected-work",
+      "destination": "/#selected-work",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-selected-title",
+      "destination": "/#pc-selected-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "inquiry-claims-operations",
       "destination": "/#inquiry-claims-operations",
       "source": "new reading gateway/bootstrap",
@@ -279,18 +291,6 @@
     {
       "id": "finding-claims-operations",
       "destination": "/#finding-claims-operations",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "inquiry-accessibility-ai",
-      "destination": "/#inquiry-accessibility-ai",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "finding-accessibility-ai",
-      "destination": "/#finding-accessibility-ai",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -307,14 +307,26 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "selected-work",
-      "destination": "/#selected-work",
+      "id": "inquiry-brand-research",
+      "destination": "/#inquiry-brand-research",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-selected-title",
-      "destination": "/#pc-selected-title",
+      "id": "finding-brand-research",
+      "destination": "/#finding-brand-research",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "inquiry-accessibility-ai",
+      "destination": "/#inquiry-accessibility-ai",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "finding-accessibility-ai",
+      "destination": "/#finding-accessibility-ai",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },

@@ -1,4 +1,5 @@
 import React, { type ReactNode } from 'react'
+import { professionalIdentity } from '../content/recruiter'
 import { PublicNavigation } from '../components/PublicNavigation'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { usePublicHeader } from '../components/usePublicHeader'
@@ -19,7 +20,7 @@ export function CurrentShell({ route, children, surface = 'observatory', onSkipI
     </header>
     <main id={mainId} inert={covered || undefined} className="pc-main" tabIndex={-1}>{children}</main>
     <footer inert={covered || undefined} className="pc-footer site-footer build-index-footer">
-      <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>
+      <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina{route !== '/' && route !== '/about/' ? <> · {professionalIdentity}</> : null}</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>
       <ExperimentNote inquirySpace={inquirySpace}/>
     </footer>
   </div>

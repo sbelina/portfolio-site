@@ -81,3 +81,39 @@ test('the chosen starting point and visual interpretations work without scripts'
     }
   } finally { await p.close() }
 })
+
+test('a phone shows the statement and living field together, with a direct path to Work', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(site + '/')
+  await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
+  await page.evaluate(() => document.fonts.ready)
+  await expect(page.locator('.pc-identity-role').first()).toHaveText('Human Systems Strategist & Applied Polymath')
+  await expect(page.locator('#index-title')).toBeInViewport({ ratio: .99 })
+  await expect(page.locator('.pc-spiral-stage')).toBeInViewport({ ratio: .99 })
+  await expect(page.locator('#pc-hero-work a').first()).toBeInViewport({ ratio: .99 })
+})
+
+for (const javaScriptEnabled of [false, true]) {
+  test(`the four readings lead to the trust instrument and back, scripting ${javaScriptEnabled}`, async ({ browser }) => {
+    const page = await browser.newPage({ javaScriptEnabled, reducedMotion: 'reduce' })
+    try {
+      await page.goto(site + '/#selected-work')
+      await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(4)
+      const trust = page.locator('#inquiry-brand-research')
+      await trust.locator('.pc-inquiry-toggle').press('Enter')
+      await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(1)
+      await expect(trust.locator('h2')).toContainText('Agreement')
+      for (const detail of await trust.locator('.pc-inquiry-depth summary').all()) await detail.press('Enter')
+      await expect(trust.locator('details[open] p:visible')).toHaveCount(2)
+      await expect(trust.locator('a[href$="#how-i-knew"]')).toBeVisible()
+      await expect(trust.getByText('Trace the questions')).toHaveAttribute('href', '/system/question-field/#pc-qf-thread-brand-research')
+      await trust.getByRole('link', { name: 'Follow the investigation' }).press('Enter')
+      await expect(page.locator('#ask-differently-title')).toBeInViewport()
+      await page.getByText('Return to the customer trust finding').press('Enter')
+      await expect(trust).toBeInViewport()
+      await trust.locator('.pc-inquiry-overview').press('Enter')
+      await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(4)
+    } finally { await page.close() }
+  })
+}

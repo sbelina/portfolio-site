@@ -42,7 +42,7 @@ const lowData = () => {
  * reading paths, form, the construction studies (Spiral · S01–S05), one bounded experiment in form, pause, the weather and its fixtures. The living field's rules hold: motion only when allowed and on screen, pause, the
  * frame budget, and the still on any failure.
  */
-export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralData; material?: SpiralMaterial }) {
+export function LivingSpiral({ data, material = 'instrument', homeActions }: { data: SpiralData; homeActions?: React.ReactNode; material?: SpiralMaterial }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
   const input = useMemo((): SpiralInput => ({ points: destinations, placements: spiralPlacements, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
@@ -255,6 +255,7 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
         </ol>)}
       </nav> : null}
     </div>
+    {homeActions ? <div className="pc-home-actions">{homeActions}</div> : null}
     {live ? <div className="pc-spiral-console" ref={consoleRef}>
       <div className="pc-spiral-panel">
         <div className="pc-spiral-tools">
@@ -401,16 +402,16 @@ export function SpiralEntrance({ spiral, band, home, controls }: {
     <section className="pc-spiral-band" aria-labelledby={title} data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
       <div className="pc-spiral-copy">
         {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
-        <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
+        <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span className="pc-identity-role">{professionalIdentity}</span></p>
         <HeroLead intro={band.intro} origins={origins}/>
         <h1 id={title}><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
-        {home ?? <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a>
+        {home ? null : <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a>
           {spiral.encounter ? <a className="pc-text-link" href="#spiral-reading">Read without the spiral</a> : null}
           {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
         </p>}
         {controls}
       </div>
-      <LivingSpiral data={spiral} material={band.material}/>
+      <LivingSpiral data={spiral} material={band.material} homeActions={home}/>
     </section>
   )
 }

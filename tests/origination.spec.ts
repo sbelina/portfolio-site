@@ -170,7 +170,7 @@ test('live: the band shows each treatment of the hero; the ground switches; the 
     const controls = page.locator('.pc-origination-controls')
     await controls.getByRole('button', { name: copy.heroOptions['origination-span'] }).click()
     await expect(page.locator('#pc-spiral-title .pc-origin')).toHaveText('what else is possible')
-    await expect(page.locator('#pc-spiral-title')).toHaveText('I investigate what exists, how we understand it, and what else is possible.')
+    await expect(page.locator('#pc-spiral-title')).toHaveText('I investigate what exists to discover what else is possible.')
     await controls.getByRole('button', { name: copy.heroOptions['origination-lead'] }).click()
     await expect(page.locator('.pc-spiral-copy .pc-origin-lead .pc-origin')).toHaveText('My work begins where existing explanations become insufficient.')
     await expect(page.locator('#pc-spiral-title .pc-origin, #pc-spiral-title .pc-accent')).toHaveCount(0)

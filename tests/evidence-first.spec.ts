@@ -5,17 +5,18 @@ import { digestRecord } from '../src/content/projection'
 
 const origin = 'http://127.0.0.1:4175'
 // The former value line remains in context at the practice areas.
-const h1 = 'I investigate what exists, how we understand it, and what else is possible.'
+const h1 = 'I investigate what exists to discover what else is possible.'
 const h1Markup = 'I help organizations catch problems <em class="pc-accent">early</em> and fix the real cause.'
 const claimsPath = '/investigations/claims-operations/'
 const candidateCanary = 'CLAIMS_CANDIDATE_UNAPPROVED_16NOV'
 
-test('the three dimensions share the H1 and the earlier value line retains its turn', async ({ page }) => {
+test('the two phrases share the H1 and the earlier value line retains its turn', async ({ page }) => {
   await page.goto(`${origin}/`)
   const heading = page.locator('#index-title')
   await expect(heading).toHaveText(h1)
   const signal = await heading.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
-  await expect(heading.locator('.pc-dimension')).toHaveText(['what exists', 'how we understand it', 'what else is possible'])
+  await expect(heading.locator('.pc-dimension')).toHaveText(['what exists', 'what else is possible'])
+  await expect(page.locator('#spiral-reading [id^=pc-spiral-zone-]')).toHaveText(['What exists', 'How we understand it', 'What else is possible'])
   const value = page.locator('.pc-home-purpose')
   await expect(value.locator('em.pc-accent')).toHaveText('early')
   const turn = await value.locator('em.pc-accent').evaluate(element => { const css = getComputedStyle(element); return { color: css.color, style: css.fontStyle, transform: css.textTransform } })
