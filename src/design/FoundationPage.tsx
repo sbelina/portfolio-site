@@ -9,11 +9,13 @@ import { AnnotatedPlate, StrandLine } from './Interactions'
 import { archiveItems, writings } from '../content/writing'
 import { contactDelivery, contactReasons, ctaOffer, professionalIdentity, recruiterContact, tagline } from '../content/recruiter'
 import { ExternalArrow } from './ExternalArrow'
+import { Traces } from './Traces'
+import { ProjectionStudy } from './ProjectionStudy'
 import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
 import { alsoInTheCareer, careerRecords, contextOf, education, methodAnchor, moves, periodOf, type Move } from '../content/career'
-import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
+import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda, workHref } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
@@ -82,10 +84,10 @@ function Practice({ example }: { example?: PracticeExample }) {
     <p className="pc-kicker">The practice</p><h1>Test. Show. Enable.</h1>
     <p className="pc-lead">Diagnose the gap, then design the conditions that close it.</p>
     {/* About's lead until 10 December 2026; it describes the practice, so it moved here (G3 revision). */}
-    <p className="pc-practice-scope">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
     {/* Read from the Claims case's approved record (practiceExampleOf), never written here: a copy kept on this page
         once outlived a correction to the case. */}
     <PracticeInMotion example={example ? { ...example, href: publicPath(example.href) } : undefined}/>
+    <p className="pc-practice-scope">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
     {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
       <p>The three moves unfold as connected stages, from framing the question to learning what changed. Not every piece of work needs all six; each links to a case study that shows it.</p>
@@ -180,8 +182,14 @@ function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: 
     <p className="pc-kicker">The Observatory · experimental</p><h1>Experiments<span aria-hidden="true">*</span></h1>
     <p className="pc-lead">A separate place for curiosity to operate: experiments that test ways of exploring questions and connections.</p>
     <p className="pc-boundary">The experiments below are invented or illustrative, and none of them is needed to read the rest of the site. The asterisk marks an experiment. The connections field maps my own work and writing.</p>
-    <ConnectionsField/>
-    <p><a className="pc-text-link" href={publicPath('/system/compositions/encounter/#entanglement')}>Entanglement* · Turn one chain to inspect a crossing</a></p>
+    <nav className="pc-ways" aria-label="Explore experiments">
+      <a href="#entanglement">Turn the chain</a>
+      <a href="#connections-field">Follow connections</a>
+      <a href={publicPath('/system/compositions/atlas-of-inquiry/#map-title')}>Explore the optical Atlas</a>
+      <a href="#intro-piece-title">Try the other experiments</a>
+    </nav>
+    <ProjectionStudy layered/>
+    <div id="connections-field"><ConnectionsField/></div>
     <ul className="pc-observatory-index"><IntroductionPiece enhanced={enhanced} start={startIntro}/>{observatory.map(item => <li key={item.href}>
       <p className="pc-kicker">{item.kind}</p>
       <h2><a href={publicPath(item.href)} aria-label={item.experimental ? `${item.title} — experimental` : undefined}>{item.title}{item.experimental ? <span aria-hidden="true">*</span> : null}</a></h2>
@@ -285,12 +293,16 @@ function Contact() {
     <p><a className="pc-text-link" href={publicPath('/investigations/')}>Back to the work</a></p>
   </>
   return <>
-    <p className="pc-kicker">Contact</p><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
-    <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p>
-    <p><a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a></p>
-    <ul className="pc-cta-offer">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
+    <div className="pc-contact-invite">
+      <p className="pc-kicker">Contact</p><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
+      <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p>
+      <p className="pc-area-bridge"><a href="#contact-form-title">Go to the form ↓</a>
+        <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a></p>
+      <Traces form="conversation" phase={contactReasons.findIndex(item => item.value === reason)}/>
+      <ul className="pc-cta-offer">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
+    </div>
     <section className="pc-contact-form-section" aria-labelledby="contact-form-title">
-      <h2 id="contact-form-title">Start a conversation</h2>
+      <h2 id="contact-form-title" tabIndex={-1}>Start a conversation</h2>
       <form className="pc-contact-form" action={`mailto:${recruiterContact.email}`} method="post" encType="text/plain" onSubmit={submit}>
         <label>What brings you here?<select name="reason" value={reason} onChange={event => setReason(event.currentTarget.value)}>{contactReasons.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
         <label>Your name<input name="name" autoComplete="name" maxLength={100} required/></label>
@@ -317,8 +329,15 @@ function Contact() {
 function About() {
   const { portrait } = recruiterContact
   return <>
-    <p className="pc-kicker">About · Sami Belina, {professionalIdentity}</p>
-    <h1>I investigate why outcomes and their <em className="pc-accent">explanations</em> part ways.</h1>
+    <div className="pc-biography">
+      <Traces form="thread"/>
+      <p className="pc-kicker">About · Sami Belina, {professionalIdentity}</p>
+      <h1>I investigate why outcomes and their <em className="pc-accent">explanations</em> part ways.</h1>
+    </div>
+    <nav className="pc-ways" aria-label="Explore the career">
+      <a href="#about-history-title">Trace the career by time or method</a>
+      <a href={publicPath('/writing/#how-i-got-here')}>From design and philosophy to research</a>
+    </nav>
     <div className="pc-about-intro">
       {portrait ? <figure className="pc-portrait"><img src={publicPath(portrait.src)} alt={portrait.alt} width={portrait.width} height={portrait.height}/></figure> : null}
       <div>
@@ -353,8 +372,13 @@ function Writing() {
     <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
     <p className="pc-lead">Essays, notes and earlier work: the thinking behind the case studies, kept separate from them.</p>
     <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The others are descriptions and excerpts; their full texts will be published here once they are recovered from their originals, and nothing is reconstructed from summaries.</p>
+    <nav className="pc-ways" aria-label="Explore the writing">
+      <a href="#how-i-got-here">Geometry and poetry</a>
+      <a href="#writing-notes-title">Field notes and essays</a>
+      <a href="#earlier-work">Earlier work</a>
+    </nav>
     <LensInterlude/>
-    <p><a className="pc-text-link" href={publicPath('/system/compositions/encounter/#entanglement')}>Try the distinction between seeing a crossing and finding a connection</a></p>
+    <p><a className="pc-text-link" href={publicPath('/lab/#entanglement')}>Try the distinction between seeing a crossing and finding a connection</a></p>
     <section className="pc-section" aria-labelledby="writing-notes-title"><h2 id="writing-notes-title">Field notes and essays</h2>
       <ul className="pc-writing-list">{writings.map(item => <li key={item.id} id={item.id}><p className="pc-kicker">{item.kind}</p><h3>{item.id === conjunctionConjecture.slug ? <a href={publicPath(conjunctionConjecture.path)}>{item.title}</a> : item.title}</h3><p className="pc-writing-subtitle">{item.subtitle}</p><blockquote><p>{item.excerpt}</p></blockquote><p>{item.context}</p></li>)}</ul>
     </section>
@@ -368,15 +392,26 @@ function Writing() {
 function WorkWithMe() {
   const caseLink = (slug: string) => <a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a>
   return <>
-    <p className="pc-kicker">{engagementIntro.kicker}</p>
-    <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
-    <p className="pc-lead">{engagementIntro.text}</p>
-    <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Discuss an engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>See the case studies</a></p>
+    <div className="pc-engage">
+      <Traces form="opening"/>
+      <p className="pc-kicker">{engagementIntro.kicker}</p>
+      <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
+      <p className="pc-lead">{engagementIntro.text}</p>
+      <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Discuss an engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>See the case studies</a></p>
+    </div>
+    <nav className="pc-ways" aria-label="Plan an engagement">
+      <a href="#work-entry-title">Find a starting point</a>
+      <a href="#work-how-title">Follow the process</a>
+      <a href="#work-formats-title">Compare formats and timing</a>
+    </nav>
     <section className="pc-section" aria-labelledby="work-when-title"><h2 id="work-when-title">When to bring me in</h2>
       <ul className="pc-work-when">{bringMeIn.map(text => <li key={text}>{text}</li>)}</ul>
     </section>
     <section className="pc-section" aria-labelledby="work-entry-title"><h2 id="work-entry-title">Where we might begin</h2>
       <p>One starting point for each practice area, each named for what you need to understand. They are not fixed packages.</p>
+      <nav className="pc-starting-questions" aria-label="Choose a starting point">
+        {demonstratedAreas(Object.keys(caseAreas)).map(area => <a key={area.id} href={'#' + area.id}>{areaStartingPoints[area.id].line}</a>)}
+      </nav>
       <div className="pc-entry-points">{demonstratedAreas(Object.keys(caseAreas)).map(area => { const point = areaStartingPoints[area.id]; return <article key={area.id} id={area.id} className="pc-entry-point" aria-labelledby={`entry-${area.id}`}>
         {point.was.map(id => <span key={id} id={id}/>)}
         <h3 id={`entry-${area.id}`}>{area.label}</h3>
@@ -386,6 +421,8 @@ function WorkWithMe() {
           <div><dt>What you receive</dt><dd><ul>{point.receive.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
           <div><dt>Demonstrated through</dt><dd>{area.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ', ' : null}{caseLink(slug)}</React.Fragment>)}{'alsoShown' in point ? <>, <a href={publicPath(point.alsoShown.href)}>{point.alsoShown.label}</a></> : null}</dd></div>
         </dl>
+        <p className="pc-area-bridge"><a href={publicPath(workHref(area.id))}>Explore this area</a>
+          <a href={publicPath('/contact/?reason=organization')}>Discuss the question</a></p>
       </article> })}</div>
     </section>
     <section className="pc-section" aria-labelledby="work-how-title"><h2 id="work-how-title">How an engagement unfolds</h2>

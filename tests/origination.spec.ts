@@ -215,13 +215,13 @@ test('the question field’s inspector introduces the followed work with its cas
   } finally { await context.close() }
 })
 
-test('the public projection shows no origination: only the review specimens carry the role, and every study link is a registered page', async () => {
+test('only the C3 entrance and review studies can show the proposed origination, and every study link is a registered page', async () => {
   const pages: string[] = []
   const walk = async (dir: string) => { for (const entry of await readdir(dir, { withFileTypes: true })) { const full = path.join(dir, entry.name); if (entry.isDirectory()) await walk(full); else if (entry.name.endsWith('.html')) pages.push(full) } }
   await walk('dist')
   for (const file of pages) {
     const html = await readFile(file, 'utf8'), route = '/' + path.relative('dist', file).replace(/index\.html$/, '')
-    if (/class="[^"]*\bpc-origin\b/.test(html)) expect(['/system/living-spiral/', '/system/question-field/', '/system/compositions/encounter/'], route).toContain(route)
+    if (/class="[^"]*\bpc-origin\b/.test(html)) expect(['/', '/system/living-spiral/', '/system/question-field/', '/system/compositions/encounter/'], route).toContain(route)
   }
   for (const surface of studySurfaces) await expect(readFile(`dist${surface.route}index.html`, 'utf8')).resolves.toContain('<html')
 })

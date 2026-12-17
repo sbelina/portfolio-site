@@ -15,6 +15,7 @@ import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
+import { Traces } from '../design/Traces'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
 import { caseRoles } from '../content/case-roles'
@@ -319,6 +320,45 @@ function useAreaFilter(available: readonly string[]) {
   return { enhanced, active, choose }
 }
 
+// A way into the current set of cases. The filter owns the set and its URL.
+// Keep the complete reading list and both curated paths available independently.
+function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; enhanced: boolean }) {
+  // Remember only this history entry. Browser Back restores the same case
+  // without recording a trail or adding a history stop for every turn.
+  const [selected, setSelected] = React.useState<string>()
+  React.useEffect(() => {
+    const restore = () => setSelected(history.state?.workCase)
+    restore()
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
+  const choose = (next: number) => {
+    const workCase = cases[next].id
+    history.replaceState({ ...history.state, workCase }, '')
+    setSelected(workCase)
+  }
+  const index = Math.max(0, cases.findIndex(item => item.id === selected))
+  const entry = cases[index]
+  if (!entry) return null
+  const name = entry.slug && caseNames[entry.slug]
+  const destination = entry.slug && integratedSlugs.includes(entry.slug) ? '#pc-int-relationshipDiscovered' : ''
+  return <section className="pc-work-opening" aria-label="Browse investigations">
+    <div>
+      <div aria-live="polite" aria-atomic="true">
+        <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
+        <h2><Stressed text={entry.title} heading/></h2>
+        <p><Stressed text={entry.brief?.tension ?? entry.summary ?? ''}/></p>
+        <a href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
+      </div>
+      {enhanced && cases.length > 1 ? <div className="pc-work-turn">
+        <button type="button" onClick={() => choose((index + cases.length - 1) % cases.length)}>← Previous</button>
+        <button type="button" onClick={() => choose((index + 1) % cases.length)}>Next investigation →</button>
+      </div> : null}
+    </div>
+    <Traces form="work" phase={index / cases.length * 2}/>
+  </section>
+}
+
 function Collection({ projection, fixture, candidate = false }: { projection: ReadingContext; fixture: boolean; candidate?: boolean }) {
   const investigations = projection.entries.filter(entry => entry.kind === 'investigation')
   const patterns = projection.entries.filter(entry => entry.kind === 'pattern')
@@ -331,6 +371,14 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   return (
     <>
       <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : professionalFunctions.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
+      {!fixture && !candidate && investigations.length ? <>
+        <nav className="pc-ways" aria-label="Ways through the work">
+          <a href="#by-area">{filter.enhanced ? 'Browse by practice area' : 'All case studies'}</a>
+          {paths.length ? <a href="#reading-paths-title">Follow a reading path</a> : null}
+          <a href={publicPath('/system/question-field/')}>Explore by question</a>
+        </nav>
+        <div id="browse-findings"><WorkOpening key={filter.active ?? 'all'} cases={shown} enhanced={filter.enhanced}/></div>
+      </> : null}
       {/* Two curated paths (evidence directive, 9 December; D02): plain anchored links to the canonical cases, read without JavaScript. */}
       {paths.length ? <section className="reading-paths" aria-labelledby="reading-paths-title">
         <h2 id="reading-paths-title">Two paths through the work</h2>
@@ -340,6 +388,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
           <ol>{path.slugs.map(slug => { const entry = bySlug.get(slug)!; return <li key={slug}><a href={publicPath(entry.path)}>{caseNames[slug] ?? plainText(entry.title)}</a>{caseWork[slug] && caseWork[slug] !== caseNames[slug] ? <span className="reading-path-work"><span className="reading-path-sep"> · </span>{caseWork[slug]}</span> : null}</li> })}</ol>
         </section>)}</div>
       </section> : null}
+      <span id="by-area"/>
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
         <p id="reading-filter-label" className="reading-filter-label">Show work by practice area <span className="reading-filter-optional">(optional)</span></p>
         <ul>
@@ -347,6 +396,10 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
           {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={() => filter.choose(group.id)}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
         </ul>
         <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
+      </div> : null}
+      {!fixture && !candidate && filter.active && shown.length ? <div className="pc-area-bridge">
+        <a href="#browse-findings">Browse the selected investigations one at a time ↑</a>
+        <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
       </div> : null}
       <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
       {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}

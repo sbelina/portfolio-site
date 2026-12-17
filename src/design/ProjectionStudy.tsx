@@ -38,9 +38,9 @@ function View({ angle, multiple = false }: { angle: number; multiple?: boolean }
   </svg>
 }
 
-export function ProjectionStudy() {
+export function ProjectionStudy({ layered = false }: { layered?: boolean }) {
   const [angle, turn] = useState(0)
-  const [multiple, setMultiple] = useState(false)
+  const [multiple, setMultiple] = useState(layered)
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   return <section id="entanglement" className="pc-section" aria-labelledby="crossing-title">

@@ -11,6 +11,9 @@ import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruit
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
 import { CaseStatus } from './reading/CaseStatus'
+import { SpiralEntrance, SpiralReading, BAND_PROPOSED_ORIGIN, type SpiralData } from './design/LivingSpiral'
+import { SelectedInquiries } from './design/SelectedInquiries'
+import { fieldComparison } from './public-routes'
 import { LivingField } from './design/LivingField'
 import { areaStartingPoints } from './content/engagement'
 import { plainText, Stressed } from './content/emphasis'
@@ -29,7 +32,7 @@ const explore = [
  * independent inquiry, folded; next steps. Legacy fragments land on their current pages; retired builds are never
  * linked.
  */
-export default function BuildIndex({ investigations = [] }: { investigations?: readonly InvestigationSummary[] }) {
+export default function BuildIndex({ investigations = [], spiral }: { investigations?: readonly InvestigationSummary[]; spiral?: SpiralData }) {
   const selected = selectedInvestigations(investigations)
   const areaGroups = demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
@@ -52,23 +55,42 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
     return () => { window.removeEventListener('hashchange', followLegacyFragment); window.removeEventListener('hashchange', openTarget) }
   }, [])
   useInitialFragment(true)
+  const proof = <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
+  const actions = <p className="pc-hero-action pc-cluster" id="pc-hero-work"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
+  const purpose = <p className="pc-tagline" id="pc-hero-purpose">{tagline}</p>
+  const scope = <p className="pc-lead" id="pc-hero-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
+  const value = <>{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</>
   return <><CurrentShell route="/">
     <div className="build-index">
-      {/* 1 · Identity, value and contact (owner, 9 December) over the living field (PC-EX-01 living-field candidate,
-          13 December): the words come first in the document and sit on their own ground; above 961px the field is the
-          band's background, with its console under the words. The copy is unchanged. */}
-      <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title">
+      {spiral ? <>
+        <div className="pc-hero pc-home-entrance pc-document--encounter" data-surface="observatory">
+          <SpiralEntrance spiral={spiral} band={BAND_PROPOSED_ORIGIN} home={<>
+            {proof}
+            {actions}
+            <p className="pc-spiral-actions">
+              {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries ↓</a> : null}
+              <a href="#spiral-reading">Read without the spiral</a>
+            </p>
+          </>}/>
+        </div>
+        <details className="pc-home-reading">
+          <summary>Read the destinations and paths</summary>
+          <SpiralReading data={spiral}/>
+          <a href={publicPath(fieldComparison)}>See the same destinations in the living field</a>
+        </details>
+        <SelectedInquiries items={spiral.inquiries ?? []}/>
+      </> : <section className="pc-hero pc-night" data-surface="observatory" aria-labelledby="index-title">
         <div className="pc-hero-copy">
           <p className="pc-kicker pc-identity" id="pc-hero-identity"><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-          <p className="pc-tagline" id="pc-hero-purpose">{tagline}</p>
-          <h1 id="index-title">{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</h1>
-          <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
-          <p className="pc-lead" id="pc-hero-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
+          {purpose}
+          <h1 id="index-title">{value}</h1>
+          {proof}
+          {scope}
           {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé by request (D5) and contact. */}
-          <p className="pc-hero-action pc-cluster" id="pc-hero-work"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
+          {actions}
         </div>
         <LivingField caseCount={investigations.length}/>
-      </section>
+      </section>}
       <div className="pc-band pc-band--evidence">
       {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
       {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
@@ -95,6 +117,7 @@ export default function BuildIndex({ investigations = [] }: { investigations?: r
       {/* 3 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
         <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
+        {spiral ? <div className="pc-home-purpose">{purpose}<p>{value}</p>{scope}</div> : null}
         <div className="pc-section-heading"><h2 id="pc-areas-title">Capabilities and <em className="pc-accent">deliverables</em>.</h2></div>
         {/* Each area's approved line and its full list of deliverables (website directive v2.1 §7.0: the second-largest
             section, practice areas and practical outputs), from the engagement record. */}

@@ -49,7 +49,7 @@ export function useInitialFragment(home = false) {
   useEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     const hash = location.hash
-    if (!hash || (home && hash !== '#selected-work') || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
+    if (!hash || (home && hash !== '#selected-work' && !hash.startsWith('#inquiry-') && hash !== '#spiral-reading') || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
     const section = document.getElementById(hash.slice(1))
     const header = document.querySelector('.pc-header')
     const hero = document.querySelector(home ? '.pc-hero' : '.pc-spiral-band')

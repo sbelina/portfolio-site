@@ -416,7 +416,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
           {residents ? <a href="#pc-int-residents-title" onClick={remember}>Rearrange the information</a> : null}
           {inv.method ? <a href="#method" onClick={remember}>Inspect the method</a> : null}
           {caveats.length ? <a href="#how-i-know" onClick={remember}>Scope and limits</a> : null}
-          <a href={publicPath('/system/compositions/encounter/#inquiry-' + slug)}>Selected inquiries</a>
+          <a href={publicPath('/#inquiry-' + slug)}>Selected inquiries</a>
         </nav>
       </> : statements.length ? <Claims statements={statements} evidence={evidence} showLimits={published}/> : null}
       {contextual(key)}

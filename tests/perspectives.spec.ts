@@ -162,3 +162,38 @@ test('the longest related investigation name fits the open phone diagram', async
     label.getBoundingClientRect().right <= svg.getBoundingClientRect().right
   ))).toBe(true)
 })
+
+const site = 'http://127.0.0.1:4175'
+test('Home admits only the proposed sourced lead and returns to the selected inquiry from a case', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(site)
+  await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
+  await expect(page.locator('.pc-origin')).toHaveText('My work begins where existing explanations become insufficient.')
+  await page.locator('.pc-inquiry-entry').click()
+  await page.locator('.pc-inquiries nav:visible [href="#inquiry-accessibility-ai"]').click()
+  await page.locator('.pc-inquiries article:visible a[href*="/investigations/"]').press('Enter')
+  await expect(page.locator('.pc-int-discovery')).toBeInViewport()
+  await page.locator('.pc-int-traces a[href*="#inquiry-"]').press('Enter')
+  await expect(page.locator('#inquiry-accessibility-ai')).toBeInViewport()
+  await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(1)
+})
+
+test('the Work focus follows the area filter and links through to the corresponding engagement', async ({ page }) => {
+  await page.goto(site + '/investigations/')
+  const current = page.locator('.pc-work-opening a')
+  await expect(current).toHaveAttribute('href', '/investigations/claims-operations/#pc-int-relationshipDiscovered')
+  await page.locator('.pc-work-turn button').last().press('Enter')
+  await expect(current).toHaveAttribute('href', '/investigations/brand-research/')
+  await current.press('Enter')
+  await page.waitForURL('**/brand-research/')
+  await page.goBack()
+  await expect(current).toHaveAttribute('href', '/investigations/brand-research/')
+  await page.locator('.reading-filter button').nth(2).press('Enter')
+  await expect(page.locator('.reading-cards > li')).toHaveCount(4)
+  await page.locator('.pc-area-bridge a').first().press('Enter')
+  await expect(current).toHaveAttribute('href', '/investigations/enterprise-ai/')
+  await page.locator('.pc-area-bridge a').last().press('Enter')
+  await expect(page.locator('#technology-assessment')).toBeInViewport()
+  await page.locator('#technology-assessment a[href*="/contact/"]').press('Enter')
+  await expect(page.locator('select[name="reason"]')).toHaveValue('organization')
+})

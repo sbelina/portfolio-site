@@ -1,7 +1,7 @@
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
 import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
-import { compositionPaths, publicStaticRoutes } from '../src/public-routes'
+import { compositionPaths, fieldComparison, publicStaticRoutes } from '../src/public-routes'
 import { revelationSlug } from '../src/content/revelation'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
@@ -116,14 +116,28 @@ const questionFieldInput = {
   paths: questionFieldData.paths.map(item => ({ id: item.id, label: item.label, cases: item.cases.map(entry => ({ slug: entry.slug })) })),
 }
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
-const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
-if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
-const home = withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
-  .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
-  .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
-  .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }))
-  .replace('<div id="root">', '<div id="root" data-prerendered="true">')
-  .replace('</body>', `<script id="home-reading" type="application/json">${escapeJson(reading)}</script></body>`)
+// Compare two entrances on this branch. Only the admitted, sourced lead is
+// needed at Home. Never pass the full study registry or staged drafts into it.
+const landing = (route: '/' | typeof fieldComparison) => {
+  const spiral = route === '/' && !fixture && !candidate ? {
+    caseCount: reading.entries.length, paths: questionFieldData.paths, encounter: true,
+    origins: { 'hero:lead': origins['hero:lead'] }, inquiries,
+  } : undefined
+  const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} spiral={spiral} />)
+  if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
+  return withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
+    .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
+    .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
+    .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route, indexable: !preview && route === '/', website: route === '/' }))
+    .replace('<div id="root">', '<div id="root" data-prerendered="true">')
+    .replace('</body>', `<script id="home-reading" type="application/json">${escapeJson({ ...reading, spiral })}</script></body>`)
+}
+const home = landing('/')
+if (!fixture && !candidate) {
+  const target = path.join(output, fieldComparison.slice(1))
+  await mkdir(target, { recursive: true })
+  await writeFile(path.join(target, 'index.html'), landing(fieldComparison))
+}
 // Every old anchor stays reachable: as a target on the page, or as a fragment the homepage redirects
 // to its current page.
 for (const id of baselineAnchors) if (!home.includes(`id="${id}"`) && (fixture || !Object.hasOwn(legacyFragments, id))) throw new Error(`An existing legacy anchor would be lost: ${id}`)
@@ -136,7 +150,7 @@ await prerenderInquirySpace(output, inquiryProjection, fixture)
 const illustrativeEntries = fixture ? [] : inquiryProjection.entries
 // Specimen B is built only from the approved release (never from fixtures or a candidate), so its address is listed only when it is built.
 const claimsSpecimen = fixture || candidate ? undefined : projection.entries.find(entry => entry.slug === 'claims-operations')
-const routes = [...publicStaticRoutes.filter(route => (route !== compositionPaths.claims && route !== compositionPaths.integrated) || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
+const routes = [...publicStaticRoutes.filter(route => route === fieldComparison ? !fixture && !candidate : (route !== compositionPaths.claims && route !== compositionPaths.integrated) || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
 if (new Set(routes).size !== routes.length || projection.aliases.some(alias => alias.kind === 'path' && routes.includes(alias.path))) throw new Error('An illustrative route collides with canonical content, an alias or a static destination')
 async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, indexable = true, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
   const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))

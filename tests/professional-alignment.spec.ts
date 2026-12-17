@@ -38,7 +38,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       // under them marks every destination, those included (owner's candidate, 13 December).
       expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
       expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Professional experience', '/about/#about-history-title'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
-      expect(await page.locator('.pc-hero-copy a[href*="/lab/"]').count()).toBe(0)
+      expect(await page.locator('.pc-spiral-copy a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
 })
@@ -78,7 +78,10 @@ test('the homepage follows the directive’s order and budget: one classificatio
     const at = (text: string) => headings.indexOf(text)
     const order = ['Selected investigations', 'Or follow one of two paths through the work', 'Capabilities and deliverables.', 'The domain changes; the investigative practice remains.', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments', 'Before the next costly fix, understand the problem.']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
-    expect(await page.locator('main h2').allInnerTexts()).toHaveLength(5)
+    // C3 adds the text route and three independent findings before the five original sections.
+    await expect(page.locator('.pc-home-reading h2')).toHaveCount(1)
+    await expect(page.locator('.pc-inquiries h2')).toHaveCount(3)
+    await expect(page.locator('main h2:not(.pc-home-reading h2, .pc-inquiries h2)')).toHaveCount(5)
     // Each framework appears once, folded below the professional evidence.
     expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)
     expect(headings.filter(text => /Related\. Not equivalent\./.test(text))).toHaveLength(1)

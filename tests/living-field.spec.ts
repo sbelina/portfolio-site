@@ -17,6 +17,8 @@ import { handleConditions, type ConditionsDeps } from '../worker/conditions'
  * touch, pause, suspension, failure, low data, restoration, weather failure and privacy.
  */
 const origin = 'http://127.0.0.1:4175'
+// The original entrance remains directly exercisable, with its own static fallback.
+const entrance = origin + '/system/compositions/living-field/'
 const caseCount = 9
 const order = ['investigations', 'practice', 'writing', 'observatory', 'about', 'collaborate', 'contact', 'atlas']
 
@@ -305,7 +307,7 @@ test('without JavaScript: the still and a plain list of the same destinations; n
   for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
     const { context, page } = await open(browser, { viewport, javaScriptEnabled: false })
     try {
-      await page.goto(`${origin}/`)
+      await page.goto(entrance)
       await expect(field(page)).toHaveAttribute('data-mode', 'still')
       const still = page.locator('.pc-living-still')
       await expect(still).toHaveAttribute('src', '/art/living-field-rest.svg')
@@ -329,7 +331,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
   test(`${viewport.width}px: live, every label a link of at least 44px, apart from the others and the words, through motion`, async ({ browser }) => {
     const { context, page, errors } = await open(browser, { viewport })
     try {
-      await page.goto(`${origin}/`)
+      await page.goto(entrance)
       await live(page)
       await expect(page.locator('.pc-living-still')).toBeHidden()
       const stage = (await page.locator('.pc-living-stage').boundingBox())!
@@ -367,7 +369,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 
 test('keyboard: skip past the field, then each destination, the field, and the controls, in reading order', async ({ browser }) => {
   const { context, page } = await open(browser)
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     await page.locator('#pc-hero-work a').last().focus()
     await page.keyboard.press('Tab')
@@ -403,7 +405,7 @@ test('keyboard: skip past the field, then each destination, the field, and the c
     // The bypass lands on the selected work.
     await page.getByRole('link', { name: fieldCopy.bypass }).focus()
     await page.keyboard.press('Enter')
-    await expect(page).toHaveURL(`${origin}/#selected-work`)
+    await expect(page).toHaveURL(entrance + '#selected-work')
     // A destination is a real link.
     await page.locator('[data-point="practice"]').focus()
     await page.keyboard.press('Enter')
@@ -414,7 +416,7 @@ test('keyboard: skip past the field, then each destination, the field, and the c
 test('touch at 375px: a tap on a label goes there; the field turns sideways and lets the page scroll vertically', async ({ browser }) => {
   const { context, page } = await open(browser, { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     const canvas = page.locator('.pc-living-canvas')
     expect(await canvas.evaluate(element => getComputedStyle(element).touchAction)).toBe('pan-y')
@@ -434,7 +436,7 @@ test('touch at 375px: a tap on a label goes there; the field turns sideways and 
 test('Pause holds the frame and Play resumes; off screen and in a hidden tab nothing is drawn', async ({ browser }) => {
   const { context, page } = await open(browser)
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     const pause = page.locator('.pc-living-tools button').first()
     if (await moving(page)) {
@@ -464,7 +466,7 @@ test('Pause holds the frame and Play resumes; off screen and in a hidden tab not
 test('with reduced motion the field never loops: one complete frame, redrawn only by a control', async ({ browser }) => {
   const { context, page } = await open(browser, { reducedMotion: 'reduce' })
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     await expect(page.getByRole('button', { name: /^(Play|Pause)$/ })).toHaveCount(0)
     await expect(page.locator('.pc-living-motion')).toHaveText(fieldCopy.reduced)
@@ -484,7 +486,7 @@ test('a device too slow to draw it steps down, then pauses, and says so; every c
   test.setTimeout(75_000)
   const { context, page } = await open(browser)
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     // From here every clock reading is 60ms after the last: each frame looks slow, whatever this machine is.
     await page.evaluate(() => { let skew = 0; const real = performance.now.bind(performance); performance.now = () => real() + (skew += 60) })
@@ -505,7 +507,7 @@ test('if the renderer cannot load or draw, the still and the list stay, and noth
     try {
       if (failure === 'chunk') await page.route(/living-field-canvas[^/]*\.js$/, route => route.abort())
       else await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = (() => null) as typeof HTMLCanvasElement.prototype.getContext })
-      await page.goto(`${origin}/`)
+      await page.goto(entrance)
       await expect(field(page)).toHaveAttribute('data-cause', 'renderer')
       await expect(field(page)).toHaveAttribute('data-mode', 'still')
       await expect(page.locator('.pc-living-still')).toBeVisible()
@@ -521,7 +523,7 @@ test('weather: one same-origin request for Madison; failures fall back; low data
   {
     const { context, page, asked, requests } = await open(browser)
     try {
-      await page.goto(`${origin}/`)
+      await page.goto(entrance)
       await live(page)
       await expect(page.locator('.pc-living-weather [role="status"]')).toHaveText('Madison · NWS observation, station KMSN, 2026-12-13 03:53 UTC · −3 °C')
       expect(asked.map(url => url.search)).toEqual(['?place=madison'])
@@ -532,7 +534,7 @@ test('weather: one same-origin request for Madison; failures fall back; low data
   for (const failure of [{ status: 503, body: { status: 'unavailable' } }, 'abort', { status: 200, body: { status: 'observed', station: 'nonsense' } }] as const) {
     const { context, page } = await open(browser, { weather: () => failure })
     try {
-      await page.goto(`${origin}/`)
+      await page.goto(entrance)
       await live(page)
       await expect(page.locator('.pc-living-weather [role="status"]')).toHaveText(fieldCopy.weather.fallback)
     } finally { await context.close() }
@@ -541,7 +543,7 @@ test('weather: one same-origin request for Madison; failures fall back; low data
     const { context, page, asked } = await open(browser)
     try {
       await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, get: () => ({ saveData: true }) }))
-      await page.goto(`${origin}/`)
+      await page.goto(entrance)
       await live(page)
       await page.waitForTimeout(500)
       expect(asked).toEqual([])
@@ -553,7 +555,7 @@ test('weather: one same-origin request for Madison; failures fall back; low data
 test('a shared location is rounded before it leaves, used for one request, and nothing is stored', async ({ browser, browserName }) => {
   const { context, page, asked } = await open(browser, { permissions: ['geolocation'], geolocation: { latitude: 43.0747612, longitude: -89.3837613 }, weather: url => url.searchParams.has('lat') ? { status: 200, body: { status: 'unsupported', place: 'Your area' } } : { status: 200, body: observed } })
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     await page.getByRole('button', { name: fieldCopy.weather.local }).click()
     await expect(page.locator('.pc-living-weather [role="status"]')).toHaveText(fieldCopy.weather.unsupported)
@@ -566,7 +568,7 @@ test('a shared location is rounded before it leaves, used for one request, and n
   if (browserName !== 'chromium') return
   const refused = await open(browser)
   try {
-    await refused.page.goto(`${origin}/`)
+    await refused.page.goto(entrance)
     await live(refused.page)
     await refused.page.getByRole('button', { name: fieldCopy.weather.local }).click()
     await expect(refused.page.locator('.pc-living-weather [role="status"]')).not.toHaveText(fieldCopy.weather.waiting, { timeout: 10_000 })
@@ -577,7 +579,7 @@ test('a shared location is rounded before it leaves, used for one request, and n
 test('restoration: Back returns to a live field, labels placed, at the same scroll position', async ({ browser }) => {
   const { context, page, errors } = await open(browser)
   try {
-    await page.goto(`${origin}/`)
+    await page.goto(entrance)
     await live(page)
     await page.evaluate(() => scrollTo(0, 260))
     await page.waitForTimeout(150)
