@@ -336,7 +336,7 @@
 @media(forced-colors:active) {
   .pc-tse-scene :is(line,path,ellipse,circle), .pc-interlude-drawing :is(circle,path) { stroke:CanvasText; }
   .pc-tse-scene text, .pc-interlude-drawing text { fill:CanvasText; }
-  .pc-tse-scene .pc-tse-turn, .pc-interlude-drawing .pc-interlude-meet { fill:Highlight; }
+  .pc-tse-scene [data-event="act"] circle, .pc-interlude-drawing .pc-interlude-meet { fill:Highlight; }
   .pc-work-opening button[aria-pressed=true] { outline:2px solid Highlight; text-decoration:underline; }
 }
 .pc-contact-context:not(:target) { display:none; }

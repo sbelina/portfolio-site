@@ -1,0 +1,37 @@
+import React from 'react'
+
+/** One handoff. Order is ordinal, never elapsed time. The fan is optical material.
+ * Keep the event groups mounted even when a decision changes their positions. */
+export function CheckpointField({ wait, missing, view = 'act', everyday = false }: {
+  wait: boolean; missing: boolean; view?: 'test' | 'record' | 'review' | 'act'; everyday?: boolean
+}) {
+  const review = wait ? 240 : 404
+  const action = wait ? 404 : 240
+  const turn = missing ? review : 404
+  const visible = view === 'act'
+  const nodes = [
+    { id: 'sent', x: 76, label: everyday ? 'Sent' : 'Delivered', lit: view !== 'review' },
+    { id: 'check', x: review, label: 'Review', lit: view !== 'record' },
+    { id: 'act', x: action, label: everyday ? 'Proceed' : 'Payment', lit: visible && !(wait && missing) },
+  ]
+  return <svg className="pc-tse-svg" style={{ width: '100%', display: 'block', fill: 'none' }} viewBox="0 0 480 270" aria-hidden="true" focusable="false">
+    <g className="pc-tse-scene" data-scene={view} fontSize="19" fontWeight="600" textAnchor="middle">
+      {Array.from({ length: 29 }, (_, i) => {
+        const t = (i - 14) / 14
+        const height = 94 * t
+        const end = missing ? 212 + 40 * t : 114
+        return <path key={i} stroke={`hsl(${178 + 143 * i / 28} 93% 71%)`} opacity={view === 'record' ? .26 : .78}
+          d={`M 0 ${114 + 62*t} Q 42 114 76 114 C 128 ${114-height} ${turn-60} ${114-height} ${turn} 114 C ${turn+56} ${114+height/2} ${missing ? turn : 454} ${end} ${missing ? 76 : 480} ${end}`}/>
+      })}
+      <path d="M76 114 H404" stroke="currentColor" strokeWidth="2" strokeDasharray="5 6"/>
+      {nodes.map(node => <g key={node.id} data-event={node.id} style={{ transform: `translateX(${node.x}px)` }}>
+        {node.id === 'check' && <g className="pc-tse-lens"><ellipse cy="114" rx="18" ry="54" stroke="currentColor" strokeWidth="2"/></g>}
+        <text y="30" style={{ fill: 'currentColor', font: 'inherit', letterSpacing: 0 }}>{node.label}</text>
+        <path d="M0 40 V102" stroke="currentColor" opacity=".6"/>
+        <circle cy="114" r="10" fill={node.lit ? node.id === 'act' ? 'var(--signal-art, #ff994d)' : 'currentColor' : '#16181c'} stroke="currentColor" strokeWidth="2"/>
+        {node.id === 'act' && visible && wait && missing && <path d="M-3 109v10 M3 109v10" stroke="white" strokeWidth="2"/>}
+      </g>)}
+      {missing && <path d="M94 197 76 212 94 227" stroke="currentColor" strokeWidth="3"/>}
+    </g>
+  </svg>
+}
