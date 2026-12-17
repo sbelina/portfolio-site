@@ -18,8 +18,8 @@ export function useIntroPiece() {
   const [runKey, setRunKey] = useState(0)
   const returnTo = useRef<HTMLElement | null>(null)
   const restoreFocus = useRef(false)
-  const start = useCallback(() => {
-    returnTo.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+  const start = useCallback((trigger: HTMLButtonElement) => {
+    returnTo.current = trigger
     restoreFocus.current = false
     setRunKey(value => value + 1)
     setVisible(true)

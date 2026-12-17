@@ -1,11 +1,15 @@
+import { spiralHeadline } from '../src/content/living-spiral'
+import { plainText } from '../src/content/emphasis'
 import { publicPath, publicBase } from '../src/public-path'
-import { homeHeadlineText, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
 import { differentiator } from '../src/content/about'
 import { practiceAreas } from '../src/content/capabilities'
 /** Build-only metadata for the same public documents visitors can read. */
 export const siteOrigin = 'https://producingcuriosity.com'
 export const siteName = 'Producing Curiosity'
 export const homeTitle = `Sami Belina — ${professionalIdentity}`
+// The entrance, social card and search description share the owner’s governing line.
+const homeHeadlineText = plainText(spiralHeadline)
 /** Kept under ~155 characters so search results show it whole. */
 export const homeDescription = `Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`
 const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} Test. Show. Enable.`

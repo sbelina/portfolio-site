@@ -1,7 +1,7 @@
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
 import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
-import { compositionPaths, publicStaticRoutes } from '../src/public-routes'
+import { compositionPaths, fieldComparison, publicStaticRoutes } from '../src/public-routes'
 import { revelationSlug } from '../src/content/revelation'
 import { setPublicBase, publicPath, publicBase } from '../src/public-path'
 import React from 'react'
@@ -28,7 +28,7 @@ import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration
 import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
 import { workCollectionDescription } from '../src/content/site-map'
-import { caseLabel, practiceExampleOf } from '../src/content/primary-evidence'
+import { caseLabel, practiceExampleOf, selectedSlugs } from '../src/content/primary-evidence'
 import { existsSync } from 'node:fs'
 import { fieldModel, fieldPalette, fieldStillSvg, livingFieldSubject } from '../src/construction/living-field'
 import { parseColour } from '../src/construction/materials'
@@ -56,12 +56,15 @@ import { escapeJson } from './json-island'
 
 const fixture = process.argv.includes('--fixtures')
 // Local owner-review preview of an UNAPPROVED candidate. Noindex, marked non-production, never deployed.
-const candidate = process.argv.includes('--candidate')
-if (fixture && candidate) throw new Error('Fixture and candidate previews are separate builds')
-const preview = fixture || candidate
+// npm run build:candidate -- --encounter compares the entrance using only the approved projection.
+const encounter = process.argv.includes('--encounter')
+if (encounter && (!process.argv.includes('--candidate') || process.env.PC_CANDIDATE_MODULE)) throw new Error('Encounter requires a separate candidate build with approved content')
+const candidate = process.argv.includes('--candidate') && !encounter
+if (fixture && (candidate || encounter)) throw new Error('Fixture and candidate previews are separate builds')
+const preview = fixture || candidate || encounter
 const outputArgument = process.argv.indexOf('--output')
-const output = path.resolve(outputArgument >= 0 ? process.argv[outputArgument + 1] : fixture ? 'dist-fixtures' : candidate ? 'dist-candidate' : 'dist')
-if (candidate && path.basename(output) === 'dist') throw new Error('Candidate previews never write to the production output directory')
+const output = path.resolve(outputArgument >= 0 ? process.argv[outputArgument + 1] : fixture ? 'dist-fixtures' : candidate || encounter ? 'dist-candidate' : 'dist')
+if ((candidate || encounter) && path.basename(output) === 'dist') throw new Error('Candidate previews never write to the production output directory')
 setPublicBase(process.env.PUBLIC_BASE_PATH ?? '/')
 const origin = siteOrigin
 // No canonical-content selection/approval exists. Static illustrative experiments
@@ -73,8 +76,14 @@ const candidateModule = candidate ? process.env.PC_CANDIDATE_MODULE : undefined
 const projection: PublicProjection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (candidateModule ? await (await import(pathToFileURL(path.resolve(candidateModule)).href)).candidatePreviewProjection() : (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection()) : await loadApprovedProjection()
 /** Preloading the two main faces lets text paint in its final font, so it does not reflow when the font arrives. */
 const fontPreloads = (await siteFontPreloads(output)).map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('')
-/** Every page's head: the browser toolbar takes the page's own ground (paper on current pages, the retired dark on legacy fixtures), and the main faces preload. */
-const withTheme = (html: string, current: boolean) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? palette.light.paper : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
+// Cross-document Back can reach pagereveal before the external motion sheet
+// is ready. Mirror only its motion-gated opt-in ahead of blocking assets.
+// All styling and timing stay in motion.css. No script holds up navigation.
+const earlyMotion = '<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>'
+/** Every page's head: the browser toolbar takes the page's own ground (graphite on current pages, the retired dark on legacy fixtures), and the main faces preload. */
+const withTheme = (html: string, current: boolean, ground = palette.dark.paper) => html
+  .replace('<meta charset="UTF-8" />', match => match + earlyMotion)
+  .replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? ground : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
 const [homeTemplate, readingTemplate, foundationTemplate] = await Promise.all([readFile(path.join(output, 'index.html'), 'utf8'), readFile(path.join(output, 'reading.html'), 'utf8'), readFile(path.join(output, 'foundation.html'), 'utf8')])
 const legacyIds = new Set([...renderToString(<App />).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
 baselineAnchors.forEach(id => legacyIds.add(id))
@@ -87,6 +96,13 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
   ...(investigation?.figures?.some(figure => figure.headline) ? { headlines: investigation.figures.filter(figure => figure.headline).map(({ id, value, unit, label, basis, qualifier }) => ({ id, value, unit, label, basis, qualifier })) } : {}) })), fragmentRedirects }
 // The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
 const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
+// C3 reads only the approved finding and situation. Missing records stay absent.
+const inquiries = selectedSlugs.flatMap(slug => {
+  const entry = projection.entries.find(item => item.kind === 'investigation' && item.slug === slug)
+  const discovery = entry?.investigation?.relationshipDiscovered?.match(/^==(.+?)==/)?.[1]
+  const tension = entry?.investigation?.brief?.tension
+  return entry && discovery && tension ? [{ slug, path: entry.path, discovery, tension }] : []
+})
 // The origination study and the question field's introductions (PC-WD-04 Structural Revision v3 §3.3, I44): every
 // selection admitted here, at the public projection, against the approved entries and their current revisions. The
 // specimen pages are review surfaces: an unadopted selection shows as an attributed proposal there, and nowhere else.
@@ -106,14 +122,28 @@ const questionFieldInput = {
   paths: questionFieldData.paths.map(item => ({ id: item.id, label: item.label, cases: item.cases.map(entry => ({ slug: entry.slug })) })),
 }
 // Production home receives only approved, projected investigations; the client hydrates from the same home-reading JSON.
-const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} />)
-if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
-const home = withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
-  .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
-  .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
-  .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route: '/', indexable: !preview, website: true }))
-  .replace('<div id="root">', '<div id="root" data-prerendered="true">')
-  .replace('</body>', `<script id="home-reading" type="application/json">${escapeJson(reading)}</script></body>`)
+// Compare two entrances on this branch. Only the admitted, sourced lead is
+// needed at Home. Never pass the full study registry or staged drafts into it.
+const landing = (route: '/' | typeof fieldComparison) => {
+  const spiral = route === '/' && !fixture && !candidate ? {
+    caseCount: reading.entries.length, paths: questionFieldData.paths, encounter: true,
+    origins: { 'hero:lead': origins['hero:lead'] }, inquiries,
+  } : undefined
+  const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} spiral={spiral} />)
+  if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')
+  return withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
+    .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
+    .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
+    .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route, indexable: !preview && route === '/', website: route === '/' }))
+    .replace('<div id="root">', '<div id="root" data-prerendered="true">')
+    .replace('</body>', `<script id="home-reading" type="application/json">${escapeJson({ ...reading, spiral })}</script></body>`)
+}
+const home = landing('/')
+if (!fixture && !candidate) {
+  const target = path.join(output, fieldComparison.slice(1))
+  await mkdir(target, { recursive: true })
+  await writeFile(path.join(target, 'index.html'), landing(fieldComparison))
+}
 // Every old anchor stays reachable: as a target on the page, or as a fragment the homepage redirects
 // to its current page.
 for (const id of baselineAnchors) if (!home.includes(`id="${id}"`) && (fixture || !Object.hasOwn(legacyFragments, id))) throw new Error(`An existing legacy anchor would be lost: ${id}`)
@@ -126,7 +156,7 @@ await prerenderInquirySpace(output, inquiryProjection, fixture)
 const illustrativeEntries = fixture ? [] : inquiryProjection.entries
 // Specimen B is built only from the approved release (never from fixtures or a candidate), so its address is listed only when it is built.
 const claimsSpecimen = fixture || candidate ? undefined : projection.entries.find(entry => entry.slug === 'claims-operations')
-const routes = [...publicStaticRoutes.filter(route => (route !== compositionPaths.claims && route !== compositionPaths.integrated) || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
+const routes = [...publicStaticRoutes.filter(route => route === fieldComparison ? !fixture && !candidate : (route !== compositionPaths.claims && route !== compositionPaths.integrated) || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
 if (new Set(routes).size !== routes.length || projection.aliases.some(alias => alias.kind === 'path' && routes.includes(alias.path))) throw new Error('An illustrative route collides with canonical content, an alias or a static destination')
 async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, indexable = true, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
   const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))
@@ -170,7 +200,7 @@ await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page 
 // The foundation pages render into this exact marker; a template edit that moved it would otherwise empty every page silently.
 if (!foundationTemplate.includes('<!--foundation-html--></div>')) throw new Error('Foundation prerender marker missing')
 for (const [kind, metadata] of Object.entries(foundationPages)) {
-  const html = withTheme(foundationTemplate, true).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
+  const html = withTheme(foundationTemplate, true, kind === 'system' ? palette.light.paper : palette.dark.paper).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
     ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
     // A Field Notes essay: an article by the author, dated as the manuscript dates itself.
     ...(kind === 'conjunction' ? [{ '@type': 'Article', '@id': `${siteOrigin}${metadata.path}#article`, headline: conjunctionConjecture.title, alternativeHeadline: conjunctionConjecture.subtitle, description: metadata.description, url: siteOrigin + metadata.path, mainEntityOfPage: siteOrigin + metadata.path, author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateCreated: conjunctionConjecture.written, dateModified: conjunctionConjecture.revised, genre: 'Essay' }] : []),
@@ -179,7 +209,7 @@ for (const [kind, metadata] of Object.entries(foundationPages)) {
     .replace('data-page=""', `data-page="${kind}"`)
     // Practice shows Test. Show. Enable. on the Claims case, from that case's approved record; the client reads it back.
     .replace('<!--foundation-html--></div>', () => {
-      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
+      const data: FoundationData = kind === 'practice' ? { practiceExample: practiceExampleOf(reading.entries) } : kind === 'studies' ? { studies: { caseCount: reading.entries.length, paths: studyPaths(reading.entries) } } : kind === 'spiral' || kind === 'encounter' ? { spiral: { caseCount: reading.entries.length, paths: studyPaths(reading.entries), origins, ...(encounter || kind === 'encounter' ? { encounter: true, inquiries } : {}) } } : kind === 'questions' ? { questions: questionFieldData } : kind === 'revelation' ? { questions: questionFieldData, revelation: revelationData } : {}
       const json = Object.values(data).some(Boolean) ? `<script type="application/json" id="foundation-data">${escapeJson(data)}</script>` : ''
       return `${renderToString(<FoundationPage kind={kind as FoundationKind} data={data}/>)}</div>${json}`
     })
@@ -244,7 +274,7 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
   }
 }
 if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex\n')
-await writeFile(path.join(output, 'route-manifest.json'), JSON.stringify({ schemaVersion: 1, fixture: preview, ...(candidate ? { candidate: true } : {}), routes: [...routes.map(publicPath), ...proposalRoutes.map(publicPath)], fragments: fragmentRedirects }))
+await writeFile(path.join(output, 'route-manifest.json'), JSON.stringify({ schemaVersion: 1, fixture: preview, ...(candidate || encounter ? { candidate: true } : {}), routes: [...routes.map(publicPath), ...proposalRoutes.map(publicPath)], fragments: fragmentRedirects }))
 await writeFile(path.join(output, 'search-index.json'), JSON.stringify(projection.entries.map(({ id, path, title, summary }) => ({ id, path, title: plainText(title), summary: plainText(summary) }))))
 await writeFile(path.join(output, 'graph-index.json'), JSON.stringify({ nodes: projection.entries.map(({ id, path, title, kind }) => ({ id, path, title: plainText(title), kind })), edges: projection.relationships.filter(relationship => !relationship.exploration) }))
 const indexableRoutes = preview || publicBase() !== '/' ? [] : ['/', '/experiments/reveal-hidden-work/', ...Object.values(foundationPages).filter(page => page.indexable).map(page => page.path), ...(reading.entries.length ? ['/investigations/'] : []), ...projection.entries.map(entry => entry.path)]
@@ -255,4 +285,4 @@ if (publicBase() === '/' && !preview) await writeFile('docs/codex/generated/migr
 // No generic Vite shell may turn an unknown URL into a soft 200.
 await rm(path.join(output, 'reading.html'))
 await rm(path.join(output, 'foundation.html'))
-console.log(`Prerendered ${routes.length} routes (${fixture ? 'explicit local synthetic fixtures' : candidate ? 'LOCAL UNAPPROVED CANDIDATE PREVIEW; never deploy' : projection.entries.length ? `production; ${projection.entries.length} approved entries` : 'production-safe; no approved canonical content'}).`)
+console.log(`Prerendered ${routes.length} routes (${fixture ? 'explicit local synthetic fixtures' : candidate || encounter ? 'LOCAL UNAPPROVED CANDIDATE PREVIEW; never deploy' : projection.entries.length ? `production; ${projection.entries.length} approved entries` : 'production-safe; no approved canonical content'}).`)

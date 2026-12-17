@@ -11,8 +11,8 @@ import { domainNames, domainOrder } from './field-studies'
  * for finding it, kept apart from its stated relationships (docs/codex/DEC-14-EDITORIAL-DECISIONS.md).
  */
 
-/** Sami Belina's governing headline (13 December 2026), verbatim; the accent on “possible” is a proposal. */
-export const spiralHeadline = 'I investigate what exists, how we understand it, and what else is ==possible==.'
+/** Sami Belina's governing headline (17 December 2026), verbatim; the accent on “possible” is a proposal. */
+export const spiralHeadline = 'I investigate what exists to discover what else is ==possible==.'
 export const zoneNames = domainNames
 export const zoneOrder = domainOrder
 
@@ -197,7 +197,7 @@ export const compositionCopy = {
   presets: { built: 'As built', proposed: 'Proposed, introduction in ink', proposedOrigin: 'Proposed, introduction in orange' },
   legends: { intro: 'Introduction', headline: 'The H1', material: 'Material', labels: 'Labels' },
   intros: { none: 'None', philosophy: 'Research philosophy, in ink', 'philosophy-origin': 'Research philosophy, in orange', principle: 'Guiding principle, in ink', 'principle-origin': 'Guiding principle, in orange' },
-  headlines: { published: 'As published', unaccented: 'Unaccented', equal: 'Three dimensions, equal weight', 'origin-span': 'One phrase in orange' },
+  headlines: { published: 'As published', unaccented: 'Unaccented', equal: 'Two phrases, equal weight', 'origin-span': 'One phrase in orange' },
   materials: { instrument: 'Instrument (as built)', optical: 'Optical' },
   labels: { built: 'Orange, as built', neutral: 'Neutral grey' },
   properties: { intro: 'the introduction', headline: 'the H1', material: 'the material', labels: 'the labels' },
@@ -205,7 +205,7 @@ export const compositionCopy = {
   changed: (items: readonly string[]) => items.length === 1 ? `Changed from as built: ${items[0]}. Only this property differs, so any difference you see comes from it.` : `Changed from as built: ${items.join(', ')}. ${items.length} properties changed together, so the effect of any one of them cannot be read from this composition alone.`,
   notes: {
     material: 'Optical: the same twelve hues taken further apart, deeper darks, saturated midtones and near-white highlights, with the strands’ light added together on a deeper, pigmented ground (a registered ramp anchor, not a new colour). Hue still follows each strand, never a value, rank or confidence.',
-    equal: 'Equal weight: the three dimensions in heavier type, the frame around them lighter, and no orange, so no one dimension is singled out.',
+    equal: 'The two phrases carry equal weight. The connecting words are lighter. The spiral retains all three domains.',
     neutral: 'Neutral labels: the identity line in grey instead of orange, so it does not compete with an introduction.',
   },
   noScript: 'With JavaScript, these controls change the band in place. Without it, the band is shown as built.',

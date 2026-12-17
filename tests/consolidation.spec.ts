@@ -103,17 +103,23 @@ test('readers find the work by the words they use: Work, case studies, setting a
   for (const label of await page.locator('.pc-selected-list h3, .pc-pattern-pairs .pc-kicker, .pc-hero a').allInnerTexts()) expect(label.trim()).not.toMatch(/^claims$/i)
 })
 
-test('every case without the pinned process shows its before and after near the top, in its own words, without JavaScript', async ({ browser }) => {
+test('cases comparing two propositions show their before and after near the top, in their own words, without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
-    for (const slug of ['brand-research', 'enterprise-ai', 'telematics', 'civic-service', 'accessibility-ai']) {
+    for (const slug of ['brand-research', 'enterprise-ai', 'telematics', 'accessibility-ai']) {
       await page.goto(`${origin}/investigations/${slug}/`)
       const figure = page.getByRole('region', { name: 'Before and after' })
       await expect(figure, slug).toBeVisible()
       await expect(figure.locator('[data-state="before"] .pc-ba-pair')).toContainText('was treated as')
       await expect(figure.locator('[data-state="after"] .pc-ba-pair')).toContainText('is not')
     }
+    await page.goto(`${origin}/investigations/civic-service/`)
+    const arrangement = page.locator('.pc-int-convergence svg')
+    await expect(arrangement).toHaveAttribute('aria-label', /Organized by office.*asked by step/i)
+    await expect(page.locator('.pc-int-convergence .pc-int-figure-note')).toContainText('An arrangement, not a count.')
+    await expect(page.locator('.pc-int-residents')).toHaveAttribute('data-arrangement', 'questions')
+    await expect(page.locator('.pc-ba')).toHaveCount(0)
     await page.goto(`${origin}/investigations/brand-research/`)
     await expect(page.locator('[data-state="before"] figcaption')).toHaveText('Trust is one attitude: how favorably people rate the company.')
     // Claims keeps its own pinned before-and-after figure instead.

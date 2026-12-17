@@ -59,8 +59,8 @@
  * are switched with native controls and no script.
  */
 .atlas-specimen { border-left:3px solid var(--line); padding:.8rem 1rem; background:var(--panel); font-size:.95rem; }
-.atlas-proof[data-composition="optical"] .atlas-figure svg { height:38rem; background:var(--ramp-spectral-0); border-color:var(--ramp-spectral-0); color:var(--on-cobalt); }
-.atlas-proof[data-composition="optical"] .atlas-art path { fill:none; opacity:.55; }
+.atlas-proof[data-composition="optical"] .atlas-figure svg { height:clamp(30rem, 76svh, 64rem); background:var(--ramp-spectral-0); border-color:var(--ramp-spectral-0); color:var(--on-cobalt); }
+.atlas-proof[data-composition="optical"] .atlas-art path { fill:none; opacity:.82; }
 .atlas-proof[data-composition="optical"] .atlas-figure svg g { fill:var(--on-cobalt); }
 .atlas-proof[data-composition="optical"] .atlas-figure svg g circle { fill:var(--ramp-spectral-0); stroke:var(--on-cobalt); stroke-width:.006; }
 .atlas-proof[data-composition="optical"] .atlas-figure svg g .atlas-node-halo { fill:var(--on-cobalt); fill-opacity:.1; stroke:none; }
@@ -88,7 +88,7 @@
 .atlas-legend-ring { border:2px solid var(--ink); border-radius:50%; width:1.1rem!important; }
 .atlas-legend-sheaf { background:linear-gradient(90deg, var(--ramp-spectral-2), var(--ramp-spectral-5), var(--ramp-spectral-8), var(--ramp-spectral-10)); height:4px!important; margin-top:.6rem!important; }
 .atlas-legend-order { display:inline-grid; place-items:center; border:2px solid var(--signal); border-radius:50%; width:1.3rem!important; height:1.3rem!important; font-size:.75rem; font-weight:700; }
-@media(max-width:600px) { .atlas-routes, .atlas-map-controls > #atlas-art + label { display:none; } }
+@media(max-width:600px) { .atlas-routes { display:none; } }
 @media(forced-colors:active) { .atlas-art { display:none; } .atlas-proof[data-composition="optical"] .atlas-edge[data-type] { stroke:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg { background:Canvas; color:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg g circle { fill:Canvas; stroke:CanvasText; } .atlas-proof[data-composition="optical"] .atlas-figure svg g { fill:CanvasText; } }
 /* The figure note on Specimen C (owner, 15 December 2026): the asterisk sits on the figure's bottom-right corner on the
    deep ground; these override the Atlas's own summary and caption spacing, which are unlayered. */
@@ -99,4 +99,20 @@
 .atlas-proof .pc-figure-note > summary:focus-visible { outline:none; }
 .atlas-proof .pc-figure-note-body { padding:1rem 0 .5rem; }
 .atlas-proof .pc-figure-note-body > p { margin:0 0 1rem; }
-@media(max-width:600px) { .atlas-proof .atlas-figure-noted .pc-figure-note > summary { height:auto; } .atlas-proof .atlas-figure-noted .pc-figure-note-mark { position:static; } }
+
+/* At phone scale the optical study has an optional, scrollable close view.
+   Keep equal case sizes, the same fitted positions and the text alternative. */
+.atlas-mobile-choice { display:none; }
+.atlas-window:focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+#compare-frames article { margin-block:clamp(2rem,6svh,5rem); border-top:1px solid var(--line); }
+#compare-frames details[open] > div { max-width:46rem; padding:.25rem 1rem; background:var(--panel); margin:1rem 0; font-variant-numeric:tabular-nums; }
+#compare-frames details[open] > div + div { color:var(--holds); }
+@media(max-width:600px) {
+  .atlas-proof[data-composition="optical"] .atlas-window { overflow-x:auto; }
+  .atlas-proof[data-composition="optical"] .atlas-figure svg { display:block; height:auto; }
+  .atlas-proof[data-composition="optical"] .atlas-map-controls > :is(input,label), .atlas-mobile-choice { display:inline-block; }
+  .atlas-mobile-choice label { display:inline; cursor:pointer; }
+  .atlas-mobile-choice input:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+  .atlas-mobile-choice { padding-block:.75rem; }
+  .atlas-map-controls:has(#atlas-enlarge:checked) .atlas-window svg { min-width:40rem; }
+}

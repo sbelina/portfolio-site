@@ -61,7 +61,7 @@ test('sampling is deterministic, cumulative, bounded, and a broken clock shows e
 
 test('the retired homepage entrance leaves nothing behind: no beats, no masks, no boot script', async () => {
   const home = await readFile('dist/index.html', 'utf8')
-  const hero = home.slice(home.indexOf('class="pc-hero'), home.indexOf('class="pc-living"'))
+  const hero = home.slice(home.indexOf('class="pc-hero'), home.indexOf('class="pc-spiral"'))
   expect(hero.length).toBeGreaterThan(0)
   expect(hero).not.toMatch(/data-beat=|data-reveal=/)
   expect(home).not.toMatch(/data-entrance|pc-threshold/)

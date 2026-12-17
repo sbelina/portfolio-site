@@ -31,7 +31,7 @@ test('the homepage follows the owner’s order: professional evidence first, the
   expect(home).not.toContain('pc-interlude')
 })
 
-test('the hero sits on the observatory surface over the living field, which never adds sideways scrolling', async ({ browser }) => {
+test('the hero sits on the observatory surface over the spiral, which never adds sideways scrolling', async ({ browser }) => {
   // PC-EX-01 living-field candidate (13 December) replaced the Threshold as the homepage figure; the swirling cosmos
   // stays in the /lab/ intro. tests/living-field.spec.ts covers the field's motion, controls and fallbacks.
   for (const width of [320, 375, 768, 1440]) {
@@ -43,9 +43,9 @@ test('the hero sits on the observatory surface over the living field, which neve
       const hero = page.locator('.pc-hero')
       await expect(hero).toHaveAttribute('data-surface', 'observatory')
       await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
-      const figure = hero.locator('.pc-living')
+      const figure = hero.locator('.pc-spiral')
       await expect(figure).toHaveAttribute('data-mode', 'live')
-      await expect(figure.locator('.pc-living-canvas')).toBeVisible()
+      await expect(figure.locator('.pc-spiral-canvas')).toBeVisible()
       // The words come first and stay reachable.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect(hero.getByRole('link', { name: 'See the case studies' })).toBeVisible()

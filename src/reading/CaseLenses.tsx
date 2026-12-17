@@ -12,7 +12,7 @@ import { revisionOf } from '../construction/identity'
  * #lens-<id> links). A text version is always in the page. If the lenses do not match the released stages, only the
  * text is shown (fails closed).
  */
-export function CaseLenses({ blueprint, set }: { blueprint: Blueprint; set: CaseLensSet }) {
+export function CaseLenses({ blueprint, set, sourceHref = '#how-i-know' }: { blueprint: Blueprint; set: CaseLensSet; sourceHref?: string }) {
   const stages = blueprint.views[0].stages
   const subject: SubjectRef = { id: `${set.id}-subject`, revision: revisionOf(stages.map(stage => [stage.label, stage.note ?? ''])), evidenceKind: 'schematic', sourceIds: [] }
   const valid = checkSequence(set.lenses.map(lens => lensFrame(lens, subject)), new Set(stages.map(stage => stageId(stage.label)))).length === 0
@@ -26,7 +26,7 @@ export function CaseLenses({ blueprint, set }: { blueprint: Blueprint; set: Case
     return () => window.removeEventListener('hashchange', fromHash)
   }, [set])
   const textVersion = <details className="case-lenses-text"><summary>Text version</summary><ol>{set.lenses.map(lens => <li key={lens.id}>{lens.textEquivalent} <span className="case-lenses-caveat">{lens.caveat}</span></li>)}</ol><p>{set.caveat}</p></details>
-  const source = <a className="case-source-mark" href="#how-i-know">Source: How I know</a>
+  const source = <a className="case-source-mark" href={sourceHref}>Source: How I know</a>
   if (!valid) return <figure className="case-lenses pc-cobalt" id="lenses" data-valid="false"><h3>{set.heading}</h3>{textVersion}</figure>
   const lens = set.lenses[index]
   return <figure className="case-lenses pc-cobalt" id="lenses" aria-labelledby="case-lenses-title" data-subject={subject.revision} data-lens={enhanced ? lens.id : 'all'}>

@@ -315,8 +315,8 @@ test('A11 · the new surfaces pass axe at desktop and 320px: hero, specimens, le
     try {
       const page = await context.newPage()
       await page.goto(`${origin}/`)
-      // The living field, once live, with its console (tests/living-field.spec.ts covers it in full).
-      await expect(page.locator('.pc-living')).toHaveAttribute('data-mode', 'live')
+      // The spiral and its console on the current landing.
+      await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
       expect((await new AxeBuilder({ page }).include('.pc-hero').analyze()).violations, `${width} hero`).toEqual([])
       await page.goto(`${origin}/system/#construction`)
       expect((await new AxeBuilder({ page }).include('#construction').analyze()).violations, `${width} specimens`).toEqual([])

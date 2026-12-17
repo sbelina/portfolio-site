@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { SelectedInquiries, type Inquiry } from './SelectedInquiries'
+import { ProjectionStudy } from './ProjectionStudy'
 import { publicPath } from '../public-path'
 import type { Bounds } from '../construction/living-field'
 import type { Form, SpiralInput, SpiralMaterial, ZoneId } from '../construction/living-spiral'
@@ -16,7 +18,7 @@ import { describeObservation, requestConditions, type WeatherQuery } from './liv
 /** The two stills, one per composition, written by scripts/prerender.tsx from the same recipe as the live renderer. */
 export const spiralStillPaths = { wide: '/art/spiral/wide.svg', portrait: '/art/spiral/portrait.svg' } as const
 /** `origins`: the origination study's selections as the projection admitted them (scripts/prerender.tsx). */
-export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays }
+export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays; encounter?: boolean; inquiries?: Inquiry[] }
 
 const motionQuery = '(prefers-reduced-motion: reduce)'
 /** Above this width the spiral is the band's background, beside the words; below it, a figure of its own. */
@@ -32,6 +34,12 @@ const lowData = () => {
   try { return matchMedia('(prefers-reduced-data: reduce)').matches || !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData } catch { return false }
 }
 
+// The native fragment also works before hydration. Check the URL before the dynamic
+// import, since the first hydrated render still matches the full prerendered entrance.
+export function readingHome() {
+  return location.hash === '#spiral-reading' || new URLSearchParams(location.search).get('view') === 'read'
+}
+
 /**
  * The living spiral (13 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md): the band's figure. Complete without
  * JavaScript: the still for the visitor's screen, and the reading alternative after the band, which lists everything
@@ -40,7 +48,7 @@ const lowData = () => {
  * reading paths, form, the construction studies (Spiral · S01–S05), one bounded experiment in form, pause, the weather and its fixtures. The living field's rules hold: motion only when allowed and on screen, pause, the
  * frame budget, and the still on any failure.
  */
-export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralData; material?: SpiralMaterial }) {
+export function LivingSpiral({ data, material = 'instrument', homeActions }: { data: SpiralData; homeActions?: React.ReactNode; material?: SpiralMaterial }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
   const input = useMemo((): SpiralInput => ({ points: destinations, placements: spiralPlacements, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
@@ -52,6 +60,8 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
   const renderer = useRef<typeof import('./living-spiral-canvas') | null>(null)
   const [phase, setPhase] = useState<Phase>('still')
   const [cause, setCause] = useState<Cause | null>(null)
+  const [expanded, setExpanded] = useState(false)
+  const expandButton = useRef<HTMLButtonElement>(null)
   const [paused, setPaused] = useState(false)
   const [reduced, setReduced] = useState(false)
   const [lens, setLens] = useState<SpiralLens>('structure')
@@ -69,7 +79,9 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
   const [weather, setWeather] = useState<string>(fieldCopy.weather.idle)
   const weatherRequest = useRef<AbortController | null>(null)
 
+  const onHome = !!homeActions
   useEffect(() => {
+    if (onHome && readingHome()) return
     if (typeof ResizeObserver === 'undefined' || typeof IntersectionObserver === 'undefined' || typeof requestAnimationFrame === 'undefined') return
     let cancelled = false
     import('./living-spiral-canvas').then(module => {
@@ -80,7 +92,7 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
       setPaused(reduce); setReduced(reduce); setPhase('mounting')
     }).catch(() => { if (!cancelled) setCause('renderer') })
     return () => { cancelled = true }
-  }, [])
+  }, [onHome])
 
   const teardown = useRef<(() => void) | null>(null)
   useLayoutEffect(() => {
@@ -90,6 +102,11 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
       const box = stageElement.getBoundingClientRect(), width = box.width, height = box.height
       let wide = false
       try { wide = matchMedia(WIDE).matches } catch { /* narrow */ }
+      if (stageElement.hasAttribute('data-expanded')) return {
+        // The bed projects below the waist farther than the crown rises above it.
+        composition: wide ? 'wide' : 'narrow',
+        region: { left: 0, top: wide ? height * .035 : 0, right: width, bottom: wide ? height * .88 : height },
+      }
       if (!wide) return { composition: 'narrow', region: { left: 0, top: 0, right: width, bottom: height } }
       const band = stageElement.closest('.pc-spiral-band')
       const copy = band?.querySelector('.pc-spiral-copy')?.getBoundingClientRect(), caption = band?.querySelector('.pc-spiral-caption')?.getBoundingClientRect()
@@ -134,7 +151,20 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
   // The set of labels on the figure changes with the lens, the path and (on a phone) the zone: measure the ones shown.
   useEffect(() => { if (phase === 'live') controller.current?.measure() }, [phase, lens, path, zone, portrait])
 
+  // Reframe the same model. Keep the control anchored below the drawing, including on return.
+  const reframe = useRef(false)
+  useLayoutEffect(() => {
+    if (!reframe.current) return
+    reframe.current = false
+    controller.current?.measure()
+    expandButton.current?.focus({ preventScroll: true })
+    expandButton.current?.scrollIntoView({ block: 'end', behavior: 'instant' })
+  }, [expanded])
+  const changeFrame = () => { reframe.current = true; setExpanded(value => !value) }
+
   const ask = (query: WeatherQuery, place: string) => {
+    // A location prompt may resolve after the visitor has left the live view.
+    if (!controller.current) return
     weatherRequest.current?.abort()
     const request = new AbortController()
     weatherRequest.current = request
@@ -206,15 +236,17 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
   }
   const sources = lens !== 'knowledge' ? null : inspectedZone ? spiralCopy.sources.zone : caseOf ? spiralCopy.sources.case : target ? spiralCopy.sources.destination : null
 
-  return <figure className="pc-spiral" data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
+  return <figure className="pc-spiral" onKeyDown={event => {
+    if (data.encounter && expanded && event.key === 'Escape' && !event.defaultPrevented) changeFrame()
+  }} data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
     <a className="pc-spiral-bypass" href="#spiral-reading">{spiralCopy.bypass}</a>
-    <div className="pc-spiral-stage" ref={stage}>
+    <div className="pc-spiral-stage" ref={stage} data-expanded={live && expanded ? true : undefined}>
       <picture>
         <source media={PORTRAIT} srcSet={publicPath(spiralStillPaths.portrait)} width={750} height={1125}/>
         <img className="pc-spiral-still" src={publicPath(spiralStillPaths.wide)} alt={spiralCopy.still} width={1600} height={900} decoding="async"/>
       </picture>
       {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img" aria-label={spiralCopy.canvas}/> : null}
-      {live ? <nav className="pc-spiral-points" aria-label={spiralCopy.points}>
+      {live ? <nav hidden={expanded} className="pc-spiral-points" aria-label={spiralCopy.points}>
         {zoneOrder.map(id => <div key={id} className="pc-spiral-group">
           <button type="button" className="pc-spiral-zone" aria-pressed={zone === id} aria-label={spiralCopy.zoneHint(zoneNames[id])} {...pointer(zoneKey(id))} onClick={() => chooseZone(zone === id ? null : id)}>{zoneNames[id]}</button>
           <ul hidden={portrait && zone !== id} aria-label={spiralCopy.placedList(zoneNames[id])}>
@@ -233,66 +265,87 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
         </ol>)}
       </nav> : null}
     </div>
+    {homeActions ? <div className="pc-home-actions">{homeActions}</div> : null}
     {live ? <div className="pc-spiral-console" ref={consoleRef}>
       <div className="pc-spiral-panel">
-        <fieldset className="pc-spiral-set">
-          <legend>{spiralCopy.lenses}</legend>
-          {spiralLenses.map(id => <button type="button" key={id} aria-pressed={lens === id} onClick={() => chooseLens(id)}>{spiralLensCopy[id].label}</button>)}
-        </fieldset>
-        <p className="pc-spiral-detail" aria-live="polite">{spiralLensCopy[lens].detail}</p>
-        {lens === 'possibilities' ? <div className="pc-spiral-experiment">
-          <label>{spiralCopy.experiment.label} <input type="range" min={OPENING_RANGE[0] * 100} max={OPENING_RANGE[1] * 100} step={5} value={percent} aria-valuetext={spiralCopy.experiment.value(percent)} onChange={event => tryForm(Number(event.currentTarget.value) / 100)}/></label>
-          <output>{spiralCopy.experiment.value(percent)}</output>
-          <button type="button" disabled={opening === 1} onClick={() => tryForm(1)}>{spiralCopy.experiment.restore}</button>
-          <p aria-live="polite">{opening === 1 ? spiralCopy.experiment.none : spiralCopy.experiment.shown(percent)}</p>
-        </div> : null}
-        {lens === 'relationships' && data.paths.length ? <fieldset className="pc-spiral-set">
-          <legend>{spiralCopy.paths}</legend>
-          {data.paths.map(item => <button type="button" key={item.id} aria-pressed={chosen?.id === item.id} onClick={() => choosePath(item.id)}>{item.label}</button>)}
-        </fieldset> : null}
         <div className="pc-spiral-tools">
+          {data.encounter ? <button type="button" ref={expandButton} onClick={changeFrame}>
+            {expanded ? 'Return to the map' : 'View the spiral alone'}
+          </button> : null}
           {reduced ? null : <button type="button" onClick={() => { const next = !paused; setPaused(next); if (!next && cause === 'frame-budget') setCause(null); controller.current?.setPaused(next) }}>{paused ? spiralCopy.play : spiralCopy.pause}</button>}
           <button type="button" aria-pressed={zone === null} onClick={() => chooseZone(null)}>{spiralCopy.whole}</button>
           <button type="button" onClick={() => controller.current?.rotate(.28)}>{spiralCopy.rotate}</button>
           <button type="button" onClick={() => { controller.current?.resetView(); setZone(null); setInspected(null) }}>{spiralCopy.reset}</button>
         </div>
-        {/* Construction choices wait behind one disclosure, closed (DEC-15: the specimen offered too many choices at once). */}
-        <details className="pc-spiral-studies">
-          <summary>{spiralCopy.studies.title}</summary>
-          <fieldset className="pc-spiral-set">
-            <legend>{spiralCopy.form}</legend>
-            {forms.map(id => <button type="button" key={id} aria-pressed={form === id} onClick={() => { setForm(id); controller.current?.setForm(id) }}>{spiralCopy.forms[id]}</button>)}
-          </fieldset>
-          <div className="pc-spiral-tools"><label>{spiralCopy.detail} <select value={quality} onChange={event => { const value = event.currentTarget.value === 'light' ? 'light' : 'full'; setQuality(value); controller.current?.setQuality(value) }}><option value="full">Full</option><option value="light">Light</option></select></label></div>
-          <p>{spiralCopy.studies.intro}</p>
-          {spiralStudyIds.map(key => <fieldset key={key} className="pc-spiral-set">
-            <legend>{spiralStudyCopy[key].code} · {spiralStudyCopy[key].label}</legend>
-            {(SPIRAL_STUDIES[key] as readonly string[]).map(choice => <button type="button" key={choice} aria-pressed={studies[key] === choice} onClick={() => study(key, choice as SpiralStudies[typeof key])}>
-              {(spiralStudyCopy[key].choices as Record<string, { label: string }>)[choice].label}{SPIRAL_BASELINE[key] === choice ? <span className="pc-spiral-baseline"> {spiralCopy.studies.baseline}</span> : null}
-            </button>)}
-          </fieldset>)}
-          <div className="pc-spiral-tools">
-            <button type="button" onClick={() => studyAll(SPIRAL_BASELINE)}>{spiralCopy.studies.restore}</button>
-            <button type="button" onClick={() => studyAll(SPIRAL_DEFAULTS)}>{spiralCopy.studies.candidates}</button>
-          </div>
-          <p className="pc-spiral-detail" aria-live="polite">{studied ? studyLine(studied) : null}</p>
-        </details>
         {reduced ? <p className="pc-spiral-motion">{spiralCopy.reduced}</p> : cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
-        <div className="pc-spiral-weather">
-          <button type="button" onClick={askMadison}>{fieldCopy.weather.madison}</button>
-          <button type="button" onClick={askLocal}>{fieldCopy.weather.local}</button>
-          {lens === 'conditions' ? <fieldset className="pc-spiral-set pc-spiral-fixtures">
-            <legend>{spiralCopy.fixtures.title}</legend>
-            {(Object.keys(spiralFixtures) as SpiralFixture[]).map(id => <button type="button" key={id} onClick={() => applyFixture(id)}>{spiralFixtures[id].label}</button>)}
+        {data.encounter && chosen ? <>
+          <div className="pc-spiral-tools">
+            <button type="button" aria-pressed={!expanded && lens === 'relationships'} onClick={() => {
+              if (expanded) changeFrame()
+              chooseLens(expanded || lens !== 'relationships' ? 'relationships' : 'structure')
+            }}>Trace a reading path</button>
+            <button type="button" aria-pressed={form === 'vortex'} onClick={() => {
+              const next = form === 'cone' ? 'vortex' : 'cone'
+              setForm(next); controller.current?.setForm(next)
+            }}>Open into a vortex</button>
+          </div>
+          <p className="pc-spiral-detail" role="status">{form === 'cone' ? 'Cone' : 'Vortex'} · {lens === 'relationships'
+            ? chosen.label + ' · ' + chosen.cases.map(entry => entry.name).join(' → ')
+            : 'Change the form. The destinations and reading order stay the same.'}</p>
+        </> : null}
+        <SpiralOptions compact={data.encounter}>
+          <fieldset className="pc-spiral-set">
+            <legend>{spiralCopy.lenses}</legend>
+            {spiralLenses.map(id => <button type="button" key={id} aria-pressed={lens === id} onClick={() => chooseLens(id)}>{spiralLensCopy[id].label}</button>)}
+          </fieldset>
+          <p className="pc-spiral-detail" aria-live="polite">{spiralLensCopy[lens].detail}</p>
+          {lens === 'possibilities' ? <div className="pc-spiral-experiment">
+            <label>{spiralCopy.experiment.label} <input type="range" min={OPENING_RANGE[0] * 100} max={OPENING_RANGE[1] * 100} step={5} value={percent} aria-valuetext={spiralCopy.experiment.value(percent)} onChange={event => tryForm(Number(event.currentTarget.value) / 100)}/></label>
+            <output>{spiralCopy.experiment.value(percent)}</output>
+            <button type="button" disabled={opening === 1} onClick={() => tryForm(1)}>{spiralCopy.experiment.restore}</button>
+            <p aria-live="polite">{opening === 1 ? spiralCopy.experiment.none : spiralCopy.experiment.shown(percent)}</p>
+          </div> : null}
+          {lens === 'relationships' && data.paths.length ? <fieldset className="pc-spiral-set">
+            <legend>{spiralCopy.paths}</legend>
+            {data.paths.map(item => <button type="button" key={item.id} aria-pressed={chosen?.id === item.id} onClick={() => choosePath(item.id)}>{item.label}</button>)}
           </fieldset> : null}
-          <p role="status">{weather}</p>
-          <p className="pc-spiral-note">{fieldCopy.weather.note}</p>
-        </div>
+          <details className="pc-spiral-studies">
+            <summary>{spiralCopy.studies.title}</summary>
+            <fieldset className="pc-spiral-set">
+              <legend>{spiralCopy.form}</legend>
+              {forms.map(id => <button type="button" key={id} aria-pressed={form === id} onClick={() => { setForm(id); controller.current?.setForm(id) }}>{spiralCopy.forms[id]}</button>)}
+            </fieldset>
+            <div className="pc-spiral-tools"><label>{spiralCopy.detail} <select value={quality} onChange={event => { const value = event.currentTarget.value === 'light' ? 'light' : 'full'; setQuality(value); controller.current?.setQuality(value) }}><option value="full">Full</option><option value="light">Light</option></select></label></div>
+            <p>{spiralCopy.studies.intro}</p>
+            {spiralStudyIds.map(key => <fieldset key={key} className="pc-spiral-set">
+              <legend>{spiralStudyCopy[key].code} · {spiralStudyCopy[key].label}</legend>
+              {(SPIRAL_STUDIES[key] as readonly string[]).map(choice => <button type="button" key={choice} aria-pressed={studies[key] === choice} onClick={() => study(key, choice as SpiralStudies[typeof key])}>
+                {(spiralStudyCopy[key].choices as Record<string, { label: string }>)[choice].label}{SPIRAL_BASELINE[key] === choice ? <span className="pc-spiral-baseline"> {spiralCopy.studies.baseline}</span> : null}
+              </button>)}
+            </fieldset>)}
+            <div className="pc-spiral-tools">
+              <button type="button" onClick={() => studyAll(SPIRAL_BASELINE)}>{spiralCopy.studies.restore}</button>
+              <button type="button" onClick={() => studyAll(SPIRAL_DEFAULTS)}>{spiralCopy.studies.candidates}</button>
+            </div>
+            <p className="pc-spiral-detail" aria-live="polite">{studied ? studyLine(studied) : null}</p>
+          </details>
+          <div className="pc-spiral-weather">
+            <button type="button" onClick={askMadison}>{fieldCopy.weather.madison}</button>
+            <button type="button" onClick={askLocal}>{fieldCopy.weather.local}</button>
+            {lens === 'conditions' ? <fieldset className="pc-spiral-set pc-spiral-fixtures">
+              <legend>{spiralCopy.fixtures.title}</legend>
+              {(Object.keys(spiralFixtures) as SpiralFixture[]).map(id => <button type="button" key={id} onClick={() => applyFixture(id)}>{spiralFixtures[id].label}</button>)}
+            </fieldset> : null}
+            <p role="status">{weather}</p>
+            <p className="pc-spiral-note">{fieldCopy.weather.note}</p>
+          </div>
+        </SpiralOptions>
       </div>
       <div className="pc-spiral-inspector">
         <p className="pc-spiral-kind">{inspectedZone ? spiralCopy.zoneKind : caseOf ? spiralCopy.caseKind : target ? spiralCopy.pointKind : spiralCopy.orientation.kind}</p>
-        <p className="pc-spiral-title">{inspectedZone ? zoneNames[inspectedZone] : caseOf ? caseOf.name : target ? target.label : spiralCopy.orientation.title}</p>
-        {inspectedZone ? <p>{zoneDescriptions[inspectedZone]}</p>
+        <p className="pc-spiral-title">{expanded ? 'The construction alone' : inspectedZone ? zoneNames[inspectedZone] : caseOf ? caseOf.name : target ? target.label : spiralCopy.orientation.title}</p>
+        {expanded ? <p>Drag or use the arrow keys on the spiral to turn it. Return to the map for the names and links.</p>
+          : inspectedZone ? <p>{zoneDescriptions[inspectedZone]}</p>
           : caseOf && pathOf ? <p>{spiralCopy.inPath(pathOf.label, pathOf.cases.indexOf(caseOf) + 1, pathOf.cases.length)}</p>
           : target ? <><p>{target.description}</p>{sectionLabel ? <p>{spiralCopy.memberOf(sectionLabel)}</p> : null}<p>{spiralCopy.placed(zoneNames[spiralPlacements[target.id]])}</p></>
           : <p>{spiralCopy.orientation.text}</p>}
@@ -300,8 +353,15 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
         <p className="pc-spiral-status">{spiralCopy.status}</p>
       </div>
     </div> : null}
-    <figcaption className="pc-spiral-caption">{spiralCopy.label}</figcaption>
+    <figcaption className="pc-spiral-caption">{data.encounter ? 'Living spiral · An expressive model. Positions guide navigation and carry no classification.' : spiralCopy.label}</figcaption>
   </figure>
+}
+
+function SpiralOptions({ compact, children }: { compact?: boolean; children: React.ReactNode }) {
+  return compact ? <details className="pc-spiral-studies">
+    <summary>Explore lenses, construction and weather</summary>
+    {children}
+  </details> : <>{children}</>
 }
 
 /**
@@ -309,10 +369,10 @@ export function LivingSpiral({ data, material = 'instrument' }: { data: SpiralDa
  * The domains and the destinations are listed apart: a destination's height is where to find it in the figure, said
  * beside it, not membership of a domain (Sami Belina, 14 December 2026).
  */
-function SpiralReading({ data }: { data: SpiralData }) {
+export function SpiralReading({ data }: { data: SpiralData }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
-  return <section className="pc-section pc-spiral-reading" id="spiral-reading" aria-labelledby="pc-spiral-reading">
+  return <section className="pc-section pc-spiral-reading" id="spiral-reading" tabIndex={-1} aria-labelledby="pc-spiral-reading">
     <h2 id="pc-spiral-reading"><Stressed text={spiralCopy.reading.title} heading/></h2>
     <p>{spiralCopy.reading.intro}</p>
     <h3><Stressed text={spiralCopy.reading.domainsTitle} heading/></h3>
@@ -342,45 +402,80 @@ function SpiralReading({ data }: { data: SpiralData }) {
   </section>
 }
 
+// One entrance renderer for the ordinary homepage and the comparison study.
+export function SpiralEntrance({ spiral, band, home, controls, reading = false }: {
+  spiral: SpiralData; band: BandComposition; home?: React.ReactNode; controls?: React.ReactNode; reading?: boolean
+}) {
+  const origins = spiral.origins ?? {}
+  const title = home ? 'index-title' : 'pc-spiral-title'
+  return (
+    <section className="pc-spiral-band" data-reading={reading || undefined} aria-labelledby={title} data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
+      <div className="pc-spiral-copy">
+        {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
+        <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span className="pc-identity-role">{professionalIdentity}</span></p>
+        <HeroLead intro={band.intro} origins={origins}/>
+        <h1 id={title}><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
+        {home ? null : <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a>
+          {spiral.encounter ? <a className="pc-text-link" href="#spiral-reading">Read without the spiral</a> : null}
+          {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
+        </p>}
+        {controls}
+      </div>
+      {reading ? <div className="pc-home-actions">{home}</div>
+        : <LivingSpiral data={spiral} material={band.material} homeActions={home}/>}
+    </section>
+  )
+}
+
 /**
  * The specimen page (/system/living-spiral/, noindex): the band as the homepage entrance could carry it (identity,
  * Sami Belina's headline, the two actions and the spiral), then the reading alternative, how it is built, the origination study
- * (PC-WD-04 Structural Revision v3 §3.3), the decision history and what is still open. It is a specimen for review; the homepage is unchanged.
+ * (PC-WD-04 Structural Revision v3 §3.3), the decision history and what is still open. Only the study exposes the comparison controls.
  */
 export function SpiralSpecimen({ data }: { data?: SpiralData }) {
   const spiral = data ?? { caseCount: 0, paths: [] }
   // The band as built unless Specimen A or the origination study composes it otherwise, live.
-  const [band, setBand] = useState<BandComposition>(BAND_AS_BUILT)
+  const [band, setBand] = useState<BandComposition>(spiral.encounter ? BAND_PROPOSED_ORIGIN : BAND_AS_BUILT)
   const origins = spiral.origins ?? {}
   const hero: HeroComposition = { intro: band.intro, headline: band.headline }
   return <>
-    <p className="pc-kicker pc-spiral-specimen">{spiralCopy.kicker} · <a href={publicPath('/system/field-studies/')}>{spiralCopy.studiesLink}</a> · <a href={publicPath('/system/question-field/')}>{spiralCopy.questionsLink}</a></p>
-    <BandControls band={band} setBand={setBand} origins={origins}/>
-    <section className="pc-spiral-band" aria-labelledby="pc-spiral-title" data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
-      <div className="pc-spiral-copy">
-        {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
-        <p className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span aria-hidden="true">·</span> {professionalIdentity}</p>
-        <HeroLead intro={band.intro} origins={origins}/>
-        <h1 id="pc-spiral-title"><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
-        <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a></p>
-      </div>
-      <LivingSpiral data={spiral} material={band.material}/>
-    </section>
+    {!spiral.encounter ? <>
+      <p className="pc-kicker pc-spiral-specimen">{spiralCopy.kicker} · <a href={publicPath('/system/field-studies/')}>{spiralCopy.studiesLink}</a> · <a href={publicPath('/system/question-field/')}>{spiralCopy.questionsLink}</a></p>
+      <BandControls band={band} setBand={setBand} origins={origins}/>
+    </> : null}
+    <SpiralEntrance spiral={spiral} band={band} controls={spiral.encounter ? <BandControls compact band={band} setBand={setBand} origins={origins}/> : null}/>
+    {spiral.encounter ? <SelectedInquiries items={spiral.inquiries ?? []}/> : null}
+    {spiral.encounter ? <section className="pc-section" aria-labelledby="trace-title">
+      <h2 id="trace-title">What changes with the point of view?</h2>
+      <p><a href={publicPath('/practice/')}>Follow a change from Test to Show to Enable</a>. Or <a href={publicPath('/writing/#how-i-got-here')}>see where geometry meets poetry</a>.</p>
+      <p><a href={publicPath('/system/question-field/')}>Rearrange the investigations by question</a> or <a href={publicPath('/system/compositions/atlas-of-inquiry/#map-title')}>compare six invented cases in the Atlas</a>.</p>
+      <a className="pc-text-link" href="#entanglement">Investigate a crossing from another angle ↓</a>
+    </section> : null}
+    {spiral.encounter ? <ProjectionStudy/> : null}
     <SpiralReading data={spiral}/>
-    <section className="pc-section" aria-labelledby="pc-spiral-built">
-      <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
-      <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
-    </section>
-    <OriginationStudy origins={origins} hero={hero} setHero={next => setBand(now => ({ ...now, ...next }))}/>
-    <section className="pc-section" aria-labelledby="pc-spiral-history">
-      <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
-      <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
-    </section>
-    <section className="pc-section" aria-labelledby="pc-spiral-open">
-      <h2 id="pc-spiral-open"><Stressed text={spiralCopy.open.title} heading/></h2>
-      <ul>{spiralCopy.open.items.map(item => <li key={item}>{item}</li>)}</ul>
-    </section>
+    <ConstructionNotes compact={spiral.encounter}>
+      <section className="pc-section" aria-labelledby="pc-spiral-built">
+        <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
+        <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+      </section>
+      <OriginationStudy origins={origins} hero={hero} setHero={next => setBand(now => ({ ...now, ...next }))}/>
+      <section className="pc-section" aria-labelledby="pc-spiral-history">
+        <h2 id="pc-spiral-history"><Stressed text={spiralCopy.history.title} heading/></h2>
+        <ul>{spiralCopy.history.items.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
+      <section className="pc-section" aria-labelledby="pc-spiral-open">
+        <h2 id="pc-spiral-open"><Stressed text={spiralCopy.open.title} heading/></h2>
+        <ul>{spiralCopy.open.items.map(item => <li key={item}>{item}</li>)}</ul>
+      </section>
+    </ConstructionNotes>
   </>
+}
+
+function ConstructionNotes({ compact, children }: { compact?: boolean; children: React.ReactNode }) {
+  return compact ? <details className="pc-spiral-studies">
+    <summary>Construction, editorial choices and open questions</summary>
+    {children}
+  </details> : <>{children}</>
 }
 
 /** The band as a whole (Specimen A): the introduction, how the H1 is set, the figure's material and the labels. */
@@ -406,7 +501,7 @@ const bandProperties = ['intro', 'headline', 'material', 'labels'] as const
  * and a live line saying what differs from the band as built (Creative and Experiential Amendment §19). Shown once
  * JavaScript runs; without it the band is as built and a note says so.
  */
-function BandControls({ band, setBand, origins }: { band: BandComposition; setBand: (next: BandComposition) => void; origins: OriginDisplays }) {
+function BandControls({ band, setBand, origins, compact }: { compact?: boolean; band: BandComposition; setBand: (next: BandComposition) => void; origins: OriginDisplays }) {
   const [enhanced, setEnhanced] = useState(false)
   useEffect(() => setEnhanced(true), [])
   const label = (property: typeof bandProperties[number], value: string) => (compositionCopy[property === 'intro' ? 'intros' : property === 'headline' ? 'headlines' : property === 'material' ? 'materials' : 'labels'] as Record<string, string>)[value]
@@ -414,6 +509,14 @@ function BandControls({ band, setBand, origins }: { band: BandComposition; setBa
   const same = (preset: Readonly<BandComposition>) => bandProperties.every(property => band[property] === preset[property])
   // An introduction is offered only where the projection admitted its statement.
   const available = (intro: IntroId) => intro === 'none' || !!origins[intro.startsWith('principle') ? 'hero:principle' : 'hero:lead']
+  if (compact) return enhanced && available('philosophy') ? <details className="pc-spiral-studies">
+    <summary>Compare introductions</summary>
+    <fieldset className="pc-spiral-set">
+      <legend>Lead</legend>
+      {([['Orange', BAND_PROPOSED_ORIGIN], ['Ink', BAND_PROPOSED], ['Headline alone', { ...BAND_PROPOSED, intro: 'none' }]] as const).map(([name, preset]) =>
+        <button type="button" key={name} aria-pressed={same(preset)} onClick={() => setBand(preset)}>{name}</button>)}
+    </fieldset>
+  </details> : null
   // Three whole compositions first; one property at a time only on request (disclosure in stages, DEC-15).
   return <div className="pc-composition" role="group" aria-labelledby="pc-composition-title">
     <p className="pc-composition-title" id="pc-composition-title">{compositionCopy.summary}</p>

@@ -280,3 +280,16 @@ test('a tap on Back a step goes back and does not also reach the field as a step
     await expect(scene).toHaveAttribute('data-stage', '1')
   } finally { await context.close() }
 })
+
+test('touch Skip closes once and returns to the experiment without activating the header underneath', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 375, height: 820 }, hasTouch: true, reducedMotion: 'reduce' })
+  try {
+    const page = await context.newPage()
+    await openPiece(page, 'tap')
+    await page.getByRole('button', { name: 'Skip introduction', exact: true }).tap()
+    await expect(page.getByRole('button', { name: start, exact: true })).toBeFocused()
+    await expect(page).toHaveURL(origin + '/lab/')
+    await pressStart(page, 'tap')
+    await expect(page.getByRole('region', { name: introduction })).toHaveAttribute('data-intro-phase', 'question')
+  } finally { await context.close() }
+})

@@ -122,31 +122,40 @@
   .pc-cfield-layers label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; font-weight: 650; cursor: pointer; }
   .pc-cfield-layers input { width: 1.1rem; height: 1.1rem; accent-color: var(--signal); }
   .pc-cfield-grid { display: grid; gap: var(--space-5); }
-  .pc-cfield-stage { position: relative; aspect-ratio: 16 / 11; background: var(--paper); color: var(--ink); box-shadow: var(--elevation-2); container-type: inline-size; overflow: hidden; }
-  .pc-cfield-sky { position: absolute; left: 6%; top: 4%; width: 88%; height: 92%; overflow: visible; }
+  .pc-cfield-figure { min-width: 0; container-type:inline-size; }
+  .pc-cfield-stage { position: relative; min-height: 26rem; aspect-ratio: 16 / 11; width: 100%; background: var(--paper); color: var(--ink); box-shadow: var(--elevation-2); container-type: inline-size; overflow: hidden; }
+  .pc-cfield-sky { position: absolute; left: 6%; top: 4%; width: 88%; height: 80%; overflow: visible; }
   .pc-cfield-dust { fill: var(--line); }
   .pc-cfield-edge { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .pc-cfield-edge[data-layer="thinking"] { stroke: var(--soft-line); stroke-dasharray: 2 4; }
   .pc-cfield-edge[data-layer="archive"] { stroke: var(--soft-line); stroke-dasharray: 1 5; }
   .pc-cfield-stage[data-selected] .pc-cfield-edge { stroke: var(--soft-line); }
   .pc-cfield-stage[data-selected] .pc-cfield-edge[data-lit] { stroke: var(--signal-art); stroke-width: 1.5; stroke-dasharray: none; }
-  .pc-cfield-points { list-style: none; margin: 0; padding: 0; position: absolute; inset: 4% 6%; }
+  .pc-cfield-points { list-style: none; margin: 0; padding: 0; position: absolute; inset: 4% 6% 16%; }
   .pc-cfield-points li { position: absolute; --depth: 16px; transform: translate(calc(-50% + var(--px, 0) * var(--depth)), calc(-50% + var(--py, 0) * var(--depth))); }
   .pc-cfield-points li[data-layer="thinking"] { --depth: 9px; }
   .pc-cfield-points li[data-layer="archive"] { --depth: 4px; }
-  .pc-cfield-points button { display: grid; justify-items: center; gap: 2px; min-width: 32px; min-height: 32px; padding: 2px 4px; border: 0; background: transparent; color: var(--ink); cursor: pointer; font: 11px/1.15 var(--font-main); text-align: center; }
+  .pc-cfield-points button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; color: var(--ink); cursor: pointer; font: 11px/1.15 var(--font-main); text-align: center; }
   .pc-cfield-points button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
   .pc-cfield-mark { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
   [data-kind="project"] .pc-cfield-mark { width: 11px; height: 11px; background: var(--signal-art); }
   [data-kind="origin"] .pc-cfield-mark { background: var(--sage); }
   [data-kind="writing"] .pc-cfield-mark, [data-kind="archive"] .pc-cfield-mark { background: transparent; border: 1px solid var(--ink); }
   .pc-cfield-points li[data-layer="archive"] .pc-cfield-mark { width: 4px; height: 4px; }
-  .pc-cfield-name { max-width: 12ch; color: var(--muted); }
-  [data-kind="tag"] .pc-cfield-name { white-space: nowrap; max-width: none; }
+  /* Keep the mark on its edge endpoint even when the label wraps. The ground
+     under letters stays opaque when bright lines pass through a connection. */
+  .pc-cfield-name { position:absolute; top:calc(50% + 8px); width:max-content; max-width:14ch; color:var(--muted); background:var(--paper); }
+  .pc-cfield-points [data-align="left"] .pc-cfield-name { left:0; text-align:left; }
+  .pc-cfield-points [data-align="right"] .pc-cfield-name { right:0; text-align:right; }
+  .pc-cfield-points li:is(:focus-within,:hover) { z-index:1; }
+  .pc-cfield-stage li button:is(:focus-visible,:hover) .pc-cfield-name { display:block; visibility:visible; }
+  .pc-cfield-picker { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:var(--space-3); margin-top:var(--space-3); }
+  .pc-cfield-picker select { width:100%; min-width:0; min-height:44px; padding:var(--space-2); font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); }
+  [data-kind="tag"] .pc-cfield-name { max-width:18ch; overflow-wrap:anywhere; }
   /* Topics from deeper layers name themselves only when traced, so the field stays legible. */
-  .pc-cfield-stage li[data-kind="tag"]:not([data-layer="core"]):not([data-near]) .pc-cfield-name { display: none; }
+  .pc-cfield-stage li[data-kind="tag"]:not([data-layer="core"]):not([data-near]) button:not(:hover,:focus-visible) .pc-cfield-name { display: none; }
   [data-kind="project"] .pc-cfield-name { color: var(--ink); font-weight: 600; }
-  .pc-cfield-stage[data-selected] li:not([data-near]) .pc-cfield-name { visibility: hidden; }
+  .pc-cfield-stage[data-selected] li:not([data-near]) button:not(:hover,:focus-visible) .pc-cfield-name { visibility: hidden; }
   .pc-cfield-stage[data-selected] li[data-near] .pc-cfield-name { color: var(--ink); }
   .pc-cfield-points button[aria-pressed="true"] .pc-cfield-mark { box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--signal-art); }
   .pc-cfield-caption { margin: var(--space-2) 0 0; font: var(--step--1)/1.3 var(--font-main); color: var(--muted); }
@@ -160,8 +169,15 @@
   .pc-cfield-list li { display: grid; gap: var(--space-1); border-top: 1px solid var(--soft-line); padding-top: var(--space-2); }
   .pc-cfield-list span { color: var(--muted); font-size: var(--step--1); }
   @media (min-width: 1000px) { .pc-cfield-grid { grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr); align-items: start; } }
-  /* Too narrow for every name: only the traced points keep theirs. */
-  @container (max-width: 620px) { .pc-cfield-stage li:not([data-near]):not([data-kind="project"]) .pc-cfield-name { display: none; } .pc-cfield-points button { font-size: 10px; } }
+  /* On narrow screens, retain the selected point and reveal others on focus.
+     The picker and trace panel supply the full names independently. */
+  @container (max-width: 620px) {
+    .pc-cfield-stage li:not([data-kind="project"]) button:not(:focus-visible,:hover,[aria-pressed="true"]) .pc-cfield-name { display:none; }
+    .pc-cfield-picker { grid-template-columns:minmax(0,1fr); }
+    .pc-cfield-points button { width:24px; height:24px; }
+    .pc-cfield-name { max-width:min(14ch, 30cqw); }
+    .pc-cfield-points [data-kind="project"][data-align="right"] .pc-cfield-name { top:auto; bottom:calc(50% + 9px); right:-12px; }
+  }
   /* ── Folded cards: optional depth on the homepage (native details, each independent) ── */
   .pc-folds { display: grid; gap: var(--space-4); }
   .pc-folds > .pc-kicker { margin: 0; }
@@ -499,4 +515,45 @@
   .pc-essay-byline { color: var(--muted); margin-bottom: var(--space-6); }
   .pc-essay-byline strong { color: var(--ink); }
   .pc-essay-back { margin-top: var(--space-7); }
+}
+
+@layer pc-components {
+  /* Take the page measure only for the instrument or interlude. Adjacent
+     sections retain their original reading measure. */
+  :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) { --document-measure: none; }
+  :is(.pc-document--practice, .pc-document--writing, .pc-document--observatory, .pc-document--encounter) > :not(.pc-interlude, .pc-tse, .pc-cfield, .pc-inquiries, .pc-spiral-band, #entanglement) { max-width: min(100%, 60rem); }
+  .pc-document--writing .pc-interlude {
+    --interlude-space: clamp(3.5rem, 12svh, 10rem);
+    --quote-size: clamp(2rem, 4.6vw, 4.25rem);
+  }
+  #entanglement { --question-size: clamp(2rem, 4.6vw, 4.75rem); }
+  .pc-document--observatory .pc-cfield > p { max-width: 64ch; }
+  .pc-document--observatory .pc-cfield-grid { gap: var(--space-6); }
+  .pc-document--practice .pc-tse { margin-block: clamp(2rem, 6svh, 5rem); }
+  .pc-document--practice .pc-tse-text h3 { font-size: clamp(2.5rem, 5vw, 5rem); letter-spacing: -.05em; }
+  @media (min-width: 62rem) {
+    .pc-document--practice .pc-tse-stage { grid-template-columns: minmax(0, 2.2fr) minmax(19rem, 1fr); align-items: center; gap: var(--space-6); }
+  }
+}
+
+@layer pc-components {
+  .pc-document--practice .pc-tse-figure {
+    --pool: var(--sage);
+    background: radial-gradient(ellipse at var(--centre, 50%) 50%, color-mix(in oklab, var(--pool) 10%, var(--paper)), var(--paper) 65%);
+    border-block: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .pc-document--practice [data-step="1"] .pc-tse-figure { --pool: var(--signal-art); --centre: 68%; }
+  .pc-document--practice [data-step="2"] .pc-tse-figure { --centre: 80%; }
+  .pc-document--writing .pc-interlude-inner:has(.pc-interlude-steps[open]) {
+    --interlude-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    --quote-size: clamp(1.8rem, 3vw, 3rem);
+    align-items: start;
+  }
+  .pc-document--writing .pc-interlude-figure:has(.pc-interlude-steps[open]) .pc-interlude-meet {
+    filter: drop-shadow(0 0 6px var(--signal-art));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pc-document--writing .pc-interlude-inner { transition: grid-template-columns .4s var(--ease-out); }
+  }
 }

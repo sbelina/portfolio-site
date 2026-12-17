@@ -1,4 +1,5 @@
 import React, { type ReactNode } from 'react'
+import { professionalIdentity } from '../content/recruiter'
 import { PublicNavigation } from '../components/PublicNavigation'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { usePublicHeader } from '../components/usePublicHeader'
@@ -8,7 +9,7 @@ import { publicPath } from '../public-path'
  * Current-edition chrome; historical replay bytes never import this component. `covered`: the Observatory's intro
  * piece is open, so the page beneath takes no focus or clicks (only the skip link stays usable, and it also closes the piece).
  */
-export function CurrentShell({ route, children, surface = 'paper', onSkipIntro, inquirySpace = false, covered = false }: { route: string; children: ReactNode; surface?: 'paper' | 'observatory'; onSkipIntro?: () => void; covered?: boolean; inquirySpace?: boolean }) {
+export function CurrentShell({ route, children, surface = 'observatory', onSkipIntro, inquirySpace = false, covered = false }: { route: string; children: ReactNode; surface?: 'paper' | 'observatory'; onSkipIntro?: () => void; covered?: boolean; inquirySpace?: boolean }) {
   const { header, compactHeader, headerMeasured, oversizedHeader } = usePublicHeader()
   const mainId = route === '/' ? 'index' : 'content'
   return <div className="pc-site" data-surface={surface}>
@@ -19,7 +20,7 @@ export function CurrentShell({ route, children, surface = 'paper', onSkipIntro, 
     </header>
     <main id={mainId} inert={covered || undefined} className="pc-main" tabIndex={-1}>{children}</main>
     <footer inert={covered || undefined} className="pc-footer site-footer build-index-footer">
-      <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>
+      <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina{route !== '/' && route !== '/about/' ? <> · {professionalIdentity}</> : null}</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>
       <ExperimentNote inquirySpace={inquirySpace}/>
     </footer>
   </div>

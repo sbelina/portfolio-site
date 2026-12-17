@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { homeTitle, homeDescription, personSchema, siteOrigin } from '../scripts/seo'
-import { homeHeadlineText, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
 import { caseNames, selectedSlugs } from '../src/content/primary-evidence'
 
 // 19 November professional alignment (docs/codex/NOV-19-PROFESSIONAL-ALIGNMENT.md).
@@ -9,11 +9,11 @@ const origin = 'http://127.0.0.1:4175'
 
 test('identity is consistent across the homepage, title and description', async () => {
   // The identity and the line under it (owner, 8 December), and the four functions (directive §6).
-  expect(professionalIdentity).toBe('Human-Centered Research & Evaluation Specialist')
+  expect(professionalIdentity).toBe('Human Systems Strategist & Applied Polymath')
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
   expect(professionalFunctions).toEqual(['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription).toBe(`Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`)
+  expect(homeDescription).toBe(`Sami Belina, ${professionalIdentity}. I investigate what exists to discover what else is possible.`)
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)
@@ -38,13 +38,13 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       // under them marks every destination, those included (owner's candidate, 13 December).
       expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
       expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Professional experience', '/about/#about-history-title'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
-      expect(await page.locator('.pc-hero-copy a[href*="/lab/"]').count()).toBe(0)
+      expect(await page.locator('.pc-spiral-copy a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
 })
 
 test('four selected investigations, each led by its professional descriptor, with status, evidence and a descriptive link', async ({ page }) => {
-  await page.goto(`${origin}/`)
+  await page.goto(`${origin}/#selected-work`)
   const section = page.getByRole('region', { name: 'Selected investigations' })
   // An unordered list in editorial order: Claims, Vote Huntsville, brand trust, AI accessibility (directive §5).
   expect(selectedSlugs).toEqual(['claims-operations', 'civic-service', 'brand-research', 'accessibility-ai'])
@@ -78,7 +78,10 @@ test('the homepage follows the directive’s order and budget: one classificatio
     const at = (text: string) => headings.indexOf(text)
     const order = ['Selected investigations', 'Or follow one of two paths through the work', 'Capabilities and deliverables.', 'The domain changes; the investigative practice remains.', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments', 'Before the next costly fix, understand the problem.']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
-    expect(await page.locator('main h2').allInnerTexts()).toHaveLength(5)
+    // C3 adds the text route and four integrated findings before the five original sections.
+    await expect(page.locator('.pc-home-reading h2')).toHaveCount(1)
+    await expect(page.locator('.pc-inquiries h2')).toHaveCount(4)
+    await expect(page.locator('main h2:not(.pc-home-reading h2, .pc-inquiries h2)')).toHaveCount(5)
     // Each framework appears once, folded below the professional evidence.
     expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)
     expect(headings.filter(text => /Related\. Not equivalent\./.test(text))).toHaveLength(1)
@@ -169,11 +172,11 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Human-Centered Research &amp; Evaluation Specialist', 'I help organizations catch problems early and fix the real cause.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Human Systems Strategist &amp; Applied Polymath', 'I investigate what exists to discover what else is possible.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
   expect(words).not.toContain('Applied Research &amp; Systems Strategist')
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('content="Producing Curiosity by Sami Belina, Human-Centered Research &amp; Evaluation Specialist. I help organizations catch problems early')
+  expect(home).toContain('content="Producing Curiosity by Sami Belina, Human Systems Strategist &amp; Applied Polymath. I investigate what exists to discover what else is possible.')
   const png = await readFile('dist/social-preview.png')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })

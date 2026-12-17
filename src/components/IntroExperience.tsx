@@ -280,7 +280,9 @@ export function IntroExperience({ forceReplayKey, onComplete, diveMode = 'automa
       data-intro-phase={phase}
     >
       <div className="intro-stage">
-        <button className="skip-link" type="button" onClick={skip} onPointerUp={(event) => {
+        {/* The Observatory must keep its overlay until click, or the wordmark underneath receives the tap.
+            The legacy swipe sequence can suppress that click, so preserve its touch release behavior. */}
+        <button className="skip-link" type="button" onClick={skip} onPointerUp={explicitDive ? undefined : event => {
           if (event.pointerType === 'touch') {
             event.preventDefault()
             skip()

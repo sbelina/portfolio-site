@@ -534,7 +534,7 @@
    "intended_purpose": "homepage title and search description",
    "EI_dimension": "EI4",
    "disposition": "strong",
-   "observation": "The title \"Sami Belina — Human-Centered Research & Evaluation Specialist\" and the description are built from the approved identity and H1 constants. Search, the social image alt text and llms.txt therefore cannot drift from the page. DEC-13 lists these lines to change with the H1 at C5.",
+   "observation": "The C3 title, search description and corresponding social card use the owner’s 17 December professional identity and governing line. The benefit line remains at the practice areas. C5 adoption remains open.",
    "proposed_change": "none (revised only by the owner's decision)",
    "reason": "Single-source metadata (EI4).",
    "evidence_boundary": "n/a",
@@ -7750,7 +7750,7 @@
    "intended_purpose": "specimen of a homepage band built on the new headline",
    "EI_dimension": "EI5",
    "disposition": "strong",
-   "observation": "The specimen pairs the band (identity, the owner's 13 December headline, two actions, the figure) with a reading alternative that lists every destination by zone, the two paths and the one stated relationship, then \"How it is built\" and \"Still open\". The FIG label characterizes the whole (\"an expressive model, not data · zones proposed for review\"). The headline words are approved for a future landing; the live homepage keeps the 8 December H1, and the line and lead beneath it need reconciling at C5, which the page itself lists as open.",
+   "observation": "The 13 December H1 remains in the baseline. The owner supplied its successor for the integrated candidate. Accent, position and introductory treatment remain open.",
    "proposed_change": "none (revised only by the owner's decision) (headline words); the accent position stays an open proposal listed on the page",
    "reason": "Structure suited to a specimen under review; open decisions are visible rather than presented as settled.",
    "evidence_boundary": "n/a",
@@ -7760,11 +7760,14 @@
     "noindex specimen status"
    ],
    "owner_decision_needed": false,
-   "owner_decision": "",
-   "validation_method": "read route text; exact excerpt found in source; phrase searched in docs/codex and AGENTS.md",
-   "validation_result": "excerpt present (1); origin record found (DEC-13-LIVING-SPIRAL.md decision 2)",
-   "status": "recorded",
-   "implementation": null,
+   "owner_decision": "Sami Belina, 17 December 2026, PR 60 entrance identity. Use the shorter governing statement. All three domains remain in the architecture. C3 comparison only.",
+   "validation_method": "Verify the rendered H1 and the three zone names independently.",
+   "validation_result": "See tests/evidence-first.spec.ts and tests/compositions.spec.ts.",
+   "status": "implemented",
+   "implementation": {
+    "kind": "replaced",
+    "text": "'I investigate what exists to discover what else is ==possible==.'"
+   },
    "gate": "C3"
   },
   {

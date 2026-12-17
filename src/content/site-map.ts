@@ -1,3 +1,4 @@
+import { professionalIdentity } from './recruiter'
 import { inquirySpacePath } from '../inquiry-space/paths'
 
 /**
@@ -10,7 +11,7 @@ export const foundationPages = {
   practice: { path: '/practice/', title: 'Research methods and practice', description: 'Test. Show. Enable. A flexible inquiry practice for examining explanations, evidence and useful action.', indexable: true },
   patterns: { path: '/patterns/', title: 'Related. Not equivalent.', description: 'Conceptual distinctions and questions for exploring how explanations change. Case-supported connections remain subject to evidence review.', indexable: true },
   writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },
-  about: { path: '/about/', title: 'About Sami Belina', description: 'Sami Belina, Human-Centered Research & Evaluation Specialist: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.', indexable: true },
+  about: { path: '/about/', title: 'About Sami Belina', description: `Sami Belina, ${professionalIdentity}: the thread from interface design to enterprise investigation, the proof behind it, and what comes next.`, indexable: true },
   work: { path: '/work-with-me/', title: 'Work with me', description: 'Work with Sami Belina: organizational diagnosis, research strategy, strategic discovery and knowledge enablement, and how an engagement unfolds.', indexable: true },
   conjunction: { path: '/writing/conjunction-conjecture/', title: 'Conjunction Conjecture', description: 'An essay by Sami Belina on how small words such as and, or, but, because and even though shape what a question invites people to say.', indexable: true },
   contact: { path: '/contact/', title: 'Contact', description: 'Contact Sami Belina about a role, an organizational problem, a research collaboration, or teaching and speaking.', indexable: true },
@@ -19,6 +20,7 @@ export const foundationPages = {
   // Construction studies for the living field (13 December 2026), for owner review: noindex, linked from no menu.
   studies: { path: '/system/field-studies/', title: 'Field studies', description: 'Construction studies for the homepage’s living field: three working specimens and what each keeps, changes and states. Proposals for review by Sami Belina.', indexable: false },
   // Their synthesis (13 December 2026), for owner review: noindex, linked only from the field studies.
+  encounter: { path: '/system/compositions/encounter/', title: 'An inquiry in motion', description: 'Compare the same investigations across changes in viewpoint, order and emphasis.', indexable: false },
   spiral: { path: '/system/living-spiral/', title: 'Living spiral', description: 'A construction specimen for the homepage: one living environment rising from what exists, through how we understand it, into what else is possible. For review by Sami Belina.', indexable: false },
   // A comparative specimen built on the spiral (14 December 2026), for owner review: noindex, linked only from the spiral.
   // Comparative specimens of intentional revelation (Sami Belina, 15 December 2026), for owner review: noindex, linked from the spiral.

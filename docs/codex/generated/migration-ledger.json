@@ -211,12 +211,6 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-hero-purpose",
-      "destination": "/#pc-hero-purpose",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
       "id": "index-title",
       "destination": "/#index-title",
       "source": "legacy baseline",
@@ -229,62 +223,50 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-hero-lead",
-      "destination": "/#pc-hero-lead",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
       "id": "pc-hero-work",
       "destination": "/#pc-hero-work",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-investigations",
-      "destination": "/#pc-living-about-investigations",
+      "id": "spiral-reading",
+      "destination": "/#spiral-reading",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-practice",
-      "destination": "/#pc-living-about-practice",
+      "id": "pc-spiral-reading",
+      "destination": "/#pc-spiral-reading",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-writing",
-      "destination": "/#pc-living-about-writing",
+      "id": "pc-spiral-zone-exists",
+      "destination": "/#pc-spiral-zone-exists",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-observatory",
-      "destination": "/#pc-living-about-observatory",
+      "id": "pc-spiral-zone-understand",
+      "destination": "/#pc-spiral-zone-understand",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-about",
-      "destination": "/#pc-living-about-about",
+      "id": "pc-spiral-zone-possible",
+      "destination": "/#pc-spiral-zone-possible",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-collaborate",
-      "destination": "/#pc-living-about-collaborate",
+      "id": "pc-spiral-path-research-design-strategy",
+      "destination": "/#pc-spiral-path-research-design-strategy",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-living-about-contact",
-      "destination": "/#pc-living-about-contact",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "pc-living-about-atlas",
-      "destination": "/#pc-living-about-atlas",
+      "id": "pc-spiral-path-process-transformation",
+      "destination": "/#pc-spiral-path-process-transformation",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -301,6 +283,54 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "inquiry-claims-operations",
+      "destination": "/#inquiry-claims-operations",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "finding-claims-operations",
+      "destination": "/#finding-claims-operations",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "inquiry-civic-service",
+      "destination": "/#inquiry-civic-service",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "finding-civic-service",
+      "destination": "/#finding-civic-service",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "inquiry-brand-research",
+      "destination": "/#inquiry-brand-research",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "finding-brand-research",
+      "destination": "/#finding-brand-research",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "inquiry-accessibility-ai",
+      "destination": "/#inquiry-accessibility-ai",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "finding-accessibility-ai",
+      "destination": "/#finding-accessibility-ai",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "pc-paths-title",
       "destination": "/#pc-paths-title",
       "source": "new reading gateway/bootstrap",
@@ -309,6 +339,18 @@
     {
       "id": "pc-capabilities-title",
       "destination": "/#pc-capabilities-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-hero-purpose",
+      "destination": "/#pc-hero-purpose",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-hero-lead",
+      "destination": "/#pc-hero-lead",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },

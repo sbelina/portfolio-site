@@ -1,3 +1,4 @@
+import { Filaments } from '../design/SelectedInquiries'
 import React, { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { PublicEntry, PublicEvidence } from '../content/model'
@@ -69,12 +70,16 @@ function Sources({ ids, evidence }: { ids: readonly string[]; evidence: readonly
 }
 
 /** Evidence at the claim: one compact line per statement, which opens to my part, its limit and its source. */
-function Claims({ statements, evidence }: { statements: readonly Statement[]; evidence: readonly PublicEvidence[] }) {
+function Claims({ statements, evidence, showLimits = false }: { showLimits?: boolean; statements: readonly Statement[]; evidence: readonly PublicEvidence[] }) {
   return <div className="pc-int-claims" role="group" aria-label={c.claims(statements.length)}>
     {statements.map(statement => <details key={statement.id} className="pc-int-claim" data-kind={statement.kind}>
-      <summary><StatementMark kind={statement.kind}/><span className="pc-int-claim-kind">{kindLabels[statement.kind]}</span> <span className="pc-int-claim-text"><Stressed text={statement.text}/></span></summary>
+      <summary>
+        <StatementMark kind={statement.kind}/><span className="pc-int-claim-kind">{kindLabels[statement.kind]}</span>
+        <span className="pc-int-claim-text"><Stressed text={statement.text}/></span>
+        {showLimits ? <span className="pc-int-muted">{statement.limitation}</span> : null}
+      </summary>
       <div className="pc-int-claim-body">
-        <p><strong>{contributionLabels[statement.contribution]}.</strong> <span className="pc-int-label">{c.limit}</span> {statement.limitation}</p>
+        <p><strong>{contributionLabels[statement.contribution]}.</strong> {!showLimits ? <><span className="pc-int-label">{c.limit}</span> {statement.limitation}</> : null}</p>
         <Sources ids={statement.evidenceIds} evidence={evidence}/>
       </div>
     </details>)}
@@ -129,9 +134,16 @@ function OrderOfWork({ blueprint, after }: { blueprint: NonNullable<Investigatio
   </figure>
 }
 
+const discoveryQuestions: Readonly<Record<string, string>> = {
+  'claims-operations': 'looks-finished',
+  'accessibility-ai': 'checks-miss',
+  'civic-service': 'sorted-differently',
+}
+
 /** R3 at the discovery: a question that opens the other investigations it concerns, each link a proposal and said so. */
 function QuestionBranch({ slug, related, field }: { slug: string; related: NonNullable<ReadingPageData['related']>; field: boolean }) {
-  const lead = leadsFrom(slug)[0]
+  // Placement is an editorial choice. Array order in the research field gives no question priority.
+  const lead = leadsFrom(slug).find(item => item.perspective.id === discoveryQuestions[slug])
   if (!lead) return null
   const here = lead.perspective.relevant.find(link => link.slug === slug)
   const others = lead.others, ROW = 44, H = Math.max(others.length * ROW, 88), qy = H / 2
@@ -145,16 +157,21 @@ function QuestionBranch({ slug, related, field }: { slug: string; related: NonNu
       <p className="pc-int-muted">{c.question.concerns(others.length)}</p>
       <svg className="pc-int-branch-figure" viewBox={`0 0 300 ${H}`} aria-hidden="true">
         <circle className="pc-rv-mark pc-rv-mark--ring" cx={14} cy={qy} r={8}/>
-        {others.map((link, n) => { const y = ROW * n + ROW / 2; return <g key={link.slug}>
-          <path className="pc-int-branch-line" pathLength={1} d={`M24 ${qy}C90 ${qy} 90 ${y} 150 ${y}`}/>
-          <circle className="pc-rv-mark" cx={160} cy={y} r={6}/>
-          <text x={174} y={y + 4}>{caseNames[link.slug] ?? link.slug}</text>
+        {others.map((link, n) => { const y = ROW * n + ROW / 2
+          const name = caseNames[link.slug] ?? link.slug
+          const split = name.length > 23 ? name.lastIndexOf(' ', 23) : -1
+          return <g key={link.slug}>
+          <path className="pc-int-branch-line" pathLength={1} d={`M24 ${qy}C60 ${qy} 60 ${y} 95 ${y}`}/>
+          <circle className="pc-rv-mark" cx={105} cy={y} r={6}/>
+          <text x={118} y={split < 0 ? y + 4 : y - 4}>{split < 0 ? name : <>
+            {name.slice(0, split)}<tspan x={118} dy={16}>{name.slice(split + 1)}</tspan>
+          </>}</text>
         </g> })}
       </svg>
       <ul>{others.map(link => { const other = related.find(item => item.slug === link.slug); return <li key={link.slug + link.element}>
         {other ? <a href={publicPath(other.path)}>{caseNames[link.slug] ?? plainText(other.title)}</a> : <strong>{caseNames[link.slug] ?? link.slug}</strong>}: {link.why}
       </li> })}</ul>
-      {field ? <p><a href={publicPath('/system/question-field/')}>{c.question.field}</a></p> : null}
+      <p><a href={publicPath('/system/question-field/' + (field ? '' : '#pc-qf-thread-' + slug))}>{c.question.field}</a></p>
     </div>
   </details>
 }
@@ -167,7 +184,7 @@ function QuestionBranch({ slug, related, field }: { slug: string; related: NonNu
  */
 function Boundary({ visual, lead, stage }: { visual: Investigation['visual']; lead: string | null; stage: 'resting' | 'inside' | 'apart' | 'lead' }) {
   return <figure className="pc-int-order pc-int-boundary" data-state={stage}>
-    <p className="pc-int-figure-title">{plainText(visual.left)} · {plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
+    <p className="pc-int-figure-title">{plainText(visual.left)} <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> {plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
     <svg viewBox="0 0 300 110" role="img" aria-label={`${plainText(visual.left)}: an automated check, looping inside the boundary of what it was written for. ${plainText(visual.right)}: a separate question, outside it.${lead ? ` People set the questions: ${lead}.` : ''} ${plainText(visual.explanation)}`}>
       <rect className="pc-int-boundary-line" x={4} y={14} width={150} height={82}/>
       <path className="pc-int-boundary-loop" d="M44 55a14 14 0 1 1 -4 -10m1 -6l3 6l-6 2"/>
@@ -191,7 +208,7 @@ function Convergence({ visual, note, after }: { visual: Investigation['visual'];
   const state = after === null ? 'resting' : after ? 'after' : 'before'
   const offices = [18, 48, 78]
   return <figure className="pc-int-order pc-int-convergence" data-state={state}>
-    <p className="pc-int-figure-title">{state === 'before' ? plainText(visual.left) : plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
+    <p id="pc-ba-title" className="pc-int-figure-title">{state === 'before' ? plainText(visual.left) : plainText(visual.right)} <span className="pc-int-tag">{c.order.tag}</span></p>
     <svg viewBox="0 0 244 96" role="img" aria-label={`${plainText(visual.left)}: one resident's question branches to several offices. ${plainText(visual.right)}: the same pieces converge into one source and follow the resident's steps. ${note} ${c.arrangement}`}>
       <circle className="pc-rv-mark pc-rv-mark--ring" cx={14} cy={48} r={8}/>
       <g className="pc-int-branches">{offices.map(oy => <path key={oy} className="pc-int-branch-line" pathLength={1} d={`M24 48C70 48 70 ${oy} 112 ${oy}`}/>)}</g>
@@ -241,7 +258,7 @@ function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<
  * The reading itself: the case's passages, where you are in them beside it, the evidence at each claim, the depth that
  * bears on each passage, and the relationships its discovery opens. Shared by the specimen and the published case page.
  */
-export function IntegratedBody({ entry, page, published = false }: { entry: PublicEntry; page: ReadingPageData; published?: boolean }) {
+export function IntegratedBody({ entry, page, published = false, section }: { entry: PublicEntry; page: ReadingPageData; published?: boolean; section?: string }) {
   const inv = entry.investigation!, slug = entry.slug!, evidence = page.projection.evidence, related = page.related ?? []
   const record = fieldInvestigations.find(item => item.slug === slug)
   const elements = record?.elements ?? []
@@ -250,15 +267,19 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
   const indexOf = (at: Place) => at === 'encounter' ? -1 : order.indexOf(at)
   // How far the reader has come (null: no script, so everything counts as reached) and the passage now being read.
   const [reached, setReached] = useState<number | null>(null)
+  const [figureRead, setFigureRead] = useState(false)
   const [here, setHere] = useState<number | null>(null)
   // Where the reader was before jumping through the inquiry, so they can return to it.
-  const [returnTo, setReturnTo] = useState<number | null>(null)
+  const [returnTo, setReturnTo] = useState<{ y: number; url: string; link: HTMLAnchorElement } | null>(null)
   useEffect(() => {
     const nodes = [...document.querySelectorAll<HTMLElement>('[data-int-passage]')]
+    // Inline diagrams change while the reader can still see them. The specimen stays pinned until the response.
+    const diagram = document.querySelector('.pc-int-text .pc-int-order svg')
     let frame = 0
     const measure = () => {
       frame = 0
       const line = innerHeight * .55
+      if (diagram && diagram.getBoundingClientRect().bottom <= innerHeight * .7) setFigureRead(true)
       let current = -1
       nodes.forEach((node, n) => { if (node.getBoundingClientRect().top < line) current = n })
       setHere(current); setReached(now => Math.max(now ?? -1, current))
@@ -270,7 +291,7 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
   }, [])
   const isReached = (at: Place) => reached === null || indexOf(at) <= reached
   const at = (key: Place) => order.indexOf(key)
-  const after = reached === null ? null : at('response') >= 0 && reached >= at('response')
+  const after = reached === null ? null : figureRead || (at('response') >= 0 && reached >= at('response'))
   const discovered = reached === null ? null : at('relationshipDiscovered') >= 0 && reached >= at('relationshipDiscovered')
   const decision = inv.decision
   const unproven = decision?.implications.filter(item => item.kind === 'unproven') ?? []
@@ -279,11 +300,26 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
   const nextSlug = path ? (path.slugs as readonly string[])[(path.slugs as readonly string[]).indexOf(slug) + 1] : undefined
   const next = nextSlug ? related.find(item => item.slug === nextSlug) : undefined
   const chapterIndex = (n: number | null) => n === null || n < 0 ? -1 : order[n] === 'further' ? chapters.length : chapters.findIndex(chapter => (chapter.keys as readonly Place[]).includes(order[n]))
-  const titleOf = (k: number) => k < 0 ? null : k >= chapters.length ? c.further.title : chapters[k].title
-  const current = chapterIndex(here)
-  const upcoming = current + 1 <= chapters.length ? current + 1 : null
-  const remember = () => setReturnTo(scrollY)
-  const goBack = () => { if (returnTo !== null) { scrollTo({ top: returnTo }); setReturnTo(null) } }
+  const stops = chapterStops(inv, chapters, published)
+  const current = published ? stops.findIndex(stop => stop.id === section) : chapterIndex(here)
+  const upcoming = stops[current + 1]
+  const remember = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey)
+      setReturnTo({ y: scrollY, url: location.href, link: event.currentTarget })
+  }
+  const goBack = () => {
+    if (!returnTo) return
+    history.replaceState(history.state, '', returnTo.url)
+    setReturnTo(null)
+    requestAnimationFrame(() => {
+      scrollTo({ top: returnTo.y, behavior: 'instant' })
+      // Next unmounts at the final stop. Resolve the restored link after the rail has updated.
+      requestAnimationFrame(() => {
+        const link = returnTo.link.isConnected ? returnTo.link : document.querySelector<HTMLElement>('.pc-int-next-up, .pc-int-back')
+        link?.focus({ preventScroll: true })
+      })
+    })
+  }
   const lead = inv.response?.match(/\*(human in the lead)\*/)?.[1] ?? null
   const discoveryNote = plainText(inv.relationshipDiscovered?.replace(/^==.+?==\s*/, '') ?? '')
   const stage = reached === null ? 'resting' : after ? 'lead' : discovered ? 'apart' : 'inside'
@@ -307,7 +343,7 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
       {slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint' ? <div className="pc-int-instrument">
         <p className="pc-int-label">{c.instrument}</p>
         <MoveTheCheckpoint contract={checkpointContract}/>
-        {inv.blueprint ? <Layer title={c.lenses}><CaseLenses blueprint={inv.blueprint} set={claimsLenses}/></Layer> : null}
+        {inv.blueprint ? <Layer title={c.lenses}><CaseLenses blueprint={inv.blueprint} set={claimsLenses} sourceHref={publicPath(entry.path + '#how-i-know')}/></Layer> : null}
       </div> : null}
       {decision ? <Layer title={c.options}>
         <DecisionFork decision={decision}/>
@@ -337,7 +373,6 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
     if (key === 'relationshipDiscovered') return <>
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
       {claimsCase ? <MoveTheCheckpoint/> : null}
-      <QuestionBranch slug={slug} related={related} field={false}/>
     </>
     if (key === 'response') return <>
       {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}
@@ -350,16 +385,45 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
     return null
   }
 
+  // Reuse the investigation's own observations at the discovery. A statement
+  // remains attached to its original passage too. Never borrow an outcome
+  // as the basis of an interpretation.
+  const observations = inv.statements.filter(item => item.section === 'investigation')
   const passage = (key: Key) => {
     const text = inv[key]!
     const statements = inv.statements.filter(statement => statement.section === key)
     const notes = elements.filter(element => place(element) === key && (element.kind === 'question' || element.kind === 'assumption'))
+    const annotations = notes.map(element => <ElementNote key={element.id} element={element}/>)
     const center = key === 'relationshipDiscovered' ? text.match(/^==(.+?)==\s*([\s\S]*)$/) : null
-    return <div key={key} className={`pc-int-passage${center ? ' pc-int-passage--discovery' : ''}`} id={anchor(key)} data-int-passage={indexOf(key)} data-reached={isReached(key) || undefined}>
-      {notes.map(element => <ElementNote key={element.id} element={element}/>)}
+    return <div key={key} className={`pc-int-passage${center ? ' pc-int-passage--discovery' : ''}`} id={anchor(key)} data-int-passage={indexOf(key)} data-reached={isReached(key) || undefined} data-current={published && here === indexOf(key) || undefined}>
+      {!published ? annotations : null}
       {center && published ? <><p className="pc-int-discovery"><Stressed text={`==${center[1]}==`}/></p>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</>
         : center ? <><div className="investigation-center-frame"><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={text}/></p>}
-      {statements.length ? <Claims statements={statements} evidence={evidence}/> : null}
+      {published && !center ? annotations : null}
+      {published && center ? <>
+        <div className="pc-int-inspection">
+          {expression}
+          <div className="pc-int-access">
+            {statements.length ? <Claims statements={statements} evidence={evidence} showLimits/> : null}
+            {notes.length ? <Layer title={c.thread.title}>{annotations}</Layer> : null}
+            {observations.length ? <Layer title={slug === 'civic-service' ? 'How residents’ questions were gathered' : 'What the investigation recorded'}>
+              <Claims statements={observations} evidence={evidence} showLimits/>
+            </Layer> : null}
+            <QuestionBranch slug={slug} related={related} field={false}/>
+            <details className="pc-int-interpretation">
+              <summary>{slug === 'claims-operations' ? 'Why do the strands cross?' : slug === 'accessibility-ai' ? 'Why is the loop open?' : 'Why do the paths converge?'}</summary>
+              <Filaments slug={slug} explain/>
+            </details>
+          </div>
+        </div>
+        <nav className="pc-int-traces" aria-label="Explore the finding">
+          {slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint' ? <a href="#checkpoint-title" onClick={remember}>Move the checkpoint</a> : null}
+          {residents ? <a href="#pc-int-residents-title" onClick={remember}>Rearrange the information</a> : null}
+          {inv.method ? <a href="#method" onClick={remember}>Inspect the method</a> : null}
+          {caveats.length ? <a href="#how-i-know" onClick={remember}>Scope and limits</a> : null}
+          <a href={publicPath('/#inquiry-' + slug)}>Selected inquiries</a>
+        </nav>
+      </> : statements.length ? <Claims statements={statements} evidence={evidence} showLimits={published}/> : null}
       {contextual(key)}
     </div>
   }
@@ -368,9 +432,9 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
   const caveats = ([['notOwned', c.notOwned], ['measurement', c.measured], ['limitations', c.limitations]] as const).filter(([key]) => inv[key])
   return <div className="pc-int-body" data-character={slug} data-layout={published ? 'strip' : undefined}>
     <aside className="pc-int-aside" aria-label={c.where}>
-      {expression}
-      <p className="pc-int-here" aria-hidden="true">{titleOf(current) ?? ''}</p>
-      {elements.length ? <nav className="pc-int-thread" aria-label={c.thread.title}>
+      {!published ? expression : null}
+      <p className="pc-int-here">{stops[current]?.title ?? ''}</p>
+      {!published && elements.length ? <nav className="pc-int-thread" aria-label={c.thread.title}>
         <p className="pc-int-figure-title">{c.thread.title}</p>
         <ol>{elements.map(element => { const where = place(element); return <li key={element.id} data-lit={isReached(where) || undefined}>
           <a href={`#${anchor(where === 'encounter' ? order[0] : where)}`} onClick={remember} aria-current={here !== null && indexOf(where) === here ? 'location' : undefined}>
@@ -381,13 +445,13 @@ export function IntegratedBody({ entry, page, published = false }: { entry: Publ
         </li> })}</ol>
         <p className="pc-int-figure-note">{c.thread.note}</p>
       </nav> : null}
-      {upcoming !== null && reached !== null ? <a className="pc-int-next-up" href={`#${upcoming >= chapters.length ? 'further' : chapters[upcoming].id}`} onClick={remember}><span className="pc-int-label">{c.nextUp}</span> {titleOf(upcoming)}</a> : null}
+      {upcoming && reached !== null ? <a className="pc-int-next-up" href={`#${upcoming.id}`} onClick={remember}><span className="pc-int-label">{c.nextUp}</span> {upcoming.title}</a> : null}
       {returnTo !== null ? <button type="button" className="pc-int-return" onClick={goBack}>{c.returnTo}</button> : null}
       <a className="pc-int-back" href={published ? '#reading-title' : '#encounter'} onClick={remember}>{c.back} <span aria-hidden="true">↑</span></a>
     </aside>
 
     <div className="pc-int-text">
-      {published && !inv.blueprint && decision && inv.brief ? <BeforeAfter left={plainText(inv.visual.left)} right={plainText(inv.visual.right)} before={decision.prevailing} after={inv.brief.result}/> : null}
+      {published && slug === 'accessibility-ai' && decision && inv.brief ? <BeforeAfter left={plainText(inv.visual.left)} right={plainText(inv.visual.right)} before={decision.prevailing} after={inv.brief.result}/> : null}
       {chapters.map(chapter => <section key={chapter.id} id={chapter.id} className="pc-int-chapter" aria-labelledby={`${chapter.id}-title`}>
         <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
         {chapter.keys.map(passage)}
@@ -427,7 +491,12 @@ function integratedChapters(inv: Investigation): Chapter[] {
   return caseQuestions.map(chapter => ({ id: chapter.id, title: chapter.title, keys: chapter.fields.filter((key): key is Key => key !== 'notOwned' && key !== 'measurement' && key !== 'limitations' && !!inv[key]) })).filter(chapter => chapter.keys.length)
 }
 /** The published page's contents list, in the order the integrated reading tells the case. */
-export const integratedContents = (inv: Investigation) => [...integratedChapters(inv).map(({ id, title }) => ({ id, title })), ...(inv.notOwned || inv.measurement || inv.limitations ? [{ id: 'how-i-know', title: c.howIKnow }] : []), { id: 'further', title: c.further.title }]
+function chapterStops(inv: Investigation, chapters: Chapter[], published: boolean) {
+  const stops = chapters.map(({ id, title }) => ({ id, title }))
+  if (published && (inv.notOwned || inv.measurement || inv.limitations)) stops.push({ id: 'how-i-know', title: c.howIKnow })
+  return [...stops, { id: 'further', title: c.further.title }]
+}
+export const integratedContents = (inv: Investigation) => chapterStops(inv, integratedChapters(inv), true)
 
 /** The specimen page: the encounter composed for review, then the reading. */
 export function IntegratedInvestigation({ entry, page }: { entry: PublicEntry; page: ReadingPageData }) {

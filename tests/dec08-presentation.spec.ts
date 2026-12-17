@@ -24,7 +24,7 @@ test('About carries the owner’s four statements word for word, and the purpose
   for (const statement of Object.values(ownerStatements)) await expect(section.getByText(statement, { exact: true })).toHaveCount(1)
   await expect(section.locator('figcaption')).toHaveText('My guiding principle')
   // The identity is said once at the top; the old three specialties are gone, so About keeps no competing list of them.
-  await expect(page.locator('main .pc-kicker').first()).toHaveText('About · Sami Belina, Human-Centered Research & Evaluation Specialist')
+  await expect(page.locator('main .pc-kicker').first()).toHaveText('About · Sami Belina, Human Systems Strategist & Applied Polymath')
   await expect(page.getByText('Stakeholder engagement')).toHaveCount(0)
   // The résumé is by request through Contact (D5); no résumé file is linked.
   await expect(page.getByRole('link', { name: 'Request my résumé' })).toHaveAttribute('href', '/contact/?reason=employment')

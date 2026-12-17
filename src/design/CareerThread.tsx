@@ -89,6 +89,7 @@ function ByMethod({ heading }: { heading: 'visible' | 'hidden' }) {
     <p className="pc-frame-label">{frames.method}</p>
     <div className="pc-career-moves">{byMove.map(group => <div key={group.move} className="pc-career-move">
       <h4 id={methodAnchor({ move: group.move })}>{group.move} <span className="pc-career-sub">{group.clause}</span></h4>
+      <a className="pc-follow-move" href={publicPath('/practice/#practice-' + group.move.toLowerCase())}>Explore {group.move} in Practice</a>
       <ul className="pc-career-records">{group.items.map(record => <Item key={record.id} record={record} view="method"/>)}</ul>
     </div>)}</div>
     <p className="pc-career-omitted">Left out of this view: {left.map(record => <span key={record.id} data-omitted={record.id}>{record.text} ({contextOf(record).short}, {periodOf(record)}), because {record.omitted}</span>)}.</p>

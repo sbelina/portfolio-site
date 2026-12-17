@@ -1,9 +1,5 @@
-/**
- * The professional identity (owner, 8 December 2026: a title recruiters and hiring managers use), the same on the
- * homepage, title, metadata, LinkedIn and the résumé. It describes the work, not a formal employment title; formal
- * titles stay with each investigation's role.
- */
-export const professionalIdentity = 'Human-Centered Research & Evaluation Specialist'
+/** Owner’s C3 positioning, 17 December. Individual project roles remain in their records. */
+export const professionalIdentity = 'Human Systems Strategist & Applied Polymath'
 /**
  * The four professional functions (directive PC-2026-12-08 §6): communication signals, not a filter, navigation or a
  * component of their own. They carry the case descriptors, the Work page's kicker and the structured data.

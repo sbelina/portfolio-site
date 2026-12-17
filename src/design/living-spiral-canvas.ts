@@ -96,6 +96,8 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   let paused = options.paused, onScreen = true, destroyed = false, quality: SpiralQuality = 'full', active: string | null = null
   const costs: number[] = [], held = new Map<string, readonly [number, number]>(), sizes = new Map<string, LabelBox>()
   let labels: ReadonlyMap<string, readonly [number, number]> = new Map()
+  const encounter = !!stage.closest('.pc-document--encounter')
+  let constructionOnly = false
   let placement: { composition: 'wide' | 'narrow'; region: Bounds; labelTop?: number } = { composition: 'narrow', region: { left: 0, top: 0, right: 0, bottom: 0 } }
 
   // Dots are batched by colour between other marks, so painter's order holds and a frame fills a few dozen paths.
@@ -131,7 +133,8 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
       }
       // Optical: the twelve spectral hues are stronger and slightly wider (the same lines, more light).
       const spectral = material === 'optical' && tone < 12
-      context.strokeStyle = withAlpha(tones[tone], spectral ? alpha * 1.45 : alpha); context.lineWidth = spectral ? lineWidth * 1.2 : lineWidth
+      context.strokeStyle = withAlpha(tones[tone], spectral ? alpha * (constructionOnly ? 2.5 : encounter ? 2 : 1.45) : alpha)
+      context.lineWidth = spectral ? lineWidth * (constructionOnly ? 2 : encounter ? 1.5 : 1.2) : lineWidth
       context.beginPath(); context.moveTo(xy[0], xy[1])
       for (let i = 1; i < count; i++) context.lineTo(xy[2 * i], xy[2 * i + 1])
       context.stroke()
@@ -153,6 +156,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const shown = (id: string) => { const element = anchors.get(id); return !!element && !element.closest('[hidden]') }
   const measure = () => {
     for (const [id, element] of anchors) sizes.set(id, { width: element.offsetWidth || 90, height: element.offsetHeight || 44 })
+    constructionOnly = stage.hasAttribute('data-expanded')
     placement = options.layout()
   }
 
@@ -226,6 +230,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     renderSpiral(model, view, geometry, sink, SPIRAL_DETAIL[quality])
     flush()
     context.globalCompositeOperation = 'source-over'
+    if (constructionOnly) return performance.now() - began
     const inset = 8, bounds = { left: region.left + inset, top: Math.max(region.top, placement.labelTop ?? 0) + inset, right: region.right - inset, bottom: region.bottom - inset }
     const overlay = options.overlay
     const positions = overlay ? overlay.positions(model, view, geometry) : spiralPositions(model, view, geometry)

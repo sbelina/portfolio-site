@@ -6,6 +6,7 @@ import { CaseStatus } from './CaseStatus'
 import { professionalFunctions, recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
+import { professionalIdentity } from '../content/recruiter'
 import { PublicNavigation } from '../components/PublicNavigation'
 import { inquiryForms, inquiryModes, pairingLevels } from '../inquiry-space/labels'
 import { inquirySpaceTitle } from '../inquiry-space/paths'
@@ -13,8 +14,9 @@ import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
-import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork } from '../content/primary-evidence'
+import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
+import { Traces } from '../design/Traces'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
 import { caseRoles } from '../content/case-roles'
@@ -203,7 +205,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
-      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published/> : entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
+      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published section={here}/> : entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
@@ -219,6 +221,9 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       {showExtraEvidence ? <section id="evidence" className="reading-extra-evidence"><h2>Evidence and provenance</h2>{extraEvidence.map(evidence => <EvidenceDisclosure evidence={evidence} key={evidence.id} />)}</section> : null}
       <Connections entry={entry} projection={page.projection} />
       {page.related && entry.slug ? <NextActions slug={entry.slug} related={page.related}/> : null}
+      {!page.fixture && !page.candidate && !page.composition && selectedSlugs.some(slug => slug === entry.slug) ?
+        <p className="reading-back"><a href={publicPath('/#selected-work')}>Selected investigations on the homepage</a>
+          {entry.slug === 'brand-research' ? <> · <a href={publicPath('/#inquiry-brand-research')}>Return to the customer trust finding</a></> : null}</p> : null}
       <p className="reading-back">{inquiry && page.inquirySpacePath ? <a href={publicPath(page.inquirySpacePath)}>← Return to {inquirySpaceTitle}</a> : <a href={publicPath("/investigations/")}>← All case studies</a>}</p>
     </article>
   )
@@ -317,6 +322,115 @@ function useAreaFilter(available: readonly string[]) {
   return { enhanced, active, choose }
 }
 
+// A way into the current set of cases. The filter owns the set and its URL.
+// Keep the complete reading list and both curated paths available independently.
+function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; enhanced: boolean }) {
+  // Remember only this history entry. Browser Back restores the same case
+  // without recording a trail or adding a history stop for every turn.
+  const [selected, setSelected] = React.useState<string>()
+  const [other, setOther] = React.useState<string>()
+  const [aspect, setAspect] = React.useState<'tension' | 'call' | 'result'>('tension')
+  React.useEffect(() => {
+    const restore = () => {
+      setSelected(history.state?.workCase)
+      setOther(history.state?.workPair)
+      setAspect(history.state?.workAspect ?? 'tension')
+    }
+    restore()
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
+  const choose = (next: number) => {
+    const workCase = cases[next].id
+    history.replaceState({ ...history.state, workCase }, '')
+    setSelected(workCase)
+  }
+  const opening = React.useRef<HTMLElement>(null)
+  // In a fresh document the browser cannot restore a link that only exists
+  // after the filter and comparison hydrate. Keep its ID on this history entry.
+  const remember = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    history.replaceState({ ...history.state, workReturn: id }, '')
+  }
+  React.useEffect(() => {
+    // Applying the area remounts this opening. Its first render may contain
+    // the right case ID on a temporary single-case link. Wait for the saved
+    // selection and pair before consuming the return target.
+    if (!enhanced || selected !== history.state?.workCase || other !== history.state?.workPair) return
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type !== 'back_forward') return
+    const frame = requestAnimationFrame(() => {
+      const id = history.state?.workReturn
+      if (!id) return
+      const link = Array.from(opening.current?.querySelectorAll<HTMLAnchorElement>('a[data-work-id]') ?? [])
+        .find(item => item.dataset.workId === id)
+      if (!link) return
+      history.replaceState({ ...history.state, workReturn: undefined }, '')
+      // Respect focus already restored by the browser or moved by the reader.
+      if (document.activeElement !== document.body) return
+      link.focus({ preventScroll: true })
+      link.scrollIntoView({ block: 'center', behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [enhanced, selected, other])
+  const compare = (id?: string) => {
+    setOther(id)
+    history.replaceState({ ...history.state, workPair: id }, '')
+    requestAnimationFrame(() => {
+      const section = opening.current
+      if (section && section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start' })
+    })
+  }
+  const index = Math.max(0, cases.findIndex(item => item.id === selected))
+  const entry = cases[index]
+  if (!entry) return null
+  const paired = cases.find(item => item.id === other && item !== entry)
+  const name = entry.slug && caseNames[entry.slug]
+  const destination = entry.slug && integratedSlugs.includes(entry.slug) ? '#pc-int-relationshipDiscovered' : ''
+  const renderCase = (item: typeof entry) => <>
+    <h2><Stressed text={item.title} heading/></h2>
+    {item.status ? <CaseStatus status={item.status}/> : null}
+    <p><Stressed text={item.brief?.[aspect] ?? item.summary ?? ''}/></p>
+    <a data-work-id={item.id} onClick={remember(item.id)} href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
+  </>
+  return <section ref={opening} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
+    <div>
+      {!paired ? <div aria-live="polite" aria-atomic="true">
+        <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
+        <h2><Stressed text={entry.title} heading/></h2>
+        <p><Stressed text={entry.brief?.tension ?? entry.summary ?? ''}/></p>
+        <a data-work-id={entry.id} onClick={remember(entry.id)} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
+      </div> : null}
+      {enhanced && cases.length > 1 ? <div className="pc-work-turn">
+        <button type="button" aria-pressed={!!paired} onClick={() => compare(paired ? undefined : cases[(index + 1) % cases.length].id)}>Compare cases</button>
+        {paired ? <label>Compare {name} with
+          <select value={paired.id} onChange={e => compare(e.target.value)}>{cases.filter(item => item !== entry).map(item =>
+            <option value={item.id} key={item.id}>{item.slug && caseNames[item.slug] || plainText(item.title)}</option>)}</select>
+        </label> : <>
+          <button type="button" onClick={() => choose((index + cases.length - 1) % cases.length)}>← Previous</button>
+          <button type="button" onClick={() => choose((index + 1) % cases.length)}>Next investigation →</button>
+        </>}
+      </div> : null}
+    </div>
+    {paired ? <>
+      <div className="pc-compare-views" role="group" aria-label="Compare the same part of both accounts">
+        {(['tension', 'call', 'result'] as const).map((key, n) => <button type="button" key={key}
+          aria-pressed={key === aspect} onClick={() => {
+            setAspect(key)
+            history.replaceState({ ...history.state, workAspect: key }, '')
+          }}>{['The problem', 'My part', 'What changed'][n]}</button>)}
+      </div>
+      <div className="pc-pair" aria-live="polite" aria-atomic="true">
+        {[entry, paired].map(item => <div key={item.id}>
+          <p className="pc-kicker">{item.slug && caseNames[item.slug]}</p>
+          {renderCase(item)}
+        </div>)}
+      </div>
+      <p className="pc-work-position">Each account has its own evidence and limits. No relationship is inferred from this pairing.</p>
+    </> : <Traces form="work" phase={index / cases.length * 2}/>}
+  </section>
+}
+
 function Collection({ projection, fixture, candidate = false }: { projection: ReadingContext; fixture: boolean; candidate?: boolean }) {
   const investigations = projection.entries.filter(entry => entry.kind === 'investigation')
   const patterns = projection.entries.filter(entry => entry.kind === 'pattern')
@@ -329,6 +443,14 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   return (
     <>
       <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : professionalFunctions.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
+      {!fixture && !candidate && investigations.length ? <>
+        <nav className="pc-ways" aria-label="Ways through the work">
+          <a href="#by-area">{filter.enhanced ? 'Browse by practice area' : 'All case studies'}</a>
+          {paths.length ? <a href="#reading-paths-title">Follow a reading path</a> : null}
+          <a href={publicPath('/system/question-field/')}>Explore by question</a>
+        </nav>
+        <div id="browse-findings"><WorkOpening key={filter.active ?? 'all'} cases={shown} enhanced={filter.enhanced}/></div>
+      </> : null}
       {/* Two curated paths (evidence directive, 9 December; D02): plain anchored links to the canonical cases, read without JavaScript. */}
       {paths.length ? <section className="reading-paths" aria-labelledby="reading-paths-title">
         <h2 id="reading-paths-title">Two paths through the work</h2>
@@ -338,6 +460,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
           <ol>{path.slugs.map(slug => { const entry = bySlug.get(slug)!; return <li key={slug}><a href={publicPath(entry.path)}>{caseNames[slug] ?? plainText(entry.title)}</a>{caseWork[slug] && caseWork[slug] !== caseNames[slug] ? <span className="reading-path-work"><span className="reading-path-sep"> · </span>{caseWork[slug]}</span> : null}</li> })}</ol>
         </section>)}</div>
       </section> : null}
+      <span id="by-area"/>
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
         <p id="reading-filter-label" className="reading-filter-label">Show work by practice area <span className="reading-filter-optional">(optional)</span></p>
         <ul>
@@ -345,6 +468,10 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
           {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={() => filter.choose(group.id)}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
         </ul>
         <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
+      </div> : null}
+      {!fixture && !candidate && filter.active && shown.length ? <div className="pc-area-bridge">
+        <a href="#browse-findings">Browse the selected investigations one at a time ↑</a>
+        <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
       </div> : null}
       <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
       {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
@@ -362,14 +489,14 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
   else if (entry) content = <EntryView entry={entry} page={page} />
   else content = <section className="reading-not-found"><p className="reading-kicker">404 · Page not found</p><h1 id="reading-title">This reading is not available.</h1><p>The address may have changed, or this page may not be selected for public reading.</p><p><a href={publicPath("/investigations/")}>Browse case studies</a> or <a href={publicPath("/")}>return home</a>.</p></section>
   return (
-    <div className={`reading-page${current ? ' pc-site pc-reading' : ''}`}>
+    <div data-surface={current ? 'observatory' : undefined} className={`reading-page${current ? ' pc-site pc-reading' : ''}`}>
       <a className="reading-skip" href="#reading-main">Skip to reading</a>
       <header className="reading-site-header"><a className="reading-wordmark" href={publicPath("/")}><span aria-hidden="true">{current ? '*' : '△'}</span> Producing Curiosity</a><PublicNavigation legacy={!current} currentPath={page.kind === 'collection' ? '/investigations/' : undefined} /></header>
       {page.fixture ? <aside className="reading-fixture" aria-label="Development fixture"><strong>Development fixture — not publication-approved content.</strong><p>This synthetic reading demonstrates templates and connections. It is not Sami’s manuscript, source evidence, or a measured project outcome. Fixtures are excluded from production builds.</p></aside> : null}
       {page.illustrative ? <aside className="reading-fixture" aria-label="Synthetic inquiry experiment"><strong>Experimental illustration — invented writing.</strong><p>This is a synthetic example, not Sami’s manuscript, project evidence or an observed response. Its revision date records the illustration; it is not a research date.</p></aside> : null}
       {current && entry?.investigation ? <div className="pc-progress" aria-hidden="true"/> : null}
       <main id="reading-main" tabIndex={-1}>{content}</main>
-      <footer className="reading-footer"><a href={publicPath("/")}>Producing Curiosity home</a><a href={publicPath("/about/#counting")}>What this site counts</a><span>Questions are connected. Their evidence remains distinct.</span><ExperimentNote inquirySpace={!!entry?.inquirySpace} /></footer>
+      <footer className="reading-footer"><span>Sami Belina · {professionalIdentity}</span><a href={publicPath("/")}>Producing Curiosity home</a><a href={publicPath("/about/#counting")}>What this site counts</a><span>Questions are connected. Their evidence remains distinct.</span><ExperimentNote inquirySpace={!!entry?.inquirySpace} /></footer>
     </div>
   )
 }

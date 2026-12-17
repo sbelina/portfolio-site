@@ -170,7 +170,7 @@ test('live: the band shows each treatment of the hero; the ground switches; the 
     const controls = page.locator('.pc-origination-controls')
     await controls.getByRole('button', { name: copy.heroOptions['origination-span'] }).click()
     await expect(page.locator('#pc-spiral-title .pc-origin')).toHaveText('what else is possible')
-    await expect(page.locator('#pc-spiral-title')).toHaveText('I investigate what exists, how we understand it, and what else is possible.')
+    await expect(page.locator('#pc-spiral-title')).toHaveText('I investigate what exists to discover what else is possible.')
     await controls.getByRole('button', { name: copy.heroOptions['origination-lead'] }).click()
     await expect(page.locator('.pc-spiral-copy .pc-origin-lead .pc-origin')).toHaveText('My work begins where existing explanations become insufficient.')
     await expect(page.locator('#pc-spiral-title .pc-origin, #pc-spiral-title .pc-accent')).toHaveCount(0)
@@ -215,13 +215,13 @@ test('the question field’s inspector introduces the followed work with its cas
   } finally { await context.close() }
 })
 
-test('the public projection shows no origination: only the review specimens carry the role, and every study link is a registered page', async () => {
+test('only the C3 entrance and review studies can show the proposed origination, and every study link is a registered page', async () => {
   const pages: string[] = []
   const walk = async (dir: string) => { for (const entry of await readdir(dir, { withFileTypes: true })) { const full = path.join(dir, entry.name); if (entry.isDirectory()) await walk(full); else if (entry.name.endsWith('.html')) pages.push(full) } }
   await walk('dist')
   for (const file of pages) {
     const html = await readFile(file, 'utf8'), route = '/' + path.relative('dist', file).replace(/index\.html$/, '')
-    if (/class="[^"]*\bpc-origin\b/.test(html)) expect(['/system/living-spiral/', '/system/question-field/'], route).toContain(route)
+    if (/class="[^"]*\bpc-origin\b/.test(html)) expect(['/', '/system/living-spiral/', '/system/question-field/', '/system/compositions/encounter/'], route).toContain(route)
   }
   for (const surface of studySurfaces) await expect(readFile(`dist${surface.route}index.html`, 'utf8')).resolves.toContain('<html')
 })

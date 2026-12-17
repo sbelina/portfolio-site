@@ -20,6 +20,8 @@
 @import '../components/experiment-note.css';
 @import '../components/intro.css';
 
+@import './destinations.css';
+
 html[data-edition="current"] { scroll-behavior: auto; scroll-padding-top: calc(var(--site-header-height, 0px) + 1rem); }
 html[data-edition="current"] body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
 .pc-site { background: var(--paper); color: var(--ink); min-height: 100vh; font: 1rem/1.7 var(--font-main); overflow-wrap: anywhere; }
@@ -44,7 +46,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-main :is(h1,h2,h3,p,figure) { margin-top: 0; }
 .pc-main :is(h1,h2,h3) { font-family: var(--font-second); font-weight: 540; letter-spacing: -.045em; line-height: 1.1; }
 .pc-main h1 { max-width: 19ch; font-size: clamp(2.25rem, 4.8vw, 4.7rem); margin-bottom: 1.5rem; }
-.pc-main h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); margin-bottom: 1.25rem; }
+.pc-main h2 { font-size: var(--question-size, clamp(1.8rem, 3.5vw, 3rem)); margin-bottom: 1.25rem; }
 .pc-site .pc-kicker { display: block; font: 600 .85rem/1.5 var(--font-main); color: var(--signal); margin-bottom: 1.4rem; }
 .pc-lead { max-width: 44rem; font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; }
 .pc-meta { color: var(--muted); font-size: .875rem; }
@@ -102,8 +104,10 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .pc-footer-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1rem; }
 .pc-footer-line a { display: inline-flex; min-height: 44px; align-items: center; }
 .pc-site .experiment-note { color: var(--ink); }
-.pc-document { max-width: 60rem; padding-block: 2rem 3rem; }
+.pc-document { max-width: var(--document-measure, 60rem); padding-block: 2rem 3rem; }
 .pc-document h1 { margin-top: 2rem; }
+.pc-document--encounter { padding-top: 0; }
+.pc-document--encounter h1 { margin-block: 1rem; }
 .pc-document .pc-kicker + h1 { margin-top: 0; }
 .pc-breadcrumb { color: var(--muted); margin-bottom: 3rem; }
 .pc-document blockquote { border-left: 3px solid var(--signal); padding: .5rem 1.25rem; margin: 2rem 0; font-size: clamp(1.4rem,3vw,2.2rem); line-height: 1.4; }
@@ -207,12 +211,12 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
 .deep-dive-body { max-width: 70ch; }
 
 /* "How I got here" interlude: a full-width observatory band between what changed and the practice. */
-.pc-interlude { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); margin-block: 4rem; padding-block: 3.5rem; }
-.pc-interlude-inner { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+.pc-interlude { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax); margin-block: 4rem; padding-block: var(--interlude-space, 3.5rem); }
+.pc-interlude-inner { display: grid; grid-template-columns: var(--interlude-columns, minmax(0, 1.6fr) minmax(0, 1fr)); gap: 3rem; align-items: center; }
 .pc-interlude .pc-kicker { margin: 0 0 1.25rem; }
 .pc-interlude-quote { margin: 0; }
 .pc-interlude-quote blockquote { margin: 0; }
-.pc-interlude-quote blockquote p { margin: 0; font-size: clamp(1.75rem, 3.6vw, 3rem); line-height: 1.15; letter-spacing: -.02em; font-weight: 500; max-width: 22ch; }
+.pc-interlude-quote blockquote p { margin: 0; font-size: var(--quote-size, clamp(1.75rem, 3.6vw, 3rem)); line-height: 1.15; letter-spacing: -.02em; font-weight: 500; max-width: 22ch; }
 .pc-interlude-quote figcaption { margin-top: 1rem; color: var(--muted); }
 .pc-interlude .pc-interlude-lens { margin: 2.25rem 0 0; max-width: 56ch; }
 .pc-interlude-source { margin-top: 1.25rem; color: var(--muted); font-size: .9rem; }

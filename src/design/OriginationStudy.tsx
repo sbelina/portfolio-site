@@ -4,7 +4,7 @@ import { originSpan, plainText, type OriginDisplay } from '../construction/origi
 import { caseOrigins, noOrigin, originSelections, originStatements, originationCopy as copy, studySurfaces, treatments, type StudySurface, type Treatment } from '../content/origination'
 import { caseNames } from '../content/primary-evidence'
 import { Stressed } from '../content/emphasis'
-import { domainNames, domainOrder } from '../content/field-studies'
+import { domainNames } from '../content/field-studies'
 
 /** What the projection admitted, by selection id. Empty without data: every treatment then reads as ordinary text. */
 export type OriginDisplays = Readonly<Record<string, OriginDisplay>>
@@ -24,8 +24,8 @@ export const heroPresets: Readonly<Record<HeroTreatment, HeroComposition>> = {
   ordinary: { intro: 'none', headline: 'unaccented' },
 }
 const presetOf = (hero: HeroComposition) => (Object.keys(heroPresets) as HeroTreatment[]).find(id => heroPresets[id].intro === hero.intro && heroPresets[id].headline === hero.headline) ?? null
-/** The three dimensions the successor H1 names, in its order; the equal treatment sets each the same way. */
-const dimensions = domainOrder.map(id => domainNames[id].toLowerCase())
+/** The entrance names the two ends of the inquiry. All three domains remain in the field. */
+const dimensions = [domainNames.exists, domainNames.possible].map(text => text.toLowerCase())
 
 /** An admitted passage, or nothing: only a review proposal or an adopted selection carries the origination role. */
 const shown = (display: OriginDisplay | undefined) => display && display.kind !== 'ordinary' ? display : null
@@ -113,9 +113,9 @@ export function OriginationStudy({ origins, hero, setHero }: { origins: OriginDi
       </li> })}
       {Object.entries(noOrigin).map(([slug, why]) => <li key={slug}><span className="pc-qf-what">{caseNames[slug]}</span> <span className="pc-qf-status">{why}</span></li>)}
     </ul>
-    <h3><Stressed text={copy.compare.title} heading/></h3>
+    <h3 id="pc-origin-compare"><Stressed text={copy.compare.title} heading/></h3>
     <p>{copy.compare.intro}</p>
-    <div className="pc-qf-table"><table>
+    <div className="pc-qf-table" role="region" aria-labelledby="pc-origin-compare" tabIndex={0}><table>
       <thead><tr>{copy.compare.columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
       <tbody>{copy.compare.rows.map(([term, ...cells]) => <tr key={term}><th scope="row">{term}</th>{cells.map((cell, index) => <td key={index}>{cell}</td>)}</tr>)}</tbody>
     </table></div>
@@ -129,19 +129,21 @@ export function HeroHeadline({ text, headline, origins }: { text: string; headli
   return parts ? <>{parts[0]}<span className="pc-origin">{parts[1]}</span>{parts[2]}</> : <>{plainText(text)}</>
 }
 /**
- * The H1 with its three dimensions set alike (weight, not colour), so none is singled out. If the words do not contain
- * all three in order, the H1 is printed plain (fails closed).
+ * The H1 with its two phrases set alike (weight, not colour), so none is singled out. If the words do not contain
+ * both in order, the H1 is printed plain (fails closed).
  */
 function EqualDimensions({ text }: { text: string }) {
-  const parts: (string | { dimension: string })[] = []
-  let rest = text
-  for (const dimension of dimensions) {
-    const at = rest.toLowerCase().indexOf(dimension)
-    if (at < 0) return <>{text}</>
-    parts.push(rest.slice(0, at), { dimension: rest.slice(at, at + dimension.length) }); rest = rest.slice(at + dimension.length)
-  }
-  parts.push(rest)
-  return <>{parts.map((part, index) => typeof part === 'string' ? part : <span key={index} className="pc-dimension">{part.dimension}</span>)}</>
+  const [from, to] = dimensions
+  const lower = text.toLowerCase()
+  const first = lower.indexOf(from)
+  const second = lower.indexOf(to, first + from.length)
+  if (first < 0 || second < 0) return <>{text}</>
+  // Keep the connecting words in the text flow even when set on their own line.
+  return <>{text.slice(0, first)}
+    <span className="pc-dimension">{text.slice(first, first + from.length)}</span>
+    <span className="pc-inquiry-verb">{text.slice(first + from.length, second)}</span>
+    <span className="pc-dimension">{text.slice(second, second + to.length)}</span>
+    {text.slice(second + to.length)}</>
 }
 /** What introduces the H1: nothing, or an admitted statement, in ink or as an introduction (orange). Fails closed to nothing. */
 export function HeroLead({ intro, origins }: { intro: IntroId; origins: OriginDisplays }) {
