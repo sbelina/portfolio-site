@@ -95,10 +95,16 @@ export function ConnectionsField() {
             {dust.map((star, i) => <circle key={i} cx={star.x} cy={star.y} r={star.r} className="pc-cfield-dust"/>)}
             {edges.map(edge => { const a = nodeById.get(edge.source)!, b = nodeById.get(edge.target)!; const lit = !!selected && neighbours.has(a.id) && neighbours.has(b.id) && (a.id === selected || b.id === selected); return <line key={`${edge.source}-${edge.target}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="pc-cfield-edge" data-layer={edge.layer ?? 'core'} data-lit={lit || undefined}/> })}
           </svg>
-          <ul className="pc-cfield-points" aria-label={`Points in the field: ${visible.length}`}>{visible.map(node => <li key={node.id} data-layer={node.layer ?? 'core'} data-kind={node.kind} data-near={neighbours.has(node.id) || undefined} style={{ left: `${node.x}%`, top: `${node.y}%` }}>
-            <button type="button" aria-pressed={node.id === selected} onClick={() => choose(node.id)}><span className="pc-cfield-mark" aria-hidden="true"/><span className="pc-cfield-name">{label(node)}</span><span className="pc-sr-only">, {kindNames[node.kind]}</span></button>
+          <ul className="pc-cfield-points" aria-label={`Points in the field: ${visible.length}`}>{visible.map(node => <li key={node.id} data-layer={node.layer ?? 'core'} data-kind={node.kind} data-align={node.x < 24 ? 'left' : node.x > 76 ? 'right' : undefined} data-near={neighbours.has(node.id) || undefined} style={{ left: `${node.x}%`, top: `${node.y}%` }}>
+            <button type="button" aria-label={`${label(node)}, ${kindNames[node.kind]}`} aria-pressed={node.id === selected} onClick={() => choose(node.id)}><span className="pc-cfield-mark" aria-hidden="true"/><span className="pc-cfield-name">{label(node)}</span></button>
           </li>)}</ul>
         </div>
+        <label className="pc-cfield-picker">Trace a point
+          <select value={selected ?? ''} onChange={event => event.target.value ? choose(event.target.value) : setSelected(null)}>
+            <option value="">Whole field</option>
+            {visible.map(node => <option key={node.id} value={node.id}>{label(node)} · {kindNames[node.kind]}</option>)}
+          </select>
+        </label>
         <p className="pc-cfield-caption">FIG · Editorial map · {edges.length} associations, {visible.length} points</p></div>
         <div className="pc-cfield-panel" aria-live="polite">{current ? <>
           <p className="pc-kicker">{kindNames[current.kind]}</p>

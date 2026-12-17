@@ -58,3 +58,44 @@ test('the production build serves a playable game: Enter opens the full-window s
   await expect(page.locator('.ec-menu').getByRole('button', { name: 'Play', exact: true })).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('field names stay legible and the picker follows the same points and layers', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(production + '/lab/')
+  const stage = page.locator('.pc-cfield-stage')
+  const picker = page.getByRole('combobox', { name: 'Trace a point' })
+  await expect(picker).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 820 })
+    const obscured = await stage.evaluate(el => {
+      const box = el.getBoundingClientRect()
+      const names = [...el.querySelectorAll('[data-kind="project"] .pc-cfield-name')]
+      return names.filter(node => {
+        const rect = node.getBoundingClientRect()
+        const overlap = names.some(other => {
+          const b = other.getBoundingClientRect()
+          return other !== node && rect.left < b.right && rect.right > b.left && rect.top < b.bottom && rect.bottom > b.top
+        })
+        return overlap || !rect.width || rect.left < box.left || rect.right > box.right || rect.top < box.top ||
+          rect.bottom > box.bottom || getComputedStyle(node).backgroundColor !== getComputedStyle(el).backgroundColor
+      }).map(node => node.textContent)
+    })
+    expect(obscured).toEqual([])
+  }
+  await page.setViewportSize({ width: 320, height: 568 })
+  for (const layer of ['core', 'thinking', 'archive']) {
+    await page.locator('.pc-cfield-layers input').nth(['core', 'thinking', 'archive'].indexOf(layer)).check()
+    const options = await picker.locator('option').count()
+    await expect(stage.getByRole('button')).toHaveCount(options - 1)
+    const topic = stage.getByRole('button', { name: '#systems, Topic', exact: true })
+    await topic.press('Enter')
+    await expect(picker).toHaveValue('tag-systems')
+    await picker.selectOption('claims-operations')
+    await expect(stage.locator('button[aria-pressed=true]')).toHaveAccessibleName('Insurance operations, Case study')
+    await expect(page.locator('.pc-cfield-panel h3')).toHaveText('Insurance operations')
+    await picker.selectOption('')
+    await expect(stage.locator('button[aria-pressed=true]')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  }
+})
