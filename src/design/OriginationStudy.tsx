@@ -133,15 +133,17 @@ export function HeroHeadline({ text, headline, origins }: { text: string; headli
  * both in order, the H1 is printed plain (fails closed).
  */
 function EqualDimensions({ text }: { text: string }) {
-  const parts: (string | { dimension: string })[] = []
-  let rest = text
-  for (const dimension of dimensions) {
-    const at = rest.toLowerCase().indexOf(dimension)
-    if (at < 0) return <>{text}</>
-    parts.push(rest.slice(0, at), { dimension: rest.slice(at, at + dimension.length) }); rest = rest.slice(at + dimension.length)
-  }
-  parts.push(rest)
-  return <>{parts.map((part, index) => typeof part === 'string' ? part : <span key={index} className="pc-dimension">{part.dimension}</span>)}</>
+  const [from, to] = dimensions
+  const lower = text.toLowerCase()
+  const first = lower.indexOf(from)
+  const second = lower.indexOf(to, first + from.length)
+  if (first < 0 || second < 0) return <>{text}</>
+  // Keep the connecting words in the text flow even when set on their own line.
+  return <>{text.slice(0, first)}
+    <span className="pc-dimension">{text.slice(first, first + from.length)}</span>
+    <span className="pc-inquiry-verb">{text.slice(first + from.length, second)}</span>
+    <span className="pc-dimension">{text.slice(second, second + to.length)}</span>
+    {text.slice(second + to.length)}</>
 }
 /** What introduces the H1: nothing, or an admitted statement, in ink or as an introduction (orange). Fails closed to nothing. */
 export function HeroLead({ intro, origins }: { intro: IntroId; origins: OriginDisplays }) {

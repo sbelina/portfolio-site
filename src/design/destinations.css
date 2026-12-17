@@ -203,8 +203,7 @@
   }
   .pc-home-entrance .pc-spiral-band:has([data-expanded]) .pc-home-actions { grid-area:4/1/5/3; }
   .pc-home-entrance .pc-spiral-band:has([data-expanded]) .pc-spiral { grid-row:2/6; }
-  .pc-home-entrance .pc-dimension:first-child { display:block; }
-  .pc-home-entrance .pc-dimension:last-child::before { content:""; display:block; }
+  .pc-home-entrance :is(.pc-dimension:first-child,.pc-inquiry-verb) { display:block; }
 }
 @media(max-width:42rem) {
   .pc-home-entrance .pc-spiral-band { padding-top:.65rem; }

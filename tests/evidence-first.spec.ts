@@ -14,6 +14,7 @@ test('the two phrases share the H1 and the earlier value line retains its turn',
   await page.goto(`${origin}/`)
   const heading = page.locator('#index-title')
   await expect(heading).toHaveText(h1)
+  await expect(heading).toHaveText(h1, { useInnerText: true })
   const signal = await heading.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
   await expect(heading.locator('.pc-dimension')).toHaveText(['what exists', 'what else is possible'])
   await expect(page.locator('#spiral-reading [id^=pc-spiral-zone-]')).toHaveText(['What exists', 'How we understand it', 'What else is possible'])

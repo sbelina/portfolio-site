@@ -95,7 +95,7 @@ test('a phone shows the statement and living field together, with a direct path 
 })
 
 for (const javaScriptEnabled of [false, true]) {
-  test(`the four readings lead to the trust instrument and back, scripting ${javaScriptEnabled}`, async ({ browser }) => {
+  test(`the four readings lead to the illustrative trust questions and back, scripting ${javaScriptEnabled}`, async ({ browser }) => {
     const page = await browser.newPage({ javaScriptEnabled, reducedMotion: 'reduce' })
     try {
       await page.goto(site + '/#selected-work')
@@ -110,6 +110,12 @@ for (const javaScriptEnabled of [false, true]) {
       await expect(trust.getByText('Trace the questions')).toHaveAttribute('href', '/system/question-field/#pc-qf-thread-brand-research')
       await trust.getByRole('link', { name: 'Follow the investigation' }).press('Enter')
       await expect(page.locator('#ask-differently-title')).toBeInViewport()
+      const example = page.locator('.case-visual:has(#ask-differently-title)')
+      const qualification = example.getByText(/example wording, not the survey instrument/)
+      await expect(qualification).toBeVisible()
+      if (javaScriptEnabled) await example.getByRole('radio', { name: 'Ask about trust influence' }).check()
+      await expect(example.getByText(/Self-report is not a causal measure/)).toBeVisible()
+      await expect(qualification).toBeVisible()
       await page.getByText('Return to the customer trust finding').press('Enter')
       await expect(trust).toBeInViewport()
       await trust.locator('.pc-inquiry-overview').press('Enter')
