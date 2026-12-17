@@ -76,8 +76,14 @@ const candidateModule = candidate ? process.env.PC_CANDIDATE_MODULE : undefined
 const projection: PublicProjection = fixture ? (await import('../tests/fixtures/reading-content')).fixtureProjection() : candidate ? (candidateModule ? await (await import(pathToFileURL(path.resolve(candidateModule)).href)).candidatePreviewProjection() : (await import('../content/candidates/claims-operations')).claimsCandidatePreviewProjection()) : await loadApprovedProjection()
 /** Preloading the two main faces lets text paint in its final font, so it does not reflow when the font arrives. */
 const fontPreloads = (await siteFontPreloads(output)).map(href => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`).join('')
+// Cross-document Back can reach pagereveal before the external motion sheet
+// is ready. Mirror only its motion-gated opt-in ahead of blocking assets.
+// All styling and timing stay in motion.css. No script holds up navigation.
+const earlyMotion = '<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>'
 /** Every page's head: the browser toolbar takes the page's own ground (graphite on current pages, the retired dark on legacy fixtures), and the main faces preload. */
-const withTheme = (html: string, current: boolean, ground = palette.dark.paper) => html.replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? ground : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
+const withTheme = (html: string, current: boolean, ground = palette.dark.paper) => html
+  .replace('<meta charset="UTF-8" />', match => match + earlyMotion)
+  .replace(/<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${current ? ground : palette.legacy.paper}"`).replace('</head>', `${fontPreloads}</head>`)
 const [homeTemplate, readingTemplate, foundationTemplate] = await Promise.all([readFile(path.join(output, 'index.html'), 'utf8'), readFile(path.join(output, 'reading.html'), 'utf8'), readFile(path.join(output, 'foundation.html'), 'utf8')])
 const legacyIds = new Set([...renderToString(<App />).matchAll(/\bid="([^"]+)"/g)].map(match => match[1]))
 baselineAnchors.forEach(id => legacyIds.add(id))

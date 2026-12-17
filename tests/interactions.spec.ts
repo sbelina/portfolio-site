@@ -35,6 +35,18 @@ test('new code sits in cascade layers, so it cannot override existing components
   expect(readFileSync('package.json', 'utf8')).not.toMatch(/tailwind/i)
 })
 
+test('Back can opt in before the motion stylesheet arrives, only when motion is allowed', () => {
+  const rule = /@media \(prefers-reduced-motion: no-preference\)\s*\{\s*@view-transition \{ navigation: auto; \}/
+  expect(readFileSync('src/design/motion.css', 'utf8')).toMatch(rule)
+  for (const route of ['', 'system/compositions/living-field/', 'contact/', 'investigations/']) {
+    const html = readFileSync(`dist/${route}index.html`, 'utf8')
+    const firstSheet = html.indexOf('<link rel="stylesheet"')
+    expect(firstSheet).toBeGreaterThan(0)
+    const style = html.slice(0, firstSheet).match(/<style>([^<]+)<\/style>/)?.[1] ?? ''
+    expect(style).toMatch(rule)
+  }
+})
+
 test('derived tokens resolve on paper and observatory surfaces', async ({ page }) => {
   // C3 carries graphite through the selected work. The explicit surface comparison stays on /system/.
   await page.goto(`${origin}/system/`)
