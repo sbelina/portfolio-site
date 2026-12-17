@@ -243,11 +243,18 @@ test('one desktop drag follows direction and begins the sequence', async ({ page
 })
 
 test('three distinct wheel gestures complete the steps; inertia cannot skip steps', async ({ page }) => {
-  await page.clock.install()
+  // One gesture has three samples within the 250ms quiet period. Browser
+  // automation latency must not turn these into three separate gestures.
+  const start = new Date('2026-01-01T00:00:00Z')
+  await page.clock.install({ time: start })
   await page.goto('/')
   const field = page.locator('.intro-field')
+  await expect(field).toBeVisible()
+  await page.clock.pauseAt(new Date(start.getTime() + 60_000))
   await field.dispatchEvent('wheel', { deltaY: 100 })
+  await page.clock.runFor(50)
   await field.dispatchEvent('wheel', { deltaY: 60 })
+  await page.clock.runFor(50)
   await field.dispatchEvent('wheel', { deltaY: 20 })
   await expect(page.locator('.step-prompt')).toHaveText('step 2: test the limits')
   await page.clock.runFor(1000)
