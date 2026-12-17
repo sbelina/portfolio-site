@@ -534,7 +534,7 @@
    "intended_purpose": "homepage title and search description",
    "EI_dimension": "EI4",
    "disposition": "strong",
-   "observation": "The title \"Sami Belina — Human-Centered Research & Evaluation Specialist\" and the description are built from the approved identity and H1 constants. Search, the social image alt text and llms.txt therefore cannot drift from the page. DEC-13 lists these lines to change with the H1 at C5.",
+   "observation": "At accee64 the description used the recruiter headline. In the C3 branch comparison the same template uses the plain text of the governing Home statement from src/content/living-spiral.ts. The existing social card retains its earlier wording and matching alt text. C5 adoption remains open. See docs/codex/ENCOUNTER-REVIEW.md.",
    "proposed_change": "none (revised only by the owner's decision)",
    "reason": "Single-source metadata (EI4).",
    "evidence_boundary": "n/a",

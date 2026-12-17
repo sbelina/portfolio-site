@@ -1,17 +1,19 @@
 import { spiralHeadline } from '../src/content/living-spiral'
 import { plainText } from '../src/content/emphasis'
 import { publicPath, publicBase } from '../src/public-path'
-import { homeHeadlineText, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { homeHeadlineText as socialCardHeadline, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
 import { differentiator } from '../src/content/about'
 import { practiceAreas } from '../src/content/capabilities'
 /** Build-only metadata for the same public documents visitors can read. */
 export const siteOrigin = 'https://producingcuriosity.com'
 export const siteName = 'Producing Curiosity'
 export const homeTitle = `Sami Belina — ${professionalIdentity}`
+// C1-A-015 follows the headline on the current entrance. The approved image
+// still carries the earlier line, so its accessible description follows that asset.
+const homeHeadlineText = plainText(spiralHeadline)
 /** Kept under ~155 characters so search results show it whole. */
-export const homeDescription = `Sami Belina, ${professionalIdentity}. ${plainText(spiralHeadline)}`
-// The image description continues to describe the words on the approved social card.
-const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} Test. Show. Enable.`
+export const homeDescription = `Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`
+const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${socialCardHeadline} Test. Show. Enable.`
 const personId = `${siteOrigin}/#sami-belina`
 /**
  * Who the site is about, for search engines: name, the LinkedIn identity, the profile it
