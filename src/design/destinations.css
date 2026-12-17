@@ -216,6 +216,19 @@
   .pc-home-actions .pc-hero-proof { font-size:.92rem; line-height:1.38; }
 }
 
+/* Without the canvas, the statement and professional actions share the opening. */
+@layer pc-components {
+  .pc-home-reading #spiral-reading { scroll-margin-top:calc(var(--site-header-height, 0px) + 1rem); }
+}
+@media(width > 961px) {
+  .pc-home-entrance .pc-spiral-band[data-reading]:not(:has([data-expanded])) {
+    grid-template-rows:auto;
+    padding-block:var(--space-6);
+    & .pc-spiral-copy { grid-row:1; }
+    & .pc-home-actions { grid-area:1/2; align-self:center; padding:0 var(--band-inset) 0 var(--space-6); }
+  }
+}
+
 /* A fragment changes the emphasis of one record. The full professional
    overview is also a native destination, including without scripting. */
 .pc-main .pc-selected .pc-inquiries { margin:0; }

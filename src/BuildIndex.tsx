@@ -10,7 +10,7 @@ import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
-import { SpiralEntrance, SpiralReading, BAND_PROPOSED_ORIGIN, type SpiralData } from './design/LivingSpiral'
+import { readingHome, SpiralEntrance, SpiralReading, BAND_PROPOSED_ORIGIN, type SpiralData } from './design/LivingSpiral'
 import { SelectedInquiries, ProfessionalReading } from './design/SelectedInquiries'
 import { fieldComparison } from './public-routes'
 import { LivingField } from './design/LivingField'
@@ -23,6 +23,52 @@ const explore = [
   { href: '/lab/edge-case/', kicker: 'Experiments* · game', title: 'Edge Case', text: 'A prototype game about the limits of apparent rules.' },
 ] as const
 
+function useReadingView(enabled: boolean) {
+  const [reading, setReading] = React.useState(false)
+  useEffect(() => {
+    if (!enabled) return
+    const syncView = () => {
+      // Keep Read through in-page inquiry links and refresh. Back restores the
+      // previous entry. No preference, question or identifier is stored.
+      if (location.hash === '#spiral-reading') {
+        const url = new URL(location.href)
+        if (url.searchParams.get('view') !== 'read') {
+          url.searchParams.set('view', 'read')
+          try { history.replaceState(history.state, '', url) } catch { /* The native reading anchor still works. */ }
+        }
+      }
+      setReading(readingHome())
+    }
+    syncView()
+    window.addEventListener('hashchange', syncView)
+    window.addEventListener('popstate', syncView)
+    return () => {
+      window.removeEventListener('hashchange', syncView)
+      window.removeEventListener('popstate', syncView)
+    }
+  }, [enabled])
+  const returnToReadingLink = React.useRef(false)
+  useEffect(() => {
+    const returning = returnToReadingLink.current && !reading
+    returnToReadingLink.current = reading
+    if (!returning && (!reading || location.hash !== '#spiral-reading')) return
+    // Chromium defers the contents of a newly opened disclosure until layout.
+    const restore = () => {
+      const target = returning
+        ? document.querySelector<HTMLAnchorElement>('.pc-home-actions a[href="#spiral-reading"]')
+        : document.getElementById('spiral-reading')
+      const active = document.activeElement
+      const leavingDisclosure = returning && active?.closest('#spiral-reading')
+      if (!target || (active !== document.body && active !== target && !leavingDisclosure)) return
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: returning ? 'nearest' : 'start', behavior: 'instant' })
+    }
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(restore) })
+    return () => cancelAnimationFrame(frame)
+  }, [reading])
+  return reading
+}
+
 /**
  * The homepage, in the owner's order of 9 December 2026 ("professional evidence first; intellectual exploration
  * remains accessible"): identity, value and contact over the living field (PC-EX-01 candidate, 13 December; the cosmos stays in the /lab/ intro); selected professional work, the largest
@@ -31,6 +77,7 @@ const explore = [
  * linked.
  */
 export default function BuildIndex({ investigations = [], spiral }: { investigations?: readonly InvestigationSummary[]; spiral?: SpiralData }) {
+  const reading = useReadingView(!!spiral)
   const selected = selectedInvestigations(investigations)
   const areaGroups = demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
@@ -67,16 +114,17 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
     <div className="build-index">
       {spiral ? <>
         <div className="pc-hero pc-home-entrance pc-document--encounter" data-surface="observatory">
-          <SpiralEntrance spiral={spiral} band={BAND_PROPOSED_ORIGIN} home={<>
+          <SpiralEntrance spiral={spiral} reading={reading} band={BAND_PROPOSED_ORIGIN} home={<>
             {proof}
             {actions}
             <p className="pc-spiral-actions">
               {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
-              <a href="#spiral-reading">Read without the spiral</a>
+              {reading ? <a href={publicPath('/')}>Explore the spiral</a>
+                : <a href="#spiral-reading">Read without the spiral</a>}
             </p>
           </>}/>
         </div>
-        <details className="pc-home-reading">
+        <details className="pc-home-reading" open={reading || undefined}>
           <summary>Read the destinations and paths</summary>
           <SpiralReading data={spiral}/>
           <a href={publicPath(fieldComparison)}>See the same destinations in the living field</a>

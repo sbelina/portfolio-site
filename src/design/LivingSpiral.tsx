@@ -34,6 +34,12 @@ const lowData = () => {
   try { return matchMedia('(prefers-reduced-data: reduce)').matches || !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData } catch { return false }
 }
 
+// The native fragment also works before hydration. Check the URL before the dynamic
+// import, since the first hydrated render still matches the full prerendered entrance.
+export function readingHome() {
+  return location.hash === '#spiral-reading' || new URLSearchParams(location.search).get('view') === 'read'
+}
+
 /**
  * The living spiral (13 December 2026; docs/codex/DEC-13-LIVING-SPIRAL.md): the band's figure. Complete without
  * JavaScript: the still for the visitor's screen, and the reading alternative after the band, which lists everything
@@ -73,7 +79,9 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
   const [weather, setWeather] = useState<string>(fieldCopy.weather.idle)
   const weatherRequest = useRef<AbortController | null>(null)
 
+  const onHome = !!homeActions
   useEffect(() => {
+    if (onHome && readingHome()) return
     if (typeof ResizeObserver === 'undefined' || typeof IntersectionObserver === 'undefined' || typeof requestAnimationFrame === 'undefined') return
     let cancelled = false
     import('./living-spiral-canvas').then(module => {
@@ -84,7 +92,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       setPaused(reduce); setReduced(reduce); setPhase('mounting')
     }).catch(() => { if (!cancelled) setCause('renderer') })
     return () => { cancelled = true }
-  }, [])
+  }, [onHome])
 
   const teardown = useRef<(() => void) | null>(null)
   useLayoutEffect(() => {
@@ -155,6 +163,8 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
   const changeFrame = () => { reframe.current = true; setExpanded(value => !value) }
 
   const ask = (query: WeatherQuery, place: string) => {
+    // A location prompt may resolve after the visitor has left the live view.
+    if (!controller.current) return
     weatherRequest.current?.abort()
     const request = new AbortController()
     weatherRequest.current = request
@@ -362,7 +372,7 @@ function SpiralOptions({ compact, children }: { compact?: boolean; children: Rea
 export function SpiralReading({ data }: { data: SpiralData }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
-  return <section className="pc-section pc-spiral-reading" id="spiral-reading" aria-labelledby="pc-spiral-reading">
+  return <section className="pc-section pc-spiral-reading" id="spiral-reading" tabIndex={-1} aria-labelledby="pc-spiral-reading">
     <h2 id="pc-spiral-reading"><Stressed text={spiralCopy.reading.title} heading/></h2>
     <p>{spiralCopy.reading.intro}</p>
     <h3><Stressed text={spiralCopy.reading.domainsTitle} heading/></h3>
@@ -393,13 +403,13 @@ export function SpiralReading({ data }: { data: SpiralData }) {
 }
 
 // One entrance renderer for the ordinary homepage and the comparison study.
-export function SpiralEntrance({ spiral, band, home, controls }: {
-  spiral: SpiralData; band: BandComposition; home?: React.ReactNode; controls?: React.ReactNode
+export function SpiralEntrance({ spiral, band, home, controls, reading = false }: {
+  spiral: SpiralData; band: BandComposition; home?: React.ReactNode; controls?: React.ReactNode; reading?: boolean
 }) {
   const origins = spiral.origins ?? {}
   const title = home ? 'index-title' : 'pc-spiral-title'
   return (
-    <section className="pc-spiral-band" aria-labelledby={title} data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
+    <section className="pc-spiral-band" data-reading={reading || undefined} aria-labelledby={title} data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
       <div className="pc-spiral-copy">
         {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
         <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span className="pc-identity-role">{professionalIdentity}</span></p>
@@ -411,7 +421,8 @@ export function SpiralEntrance({ spiral, band, home, controls }: {
         </p>}
         {controls}
       </div>
-      <LivingSpiral data={spiral} material={band.material} homeActions={home}/>
+      {reading ? <div className="pc-home-actions">{home}</div>
+        : <LivingSpiral data={spiral} material={band.material} homeActions={home}/>}
     </section>
   )
 }
