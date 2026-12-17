@@ -16,6 +16,7 @@ import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
+import { CaseStructure, caseStructures } from '../design/CaseStructure'
 import { Traces } from '../design/Traces'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
@@ -205,7 +206,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       </nav> : null}
       {entry.investigation?.status ? <p className="reading-case-status"><span className="reading-case-status-label">What became of it:</span> <CaseStatus status={entry.investigation.status}/></p> : null}
       {entry.investigation?.deepDive && !page.candidate && !page.fixture ? <p className="reading-version-switch"><span className="reading-version-current">You are reading the public version.</span> <a href={publicPath(`/deep-dive/${entry.slug}/`)}>Open the deep dive <span className="reading-deep-dive-note">(password)</span></a></p> : null}
-      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published section={here}/> : entry.investigation ? <InvestigationNarrative narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
+      {entry.investigation && integrated ? <IntegratedBody entry={entry} page={page} published section={here}/> : entry.investigation ? <InvestigationNarrative slug={page.fixture || page.candidate || page.composition ? undefined : entry.slug} narrative={entry.investigation} evidence={page.projection.evidence} composition={page.composition === 'c3' ? 'c3' : undefined} /> : null}
       {entry.investigation?.deepDive ? <section className="reading-deep-dive" id="deep-dive" aria-labelledby="deep-dive-title">
         <h2 id="deep-dive-title">Deep dive</h2>
         <p>This page is the public version. A longer version, with the process, working artifacts and sources in more detail, is available on request.</p>
@@ -427,7 +428,12 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
         </div>)}
       </div>
       <p className="pc-work-position">Each account has its own evidence and limits. No relationship is inferred from this pairing.</p>
-    </> : <Traces form="work" phase={index / cases.length * 2}/>}
+    </> : entry.thumb && entry.slug && caseStructures[entry.slug] ?
+      <div className="pc-work-finding" data-subject={entry.id}>
+        <div className="pc-work-light"><Traces form="work"/></div>
+        <CaseStructure slug={entry.slug}/>
+        <p><Stressed text={entry.thumb.left}/> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <Stressed text={entry.thumb.right}/></p>
+      </div> : <Traces form="work"/>}
   </section>
 }
 

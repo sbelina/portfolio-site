@@ -1,3 +1,4 @@
+import { ReviewStudy } from './InquiryStudies'
 import { Filaments } from '../design/SelectedInquiries'
 import React, { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -229,7 +230,9 @@ function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<
   const [arrangement, setArrangement] = useState<'office' | 'questions' | null>(null)
   const [chosen, setChosen] = useState(false)
   useEffect(() => { if (reached === null) return; if (!chosen) setArrangement(reached ? 'questions' : 'office') }, [reached, chosen])
+  const [barrier, setBarrier] = useState('')
   const rows = artifact.table?.rows ?? []
+  const current = rows.find(row => row[0] === barrier)
   const shown = arrangement ?? 'questions'
   const choose = (next: 'office' | 'questions') => {
     setChosen(true)
@@ -245,8 +248,19 @@ function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<
       <button type="button" aria-pressed={shown === 'office'} onClick={() => choose('office')}>{plainText(visual.left)}</button>
       <button type="button" aria-pressed={shown === 'questions'} onClick={() => choose('questions')}>{plainText(visual.right)}</button>
     </div> : null}
-    <ol className="pc-int-residents-list">{rows.map((row, n) => <li key={row[0]} style={{ viewTransitionName: `pc-resident-${n}`, viewTransitionClass: 'pc-resident' } as React.CSSProperties}>
-      <span className="pc-int-residents-barrier">{row[0]}</span>
+    {arrangement !== null && <div className="study-route">
+      <label>Follow a resident’s difficulty
+        <select value={barrier} onChange={event => setBarrier(event.target.value)}>
+          <option value="">All barriers</option>
+          {rows.map(row => <option key={row[0]}>{row[0]}</option>)}
+        </select>
+      </label>
+      <div role="status">{current && <><p className="study-lead">{current[1]}</p>
+        <p>{current[2]}.</p>
+        <p>What would you ask a resident to learn whether this helped?</p></>}</div>
+    </div>}
+    <ol className="pc-int-residents-list">{rows.map((row, n) => <li key={row[0]} data-traced={row[0] === barrier || undefined} style={{ viewTransitionName: `pc-resident-${n}`, viewTransitionClass: 'pc-resident' } as React.CSSProperties}>
+      <span className="pc-int-residents-barrier">{row[0] === barrier && <strong className="study-following">Following · </strong>}{row[0]}</span>
       <span className="pc-int-residents-response">{row[1]}</span>
       <span className="pc-int-residents-record">{row[2]}</span>
     </li>)}</ol>
@@ -373,6 +387,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     if (key === 'relationshipDiscovered') return <>
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
       {claimsCase ? <MoveTheCheckpoint/> : null}
+      {slug === 'accessibility-ai' && <ReviewStudy/>}
     </>
     if (key === 'response') return <>
       {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}

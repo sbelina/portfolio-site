@@ -17,6 +17,10 @@ test('the two phrases share the H1 and the earlier value line retains its turn',
   await expect(heading).toHaveText(h1, { useInnerText: true })
   const signal = await heading.evaluate(element => { const probe = document.createElement('span'); probe.style.color = 'var(--signal)'; element.appendChild(probe); const value = getComputedStyle(probe).color; probe.remove(); return value })
   await expect(heading.locator('.pc-dimension')).toHaveText(['what exists', 'what else is possible'])
+  for (const phrase of await heading.locator('.pc-dimension').all()) {
+    await expect(phrase).toHaveCSS('font-style', 'italic')
+    await expect(phrase).toHaveCSS('font-weight', '400')
+  }
   await expect(page.locator('#spiral-reading [id^=pc-spiral-zone-]')).toHaveText(['What exists', 'How we understand it', 'What else is possible'])
   const value = page.locator('.pc-home-purpose')
   await expect(value.locator('em.pc-accent')).toHaveText('early')

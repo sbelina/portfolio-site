@@ -336,7 +336,7 @@
 @media(forced-colors:active) {
   .pc-tse-scene :is(line,path,ellipse,circle), .pc-interlude-drawing :is(circle,path) { stroke:CanvasText; }
   .pc-tse-scene text, .pc-interlude-drawing text { fill:CanvasText; }
-  .pc-tse-scene .pc-tse-turn, .pc-interlude-drawing .pc-interlude-meet { fill:Highlight; }
+  .pc-tse-scene [data-event="act"] circle, .pc-interlude-drawing .pc-interlude-meet { fill:Highlight; }
   .pc-work-opening button[aria-pressed=true] { outline:2px solid Highlight; text-decoration:underline; }
 }
 .pc-contact-context:not(:target) { display:none; }
@@ -354,3 +354,17 @@
 /* The fragment selects the invitation. Preserve the question and first form
    field on arrival instead of aligning the middle of the form with the top. */
 .pc-main .pc-contact-context:target { scroll-margin-block-start:100svh; }
+
+/* The excerpt remains one reading. Let its own clauses set the rhythm. */
+.pc-writing-list blockquote p { font-size:clamp(1.2rem,2vw,1.85rem); line-height:1.4; letter-spacing:-.025em; }
+.pc-writing-list blockquote span { display:block; }
+.pc-writing-list #the-bends blockquote span + span { padding-block-start:1.75em; padding-inline-start:10%; font-weight:550; }
+.pc-writing-list #calculus-of-syntax blockquote span:nth-child(2) {
+  margin-block:.35em; color:var(--focus); font:500 clamp(1.5rem,4vw,4rem)/1.2 var(--font-second);
+}
+.pc-writing-list #conjunction-conjecture blockquote span { padding-block:.35em; border-bottom:1px solid var(--line); }
+.pc-writing-list #conjunction-conjecture blockquote span::first-letter { font-weight:700; }
+.pc-writing-list #tool-vs-toy blockquote span:nth-child(2) { margin-inline-start:7%; }
+.pc-writing-list #tool-vs-toy blockquote span:nth-child(3) { margin-inline-start:14%; }
+.pc-writing-list #mundane-evidence blockquote { margin-block:2.5rem; padding:0; border:none; max-width:38ch; }
+.pc-writing-list #mundane-evidence blockquote p { font-weight:350; line-height:1.65; }

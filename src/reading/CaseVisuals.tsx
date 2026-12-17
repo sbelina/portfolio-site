@@ -1,3 +1,4 @@
+import { TrustStudy } from './InquiryStudies'
 import React, { useEffect, useState } from 'react'
 
 /**
@@ -49,6 +50,7 @@ export function AskItDifferently() {
       <fieldset className="case-visual-controls"><legend>Which question?</legend>{(Object.keys(questions) as QuestionKey[]).map(key => <label key={key}><input type="radio" name="ask-differently" checked={current === key} onChange={() => setCurrent(key)}/>{questions[key].label}</label>)}</fieldset>
       <div aria-live="polite"><QuestionCard id={current}/></div>
     </> : <div className="case-visual-pair"><QuestionCard id="agreement"/><QuestionCard id="influence"/></div>}
+    <TrustStudy/>
     <p className="case-visual-caption">FIG · Conceptual illustration · example wording, not the survey instrument; shows no results</p>
   </section>
 }
@@ -74,7 +76,11 @@ export function ProposalsToProblems() {
     <p>Thirty-eight proposals read as thirty-eight separate needs. Grouped by the challenge each one addressed, they became eight areas teams could discuss and choose among.</p>
     {enhanced ? <>
       <fieldset className="case-visual-controls"><legend>Show the proposals</legend>{[false, true].map(value => <label key={String(value)}><input type="radio" name="proposals-view" checked={grouped === value} onChange={() => { setGrouped(value); setAnnounced(true) }}/>{value ? 'Grouped into challenge areas' : 'One by one'}</label>)}</fieldset>
-      {grouped ? clustered : scattered}
+      <div className="proposal-field" data-grouped={grouped}>
+        <strong aria-hidden="true">{grouped ? areas : proposals}</strong>
+        <div>{grouped ? clustered : scattered}</div>
+      </div>
+      <p className="study-lead" role="status">{grouped ? 'Which challenge would you put before a team? What would separate two similar needs?' : 'Set the proposed solutions aside. Which underlying problems might recur?'}</p>
       <p className="sr-only" aria-live="polite">{announced ? grouped ? `Showing ${areas} challenge areas, drawn alike.` : `Showing ${proposals} separate proposals.` : ''}</p>
     </> : <div className="case-visual-pair"><div><h3>One by one</h3>{scattered}</div><div><h3>Grouped into challenge areas</h3>{clustered}</div></div>}
     <p className="case-visual-caption">FIG · Interpretive synthesis · 38 proposals and 8 areas as recorded; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike</p>

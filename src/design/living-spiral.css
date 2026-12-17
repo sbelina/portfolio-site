@@ -107,13 +107,13 @@
   /*
    * Specimen A (Creative and Experiential Amendment §10 and §20, proposed 15 December 2026): the band composed as a whole.
    * Optical: the band's ground becomes a registered ramp anchor, deep and pigmented, and the canvas re-reads it (no new
-   * colour). Equal weight: the H1's frame is lighter and its two phrases heavier, with no colour. Neutral labels: the
+   * colour). Equal weight: the H1's frame is lighter and its two phrases italic, with no colour. Neutral labels: the
    * identity line in grey instead of orange.
    */
   .pc-document--spiral .pc-spiral-band[data-material="optical"] { --paper: var(--ramp-spectral-0); }
   .pc-identity--neutral { display: block; margin: 0 0 var(--space-3); color: var(--muted); font: 600 .85rem/1.5 var(--font-main); }
   .pc-spiral-band[data-headline="equal"] h1 { font-weight: 300; letter-spacing: -.03em; }
-  .pc-dimension { font-weight: 760; letter-spacing: -.045em; }
+  .pc-dimension { font-style: italic; font-weight: 400; letter-spacing: -.045em; }
   .pc-composition { max-width: 62rem; margin: 0 0 var(--space-5); padding: var(--space-3) 0; border-block: 1px solid var(--line); font-size: .8125rem; line-height: 1.45; }
   .pc-composition-title { margin: 0; font-weight: 600; }
   .pc-composition > * + * { margin: var(--space-2) 0 0; }

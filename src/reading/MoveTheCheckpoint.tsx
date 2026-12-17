@@ -1,3 +1,4 @@
+import { CheckpointField } from '../design/CheckpointField'
 import React, { useEffect, useState } from 'react'
 import type { InstrumentContract } from '../content/instruments'
 
@@ -60,6 +61,13 @@ export function MoveTheCheckpoint({ contract }: { contract?: InstrumentContract 
         <fieldset><legend>{lenses[lens].question}</legend>{[false, true].map(value => <label key={String(value)}><input type="radio" name="checkpoint-order" checked={late === value} onChange={() => setLate(value)}/>{value ? lenses[lens].late : lenses[lens].early}</label>)}</fieldset>
         <fieldset><legend>What’s wrong with the work</legend>{(Object.keys(problems) as Problem[]).map(key => <label key={key}><input type="radio" name="checkpoint-problem" checked={problem === key} onChange={() => setProblem(key)}/>{problems[key].label}</label>)}</fieldset>
       </div>
+      {!contract && <div className="pc-study pc-night" data-surface="observatory">
+        <p className="study-kind">Conceptual order · {problems[problem].label}</p>
+        <button type="button" className="checkpoint-restore" onClick={() => setLate(false)}>Restore original order</button>
+        <CheckpointField wait={late} missing everyday={lens === 'everyday'}/>
+        <p className="study-lead">{late ? 'Catch it while the work is open.' : 'Reopen what already went ahead.'}</p>
+        <p>{late ? 'How would you let the sender know what to correct?' : 'What if the next step waited for review?'} The loop traces a correction. Distance carries no timing information.</p>
+      </div>}
       <Steps steps={order(lens, late)}/>
       <p className="checkpoint-result" data-good={contract ? undefined : result.good} aria-live="polite">{model}{result.text}</p>
     </> : <div className="checkpoint-static">

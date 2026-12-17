@@ -1,3 +1,4 @@
+import { InquiryStudy } from './InquiryStudies'
 import React from 'react'
 import type { PublicEvidence } from '../content/model'
 import type { Investigation } from '../content/investigation'
@@ -154,21 +155,23 @@ export function CenterStatement({ text }: { text: string }) {
  * - the decision's own "Not established" limits sit beside what changed.
  * No word of the case is changed.
  */
-export function InvestigationNarrative({ narrative, evidence, composition }: { narrative: Investigation; evidence: PublicEvidence[]; composition?: 'c3' }) {
+export function InvestigationNarrative({ narrative, evidence, composition, slug }: { slug?: string; narrative: Investigation; evidence: PublicEvidence[]; composition?: 'c3' }) {
   const placed = new Set(fields.filter(key => narrative[key]))
   const loose = narrative.statements.filter(statement => !statement.section || !placed.has(statement.section as Field))
   const c3 = composition === 'c3'
   // The limits the decision layer already states, shown again beside the passage they qualify (§11: limitations alongside observations).
-  const unproven = c3 ? narrative.decision?.implications.filter(item => item.kind === 'unproven') ?? [] : []
+  const showFinding = c3 || !!slug
+  const unproven = showFinding ? narrative.decision?.implications.filter(item => item.kind === 'unproven') ?? [] : []
   const passage = (key: Field, label: string) => {
     const threaded = narrative.statements.filter(statement => statement.section === key)
-    const center = c3 && key === 'relationshipDiscovered' ? narrative[key]!.match(/^==(.+?)==\s*([\s\S]*)$/) : null
+    const center = showFinding && key === 'relationshipDiscovered' ? narrative[key]!.match(/^==(.+?)==\s*([\s\S]*)$/) : null
     const checkpoint = key === 'relationshipDiscovered' && narrative.interactive === 'move-the-checkpoint'
     const lenses = checkpoint && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null
     return <React.Fragment key={key}>
-      {center ? <><div className="investigation-center-frame"><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
-      {c3 && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
+      {center ? <><div className="investigation-center-frame" data-case={slug}><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
+      {showFinding && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
+      {key === 'relationshipDiscovered' && slug && <InquiryStudy slug={slug} narrative={narrative}/>}
       {checkpoint && c3 ? <div className="investigation-instruments">
         {lenses ? <p className="investigation-rail"><span aria-hidden="true">01</span> Lenses · what the process showed before the change</p> : null}
         {lenses}
