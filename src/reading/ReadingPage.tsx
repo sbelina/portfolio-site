@@ -326,8 +326,14 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
   // Remember only this history entry. Browser Back restores the same case
   // without recording a trail or adding a history stop for every turn.
   const [selected, setSelected] = React.useState<string>()
+  const [other, setOther] = React.useState<string>()
+  const [aspect, setAspect] = React.useState<'tension' | 'call' | 'result'>('tension')
   React.useEffect(() => {
-    const restore = () => setSelected(history.state?.workCase)
+    const restore = () => {
+      setSelected(history.state?.workCase)
+      setOther(history.state?.workPair)
+      setAspect(history.state?.workAspect ?? 'tension')
+    }
     restore()
     window.addEventListener('popstate', restore)
     return () => window.removeEventListener('popstate', restore)
@@ -337,25 +343,62 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     history.replaceState({ ...history.state, workCase }, '')
     setSelected(workCase)
   }
+  const opening = React.useRef<HTMLElement>(null)
+  const compare = (id?: string) => {
+    setOther(id)
+    history.replaceState({ ...history.state, workPair: id }, '')
+    requestAnimationFrame(() => {
+      const section = opening.current
+      if (section && section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start' })
+    })
+  }
   const index = Math.max(0, cases.findIndex(item => item.id === selected))
   const entry = cases[index]
   if (!entry) return null
+  const paired = cases.find(item => item.id === other && item !== entry)
   const name = entry.slug && caseNames[entry.slug]
   const destination = entry.slug && integratedSlugs.includes(entry.slug) ? '#pc-int-relationshipDiscovered' : ''
-  return <section className="pc-work-opening" aria-label="Browse investigations">
+  const renderCase = (item: typeof entry) => <>
+    <h2><Stressed text={item.title} heading/></h2>
+    {item.status ? <CaseStatus status={item.status}/> : null}
+    <p><Stressed text={item.brief?.[aspect] ?? item.summary ?? ''}/></p>
+    <a href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
+  </>
+  return <section ref={opening} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
     <div>
-      <div aria-live="polite" aria-atomic="true">
+      {!paired ? <div aria-live="polite" aria-atomic="true">
         <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
         <h2><Stressed text={entry.title} heading/></h2>
         <p><Stressed text={entry.brief?.tension ?? entry.summary ?? ''}/></p>
         <a href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
-      </div>
+      </div> : null}
       {enhanced && cases.length > 1 ? <div className="pc-work-turn">
-        <button type="button" onClick={() => choose((index + cases.length - 1) % cases.length)}>← Previous</button>
-        <button type="button" onClick={() => choose((index + 1) % cases.length)}>Next investigation →</button>
+        <button type="button" aria-pressed={!!paired} onClick={() => compare(paired ? undefined : cases[(index + 1) % cases.length].id)}>Compare cases</button>
+        {paired ? <label>Compare {name} with
+          <select value={paired.id} onChange={e => compare(e.target.value)}>{cases.filter(item => item !== entry).map(item =>
+            <option value={item.id} key={item.id}>{item.slug && caseNames[item.slug] || plainText(item.title)}</option>)}</select>
+        </label> : <>
+          <button type="button" onClick={() => choose((index + cases.length - 1) % cases.length)}>← Previous</button>
+          <button type="button" onClick={() => choose((index + 1) % cases.length)}>Next investigation →</button>
+        </>}
       </div> : null}
     </div>
-    <Traces form="work" phase={index / cases.length * 2}/>
+    {paired ? <>
+      <div className="pc-compare-views" role="group" aria-label="Compare the same part of both accounts">
+        {(['tension', 'call', 'result'] as const).map((key, n) => <button type="button" key={key}
+          aria-pressed={key === aspect} onClick={() => {
+            setAspect(key)
+            history.replaceState({ ...history.state, workAspect: key }, '')
+          }}>{['The problem', 'My part', 'What changed'][n]}</button>)}
+      </div>
+      <div className="pc-pair" aria-live="polite" aria-atomic="true">
+        {[entry, paired].map(item => <div key={item.id}>
+          <p className="pc-kicker">{item.slug && caseNames[item.slug]}</p>
+          {renderCase(item)}
+        </div>)}
+      </div>
+      <p className="pc-work-position">Each account has its own evidence and limits. No relationship is inferred from this pairing.</p>
+    </> : <Traces form="work" phase={index / cases.length * 2}/>}
   </section>
 }
 

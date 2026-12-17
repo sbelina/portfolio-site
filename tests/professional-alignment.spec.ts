@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { homeTitle, homeDescription, personSchema, siteOrigin } from '../scripts/seo'
-import { homeHeadlineText, professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
 import { caseNames, selectedSlugs } from '../src/content/primary-evidence'
 
 // 19 November professional alignment (docs/codex/NOV-19-PROFESSIONAL-ALIGNMENT.md).
@@ -13,7 +13,7 @@ test('identity is consistent across the homepage, title and description', async 
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
   expect(professionalFunctions).toEqual(['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription).toBe(`Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`)
+  expect(homeDescription).toBe(`Sami Belina, ${professionalIdentity}. I investigate what exists, how we understand it, and what else is possible.`)
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)

@@ -38,11 +38,29 @@ function View({ angle, multiple = false }: { angle: number; multiple?: boolean }
   </svg>
 }
 
+// The two segments are in distinct depth planes. A crossing is a property
+// of this projection. Strict signs distinguish interior crossings from contact.
+function crossing(angle: number) {
+  const [a, b, c, d] = project(angle)
+  type P = typeof a
+  const side = (p: P, q: P, r: P) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0
+}
+const description = (angle: number) => crossing(angle)
+  ? 'AB and CD cross in this view. There is no joint at the crossing.'
+  : 'AB and CD no longer cross in this view. A, B, C and D are still connected in order.'
+
 export function ProjectionStudy({ layered = false }: { layered?: boolean }) {
   const [angle, turn] = useState(0)
+  const [held, hold] = useState<number | null>(null)
   const [multiple, setMultiple] = useState(layered)
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
+  const toggleComparison = (button: HTMLButtonElement) => {
+    hold(held === null ? angle : null)
+    // On a phone the second drawing can displace the focused button.
+    requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }))
+  }
   return <section id="entanglement" className="pc-section" aria-labelledby="crossing-title">
     <div>
       <p className="pc-kicker">Entanglement · 0.0 · Illustrative model</p>
@@ -52,10 +70,17 @@ export function ProjectionStudy({ layered = false }: { layered?: boolean }) {
       {multiple ? <p>Fine lines show the same chain every 3° from the front to the side. The heavy line marks your view. Colour separates the strands.</p> : null}
     </div>
     <figure className="pc-projection">
-      <View angle={angle} multiple={multiple}/>
+      {layered ? <div className="pc-angle-views" data-comparing={held !== null}>
+        {held !== null && <div><View angle={held} multiple={multiple}/><p>Held at {held}° · {description(held)}</p></div>}
+        <div><View angle={angle} multiple={multiple}/>
+          <p>At {angle}° · {description(angle)}</p>
+        </div>
+      </div> : <View angle={angle} multiple={multiple}/>}
       {ready ? <label>Turn the view <output>{angle}°</output>
-        <input type="range" min="0" max="90" value={angle} aria-label="Viewing angle" aria-valuetext={angle + ' degrees'} onChange={e => turn(e.currentTarget.valueAsNumber)}/>
+        <input type="range" min="0" max="90" value={angle} aria-label="Viewing angle" aria-valuetext={angle + ' degrees' + (layered ? '. ' + description(angle) : '')} onChange={e => turn(e.currentTarget.valueAsNumber)}/>
       </label> : null}
+      {layered && ready && <button type="button" className="pc-hold-angle" aria-pressed={held !== null}
+        onClick={event => toggleComparison(event.currentTarget)}>{held === null ? 'Hold this view for comparison' : 'Release the held view'}</button>}
       <figcaption>One open chain in three dimensions. Only the four letters mark joints. The chain stays fixed.</figcaption>
     </figure>
     <details className="pc-spiral-studies">

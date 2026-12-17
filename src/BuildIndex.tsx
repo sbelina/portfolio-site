@@ -56,7 +56,12 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
   }, [])
   useInitialFragment(true)
   const proof = <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
-  const actions = <p className="pc-hero-action pc-cluster" id="pc-hero-work"><a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a> <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>} <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a></p>
+  const credentials = <><a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>}</>
+  const actions = <div className="pc-hero-action pc-cluster" id="pc-hero-work">
+    <a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a>
+    {spiral ? <details className="pc-credentials"><summary>Experience &amp; résumé</summary>{credentials}</details> : credentials}
+    <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a>
+  </div>
   const purpose = <p className="pc-tagline" id="pc-hero-purpose">{tagline}</p>
   const scope = <p className="pc-lead" id="pc-hero-lead">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
   const value = <>{homeHeadline.lead}<em className="pc-accent">{homeHeadline.turn}</em>{homeHeadline.end}</>
@@ -68,7 +73,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
             {proof}
             {actions}
             <p className="pc-spiral-actions">
-              {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries ↓</a> : null}
+              {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
               <a href="#spiral-reading">Read without the spiral</a>
             </p>
           </>}/>
@@ -95,8 +100,8 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
       {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
         <div className="pc-section-heading"><h2 id="pc-selected-title">Selected investigations</h2></div>
-        <ul className="pc-selected-list">{selected.map(entry => <li key={entry.id}>
-          {entry.visual && entry.composition ? <CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/> : null}
+        <ul className="pc-selected-list" data-compact={spiral ? true : undefined}>{selected.map(entry => <li key={entry.id}>
+          {entry.visual && entry.composition ? <div className="pc-case-mark"><CaseThumb composition={entry.composition} left={plainText(entry.visual.left)} right={plainText(entry.visual.right)} slug={entry.slug}/></div> : null}
           <h3 className="pc-selected-descriptor">{entry.descriptor ?? caseLabel(entry.slug) ?? plainText(entry.title)}</h3>
           <p className="pc-selected-title" style={entry.slug ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></p>
           <p><Stressed text={entry.summary}/></p>
@@ -112,7 +117,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
           <ul className="pc-path-list">{paths.map(path => <li key={path.id}><a href={publicPath(pathHref(path.id))}><strong>{path.label}</strong> <span className="pc-area-count">{path.slugs.length} case studies</span></a><span>{path.question}</span></li>)}</ul>
         </div> : null}
         <a className="pc-text-link" href={publicPath('/investigations/')}>See all {investigations.length} case studies</a>
-        <p><a className="pc-text-link" href={publicPath('/system/compositions/encounter/')}>Explore the work through the living spiral*</a></p>
+        <p><a className="pc-text-link" href={spiral ? '#index-title' : publicPath('/system/compositions/encounter/')}>Explore the work through the living spiral*</a></p>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
       {/* 3 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">

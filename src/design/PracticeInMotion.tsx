@@ -53,11 +53,29 @@ function Figure({ step, example }: { step: Step; example?: PracticeExample }) {
   return <svg className="pc-tse-svg" viewBox="0 0 480 240" aria-hidden="true" focusable="false"><Scene step={step} example={example}/></svg>
 }
 
-export function PracticeInMotion({ example }: { example?: PracticeExample }) {
+export function PracticeInMotion({ example, showStages = false }: { example?: PracticeExample; showStages?: boolean }) {
   const [enhanced, setEnhanced] = useState(false)
   const [step, setStep] = useState<Step>(0)
+  const stepId = (n: number) => showStages ? 'practice-' + practiceMoves[n].title.toLowerCase() : undefined
+  const careerLink = (n: number) => showStages ? <a className="pc-follow-move"
+    href={'#stages-' + practiceMoves[n].title.toLowerCase()}>
+    See {practiceMoves[n].title} in the work
+  </a> : null
   const [playing, setPlaying] = useState(false)
   const [canPlay, setCanPlay] = useState(false)
+  useEffect(() => {
+    if (!showStages) return
+    const follow = () => {
+      const at = practiceMoves.findIndex(item => location.hash === '#practice-' + item.title.toLowerCase())
+      if (at < 0) return
+      setPlaying(false)
+      setStep(at as Step)
+      requestAnimationFrame(() => document.querySelector('.pc-tse')?.scrollIntoView({ block: 'start' }))
+    }
+    follow()
+    window.addEventListener('hashchange', follow)
+    return () => window.removeEventListener('hashchange', follow)
+  }, [showStages])
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => { setEnhanced(true); setCanPlay(!matchMedia('(prefers-reduced-motion: reduce)').matches) }, [])
   useEffect(() => {
@@ -68,17 +86,18 @@ export function PracticeInMotion({ example }: { example?: PracticeExample }) {
   const choose = (value: Step) => { setPlaying(false); setStep(value); count('practice-move', practiceMoves[value].title) }
   const exampleText = (index: Step) => example ? [example.test, example.show, example.enable][index] : undefined
 
-  if (!enhanced) return <ol className="pc-tse-static">{practiceMoves.map((move, index) => <li key={move.title}>
+  if (!enhanced) return <ol className="pc-tse-static">{practiceMoves.map((move, index) => <li key={move.title} id={stepId(index)}>
     <Figure step={index as Step} example={example}/>
     <h3>{move.title}<span aria-hidden="true">.</span></h3><p>{move.text}</p>
     {exampleText(index as Step) ? <p className="pc-tse-example"><span className="pc-tse-label">In the {example!.label.toLowerCase()} case study:</span> <Stressed text={exampleText(index as Step)!}/></p> : null}
     <details className="pc-layer"><summary>Questions behind {move.title}</summary><ul>{move.questions.map(question => <li key={question}>{question}</li>)}</ul></details>
+    {careerLink(index)}
   </li>)}</ol>
 
   const move = practiceMoves[step]
   return <div className="pc-tse" data-step={step}>
     <fieldset className="pc-tse-controls"><legend className="pc-sr-only">Choose a move</legend>
-      {practiceMoves.map((item, index) => <label key={item.title}><input type="radio" name="pc-tse-move" checked={step === index} onChange={() => choose(index as Step)}/><span className="pc-tse-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {item.title}</label>)}
+      {practiceMoves.map((item, index) => <label key={item.title} id={stepId(index)}><input type="radio" name="pc-tse-move" checked={step === index} onChange={() => choose(index as Step)}/><span className="pc-tse-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {item.title}</label>)}
       {canPlay ? <button type="button" className="pc-tse-play" aria-pressed={playing} onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); count('practice-play') } }}>{playing ? 'Stop' : 'Play all three'}</button> : null}
     </fieldset>
     <div className="pc-tse-stage">
@@ -91,6 +110,7 @@ export function PracticeInMotion({ example }: { example?: PracticeExample }) {
         <p className="pc-tse-move">{move.text}</p>
         {exampleText(step) ? <p className="pc-tse-example"><span className="pc-tse-label">In the {example!.label.toLowerCase()} case study:</span> <Stressed text={exampleText(step)!}/> <a href={example!.href}>Read it</a></p> : null}
         <p className="pc-tse-questions"><span className="pc-tse-label">Questions behind it:</span> {move.questions.join(' ')}</p>
+        {careerLink(step)}
       </div>
     </div>
     <FigureLegend items={legends[step]}/>

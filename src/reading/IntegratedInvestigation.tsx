@@ -1,3 +1,4 @@
+import { Filaments } from '../design/SelectedInquiries'
 import React, { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import type { PublicEntry, PublicEvidence } from '../content/model'
@@ -409,6 +410,10 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
               <Claims statements={observations} evidence={evidence} showLimits/>
             </Layer> : null}
             <QuestionBranch slug={slug} related={related} field={false}/>
+            <details className="pc-int-interpretation">
+              <summary>{slug === 'claims-operations' ? 'Why do the strands cross?' : slug === 'accessibility-ai' ? 'Why is the loop open?' : 'Why do the paths converge?'}</summary>
+              <Filaments slug={slug} explain/>
+            </details>
           </div>
         </div>
         <nav className="pc-int-traces" aria-label="Explore the finding">

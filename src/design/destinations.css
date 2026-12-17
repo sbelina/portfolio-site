@@ -150,3 +150,126 @@
   .pc-main .pc-document--contact .pc-contact-invite .pc-lead { font-size:var(--step-0); }
   .pc-main .pc-document--contact .pc-cta-offer { margin-top:1rem; }
 }
+
+/* The statement and the proof stay in the first reading. Keep the map in
+   reach on short screens and leave all seven menu links visible. */
+.pc-site .pc-credentials summary { cursor:pointer; padding:.7rem 0; text-decoration: underline; text-underline-offset:.23em; }
+.pc-credentials[open] { flex-basis:100%; }
+.pc-credentials[open] a { margin-right:1rem; }
+.pc-home-entrance .pc-hero-action { margin-bottom:0; }
+.pc-home-entrance .pc-spiral-actions { margin-bottom:0; }
+.pc-home-entrance .pc-spiral-copy .pc-inquiry-entry { color:var(--signal); font-weight:650; gap:.4rem; }
+.pc-home-entrance .pc-spiral-copy .pc-identity { font-size:clamp(.87rem,1.1vw,1.1rem); }
+.pc-home-entrance .pc-spiral-copy h1 { line-height:1.035; letter-spacing:-.059em; margin-bottom:1.15rem; }
+.pc-home-entrance .pc-spiral-copy .pc-hero-proof { max-width:45ch; }
+@media(max-width:42rem) {
+  .pc-site :is(.pc-header,.reading-site-header) { display:flex; flex-flow:row wrap; gap:0 .92rem; justify-content:flex-start; align-items:center; padding-block:.32rem; }
+  .pc-site :is(.pc-header,.reading-site-header) :is(.public-navigation,.public-navigation ul) { display:contents; }
+  .pc-site :is(.pc-header,.reading-site-header) .public-navigation a { font-size:.86rem; }
+  .pc-site :is(.pc-wordmark,.reading-wordmark) { min-height:44px; font-size:.95rem; }
+  .pc-home-entrance .pc-spiral-copy h1 { font-size:clamp(2rem,8.7vw,2.8rem); margin-bottom:.8rem; }
+  .pc-home-entrance .pc-spiral-copy .pc-hero-proof { font-size:.925rem; }
+  .pc-home-entrance .pc-hero-action { margin-top:.55rem; gap:0 .75rem; }
+  .pc-home-entrance .pc-hero-action .pc-cta-primary { padding:.6rem .8rem; }
+  .pc-home-entrance .pc-spiral-copy .pc-spiral-actions { font-size:.86rem; }
+  .pc-home-entrance .pc-spiral-copy { padding-bottom:0; }
+  .pc-home-entrance .pc-spiral-copy .pc-origin-lead { font-size:1.1rem; margin-block:.45rem .8rem; }
+  .pc-site .pc-document:not(.pc-document--encounter) > .pc-breadcrumb { margin-top:0; }
+}
+@media(min-width:60.125rem) {
+  .pc-home-entrance .pc-spiral-band:not(:has([data-expanded])) { grid-template-rows:minmax(clamp(39rem,82svh,69rem), auto) auto; }
+}
+
+/* Four concise professional readings after the single immersive invitation. */
+.pc-main .build-index .pc-selected-list[data-compact] { grid-template-columns: minmax(0,1fr); gap:1.65rem; }
+.pc-selected-list[data-compact] .pc-case-mark .pc-thumb { background:transparent; border:0; padding:0; }
+.pc-selected-list[data-compact] .pc-case-mark svg { max-width:100%; max-height:9rem; }
+.pc-main .pc-selected-list[data-compact] .pc-selected-title { font:570 clamp(1.75rem,2.6vw,2.55rem)/1.09 var(--font-second); letter-spacing:-.04em; max-width:31ch; }
+.pc-main .pc-selected-list[data-compact] .pc-selected-descriptor { font:550 .94rem/1.35 var(--font-main); color:var(--muted); letter-spacing:0; }
+.pc-main .pc-selected-list[data-compact] .pc-selected-links a { font-size:.925rem; }
+@media(min-width:54rem) {
+  .pc-main .pc-selected-list[data-compact] > li { display:grid; grid-template-columns: minmax(9rem,1fr) minmax(0,2.5fr) minmax(10rem,1fr); gap: .7rem 3vw; align-items:start; padding-block:1.8rem .6rem; }
+  .pc-main .pc-selected-list[data-compact] > li > * { grid-column:2; margin:0; }
+  .pc-main .pc-selected-list[data-compact] > li > .pc-case-mark { grid-area:1/1/5; align-self:center; }
+  .pc-main .pc-selected-list[data-compact] > li > .pc-selected-status { grid-area:1/3/2; }
+  .pc-main .pc-selected-list[data-compact] > li > .pc-selected-links { grid-area:2/3/5; }
+}
+.pc-site .pc-work-turn, .pc-compare-views { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; }
+.pc-work-opening :is(button,select), .pc-hold-angle { display:inline-flex; align-items:center; min-height:44px; color:var(--ink); background:var(--paper); border:1px solid var(--line); padding:.6em 1em; cursor:pointer; font:500 .94rem/1.4 var(--font-main); max-width:100%; }
+.pc-work-opening button[aria-pressed=true], .pc-document--observatory .pc-hold-angle[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+.pc-site .pc-work-opening[data-paired=true] { display:block; margin:clamp(2rem,5svh,6rem) 0; }
+.pc-work-opening[data-paired=true] .pc-work-turn { gap:1rem 2rem; margin-bottom:1.5rem; }
+.pc-work-turn label { min-width:0; display:flex; flex-wrap:wrap; gap:.6em; align-items:center; }
+.pc-work-turn select { width:min(100%,19rem); min-width:0; }
+.pc-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr)); gap:2.5rem; margin-block:1.6rem; }
+.pc-pair > div { min-width:0; border-top:2px solid var(--signal); padding:1rem 0; }
+.pc-pair > div + div { border-color:var(--holds); }
+.pc-pair h2 { font-size:clamp(1.8rem,3.6vw,3.7rem); }
+.pc-pair .pc-kicker { margin:0; color:var(--muted); }
+.pc-pair p:not(.pc-kicker) { font-size:clamp(1.1rem,1.5vw,1.5rem); }
+.pc-pair a { display:inline-block; min-height:44px; }
+.pc-work-opening .pc-traces { max-height:61svh; }
+@media(max-width:40rem) {
+  .pc-work-opening .pc-traces { max-height:23svh; }
+  .pc-work-opening .pc-work-turn button { padding:.6em; }
+}
+
+/* Different kinds of attention. The proof can open beside the figure,
+   the essay keeps its measure, the chain gains a second projection. */
+.pc-main .pc-document--practice .pc-tse { padding-block:1.5rem; background:radial-gradient(ellipse at 33% 55%,var(--panel-2),transparent 65%); }
+.pc-main .pc-document--practice .pc-tse-text h3 { font:580 clamp(2.5rem,5vw,5rem)/1.06 var(--font-second); letter-spacing:-.05em; }
+.pc-main .pc-document--practice .pc-tse-text .pc-tse-move { font-size:clamp(1.2rem,1.6vw,1.6rem); }
+.pc-main .pc-document--practice .pc-tse-stage { margin-block:1.5rem; }
+.pc-main .pc-document--writing .pc-interlude { padding-top:clamp(2rem,6svh,6rem); }
+.pc-main .pc-document--writing .pc-interlude-quote blockquote p { font:450 clamp(1.85rem,3.4vw,3.5rem)/1.14 var(--font-second); letter-spacing:-.04em; }
+.pc-main .pc-draw-step { border-top:1px solid var(--line); padding-top:1rem; }
+.pc-draw-step label { display:block; }
+.pc-draw-step label span { float:right; color:var(--signal); }
+.pc-draw-step input { display:block; width:100%; min-height:44px; margin:0; accent-color:var(--signal); cursor:pointer; }
+.pc-draw-step p { min-height:5em; }
+.pc-main .pc-essay h1 { font-size:clamp(2.35rem,5.75vw,6rem); line-height:1.04; letter-spacing:-.06em; }
+.pc-main .pc-essay .pc-essay-byline { margin-bottom:clamp(3rem,8svh,7rem); }
+.pc-main .pc-document--observatory .pc-projection { padding:clamp(.8rem,2.5vw,2.25rem); }
+.pc-main .pc-document--observatory .pc-projection input { accent-color:var(--signal); margin-inline:0; width:100%; }
+.pc-angle-views > div { min-width:0; }
+.pc-angle-views[data-comparing=true] { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1rem; }
+.pc-angle-views[data-comparing=true] > div { border-top:1px solid var(--line); }
+.pc-main .pc-angle-views p { font-size:1rem; max-width:50ch; }
+.pc-hold-angle { margin-block:1rem; }
+.pc-main .pc-document--observatory #entanglement:has([data-comparing=true]) { grid-template-columns:minmax(0,1fr); }
+.pc-main #entanglement:has([data-comparing=true]) > div:first-child { max-width:56rem; }
+.pc-main .pc-document--about .pc-biography { gap:1rem 3vw; }
+.pc-main .pc-biography .pc-traces { max-height:70svh; }
+.pc-main .pc-engage .pc-traces { max-height:60svh; }
+.pc-main .pc-document--work .pc-starting-questions a { padding-block:1rem; font-size:clamp(1.2rem,2.2vw,2.2rem); line-height:1.23; letter-spacing:-.018em; }
+.pc-main .pc-contact-context { padding:.8rem 1.1rem; border-left:2px solid var(--signal); background:var(--panel); margin:1.25rem 0; }
+.pc-main .pc-contact-context p:not(.pc-kicker) { font-size:var(--step-1); line-height:1.32; }
+.pc-main .pc-contact-context a { display:inline-flex; align-items:center; min-height:44px; }
+@media(max-width:53.99rem) {
+  .pc-main .pc-biography .pc-traces, .pc-main .pc-engage .pc-traces { max-height:34svh; }
+  .pc-main .pc-contact-invite .pc-traces { margin:1rem 0; max-height:11svh; }
+}
+@media(min-width:64rem) and (min-height:45rem) {
+  .pc-int-inspection:has(details[open]) > .pc-int-order { position:sticky; top:calc(var(--site-header-height,0px) + 5rem); align-self:start; }
+}
+@media(forced-colors:active) {
+  .pc-tse-scene :is(line,path,ellipse,circle), .pc-interlude-drawing :is(circle,path) { stroke:CanvasText; }
+  .pc-tse-scene text, .pc-interlude-drawing text { fill:CanvasText; }
+  .pc-tse-scene .pc-tse-turn, .pc-interlude-drawing .pc-interlude-meet { fill:Highlight; }
+  .pc-work-opening button[aria-pressed=true] { outline:2px solid Highlight; text-decoration:underline; }
+}
+.pc-contact-context:not(:target) { display:none; }
+.pc-main .pc-follow-move, .pc-int-interpretation summary { min-height:44px; font-size:1rem; cursor:pointer; }
+.pc-main .pc-follow-move { display:inline-flex; align-items:center; margin-bottom:.7rem; }
+.pc-int-interpretation { border-top:1px solid var(--line); margin-top:.65rem; }
+.pc-int-interpretation summary { padding:.8rem 0; color:var(--muted); }
+.pc-int-interpretation[open] summary { color:var(--signal); }
+.pc-int-interpretation .pc-filaments { margin:0; }
+.pc-int-interpretation figcaption p { font-size:1rem; line-height:1.5; max-width:42ch; }
+.pc-int-interpretation .pc-filaments svg { max-height:43svh; }
+.pc-reading .reading-site-header .reading-wordmark { display:inline-flex; align-items:center; gap:.7rem; letter-spacing:-.025em; }
+.pc-reading .reading-wordmark > span { font:2.5rem/1 var(--font-second); padding-top:.5rem; color:var(--signal); }
+.pc-main .pc-draw-step input { margin-block:.55rem; }
+/* The fragment selects the invitation. Preserve the question and first form
+   field on arrival instead of aligning the middle of the form with the top. */
+.pc-main .pc-contact-context:target { scroll-margin-block-start:100svh; }

@@ -14,7 +14,8 @@ const studies = {
 
 // A family of ruled curves. Only the parameter of the drawing varies.
 // Never infer case attributes or connections from a strand, hue or crossing.
-function Filaments({ slug }: { slug: string }) {
+export function Filaments({ slug, explain = false }: { slug: string; explain?: boolean }) {
+  const note = <p>{studies[slug as keyof typeof studies]} The curves are expressive. Their number and colour carry no measurements.</p>
   return <figure className="pc-filaments">
     <svg viewBox="0 0 600 450" aria-hidden="true" fill="none" strokeWidth="1.6">
       {Array.from({ length: 57 }, (_, n) => {
@@ -29,9 +30,7 @@ function Filaments({ slug }: { slug: string }) {
         return <path key={n} d={d} stroke={stroke}/>
       })}
     </svg>
-    <FigureNote label="About this construction">
-      <p>{studies[slug as keyof typeof studies]} The curves are expressive. Their number and colour carry no measurements.</p>
-    </FigureNote>
+    {explain ? <figcaption>{note}</figcaption> : <FigureNote label="About this construction">{note}</FigureNote>}
   </figure>
 }
 
