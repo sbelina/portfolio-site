@@ -346,6 +346,30 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     setSelected(workCase)
   }
   const opening = React.useRef<HTMLElement>(null)
+  // In a fresh document the browser cannot restore a link that only exists
+  // after the filter and comparison hydrate. Keep its ID on this history entry.
+  const remember = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    history.replaceState({ ...history.state, workReturn: id }, '')
+  }
+  React.useEffect(() => {
+    if (!enhanced) return
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type !== 'back_forward') return
+    const frame = requestAnimationFrame(() => {
+      const id = history.state?.workReturn
+      if (!id) return
+      const link = Array.from(opening.current?.querySelectorAll<HTMLAnchorElement>('a[data-work-id]') ?? [])
+        .find(item => item.dataset.workId === id)
+      if (!link) return
+      history.replaceState({ ...history.state, workReturn: undefined }, '')
+      // Respect focus already restored by the browser or moved by the reader.
+      if (document.activeElement !== document.body) return
+      link.focus({ preventScroll: true })
+      link.scrollIntoView({ block: 'center', behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [enhanced, selected, other])
   const compare = (id?: string) => {
     setOther(id)
     history.replaceState({ ...history.state, workPair: id }, '')
@@ -364,7 +388,7 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     <h2><Stressed text={item.title} heading/></h2>
     {item.status ? <CaseStatus status={item.status}/> : null}
     <p><Stressed text={item.brief?.[aspect] ?? item.summary ?? ''}/></p>
-    <a href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
+    <a data-work-id={item.id} onClick={remember(item.id)} href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
   </>
   return <section ref={opening} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
     <div>
@@ -372,7 +396,7 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
         <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
         <h2><Stressed text={entry.title} heading/></h2>
         <p><Stressed text={entry.brief?.tension ?? entry.summary ?? ''}/></p>
-        <a href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
+        <a data-work-id={entry.id} onClick={remember(entry.id)} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
       </div> : null}
       {enhanced && cases.length > 1 ? <div className="pc-work-turn">
         <button type="button" aria-pressed={!!paired} onClick={() => compare(paired ? undefined : cases[(index + 1) % cases.length].id)}>Compare cases</button>

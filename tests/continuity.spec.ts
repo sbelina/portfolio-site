@@ -20,6 +20,8 @@ test('Work keeps both records and the same question on return from a case', asyn
   await page.goBack()
   await expect(opening.getByRole('button', { name: 'My part' })).toHaveAttribute('aria-pressed', 'true')
   await expect(pair).toHaveText(reading, { useInnerText: true })
+  await expect(first).toBeFocused()
+  await expect(first).toBeInViewport()
   await compare.press('Enter')
   await expect(pair).toHaveCount(0)
   await expect(opening.locator('a')).toHaveAttribute('href', '/investigations/enterprise-ai/')
@@ -123,3 +125,22 @@ for (const javaScriptEnabled of [false, true]) {
     } finally { await page.close() }
   })
 }
+
+test('Back returns a phone reader to the second case, including its keyboard position', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 820 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(site + '/investigations/?area=technology-assessment')
+  const opening = page.locator('.pc-work-opening')
+  await opening.getByRole('button', { name: 'Compare cases' }).press('Enter')
+  await opening.locator('select').selectOption({ index: 2 })
+  await opening.getByRole('button', { name: 'My part' }).press('Enter')
+  const second = opening.locator('.pc-pair a').last()
+  await second.press('Enter')
+  await page.waitForURL('**/operational-friction/')
+  await page.goBack()
+  await expect(second).toBeFocused()
+  await expect(second).toBeInViewport({ ratio: .99 })
+  await expect(opening.getByRole('button', { name: 'My part' })).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Shift+Tab')
+  await expect(opening.locator('.pc-pair a').first()).toBeFocused()
+})
