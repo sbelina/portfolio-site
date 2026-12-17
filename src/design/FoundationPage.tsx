@@ -387,6 +387,17 @@ function About() {
 }
 
 /** Field Notes: the writing preserved from the previous edition, now in the current one. Full texts are not published yet. */
+/** Arrange only the supplied excerpt. Every fragment stays in source order. */
+function WritingExcerpt({ item }: { item: typeof writings[number] }) {
+  const { id, excerpt } = item
+  const parts = id === 'calculus-of-syntax' ? excerpt.split(/(S → V → O)/)
+    : id === 'conjunction-conjecture' ? excerpt.split(/(?= Or | Because | Even though )/)
+    : id === 'the-bends' ? excerpt.split(/(?=Who gets to know)/)
+    : id === 'tool-vs-toy' ? excerpt.split(/(?= stimulate | and foster )/)
+    : [excerpt]
+  return <blockquote><p>{parts.map((part, i) => <span key={i}>{part}</span>)}</p></blockquote>
+}
+
 function Writing() {
   return <>
     <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
@@ -401,7 +412,7 @@ function Writing() {
     <LensInterlude/>
     <p><a className="pc-text-link" href={publicPath('/lab/#entanglement')}>Try the distinction between seeing a crossing and finding a connection</a></p>
     <section className="pc-section" aria-labelledby="writing-notes-title"><h2 id="writing-notes-title">Field notes and essays</h2>
-      <ul className="pc-writing-list">{writings.map(item => <li key={item.id} id={item.id}><p className="pc-kicker">{item.kind}</p><h3>{item.id === conjunctionConjecture.slug ? <a href={publicPath(conjunctionConjecture.path)}>{item.title}</a> : item.title}</h3><p className="pc-writing-subtitle">{item.subtitle}</p><blockquote><p>{item.excerpt}</p></blockquote><p>{item.context}</p></li>)}</ul>
+      <ul className="pc-writing-list">{writings.map(item => <li key={item.id} id={item.id}><p className="pc-kicker">{item.kind}</p><h3>{item.id === conjunctionConjecture.slug ? <a href={publicPath(conjunctionConjecture.path)}>{item.title}</a> : item.title}</h3><p className="pc-writing-subtitle">{item.subtitle}</p><WritingExcerpt item={item}/><p>{item.context}</p></li>)}</ul>
     </section>
     <section className="pc-section" id="earlier-work" aria-labelledby="writing-earlier-title"><h2 id="writing-earlier-title">Earlier work</h2>
       <ul className="pc-writing-list">{archiveItems.map(item => <li key={item.id} id={item.id}><p className="pc-kicker">{item.type.replace(/\s*·\s*\d{4}$/, '')}</p><h3>{item.title}</h3><p>{item.note}</p></li>)}</ul>

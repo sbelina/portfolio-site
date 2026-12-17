@@ -63,6 +63,7 @@ export function MoveTheCheckpoint({ contract }: { contract?: InstrumentContract 
       </div>
       {!contract && <div className="pc-study pc-night" data-surface="observatory">
         <p className="study-kind">Conceptual order · {problems[problem].label}</p>
+        <button type="button" className="checkpoint-restore" onClick={() => setLate(false)}>Restore original order</button>
         <CheckpointField wait={late} missing everyday={lens === 'everyday'}/>
         <p className="study-lead">{late ? 'Catch it while the work is open.' : 'Reopen what already went ahead.'}</p>
         <p>{late ? 'How would you let the sender know what to correct?' : 'What if the next step waited for review?'} The loop traces a correction. Distance carries no timing information.</p>

@@ -129,7 +129,7 @@ export function HeroHeadline({ text, headline, origins }: { text: string; headli
   return parts ? <>{parts[0]}<span className="pc-origin">{parts[1]}</span>{parts[2]}</> : <>{plainText(text)}</>
 }
 /**
- * The H1 with its two phrases set alike (weight, not colour), so none is singled out. If the words do not contain
+ * The H1 with its two phrases set alike in italics, so none is singled out. If the words do not contain
  * both in order, the H1 is printed plain (fails closed).
  */
 function EqualDimensions({ text }: { text: string }) {

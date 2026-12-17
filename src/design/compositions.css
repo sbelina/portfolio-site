@@ -1,8 +1,7 @@
 /*
  * Integrated composition specimens (PC-WD-04 Creative and Experiential Amendment §20, proposed 15 December 2026, for
  * owner review; docs/codex/DEC-15-CREATIVE-AMENDMENT.md). Specimen B composes the approved Claims case around its
- * distinction, on its noindex /system/ address. Every rule here keys on markup that only the specimen renders, so the
- * case's own page is unchanged.
+ * distinction, on its noindex /system/ address. The other narrative readings reuse its finding and limit treatments.
  */
 @layer pc-components {
   .reading-specimen-notice { margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4); border: 1px solid var(--reading-line); border-left-width: 4px; font-size: .875rem; line-height: 1.5; color: var(--reading-muted); }

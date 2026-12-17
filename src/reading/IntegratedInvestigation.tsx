@@ -260,7 +260,7 @@ function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<
         <p>What would you ask a resident to learn whether this helped?</p></>}</div>
     </div>}
     <ol className="pc-int-residents-list">{rows.map((row, n) => <li key={row[0]} data-traced={row[0] === barrier || undefined} style={{ viewTransitionName: `pc-resident-${n}`, viewTransitionClass: 'pc-resident' } as React.CSSProperties}>
-      <span className="pc-int-residents-barrier">{row[0]}</span>
+      <span className="pc-int-residents-barrier">{row[0] === barrier && <strong className="study-following">Following · </strong>}{row[0]}</span>
       <span className="pc-int-residents-response">{row[1]}</span>
       <span className="pc-int-residents-record">{row[2]}</span>
     </li>)}</ol>

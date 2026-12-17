@@ -16,6 +16,7 @@ import type { ReadingPageData, ReadingContext } from './page-data'
 import { plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
+import { CaseStructure, caseStructures } from '../design/CaseStructure'
 import { Traces } from '../design/Traces'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
@@ -427,7 +428,12 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
         </div>)}
       </div>
       <p className="pc-work-position">Each account has its own evidence and limits. No relationship is inferred from this pairing.</p>
-    </> : <Traces form="work" phase={index / cases.length * 2}/>}
+    </> : entry.thumb && entry.slug && caseStructures[entry.slug] ?
+      <div className="pc-work-finding" data-subject={entry.id}>
+        <div className="pc-work-light"><Traces form="work"/></div>
+        <CaseStructure slug={entry.slug}/>
+        <p><Stressed text={entry.thumb.left}/> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <Stressed text={entry.thumb.right}/></p>
+      </div> : <Traces form="work"/>}
   </section>
 }
 
