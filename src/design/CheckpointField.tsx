@@ -28,8 +28,8 @@ export function CheckpointField({ wait, missing, view = 'act', everyday = false 
         {node.id === 'check' && <g className="pc-tse-lens"><ellipse cy="114" rx="18" ry="54" stroke="currentColor" strokeWidth="2"/></g>}
         <text y="30" style={{ fill: 'currentColor', font: 'inherit', letterSpacing: 0 }}>{node.label}</text>
         <path d="M0 40 V102" stroke="currentColor" opacity=".6"/>
-        <circle cy="114" r="10" fill={node.lit ? node.id === 'act' ? 'var(--signal-art, #ff994d)' : 'currentColor' : '#16181c'} stroke="currentColor" strokeWidth="2"/>
-        {node.id === 'act' && visible && wait && missing && <path d="M-3 109v10 M3 109v10" stroke="white" strokeWidth="2"/>}
+        <circle cy="114" r="10" fill={node.lit ? node.id === 'act' ? 'var(--signal-art)' : 'currentColor' : 'var(--paper)'} stroke="currentColor" strokeWidth="2"/>
+        {node.id === 'act' && visible && wait && missing && <path d="M-3 109v10 M3 109v10" stroke="currentColor" strokeWidth="2"/>}
       </g>)}
       {missing && <path d="M94 197 76 212 94 227" stroke="currentColor" strokeWidth="3"/>}
     </g>

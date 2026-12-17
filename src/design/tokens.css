@@ -57,3 +57,6 @@ html[data-edition="current"], .pc-site, .pc-material {
   /* The cyanotype surface: deep cobalt ground, paper-white text, and amber for the turn and focus. */
   --cobalt: #102f75; --cobalt-deep: #081430; --on-cobalt: #f4f0e2; --on-cobalt-muted: #afc0e3; --on-cobalt-line: #7f9bcb; --on-cobalt-turn: #e6a51d;
 }
+
+/* Optical accents for the illustrative studies. No analytical scale. */
+.pc-study { --study-cyan: #92d7fd; --study-violet: #ba91ff; }

@@ -6,7 +6,7 @@ function Pair({ title, choices, children }: {
 }) {
   const [selected, select] = useState<boolean | null>(null)
   useEffect(() => select(false), [])
-  return <div className="pc-study">
+  return <div className="pc-study pc-night" data-surface="observatory">
     <p className="study-kind">Conceptual study · {title}</p>
     {selected === null ? choices.map((choice, i) => <div key={choice}><strong>{choice}</strong>{children(!!i)}</div>) : <>
       <div className="study-controls" role="group" aria-label={title}>
@@ -25,7 +25,7 @@ export function TrustStudy() {
         d={`M20 75 Q160 ${i*5} 200 75 T380 ${strong ? 32 : 118}`}/>)}
       <path d="M20 75 Q160 60 200 75 T380 32" stroke="currentColor" strokeWidth="3" strokeDasharray="6 4"/>
       <circle cx="380" cy="32" r="8" stroke="currentColor" strokeWidth="2"/>
-      <circle cx="380" cy={strong ? 32 : 118} r="5" fill="#ffae6f"/>
+      <circle cx="380" cy={strong ? 32 : 118} r="5" fill="var(--signal)"/>
     </svg>
     <p className="study-lead">I agree. {strong ? 'It shapes my trust.' : 'It barely affects my trust.'}</p>
     <p>Imagined answers to the two questions. {strong ? 'Would an example of poor service change that answer?' : 'What else carries more weight?'}</p>
