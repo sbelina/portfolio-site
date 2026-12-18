@@ -229,6 +229,12 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "employment-evidence",
+      "destination": "/#employment-evidence",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "spiral-reading",
       "destination": "/#spiral-reading",
       "source": "new reading gateway/bootstrap",
