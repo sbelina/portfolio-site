@@ -280,7 +280,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       expandButton.current.focus()
     }
   }} data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
-    <a className="pc-spiral-bypass" href="#spiral-reading">{spiralCopy.bypass}</a>
+    <a className="pc-spiral-bypass" href={onHome ? '#employment-evidence' : '#spiral-reading'}>{spiralCopy.bypass}</a>
     {!data.encounter ? <nav id="spiral-studies" className="pc-study-index" aria-label="Living spiral studies">
       <a href={publicPath('/lab/')}>Experiments</a>
       {live ? <>

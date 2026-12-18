@@ -16,13 +16,13 @@ export function ExperienceSummary({ resume = false }: { resume?: boolean }) {
       <p className="pc-years">{insurer.years}</p>
       <p>My day-to-day work is claims operations and administrative support. Alongside it, I’ve taken on research, AI experiments, sprint coaching and training assignments.</p>
       <p>{recognition[0].year} · {recognition[0].text}</p>
-      {!resume && <p id="ai-literacy"><strong>{session.year} · {session.talk!.title}</strong> I originated this session and co-presented it with a colleague. We used pairs of real and generated images to practise five checks and discuss trust.</p>}
+      {!resume && <p id="ai-literacy"><strong>{session.year} · {session.talk!.title}</strong> I originated this session and co-presented it with a colleague. We used pairs of real and generated images to practice five checks and discuss trust.</p>}
     </section>
     <section>
       <h3>Consumer technology and commercial enablement</h3>
       <p className="pc-years">{technology.years}</p>
-      <p>{technology.role} in retail sales, with assignments in customer support and publishing. In chat support, I traced delivery questions to one shipping hub and built a response with an escalation path.</p>
-      <p id={resume ? undefined : 'publishing-assignment'}>{publishing.years} · During a six-month publishing assignment I audited learning resources, reorganized reporting tags and led a quarter’s learning collections for four partner audiences.</p>
+      <p>{technology.role} in retail sales, with assignments in customer support and publishing. In chat support, I traced delivery questions to one shipping hub and helped build a shared response with an escalation path.</p>
+      <p id={resume ? undefined : 'publishing-assignment'}>{publishing.years} · On a six-month publishing assignment I audited learning resources with two colleagues. I reorganized reporting tags and led a quarter’s learning collections for four partner audiences.</p>
     </section>
     <section>
       <h3>Digital services and civic leadership</h3>

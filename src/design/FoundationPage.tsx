@@ -258,6 +258,8 @@ function Contact() {
   const [draft, setDraft] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'wait'>('idle')
   const [problem, setProblem] = useState('')
+  const confirmation = useRef<HTMLHeadingElement>(null)
+  useEffect(() => { if (state === 'sent') confirmation.current?.focus() }, [state])
   // The static form offers employment first. A direct generic visit still invites all four reasons.
   const [reason, setReason] = useState<string>('employment')
   const [chosen, setChosen] = useState(false)
@@ -314,7 +316,7 @@ function Contact() {
     } catch { freshChallenge(); setProblem(''); setState('error') }
   }
   if (state === 'sent') return <>
-    <p className="pc-kicker">Contact</p><h1>Thank you. Your message is on its <em className="pc-accent">way</em>.</h1>
+    <p className="pc-kicker">Contact</p><h1 ref={confirmation} tabIndex={-1}>Thank you. Your message is on its <em className="pc-accent">way</em>.</h1>
     <p className="pc-lead" role="status">It went straight to my inbox, and I reply to every message, usually within a few days.</p>
     <p><a className="pc-text-link" href={publicPath('/investigations/')}>Back to the work</a></p>
   </>

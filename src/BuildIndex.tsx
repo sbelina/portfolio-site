@@ -126,7 +126,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
             <HiringLinks home/>
             <p id="pc-hero-proof" className="pc-hero-proof">In <a href={publicPath('/investigations/claims-operations/')}>claims operations</a>, I facilitated sessions behind a collective guide used across four offices for over two years.</p>
           </>} home={<>
-            <ul className="pc-hero-proof">
+            <ul className="pc-hero-proof" id="employment-evidence" tabIndex={-1}>
               <li>I grouped <a href={publicPath('/investigations/enterprise-ai/')}>38 AI proposals</a> into eight shared challenges for sprint teams.</li>
               <li>I originated and co-presented <a href={publicPath('/about/#ai-literacy')}>an AI literacy session</a> using real and generated images.</li>
               <li>Four peers adopted <a href={publicPath('/investigations/operational-friction/')}>the purchasing workflow</a> I automated.</li>

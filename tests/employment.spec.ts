@@ -98,6 +98,7 @@ test('employment inquiry validates, preserves the message through refusal and ac
     await expect(page.locator('textarea')).toHaveValue(message)
     await send.click()
     await expect(page.locator('h1')).toContainText('Thank you')
+    await expect(page.locator('h1')).toBeFocused()
     expect(attempts.map(x=>[x.reason,x.message,x.token])).toEqual([['employment',message,'fixture'],['employment',message,'renewed']])
   } finally { await context.close() }
 })
