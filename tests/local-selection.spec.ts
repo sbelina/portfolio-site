@@ -206,6 +206,16 @@ test('reframing the spiral keeps the map control at its activation point', async
   }
 })
 
+// The focus indicator extends past the summary. Check the first text line, not its padded box.
+async function expectClearExplanation(control: Locator) {
+  const gap = await control.evaluate(summary => {
+    const style = getComputedStyle(summary)
+    const firstLine = summary.nextElementSibling!.querySelector('strong')!.getBoundingClientRect()
+    return firstLine.top - summary.getBoundingClientRect().bottom - parseFloat(style.outlineWidth) - parseFloat(style.outlineOffset)
+  })
+  expect(gap).toBeGreaterThan(0)
+}
+
 test('opening a relationship and separating evidence preserve reading position', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await open(page, '/investigations/')
@@ -213,6 +223,7 @@ test('opening a relationship and separating evidence preserve reading position',
   await stage(note)
   await activate(note, 'Relationship', 'Enter')
   await expect(page.locator('.pc-work-finding .pc-struct-name')).toBeVisible()
+  await expectClearExplanation(note)
   await activate(note, 'Close relationship', 'Enter')
   await open(page, '/investigations/enterprise-ai/')
   const layers = page.locator('.pc-layers button')
@@ -232,6 +243,7 @@ test('a desktop drawing opens downward from its named relationship', async ({ pa
     const control = page.locator(selector).first()
     await stage(control)
     await activate(control, 'Inspect drawing', 'Enter')
+    await expectClearExplanation(control)
     await activate(control, 'Close drawing', 'Enter')
   }
 })

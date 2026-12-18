@@ -140,7 +140,7 @@
   .pc-thumb-pair { font: 600 .78rem/1.4 var(--font-main); letter-spacing: .02em; }
   .pc-struct-node { fill: var(--reading-ink, var(--ink)); }
   .pc-structure summary { cursor:pointer; min-height:44px; padding-block:.5rem; }
-  .pc-struct-name { display:block; padding-bottom:.5rem; font-size: .8rem; line-height: 1.4; color: var(--reading-muted, var(--muted)); }
+  .pc-struct-name { display:block; padding-block:.75rem .5rem; font-size: .8rem; line-height: 1.4; color: var(--reading-muted, var(--muted)); }
 
   /* Verbal stress (src/content/emphasis.tsx): orange + bold for the turn, bold for the finding,
      italics for a label or spoken stress. Underlines belong to links only. */
