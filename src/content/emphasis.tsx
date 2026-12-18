@@ -38,9 +38,12 @@ export function plainText(text: string) {
 }
 
 /** Presentation only. Preserve release wording, revisions and the original stress in source quotations. */
-export function CaseTitle({ title, slug }: { title: string; slug?: string }) {
-  const text = slug === 'enterprise-ai' ? title.replace('==eight== shared challenges', 'eight ==shared challenges==')
+export function caseTitleText(title: string, slug?: string) {
+  return slug === 'enterprise-ai' ? title.replace('==eight== shared challenges', 'eight ==shared challenges==')
     : slug === 'knowledge-binder' ? title.replace('==one== shared binder', 'one ==shared binder==')
     : title
-  return <Stressed text={text} heading/>
+}
+
+export function CaseTitle({ title, slug }: { title: string; slug?: string }) {
+  return <Stressed text={caseTitleText(title, slug)} heading/>
 }

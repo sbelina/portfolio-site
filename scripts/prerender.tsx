@@ -25,7 +25,7 @@ import { prerenderAtlas } from './build-atlas'
 import { prerenderInquirySpace } from './build-inquiry-space'
 import { inquirySpacePath } from '../src/inquiry-space/paths'
 import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration'
-import { seoHead, sitemapXml, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
+import { seoHead, sitemapXml, editorialCards, personSchema, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
 import { workCollectionDescription } from '../src/content/site-map'
 import { caseLabel, practiceExampleOf, selectedSlugs } from '../src/content/primary-evidence'
@@ -181,7 +181,7 @@ for (const entry of projection.entries) {
   const search = !fixture && !candidate && entry.slug ? caseSearch[entry.slug] : undefined
   const url = siteOrigin + entry.path
   const headline = plainText(entry.title)
-  const image = entry.slug && existsSync(path.join('public', 'social', `${entry.slug}.png`)) ? { path: `/social/${entry.slug}.png`, alt: `${headline} A case study by Sami Belina.` } : undefined
+  const image = entry.slug && existsSync(path.join('public', 'social', `${entry.slug}.png`)) ? { path: `/social/${entry.slug}.png`, alt: [caseLabel(entry.slug), headline, 'Sami Belina', personSchema.jobTitle].filter(Boolean).join(' · ') } : undefined
   const jsonLd: JsonLd[] = search ? [
     { '@type': 'Article', '@id': `${url}#article`, headline, alternativeHeadline: search.title, description: search.description, url, mainEntityOfPage: url,
       author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en',
@@ -205,10 +205,12 @@ await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page 
 // The foundation pages render into this exact marker; a template edit that moved it would otherwise empty every page silently.
 if (!foundationTemplate.includes('<!--foundation-html--></div>')) throw new Error('Foundation prerender marker missing')
 for (const [kind, metadata] of Object.entries(foundationPages)) {
-  const html = withTheme(foundationTemplate, true, kind === 'system' ? palette.light.paper : palette.dark.paper).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: indexableRoutes.includes(metadata.path), jsonLd: [
-    ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
+  const html = withTheme(foundationTemplate, true, kind === 'system' ? palette.light.paper : palette.dark.paper).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: indexableRoutes.includes(metadata.path),
+    image: kind === 'writing' || kind === 'conjunction' ? editorialCards[kind] : undefined, jsonLd: [
+    ...(kind === 'writing' ? [{ '@type': 'CollectionPage', '@id': `${siteOrigin}${metadata.path}#page`, name: metadata.title, url: siteOrigin + metadata.path, description: metadata.description, isPartOf: websiteRef, author: personRef }] : []),
+    ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: { ...personRef, '@type': 'Person', name: personSchema.name, url: personSchema.url }, isPartOf: websiteRef }] : []),
     // A Field Notes essay: an article by the author, dated as the manuscript dates itself.
-    ...(kind === 'conjunction' ? [{ '@type': 'Article', '@id': `${siteOrigin}${metadata.path}#article`, headline: conjunctionConjecture.title, alternativeHeadline: conjunctionConjecture.subtitle, description: metadata.description, url: siteOrigin + metadata.path, mainEntityOfPage: siteOrigin + metadata.path, author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateCreated: conjunctionConjecture.written, dateModified: conjunctionConjecture.revised, genre: 'Essay' }] : []),
+    ...(kind === 'conjunction' ? [{ '@type': 'Article', '@id': `${siteOrigin}${metadata.path}#article`, headline: conjunctionConjecture.title, alternativeHeadline: conjunctionConjecture.subtitle, description: metadata.description, url: siteOrigin + metadata.path, mainEntityOfPage: siteOrigin + metadata.path, author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateCreated: conjunctionConjecture.written, dateModified: conjunctionConjecture.revised, genre: 'Essay', image: siteOrigin + editorialCards.conjunction.path }] : []),
     breadcrumbs([{ name: 'Home', path: '/' }, ...(kind === 'conjunction' ? [{ name: 'Field Notes', path: foundationPages.writing.path }] : []), { name: metadata.title, path: metadata.path }]),
   ] }))
     .replace('data-page=""', `data-page="${kind}"`)
