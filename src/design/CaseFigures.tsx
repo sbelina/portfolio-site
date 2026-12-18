@@ -107,6 +107,13 @@ export function ProcessDial({ blueprint, noted = false }: { blueprint: Blueprint
       <div className="pc-dial-side">
         <p className="pc-dial-summary"><Stressed text={view.summary}/></p>
         <StageDetail stage={current} lanes={blueprint.lanes}/>
+        <details className="stage-neighbours">
+          <summary>What comes into this handoff and what follows?</summary>
+          {[step - 1, step + 1].filter(i => stages[i]).map(i => <div key={i}>
+            <strong>{i < step ? 'Before' : 'Next'} · {stages[i].label}</strong>
+            <StageDetail stage={stages[i]} lanes={blueprint.lanes}/>
+          </div>)}
+        </details>
         <div className="pc-dial-steps"><button type="button" onClick={() => setStep(value => Math.max(0, value - 1))} disabled={step === 0}>Previous step</button><button type="button" onClick={() => setStep(value => Math.min(stages.length - 1, value + 1))} disabled={step >= stages.length - 1}>Next step</button></div>
       </div>
     </div>

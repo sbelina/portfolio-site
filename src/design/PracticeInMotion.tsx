@@ -1,3 +1,4 @@
+import { handoffScope, releaseRule } from '../content/handoff'
 import { changeInPlace } from '../components/localSelection'
 import React, { useEffect, useRef, useState } from 'react'
 import { practiceMoves } from './PracticeMoves'
@@ -14,12 +15,9 @@ function reading(step: Step, missing: boolean, inspect: boolean, wait: boolean) 
     ? 'A detail is missing. Delivery still registers. Can the status tell you whether the paperwork is sufficient?'
     : 'The paperwork is complete. Delivery registers. Would that status change if a detail were missing?'
   if (step === 1) return !inspect ? 'The delivery record confirms arrival. Sufficiency is still an open question.'
-    : missing ? 'The salvage partner finds the gap. The same delivery record now sits beside a request for correction.'
-      : 'The salvage partner accepts the paperwork. Only the review establishes sufficiency.'
-  if (wait) return missing ? 'The adjuster holds payment while the customer corrects the paperwork.'
-    : 'The partner confirms sufficiency before the adjuster releases payment.'
-  return missing ? 'The adjuster releases payment. The partner then finds the gap and the customer must revisit the paperwork.'
-    : 'The adjuster releases payment before the partner confirms sufficiency.'
+    : missing ? 'Review reveals the gap. The same delivery record now sits beside a request for correction.'
+      : 'The reviewer accepts the paperwork. Only the review establishes sufficiency.'
+  return releaseRule(wait, missing).explanation
 }
 
 function question(wait: boolean, missing: boolean) {
@@ -93,7 +91,7 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
   const operations = [
     ['Test the same delivery status', ['Complete file', 'Missing detail'], missing, setMissing],
     ['What can you establish?', ['Read delivery status', 'Inspect the file'], inspect, setInspect],
-    ['Choose the adjuster’s release rule', ['On delivery', 'On partner acceptance'], wait, setWait],
+    ['Choose the adjuster’s release rule', ['On delivery', 'On verification'], wait, setWait],
   ] as const
   const [prompt, options, value, update] = operations[step]
   return <div className="pc-tse" data-step={step}>
@@ -101,6 +99,7 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
       {practiceMoves.map((item, index) => <label key={item.title} id={stepId(index)}><input type="radio" name="pc-tse-move" checked={step === index} onChange={event => changeInPlace(event.currentTarget, () => choose(index as Step))}/><span className="pc-tse-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {item.title}</label>)}
       {canPlay ? <button type="button" className="pc-tse-play" aria-pressed={playing} onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); count('practice-play') } }}>{playing ? 'Stop' : 'Play all three'}</button> : null}
     </fieldset>
+    <p>{handoffScope}</p>
     <div className="pc-tse-stage">
       <div className="pc-tse-figure pc-night" data-surface="observatory">
         <CheckpointField wait={wait} missing={missing} view={step === 0 ? 'test' : step === 1 ? inspect ? 'review' : 'record' : 'act'}/>
