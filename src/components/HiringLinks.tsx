@@ -1,3 +1,4 @@
+import React from 'react' // Studio's Worker uses the classic JSX transform.
 import { recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
 
