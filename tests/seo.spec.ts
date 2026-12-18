@@ -32,7 +32,7 @@ test('production documents have one consistent metadata set and factual site sch
     for (const name of ['og:title', 'og:description', 'og:image', 'og:image:alt']) {
       expect(html.match(new RegExp(`<meta property="${name}"`, 'g'))).toHaveLength(1)
     }
-    expect(html).toContain(`name="robots" content="${indexable ? 'index' : 'noindex'}, follow"`)
+    expect(html).toContain(`name="robots" content="${indexable ? 'follow' : 'noindex, follow'}"`)
     if (route) expect(html).toContain(`rel="canonical" href="${siteOrigin}${route}"`)
     else expect(html).not.toContain('rel="canonical"')
     if (file === 'index.html') {

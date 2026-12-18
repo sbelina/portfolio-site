@@ -16,6 +16,8 @@ test('every case page has a plain search title, a description that shows whole, 
     expect(types).toEqual(['Article', 'BreadcrumbList'])
     const article = graph(html)[0]
     expect(article.author).toEqual({ '@id': 'https://producingcuriosity.com/#sami-belina' })
+    expect(article).not.toHaveProperty('datePublished')
+    expect(article).not.toHaveProperty('dateModified')
     expect(article.headline.length).toBeGreaterThan(0)
   }
 })
@@ -26,7 +28,7 @@ test('About is a profile page for the same person; the collection lists every ca
   const collection = graph(await readFile('dist/investigations/index.html', 'utf8'))[0]
   expect(collection.mainEntity.itemListElement).toHaveLength(Object.keys(caseSearch).length)
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-  expect(sitemap.match(/<lastmod>\d{4}-\d{2}<\/lastmod>/g)).toHaveLength(Object.keys(caseSearch).length)
+  expect(sitemap).not.toContain('<lastmod>')
   const home = graph(await readFile('dist/index.html', 'utf8'))
   expect(home.find(node => node['@type'] === 'Person').disambiguatingDescription).toContain('redesign the systems through which institutions understand people')
 })

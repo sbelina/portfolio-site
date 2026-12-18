@@ -17,7 +17,7 @@ import type { PublicProjection } from '../src/content/model'
 import { migrationLedger } from './legacy-adapter'
 import { verifyPublicAssets } from './public-assets'
 import baselineAnchors from '../content/legacy-anchors.json' with { type: 'json' }
-import { prerenderHiddenWork } from './build-experiment'
+import { prerenderHiddenWork, hiddenWorkPath } from './build-experiment'
 import { prerenderEdgeCase } from './build-play'
 import { ProposalPage, proposalPages, type ProposalKind } from '../src/design/ProposalPage'
 import { DeepDiveShell } from '../src/design/DeepDiveShell'
@@ -25,7 +25,7 @@ import { prerenderAtlas } from './build-atlas'
 import { prerenderInquirySpace } from './build-inquiry-space'
 import { inquirySpacePath } from '../src/inquiry-space/paths'
 import { inquiryIllustrationProjection } from '../src/inquiry-space/illustration'
-import { seoHead, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
+import { seoHead, sitemapXml, homeTitle, homeDescription, siteOrigin, breadcrumbs, personRef, websiteRef, type JsonLd } from './seo'
 import { caseSearch } from '../src/content/search-metadata'
 import { workCollectionDescription } from '../src/content/site-map'
 import { caseLabel, practiceExampleOf, selectedSlugs } from '../src/content/primary-evidence'
@@ -66,7 +66,6 @@ const outputArgument = process.argv.indexOf('--output')
 const output = path.resolve(outputArgument >= 0 ? process.argv[outputArgument + 1] : fixture ? 'dist-fixtures' : candidate || encounter ? 'dist-candidate' : 'dist')
 if ((candidate || encounter) && path.basename(output) === 'dist') throw new Error('Candidate previews never write to the production output directory')
 setPublicBase(process.env.PUBLIC_BASE_PATH ?? '/')
-const origin = siteOrigin
 // No canonical-content selection/approval exists. Static illustrative experiments
 // have separate scoped owner authorization; never invent manuscript approval.
 // Production reads only the owner-approved release, re-verified against exact record digests (scripts/release.ts).
@@ -134,10 +133,16 @@ const landing = (route: '/' | typeof fieldComparison) => {
   return withTheme(homeTemplate, !fixture).replace(/<!--app-start-->[\s\S]*?<!--app-end-->/, () => homeMarkup)
     .replace('data-edition="current"', fixture ? 'data-edition="legacy"' : 'data-edition="current"')
     .replace('name="color-scheme" content="light"', fixture ? 'name="color-scheme" content="dark"' : 'name="color-scheme" content="light"')
-    .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route, indexable: !preview && route === '/', website: route === '/' }))
+    .replace('<!--seo-head-->', () => seoHead({ title: homeTitle, description: homeDescription, route, indexable: indexableRoutes.includes(route), website: route === '/' }))
     .replace('<div id="root">', '<div id="root" data-prerendered="true">')
     .replace('</body>', `<script id="home-reading" type="application/json">${escapeJson({ ...reading, spiral })}</script></body>`)
 }
+// One selection feeds the document heads and sitemap. Public review routes
+// are still rendered and inventoried even when excluded from search.
+const indexableRoutes = preview || publicBase() !== '/' ? [] : [
+  '/', hiddenWorkPath, ...Object.values(foundationPages).filter(page => page.indexable).map(page => page.path),
+  ...(reading.entries.length ? ['/investigations/'] : []), ...projection.entries.map(entry => entry.path),
+]
 const home = landing('/')
 if (!fixture && !candidate) {
   const target = path.join(output, fieldComparison.slice(1))
@@ -148,7 +153,7 @@ if (!fixture && !candidate) {
 // to its current page.
 for (const id of baselineAnchors) if (!home.includes(`id="${id}"`) && (fixture || !Object.hasOwn(legacyFragments, id))) throw new Error(`An existing legacy anchor would be lost: ${id}`)
 await writeFile(path.join(output, 'index.html'), home)
-await prerenderHiddenWork(output, fixture)
+await prerenderHiddenWork(output, fixture, indexableRoutes.includes(hiddenWorkPath))
 await prerenderEdgeCase(output)
 await prerenderAtlas(output)
 const inquiryProjection = fixture ? projection : inquiryIllustrationProjection()
@@ -158,15 +163,15 @@ const illustrativeEntries = fixture ? [] : inquiryProjection.entries
 const claimsSpecimen = fixture || candidate ? undefined : projection.entries.find(entry => entry.slug === 'claims-operations')
 const routes = [...publicStaticRoutes.filter(route => route === fieldComparison ? !fixture && !candidate : (route !== compositionPaths.claims && route !== compositionPaths.integrated) || claimsSpecimen), ...projection.entries.map(entry => entry.path), ...illustrativeEntries.map(entry => entry.path)]
 if (new Set(routes).size !== routes.length || projection.aliases.some(alias => alias.kind === 'path' && routes.includes(alias.path))) throw new Error('An illustrative route collides with canonical content, an alias or a static destination')
-async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, indexable = true, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
-  const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: indexable && !preview && !!route, ...extra }))
+async function page(file: string, data: ReadingPageData, title: string, description: string, route?: string, extra: { jsonLd?: JsonLd[]; image?: { path: string; alt: string } } = {}) {
+  const html = withTheme(readingTemplate, !fixture || !!data.entry?.inquirySpace).replace('<!--reading-head-->', () => seoHead({ title, description, route, indexable: !!route && indexableRoutes.includes(route), ...extra }))
     .replace('<html lang="en">', !fixture || !!data.entry?.inquirySpace ? '<html lang="en" data-edition="current">' : '<html lang="en">')
     .replace('<!--reading-html-->', () => renderToString(<ReadingPage page={data} />))
     .replace('<!--reading-data-->', () => `<script id="reading-data" type="application/json">${escapeJson(data)}</script>`)
   const target = path.join(output, file)
   await mkdir(path.dirname(target), { recursive: true }); await writeFile(target, html)
 }
-await page('investigations/index.html', { ...readingPageData(projection, 'collection', fixture), ...(candidate ? { candidate: true } : {}) }, fixture ? 'Investigations — Producing Curiosity' : 'Case studies in human-centered research and evaluation · Sami Belina', workCollectionDescription(projection.entries.filter(entry => entry.kind === 'investigation').length), '/investigations/', reading.entries.length > 0, { jsonLd: [
+await page('investigations/index.html', { ...readingPageData(projection, 'collection', fixture), ...(candidate ? { candidate: true } : {}) }, fixture ? 'Investigations — Producing Curiosity' : 'Case studies in human-centered research and evaluation · Sami Belina', workCollectionDescription(projection.entries.filter(entry => entry.kind === 'investigation').length), '/investigations/', { jsonLd: [
   { '@type': 'CollectionPage', '@id': `${siteOrigin}/investigations/#page`, name: 'Case studies', url: `${siteOrigin}/investigations/`, author: personRef, isPartOf: websiteRef,
     mainEntity: { '@type': 'ItemList', itemListElement: projection.entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, url: siteOrigin + entry.path, name: plainText(entry.title) })) } },
   breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Case studies', path: '/investigations/' }]),
@@ -179,28 +184,28 @@ for (const entry of projection.entries) {
   const image = entry.slug && existsSync(path.join('public', 'social', `${entry.slug}.png`)) ? { path: `/social/${entry.slug}.png`, alt: `${headline} A case study by Sami Belina.` } : undefined
   const jsonLd: JsonLd[] = search ? [
     { '@type': 'Article', '@id': `${url}#article`, headline, alternativeHeadline: search.title, description: search.description, url, mainEntityOfPage: url,
-      author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateModified: entry.updatedAt, datePublished: entry.createdAt,
+      author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en',
       ...(caseLabel(entry.slug) ? { about: caseLabel(entry.slug) } : {}), ...(image ? { image: siteOrigin + image.path } : {}) },
     breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Case studies', path: '/investigations/' }, { name: headline, path: entry.path }]),
   ] : []
   await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(projection, 'entry', fixture, entry.id, fixture && entry.inquirySpace ? inquirySpacePath : undefined), ...(candidate ? { candidate: true } : {}) },
-    search ? `${search.title} · Sami Belina` : `${headline}${candidate ? ' — unapproved candidate' : ''} — Producing Curiosity`, search?.description ?? plainText(entry.summary), entry.path, true, { jsonLd, image })
+    search ? `${search.title} · Sami Belina` : `${headline}${candidate ? ' — unapproved candidate' : ''} — Producing Curiosity`, search?.description ?? plainText(entry.summary), entry.path, { jsonLd, image })
 }
 // Specimen B (PC-WD-04 Creative and Experiential Amendment §20, proposed 15 December 2026): the approved Claims case,
 // composed for owner review on a noindex address. The case's own page is unchanged.
 {
   if (claimsSpecimen) await page(`${compositionPaths.claims.slice(1)}index.html`, { ...readingPageData(projection, 'entry', false, claimsSpecimen.id), composition: 'c3' },
-    'Claims operations · Specimen B, a composition for review — Producing Curiosity', 'A composition specimen of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.claims, false)
+    'Claims operations · Specimen B, a composition for review — Producing Curiosity', 'A composition specimen of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.claims)
   // The integration of the revelation capabilities (owner, 15 December 2026; DEC-16), on the same approved entry.
   if (claimsSpecimen) await page(`${compositionPaths.integrated.slice(1)}index.html`, { ...readingPageData(projection, 'entry', false, claimsSpecimen.id), composition: 'integrated' },
-    'Claims operations · an integrated composition for review — Producing Curiosity', 'An integrated composition of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.integrated, false)
+    'Claims operations · an integrated composition for review — Producing Curiosity', 'An integrated composition of the Claims operations case, for review by Sami Belina. The published case is its own page.', compositionPaths.integrated)
 }
-for (const entry of illustrativeEntries) await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(inquiryProjection, 'entry', false, entry.id, inquirySpacePath), illustrative: true }, `${entry.title} — synthetic illustration · Producing Curiosity`, entry.summary, entry.path, false)
+for (const entry of illustrativeEntries) await page(`${entry.path.slice(1)}index.html`, { ...readingPageData(inquiryProjection, 'entry', false, entry.id, inquirySpacePath), illustrative: true }, `${entry.title} — synthetic illustration · Producing Curiosity`, entry.summary, entry.path)
 await page('404.html', readingPageData(projection, 'not-found', fixture), 'Page not found — Producing Curiosity', 'This reading is not available.')
 // The foundation pages render into this exact marker; a template edit that moved it would otherwise empty every page silently.
 if (!foundationTemplate.includes('<!--foundation-html--></div>')) throw new Error('Foundation prerender marker missing')
 for (const [kind, metadata] of Object.entries(foundationPages)) {
-  const html = withTheme(foundationTemplate, true, kind === 'system' ? palette.light.paper : palette.dark.paper).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: metadata.indexable && !preview, jsonLd: [
+  const html = withTheme(foundationTemplate, true, kind === 'system' ? palette.light.paper : palette.dark.paper).replace('<!--foundation-head-->', () => seoHead({ title: `${metadata.title} — Producing Curiosity`, description: metadata.description, route: metadata.path, indexable: indexableRoutes.includes(metadata.path), jsonLd: [
     ...(kind === 'about' ? [{ '@type': 'ProfilePage', '@id': `${siteOrigin}${metadata.path}#page`, url: siteOrigin + metadata.path, name: metadata.title, mainEntity: personRef, isPartOf: websiteRef }] : []),
     // A Field Notes essay: an article by the author, dated as the manuscript dates itself.
     ...(kind === 'conjunction' ? [{ '@type': 'Article', '@id': `${siteOrigin}${metadata.path}#article`, headline: conjunctionConjecture.title, alternativeHeadline: conjunctionConjecture.subtitle, description: metadata.description, url: siteOrigin + metadata.path, mainEntityOfPage: siteOrigin + metadata.path, author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en', dateCreated: conjunctionConjecture.written, dateModified: conjunctionConjecture.revised, genre: 'Essay' }] : []),
@@ -277,8 +282,8 @@ if (preview) await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag:
 await writeFile(path.join(output, 'route-manifest.json'), JSON.stringify({ schemaVersion: 1, fixture: preview, ...(candidate || encounter ? { candidate: true } : {}), routes: [...routes.map(publicPath), ...proposalRoutes.map(publicPath)], fragments: fragmentRedirects }))
 await writeFile(path.join(output, 'search-index.json'), JSON.stringify(projection.entries.map(({ id, path, title, summary }) => ({ id, path, title: plainText(title), summary: plainText(summary) }))))
 await writeFile(path.join(output, 'graph-index.json'), JSON.stringify({ nodes: projection.entries.map(({ id, path, title, kind }) => ({ id, path, title: plainText(title), kind })), edges: projection.relationships.filter(relationship => !relationship.exploration) }))
-const indexableRoutes = preview || publicBase() !== '/' ? [] : ['/', '/experiments/reveal-hidden-work/', ...Object.values(foundationPages).filter(page => page.indexable).map(page => page.path), ...(reading.entries.length ? ['/investigations/'] : []), ...projection.entries.map(entry => entry.path)]
-await writeFile(path.join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexableRoutes.map(route => { const modified = projection.entries.find(entry => entry.path === route)?.updatedAt?.slice(0, 7); return `<url><loc>${origin}${route}</loc>${modified ? `<lastmod>${modified}</lastmod>` : ''}</url>` }).join('')}</urlset>`)
+if (indexableRoutes.some(route => !routes.includes(route))) throw new Error('Sitemap route missing from public inventory')
+await writeFile(path.join(output, 'sitemap.xml'), sitemapXml(indexableRoutes))
 if (indexableRoutes.length) await writeFile(path.join(output, 'llms.txt'), llmsText(projection))
 await mkdir('docs/codex/generated', { recursive: true })
 if (publicBase() === '/' && !preview) await writeFile('docs/codex/generated/migration-ledger.json', JSON.stringify(migrationLedger(home), null, 2)+'\n')
