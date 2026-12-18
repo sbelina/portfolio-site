@@ -101,7 +101,7 @@ test('a phone shows the statement and living field together, with a direct path 
   await page.goto(site + '/')
   await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
   await page.evaluate(() => document.fonts.ready)
-  await expect(page.locator('.pc-identity-role').first()).toHaveText('Human Systems Strategist & Applied Polymath')
+  await expect(page.locator('.pc-identity-role').first()).toHaveText('Applied Research & Systems Strategy')
   await expect(page.locator('#index-title')).toBeInViewport({ ratio: .99 })
   await expect(page.locator('.pc-spiral-stage')).toBeInViewport({ ratio: .99 })
   await expect(page.locator('#pc-hero-work a').first()).toBeInViewport({ ratio: .99 })

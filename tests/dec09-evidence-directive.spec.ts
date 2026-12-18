@@ -54,7 +54,7 @@ test('a path link lands on its anchor and every case link in it opens the case',
 test('the hero links to professional experience on About', async () => {
   const home = await html('/')
   const hero = home.slice(home.indexOf('class="pc-hero'), home.indexOf('</section>', home.indexOf('class="pc-hero')))
-  expect(hero).toContain('href="/about/#about-history-title">Professional experience</a>')
+  expect(hero).toContain('href="/about/#about-history-title">View experience</a>')
 })
 
 test('career history is dated, newest first, with assignments under one employment', async () => {

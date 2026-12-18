@@ -11,7 +11,7 @@ test('direct Read skips the live resources and retains proof across inquiry link
   await expect(reading).toBeFocused()
   await expect(reading).toBeInViewport()
   await expect(page.locator('.pc-spiral-stage')).toHaveCount(0)
-  await expect(page.locator('#pc-hero-proof a')).toHaveCount(4)
+  await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
   await expect(page.locator('#spiral-reading h4')).toContainText(['What exists', 'How we understand it', 'What else is possible'])
   await page.locator('.pc-inquiry-entry').press('Enter')
   await expect(page).toHaveURL(/\?view=read#inquiry-/)
@@ -48,7 +48,7 @@ test('without script the same reading and case links remain in the native disclo
     const disclosure = page.locator('.pc-home-reading')
     if (!await disclosure.evaluate(el => el.hasAttribute('open'))) await disclosure.locator('summary').press('Enter')
     await expect(page.locator('#spiral-reading')).toBeVisible()
-    await expect(page.locator('#pc-hero-proof a')).toHaveCount(4)
+    await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
     await expect(page.locator('#spiral-reading a[href="/investigations/"]')).toBeVisible()
   } finally { await page.close() }
 })
