@@ -10,7 +10,7 @@ import { caseLabels, practiceExampleOf, selectedInvestigations, type Investigati
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
 import { demonstratedAreas, pathHref, publishedPaths } from './content/capabilities'
-import { alongside, careerEras } from './content/career'
+import { CareerOverview } from './design/CareerOverview'
 import { readingHome, SpiralEntrance, SpiralReading, BAND_PROPOSED_ORIGIN, type SpiralData } from './design/LivingSpiral'
 import { SelectedInquiries, ProfessionalReading } from './design/SelectedInquiries'
 import { fieldComparison } from './public-routes'
@@ -168,13 +168,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
       </section> : null}
       {/* 4 · Professional experience (directive §3.2): the eras, newest first, from the same record as About. */}
-      <section className="pc-section pc-career-brief" aria-labelledby="pc-career-title">
-        <div className="pc-section-heading"><h2 id="pc-career-title">The domain changes; the investigative <em className="pc-accent">practice</em> remains.</h2></div>
-        <ol className="pc-career-brief-list">{[...careerEras].reverse().map(era => <li key={era.id}><span className="pc-career-brief-years">{era.years}</span><span><strong>{era.title}</strong>, {era.sector}. {era.turn}</span></li>)}
-          <li><span className="pc-career-brief-years">{alongside.years}</span><span><strong>Alongside</strong>: {alongside.text}.</span></li>
-        </ol>
-        <a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Career history, education and recognition</a>
-      </section>
+      <CareerOverview/>
       </div>
       {/* 5 · The practice and independent inquiry: optional depth, folded below the professional evidence. Native <details>, each opening independently. */}
       <div className="pc-band pc-band--thinking">

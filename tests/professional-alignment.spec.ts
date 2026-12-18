@@ -95,7 +95,12 @@ test('the homepage follows the directive’s order and budget: one classificatio
     await expect(page.locator('.pc-cta-lead')).toContainText('I help organizations avoid costly solutions to misunderstood problems.')
     await expect(page.getByRole('heading', { name: /avoid costly solutions/ })).toHaveCount(0)
     // Career continuity, from the same record as About, newest first.
-    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2012–2019', '2020'])
+    await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2012–2019'])
+    // Parallel activity belongs with its period, including the former standalone Vote entry.
+    const career = page.locator('.pc-career-brief')
+    await expect(career.locator('[data-era="enterprise-investigation"] .pc-era-branch')).toContainText(/2023.*Guest speaker and mentor/)
+    await expect(career.locator('[data-era="information-systems"] .pc-era-branch')).toContainText(/2020.*Co-founded Vote Huntsville/)
+    await expect(career.locator('[data-era="foundations"] .pc-era-branch')).toContainText(/2016.*Interdisciplinary Design/)
     await expect(page.locator('.pc-career-brief').getByRole('link', { name: 'Career history, education and recognition' })).toHaveAttribute('href', '/about/#about-history-title')
   } finally { await context.close() }
 })
