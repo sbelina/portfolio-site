@@ -157,6 +157,7 @@ function Patterns() {
 }
 
 const observatory = [
+  { href: foundationPages.spiral.path, title: 'Living spiral', experimental: true, kind: 'Spiral · S01–S09', text: 'Turn the same destinations into a cone or a vortex. Change the viewpoint, motion and light, then compare the result with the entrance.' },
   { href: '/lab/atlas/', title: 'Atlas of Inquiry', experimental: true, kind: 'Semantic layout', text: 'What does being nearby allow us to conclude? Six invented investigations, with the classification and calculations left inspectable.', also: { href: '/lab/atlas/text/', label: 'Read the Atlas as text' } },
   { href: inquirySpacePath, title: inquirySpaceTitle, experimental: false, kind: 'Editorial space', text: `${inquirySpacePhrase}: a space for what you notice before you know what you’re looking at. Its fragments are invented illustrations.` },
   { href: '/lab/edge-case/', title: 'Edge Case', experimental: true, kind: 'Prototype game', text: 'Every rule has an exception. Watch how a system repeats, change what you can, and find more than one way through. Not yet tested with players.' },
@@ -189,6 +190,7 @@ function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: 
     <p className="pc-boundary">The experiments below are invented or illustrative, and none of them is needed to read the rest of the site. The asterisk marks an experiment. The connections field maps my own work and writing.</p>
     <nav className="pc-ways" aria-label="Explore experiments">
       <a href="#entanglement">Turn the chain</a>
+      <a href={publicPath(foundationPages.spiral.path + '#spiral-studies')}>Study the spiral</a>
       <a href="#connections-field">Follow connections</a>
       <a href={publicPath('/system/compositions/atlas-of-inquiry/#map-title')}>Explore the optical Atlas</a>
       <a href="#intro-piece-title">Try the other experiments</a>

@@ -47,4 +47,4 @@ export const menuDestinations = [
 ] as const satisfies readonly { id: string; href: string; label: string; experimental?: boolean }[]
 
 /** Pages that belong to the Experiments section (the Observatory, renamed in the menu 24 November); its menu link marks them aria-current="true". */
-export const observatoryMembers = ['/lab/atlas/', '/lab/atlas/text/', inquirySpacePath, '/lab/edge-case/', '/experiments/reveal-hidden-work/'] as const
+export const observatoryMembers = [foundationPages.spiral.path, '/lab/atlas/', '/lab/atlas/text/', inquirySpacePath, '/lab/edge-case/', '/experiments/reveal-hidden-work/'] as const
