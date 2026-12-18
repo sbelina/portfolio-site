@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { graphEdges, graphNodes, type GraphNode } from '../data'
 import { legacyFragments } from '../content/legacy-fragments'
@@ -78,9 +79,8 @@ export function ConnectionsField() {
   }
 
   // Only move focus when the control used to follow a relationship disappears.
-  const follow = (id: string) => {
-    choose(id)
-    requestAnimationFrame(() => heading.current?.focus())
+  const follow = (id: string) => (event: React.MouseEvent<HTMLButtonElement>) => {
+    changeInPlace(event.currentTarget, () => choose(id), () => heading.current)
   }
 
   const textList = <ul className="pc-cfield-list">{graphNodes.map(node => {
@@ -108,7 +108,7 @@ export function ConnectionsField() {
           </li>)}</ul>
         </div>
         <label className="pc-cfield-picker">Trace a point
-          <select ref={picker} value={selected ?? ''} onChange={event => event.target.value ? choose(event.target.value) : setSelected(null)}>
+          <select ref={picker} value={selected ?? ''} onChange={event => changeInPlace(event.currentTarget, () => event.target.value ? choose(event.target.value) : setSelected(null))}>
             <option value="">Whole field</option>
             {visible.map(node => <option key={node.id} value={node.id}>{label(node)} · {kindNames[node.kind]}</option>)}
           </select>
@@ -118,12 +118,12 @@ export function ConnectionsField() {
           <p className="pc-kicker">{kindNames[current.kind]}</p>
           <h3 ref={heading} tabIndex={-1}>{label(current)}</h3>
           <p>{detail(current)}</p>
-          {edges.some(edge => edge.source === current.id || edge.target === current.id) ? <><p className="pc-cfield-label">Connects to</p><ul className="pc-cfield-trace">{edges.filter(edge => edge.source === current.id || edge.target === current.id).map(edge => { const other = edge.source === current.id ? edge.target : edge.source; return <li key={other}><button type="button" onClick={() => follow(other)}>{statement(edge)}</button></li> })}</ul></> : null}
+          {edges.some(edge => edge.source === current.id || edge.target === current.id) ? <><p className="pc-cfield-label">Connects to</p><ul className="pc-cfield-trace">{edges.filter(edge => edge.source === current.id || edge.target === current.id).map(edge => { const other = edge.source === current.id ? edge.target : edge.source; return <li key={other}><button type="button" onClick={follow(other)}>{statement(edge)}</button></li> })}</ul></> : null}
           {destination(current) ? <p><a className="pc-text-link" href={publicPath(destination(current)!)}>Go to {current.kind === 'project' ? 'the case study' : 'its page'}</a></p> : null}
-          <p><button type="button" className="pc-field-quiet" onClick={() => { setSelected(null); picker.current?.focus() }}>Clear the trace</button></p>
+          <p><button type="button" className="pc-field-quiet" onClick={event => changeInPlace(event.currentTarget, () => setSelected(null), () => picker.current)}>Clear the trace</button></p>
         </> : <>
           <p className="pc-kicker">{layerNames[layer]}</p>
-          <p>Choose any point. Start with a case study, or a topic such as <button type="button" className="pc-cfield-inline" onClick={() => follow('tag-systems')}>#systems</button>, <button type="button" className="pc-cfield-inline" onClick={() => follow('tag-evidence')}>#evidence</button> or <button type="button" className="pc-cfield-inline" onClick={() => follow('tag-curiosity')}>#curiosity</button>.</p>
+          <p>Choose any point. Start with a case study, or a topic such as <button type="button" className="pc-cfield-inline" onClick={follow('tag-systems')}>#systems</button>, <button type="button" className="pc-cfield-inline" onClick={follow('tag-evidence')}>#evidence</button> or <button type="button" className="pc-cfield-inline" onClick={follow('tag-curiosity')}>#curiosity</button>.</p>
         </>}</div>
       </div>
     </> : null}

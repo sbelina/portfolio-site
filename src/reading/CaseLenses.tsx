@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import React, { useEffect, useState } from 'react'
 import type { Blueprint } from '../content/investigation'
 import { lensFrame, stageId, type CaseLens, type CaseLensSet } from '../content/case-lenses'
@@ -35,13 +36,13 @@ export function CaseLenses({ blueprint, set, sourceHref = '#how-i-know' }: { blu
     <p className="case-lenses-intro">{set.intro}</p>
     {enhanced ? <>
       <div className="case-lenses-steps" role="group" aria-label="Lens">
-        {set.lenses.map((item, n) => <button key={item.id} type="button" aria-pressed={n === index} onClick={() => setIndex(n)}><span aria-hidden="true">{n + 1}</span> {item.title}</button>)}
+        {set.lenses.map((item, n) => <button key={item.id} type="button" aria-pressed={n === index} onClick={e => changeInPlace(e.currentTarget, () => setIndex(n))}><span aria-hidden="true">{n + 1}</span> {item.title}</button>)}
       </div>
       <LensDrawing stages={stages} lens={lens}/>
       <p className="case-lenses-caption" aria-live="polite"><strong>{index + 1} of {set.lenses.length} · {lens.title}.</strong> {lens.proposition}</p>
       <p className="case-lenses-nav">
-        <button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0}>Previous lens</button>
-        <button type="button" onClick={() => setIndex(index + 1)} disabled={index === set.lenses.length - 1}>Next lens</button>
+        <button type="button" aria-disabled={index === 0} onClick={e => { if (index > 0) changeInPlace(e.currentTarget, () => setIndex(index - 1)) }}>Previous lens</button>
+        <button type="button" aria-disabled={index === set.lenses.length - 1} onClick={e => { if (index < set.lenses.length - 1) changeInPlace(e.currentTarget, () => setIndex(index + 1)) }}>Next lens</button>
         {source}
       </p>
     </> : <ol className="case-lenses-all">{set.lenses.map((item, n) => <li key={item.id} id={`lens-${item.id}`}>

@@ -1,0 +1,72 @@
+import { useLayoutEffect } from 'react'
+import { flushSync } from 'react-dom'
+
+export function plainActivation(event: React.MouseEvent | MouseEvent) {
+  return !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+}
+
+const top = (node: HTMLElement) => node.getBoundingClientRect().top - (window.visualViewport?.offsetTop ?? 0)
+
+function align(node: HTMLElement, before: number) {
+  // Measure the residual after layout. The browser may already have anchored the control.
+  const delta = top(node) - before
+  if (Math.abs(delta) >= .5) window.scrollBy({ top: delta, behavior: 'instant' })
+}
+
+/** One discrete selection, completed before paint. Never follow later scrolls or intercept navigation. */
+export function changeInPlace(control: HTMLElement, update: () => void, replacement?: () => HTMLElement | null) {
+  const before = top(control)
+  flushSync(update)
+  const next = replacement ? replacement() : control
+  if (!next?.isConnected || !next.getClientRects().length) return
+  if (next !== control) next.focus({ preventScroll: true })
+  align(next, before)
+}
+
+// Only a same-site link's position and the indices of open disclosures on this
+// history entry. Never retain visitor text, location or a browsing trail.
+export function rememberReading(event: React.MouseEvent<HTMLElement>) {
+  if (!plainActivation(event)) return
+  const link = (event.target as Element).closest('a')
+  if (!(link instanceof HTMLAnchorElement) || link.target || link.origin !== location.origin || link.pathname === location.pathname) return
+  const scope = event.currentTarget
+  const open = Array.from(scope.querySelectorAll('details')).flatMap((item, n) => item.open ? [n] : [])
+  // A comparison and the featured story can link to the same case.
+  const index = Array.from(scope.querySelectorAll('a[href]')).indexOf(link)
+  const readingPoint = { index, href: link.getAttribute('href'), top: top(link), open }
+  history.replaceState({ ...history.state, readingPoint }, '')
+}
+
+/** BFCache already keeps the document. A fresh Back load may build the
+ * selected case or pair only after the browser tried to restore its scroll. */
+export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, ready: boolean) {
+  useLayoutEffect(() => {
+    if (!ready || !scope.current) return
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const saved = history.state?.readingPoint
+    if (navigation?.type !== 'back_forward' || !saved) return
+    const node = scope.current.querySelectorAll<HTMLAnchorElement>('a[href]')[saved.index]
+    if (!node || node.getAttribute('href') !== saved.href || !node.getClientRects().length) return
+    scope.current.querySelectorAll('details').forEach((item, n) => { if (saved.open.includes(n)) item.open = true })
+    let frame = 0
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      for (const event of events) window.removeEventListener(event, stop, true)
+    }
+    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide']
+    for (const event of events) window.addEventListener(event, stop, true)
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        stop()
+        const active = document.activeElement
+        // A native fragment can have focused the article while Back was loading.
+        const nativeTarget = location.hash && active?.id === location.hash.slice(1)
+        if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return
+        history.replaceState({ ...history.state, readingPoint: undefined }, '')
+        node.focus({ preventScroll: true })
+        align(node, saved.top)
+      })
+    })
+    return stop
+  }, [scope, ready])
+}

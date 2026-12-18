@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import type { Investigation } from '../content/investigation'
 import React, { useEffect, useState } from 'react'
 
@@ -11,7 +12,7 @@ function Pair({ title, choices, children }: {
     <p className="study-kind">Conceptual study · {title}</p>
     {selected === null ? choices.map((choice, i) => <div key={choice}><strong>{choice}</strong>{children(!!i)}</div>) : <>
       <div className="study-controls" role="group" aria-label={title}>
-        {choices.map((choice, i) => <button type="button" key={choice} aria-pressed={selected === !!i} onClick={() => select(!!i)}>{choice}</button>)}
+        {choices.map((choice, i) => <button type="button" key={choice} aria-pressed={selected === !!i} onClick={e => changeInPlace(e.currentTarget, () => select(!!i))}>{choice}</button>)}
       </div>
       <div aria-live="polite">{children(selected)}</div>
     </>}

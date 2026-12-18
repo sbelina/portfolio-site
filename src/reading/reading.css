@@ -343,7 +343,8 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-filter-optional { font-weight: 400; color: var(--reading-muted); }
 .reading-filter ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
 .reading-filter button, .reading-filter-reset { min-height: 44px; padding: .4rem .85rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--reading-line); border-radius: 0; cursor: pointer; }
-.reading-filter button[aria-pressed="true"] { background: var(--reading-ink); color: var(--reading-paper); border-color: var(--reading-ink); font-weight: 700; }
+.reading-filter button { font-weight: 600; }
+.reading-filter button[aria-pressed="true"] { background: var(--reading-ink); color: var(--reading-paper); border-color: var(--reading-ink); text-decoration: underline; text-underline-offset: .2em; }
 .reading-filter button:focus-visible, .reading-filter-reset:focus-visible { outline: 3px solid var(--reading-focus); outline-offset: 2px; }
 .reading-filter-count { font-variant-numeric: tabular-nums; opacity: .75; }
 .reading-filter-status { margin: .75rem 0 0; color: var(--reading-muted); }

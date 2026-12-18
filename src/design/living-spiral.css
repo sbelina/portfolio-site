@@ -199,8 +199,8 @@
   .pc-inquiries [data-study="civic-service"] { --question-size: clamp(2.15rem, 4.35vw, 4.65rem); }
   .pc-inquiries article:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
   @supports selector(:has(:target)) {
-    .pc-inquiries:has(article:target) li:not(:has(article:target)),
-    .pc-inquiries:not(:has(article:target)) li:not(:first-child) { display: none; }
+    .pc-inquiries:not([data-local]):has(article:target) li:not(:has(article:target)),
+    .pc-inquiries:not([data-local]):not(:has(article:target)) li:not(:first-child) { display: none; }
   }
   .pc-inquiry-copy a { margin-right: var(--space-4); }
   .pc-inquiry-copy a:first-of-type { font-weight: 650; }
@@ -218,7 +218,7 @@
   .pc-filaments svg { display: block; width: 100%; background: radial-gradient(ellipse, var(--panel-2), transparent 69%); isolation: isolate; }
   .pc-filaments svg > * { mix-blend-mode: screen; }
   @media (prefers-reduced-motion: no-preference) {
-    .pc-inquiries article:target .pc-filaments svg { animation: pc-unfold .65s var(--ease-out); }
+    .pc-inquiries article:target .pc-filaments svg, .pc-inquiries[data-local] article .pc-filaments svg { animation: pc-unfold .65s var(--ease-out); }
     @keyframes pc-unfold { from { transform: translateY(.8rem) scale(.96); } }
   }
   @media (max-width: 52rem) {

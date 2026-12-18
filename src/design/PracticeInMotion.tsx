@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import React, { useEffect, useRef, useState } from 'react'
 import { practiceMoves } from './PracticeMoves'
 import { Spoken, Stressed } from '../content/emphasis'
@@ -97,7 +98,7 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
   const [prompt, options, value, update] = operations[step]
   return <div className="pc-tse" data-step={step}>
     <fieldset ref={controls} className="pc-tse-controls"><legend className="pc-sr-only">Choose a move</legend>
-      {practiceMoves.map((item, index) => <label key={item.title} id={stepId(index)}><input type="radio" name="pc-tse-move" checked={step === index} onChange={() => choose(index as Step)}/><span className="pc-tse-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {item.title}</label>)}
+      {practiceMoves.map((item, index) => <label key={item.title} id={stepId(index)}><input type="radio" name="pc-tse-move" checked={step === index} onChange={event => changeInPlace(event.currentTarget, () => choose(index as Step))}/><span className="pc-tse-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {item.title}</label>)}
       {canPlay ? <button type="button" className="pc-tse-play" aria-pressed={playing} onClick={() => { if (playing) setPlaying(false); else { setStep(0); setPlaying(true); count('practice-play') } }}>{playing ? 'Stop' : 'Play all three'}</button> : null}
     </fieldset>
     <div className="pc-tse-stage">
@@ -107,7 +108,7 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
           {step === 1 && example && <p><strong>{example.left} <Spoken text="≠"/> {example.right}</strong></p>}
           <fieldset className="pc-tse-controls"><legend>Illustration · {prompt}</legend>
             {options.map((label, i) => <label key={i}><input type="radio" name="handoff" checked={value === !!i}
-              onChange={() => { setPlaying(false); update(!!i) }}/>{label}</label>)}
+              onChange={event => changeInPlace(event.currentTarget, () => { setPlaying(false); update(!!i) })}/>{label}</label>)}
           </fieldset>
           <div role="status">
             {trial && <div className="pc-trial">
@@ -124,17 +125,15 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
               <input type="text" ref={draft} maxLength={160} autoComplete="off" spellCheck={false}/>
             </label>
           </details>}
-          {step === 2 && <button type="button" className="pc-tse-play" onClick={() => {
+          {step === 2 && <button type="button" className="pc-tse-play" onClick={event => changeInPlace(event.currentTarget, () => {
             const own = draft.current?.closest('details')?.open ? draft.current.value.trim() : ''
             setTrial({ wait, missing, own })
             choose(0)
-            controls.current?.querySelector('input')?.focus()
-          }}>Take this question into Test</button>}
-          {trial && <button type="button" className="pc-tse-play" onClick={() => {
+          }, () => controls.current?.querySelector('input') ?? null)}>Take this question into Test</button>}
+          {trial && <button type="button" className="pc-tse-play" onClick={event => changeInPlace(event.currentTarget, () => {
             setPlaying(false)
             setTrial(undefined)
-            controls.current?.querySelector<HTMLInputElement>('input:checked')?.focus()
-          }}>Clear earlier trial</button>}
+          }, () => controls.current?.querySelector<HTMLInputElement>('input:checked') ?? null)}>Clear earlier trial</button>}
         </div>
       </div>
       <div className="pc-tse-text" aria-live="polite">

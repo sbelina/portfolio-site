@@ -1,3 +1,6 @@
+import { flushSync } from 'react-dom'
+import { useEffect, useRef, useState } from 'react'
+import { changeInPlace, plainActivation, rememberReading, useReadingReturn } from '../components/localSelection'
 import { rampCss } from '../construction/materials'
 import { CaseThumb } from './CaseFigures'
 import { CaseStatus } from '../reading/CaseStatus'
@@ -64,15 +67,59 @@ export function ProfessionalReading({ entry, inquiry }: { entry: InvestigationSu
   </>
 }
 
-// A fragment selects a reading. #selected-work restores the four summaries
-// in their editorial order. Both views work before hydration and without it.
+// Native links still handle entry, the overview, modified clicks and no-script reading.
+// Turning between featured cases is local. Keep any existing deep link truthful
+// without navigating to the article or adding a Back stop for every turn.
 export function SelectedInquiries({ items, records }: { items: Inquiry[]; records?: readonly InvestigationSummary[] }) {
+  const region = useRef<HTMLElement>(null)
+  const [local, select] = useState<string>()
+  const [announcement, announce] = useState('')
+  useEffect(() => {
+    const sync = () => {
+      select(history.state?.inquiry)
+      announce('')
+    }
+    sync()
+    window.addEventListener('popstate', sync)
+    window.addEventListener('hashchange', sync)
+    return () => {
+      window.removeEventListener('popstate', sync)
+      window.removeEventListener('hashchange', sync)
+    }
+  }, [])
+  const selected = items.find(item => item.slug === local)
+  useEffect(() => {
+    // A deliberate hero link can target a currently hidden article. Expose
+    // it before native fragment positioning, without overriding the link.
+    if (!selected) return
+    const entry = document.querySelector<HTMLAnchorElement>('.pc-inquiry-entry')
+    if (!entry) return
+    const reveal = (event: MouseEvent) => {
+      if (plainActivation(event)) flushSync(() => select(entry.hash.slice('#inquiry-'.length)))
+    }
+    entry.addEventListener('click', reveal)
+    return () => entry.removeEventListener('click', reveal)
+  }, [selected])
+  useReadingReturn(region, typeof window !== 'undefined' && local === history.state?.inquiry)
+  const choose = (event: React.MouseEvent<HTMLAnchorElement>, item: Inquiry, index: number) => {
+    if (!plainActivation(event)) return
+    event.preventDefault()
+    const link = event.currentTarget
+    if (link.hasAttribute('aria-current')) return
+    const fragment = location.hash.startsWith('#inquiry-') ? link.hash : undefined
+    history.replaceState({ ...history.state, inquiry: item.slug }, '', fragment)
+    changeInPlace(link, () => {
+      select(item.slug)
+      announce(`${index + 1} of ${items.length} · ${caseNames[item.slug]}. ${plainText(item.discovery)}`)
+    }, () => document.getElementById('inquiry-' + item.slug)?.querySelector('nav a[aria-current]') ?? null)
+  }
   if (!items.length) return null
-  return <section className="pc-inquiries" aria-label="Selected inquiries">
+  return <section className="pc-inquiries" aria-label="Selected inquiries" ref={region} data-local={selected?.slug} onClick={rememberReading}>
+    <span className="pc-sr-only" role="status" aria-atomic="true">{announcement}</span>
     <ul className={records ? 'pc-selected-list' : 'pc-study-list'}>{items.map((item, index) => {
       const entry = records?.find(record => record.slug === item.slug)
       const finding = item.slug === 'brand-research' ? '#ask-differently-title' : '#pc-int-relationshipDiscovered'
-      return <li key={item.slug}>
+      return <li key={item.slug} hidden={!!selected && selected.slug !== item.slug}>
         <article id={`inquiry-${item.slug}`} tabIndex={-1} aria-labelledby={`finding-${item.slug}`} data-study={item.slug}>
           <div className="pc-inquiry-copy">
             <p className="pc-inquiry-index">Selected inquiries &nbsp; / &nbsp; 0{index + 1} &nbsp; {caseNames[item.slug]}</p>
@@ -83,7 +130,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
           </div>
           <Filaments slug={item.slug}/>
           <nav aria-label="Choose an inquiry">
-            {items.map((option, n) => <a key={option.slug} href={`#inquiry-${option.slug}`} aria-current={option.slug === item.slug ? 'location' : undefined}>
+            {items.map((option, n) => <a key={option.slug} href={`#inquiry-${option.slug}`} onClick={event => choose(event, option, n)} aria-current={option.slug === item.slug ? 'location' : undefined}>
               <span aria-hidden="true">0{n + 1}</span> {caseNames[option.slug]}
             </a>)}
           </nav>

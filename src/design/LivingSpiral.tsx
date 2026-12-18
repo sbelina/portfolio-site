@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { SelectedInquiries, type Inquiry } from './SelectedInquiries'
 import { ProjectionStudy } from './ProjectionStudy'
@@ -355,7 +356,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
         <SpiralOptions compact={data.encounter} home={onHome} open={perspectives}>
           <fieldset className="pc-spiral-set" id="spiral-views">
             <legend className={onHome ? "pc-sr-only" : undefined}>{spiralCopy.lenses}</legend>
-            {spiralLenses.map(id => <button type="button" key={id} data-view={id} aria-pressed={lens === id} onClick={() => chooseLens(id)}>{onHome ? shortLens[id] : spiralLensCopy[id].label}</button>)}
+            {spiralLenses.map(id => <button type="button" key={id} data-view={id} aria-pressed={lens === id} onClick={event => changeInPlace(event.currentTarget, () => chooseLens(id))}>{onHome ? shortLens[id] : spiralLensCopy[id].label}</button>)}
           </fieldset>
           {!onHome ? <p className="pc-spiral-detail" aria-live="polite">{spiralLensCopy[lens].detail}</p> : null}
           {onHome && lens === 'possibilities' ? <button type="button" aria-pressed={form === 'vortex'} onClick={toggleForm}>
@@ -369,7 +370,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
           </div> : null}
           {lens === 'relationships' && data.paths.length ? <fieldset className="pc-spiral-set">
             <legend>{spiralCopy.paths}</legend>
-            {data.paths.map(item => <button type="button" key={item.id} aria-pressed={chosen?.id === item.id} onClick={() => choosePath(item.id)}>{item.label}</button>)}
+            {data.paths.map(item => <button type="button" key={item.id} aria-pressed={chosen?.id === item.id} onClick={event => changeInPlace(event.currentTarget, () => choosePath(item.id))}>{item.label}</button>)}
           </fieldset> : null}
           {!onHome ? <details className="pc-spiral-studies" id="spiral-construction">
             <summary>{spiralCopy.studies.title}</summary>
@@ -398,7 +399,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
             <button type="button" aria-describedby="spiral-privacy" onClick={askLocal}>{fieldCopy.weather.local}</button>
             {lens === 'conditions' ? <fieldset className="pc-spiral-set pc-spiral-fixtures">
               <legend>{spiralCopy.fixtures.title}</legend>
-              {(Object.keys(spiralFixtures) as SpiralFixture[]).map(id => <button type="button" key={id} onClick={() => applyFixture(id)}>{spiralFixtures[id].label}</button>)}
+              {(Object.keys(spiralFixtures) as SpiralFixture[]).map(id => <button type="button" key={id} onClick={event => changeInPlace(event.currentTarget, () => applyFixture(id))}>{spiralFixtures[id].label}</button>)}
             </fieldset> : null}
           </div>
           {onHome ? <div className="pc-spiral-tools">{viewTools}</div> : null}

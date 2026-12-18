@@ -1,3 +1,4 @@
+import { changeInPlace, rememberReading, useReadingReturn } from '../components/localSelection'
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
@@ -314,10 +315,13 @@ function useAreaFilter(available: readonly string[]) {
     return () => removeEventListener('popstate', read)
   }, [available.join(' ')])
   const choose = (value: string | null) => {
+    if (value === active) return
     setActive(value)
     const url = new URL(location.href)
     url.searchParams.delete('capability')
     if (value) url.searchParams.set('area', value); else url.searchParams.delete('area')
+    // The shareable area filter retains its existing Back/Forward contract.
+    // Individual turns and comparisons only update this entry.
     history.pushState(null, '', url)
   }
   return { enhanced, active, choose }
@@ -347,40 +351,12 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     setSelected(workCase)
   }
   const opening = React.useRef<HTMLElement>(null)
-  // In a fresh document the browser cannot restore a link that only exists
-  // after the filter and comparison hydrate. Keep its ID on this history entry.
-  const remember = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    history.replaceState({ ...history.state, workReturn: id }, '')
-  }
-  React.useEffect(() => {
-    // Applying the area remounts this opening. Its first render may contain
-    // the right case ID on a temporary single-case link. Wait for the saved
-    // selection and pair before consuming the return target.
-    if (!enhanced || selected !== history.state?.workCase || other !== history.state?.workPair) return
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (navigation?.type !== 'back_forward') return
-    const frame = requestAnimationFrame(() => {
-      const id = history.state?.workReturn
-      if (!id) return
-      const link = Array.from(opening.current?.querySelectorAll<HTMLAnchorElement>('a[data-work-id]') ?? [])
-        .find(item => item.dataset.workId === id)
-      if (!link) return
-      history.replaceState({ ...history.state, workReturn: undefined }, '')
-      // Respect focus already restored by the browser or moved by the reader.
-      if (document.activeElement !== document.body) return
-      link.focus({ preventScroll: true })
-      link.scrollIntoView({ block: 'center', behavior: 'instant' })
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [enhanced, selected, other])
+  // Wait for the area, both cases and the comparison axis before restoring a deep link.
+  useReadingReturn(opening, enhanced && selected === history.state?.workCase &&
+    other === history.state?.workPair && aspect === (history.state?.workAspect ?? 'tension'))
   const compare = (id?: string) => {
     setOther(id)
     history.replaceState({ ...history.state, workPair: id }, '')
-    requestAnimationFrame(() => {
-      const section = opening.current
-      if (section && section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start' })
-    })
   }
   const index = Math.max(0, cases.findIndex(item => item.id === selected))
   const entry = cases[index]
@@ -392,11 +368,11 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     <h2><Stressed text={item.title} heading/></h2>
     {item.status ? <CaseStatus status={item.status}/> : null}
     <p><Stressed text={item.brief?.[aspect] ?? item.summary ?? ''}/></p>
-    <a data-work-id={item.id} onClick={remember(item.id)} href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
+    <a data-work-id={item.id} href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
   </>
-  return <section ref={opening} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
+  return <section ref={opening} onClick={rememberReading} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
     <div>
-      {!paired ? <div className="pc-work-story" aria-live="polite" aria-atomic="true">
+      <div className="pc-work-story" aria-live="polite" aria-atomic="true">
         <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
         <h2><Stressed text={entry.title} heading/></h2>
         {entry.thumb && entry.slug && caseStructures[entry.slug] ?
@@ -406,26 +382,26 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
             <p><Stressed text={entry.thumb.left}/> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <Stressed text={entry.thumb.right}/></p>
           </div> : <Traces form="work"/>}
         <p><Stressed text={entry.summary ?? entry.brief?.tension ?? ''}/></p>
-        <a data-work-id={entry.id} onClick={remember(entry.id)} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
-      </div> : null}
+        <a data-work-id={entry.id} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
+      </div>
       {enhanced && cases.length > 1 ? <div className="pc-work-turn">
-        <button type="button" aria-pressed={!!paired} onClick={() => compare(paired ? undefined : cases[(index + 1) % cases.length].id)}>Compare cases</button>
+        <button type="button" aria-pressed={!!paired} onClick={e => changeInPlace(e.currentTarget, () => compare(paired ? undefined : cases[(index + 1) % cases.length].id))}>Compare cases</button>
         {paired ? <label>Compare {name} with
-          <select value={paired.id} onChange={e => compare(e.target.value)}>{cases.filter(item => item !== entry).map(item =>
+          <select value={paired.id} onChange={e => changeInPlace(e.currentTarget, () => compare(e.target.value))}>{cases.filter(item => item !== entry).map(item =>
             <option value={item.id} key={item.id}>{item.slug && caseNames[item.slug] || plainText(item.title)}</option>)}</select>
         </label> : <>
-          <button type="button" onClick={() => choose((index + cases.length - 1) % cases.length)}>← Previous</button>
-          <button type="button" onClick={() => choose((index + 1) % cases.length)}>Next investigation →</button>
+          <button type="button" onClick={e => changeInPlace(e.currentTarget, () => choose((index + cases.length - 1) % cases.length))}>← Previous</button>
+          <button type="button" onClick={e => changeInPlace(e.currentTarget, () => choose((index + 1) % cases.length))}>Next investigation →</button>
         </>}
       </div> : null}
     </div>
     {paired ? <>
       <div className="pc-compare-views" role="group" aria-label="Compare the same part of both accounts">
         {(['tension', 'call', 'result'] as const).map((key, n) => <button type="button" key={key}
-          aria-pressed={key === aspect} onClick={() => {
+          aria-pressed={key === aspect} onClick={e => changeInPlace(e.currentTarget, () => {
             setAspect(key)
             history.replaceState({ ...history.state, workAspect: key }, '')
-          }}>{['The problem', 'My part', 'What changed'][n]}</button>)}
+          })}>{['The problem', 'My part', 'What changed'][n]}</button>)}
       </div>
       <div className="pc-pair" aria-live="polite" aria-atomic="true">
         {[entry, paired].map(item => <div key={item.id}>
@@ -471,8 +447,8 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
       {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
         <p id="reading-filter-label" className="reading-filter-label">Show work by practice area <span className="reading-filter-optional">(optional)</span></p>
         <ul>
-          <li><button type="button" aria-pressed={!filter.active} onClick={() => filter.choose(null)}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
-          {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={() => filter.choose(group.id)}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
+          <li><button type="button" aria-pressed={!filter.active} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
+          {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(group.id))}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
         </ul>
         <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
       </div> : null}
@@ -481,7 +457,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
       </div> : null}
       <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
-      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={() => filter.choose(null)}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
+      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {patterns.length ? <section className="reading-patterns" aria-labelledby="reading-patterns-title"><p className="reading-kicker">Connected interpretation</p><h2 id="reading-patterns-title">Patterns to investigate</h2><ul>{patterns.map(entry => <li key={entry.id}><a href={publicPath(entry.path)}>{entry.title}</a><p>{entry.summary}</p></li>)}</ul></section> : null}
     </>
   )
