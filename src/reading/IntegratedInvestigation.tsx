@@ -1,3 +1,4 @@
+import { EvaluationMap, CapacityQuestion } from './EvaluationMap'
 import { ReviewStudy } from './InquiryStudies'
 import { Filaments } from '../design/SelectedInquiries'
 import React, { useEffect, useState } from 'react'
@@ -226,27 +227,42 @@ function Convergence({ visual, note, after }: { visual: Investigation['visual'];
  * and what the record shows. It happens once as the reading arrives, and either arrangement can be chosen again.
  * Without JavaScript it rests rearranged.
  */
+// Editorial paraphrases tied to the existing barrier records. Channel labels
+// describe the route to help. No one resident is presumed to have taken it.
+const routes = new Map([
+  ['Information scattered across offices', ['Where do I start?', 'Shared answer source']],
+  ['Hard to reach the official service', ['Where do I apply?', 'Phone or QR code']],
+  ['Unsure of procedures, such as absentee voting or restoring rights', ['How can I vote absentee?', 'Guides and phone line']],
+  ['Little reliable candidate information', ['Where can I learn about candidates?', 'Published questionnaire']],
+  ['Getting to the polls', ['How can I get there?', 'Ride coordination']],
+  ['Can’t navigate it alone', ['Who can help me apply?', 'Volunteer visit']],
+])
+
 function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<Investigation['artifacts']>[number]; visual: Investigation['visual']; reached: boolean | null }) {
-  const [arrangement, setArrangement] = useState<'office' | 'questions' | null>(null)
+  const [arrangement, setArrangement] = useState<'office' | 'questions' | 'channel' | null>(null)
   const [chosen, setChosen] = useState(false)
   useEffect(() => { if (reached === null) return; if (!chosen) setArrangement(reached ? 'questions' : 'office') }, [reached, chosen])
   const [barrier, setBarrier] = useState('')
   const rows = artifact.table?.rows ?? []
   const current = rows.find(row => row[0] === barrier)
   const shown = arrangement ?? 'questions'
-  const choose = (next: 'office' | 'questions') => {
+  const choose = (next: 'office' | 'questions' | 'channel') => {
     setChosen(true)
     const swap = () => setArrangement(next)
     const doc = document as Document & { startViewTransition?: (update: () => void) => unknown }
     if (doc.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) doc.startViewTransition(() => flushSync(swap))
     else swap()
   }
-  return <figure className="pc-int-residents" data-arrangement={shown} aria-labelledby="pc-int-residents-title">
+  const channel = (key: string) => routes.get(key)?.[1] ?? key
+  const ordered = shown === 'channel' ? [...rows].sort((a,b) => channel(a[0]).localeCompare(channel(b[0]), 'en')) : rows
+  return <figure id="resident-journey" className="pc-int-residents"  data-arrangement={shown} aria-labelledby="pc-int-residents-title">
     <p className="pc-int-figure-title">{artifact.label}</p>
     <p className="pc-int-residents-title" id="pc-int-residents-title">{artifact.title}</p>
+    <p>Retrospective journey map · Questions paraphrase documented barriers. Each is a possible entry point. The order does not trace an individual voter.</p>
     {arrangement !== null ? <div className="pc-int-residents-switch" role="group" aria-label={c.arrangementLabel}>
       <button type="button" aria-pressed={shown === 'office'} onClick={() => choose('office')}>{plainText(visual.left)}</button>
       <button type="button" aria-pressed={shown === 'questions'} onClick={() => choose('questions')}>{plainText(visual.right)}</button>
+      <button type="button" aria-pressed={shown === 'channel'} onClick={() => choose('channel')}>By channel</button>
     </div> : null}
     {arrangement !== null && <div className="study-route">
       <label>Follow a resident’s difficulty
@@ -259,12 +275,16 @@ function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<
         <p>{current[2]}.</p>
         <p>What would you ask a resident to learn whether this helped?</p></>}</div>
     </div>}
-    <ol className="pc-int-residents-list">{rows.map((row, n) => <li key={row[0]} data-traced={row[0] === barrier || undefined} style={{ viewTransitionName: `pc-resident-${n}`, viewTransitionClass: 'pc-resident' } as React.CSSProperties}>
-      <span className="pc-int-residents-barrier">{row[0] === barrier && <strong className="study-following">Following · </strong>}{row[0]}</span>
-      <span className="pc-int-residents-response">{row[1]}</span>
+    <ol className="pc-int-residents-list">{ordered.map(row => <li key={row[0]} data-traced={row[0] === barrier || undefined} style={{ viewTransitionName: `pc-resident-${rows.indexOf(row)}`, viewTransitionClass: 'pc-resident' } as React.CSSProperties}>
+      <span className="pc-int-residents-barrier">{row[0] === barrier && <strong className="study-following">Following · </strong>}{shown === 'channel' && <strong>{channel(row[0])} · </strong>}{row[0]}</span>
+      <span className="pc-int-residents-response"><strong className="resident-question">{routes.get(row[0])?.[0]}</strong>{row[1]}</span>
       <span className="pc-int-residents-record">{row[2]}</span>
     </li>)}</ol>
-    <p className="pc-sr-only" aria-live="polite">{arrangement === null ? '' : shown === 'office' ? plainText(visual.left) : plainText(visual.right)}</p>
+    <details className="resident-example"><summary>Follow a registration question to the application</summary>
+      <p>We gathered questions through visits, calls, events and community organizations. We checked official sources and shared plain-language guidance. A person could start with a QR code on a flyer or with a volunteer using either person’s phone.</p>
+      <p>Both paths led to the state’s application. The resident submitted it, with help if needed. We cannot infer a completed registration or turnout from providing help.</p>
+    </details>
+    <p className="pc-sr-only" aria-live="polite">{shown === 'channel' ? 'By channel' : arrangement === null ? '' : shown === 'office' ? plainText(visual.left) : plainText(visual.right)}</p>
   </figure>
 }
 
@@ -383,6 +403,9 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
   // The published page keeps what the case already shows, placed at the moment it bears on (owner, 15 December: go live).
   const publishedContext = (key: Key) => {
     const claimsCase = slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint'
+    if (key === 'workingExplanation' && slug === 'accessibility-ai') return <EvaluationMap/>
+    if (key === 'consequence' && slug === 'accessibility-ai') return <>{inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null}<CapacityQuestion/></>
+    if (key === 'observedCondition' && claimsCase && inv.blueprint) return <ServiceBlueprint blueprint={inv.blueprint}/>
     if (key === 'investigation') return inv.method ? <MethodProfile method={inv.method}/> : null
     if (key === 'relationshipDiscovered') return <>
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
@@ -394,7 +417,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
       {inv.blueprint ? <ProcessDial blueprint={inv.blueprint}/> : null}
       {decision ? <DecisionLayer decision={decision}/> : null}
       {inv.artifacts?.length ? <Layer title={c.artifacts}><CaseArtifacts artifacts={inv.artifacts}/></Layer> : null}
-      {inv.blueprint ? <Layer title={c.blueprint}><ServiceBlueprint blueprint={inv.blueprint}/></Layer> : null}
+      {!claimsCase && inv.blueprint ? <Layer title={c.blueprint}><ServiceBlueprint blueprint={inv.blueprint}/></Layer> : null}
     </>
     if (key === 'consequence') return inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null
     return null

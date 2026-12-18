@@ -83,6 +83,13 @@ export function ProposalsToProblems() {
       <p className="study-lead" role="status">{grouped ? 'Which challenge would you put before a team? What would separate two similar needs?' : 'Set the proposed solutions aside. Which underlying problems might recur?'}</p>
       <p className="sr-only" aria-live="polite">{announced ? grouped ? `Showing ${areas} challenge areas, drawn alike.` : `Showing ${proposals} separate proposals.` : ''}</p>
     </> : <div className="case-visual-pair"><div><h3>One by one</h3>{scattered}</div><div><h3>Grouped into challenge areas</h3>{clustered}</div></div>}
+    <details className="audit-choice"><summary>Check a proposed grouping against the request</summary>
+      <p>Invented example · “Flag a missing document before I send the file.” A first pass might group that with document search.</p>
+      <details><summary>What does the person need to decide?</summary>
+        <p>Finding a document and checking a file for completeness call for different tests. I would check the proposed grouping with the person making the handoff.</p>
+      </details>
+      <p>The example uses no internal wording or actual category names. In the sprint I checked the AI-assisted grouping against the original proposals and tested it with the facilitator. Seven teams worked in the sprint. I led two ideas with one combined team.</p>
+    </details>
     <p className="case-visual-caption">FIG · Interpretive synthesis · 38 proposals and 8 areas as recorded; how many proposals each area holds, and the areas’ names, are not published, so the areas are drawn alike</p>
   </section>
 }
