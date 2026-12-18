@@ -111,7 +111,7 @@ function InterferenceSpecimen({ enhanced }: { enhanced: boolean }) {
         {Object.values(sources).map(point => <g key={point.id} className="pc-specimen-focus"><circle cx={X(point.x)} cy={Y(point.y)} r="4"/><text x={X(point.x) + 7} y={Y(point.y) - 7}>{point.id}</text></g>)}
       </svg>
     </div>
-    <div className="pc-specimen-legend" aria-label="Legend">
+    <div className="pc-specimen-legend" role="group" aria-label="Legend">
       <span className="pc-specimen-ramp" style={{ background: `linear-gradient(to right, ${Array.from({ length: ramp.anchors }, (_, i) => `var(--ramp-${rampId}-${i})`).join(', ')})` }}/>
       <span className="pc-specimen-legend-ends"><span>0 · cancellation</span><span>1 · reinforcement</span></span>
       <span className="pc-specimen-legend-meta">Normalized intensity, dimensionless · {ramp.kind === 'sequential' ? 'Sequential ramp: lightness rises with intensity' : 'Artistic ramp: expressive development; lightness does not track intensity'} · Out of range: impossible (I ∈ [0, 1]) · Missing: masked</span>
