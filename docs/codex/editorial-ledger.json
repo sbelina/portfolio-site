@@ -67,6 +67,18 @@
   "C1-A-069": {
    "file": "src/design/FoundationPage.tsx",
    "text": "is published in full. The other works appear as descriptions or excerpts. No text has been reconstructed from a summary."
+  },
+  "C1-A-014": {
+   "file": "src/BuildIndex.tsx",
+   "text": "Tell me about the team, the decision ahead and what you need to understand before making it."
+  },
+  "C1-A-026": {
+   "file": "src/content/career.ts",
+   "text": "Described by function; the official title is on the full résumé available by request."
+  },
+  "C1-A-053": {
+   "file": "src/design/FoundationPage.tsx",
+   "text": "<h1>What are you trying to <em className=\"pc-accent\">understand</em>?</h1>"
   }
  },
  "items": [

@@ -34,9 +34,13 @@ test('both paths are reachable from the homepage, and each case in two activatio
     const section = work.slice(work.indexOf(`id="${path.id}"`), work.indexOf('</section>', work.indexOf(`id="${path.id}"`)))
     for (const slug of path.slugs) expect(section, `${path.id}: ${slug}`).toContain(`href="/investigations/${slug}/"`)
   }
-  // The paths come before the practice areas on the homepage, after the selected investigations.
-  expect(home.indexOf('id="pc-selected-title"')).toBeLessThan(home.indexOf('id="pc-paths-title"'))
-  expect(home.indexOf('id="pc-paths-title"')).toBeLessThan(home.indexOf('id="pc-areas-title"'))
+  // PC-EMP-01 introduces the five capabilities before the featured work.
+  // Both curated paths still follow the four featured investigations.
+  const order = ['pc-areas-title', 'pc-selected-title', 'pc-paths-title']
+    .map(id => home.indexOf(`id="${id}"`))
+  expect(order.every(position => position >= 0)).toBe(true)
+  expect(order[0]).toBeLessThan(order[1])
+  expect(order[1]).toBeLessThan(order[2])
   // The full library stays, after the paths.
   expect(work.indexOf('id="reading-paths-title"')).toBeLessThan(work.indexOf('class="reading-cards"'))
 })

@@ -15,7 +15,7 @@ export function ExperienceSummary({ resume = false }: { resume?: boolean }) {
       <h3>Insurance operations and enterprise initiatives</h3>
       <p className="pc-years">{insurer.years}</p>
       <p>My day-to-day work is claims operations and administrative support. Alongside it, I’ve taken on research, AI experiments, sprint coaching and training assignments.</p>
-      <p>{recognition[0].year} · {recognition[0].text}</p>
+      {resume && <p>{recognition[0].year} · {recognition[0].text}</p>}
       {!resume && <p id="ai-literacy"><strong>{session.year} · {session.talk!.title}</strong> I originated this session and co-presented it with a colleague. We used pairs of real and generated images to practice five checks and discuss trust.</p>}
     </section>
     <section>
