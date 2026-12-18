@@ -47,6 +47,28 @@
    "implemented": "Carried out by the owner's decision; 'implementation' records the new text, and whether it replaced the excerpt or was added beside it."
   }
  },
+ "candidateExcerpts": {
+  "C1-A-009": {
+   "file": "src/design/PracticeArea.tsx",
+   "text": "<summary>Methods and deliverables<span className=\"pc-sr-only\"> for {label}</span></summary>"
+  },
+  "C1-A-052": {
+   "file": "src/content/site-map.ts",
+   "text": "Explore five ways to work with Sami Belina, from understanding a recurring problem to making critical knowledge usable. Compare engagement formats and timing."
+  },
+  "C1-A-054": {
+   "file": "src/content/recruiter.ts",
+   "text": "{ title: 'A change people can carry', text: 'through guides, training and decisions your team owns after I leave.' }"
+  },
+  "C1-A-061": {
+   "file": "src/design/FoundationPage.tsx",
+   "text": "<p className=\"pc-kicker\">Field Notes</p><h1><em className=\"pc-accent\">Questions</em> still being worked out.</h1>"
+  },
+  "C1-A-069": {
+   "file": "src/design/FoundationPage.tsx",
+   "text": "is published in full. The other works appear as descriptions or excerpts. No text has been reconstructed from a summary."
+  }
+ },
  "items": [
   {
    "id": "C1-A-001",

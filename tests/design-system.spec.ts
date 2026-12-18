@@ -113,7 +113,9 @@ test('new routes reserve claims for reviewed selections, preserve real 404s and 
   // Three distinctions link to a published investigation; none asserts a case-to-case relationship.
   expect(connections).toContain('/investigations/claims-operations/')
   const html = await (await request.get(origin + '/')).text()
-  expect(html).not.toMatch(/18%|7\.6%|increased wait before payment|approvedByHuman/)
+  // Ignore only spectral interpolation weights in SVG strokes. Prose, labels and embedded data stay in scope.
+  const claims = html.replace(/ stroke="color-mix\(in oklab, var\(--ramp-spectral-\d+\) \d+%, var\(--ramp-spectral-\d+\)\)"/g, '')
+  expect(claims).not.toMatch(/18%|7\.6%|increased wait before payment|approvedByHuman/)
   expect(await readFile('dist/sitemap.xml', 'utf8')).not.toContain('/system/')
 })
 

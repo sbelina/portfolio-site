@@ -11,7 +11,15 @@ test('a case keeps Work current and speaks the comparison once', async ({ page }
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Participation is not access.')
   await expect(page.locator('.public-navigation [aria-current]')).toHaveText('Work')
   await expect(page.locator('.reading-breadcrumbs [aria-current]')).toHaveText('Vote Huntsville')
-  await expect(page.locator('.investigation-visual__labels .pc-sr-only')).toHaveText('is not')
+  // The heading distinguishes participation from access. The diagram compares two perspectives.
+  const labels = page.locator('.investigation-visual__labels')
+  await expect(labels.locator('strong')).toHaveText(['Organized by office', 'Asked by step'])
+  await expect(labels.locator('.pc-relation')).toHaveText('versus')
+  await expect(labels).toMatchAriaSnapshot(`
+    - strong: Organized by office
+    - text: versus
+    - strong: Asked by step
+  `)
 })
 
 test('publication status and section survive without scripts', async ({ browser }) => {

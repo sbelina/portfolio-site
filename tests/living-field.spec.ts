@@ -470,6 +470,10 @@ test('with reduced motion the field never loops: one complete frame, redrawn onl
     await live(page)
     await expect(page.getByRole('button', { name: /^(Play|Pause)$/ })).toHaveCount(0)
     await expect(page.locator('.pc-living-motion')).toHaveText(fieldCopy.reduced)
+    // The fixed weather response and final font metrics can each legitimately redraw a still.
+    // Compare two frames under the same conditions, with both inputs settled.
+    await expect(page.locator('.pc-living-weather [role="status"]')).toContainText('station KMSN')
+    await page.evaluate(async () => { await document.fonts.ready })
     const first = await frame(page); await page.waitForTimeout(400)
     expect(await frame(page)).toBe(first)
     await page.getByRole('button', { name: 'Rotate the view' }).click()

@@ -114,7 +114,7 @@
 .pc-career-eras > li::before {
   content: ""; position: absolute; left: 0; top: .35rem;
   transform: translateX(-55%); background: var(--signal); border: 2px solid var(--paper);
-  width: .78rem; height: .78rem; outline: 1px solid var(--signal); border-radius: 100%;
+  width: .78rem; height: .78rem; outline: 1px solid var(--signal); border-radius: 50%;
 }
 .pc-era-context .pc-kicker { margin-bottom: .4rem; font-size: 1rem; }
 .pc-era-context h4, .pc-career-move h4, .pc-main .pc-practice-stages dt {

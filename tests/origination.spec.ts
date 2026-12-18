@@ -167,6 +167,9 @@ test('live: the band shows each treatment of the hero; the ground switches; the 
   const { context, page, errors } = await open(browser)
   try {
     await page.goto(`${origin}${route}`)
+    // The controls are below the band. Wait for its live layout before scrolling to click.
+    await expect(page.locator('.pc-spiral-canvas')).toBeVisible()
+    await page.evaluate(async () => { await document.fonts.ready })
     const controls = page.locator('.pc-origination-controls')
     await controls.getByRole('button', { name: copy.heroOptions['origination-span'] }).click()
     await expect(page.locator('#pc-spiral-title .pc-origin')).toHaveText('what else is possible')
