@@ -9,8 +9,10 @@ const top = (node: HTMLElement) => node.getBoundingClientRect().top - (window.vi
 
 function align(node: HTMLElement, before: number) {
   // Measure the residual after layout. The browser may already have anchored the control.
-  const delta = top(node) - before
-  if (Math.abs(delta) >= .5) window.scrollBy({ top: delta, behavior: 'instant' })
+  // Round once here. WebKit truncates fractional scroll coordinates, which
+  // otherwise costs a pixel on every other turn even across a closed loop.
+  const delta = Math.round(top(node) - before)
+  if (delta) window.scrollBy({ top: delta, behavior: 'instant' })
 }
 
 /** One discrete selection, completed before paint. Never follow later scrolls or intercept navigation. */

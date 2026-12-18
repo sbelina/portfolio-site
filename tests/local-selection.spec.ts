@@ -81,9 +81,12 @@ test('featured cases stay at the touch point and Back restores the reading', asy
   for (const number of await controls.locator('span').all()) {
     expect(await number.evaluate(e => e.clientHeight <= Math.ceil(parseFloat(getComputedStyle(e).lineHeight)))).toBe(true)
   }
+  const start = await point(controls.first())
   for (const n of [1, 2, 3, 0, 3, 1, 1, 2]) {
     const control = controls.nth(n)
     await activate(control, 'Home ' + n)
+    // Catch small per-tap errors accumulating across a full circuit.
+    if (n === 0) expect(Math.abs((await point(control)).y - start.y)).toBeLessThan(.51)
     await expect(control).toHaveAttribute('aria-current', 'location')
     await expect(page.locator('.pc-inquiries article:visible')).toHaveAttribute('id', (await control.getAttribute('href'))!.slice(1))
     await expect(page.locator('.pc-inquiries [role=status]')).toContainText((n + 1) + ' of 4')
