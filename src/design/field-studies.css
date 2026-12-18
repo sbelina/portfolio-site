@@ -63,6 +63,7 @@
   .pc-study-facets dd { max-width: 65ch; margin: 0; }
 
   .pc-study-table { overflow-x: auto; }
+  .pc-study-table:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
   .pc-study-table table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .875rem; line-height: 1.45; }
   .pc-study-table caption { margin-bottom: var(--space-3); color: var(--muted); text-align: left; }
   .pc-study-table :is(th, td) { padding: var(--space-2) var(--space-3); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }

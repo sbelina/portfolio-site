@@ -90,11 +90,11 @@
 .pc-contact-elsewhere { margin-top:2rem; }
 @media (min-width: 54rem) {
   .pc-work-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:3vw; }
-  .pc-work-story > :is(.pc-work-finding,.pc-traces) { grid-area:1/2/5; align-self:center; }
+  .pc-work-story > :is(.pc-work-finding,.pc-traces) { grid-area:1/2/5; align-self:start; }
   .pc-work-story > a { justify-self:start; }
   .pc-reading:has(.pc-work-opening) .reading-cards > li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:1rem 4vw; align-items:start; }
   .pc-reading:has(.pc-work-opening) .reading-cards > li > * { grid-column:2; margin:0; }
-  .pc-reading:has(.pc-work-opening) .reading-cards > li > .pc-thumb { grid-area:1/1/6; align-self:center; width:100%; max-width:none; }
+  .pc-reading:has(.pc-work-opening) .reading-cards > li > .pc-thumb { grid-area:1/1/6; align-self:start; width:100%; max-width:none; }
   .pc-reading:has(.pc-work-opening) .reading-cards .pc-thumb svg { max-height:20rem; }
   .pc-biography,.pc-engage { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); column-gap:2vw; align-items:center; }
   .pc-biography .pc-traces, .pc-engage .pc-traces { grid-area:1/2/5; }
@@ -253,7 +253,7 @@
 @media(min-width:54rem) {
   .pc-inquiries .pc-inquiry-record { align-items:start; grid-template-rows:auto auto auto 1fr; grid-template-columns:minmax(8rem,1fr) minmax(0,2.3fr) minmax(11rem,1.15fr); column-gap:2.5vw; }
   .pc-inquiry-record > * { grid-column:2; }
-  .pc-inquiry-record .pc-case-mark { grid-area:1/1/5; align-self:center; }
+  .pc-inquiry-record .pc-case-mark { grid-area:1/1/5; align-self:start; }
   .pc-inquiry-record .pc-selected-status { grid-area:1/3; }
   .pc-inquiry-depth { grid-area:2/3/5; }
   .pc-inquiry-toggle { grid-area:2/3; }
@@ -392,6 +392,8 @@
 }
 .pc-home-entrance .pc-spiral-panel { padding:0; border:none; gap:0; }
 .pc-home-entrance .pc-spiral-panel > .pc-spiral-tools { gap:0 1rem; }
+.pc-spiral-tools .pc-frame-toggle { min-width:10em; justify-content:center; }
+.pc-home-entrance .pc-spiral-tools .pc-frame-toggle { min-width:9.25em; }
 .pc-home-entrance .pc-spiral-panel > .pc-spiral-tools button,
 .pc-study-index :is(a,button), .pc-menu-trigger {
   display:inline-flex;

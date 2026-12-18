@@ -190,7 +190,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
   const before = narrative.blueprint?.views[0], after = narrative.blueprint?.views[1]
   return <div className="investigation-narrative">
     {/* Claims shows its change in the pinned before-and-after figure; the other cases get the same idea up front. */}
-    {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
+    {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter slug={slug} left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
     {narrative.decision ? <DecisionLayer decision={narrative.decision} composed={c3}/> : null}
     {layers ? <LayerStack {...layers}/> : null}
     {narrative.method ? <MethodProfile method={narrative.method}/> : null}

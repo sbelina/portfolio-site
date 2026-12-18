@@ -168,16 +168,10 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
   // The set of labels on the figure changes with the lens, the path and (on a phone) the zone: measure the ones shown.
   useEffect(() => { if (phase === 'live') controller.current?.measure() }, [phase, lens, path, zone, portrait])
 
-  // Reframe the same model. Keep the control anchored below the drawing, including on return.
-  const reframe = useRef(false)
-  useLayoutEffect(() => {
-    if (!reframe.current) return
-    reframe.current = false
-    controller.current?.measure()
-    expandButton.current?.focus({ preventScroll: true })
-    expandButton.current?.scrollIntoView({ block: 'end', behavior: 'instant' })
-  }, [expanded])
-  const changeFrame = () => { reframe.current = true; setExpanded(value => !value) }
+  // Resize the existing model inside the same local selection transaction.
+  // Only Escape transfers focus from the expanded canvas to the map control.
+  useLayoutEffect(() => { controller.current?.measure() }, [expanded])
+  const changeFrame = (control: HTMLElement) => changeInPlace(control, () => setExpanded(value => !value))
 
   const ask = (query: WeatherQuery, place: string) => {
     // A location prompt may resolve after the visitor has left the live view.
@@ -281,7 +275,10 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       closePerspectives()
       return
     }
-    if (data.encounter && expanded && event.key === 'Escape' && !event.defaultPrevented) changeFrame()
+    if (data.encounter && expanded && event.key === 'Escape' && !event.defaultPrevented && expandButton.current) {
+      changeFrame(expandButton.current)
+      expandButton.current.focus()
+    }
   }} data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
     <a className="pc-spiral-bypass" href="#spiral-reading">{spiralCopy.bypass}</a>
     {!data.encounter ? <nav id="spiral-studies" className="pc-study-index" aria-label="Living spiral studies">
@@ -334,7 +331,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
             onClick={() => perspectives ? closePerspectives() : setPerspectives(true)}>
             Perspective{lens !== 'structure' ? <span className="pc-sr-only"> · {spiralLensCopy[lens].label}</span> : null}
           </button> : null}
-          {data.encounter ? <button type="button" ref={expandButton} onClick={changeFrame}>
+          {data.encounter ? <button type="button" ref={expandButton} className="pc-frame-toggle" onClick={event => changeFrame(event.currentTarget)}>
             {expanded ? 'Return to the map' : onHome ? 'Spiral alone' : 'View the spiral alone'}
           </button> : null}
           {reduced ? null : <button type="button" onClick={() => { const next = !paused; setPaused(next); if (!next && cause === 'frame-budget') setCause(null); controller.current?.setPaused(next) }}>{paused ? spiralCopy.play : spiralCopy.pause}</button>}
@@ -343,10 +340,10 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
         {reduced ? <p className={onHome ? "pc-sr-only" : "pc-spiral-motion"}>{spiralCopy.reduced}</p> : cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
         {!onHome && data.encounter && chosen ? <>
           <div className="pc-spiral-tools">
-            <button type="button" aria-pressed={!expanded && lens === 'relationships'} onClick={() => {
-              if (expanded) changeFrame()
+            <button type="button" aria-pressed={!expanded && lens === 'relationships'} onClick={event => changeInPlace(event.currentTarget, () => {
+              setExpanded(false)
               chooseLens(expanded || lens !== 'relationships' ? 'relationships' : 'structure')
-            }}>Trace a reading path</button>
+            })}>Trace a reading path</button>
             <button type="button" aria-pressed={form === 'vortex'} onClick={toggleForm}>Open into a vortex</button>
           </div>
           <p className="pc-spiral-detail" role="status">{form === 'cone' ? 'Cone' : 'Vortex'} · {lens === 'relationships'

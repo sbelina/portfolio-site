@@ -190,3 +190,73 @@ test('practice, contextual choices and the Work filter keep their position', asy
   await page.goForward()
   await expect(filters.first()).toHaveAttribute('aria-pressed', 'true')
 })
+
+test('reframing the spiral keeps the map control at its activation point', async ({ page }) => {
+  for (const [width, height] of [[320,568], [390,844], [1440,980]]) {
+    await page.setViewportSize({ width, height })
+    await open(page, '/')
+    const control = page.locator('.pc-frame-toggle')
+    await stage(control)
+    for (const key of ['Enter', undefined]) {
+      await activate(control, 'Spiral alone ' + width, key)
+      await expect(control).toHaveText('Return to the map')
+      await activate(control, 'Map return ' + width, key)
+      await expect(control).toHaveText('Spiral alone')
+    }
+  }
+})
+
+test('opening a relationship and separating evidence preserve reading position', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await open(page, '/investigations/')
+  const note = page.locator('.pc-work-finding summary')
+  await stage(note)
+  await activate(note, 'Relationship', 'Enter')
+  await expect(page.locator('.pc-work-finding .pc-struct-name')).toBeVisible()
+  await activate(note, 'Close relationship', 'Enter')
+  await open(page, '/investigations/enterprise-ai/')
+  const layers = page.locator('.pc-layers button')
+  await stage(layers)
+  await activate(layers, 'Separate layers', 'Enter')
+  expect(await page.locator('.pc-layers-stack li').evaluateAll(items => items.every(item => {
+    const rect = item.getBoundingClientRect()
+    return rect.left >= 0 && rect.right <= innerWidth
+  }))).toBe(true)
+  await activate(layers, 'Restack layers', 'Enter')
+})
+
+test('a desktop drawing opens downward from its named relationship', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 980 })
+  await open(page, '/investigations/')
+  for (const selector of ['.pc-work-finding summary', '.reading-cards .pc-thumb summary']) {
+    const control = page.locator(selector).first()
+    await stage(control)
+    await activate(control, 'Inspect drawing', 'Enter')
+    await activate(control, 'Close drawing', 'Enter')
+  }
+})
+
+test('a fresh Back load brings a previously offscreen comparison link into view', async ({ page }) => {
+  await open(page, '/investigations/?area=technology-assessment')
+  await page.getByRole('button', { name: 'Compare cases' }).press('Enter')
+  const target = page.locator('.pc-pair a').last()
+  await page.evaluate(() => scrollTo(0, 0))
+  await expect(target).not.toBeInViewport()
+  await target.evaluate(link => {
+    const a = link as HTMLAnchorElement
+    a.focus({ preventScroll: true })
+    a.click()
+  })
+  await page.waitForURL(url => url.pathname !== '/investigations/')
+  await page.goBack()
+  await expect(target).toBeFocused()
+  await expect(target).toBeInViewport()
+})
+
+test('the field comparison scrolls from the keyboard at phone width', async ({ page }) => {
+  await open(page, '/system/field-studies/')
+  const table = page.locator('.pc-study-table')
+  await expect(table).toHaveAccessibleName(/.+/)
+  await table.press('ArrowRight')
+  await expect.poll(() => table.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+})

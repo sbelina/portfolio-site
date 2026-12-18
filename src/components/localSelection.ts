@@ -68,7 +68,13 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
         if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return
         history.replaceState({ ...history.state, readingPoint: undefined }, '')
         node.focus({ preventScroll: true })
-        align(node, saved.top)
+        // A keyboard activation may precede the browser's focus scroll. Also
+        // allow for a shorter viewport on return. Never restore an invisible
+        // activation point, but keep even a partially visible reading position.
+        const height = node.getBoundingClientRect().height
+        const viewport = window.visualViewport?.height ?? window.innerHeight
+        const outside = saved.top >= viewport || saved.top + height <= 0
+        align(node, outside ? (viewport - height) / 2 : saved.top)
       })
     })
     return stop

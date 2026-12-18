@@ -14,10 +14,10 @@ import { inquirySpaceTitle } from '../inquiry-space/paths'
 import React, { type ReactNode } from 'react'
 import type { PublicEntry, PublicEvidence } from '../content/model'
 import type { ReadingPageData, ReadingContext } from './page-data'
-import { plainText, Spoken, Stressed } from '../content/emphasis'
-import { caseLabel, caseLabels, caseNames, caseVerbs, caseWork, selectedSlugs } from '../content/primary-evidence'
+import { CaseTitle, plainText, Spoken, Stressed } from '../content/emphasis'
+import { caseLabel, caseLabels, caseNames, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
-import { CaseStructure, caseStructures } from '../design/CaseStructure'
+import { CaseRelation, CaseStructure, caseStructures } from '../design/CaseStructure'
 import { Traces } from '../design/Traces'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
@@ -174,8 +174,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         {/* The professional descriptor sits with the distinctive title, never in place of it (directive PC-2026-12-08 §5). */}
         {entry.investigation?.descriptor ? <hgroup className="reading-title-group">
           <p className="reading-descriptor">{entry.investigation.descriptor}</p>
-          <h1 id="reading-title" style={!page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></h1>
-        </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><Stressed text={entry.title} heading/></h1>}
+          <h1 id="reading-title" style={!page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>
+        </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
         {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null}
@@ -231,14 +231,6 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   )
 }
 
-/** A case title with its first verb as the one orange accent, in place of the title's own accent word. */
-function VerbFirst({ title, verb }: { title: string; verb?: string }) {
-  const text = plainText(title)
-  const at = verb ? text.indexOf(verb) : -1
-  if (at < 0) return <Stressed text={title} heading/>
-  return <><Spoken text={text.slice(0, at)}/><em className="pc-accent">{verb}</em><Spoken text={text.slice(at + verb!.length)}/></>
-}
-
 /**
  * The opening block's method and classification (directive PC-2026-12-08 §4): the methods this case shows, each
  * linking to its place on Practice (which links back here), its practice areas, each linking to the filtered
@@ -264,7 +256,7 @@ function NextActions({ slug, related }: { slug: string; related: NonNullable<Rea
   const groups = mine.map(id => ({ id, label: areaLabel(id)!, cases: related.filter(item => caseAreas[item.slug]?.includes(id)) })).filter(group => group.cases.length)
   return <section className="reading-next" aria-labelledby="reading-next-title">
     <h2 id="reading-next-title">Where to go next</h2>
-    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label}</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><VerbFirst title={item.title} verb={caseVerbs[item.slug]}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label} case studies</a></dd></div>)}</dl> : null}
+    {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label}</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><CaseTitle title={item.title} slug={item.slug}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label} case studies</a></dd></div>)}</dl> : null}
     <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate: methods and practice</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }
@@ -274,16 +266,16 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
   const brief = entry.brief
   const areas = fixture ? [] : areasOf(entry.slug)
   return <li data-areas={areas.map(area => area.id).join(' ')}>
-    {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
-    <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><Stressed text={entry.title} heading/></a></h2>
+    <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
+    {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
     {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/></p> : null}
     {brief ? <dl className="reading-card-brief">
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
-    {areas.length ? <p className="reading-card-areas"><span className="reading-card-label">Practice areas:</span> {areas.map(area => area.label).join(' · ')}</p> : null}
+    {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}
     <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
   </li>
 }
@@ -365,7 +357,7 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
   const name = entry.slug && caseNames[entry.slug]
   const destination = entry.slug && integratedSlugs.includes(entry.slug) ? '#pc-int-relationshipDiscovered' : ''
   const renderCase = (item: typeof entry) => <>
-    <h2><Stressed text={item.title} heading/></h2>
+    <h2><CaseTitle title={item.title} slug={item.slug}/></h2>
     {item.status ? <CaseStatus status={item.status}/> : null}
     <p><Stressed text={item.brief?.[aspect] ?? item.summary ?? ''}/></p>
     <a data-work-id={item.id} href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
@@ -374,12 +366,12 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
     <div>
       <div className="pc-work-story" aria-live="polite" aria-atomic="true">
         <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
-        <h2><Stressed text={entry.title} heading/></h2>
+        <h2><CaseTitle title={entry.title} slug={entry.slug}/></h2>
         {entry.thumb && entry.slug && caseStructures[entry.slug] ?
           <div className="pc-work-finding" data-subject={entry.id}>
-            <div className="pc-work-light"><Traces form="work"/></div>
-            <CaseStructure slug={entry.slug}/>
-            <p><Stressed text={entry.thumb.left}/> <span aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <Stressed text={entry.thumb.right}/></p>
+            <CaseStructure slug={entry.slug}>
+              <Stressed text={entry.thumb.left}/> <CaseRelation slug={entry.slug}/> <Stressed text={entry.thumb.right}/>
+            </CaseStructure>
           </div> : <Traces form="work"/>}
         <p><Stressed text={entry.summary ?? entry.brief?.tension ?? ''}/></p>
         <a data-work-id={entry.id} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>

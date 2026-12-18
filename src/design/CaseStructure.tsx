@@ -1,4 +1,5 @@
 import React from 'react'
+import { Spoken } from '../content/emphasis'
 
 /**
  * One small figure per case: the shape of its relationship, drawn as a graph. Each is named in words
@@ -14,6 +15,24 @@ export const caseStructures: Readonly<Record<string, { name: string; text: strin
   'operational-friction': { name: 'Contraction', text: 'Repeated steps merged into one shortcut.' },
   'knowledge-binder': { name: 'Star', text: 'Six sources joined at one hub.' },
   'knowledge-publishing': { name: 'Merged classes', text: 'Duplicate tags folded into shared categories.' },
+}
+
+// A synthesis, a change in procedure and two ways of organizing information
+// are different relationships. Keep the same reading in every representation.
+const relations: Readonly<Record<string, string>> = {
+  'enterprise-ai': 'grouped into',
+  'operational-friction': 'replaced by',
+  'knowledge-binder': 'gathered in',
+  'civic-service': 'versus',
+}
+
+export function CaseRelation({ slug }: { slug?: string }) {
+  const label = slug && relations[slug]
+  return label ? <span className="pc-relation">{label}</span> : <Spoken text="≠"/>
+}
+
+export function isTransformation(slug?: string) {
+  return !!slug && !!relations[slug] && slug !== 'civic-service'
 }
 
 const node = (x: number, y: number, key?: string, turn = false) => <circle key={key ?? `${x}-${y}`} cx={x} cy={y} r={turn ? 4.5 : 3} className={turn ? 'pc-legend-turn' : 'pc-struct-node'}/>
@@ -49,11 +68,14 @@ export function StructureDrawing({ slug }: { slug: string }) {
 }
 
 /** The case's structure figure, with its name and meaning as text. Returns null for unknown slugs. */
-export function CaseStructure({ slug }: { slug: string }) {
+export function CaseStructure({ slug, children }: { slug: string; children: React.ReactNode }) {
   const structure = caseStructures[slug]
   if (!structure) return null
   return <>
     <svg viewBox="0 0 160 48" aria-hidden="true" focusable="false"><StructureDrawing slug={slug}/></svg>
-    <span className="pc-struct-name"><strong>{structure.name}.</strong> {structure.text}</span>
+    <details key={slug} className="pc-structure">
+      <summary>{children}</summary>
+      <span className="pc-struct-name"><strong>{structure.text}</strong> {structure.name}. Conceptual illustration.</span>
+    </details>
   </>
 }

@@ -404,7 +404,7 @@ function WritingExcerpt({ item }: { item: typeof writings[number] }) {
 
 function Writing() {
   return <>
-    <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
+    <p className="pc-kicker">Field Notes</p><h1><em className="pc-accent">Questions</em> still being worked out.</h1>
     <p className="pc-lead">Essays, notes and earlier work: the thinking behind the case studies, kept separate from them.</p>
     <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The other works appear as descriptions or excerpts. No text has been reconstructed from a summary.</p>
     <nav className="pc-ways" aria-label="Explore the writing">

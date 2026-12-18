@@ -139,7 +139,8 @@
   .pc-thumb svg { width: 100%; max-width: 12rem; height: auto; }
   .pc-thumb-pair { font: 600 .78rem/1.4 var(--font-main); letter-spacing: .02em; }
   .pc-struct-node { fill: var(--reading-ink, var(--ink)); }
-  .pc-struct-name { font-size: .8rem; line-height: 1.4; color: var(--reading-muted, var(--muted)); }
+  .pc-structure summary { cursor:pointer; min-height:44px; padding-block:.5rem; }
+  .pc-struct-name { display:block; padding-bottom:.5rem; font-size: .8rem; line-height: 1.4; color: var(--reading-muted, var(--muted)); }
 
   /* Verbal stress (src/content/emphasis.tsx): orange + bold for the turn, bold for the finding,
      italics for a label or spoken stress. Underlines belong to links only. */
@@ -188,7 +189,16 @@
   .pc-layers[data-open="true"] .pc-layers-stack li:nth-child(2) { transform: translateZ(28px); }
   .pc-layers[data-open="true"] .pc-layers-stack li:nth-child(3) { transform: translateZ(56px); box-shadow: var(--elevation-2); }
   .pc-layers button { min-height: 44px; padding: .5rem 1rem; font: inherit; font-weight: 600; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
-  @media (prefers-reduced-motion: reduce) { .pc-layers-stack, .pc-layers-stack li { transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-strand-mark { display: none; }
+    .pc-layers-stack, .pc-layers-stack li { transition: none; }
+  }
+  /* Keep long evidence within its frame. Separate planes by space when
+     perspective would clip the text or tilt a reduced-motion reading. */
+  @media (max-width: 42rem), (prefers-reduced-motion: reduce) {
+    .pc-layers[data-open="true"] .pc-layers-stack { transform: none; gap: var(--space-5); }
+    .pc-layers[data-open="true"] .pc-layers-stack li:nth-child(n) { transform: none; }
+  }
 
   /* 5 · Annotated plate: a figure with numbered pins and leader-line callouts. */
   .pc-plate { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 var(--space-5); align-items: start; margin: var(--space-6) 0; }
