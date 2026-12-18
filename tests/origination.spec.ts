@@ -167,11 +167,14 @@ test('live: the band shows each treatment of the hero; the ground switches; the 
   const { context, page, errors } = await open(browser)
   try {
     await page.goto(`${origin}${route}`)
-    // The controls are below the band. Wait for its live layout before scrolling to click.
+    // The controls are below the band. Let the header compact before WebKit hit-tests the click.
     await expect(page.locator('.pc-spiral-canvas')).toBeVisible()
     await page.evaluate(async () => { await document.fonts.ready })
     const controls = page.locator('.pc-origination-controls')
-    await controls.getByRole('button', { name: copy.heroOptions['origination-span'] }).click()
+    const phrase = controls.getByRole('button', { name: copy.heroOptions['origination-span'] })
+    await phrase.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    await phrase.click()
+    await expect(phrase).toHaveAttribute('aria-pressed', 'true')
     await expect(page.locator('#pc-spiral-title .pc-origin')).toHaveText('what else is possible')
     await expect(page.locator('#pc-spiral-title')).toHaveText('I investigate what exists to discover what else is possible.')
     await controls.getByRole('button', { name: copy.heroOptions['origination-lead'] }).click()
