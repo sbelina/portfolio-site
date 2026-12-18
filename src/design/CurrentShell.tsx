@@ -1,3 +1,4 @@
+import { HiringLinks } from '../components/HiringLinks'
 import React, { type ReactNode } from 'react'
 import { professionalIdentity } from '../content/recruiter'
 import { PublicNavigation } from '../components/PublicNavigation'
@@ -18,6 +19,7 @@ export function CurrentShell({ route, children, surface = 'observatory', onSkipI
       <a className="pc-wordmark" href={publicPath('/')}><span aria-hidden="true">*</span> Producing Curiosity</a>
       <PublicNavigation currentPath={route}/>
     </header>
+    {route !== '/' && !covered && <HiringLinks/>}
     <main id={mainId} inert={covered || undefined} className="pc-main" tabIndex={-1}>{children}</main>
     <footer inert={covered || undefined} className="pc-footer site-footer build-index-footer">
       <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina{route !== '/' && route !== '/about/' ? <> · {professionalIdentity}</> : null}</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>

@@ -1,3 +1,4 @@
+import { HiringLinks } from '../components/HiringLinks'
 import { changeInPlace, rememberReading, useReadingReturn } from '../components/localSelection'
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
@@ -467,6 +468,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
     <div data-surface={current ? 'observatory' : undefined} className={`reading-page${current ? ' pc-site pc-reading' : ''}`}>
       <a className="reading-skip" href="#reading-main">Skip to reading</a>
       <header className="reading-site-header"><a className="reading-wordmark" href={publicPath("/")}><span aria-hidden="true">{current ? '*' : '△'}</span> Producing Curiosity</a><PublicNavigation legacy={!current} currentPath={page.kind === 'collection' ? '/investigations/' : entry?.kind === 'investigation' && !page.fixture && !page.candidate && !page.composition ? entry.path : undefined} /></header>
+      {current && <HiringLinks/>}
       {page.fixture ? <aside className="reading-fixture" aria-label="Development fixture"><strong>Development fixture — not publication-approved content.</strong><p>This synthetic reading demonstrates templates and connections. It is not Sami’s manuscript, source evidence, or a measured project outcome. Fixtures are excluded from production builds.</p></aside> : null}
       {page.illustrative ? <aside className="reading-fixture" aria-label="Synthetic inquiry experiment"><strong>Experimental illustration — invented writing.</strong><p>This is a synthetic example, not Sami’s manuscript, project evidence or an observed response. Its revision date records the illustration; it is not a research date.</p></aside> : null}
       {current && entry?.investigation ? <div className="pc-progress" aria-hidden="true"/> : null}

@@ -1,3 +1,4 @@
+import { Resume } from './Experience'
 import { rememberReading, useReadingReturn } from '../components/localSelection'
 import { PracticeArea } from './PracticeArea'
 import { useInitialFragment } from '../components/usePublicHeader'
@@ -316,8 +317,11 @@ function Contact() {
   </>
   return <>
     <div className="pc-contact-invite">
-      <p className="pc-kicker">Contact</p><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
-      <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p>
+      <p className="pc-kicker">Contact</p>
+      {reason === 'employment' ? <><h1>Have a <em className="pc-accent">role</em> in mind?</h1>
+        <p className="pc-lead">Share the position, team or problem you’re hiring someone to solve.</p></> : <><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
+      <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p></>}
+      <p className="pc-contact-direct"><a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
       <p className="pc-area-bridge"><a href="#contact-form-title">Go to the form ↓</a>
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a></p>
       {reason === 'organization' && <ContactContext/>}
@@ -331,7 +335,8 @@ function Contact() {
         <label>Your name<input name="name" autoComplete="name" maxLength={100} required/></label>
         <label>Your email<input name="email" type="email" autoComplete="email" maxLength={200} required/></label>
         <label><span>Organization <span className="pc-contact-optional">(optional)</span></span><input name="organization" autoComplete="organization" maxLength={150}/></label>
-        <label>{current.prompt}<textarea name="message" rows={6} minLength={10} maxLength={5000} required/></label>
+        {reason === 'employment' && <p id="pc-position-help">You can include a position title or posting URL in your message.</p>}
+        <label>{current.prompt}<textarea aria-describedby={reason === 'employment' ? 'pc-position-help' : undefined} name="message" rows={6} minLength={10} maxLength={5000} required/></label>
         {/* Left empty by people; bots that fill every field are refused (worker/contact.ts). */}
         <p className="pc-contact-trap" aria-hidden="true"><label>Leave this empty<input name="pc_hold" tabIndex={-1} autoComplete="off"/></label></p>
         <div ref={challenge} className="pc-contact-challenge"/>
@@ -340,8 +345,7 @@ function Contact() {
         {state === 'wait' ? <p className="pc-contact-note" role="alert">To keep spam out, the site sends one message every five minutes. Please try again in a few minutes; your text is still here.</p> : null}
         {state === 'error' ? <p className="pc-contact-note" role="alert">{contactProblems[problem] ?? 'That didn’t go through. Please send it again, or write to me from your own email.'}</p> : null}
         {prepared ? <div className="pc-contact-prepared" role="status"><p className="pc-contact-note">Your email app should have opened with the message ready to send. If it didn’t, copy the message and send it to <strong>{recruiterContact.email}</strong> from any email account.</p>{draft ? <CopyButton text={draft} label="Copy message"/> : null}</div> : null}
-        {/* The address in plain text, so no visitor depends on an email app opening. */}
-        <p className="pc-contact-direct">Prefer your own email? Write to <a href={`mailto:${recruiterContact.email}`}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
+
       </form>
     </section>
     <p className="pc-contact-elsewhere">Looking for my background first? <a href={publicPath('/about/')}>Career history and education</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
@@ -366,6 +370,7 @@ function About() {
       {portrait ? <figure className="pc-portrait"><img src={publicPath(portrait.src)} alt={portrait.alt} width={portrait.width} height={portrait.height}/></figure> : null}
       <div>
         <p className="pc-lead">{aboutLead}</p>
+        <p>For me, applied polymathy means bringing different disciplines to the same question. In claims, I used research to trace the exceptions, design to make the decision visible and teaching to help others use it.</p>
         <p className="pc-about-tagline">{tagline}</p>
         <p className="pc-cta-actions"><a className="pc-text-link" href={publicPath('/practice/')}>How I investigate</a> <a className="pc-text-link" href={publicPath('/investigations/')}>The case studies</a></p>
       </div>
@@ -522,7 +527,7 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible
   return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'system' ? surface : 'observatory'} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
-    {data.spiral?.encounter || ['practice', 'writing', 'observatory', 'contact', 'about', 'work'].includes(kind) ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
-    {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' || kind === 'encounter' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
+    {data.spiral?.encounter || ['practice', 'writing', 'observatory', 'contact', 'about', 'work', 'resume'].includes(kind) ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
+    {kind === 'resume' ? <Resume/> : kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' || kind === 'encounter' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }

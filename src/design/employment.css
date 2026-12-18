@@ -1,0 +1,36 @@
+/* Adjacent to the primary menu, outside the mobile disclosure. */
+.pc-site .pc-hiring {
+  display:flex; gap:0 clamp(.9rem,2vw,1.6rem); justify-content:flex-end; flex-wrap:wrap;
+  padding-inline:clamp(1rem,5vw,5rem); font-size:.93rem; color:var(--ink);
+}
+.pc-site .pc-hiring a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.22em; color:inherit; }
+.pc-hiring a:last-child { color:var(--signal); }
+.pc-site .pc-hiring a:focus-visible { outline:3px solid var(--signal); outline-offset:2px; }
+.pc-site .pc-hiring a:hover { color:var(--signal); }
+.pc-site .pc-hiring--home { padding:0; justify-content:start; font-weight:600; }
+.pc-site .pc-hiring--home a:first-child { color:var(--signal); }
+.pc-experience-summary { display:grid; gap:clamp(1rem,3vw,3rem); margin-block:2rem; }
+.pc-experience-summary section { border-block-start:1px solid var(--line); padding-top:1rem; }
+.pc-experience-summary h3 { margin:0; font-size:clamp(1.25rem,2.1vw,1.7rem); line-height:1.15; }
+.pc-site .pc-experience-summary p { line-height:1.5; font-size:1rem; margin:.65rem 0; }
+.pc-experience-summary .pc-years { font-weight:600; color:var(--signal); }
+.pc-site .pc-resume { max-width:76ch; margin:auto; }
+.pc-site .pc-resume h2 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:.5em; }
+.pc-site .pc-resume li { margin-block:.8rem; }
+.pc-site .pc-resume header > a { color:var(--signal); }
+.pc-site .pc-contact-invite .pc-contact-direct { margin-block:1rem; font-size:1.15rem; }
+@media(min-width:60rem) { .pc-career .pc-experience-summary { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:42rem) { .pc-site .pc-hiring { justify-content:space-between; font-size:.875rem; gap:0 .65rem; } }
+@media print {
+  .pc-site .pc-hiring, .pc-site:has(.pc-resume) :is(.pc-header,.pc-footer,.pc-skip,.pc-resume-end) { display:none; }
+  .pc-site:has(.pc-resume), .pc-site:has(.pc-resume) :is(.pc-main,.pc-document,.pc-resume) { margin:0; padding:0; max-width:none; width:100%; background:white; }
+  .pc-site .pc-resume, .pc-site .pc-resume * { color:black; background:white; line-height:1.25; font-size:10.5pt; margin:.24em 0; }
+  .pc-site .pc-resume :is(header,h1,h2,h3) { break-after:avoid; }
+  .pc-site .pc-resume :is(section,li,p) { break-inside:avoid; }
+  .pc-site .pc-resume h1 { font-size:23pt; letter-spacing:-.04em; }
+  .pc-site .pc-resume h2 { font-size:14pt; margin:.55em 0 .22em; }
+  .pc-site .pc-resume h3 { font-size:11pt; }
+  .pc-site .pc-resume .pc-experience-summary { display:block; }
+  .pc-site .pc-resume section { padding:.3em 0 0; }
+  .pc-site .pc-resume a { text-decoration:underline; }
+}
