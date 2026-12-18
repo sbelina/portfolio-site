@@ -93,6 +93,15 @@ for (const [path, root] of pages) {
     await page.goBack()
     await expect(item.locator('details')).toHaveAttribute('open', /.*/)
     await expect(link).toBeFocused()
-    await expect.poll(async () => Math.abs((await link.boundingBox())!.y - y)).toBeLessThanOrEqual(1)
+    const position = async () => Math.abs((await link.boundingBox())!.y - y)
+    await expect.poll(position).toBeLessThanOrEqual(1)
+    if (path === '/') {
+      // Reproduce a late header measurement after focus, without a timing bet.
+      await page.locator('.pc-header').evaluate(header => {
+        header.style.height = `${header.offsetHeight + 44}px`
+      })
+      await page.evaluate(() => new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
+      await expect.poll(position).toBeLessThanOrEqual(1)
+    }
   })
 }

@@ -53,19 +53,20 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
     scope.current.querySelectorAll('details').forEach((item, n) => { if (saved.open.includes(n)) item.open = true })
     if (!node.getClientRects().length) return
     let frame = 0
+    let layout: ResizeObserver | undefined
     const stop = () => {
+      layout?.disconnect()
       cancelAnimationFrame(frame)
       for (const event of events) window.removeEventListener(event, stop, true)
     }
-    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide']
+    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide', 'hashchange', 'resize']
     for (const event of events) window.addEventListener(event, stop, true)
     frame = requestAnimationFrame(() => {
       frame = requestAnimationFrame(() => {
-        stop()
         const active = document.activeElement
         // A native fragment can have focused the article while Back was loading.
         const nativeTarget = location.hash && active?.id === location.hash.slice(1)
-        if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return
+        if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return stop()
         history.replaceState({ ...history.state, readingPoint: undefined }, '')
         node.focus({ preventScroll: true })
         // A keyboard activation may precede the browser's focus scroll. Also
@@ -74,7 +75,17 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
         const height = node.getBoundingClientRect().height
         const viewport = window.visualViewport?.height ?? window.innerHeight
         const outside = saved.top >= viewport || saved.top + height <= 0
-        align(node, outside ? (viewport - height) / 2 : saved.top)
+        const target = outside ? (viewport - height) / 2 : saved.top
+        align(node, target)
+        // On fresh Back, the header can compact and the live hero can settle
+        // after focus. Follow those size changes only until the visitor acts.
+        if (typeof ResizeObserver === 'undefined') return stop()
+        const observer = new ResizeObserver(() => {
+          if (document.activeElement !== node || !node.isConnected) return stop()
+          align(node, target)
+        })
+        layout = observer
+        document.querySelectorAll('.pc-header, .pc-hero').forEach(el => observer.observe(el))
       })
     })
     return stop
