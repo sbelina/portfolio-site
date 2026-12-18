@@ -443,7 +443,14 @@ function WorkWithMe() {
       <Traces form="opening"/>
       <p className="pc-kicker">{engagementIntro.kicker}</p>
       <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
-      <p className="pc-lead">{engagementIntro.text}</p>
+      <p className="pc-lead">When does expertise have the greatest effect?</p>
+      <ul className="pc-roles-list">
+        <li><a href={publicPath('/investigations/brand-research/#ask-differently-title')}>Research strategy</a> · A metric leaves the decision unexplained.</li>
+        <li><a href={publicPath('/investigations/claims-operations/#blueprint')}>Service transformation</a> · A handoff looks complete until work comes back.</li>
+        <li><a href={publicPath('/investigations/accessibility-ai/#review-map')}>Technology assessment</a> · A tool passes a check while a human question remains.</li>
+      </ul>
+      <p className="pc-cta-actions"><a href={publicPath('/resume/')}>View résumé</a> <a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
+      <p>{engagementIntro.text}</p>
       <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=organization')}>Discuss an engagement</a> <a className="pc-text-link" href={publicPath('/investigations/')}>See the case studies</a></p>
     </div>
     <nav className="pc-ways" aria-label="Plan an engagement">

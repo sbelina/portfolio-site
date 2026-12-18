@@ -1,5 +1,6 @@
 import { flushSync } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
+import { artifacts } from '../content/portfolio'
 import { changeInPlace, plainActivation, rememberReading, useReadingReturn } from '../components/localSelection'
 import { rampCss } from '../construction/materials'
 import { CaseThumb } from './CaseFigures'
@@ -121,6 +122,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
     <span className="pc-sr-only" role="status" aria-atomic="true">{announcement}</span>
     <ul className={records ? 'pc-selected-list' : 'pc-study-list'}>{items.map((item, index) => {
       const entry = records?.find(record => record.slug === item.slug)
+      const invite = entry && artifacts[item.slug]?.invite
       const finding = item.slug === 'enterprise-ai' ? '#how-i-knew' : item.slug === 'brand-research' ? '#ask-differently-title' : '#pc-int-relationshipDiscovered'
       return <li key={item.slug} hidden={!!selected && selected.slug !== item.slug}>
         <article id={`inquiry-${item.slug}`} tabIndex={-1} aria-labelledby={`finding-${item.slug}`} data-study={item.slug}>
@@ -128,7 +130,8 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
             <p className="pc-inquiry-index">Selected inquiries &nbsp; / &nbsp; 0{index + 1} &nbsp; {caseNames[item.slug]}</p>
             <h2 id={`finding-${item.slug}`}><Stressed text={item.discovery}/></h2>
             <p><Stressed text={item.tension}/></p>
-            <a className="pc-text-link" href={publicPath(item.path + finding)}>Follow the investigation <span aria-hidden="true">→</span></a>
+            {invite && <p className="pc-personal-proof">{invite[0]}</p>}
+            <a className="pc-text-link" href={publicPath(item.path + finding)}>{invite?.[1] ?? "Follow the investigation"} <span aria-hidden="true">→</span></a>
             <a className="pc-text-link" href={publicPath('/system/question-field/#pc-qf-thread-' + item.slug)}>Trace the questions</a>
           </div>
           <Filaments slug={item.slug}/>

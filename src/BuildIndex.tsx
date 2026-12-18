@@ -121,8 +121,8 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       {spiral ? <>
         <div className="pc-hero pc-home-entrance pc-document--encounter" data-surface="observatory">
           <SpiralEntrance spiral={spiral} reading={reading} band={BAND_PROPOSED_ORIGIN} introduction={<>
-            <p className="pc-employment-intro">I help teams find out why work breaks down, test where AI can help and turn what we learn into better processes, tools and training.</p>
-            <p className="pc-roles">Open to roles in applied research, business analysis and technology enablement.</p>
+            <p className="pc-employment-intro">I follow a problem across teams to find the decision that could prevent it. I work with the people doing the work to test what could change.</p>
+            <p className="pc-roles">Open to roles in applied research, service design, business analysis, organizational effectiveness and technology assessment.</p>
             <HiringLinks home/>
             <p id="pc-hero-proof" className="pc-hero-proof">In <a href={publicPath('/investigations/claims-operations/')}>claims operations</a>, I facilitated sessions behind a collective guide used across four offices for over two years.</p>
           </>} home={<>
@@ -136,6 +136,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
               <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a>
             </div>
             <p className="pc-spiral-actions">
+              <a href={publicPath('/work-with-me/')}>Work with me</a>
               {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
               {reading ? <a href={publicPath('/')}>Explore the spiral</a>
                 : <a href="#spiral-reading">Read without the spiral</a>}

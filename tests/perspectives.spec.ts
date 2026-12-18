@@ -170,7 +170,7 @@ test('Home leads with the employment descriptor and returns to the selected inqu
   await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
   // PC-EMP-01 keeps the origination study available without a second opening claim.
   await expect(page.locator('.pc-origin')).toHaveCount(0)
-  await expect(page.locator('.pc-spiral-copy .pc-identity-role')).toHaveText('Applied Research & Systems Strategy')
+  await expect(page.locator('.pc-spiral-copy .pc-identity-role')).toHaveText('Human Systems Strategist & Applied Polymath')
   await expect(page.locator('h1')).toHaveText('I investigate what exists to discover what else is possible.')
   await page.locator('.pc-inquiry-entry').click()
   await page.locator('.pc-inquiries nav:visible [href="#inquiry-accessibility-ai"]').click()

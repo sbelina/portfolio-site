@@ -28,7 +28,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       await page.goto(`${origin}/`)
       const identity = page.locator('.pc-hero .pc-identity')
       await expect(identity).toContainText('Sami Belina')
-      await expect(identity).toContainText('Applied Research & Systems Strategy')
+      await expect(identity).toContainText('Human Systems Strategist & Applied Polymath')
       for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'View résumé' })]) {
         const box = (await target.boundingBox())!
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)

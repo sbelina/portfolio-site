@@ -88,3 +88,8 @@
 }
 .pc-site .pc-hiring [aria-current="page"] { text-decoration-thickness:3px; font-weight:650; }
 #employment-evidence { scroll-margin-top:calc(var(--site-header-height, 0px) + 1rem); }
+.pc-site .pc-roles-list { list-style:none; padding:0; max-width:54ch; }
+.pc-site .pc-roles-list li { padding-block:.75em; border-top:1px solid var(--line); }
+.pc-roles-list a, .pc-site .pc-inquiry-copy .pc-personal-proof { color:var(--ink); }
+.pc-roles-list a { text-decoration-color:var(--signal); text-underline-offset:.2em; font-weight:600; }
+.pc-site .pc-inquiry-copy .pc-personal-proof { font-size:1rem; line-height:1.5; max-width:52ch; }

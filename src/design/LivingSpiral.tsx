@@ -491,7 +491,7 @@ export function SpiralEntrance({ spiral, band, home, introduction, controls, rea
     <section className="pc-spiral-band" data-reading={reading || undefined} aria-labelledby={title} data-material={band.material} data-labels={band.labels} data-headline={band.headline}>
       <div className="pc-spiral-copy">
         {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
-        <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span className="pc-identity-role">{introduction ? 'Applied Research & Systems Strategy' : professionalIdentity}</span></p>
+        <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span className="pc-identity-role">{professionalIdentity}</span></p>
         {introduction ? null : <HeroLead intro={band.intro} origins={origins}/> }
         <h1 id={title}><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
         {introduction}
