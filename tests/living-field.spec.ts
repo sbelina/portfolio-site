@@ -474,6 +474,9 @@ test('with reduced motion the field never loops: one complete frame, redrawn onl
     // Compare two frames under the same conditions, with both inputs settled.
     await expect(page.locator('.pc-living-weather [role="status"]')).toContainText('station KMSN')
     await page.evaluate(async () => { await document.fonts.ready })
+    const edge = await page.locator('canvas.pc-living-canvas').evaluate((canvas: HTMLCanvasElement) =>
+      canvas.getContext('2d')!.getImageData(canvas.width - 1, canvas.height - 1, 1, 1).data[3])
+    expect(edge).toBe(255)
     const first = await frame(page); await page.waitForTimeout(400)
     expect(await frame(page)).toBe(first)
     await page.getByRole('button', { name: 'Rotate the view' }).click()
