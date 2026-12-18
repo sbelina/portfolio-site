@@ -89,3 +89,86 @@ test('Bing Webmaster Tools verification file is served from the site root', asyn
   expect(await response.text()).toMatch(/<user>[0-9A-F]{32}<\/user>/)
   expect(await readFile('dist/sitemap.xml', 'utf8')).not.toContain('BingSiteAuth')
 })
+
+test('sitemap serializer follows additions, renames, removals and escaped paths', async ({ page }) => {
+  const { sitemapXml } = await import('../scripts/seo')
+  const parse = (paths: string[]) => page.evaluate(xml => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml')
+    if (doc.querySelector('parsererror')) throw new Error('Invalid sitemap')
+    return Array.from(doc.querySelectorAll('loc'), loc => loc.textContent)
+  }, sitemapXml(paths))
+  for (const paths of [['/'], ['/', '/a&b/'], ['/', '/renamed/'], [], ['/renamed/']])
+    expect(await parse(paths)).toEqual(paths.map(path => siteOrigin + path))
+  for (const path of ['//host.example/', '/a/../b/', '/a?x=y', '/a#part', '/\\host.example/'])
+    expect(() => sitemapXml([path])).toThrow()
+  expect(() => sitemapXml(['/', '/'])).toThrow(/Duplicate/)
+})
+
+test('the complete public inventory agrees with canonical, social, sitemap and response controls', async ({ page, request }) => {
+  test.setTimeout(90000)
+  const root = 'http://127.0.0.1:4175'
+  const { routes, fixture } = await (await request.get(root + '/route-manifest.json')).json()
+  expect(fixture).toBe(false)
+  const sitemap = await request.get(root + '/sitemap.xml')
+  expect(sitemap.headers()['content-type']).toContain('xml')
+  const locations = await page.evaluate(xml => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml')
+    if (doc.querySelector('parsererror') || doc.documentElement.namespaceURI !== 'http://www.sitemaps.org/schemas/sitemap/0.9')
+      throw new Error('Invalid sitemap namespace or XML')
+    return Array.from(doc.querySelectorAll('loc'), node => node.textContent!)
+  }, await sitemap.text())
+  const eligible = new Set(locations)
+  expect(eligible.size).toBe(locations.length)
+  const titles = new Set<string>(), descriptions = new Set<string>(), incoming = new Set<string>()
+  const images = new Set<string>()
+  for (const route of routes) {
+    const response = await request.get(root + route, { maxRedirects: 0 })
+    expect(response.status(), route).toBe(200)
+    expect(response.headers()['content-type']).toContain('text/html')
+    const canonical = siteOrigin + route
+    const result = await page.evaluate(({ html, canonical }) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html')
+      const meta = (key: string) => Array.from(doc.querySelectorAll<HTMLMetaElement>(`meta[name="${key}"],meta[property="${key}"]`), n => n.content)
+      const graph = Array.from(doc.querySelectorAll('script[type="application/ld+json"]')).flatMap(el => JSON.parse(el.textContent!)['@graph'])
+      return {
+        title: doc.title, desc: meta('description'), robots: meta('robots'),
+        canonical: Array.from(doc.querySelectorAll('link[rel=canonical]'), el => el.getAttribute('href')),
+        og: meta('og:url'), ogTitle: meta('og:title'), ogDesc: meta('og:description'), image: meta('og:image'),
+        alt: meta('og:image:alt'), twitter: meta('twitter:image'), twitterAlt: meta('twitter:image:alt'),
+        pages: graph.filter(n => n.url && n['@type'] !== 'Person').map(n => n.url),
+        links: Array.from(doc.links, a => new URL(a.getAttribute('href')!, canonical).href.split(/[?#]/)[0]),
+      }
+    }, { html: await response.text(), canonical })
+    if (!eligible.has(canonical)) {
+      expect(result.robots.join() + response.headers()['x-robots-tag'], route).toContain('noindex')
+      continue
+    }
+    expect(response.headers()['x-robots-tag'] ?? '').not.toContain('noindex')
+    expect(result.robots).toEqual(['follow'])
+    expect(result.canonical).toEqual([canonical])
+    expect(result.og).toEqual([canonical])
+    expect(result.ogTitle).toEqual([result.title])
+    expect(result.ogDesc).toEqual(result.desc)
+    expect(result.pages, route).toEqual([canonical])
+    expect(result.desc).toEqual([expect.stringMatching(/\S/)])
+    expect(result.alt).toEqual([expect.stringMatching(/\S/)])
+    expect(result.twitterAlt).toEqual(result.alt)
+    expect(result.twitter).toEqual(result.image)
+    expect(result.image).toHaveLength(1)
+    images.add(result.image[0])
+    titles.add(result.title)
+    descriptions.add(result.desc[0])
+    result.links.filter(link => link !== canonical).forEach(link => incoming.add(link))
+  }
+  expect(titles.size).toBe(eligible.size)
+  expect(descriptions.size).toBe(eligible.size)
+  expect(locations.filter(url => !incoming.has(url))).toEqual([])
+  for (const src of images) {
+    expect(new URL(src).origin).toBe(siteOrigin)
+    const image = await request.get(root + new URL(src).pathname)
+    expect(image.status()).toBe(200)
+    expect(image.headers()['content-type']).toContain('image/png')
+    const bytes = await image.body()
+    expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630])
+  }
+})
