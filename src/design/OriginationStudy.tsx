@@ -51,7 +51,7 @@ export function OriginSpecimen({ surface, treatment, display }: { surface: Study
     <p className={`pc-origin-heading${surface.ground === 'graphite' && surface.id.startsWith('hero') ? ' pc-origin-heading--hero' : ''}`}><Heading text={surface.heading} treatment={treatment} display={display} span={surface.placement === 'heading-span'}/></p>
     {surface.body ? <p className="pc-origin-body"><Stressed text={treatment === 'published' ? surface.body : inInk(surface.body)}/></p> : null}
     {surface.list ? <ol className="pc-origin-body">{surface.list.map(item => <li key={item}>{item}</li>)}</ol> : null}
-    {surface.id === 'functional' ? <div className="pc-origin-controls" aria-label="Form controls, as on Contact">
+    {surface.id === 'functional' ? <div className="pc-origin-controls" role="group" aria-label="Form controls, as on Contact">
       <span className="pc-origin-field">{copy.contactField}</span>
       <span className="pc-origin-button">{copy.contactButton}</span>
       <a className="pc-origin-focus" href={publicPath('/contact/')}>{copy.contactLink}</a>

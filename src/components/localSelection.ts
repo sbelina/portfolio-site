@@ -1,0 +1,82 @@
+import { useLayoutEffect } from 'react'
+import { flushSync } from 'react-dom'
+
+export function plainActivation(event: React.MouseEvent | MouseEvent) {
+  return !event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+}
+
+const top = (node: HTMLElement) => node.getBoundingClientRect().top - (window.visualViewport?.offsetTop ?? 0)
+
+function align(node: HTMLElement, before: number) {
+  // Measure the residual after layout. The browser may already have anchored the control.
+  // Round once here. WebKit truncates fractional scroll coordinates, which
+  // otherwise costs a pixel on every other turn even across a closed loop.
+  const delta = Math.round(top(node) - before)
+  if (delta) window.scrollBy({ top: delta, behavior: 'instant' })
+}
+
+/** One discrete selection, completed before paint. Never follow later scrolls or intercept navigation. */
+export function changeInPlace(control: HTMLElement, update: () => void, replacement?: () => HTMLElement | null) {
+  const before = top(control)
+  flushSync(update)
+  const next = replacement ? replacement() : control
+  if (!next?.isConnected || !next.getClientRects().length) return
+  if (next !== control) next.focus({ preventScroll: true })
+  align(next, before)
+}
+
+// Only a same-site link's position and the indices of open disclosures on this
+// history entry. Never retain visitor text, location or a browsing trail.
+export function rememberReading(event: React.MouseEvent<HTMLElement>) {
+  if (!plainActivation(event)) return
+  const link = (event.target as Element).closest('a')
+  if (!(link instanceof HTMLAnchorElement) || link.target || link.origin !== location.origin || link.pathname === location.pathname) return
+  const scope = event.currentTarget
+  const open = Array.from(scope.querySelectorAll('details')).flatMap((item, n) => item.open ? [n] : [])
+  // A comparison and the featured story can link to the same case.
+  const index = Array.from(scope.querySelectorAll('a[href]')).indexOf(link)
+  const readingPoint = { scope: scope.dataset.readingScope, index, href: link.getAttribute('href'), top: top(link), open }
+  history.replaceState({ ...history.state, readingPoint }, '')
+}
+
+/** BFCache already keeps the document. A fresh Back load may build the
+ * selected case or pair only after the browser tried to restore its scroll. */
+export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, ready: boolean) {
+  useLayoutEffect(() => {
+    if (!ready || !scope.current) return
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const saved = history.state?.readingPoint
+    if (navigation?.type !== 'back_forward' || !saved || saved.scope !== scope.current.dataset.readingScope) return
+    const node = scope.current.querySelectorAll<HTMLAnchorElement>('a[href]')[saved.index]
+    if (!node || node.getAttribute('href') !== saved.href) return
+    // A method link may be inside a disclosure that was closed on fresh load.
+    scope.current.querySelectorAll('details').forEach((item, n) => { if (saved.open.includes(n)) item.open = true })
+    if (!node.getClientRects().length) return
+    let frame = 0
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      for (const event of events) window.removeEventListener(event, stop, true)
+    }
+    const events = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'pagehide']
+    for (const event of events) window.addEventListener(event, stop, true)
+    frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        stop()
+        const active = document.activeElement
+        // A native fragment can have focused the article while Back was loading.
+        const nativeTarget = location.hash && active?.id === location.hash.slice(1)
+        if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return
+        history.replaceState({ ...history.state, readingPoint: undefined }, '')
+        node.focus({ preventScroll: true })
+        // A keyboard activation may precede the browser's focus scroll. Also
+        // allow for a shorter viewport on return. Never restore an invisible
+        // activation point, but keep even a partially visible reading position.
+        const height = node.getBoundingClientRect().height
+        const viewport = window.visualViewport?.height ?? window.innerHeight
+        const outside = saved.top >= viewport || saved.top + height <= 0
+        align(node, outside ? (viewport - height) / 2 : saved.top)
+      })
+    })
+    return stop
+  }, [scope, ready])
+}

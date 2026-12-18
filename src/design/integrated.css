@@ -261,8 +261,8 @@
   .pc-int-access > .pc-int-layer > summary { min-height: 44px; width: 100%; }
   .pc-int-access > .pc-int-layer[open] > summary { color: var(--holds); }
   .pc-int-access .pc-int-claims { max-width: none; margin-top: 0; }
-  .pc-int-access .pc-int-claim[open] { background: var(--panel); padding-inline: var(--space-3); }
-  .pc-int-access .pc-int-claim[open] .pc-int-claim-body { margin-left: 0; border-color: var(--holds); }
+  .pc-int-access .pc-int-claim[open] { background: var(--panel); }
+  .pc-int-access .pc-int-claim[open] .pc-int-claim-body { margin-inline: var(--space-3); border-color: var(--holds); }
   .pc-int-traces { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); border-block: 1px solid var(--line); margin-bottom: var(--space-5); }
   .pc-int-traces a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; }
   @container (min-width: 43rem) {

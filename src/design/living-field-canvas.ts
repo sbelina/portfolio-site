@@ -137,7 +137,10 @@ export function mountLivingField(options: MountOptions): FieldController | null 
     context.globalAlpha = 1
     const background = context.createRadialGradient(stageGeometry.cx, stageGeometry.cy, stageGeometry.scale * .1, stageGeometry.cx, stageGeometry.cy, Math.max(width, height) * .6)
     background.addColorStop(0, lift); background.addColorStop(1, ground)
-    context.fillStyle = background; context.fillRect(0, 0, width, height)
+    // The rounded backing store can extend half a pixel past the CSS bounds at fractional DPR.
+    // Cover the last row and column fully so successive still frames never accumulate opacity.
+    context.fillStyle = background
+    context.fillRect(0, 0, Math.ceil(canvas.width / ratio), Math.ceil(canvas.height / ratio))
     context.lineCap = 'round'; context.lineJoin = 'round'
     renderField(model, view, stageGeometry, sink)
     flush()
@@ -213,7 +216,10 @@ export function mountLivingField(options: MountOptions): FieldController | null 
   canvas.addEventListener('keydown', onKey)
   document.addEventListener('visibilitychange', onVisibility)
   window.addEventListener('pageshow', onShow)
-  const resizer = new ResizeObserver(() => resize())
+  const resizer = new ResizeObserver(() => {
+    // Observers also deliver an initial notification. Reassigning an unchanged canvas size clears it.
+    if (stage.clientWidth !== width || stage.clientHeight !== height || Math.min(cap, window.devicePixelRatio || 1) !== ratio) resize()
+  })
   resizer.observe(stage)
   const visibility = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; schedule() }, { threshold: 0 })
   visibility.observe(canvas)

@@ -168,6 +168,19 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const layoutLabels = (positions: readonly { id: string; x: number; y: number }[], zones: readonly { id: string; x: number; y: number }[], bounds: Bounds) => {
     const fixed = new Map<string, readonly [number, number]>(), docks = new Map<string, 'up' | 'down'>(), order: { id: string; x: number; y: number }[] = []
     const narrow = placement.composition === 'narrow'
+    // In the compact path view only the selected strand has labels. Five wide
+    // links cannot reliably pack around the waist. Give each its own row,
+    // rising in reading order, and lead back to the same projected points.
+    if (narrow && view.lens === 'relationships' && !zones.some(zone => shown(zoneKey(zone.id)))) {
+      const path = options.input.paths.find(item => item.cases.length && shown(item.cases[0].slug))
+      if (path) {
+        const step = (bounds.bottom - bounds.top) / path.cases.length
+        path.cases.forEach(({ slug }, index) => {
+          const size = sizes.get(slug)
+          if (size) fixed.set(slug, [bounds.right - size.width / 2, bounds.bottom - step * (index + .5)])
+        })
+      }
+    }
     const rows = { up: [] as { id: string; x: number }[], down: [] as { id: string; x: number }[] }
     const inside: { id: string; x: number; y: number }[] = [], free: { id: string; x: number; y: number }[] = []
     // Whatever is out of view docks in a row at the edge it left by; the zones' names first, so they stay in reach.
@@ -178,7 +191,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
       else inside.push({ id, x: zone.x, y: zone.y })
     }
     for (const position of positions) {
-      if (!shown(position.id)) continue
+      if (!shown(position.id) || fixed.has(position.id)) continue
       if (position.y < bounds.top || position.y > bounds.bottom) rows[position.y < bounds.top ? 'up' : 'down'].push({ id: position.id, x: position.x })
       else free.push(position)
     }
@@ -212,6 +225,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
       if (dock) element.dataset.dock = dock; else delete element.dataset.dock
     }
     const leaders = new Map<string, readonly [number, number]>()
+    for (const point of positions) { const at = fixed.get(point.id); if (at && !docks.has(point.id)) leaders.set(point.id, at) }
     for (const position of free) { const at = placed.get(position.id); if (at) leaders.set(position.id, at) }
     return leaders
   }

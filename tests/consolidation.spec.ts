@@ -107,12 +107,22 @@ test('cases comparing two propositions show their before and after near the top,
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
-    for (const slug of ['brand-research', 'enterprise-ai', 'telematics', 'accessibility-ai']) {
+    for (const slug of ['brand-research', 'telematics', 'accessibility-ai']) {
       await page.goto(`${origin}/investigations/${slug}/`)
       const figure = page.getByRole('region', { name: 'Before and after' })
       await expect(figure, slug).toBeVisible()
       await expect(figure.locator('[data-state="before"] .pc-ba-pair')).toContainText('was treated as')
       await expect(figure.locator('[data-state="after"] .pc-ba-pair')).toContainText('is not')
+    }
+    for (const [slug, left, relation, right] of [
+      ['enterprise-ai', '38 proposals', 'grouped into', '8 challenge areas'],
+      ['knowledge-binder', 'Scattered sources', 'gathered in', 'One place to look'],
+      ['operational-friction', 'Typed by hand', 'replaced by', 'Typed once'],
+    ]) {
+      await page.goto(`${origin}/investigations/${slug}/`)
+      await expect(page.locator('.investigation-visual__labels .pc-relation')).toHaveText(relation)
+      await expect(page.locator('.pc-ba-pair')).toHaveText([left, right])
+      await expect(page.locator('.pc-ba-sign')).toHaveCount(0)
     }
     await page.goto(`${origin}/investigations/civic-service/`)
     const arrangement = page.locator('.pc-int-convergence svg')

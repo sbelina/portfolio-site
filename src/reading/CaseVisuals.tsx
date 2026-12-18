@@ -72,12 +72,12 @@ export function ProposalsToProblems() {
   return <section className="case-visual" aria-labelledby="proposals-title">
     <p className="case-visual-kicker">Try it</p>
     <h2 id="proposals-title">From proposals to problems</h2>
-    <p className="case-visual-count"><strong className="case-visual-number">{areas}</strong> <span>challenge areas, from {proposals} proposals</span></p>
+    <p className="case-visual-count"><span className="case-visual-number">{areas}</span> challenge areas, from {proposals} proposals</p>
     <p>Thirty-eight proposals read as thirty-eight separate needs. Grouped by the challenge each one addressed, they became eight areas teams could discuss and choose among.</p>
     {enhanced ? <>
       <fieldset className="case-visual-controls"><legend>Show the proposals</legend>{[false, true].map(value => <label key={String(value)}><input type="radio" name="proposals-view" checked={grouped === value} onChange={() => { setGrouped(value); setAnnounced(true) }}/>{value ? 'Grouped into challenge areas' : 'One by one'}</label>)}</fieldset>
       <div className="proposal-field" data-grouped={grouped}>
-        <strong aria-hidden="true">{grouped ? areas : proposals}</strong>
+        <strong>{grouped ? 'Shared challenges' : 'Separate proposals'}</strong>
         <div>{grouped ? clustered : scattered}</div>
       </div>
       <p className="study-lead" role="status">{grouped ? 'Which challenge would you put before a team? What would separate two similar needs?' : 'Set the proposed solutions aside. Which underlying problems might recur?'}</p>

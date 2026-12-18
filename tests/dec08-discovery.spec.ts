@@ -149,15 +149,19 @@ test('link labels say where they go: no “learn more”, “click here” or ba
   }
 })
 
-test('Field Notes reads “Notes” in the menu, and the phone header keeps two rows', async ({ browser }) => {
+test('Field Notes reads “Notes” in the menu, and the phone header keeps all seven destinations in one menu', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/`)
     const nav = page.getByRole('navigation', { name: 'Primary navigation', exact: true })
+    const menu = nav.getByRole('button', { name: 'Menu' })
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
+    await menu.press('Enter')
+    await expect(nav.getByRole('link')).toHaveCount(7)
     await expect(nav.getByRole('link', { name: 'Notes', exact: true })).toHaveAttribute('href', '/writing/')
-    const rows = new Set<number>()
-    for (const link of await nav.getByRole('link').all()) rows.add(Math.round((await link.boundingBox())!.y))
-    expect(rows.size).toBeLessThanOrEqual(2)
+    await nav.getByRole('link').first().press('Escape')
+    await expect(menu).toBeFocused()
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
   } finally { await context.close() }
 })

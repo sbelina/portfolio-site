@@ -54,9 +54,10 @@ test('N3: a hint can be requested early from the pause menu', async ({ page }) =
 
 test('L1 L2: a failed attempt is logged with a snapshot that can be saved as a PNG', async ({ page }) => {
   await start(page)
-  await holdUntil(page, 'ArrowRight', () => expect(status(page)).toContainText('The junction turned'))
-  // Walk into the tracer's lane and wait for it.
-  await page.keyboard.down('ArrowUp'); await page.waitForTimeout(700); await page.keyboard.up('ArrowUp')
+  // The tracer runs along row 2. Release each key on arrival, independent of render speed.
+  await keyUntil(page, 'ArrowRight', 'data-player-tile', /^4,5$/)
+  await expect(status(page)).toContainText('The junction turned')
+  await keyUntil(page, 'ArrowUp', 'data-player-tile', /^4,2$/)
   await expect(page.getByRole('dialog', { name: 'Caught by a tracer' })).toBeVisible({ timeout: 10_000 })
   await page.getByRole('button', { name: 'Snapshot' }).click()
   const record = page.getByRole('dialog', { name: 'Field record' })

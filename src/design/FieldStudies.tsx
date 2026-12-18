@@ -181,7 +181,7 @@ export function FieldStudies({ data }: { data?: StudiesData }) {
       options={copy.domains.options}/>
     <section className="pc-section" id="compare" aria-labelledby="pc-study-compare">
       <h2 id="pc-study-compare"><Stressed text={studiesCopy.compare.title} heading/></h2>
-      <div className="pc-study-table">
+      <div className="pc-study-table" role="region" aria-labelledby="pc-study-compare" tabIndex={0}>
         <table>
           <caption>{studiesCopy.compare.caption}</caption>
           <thead><tr>{studiesCopy.compare.head.map((cell, index) => index ? <th key={index} scope="col">{cell}</th> : <td key={index}/>)}</tr></thead>

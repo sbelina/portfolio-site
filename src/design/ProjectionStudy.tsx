@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import { useEffect, useState } from 'react'
 import { orthographic } from '../construction/helix'
 import { rampCss } from '../construction/materials'
@@ -57,16 +58,14 @@ export function ProjectionStudy({ layered = false }: { layered?: boolean }) {
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
   const toggleComparison = (button: HTMLButtonElement) => {
-    hold(held === null ? angle : null)
-    // On a phone the second drawing can displace the focused button.
-    requestAnimationFrame(() => button.scrollIntoView({ block: 'nearest' }))
+    changeInPlace(button, () => hold(held === null ? angle : null))
   }
   return <section id="entanglement" className="pc-section" aria-labelledby="crossing-title">
     <div>
       <p className="pc-kicker">Entanglement · 0.0 · Illustrative model</p>
       <h2 id="crossing-title">Where do the strands meet?</h2>
       <p>Follow the line from A to D. In the first view the solid segment AB crosses the dashed segment CD. Is there a joint at the crossing?</p>
-      {ready ? <button type="button" aria-pressed={multiple} onClick={() => setMultiple(!multiple)}>Layer the views</button> : null}
+      {ready ? <button type="button" aria-pressed={multiple} onClick={e => changeInPlace(e.currentTarget, () => setMultiple(!multiple))}>Layer the views</button> : null}
       {multiple ? <p>Fine lines show the same chain every 3° from the front to the side. The heavy line marks your view. Colour separates the strands.</p> : null}
     </div>
     <figure className="pc-projection">

@@ -1,3 +1,5 @@
+import { rememberReading, useReadingReturn } from '../components/localSelection'
+import { PracticeArea } from './PracticeArea'
 import { useInitialFragment } from '../components/usePublicHeader'
 import { ConstructionSpecimens } from '../construction/ConstructionSpecimens'
 import React, { useEffect, useRef, useState } from 'react'
@@ -15,7 +17,7 @@ import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
 import { alsoInTheCareer, careerRecords, contextOf, education, methodAnchor, moves, periodOf, type Move } from '../content/career'
-import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda, workHref } from '../content/capabilities'
+import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
@@ -96,7 +98,7 @@ function Practice({ example }: { example?: PracticeExample }) {
     {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
     <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
       <p>The three moves unfold as connected stages, from framing the question to learning what changed. Not every piece of work needs all six; each links to a case study that shows it.</p>
-      <dl className="pc-inquiry-list">{(['Test', 'Show', 'Enable'] as const).map(move => <div key={move} id={'stages-' + move.toLowerCase()}><dt>{move}</dt>{practiceStages.filter(item => item.move === move).map(item => <dd key={item.stage}><strong>{item.stage}.</strong> {item.output} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}: {item.example}</a></dd>)}<AlsoInTheCareer move={move}/></div>)}</dl>
+      <dl className="pc-inquiry-list pc-practice-stages">{moves.map(({ move }) => <div key={move} id={'stages-' + move.toLowerCase()}><dt>{move}</dt>{practiceStages.filter(item => item.move === move).map(item => <dd key={item.stage}><strong>{item.stage}.</strong> {item.output} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}: {item.example}</a></dd>)}<AlsoInTheCareer move={move}/></div>)}</dl>
     </section>
     <section className="pc-section pc-methods" aria-labelledby="methods-title"><p className="pc-kicker">Methods, and where they are shown</p><h2 id="methods-title">Each method links to the <em className="pc-accent">work</em> that shows it.</h2>
       <p>Methods I have used in published case studies. A link shows one instance, not a formal credential in the method.</p>
@@ -157,6 +159,7 @@ function Patterns() {
 }
 
 const observatory = [
+  { href: foundationPages.spiral.path, title: 'Living spiral', experimental: true, kind: 'Spiral · S01–S09', text: 'Turn the same destinations into a cone or a vortex. Change the viewpoint, motion and light, then compare the result with the entrance.' },
   { href: '/lab/atlas/', title: 'Atlas of Inquiry', experimental: true, kind: 'Semantic layout', text: 'What does being nearby allow us to conclude? Six invented investigations, with the classification and calculations left inspectable.', also: { href: '/lab/atlas/text/', label: 'Read the Atlas as text' } },
   { href: inquirySpacePath, title: inquirySpaceTitle, experimental: false, kind: 'Editorial space', text: `${inquirySpacePhrase}: a space for what you notice before you know what you’re looking at. Its fragments are invented illustrations.` },
   { href: '/lab/edge-case/', title: 'Edge Case', experimental: true, kind: 'Prototype game', text: 'Every rule has an exception. Watch how a system repeats, change what you can, and find more than one way through. Not yet tested with players.' },
@@ -185,10 +188,11 @@ function IntroductionPiece({ enhanced, start }: { enhanced: boolean; start: (tri
 function Observatory({ enhanced, startIntro }: { enhanced: boolean; startIntro: (trigger: HTMLButtonElement) => void }) {
   return <>
     <p className="pc-kicker">The Observatory · experimental</p><h1>Experiments<span aria-hidden="true">*</span></h1>
-    <p className="pc-lead">A separate place for curiosity to operate: experiments that test ways of exploring questions and connections.</p>
+    <p className="pc-lead">Turn the chain. Can you tell which strands are joined and which only appear to cross?</p>
     <p className="pc-boundary">The experiments below are invented or illustrative, and none of them is needed to read the rest of the site. The asterisk marks an experiment. The connections field maps my own work and writing.</p>
     <nav className="pc-ways" aria-label="Explore experiments">
       <a href="#entanglement">Turn the chain</a>
+      <a href={publicPath(foundationPages.spiral.path + '#spiral-studies')}>Study the spiral</a>
       <a href="#connections-field">Follow connections</a>
       <a href={publicPath('/system/compositions/atlas-of-inquiry/#map-title')}>Explore the optical Atlas</a>
       <a href="#intro-piece-title">Try the other experiments</a>
@@ -400,9 +404,9 @@ function WritingExcerpt({ item }: { item: typeof writings[number] }) {
 
 function Writing() {
   return <>
-    <p className="pc-kicker">Field Notes</p><h1>Questions still being <em className="pc-accent">worked</em> out.</h1>
+    <p className="pc-kicker">Field Notes</p><h1><em className="pc-accent">Questions</em> still being worked out.</h1>
     <p className="pc-lead">Essays, notes and earlier work: the thinking behind the case studies, kept separate from them.</p>
-    <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The others are descriptions and excerpts; their full texts will be published here once they are recovered from their originals, and nothing is reconstructed from summaries.</p>
+    <p className="pc-boundary"><a href={publicPath(conjunctionConjecture.path)}>{conjunctionConjecture.title}</a> is published in full. The other works appear as descriptions or excerpts. No text has been reconstructed from a summary.</p>
     <nav className="pc-ways" aria-label="Explore the writing">
       <a href={publicPath(conjunctionConjecture.path)}>Read the complete essay</a>
       <a href="#how-i-got-here">Geometry and poetry</a>
@@ -422,7 +426,9 @@ function Writing() {
 
 /** Work with me: what bringing Sami in looks like (src/content/engagement.ts). */
 function WorkWithMe() {
-  const caseLink = (slug: string) => <a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a>
+  const areaList = React.useRef<HTMLDivElement>(null)
+  useReadingReturn(areaList, true)
+  const areas = demonstratedAreas(Object.keys(caseAreas))
   return <>
     <div className="pc-engage">
       <Traces form="opening"/>
@@ -442,20 +448,9 @@ function WorkWithMe() {
     <section className="pc-section" aria-labelledby="work-entry-title"><h2 id="work-entry-title">Where we might begin</h2>
       <p>One starting point for each practice area, each named for what you need to understand. They are not fixed packages.</p>
       <nav className="pc-starting-questions" aria-label="Choose a starting point">
-        {demonstratedAreas(Object.keys(caseAreas)).map(area => <a key={area.id} href={'#' + area.id}>{areaStartingPoints[area.id].line}</a>)}
+        {areas.map(area => <a key={area.id} href={'#' + area.id}>{areaStartingPoints[area.id].line}</a>)}
       </nav>
-      <div className="pc-entry-points">{demonstratedAreas(Object.keys(caseAreas)).map(area => { const point = areaStartingPoints[area.id]; return <article key={area.id} id={area.id} className="pc-entry-point" aria-labelledby={`entry-${area.id}`}>
-        {point.was.map(id => <span key={id} id={id}/>)}
-        <h3 id={`entry-${area.id}`}>{area.label}</h3>
-        <p className="pc-entry-line">{point.line}</p>
-        <dl>
-          <div><dt>When to bring me in</dt><dd>{point.when}</dd></div>
-          <div><dt>What you receive</dt><dd><ul>{point.receive.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
-          <div><dt>Demonstrated through</dt><dd>{area.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ', ' : null}{caseLink(slug)}</React.Fragment>)}{'alsoShown' in point ? <>, <a href={publicPath(point.alsoShown.href)}>{point.alsoShown.label}</a></> : null}</dd></div>
-        </dl>
-        <p className="pc-area-bridge"><a href={publicPath(workHref(area.id))}>Explore this area</a>
-          <a href={publicPath('/contact/?reason=organization#from-' + area.id)}>Discuss the question</a></p>
-      </article> })}</div>
+      <div className="pc-entry-points" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areas.map(area => <PracticeArea key={area.id} area={area} engagement/>)}</div>
     </section>
     <section className="pc-section" aria-labelledby="work-how-title"><h2 id="work-how-title">How an engagement unfolds</h2>
       <p>The practice is Test. Show. Enable.; in an engagement those three stages sit between framing the question and handing the work over. Not every engagement needs all six: some organizations need only an investigation, others continued collaboration through implementation.</p>
@@ -527,7 +522,7 @@ export function FoundationPage({ kind, data = {} }: { kind: FoundationKind; data
   useEffect(() => setEnhanced(true), [])
   const openPiece = kind === 'observatory' && piece.visible
   return <>{openPiece ? <IntroPiece runKey={piece.runKey} complete={piece.complete}/> : null}<CurrentShell route={foundationPages[kind].path} surface={kind === 'system' ? surface : 'observatory'} covered={openPiece} onSkipIntro={openPiece ? piece.complete : undefined}><div className={`pc-document pc-document--${kind}`}>
-    {data.spiral?.encounter ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
+    {data.spiral?.encounter || ['practice', 'writing', 'observatory', 'contact', 'about', 'work'].includes(kind) ? null : <a className="pc-breadcrumb" href={publicPath('/')}>Producing Curiosity home</a>}
     {kind === 'practice' ? <Practice example={data.practiceExample}/> : kind === 'patterns' ? <Patterns/> : kind === 'writing' ? <Writing/> : kind === 'observatory' ? <Observatory enhanced={enhanced} startIntro={piece.start}/> : kind === 'contact' ? <Contact/> : kind === 'about' ? <About/> : kind === 'work' ? <WorkWithMe/> : kind === 'conjunction' ? <EssayPage essay={conjunctionConjecture}/> : kind === 'studies' ? <FieldStudies data={data.studies}/> : kind === 'spiral' || kind === 'encounter' ? <SpiralSpecimen data={data.spiral}/> : kind === 'questions' ? <QuestionFieldSpecimen data={data.questions}/> : kind === 'revelation' ? <RevelationStudies data={data.questions} revelation={data.revelation}/> : <SystemSpecimen enhanced={enhanced} surface={surface} setSurface={setSurface}/>}
   </div></CurrentShell></>
 }

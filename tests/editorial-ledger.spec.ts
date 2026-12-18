@@ -28,7 +28,7 @@ const enums: Record<string, readonly string[]> = {
 const origins = ['owner-authored', 'owner-approved', 'collaborative', 'factual-record', 'generated-proposal']
 const strings = fields.filter(key => !['origin', 'protected_requirements', 'owner_decision_needed', 'implementation'].includes(key))
 
-const load = async () => JSON.parse(await readFile('docs/codex/editorial-ledger.json', 'utf8')) as { schemaVersion: number; revision: string; origins: Record<string, string>; items: Item[] }
+const load = async () => JSON.parse(await readFile('docs/codex/editorial-ledger.json', 'utf8')) as { schemaVersion: number; revision: string; origins: Record<string, string>; items: Item[]; candidateExcerpts: Record<string, { file: string; text: string }> }
 const published = async (route: string) => {
   if (route === '*') return true
   const file = route.endsWith('/') ? `dist${route}index.html` : `dist${route}`
@@ -60,11 +60,21 @@ test('every ledger item has exactly the ledger fields, with allowed values and a
 })
 
 test('every excerpt is traced to its source file, every implementation to its new text, and every route is built or site-wide', async () => {
-  for (const item of (await load()).items) {
+  const { items, candidateExcerpts } = await load()
+  for (const id of Object.keys(candidateExcerpts)) expect(items.some(item => item.id === id), id).toBe(true)
+  for (const item of items) {
     const source = await readFile(item.source_file as string, 'utf8')
     const present = source.includes(item.original_excerpt_or_specimen as string)
     const implementation = item.implementation as Implementation
-    if (item.status === 'implemented') {
+    // Candidate wording is reviewable independently of historical wording, authorship and approval.
+    const candidate = candidateExcerpts[item.id as string]
+    if (candidate) {
+      expect(item.status).not.toBe('implemented')
+      expect(implementation).toBeNull()
+      expect(present, String(item.id)).toBe(false)
+      expect(candidate.text.trim()).not.toBe('')
+      expect(await readFile(candidate.file, 'utf8'), String(item.id)).toContain(candidate.text)
+    } else if (item.status === 'implemented') {
       expect(implementation, `${item.id}: implemented, but no implementation is recorded`).not.toBeNull()
       // The new wording is in the source; a replacement removed the old wording, an addition kept it.
       expect(source.includes(implementation!.text), `${item.id}: the implemented text is not in ${item.source_file}`).toBe(true)

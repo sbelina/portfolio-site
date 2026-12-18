@@ -6,7 +6,7 @@ import { MoveTheCheckpoint } from './MoveTheCheckpoint'
 import { ServiceBlueprint } from './ServiceBlueprint'
 import { AskItDifferently, ProposalsToProblems } from './CaseVisuals'
 import { LayerStack, PinnedStory, SourceCites } from '../design/Interactions'
-import { plainText, Stressed } from '../content/emphasis'
+import { plainText, Spoken, Stressed } from '../content/emphasis'
 import { BeforeAfter, MethodProfile, ProcessDial } from '../design/CaseFigures'
 import { CaseArtifacts } from './CaseArtifacts'
 import { CaseLenses } from './CaseLenses'
@@ -139,8 +139,7 @@ function caseLayers(narrative: Investigation) {
  * alone carrying the accent the whole phrase has today (a legacy accent narrowed, never added).
  */
 export function CenterStatement({ text }: { text: string }) {
-  const parts = text.split('≠')
-  return <>{parts.map((part, index) => <React.Fragment key={index}>{index ? <span className="investigation-center-sign">≠</span> : null}{part}</React.Fragment>)}</>
+  return <Spoken text={text} signClass="investigation-center-sign"/>
 }
 
 /**
@@ -191,7 +190,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
   const before = narrative.blueprint?.views[0], after = narrative.blueprint?.views[1]
   return <div className="investigation-narrative">
     {/* Claims shows its change in the pinned before-and-after figure; the other cases get the same idea up front. */}
-    {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
+    {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter slug={slug} left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
     {narrative.decision ? <DecisionLayer decision={narrative.decision} composed={c3}/> : null}
     {layers ? <LayerStack {...layers}/> : null}
     {narrative.method ? <MethodProfile method={narrative.method}/> : null}

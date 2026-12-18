@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react'
+import { changeInPlace } from '../components/localSelection'
 import { Stressed } from '../content/emphasis'
 import { FigureLegend } from './CaseFigures'
 
@@ -27,7 +28,7 @@ export function StrandLine({ caption = 'FIG · Conceptual illustration · strand
       <ellipse className="pc-strand-lens" cx="268" cy="100" rx="20" ry="56"/>
       <rect className="pc-strand-plane" x="392" y="58" width="12" height="80"/>
       <path className="pc-strand-thread" pathLength={1} d={thread}/>
-      <circle className="pc-strand-mark" r="5"><animateMotion dur="6s" repeatCount="indefinite" path={thread}/></circle>
+      <circle className="pc-strand-mark" r="5"><animateMotion dur="4s" fill="freeze" path={thread}/></circle>
       <text x="232" y="180">LENS · A CHECK</text><text x="362" y="180">PLANE · A COMMITMENT</text><text x="12" y="180">THE THREAD I FOLLOWED</text>
     </svg>
     <FigureLegend items={[{ kind: 'thread', label: 'The thread followed' }, { kind: 'check', label: 'A check' }, { kind: 'inferred', label: 'Strands: variation, not data' }]}/>
@@ -45,7 +46,7 @@ export function LayerStack({ observed, interpreted, decided }: { observed: strin
     <h2 id="pc-layers-title">Observed, interpreted, decided</h2>
     <p>Three layers of the same case, kept apart: what was seen, what it was taken to mean, and what was chosen.</p>
     <div className="pc-layers-stage"><ol className="pc-layers-stack">{layers.map(([key, label, text]) => <li key={key} data-layer={key}><span className="pc-layers-name">{label}</span><Stressed text={text}/></li>)}</ol></div>
-    {enhanced ? <button type="button" aria-pressed={open} onClick={() => setOpen(value => !value)}>{open ? 'Stack the layers' : 'Pull the layers apart'}</button> : null}
+    {enhanced ? <button type="button" aria-pressed={open} onClick={event => changeInPlace(event.currentTarget, () => setOpen(value => !value))}>{open ? 'Stack the layers' : 'Pull the layers apart'}</button> : null}
   </section>
 }
 

@@ -113,7 +113,9 @@ test('new routes reserve claims for reviewed selections, preserve real 404s and 
   // Three distinctions link to a published investigation; none asserts a case-to-case relationship.
   expect(connections).toContain('/investigations/claims-operations/')
   const html = await (await request.get(origin + '/')).text()
-  expect(html).not.toMatch(/18%|7\.6%|increased wait before payment|approvedByHuman/)
+  // Ignore only spectral interpolation weights in SVG strokes. Prose, labels and embedded data stay in scope.
+  const claims = html.replace(/ stroke="color-mix\(in oklab, var\(--ramp-spectral-\d+\) \d+%, var\(--ramp-spectral-\d+\)\)"/g, '')
+  expect(claims).not.toMatch(/18%|7\.6%|increased wait before payment|approvedByHuman/)
   expect(await readFile('dist/sitemap.xml', 'utf8')).not.toContain('/system/')
 })
 
@@ -149,8 +151,8 @@ test('enlarged enhanced specimen preserves whole control words and skip targets 
     await expect(page.locator('.pc-header')).toHaveAttribute('data-measured', 'true')
     await page.getByRole('link', { name: 'Skip to main content', exact: true }).focus(); await page.keyboard.press('Enter')
     await expect(page.locator('#content')).toBeFocused()
-    const header = (await page.locator('.pc-header').boundingBox())!, crumb = (await page.locator('.pc-breadcrumb').boundingBox())!
-    expect(crumb.y).toBeGreaterThanOrEqual(header.y + header.height)
+    const header = (await page.locator('.pc-header').boundingBox())!, heading = (await page.locator('#content h1').boundingBox())!
+    expect(heading.y).toBeGreaterThanOrEqual(header.y + header.height)
     await page.goto(origin + '/')
     await expect(page.locator('.pc-cta .pc-external-arrow')).toHaveCount(1)
   } finally { await context.close() }

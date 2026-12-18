@@ -21,15 +21,25 @@ const frames: Record<View, string> = {
   method: `FIG · BY METHOD · the same items, grouped by the move each shows: ${inMethod} of ${careerRecords.length} · ${left.length === 1 ? 'one left out' : `${left.length} left out`}: ${left.map(record => record.omitted).join('; ')} · side by side means the same move, not that one led to another`,
 }
 
+// These three entries explicitly document what colleagues did with the work.
+// Keep the attribution in the emphasized clause and both readings identical.
+function Contribution({ record }: { record: CareerRecord }) {
+  const split = record.text.indexOf('; ')
+  if (split < 0 || !['claims-guide', 'operational-automation', 'storm-workflow'].includes(record.id)) return record.text
+  return <>{record.text.slice(0, split + 2)}<strong className="pc-record-use">{record.text.slice(split + 2)}</strong></>
+}
+
 function Item({ record, view }: { record: CareerRecord; view: View }) {
   const context = contextOf(record)
   const areas = areaLabels(record)
   // By time shows an item's date only where it has its own; its band carries the rest. By method shows both, since
   // the band is not there.
   const meta = view === 'method' ? `${context.short} · ${periodOf(record)}` : record.year
-  return <li className="pc-record" data-record={record.id} id={view === 'method' ? methodAnchor({ record: record.id }) : undefined}>
-    {meta ? <p className="pc-record-meta">{meta}</p> : null}
-    <p className="pc-record-text">{record.talk ? <><strong>{record.talk.title}</strong>, {record.talk.where}: </> : null}{record.text}</p>
+  return <li className="pc-record" data-record={record.id} data-move={record.move} id={view === 'method' ? methodAnchor({ record: record.id }) : undefined}>
+    {meta || (view === 'time' && record.move) ? <p className="pc-record-meta">
+      {view === 'time' && record.move && <strong className="pc-record-move">{record.move}</strong>} {meta}
+    </p> : null}
+    <p className="pc-record-text">{record.talk ? <><strong>{record.talk.title}</strong>, {record.talk.where}: </> : null}<Contribution record={record}/></p>
     {record.direction || areas.length || record.proof ? <p className="pc-record-marks">
       {record.direction ? <span className="pc-record-direction" data-way={record.direction.way}>{directionLabel(record.direction)}</span> : null}
       {areas.length ? <span className="pc-record-areas">{areas.join(' · ')}</span> : null}
@@ -73,13 +83,21 @@ function ByTime({ heading }: { heading: 'visible' | 'hidden' }) {
     <h3 id="career-time-title" className={heading === 'hidden' ? 'pc-sr-only' : undefined}>By time</h3>
     <p className="pc-frame-label">{frames.time}</p>
     {/* Newest first: the stage that ends latest comes first, as on a résumé. */}
-    <ol className="pc-career-eras">{[...careerEras].reverse().map(era => <li key={era.id}>
-      <p className="pc-kicker">{era.years}</p>
-      <h4>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h4>
-      <p className="pc-career-turn">{era.turn}</p>
-      {era.contexts.map(id => <Band key={id} context={careerContexts.find(context => context.id === id)!}/>)}
-      {era.id === 'foundations' ? <p className="pc-career-band-note">{degreeNote}.</p> : null}
-    </li>)}</ol>
+    <ol className="pc-career-eras">{[...careerEras].reverse().map(era => {
+      const contexts = era.contexts.map(id => careerContexts.find(context => context.id === id)!)
+      return <li key={era.id} id={`career-era-${era.id}`} aria-labelledby={`career-era-title-${era.id}`}>
+        <div className="pc-era-context">
+          <p className="pc-kicker">{era.years}</p>
+          <h4 id={`career-era-title-${era.id}`}>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h4>
+          <p className="pc-career-turn">{era.turn}</p>
+          {contexts.filter(context => context.alongside).map(context => <Band key={context.id} context={context}/>)}
+          {era.id === 'foundations' && <p className="pc-era-branch">{degreeNote}.</p>}
+        </div>
+        <div className="pc-era-evidence">
+          {contexts.filter(context => !context.alongside).map(context => <Band key={context.id} context={context}/>)}
+        </div>
+      </li>
+    })}</ol>
   </div>
 }
 
@@ -87,7 +105,7 @@ function ByMethod({ heading }: { heading: 'visible' | 'hidden' }) {
   return <div className="pc-career-view" data-view="method">
     <h3 id="career-method-title" className={heading === 'hidden' ? 'pc-sr-only' : undefined}>By method</h3>
     <p className="pc-frame-label">{frames.method}</p>
-    <div className="pc-career-moves">{byMove.map(group => <div key={group.move} className="pc-career-move">
+    <div className="pc-career-moves">{byMove.map(group => <div key={group.move} className="pc-career-move" data-move={group.move}>
       <h4 id={methodAnchor({ move: group.move })}>{group.move} <span className="pc-career-sub">{group.clause}</span></h4>
       <a className="pc-follow-move" href={publicPath('/practice/#practice-' + group.move.toLowerCase())}>Explore {group.move} in Practice</a>
       <ul className="pc-career-records">{group.items.map(record => <Item key={record.id} record={record} view="method"/>)}</ul>
@@ -144,12 +162,13 @@ export function CareerThread() {
   const landing = useRef<string | null>(null)
   useLayoutEffect(() => {
     const follow = (first: boolean) => {
-      if (!isMethodAnchor(window.location.hash)) return
+      const method = isMethodAnchor(window.location.hash)
+      if (!method && !careerEras.some(era => window.location.hash === '#career-era-' + era.id)) return
       const id = window.location.hash.slice(1)
       // Before enhancement both views are in the page; afterwards a target already shown needs nothing more.
       if (!first && document.getElementById(id)) return
       landing.current = id
-      setView('method')
+      setView(method ? 'method' : 'time')
     }
     const onHash = () => follow(false)
     follow(true)

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { readFile, access } from 'node:fs/promises'
+import { readFile, access, readdir } from 'node:fs/promises'
 import { auditPublic } from '../scripts/audit-public'
 import {inquiryIllustrationProjection} from '../src/inquiry-space/illustration'
 import { publicStaticRoutes } from '../src/public-routes'
@@ -10,6 +10,12 @@ test('default production output contains no local fixtures or private drafts', a
   await auditPublic('dist')
   const manifest = JSON.parse(await readFile('dist/route-manifest.json', 'utf8'))
   expect(manifest).toEqual({ schemaVersion: 1, fixture: false, routes: [...publicStaticRoutes, ...releaseSlugs.map(slug => `/investigations/${slug}/`), ...inquiryIllustrationProjection().entries.map(entry=>entry.path)], fragments: {} })
+  // Check the rendered tree independently of the registry. The gated shell is never a destination.
+  const pages = (await readdir('dist', { recursive: true }))
+    .map(file => file.replaceAll('\\', '/'))
+    .filter(file => /(^|\/)index\.html$/.test(file) && file !== 'deep-dive/_shell/index.html')
+    .map(file => '/' + file.slice(0, -'index.html'.length))
+  expect([...manifest.routes].sort()).toEqual(pages.sort())
   await expect(access('dist/builds')).rejects.toThrow()
   const content = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
   expect(content.entries.map((entry: { slug: string }) => entry.slug)).toEqual(releaseSlugs)

@@ -70,7 +70,7 @@ test('Vote Huntsville is revised as civic infrastructure, with its dates, and no
   // The grant wording stays exactly as approved.
   expect(text).toContain('publicly awarded to United Women of Color')
   expect(text).toContain('offered the chance to co-sign')
-  // The ≠ title is spoken as "is not", in the page heading and the breadcrumb.
+  // The ≠ title is spoken as "is not", in the page heading. The breadcrumb names the project.
   await page.goto(`${origin}/investigations/civic-service/`)
   const heading = page.getByRole('heading', { level: 1 })
   await expect(heading).toHaveAccessibleName('Participation is not access.')

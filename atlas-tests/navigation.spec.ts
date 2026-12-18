@@ -55,11 +55,19 @@ test('touch and enlarged menus preserve all destinations and reflow on narrow sc
       await page.goto(route)
       await page.addStyleTag({content:'html{font-size:200%}p,li{line-height:1.8!important;letter-spacing:.12em!important;word-spacing:.16em!important}'})
       const nav=page.getByRole('navigation',{name:'Primary navigation',exact:true})
+      // Home and Experiments hydrate the compact header. Static instruments retain direct links.
+      if (route === '/' || route === hub) {
+        const menu = nav.getByRole('button', { name: 'Menu', exact: true })
+        await expect(menu).toHaveAttribute('aria-expanded', 'false')
+        await menu.tap()
+        await expect(menu).toHaveAttribute('aria-expanded', 'true')
+      }
       await expect(nav.getByRole('link')).toHaveCount(7)
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
       for(const link of await nav.getByRole('link').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
     }
     await page.goto('/')
+    await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('button',{name:'Menu',exact:true}).tap()
     await page.getByRole('navigation',{name:'Primary navigation'}).getByRole('link',{name:label,exact:true}).tap()
     await expect(page).toHaveURL(new RegExp(hub+'$'))
     await page.getByRole('link',{name:atlasLabel,exact:true}).tap()

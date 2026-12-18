@@ -1,0 +1,172 @@
+/* The changing setting is italic. The recurring practice keeps its upright
+   orange type. The chronology bends with available space, never with results. */
+.pc-main #pc-career-title {
+  font-size: clamp(1.95rem, 4.45vw, 4.45rem);
+  line-height: 1.07;
+  text-wrap: balance;
+  padding-top: .16em;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+#pc-career-title span { display: block; }
+#pc-career-title i, .pc-career-brief-list header i, .pc-era-context .pc-career-sub {
+  color: var(--holds);
+  font-family: var(--font-second);
+  font-style: italic;
+}
+#pc-career-title em { font-style: normal; color: var(--signal); font-weight: 720; }
+.pc-career-brief-list, .pc-era-moves { list-style: none; padding: 0; margin: 0; }
+.pc-career-brief-list {
+  --width: clamp(3.3rem, 18vw, 9rem);
+  --inset: calc(var(--width) + 1rem);
+  display: grid;
+  margin-bottom: 1rem;
+}
+.pc-career-brief-list > li {
+  position: relative;
+  min-width: 0;
+  padding: 1rem 0 1.5rem var(--inset);
+}
+.pc-career-brief-years {
+  font: 550 .95rem/1.4 var(--font-main);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.pc-main .pc-career-brief-list h3 {
+  font-size: clamp(1.35rem, 2.2vw, 2.25rem);
+  line-height: 1.1;
+  font-weight: 650;
+  margin: .35rem 0;
+  text-wrap: balance;
+}
+.pc-career-brief-list h3 a { text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+.pc-career-brief-list header i { display: block; font-size: 1rem; line-height: 1.4; }
+.pc-era-thread {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--width);
+}
+.pc-era-thread svg { display: block; width: 100%; height: 100%; isolation: isolate; }
+.pc-era-thread g { transform-origin: center; transform: rotate(90deg); }
+.pc-era-thread path { mix-blend-mode: screen; stroke-width: 1.1; }
+.pc-era-thread::before, .pc-era-thread::after { content: ""; position: absolute; }
+.pc-era-thread::before { inset: 0 50% 0 auto; border-left: 1px solid var(--signal); }
+.pc-era-thread::after {
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: .7rem; height: .7rem; border-radius: 50%;
+  background: var(--signal); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--ink);
+}
+.pc-era-insight { margin-block: 1rem; }
+.pc-era-insight p { margin: 0; font-size: clamp(1.04rem, 1.35vw, 1.28rem); line-height: 1.42; }
+.pc-era-moves { display: flex; flex-wrap: wrap; gap: .15em .9em; margin-top: .55rem; }
+.pc-era-moves li, .pc-record-move { color: var(--signal); font-size: .92rem; font-weight: 650; }
+.pc-main .pc-era-branch {
+  position: relative; margin: 0;
+  color: var(--muted); font-size: .94rem; line-height: 1.45;
+}
+.pc-era-branch strong { display: block; font-weight: 550; color: var(--ink); }
+.pc-career-brief-list .pc-era-branch::before {
+  content: ""; position: absolute;
+  width: calc(var(--width) / 2 + .55rem);
+  height: 1.7rem; right: calc(100% + .45rem); top: -1.05rem;
+  border: dashed var(--muted); border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 1.5rem;
+}
+@media (min-width: 59rem) {
+  .pc-career-brief-list {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    --inset: clamp(1rem, 2vw, 2rem);
+    --depth: clamp(8rem, 12vw, 12rem);
+    margin-bottom: 2rem;
+  }
+  .pc-career-brief-list > li {
+    display: grid; grid-template-rows: subgrid; grid-row: span 4;
+    padding: 0;
+  }
+  .pc-career-brief-list header, .pc-era-insight, .pc-career-brief-list .pc-era-branch { margin-inline: var(--inset); }
+  .pc-career-brief-list header { align-self: end; }
+  .pc-era-thread { position: relative; width: 100%; height: var(--depth); }
+  .pc-era-thread g { transform: none; }
+  .pc-era-thread path { stroke-width: 1.5; }
+  .pc-era-thread::before { inset: 50% 0 auto; border-left: 0; border-top: 1px solid var(--signal); }
+  .pc-era-insight { margin-top: 0; margin-bottom: 1.3rem; }
+  .pc-career-brief-list .pc-era-branch::before {
+    width: calc(var(--inset) - .25rem);
+    height: 1.35rem; right: calc(100% + .25rem); top: -.65rem;
+  }
+  .pc-career-brief-list .pc-era-insight { position: relative; }
+  .pc-career-brief-list .pc-era-insight::before {
+    content: ""; position: absolute; left: calc(-1 * var(--inset));
+    top: calc(-1 * var(--depth) / 2); bottom: -.65rem;
+    border-left: 1px dashed var(--muted);
+  }
+}
+
+/* On About the timeline belongs to the eras. Individual method records
+   remain independent, including when their order changes. */
+.pc-main .pc-career-views { max-width: none; }
+.pc-main .pc-career-eras { gap: 0; }
+.pc-career-eras > li {
+  --gutter: clamp(1rem, 3vw, 3rem);
+  margin-left: .4rem; position: relative;
+  padding: 0 0 3rem var(--gutter);
+  border-left: 1px solid var(--signal);
+}
+.pc-career-eras > li::before {
+  content: ""; position: absolute; left: 0; top: .35rem;
+  transform: translateX(-55%); background: var(--signal); border: 2px solid var(--paper);
+  width: .78rem; height: .78rem; outline: 1px solid var(--signal); border-radius: 50%;
+}
+.pc-era-context .pc-kicker { margin-bottom: .4rem; font-size: 1rem; }
+.pc-era-context h4, .pc-career-move h4, .pc-main .pc-practice-stages dt {
+  font: 650 clamp(1.65rem, 3.1vw, 3rem)/1.06 var(--font-second);
+  letter-spacing: -.045em; margin: 0; text-wrap: balance;
+}
+.pc-era-context .pc-career-sub, .pc-main .pc-career-move .pc-career-sub {
+  display: block; font-size: 1.02rem; line-height: 1.4;
+  margin: .55rem 0; letter-spacing: normal;
+}
+.pc-era-context .pc-career-turn { line-height: 1.4; margin-block: 1.25rem; }
+.pc-era-context :is(.pc-career-band,.pc-era-branch) {
+  border-left: 1px dashed var(--muted); padding-left: 1rem;
+  position: relative; margin: 1.75rem 0;
+}
+.pc-era-context :is(.pc-career-band,.pc-era-branch)::before {
+  content: ""; position: absolute; width: var(--gutter); height: 1.5rem;
+  border: dashed var(--muted); border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 1.4rem; top: -1.5rem; right: 100%;
+}
+.pc-era-evidence .pc-career-band { padding: 0; border: none; margin: 0; }
+.pc-era-evidence .pc-career-band + .pc-career-band { margin-top: 2.5rem; }
+.pc-era-evidence .pc-career-band-head strong { display: block; font-size: 1.23rem; }
+.pc-era-evidence .pc-career-band-years { color: var(--holds); }
+.pc-career .pc-record { padding: .85rem 0 0; border: 0; border-top: 1px solid var(--soft-line); }
+.pc-record-meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+.pc-record-use { font-weight: 700; color: var(--ink); }
+.pc-main .pc-career-move h4, .pc-main .pc-practice-stages dt { color: var(--signal); }
+.pc-career-move .pc-record-meta { color: var(--holds); }
+.pc-career-move .pc-follow-move { display: inline-flex; min-height: 44px; align-items: center; }
+@media (min-width: 59rem) {
+  .pc-career-eras > li { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr); gap: 6vw; }
+  .pc-era-context { align-self: start; }
+}
+
+/* The paired stages explain each move. Their reviewed career examples
+   sit together below, distinct from the published investigation links. */
+.pc-main .pc-practice-stages > div {
+  grid-template-columns: minmax(0,1fr);
+  gap: 1.35rem; padding: 1.75rem 0;
+}
+.pc-main .pc-practice-stages dd { grid-column: 1; line-height: 1.5; }
+.pc-practice-stages dd strong { display: block; font-size: 1.15rem; line-height: 1.25; margin-bottom: .4rem; }
+.pc-practice-stages dd:not(.pc-practice-career) a { display: block; margin-top: .6rem; }
+.pc-main .pc-practice-stages .pc-practice-career { padding-top: 1rem; }
+.pc-practice-stages .pc-practice-career em { color: var(--holds); }
+@media (min-width: 52rem) {
+  .pc-main .pc-practice-stages > div { grid-template-columns: 1fr 2fr 2fr; gap: 1.5rem 3vw; }
+  .pc-main .pc-practice-stages dd { grid-column: auto; }
+  .pc-main .pc-practice-stages .pc-practice-career { grid-column: 2/-1; max-width: none; }
+}
+@media (forced-colors: active) {
+  .pc-era-thread svg { visibility: hidden; }
+  .pc-era-thread::after, .pc-career-eras > li::before { background: CanvasText; }
+}

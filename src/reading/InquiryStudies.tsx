@@ -1,3 +1,4 @@
+import { changeInPlace } from '../components/localSelection'
 import type { Investigation } from '../content/investigation'
 import React, { useEffect, useState } from 'react'
 
@@ -11,7 +12,7 @@ function Pair({ title, choices, children }: {
     <p className="study-kind">Conceptual study · {title}</p>
     {selected === null ? choices.map((choice, i) => <div key={choice}><strong>{choice}</strong>{children(!!i)}</div>) : <>
       <div className="study-controls" role="group" aria-label={title}>
-        {choices.map((choice, i) => <button type="button" key={choice} aria-pressed={selected === !!i} onClick={() => select(!!i)}>{choice}</button>)}
+        {choices.map((choice, i) => <button type="button" key={choice} aria-pressed={selected === !!i} onClick={e => changeInPlace(e.currentTarget, () => select(!!i))}>{choice}</button>)}
       </div>
       <div aria-live="polite">{children(selected)}</div>
     </>}
@@ -62,9 +63,10 @@ function Measures({ figures }: { figures: Investigation['figures'] }) {
       {[app, wider].map(figure => <div key={figure.id} aria-current={figure === (program ? wider : app)}>
         <strong>{figure.unit} {figure.value.replace('~', '≈ ')}</strong>
         <span>{figure.label}</span>
+        {figure.qualifier && <span>{figure.qualifier}</span>}
       </div>)}
     </div>
-    <p>{program ? 'With five people, one response can shift NPS substantially. What about the wider program would you investigate?' : 'Usability concerns the app. Would you recommend the program on that evidence alone?'}</p>
+    <p>{program ? 'What about the wider program would you investigate?' : 'Usability concerns the app. Would you recommend the program on that evidence alone?'}</p>
     <p>Different scales. Subtracting the scores would be meaningless. Neither explains attrition.</p>
   </>}</Pair>
 }

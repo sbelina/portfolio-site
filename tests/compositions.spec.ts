@@ -106,7 +106,15 @@ test('Specimen B: noindex; the same approved words as the published case; the in
     // The distinction leads its passage; together the two paragraphs are the approved passage, word for word.
     const center = page.locator('#how-i-knew .investigation-center')
     await expect(center).toHaveCount(1)
-    const passage = words(`${await center.textContent()} ${await center.locator('xpath=../following-sibling::p[1]').textContent()}`)
+    // Verify the two representations independently. A DOM text dump includes both.
+    await expect(center.locator('.investigation-center-sign')).toHaveAttribute('aria-hidden', 'true')
+    await expect(center.locator('.pc-sr-only')).toHaveText('is not')
+    const visible = await center.evaluate(element => {
+      const copy = element.cloneNode(true) as HTMLElement
+      copy.querySelector('.pc-sr-only')?.remove()
+      return copy.textContent
+    })
+    const passage = words(`${visible} ${await center.locator('xpath=../following-sibling::p[1]').textContent()}`)
     expect(passage).toBe(words(plainText(claims.investigation!.relationshipDiscovered!)))
     // The narrowed accent: only the sign keeps it.
     await expect(center.locator('.investigation-center-sign')).toHaveText('≠')
