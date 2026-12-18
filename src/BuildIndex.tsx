@@ -1,3 +1,4 @@
+import { HiringLinks } from './components/HiringLinks'
 import { rememberReading, useReadingReturn } from './components/localSelection'
 import { useInitialFragment } from './components/usePublicHeader'
 import React, { useEffect } from 'react'
@@ -79,7 +80,9 @@ function useReadingView(enabled: boolean) {
  */
 export default function BuildIndex({ investigations = [], spiral }: { investigations?: readonly InvestigationSummary[]; spiral?: SpiralData }) {
   const reading = useReadingView(!!spiral)
-  const selected = selectedInvestigations(investigations)
+  const selected = spiral?.inquiries?.[0]?.slug === 'enterprise-ai'
+    ? spiral.inquiries.flatMap(item => investigations.filter(entry => entry.slug === item.slug))
+    : selectedInvestigations(investigations)
   const areaList = React.useRef<HTMLUListElement>(null)
   const areaGroups = demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
@@ -117,9 +120,21 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
     <div className="build-index">
       {spiral ? <>
         <div className="pc-hero pc-home-entrance pc-document--encounter" data-surface="observatory">
-          <SpiralEntrance spiral={spiral} reading={reading} band={BAND_PROPOSED_ORIGIN} home={<>
-            {proof}
-            {actions}
+          <SpiralEntrance spiral={spiral} reading={reading} band={BAND_PROPOSED_ORIGIN} introduction={<>
+            <p className="pc-employment-intro">I help teams find out why work breaks down, test where AI can help and turn what we learn into better processes, tools and training.</p>
+            <p className="pc-roles">Open to roles in applied research, business analysis and technology enablement.</p>
+            <HiringLinks home/>
+            <p id="pc-hero-proof" className="pc-hero-proof">In <a href={publicPath('/investigations/claims-operations/')}>claims operations</a>, I facilitated sessions behind a collective guide used across four offices for over two years.</p>
+          </>} home={<>
+            <ul className="pc-hero-proof">
+              <li>I grouped <a href={publicPath('/investigations/enterprise-ai/')}>38 AI proposals</a> into eight shared challenges for sprint teams.</li>
+              <li>I originated and co-presented <a href={publicPath('/about/#ai-literacy')}>an AI literacy session</a> using real and generated images.</li>
+              <li>Four peers adopted <a href={publicPath('/investigations/operational-friction/')}>the purchasing workflow</a> I automated.</li>
+            </ul>
+            <div className="pc-hero-action pc-cluster">
+              <a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a>
+              <a className="pc-text-link" href={publicPath('/contact/')}>Contact me</a>
+            </div>
             <p className="pc-spiral-actions">
               {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}
               {reading ? <a href={publicPath('/')}>Explore the spiral</a>
@@ -145,12 +160,20 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
         <LivingField caseCount={investigations.length}/>
       </section>}
       <div className="pc-band pc-band--evidence">
-      {/* 2 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
+      {/* 2 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
+      {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
+        <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
+        <div className="pc-section-heading"><h2 id="pc-areas-title">Capabilities and <em className="pc-accent">deliverables</em>.</h2></div>
+        <ul className="pc-area-list" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areaGroups.map(group => <li key={group.id}><PracticeArea area={group}/></li>)}</ul>
+        <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
+      </section> : null}
+      {/* 3 · Selected professional work: the largest section. An unordered list in editorial order: no ranking is implied (directive §5). */}
       {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
         <div className="pc-section-heading"><h2 id="pc-selected-title">Selected investigations</h2></div>
         {spiral?.inquiries?.length && selected.every(entry => spiral.inquiries!.some(item => item.slug === entry.slug))
           ? <SelectedInquiries items={spiral.inquiries} records={selected}/>
           : <ul className="pc-selected-list">{selected.map(entry => <li key={entry.id}><ProfessionalReading entry={entry}/></li>)}</ul>}
+        {selected[0]?.slug === 'enterprise-ai' && <p id="inquiry-civic-service"><a href={publicPath('/investigations/civic-service/')}>Vote Huntsville · civic service design</a></p>}
         {/* Two curated paths (evidence directive, 9 December; D02): plain links to anchors on Work. */}
         {paths.length ? <div className="pc-paths">
           <h3 id="pc-paths-title">Or follow one of two paths through the work</h3>
@@ -159,19 +182,21 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
         <a className="pc-text-link" href={publicPath('/investigations/')}>See all {investigations.length} case studies</a>
         <p><a className="pc-text-link" href={spiral ? '#index-title' : publicPath('/system/compositions/encounter/')}>Explore the work through the living spiral*</a></p>
       </section> : <section className="pc-section" aria-labelledby="pc-selected-title"><p className="pc-kicker">Case studies</p><h2 id="pc-selected-title">Case studies are in review</h2><p>No case study is published in this edition yet.</p></section>}
-      {/* 3 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
-      {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
-        <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
-        {spiral ? <div className="pc-home-purpose">{purpose}<p>{value}</p>{scope}</div> : null}
-        <div className="pc-section-heading"><h2 id="pc-areas-title">Capabilities and <em className="pc-accent">deliverables</em>.</h2></div>
-        <ul className="pc-area-list" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areaGroups.map(group => <li key={group.id}><PracticeArea area={group}/></li>)}</ul>
-        <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
-      </section> : null}
       {/* 4 · Professional experience (directive §3.2): the eras, newest first, from the same record as About. */}
       <CareerOverview/>
       </div>
-      {/* 5 · The practice and independent inquiry: optional depth, folded below the professional evidence. Native <details>, each opening independently. */}
+      {/* 5 · Next steps. */}
+      <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
+        <h2 id="contact-title">Have a <em className="pc-accent">role</em> in mind?</h2>
+        <p className="pc-cta-lead">Tell me about the team, the decision ahead and what you need to understand before making it.</p>
+        {/* Concise pathways (directive v2.1 §7.0, next steps): titles only; each reason's prompt is on Contact, and the
+            employment pathway is where the résumé is requested. */}
+        <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a></li>)}</ul>
+        <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=employment')} data-count="cta-end">Discuss a role</a> <a href={`mailto:${recruiterContact.email}`}>Email {recruiterContact.email}</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
+      </section>
+      {/* 6 · The practice and independent inquiry: optional depth, folded below the professional evidence. Native <details>, each opening independently. */}
       <div className="pc-band pc-band--thinking">
+      {spiral ? <div className="pc-home-purpose">{purpose}<p>{value}</p>{scope}</div> : null}
       <section className="pc-section pc-folds" aria-labelledby="pc-folds-title">
         <h2 id="pc-folds-title" className="pc-kicker">Practice and independent inquiry</h2>
         <details className="pc-fold" id="practice-fold" data-count="practice-open">
@@ -211,15 +236,6 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
         </details>
       </section>
       </div>
-      {/* 6 · Next steps. */}
-      <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
-        <h2 id="contact-title">Before the next costly fix, understand the <em className="pc-accent">problem</em>.</h2>
-        <p className="pc-cta-lead">I help organizations avoid costly solutions to misunderstood problems. If yours keeps spending on a problem that keeps coming back, <strong>I’m who you call</strong>: I find what is driving it, show which responses the evidence supports, and leave your team able to act on it.</p>
-        {/* Concise pathways (directive v2.1 §7.0, next steps): titles only; each reason's prompt is on Contact, and the
-            employment pathway is where the résumé is requested. */}
-        <ul className="pc-pathways" aria-label="Ways to work together">{engagementPaths.map(path => <li key={path.reason}><a href={publicPath(`/contact/?reason=${path.reason}`)}><strong>{path.title}</strong></a></li>)}</ul>
-        <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="cta-end">Start a conversation</a> <a href={`mailto:${recruiterContact.email}`}>Email {recruiterContact.email}</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>
-      </section>
     </div>
   </CurrentShell></>
 }

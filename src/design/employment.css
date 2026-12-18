@@ -34,3 +34,55 @@
   .pc-site .pc-resume section { padding:.3em 0 0; }
   .pc-site .pc-resume a { text-decoration:underline; }
 }
+
+.pc-home-entrance .pc-spiral-copy .pc-identity-role { display:block; color:var(--signal); }
+.pc-home-entrance .pc-spiral-copy .pc-identity-name { font-size:1.48em; }
+.pc-home-entrance .pc-spiral-copy .pc-employment-intro { max-width:48ch; font-size:clamp(1.04rem,1.35vw,1.32rem); line-height:1.44; margin:.85rem 0; }
+.pc-home-entrance .pc-spiral-copy .pc-roles { font-size:.97rem; max-width:51ch; color:var(--muted); margin:.45rem 0; }
+.pc-home-entrance .pc-home-actions ul.pc-hero-proof { list-style:none; padding:0; margin:0; max-width:56ch; font-size:1rem; }
+.pc-home-entrance ul.pc-hero-proof li { border-top:1px solid var(--line); padding:.47em 0; }
+.pc-home-entrance ul.pc-hero-proof a { text-underline-offset:.15em; text-decoration-color:var(--signal); text-decoration-thickness:2px; }
+.pc-site .pc-hiring-example { max-width:48ch; line-height:1.5; }
+.pc-site .pc-hiring-example strong { display:block; color:var(--signal); font-size:1.15em; line-height:1.22; margin-bottom:.5em; }
+.pc-home-entrance .pc-spiral-copy:has(.pc-roles) h1 { font-size:clamp(2.35rem,4vw,4.7rem); }
+@media (max-width:961px) {
+  .pc-home-entrance .pc-spiral-copy:has(.pc-roles) h1 { font-size:clamp(1.85rem,8vw,3.6rem); margin-top:.85rem; }
+  .pc-home-entrance .pc-spiral-copy .pc-roles { font-size:.94rem; }
+  .pc-home-entrance .pc-home-actions ul.pc-hero-proof { margin-bottom:0; }
+}
+
+.pc-home-entrance .pc-spiral-copy #pc-hero-proof { margin:.45rem 0 0; font-size:1rem; padding-block:.47em; border-top:1px solid var(--line); line-height:1.45; max-width:56ch; }
+.pc-home-entrance .pc-hero-proof a { text-decoration-color:var(--signal); text-underline-offset:.18em; }
+.pc-home-entrance .pc-spiral-copy .pc-identity:has(+h1) { margin-bottom:1.1rem; }
+.pc-home-entrance .pc-spiral-copy:has(.pc-roles) { padding-top:1.15rem; }
+.pc-site .pc-case-path { display:flex; flex-wrap:wrap; gap:0 1.35em; font-size:1rem; margin-block:.85rem; }
+.pc-site .pc-case-path a { min-height:44px; display:inline-flex; align-items:center; color:var(--signal); text-underline-offset:.24em; }
+@media(max-width:42rem) {
+  .pc-home-entrance .pc-spiral-copy:has(.pc-roles) { padding-top:0; }
+  .pc-home-entrance .pc-spiral-copy .pc-identity:has(+h1) { margin-bottom:.75rem; }
+  .pc-home-entrance .pc-spiral-copy .pc-employment-intro { margin:.55rem 0; }
+  .pc-home-entrance .pc-spiral-copy .pc-roles { line-height:1.4; }
+  .pc-home-entrance .pc-spiral-copy #pc-hero-proof { margin-top:.15rem; }
+}
+/* Keep the hero's document origin stable as the sticky header sheds .75rem on
+   either side. Its visible bar still compacts when the visitor scrolls. */
+@media (width > 961px) {
+  .pc-site .pc-header[data-compact=true]:has(+ #index) { margin-block-end:1.5rem; }
+  .pc-home-entrance .pc-home-actions { display:flex; align-items:center; flex-wrap:wrap; column-gap:1rem; }
+  .pc-home-entrance .pc-home-actions ul.pc-hero-proof { flex-basis:100%; }
+  .pc-home-entrance .pc-home-actions .pc-hero-action,
+  .pc-home-entrance .pc-home-actions .pc-spiral-actions { margin-block:.6rem 0; gap:1rem; }
+  .pc-home-entrance .pc-spiral-copy .pc-roles { max-width:60ch; line-height:1.4; }
+}
+@media print {
+  .pc-site .pc-resume .pc-experience-summary p { font-size:10.5pt; line-height:1.25; margin:.22em 0; }
+  .pc-site .pc-resume :is(h1,h2,h3,p,ul,li) { margin-block:.2em; }
+  .pc-site .pc-resume h2 { margin-top:.55em; }
+  .pc-site .pc-resume header h1 { margin-block:.22em; }
+}
+@media print {
+  html:has(.pc-resume), body:has(.pc-resume), #root:has(.pc-resume),
+  .pc-site:has(.pc-resume), .pc-site:has(.pc-resume) :is(.pc-main,.pc-document) {
+    min-height:0; height:auto; padding-block:0; margin-block:0;
+  }
+}

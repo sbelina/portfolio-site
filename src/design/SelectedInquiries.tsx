@@ -12,6 +12,7 @@ import { FigureNote } from './FigureNote'
 export type Inquiry = { slug: string; path: string; discovery: string; tension: string }
 
 const studies = {
+  'enterprise-ai': 'Separate paths gather around common bends. Proposals can address a shared challenge without being identical.',
   'claims-operations': 'The strands cross and change order. In the investigation, the timing of verification changes.',
   'accessibility-ai': 'Successive loops leave a space open. The automated check and the question for a human reviewer have different boundaries.',
   'brand-research': 'Two waves share a rhythm and separate into different paths. Agreement and reported influence on trust were asked about separately.',
@@ -38,6 +39,8 @@ export function Filaments({ slug, explain = false }: { slug: string; explain?: b
           return <path key={n * 2 + (sign + 1) / 2} d={`M4 ${y} C200 ${y - bend * 2} 400 ${y + bend * 2} 596 ${y}`}
             stroke={sign === 1 ? stroke : rampCss('spectral', .96 - t * .8)}/>
         })
+        if (slug === 'enterprise-ai') return <path key={n} stroke={stroke}
+          d={`M6 ${28 + 392*t} C188 ${35+380*t} 154 ${225+174*Math.sin(t*6.28)} 302 225 S468 ${128+194*t} 594 ${160+130*t}`}/>
         const d = slug === 'civic-service'
           ? `M0 ${16 + 415 * t} C218 ${-24 + 430 * t} 154 ${378 - 420 * t} 331 220 S486 ${228 - 25 * t} 600 ${276 - t * 92}`
           : `M0 ${40 + 335 * t} C235 ${-102 + 720 * t} 375 ${578 - 745 * t} 600 ${405 - 335 * t}`
@@ -58,7 +61,7 @@ export function ProfessionalReading({ entry, inquiry }: { entry: InvestigationSu
     {entry.status ? <p className="pc-selected-status"><CaseStatus status={entry.status}/></p> : null}
     <p className="pc-selected-links">
       <a href={publicPath(entry.path)} data-count="case-open" data-count-detail={entry.slug}>Read the case study: {(entry.slug && caseNames[entry.slug]) ?? plainText(entry.title)}</a>
-      {entry.slug && selectedSlugs.some(slug => slug === entry.slug) ? <a href={publicPath(entry.path + '#how-i-knew')}>How I knew<span className="pc-sr-only"> · {caseNames[entry.slug]}</span></a> : null}
+      {entry.slug && (entry.slug === 'enterprise-ai' || selectedSlugs.some(slug => slug === entry.slug)) ? <a href={publicPath(entry.path + '#how-i-knew')}>How I knew<span className="pc-sr-only"> · {caseNames[entry.slug]}</span></a> : null}
     </p>
     {inquiry && entry.brief ? <div className="pc-inquiry-depth">
       <details><summary>My part</summary><p><Stressed text={entry.brief.call}/></p></details>
@@ -118,7 +121,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
     <span className="pc-sr-only" role="status" aria-atomic="true">{announcement}</span>
     <ul className={records ? 'pc-selected-list' : 'pc-study-list'}>{items.map((item, index) => {
       const entry = records?.find(record => record.slug === item.slug)
-      const finding = item.slug === 'brand-research' ? '#ask-differently-title' : '#pc-int-relationshipDiscovered'
+      const finding = item.slug === 'enterprise-ai' ? '#how-i-knew' : item.slug === 'brand-research' ? '#ask-differently-title' : '#pc-int-relationshipDiscovered'
       return <li key={item.slug} hidden={!!selected && selected.slug !== item.slug}>
         <article id={`inquiry-${item.slug}`} tabIndex={-1} aria-labelledby={`finding-${item.slug}`} data-study={item.slug}>
           <div className="pc-inquiry-copy">

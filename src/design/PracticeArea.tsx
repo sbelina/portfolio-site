@@ -6,6 +6,13 @@ import { publicPath } from '../public-path'
 
 // The example gives each drawing a reading. It never adds a case to a group.
 // Filament density and colour are optical choices, independent of case data.
+const hiring: Record<PracticeAreaId, [string, string, string]> = {
+  measurement: ['What can a metric miss?', 'brand-research', 'I co-designed survey questions that separated agreement from reported influence on trust.'],
+  'process-evaluation': ['Where does a handoff break down?', 'claims-operations', 'I logged exceptions and traced the handoffs behind a change in when claims paperwork was verified.'],
+  'technology-assessment': ['How would you evaluate an AI use case?', 'accessibility-ai', 'I paired automated checks with a developer’s review in an accessibility experiment I co-facilitated.'],
+  'knowledge-systems': ['How can people learn a changed process?', 'knowledge-binder', 'I organized onboarding guidance around the tasks people needed to perform.'],
+  'organizational-capacity': ['Which requests point to a shared problem?', 'enterprise-ai', 'I grouped proposals by challenge and checked the groupings with the facilitator.'],
+}
 const studies = {
   'process-evaluation': {
     slug: 'claims-operations', labels: ['Verify the file', 'Release payment'],
@@ -86,6 +93,7 @@ export function PracticeArea({ area, engagement = false }: { area: Area; engagem
   const { id, label, slugs } = area
   const point = areaStartingPoints[id]
   const study = studies[id]
+  const [question, evidence, contribution] = hiring[id]
   const example = slugs.includes(study.slug) ? study.slug : undefined
   const methods = [...new Set(slugs.flatMap(slug => methodsOf(slug)))]
   const caseLink = (slug: string) => <a key={slug} className={slug === example ? 'pc-area-example' : undefined} href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug]}</a>
@@ -93,6 +101,7 @@ export function PracticeArea({ area, engagement = false }: { area: Area; engagem
     {engagement && point.was.map(alias => <span key={alias} id={alias}/>)}
     <header>
       <h3 id={engagement ? `entry-${id}` : undefined}>{label}</h3>
+      {!engagement && slugs.includes(evidence) && <p className="pc-hiring-example"><strong>{question}</strong> {contribution} {evidence !== example && caseLink(evidence)}</p>}
       <p className="pc-entry-line">{point.line}</p>
       {engagement && <p className="pc-area-when"><span className="pc-sr-only">When to bring me in. </span>{point.when}</p>}
     </header>

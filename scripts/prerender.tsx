@@ -96,12 +96,17 @@ const reading = { fixture, entries: projection.entries.filter(entry => entry.kin
 // The question field (/system/question-field/, noindex): the investigations it shows, among the published cases only.
 const questionFieldData = { caseCount: reading.entries.length, paths: studyPaths(reading.entries), cases: reading.entries.filter(entry => fieldInvestigations.some(item => item.slug === entry.slug)).map(entry => ({ slug: entry.slug!, href: entry.path, title: entry.title })) }
 // C3 reads only the approved finding and situation. Missing records stay absent.
-const inquiries = selectedSlugs.flatMap(slug => {
+const projectInquiries = (slugs: readonly string[]) => slugs.flatMap(slug => {
   const entry = projection.entries.find(item => item.kind === 'investigation' && item.slug === slug)
   const discovery = entry?.investigation?.relationshipDiscovered?.match(/^==(.+?)==/)?.[1]
   const tension = entry?.investigation?.brief?.tension
   return entry && discovery && tension ? [{ slug, path: entry.path, discovery, tension }] : []
 })
+const inquiries = projectInquiries(selectedSlugs)
+// Separate local hiring-order proof. The signed selection and the study remain unchanged.
+const homeInquiries = process.env.PC_EMP_ORDER === 'hiring'
+  ? projectInquiries(['enterprise-ai', 'claims-operations', 'accessibility-ai', 'brand-research'])
+  : inquiries
 // The origination study and the question field's introductions (PC-WD-04 Structural Revision v3 §3.3, I44): every
 // selection admitted here, at the public projection, against the approved entries and their current revisions. The
 // specimen pages are review surfaces: an unadopted selection shows as an attributed proposal there, and nowhere else.
@@ -126,7 +131,7 @@ const questionFieldInput = {
 const landing = (route: '/' | typeof fieldComparison) => {
   const spiral = route === '/' && !fixture && !candidate ? {
     caseCount: reading.entries.length, paths: questionFieldData.paths, encounter: true,
-    origins: { 'hero:lead': origins['hero:lead'] }, inquiries,
+    origins: { 'hero:lead': origins['hero:lead'] }, inquiries: homeInquiries,
   } : undefined
   const homeMarkup = renderToString(fixture ? <App reading={reading} /> : <BuildIndex investigations={reading.entries} spiral={spiral} />)
   if (!homeTemplate.includes('<!--app-start-->') || !homeTemplate.includes('<!--app-end-->')) throw new Error('Home prerender markers missing')

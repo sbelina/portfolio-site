@@ -228,7 +228,7 @@ const contactProblems: Record<string, string> = {
   'too-fast': 'That was very quick. Wait a moment, then send again.',
   stale: 'This page has been open a long time. Reload it, then send again; copy your message first.',
   challenge: 'The spam check didn’t finish. Send again; the check refreshes itself.',
-  send: 'The message didn’t go through. Send it again, or write to me directly at the address below.',
+  send: 'The message didn’t go through. Send it again, or write to me directly at the address above.',
 }
 
 /**
@@ -258,14 +258,17 @@ function Contact() {
   const [draft, setDraft] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'wait'>('idle')
   const [problem, setProblem] = useState('')
-  const [reason, setReason] = useState<string>(contactReasons[1].value)
+  // The static form offers employment first. A direct generic visit still invites all four reasons.
+  const [reason, setReason] = useState<string>('employment')
+  const [chosen, setChosen] = useState(false)
   const [delivery, setDelivery] = useState(false)
   const [token, setToken] = useState('')
   const shown = useRef(Date.now())
   const challenge = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const value = new URLSearchParams(location.search).get('reason')
-    if (value && contactReasons.some(item => item.value === value)) setReason(value)
+    if (value && contactReasons.some(item => item.value === value)) { setReason(value); setChosen(true) }
+    else setReason(contactReasons[1].value)
     shown.current = Date.now()
     const siteKey = contactDelivery.turnstileSiteKey
     // The widget is registered to the live hostname and the server accepts only live origins, so previews
@@ -318,20 +321,20 @@ function Contact() {
   return <>
     <div className="pc-contact-invite">
       <p className="pc-kicker">Contact</p>
-      {reason === 'employment' ? <><h1>Have a <em className="pc-accent">role</em> in mind?</h1>
+      {chosen && reason === 'employment' ? <><h1>Have a <em className="pc-accent">role</em> in mind?</h1>
         <p className="pc-lead">Share the position, team or problem you’re hiring someone to solve.</p></> : <><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
       <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p></>}
       <p className="pc-contact-direct"><a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
       <p className="pc-area-bridge"><a href="#contact-form-title">Go to the form ↓</a>
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a></p>
-      {reason === 'organization' && <ContactContext/>}
+      {(!chosen || reason === 'organization') && <ContactContext/>}
       <Traces form="conversation" phase={contactReasons.findIndex(item => item.value === reason)}/>
       <ul className="pc-cta-offer">{ctaOffer.map(item => <li key={item.title}><strong>{item.title}</strong> {item.text}</li>)}</ul>
     </div>
     <section className="pc-contact-form-section" aria-labelledby="contact-form-title">
       <h2 id="contact-form-title" tabIndex={-1}>Start a conversation</h2>
       <form className="pc-contact-form" action={`mailto:${recruiterContact.email}`} method="post" encType="text/plain" onSubmit={submit}>
-        <label>What brings you here?<select name="reason" value={reason} onChange={event => setReason(event.currentTarget.value)}>{contactReasons.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+        <label>What brings you here?<select name="reason" value={reason} onChange={event => { setReason(event.currentTarget.value); setChosen(true) }}>{contactReasons.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
         <label>Your name<input name="name" autoComplete="name" maxLength={100} required/></label>
         <label>Your email<input name="email" type="email" autoComplete="email" maxLength={200} required/></label>
         <label><span>Organization <span className="pc-contact-optional">(optional)</span></span><input name="organization" autoComplete="organization" maxLength={150}/></label>
@@ -345,7 +348,6 @@ function Contact() {
         {state === 'wait' ? <p className="pc-contact-note" role="alert">To keep spam out, the site sends one message every five minutes. Please try again in a few minutes; your text is still here.</p> : null}
         {state === 'error' ? <p className="pc-contact-note" role="alert">{contactProblems[problem] ?? 'That didn’t go through. Please send it again, or write to me from your own email.'}</p> : null}
         {prepared ? <div className="pc-contact-prepared" role="status"><p className="pc-contact-note">Your email app should have opened with the message ready to send. If it didn’t, copy the message and send it to <strong>{recruiterContact.email}</strong> from any email account.</p>{draft ? <CopyButton text={draft} label="Copy message"/> : null}</div> : null}
-
       </form>
     </section>
     <p className="pc-contact-elsewhere">Looking for my background first? <a href={publicPath('/about/')}>Career history and education</a> <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>

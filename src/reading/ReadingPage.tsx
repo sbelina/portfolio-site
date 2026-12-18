@@ -179,6 +179,12 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
+        {showContribution && entry.investigation?.brief && !page.fixture && !page.candidate && !page.composition &&
+          <nav className="pc-case-path" aria-label="Evaluate the work">
+            <a href="#contribution">My contribution</a>
+            <a href="#investigation-glance-title">The short read</a>
+            <a href="#how-i-know">Evidence and limits</a>
+          </nav>}
         {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null}
         <dl className="reading-metadata">
           <div><dt>{page.fixture ? 'Fixture revision date' : page.illustrative ? 'Illustration revision date' : page.candidate ? 'Candidate drafted' : 'Created'}</dt><dd><time dateTime={entry.createdAt ?? undefined}>{dateLabel(entry.createdAt)}</time></dd></div>
