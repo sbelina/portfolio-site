@@ -1,0 +1,115 @@
+.pc-main .pc-area-list, .pc-main .pc-entry-points {
+  margin: 1.5rem 0;
+  list-style: none;
+  padding: 0;
+  max-width: none;
+}
+.pc-main .pc-area-list > li { margin: 0; }
+.pc-entry-point {
+  position: relative;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 1rem .4rem;
+}
+.pc-entry-point > span:empty { position: absolute; top: 0; }
+.pc-entry-point:target, .pc-entry-point:has(:target) {
+  background: radial-gradient(ellipse at left top, var(--panel-2), transparent 65%);
+}
+.pc-main .pc-entry-point h3 {
+  margin: 0;
+  color: var(--signal);
+  font: 650 1rem/1.35 var(--font-main);
+  letter-spacing: 0;
+}
+.pc-main .pc-entry-point .pc-entry-line {
+  margin: .45rem 0 0;
+  font: 520 clamp(1.35rem, 2.6vw, 2.8rem)/1.12 var(--font-second);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  max-width: 27ch;
+}
+.pc-main .pc-entry-point .pc-area-when { margin: .85rem 0 0; max-width: 52ch; }
+.pc-main .pc-entry-point figure { margin: .4rem 0 0; min-width: 0; }
+.pc-entry-point svg { display: block; width: 100%; height: auto; stroke-width: 1.9; isolation: isolate; }
+.pc-entry-point svg :is(path,ellipse) { mix-blend-mode: screen; }
+.pc-main .pc-entry-point figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: .8rem;
+  margin: .15rem 0 .25rem;
+  color: var(--muted);
+  font: 500 .91rem/1.35 var(--font-main);
+}
+.pc-entry-point figcaption span:last-child { text-align: right; }
+.pc-entry-point a, .pc-area-delivers summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-size: .965rem;
+  line-height: 1.35;
+  max-width: 100%;
+  padding-block: .35rem;
+  gap: .4rem;
+  overflow-wrap: anywhere;
+}
+.pc-area-examples { display: flex; flex-wrap: wrap; column-gap: 1rem; align-items: center; }
+.pc-area-list .pc-area-examples { justify-content: space-between; }
+.pc-area-example { font-weight: 620; }
+.pc-entry-points .pc-entry-point { padding-block: 1.25rem .8rem; }
+.pc-main .pc-entry-points .pc-entry-line { font-size: clamp(1.65rem, 3.25vw, 3.5rem); }
+.pc-entry-point .pc-discuss { color: var(--signal); font-weight: 600; }
+.pc-entry-point .pc-area-bridge { grid-column: 1/-1; }
+.pc-main .pc-area-delivers { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--soft-line); }
+.pc-area-delivers summary { display: flex; cursor: pointer; font-weight: 550; list-style: none; }
+.pc-area-delivers summary::-webkit-details-marker { display: none; }
+.pc-area-delivers summary::after {
+  content: ''; width: .48rem; height: .48rem; margin: 0 .4rem 0 auto;
+  border: solid var(--signal); border-width: 0 2px 2px 0;
+  transform: rotate(45deg); flex: none;
+}
+.pc-area-delivers[open] summary::after { transform: rotate(225deg); }
+.pc-area-delivers summary:is(:hover,:focus-visible) { color: var(--signal); }
+.pc-area-delivers summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pc-area-delivers > div { display: grid; gap: 1.25rem 4vw; padding: 1rem 0 1.5rem; }
+.pc-main .pc-area-delivers h4 { font: 600 1.1rem/1.35 var(--font-main); margin: 0 0 .6rem; }
+.pc-main .pc-area-delivers :is(ul,p) { margin: 0; padding: 0; list-style: none; }
+.pc-main .pc-area-delivers .pc-area-outputs { list-style: disc; padding-left: 1.2em; }
+.pc-area-outputs li + li { margin-top: .55rem; }
+.pc-area-delivers > div > div:first-child ul { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+@media (min-width: 46rem) {
+  .pc-main .pc-entry-points .pc-entry-point {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 5vw;
+    padding-block: clamp(1.5rem, 2vw, 2.2rem);
+  }
+  .pc-entry-points header { grid-column: 1; align-self: center; }
+  .pc-main .pc-entry-points figure { grid-area: 1/2; margin: 0; align-self: center; }
+  .pc-main .pc-area-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 3vw; }
+  .pc-area-list .pc-entry-point { padding-block: 1.5rem 1rem; }
+  /* Keep the drawings on one baseline even when the questions wrap.
+     An open disclosure only extends the row below the case links. */
+  @supports (grid-template-rows: subgrid) {
+    .pc-area-list > li, .pc-area-list .pc-entry-point {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 4;
+    }
+    .pc-area-list .pc-area-delivers { align-self: start; }
+  }
+  .pc-main .pc-area-list .pc-entry-line { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+
+  .pc-entry-points .pc-area-examples { grid-column: 1/-1; margin-block: .5rem; }
+  .pc-entry-points .pc-area-delivers { grid-column: 1/-1; }
+  .pc-entry-points .pc-area-delivers > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 68rem) {
+  .pc-main .pc-area-list { grid-template-columns: repeat(6, minmax(0,1fr)); }
+  .pc-area-list > li { grid-column: span 2; }
+  .pc-area-list > li:nth-last-child(-n+2) { grid-column: span 3; }
+  .pc-main .pc-area-list .pc-entry-line { font-size: clamp(1.4rem, 1.8vw, 1.65rem); }
+}
+@media (forced-colors: active) {
+  .pc-entry-point svg :is(path,ellipse) { stroke: CanvasText; mix-blend-mode: normal; }
+  .pc-entry-point svg circle { fill: CanvasText; }
+}

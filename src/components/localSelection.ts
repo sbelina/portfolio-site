@@ -35,7 +35,7 @@ export function rememberReading(event: React.MouseEvent<HTMLElement>) {
   const open = Array.from(scope.querySelectorAll('details')).flatMap((item, n) => item.open ? [n] : [])
   // A comparison and the featured story can link to the same case.
   const index = Array.from(scope.querySelectorAll('a[href]')).indexOf(link)
-  const readingPoint = { index, href: link.getAttribute('href'), top: top(link), open }
+  const readingPoint = { scope: scope.dataset.readingScope, index, href: link.getAttribute('href'), top: top(link), open }
   history.replaceState({ ...history.state, readingPoint }, '')
 }
 
@@ -46,10 +46,12 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
     if (!ready || !scope.current) return
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     const saved = history.state?.readingPoint
-    if (navigation?.type !== 'back_forward' || !saved) return
+    if (navigation?.type !== 'back_forward' || !saved || saved.scope !== scope.current.dataset.readingScope) return
     const node = scope.current.querySelectorAll<HTMLAnchorElement>('a[href]')[saved.index]
-    if (!node || node.getAttribute('href') !== saved.href || !node.getClientRects().length) return
+    if (!node || node.getAttribute('href') !== saved.href) return
+    // A method link may be inside a disclosure that was closed on fresh load.
     scope.current.querySelectorAll('details').forEach((item, n) => { if (saved.open.includes(n)) item.open = true })
+    if (!node.getClientRects().length) return
     let frame = 0
     const stop = () => {
       cancelAnimationFrame(frame)

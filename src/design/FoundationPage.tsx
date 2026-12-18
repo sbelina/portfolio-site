@@ -1,3 +1,5 @@
+import { rememberReading, useReadingReturn } from '../components/localSelection'
+import { PracticeArea } from './PracticeArea'
 import { useInitialFragment } from '../components/usePublicHeader'
 import { ConstructionSpecimens } from '../construction/ConstructionSpecimens'
 import React, { useEffect, useRef, useState } from 'react'
@@ -15,7 +17,7 @@ import { ConnectionsField } from './ConnectionsField'
 import { IntroPiece, useIntroPiece } from '../components/IntroPiece'
 import { CareerThread } from './CareerThread'
 import { alsoInTheCareer, careerRecords, contextOf, education, methodAnchor, moves, periodOf, type Move } from '../content/career'
-import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda, workHref } from '../content/capabilities'
+import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
@@ -424,7 +426,9 @@ function Writing() {
 
 /** Work with me: what bringing Sami in looks like (src/content/engagement.ts). */
 function WorkWithMe() {
-  const caseLink = (slug: string) => <a href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug] ?? slug}</a>
+  const areaList = React.useRef<HTMLDivElement>(null)
+  useReadingReturn(areaList, true)
+  const areas = demonstratedAreas(Object.keys(caseAreas))
   return <>
     <div className="pc-engage">
       <Traces form="opening"/>
@@ -444,20 +448,9 @@ function WorkWithMe() {
     <section className="pc-section" aria-labelledby="work-entry-title"><h2 id="work-entry-title">Where we might begin</h2>
       <p>One starting point for each practice area, each named for what you need to understand. They are not fixed packages.</p>
       <nav className="pc-starting-questions" aria-label="Choose a starting point">
-        {demonstratedAreas(Object.keys(caseAreas)).map(area => <a key={area.id} href={'#' + area.id}>{areaStartingPoints[area.id].line}</a>)}
+        {areas.map(area => <a key={area.id} href={'#' + area.id}>{areaStartingPoints[area.id].line}</a>)}
       </nav>
-      <div className="pc-entry-points">{demonstratedAreas(Object.keys(caseAreas)).map(area => { const point = areaStartingPoints[area.id]; return <article key={area.id} id={area.id} className="pc-entry-point" aria-labelledby={`entry-${area.id}`}>
-        {point.was.map(id => <span key={id} id={id}/>)}
-        <h3 id={`entry-${area.id}`}>{area.label}</h3>
-        <p className="pc-entry-line">{point.line}</p>
-        <dl>
-          <div><dt>When to bring me in</dt><dd>{point.when}</dd></div>
-          <div><dt>What you receive</dt><dd><ul>{point.receive.map(item => <li key={item}>{item}</li>)}</ul></dd></div>
-          <div><dt>Demonstrated through</dt><dd>{area.slugs.map((slug, index) => <React.Fragment key={slug}>{index ? ', ' : null}{caseLink(slug)}</React.Fragment>)}{'alsoShown' in point ? <>, <a href={publicPath(point.alsoShown.href)}>{point.alsoShown.label}</a></> : null}</dd></div>
-        </dl>
-        <p className="pc-area-bridge"><a href={publicPath(workHref(area.id))}>Explore this area</a>
-          <a href={publicPath('/contact/?reason=organization#from-' + area.id)}>Discuss the question</a></p>
-      </article> })}</div>
+      <div className="pc-entry-points" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areas.map(area => <PracticeArea key={area.id} area={area} engagement/>)}</div>
     </section>
     <section className="pc-section" aria-labelledby="work-how-title"><h2 id="work-how-title">How an engagement unfolds</h2>
       <p>The practice is Test. Show. Enable.; in an engagement those three stages sit between framing the question and handing the work over. Not every engagement needs all six: some organizations need only an investigation, others continued collaboration through implementation.</p>

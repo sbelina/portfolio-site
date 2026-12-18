@@ -1,3 +1,4 @@
+import { rememberReading, useReadingReturn } from './components/localSelection'
 import { useInitialFragment } from './components/usePublicHeader'
 import React, { useEffect } from 'react'
 import { CurrentShell } from './design/CurrentShell'
@@ -8,13 +9,13 @@ import { publicPath } from './public-path'
 import { caseLabels, practiceExampleOf, selectedInvestigations, type InvestigationSummary } from './content/primary-evidence'
 import { legacyFragments } from './content/legacy-fragments'
 import { engagementPaths, homeHeadline, homeProof, professionalIdentity, recruiterContact, tagline } from './content/recruiter'
-import { demonstratedAreas, pathHref, publishedPaths, workHref } from './content/capabilities'
+import { demonstratedAreas, pathHref, publishedPaths } from './content/capabilities'
 import { alongside, careerEras } from './content/career'
 import { readingHome, SpiralEntrance, SpiralReading, BAND_PROPOSED_ORIGIN, type SpiralData } from './design/LivingSpiral'
 import { SelectedInquiries, ProfessionalReading } from './design/SelectedInquiries'
 import { fieldComparison } from './public-routes'
 import { LivingField } from './design/LivingField'
-import { areaStartingPoints } from './content/engagement'
+import { PracticeArea } from './design/PracticeArea'
 import { plainText } from './content/emphasis'
 
 const explore = [
@@ -79,6 +80,7 @@ function useReadingView(enabled: boolean) {
 export default function BuildIndex({ investigations = [], spiral }: { investigations?: readonly InvestigationSummary[]; spiral?: SpiralData }) {
   const reading = useReadingView(!!spiral)
   const selected = selectedInvestigations(investigations)
+  const areaList = React.useRef<HTMLUListElement>(null)
   const areaGroups = demonstratedAreas(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const paths = publishedPaths(investigations.map(entry => entry.slug).filter((slug): slug is string => !!slug))
   const pairs = investigations.filter(entry => entry.slug && entry.visual).map(entry => ({ slug: entry.slug!, label: caseLabels[entry.slug!] ?? plainText(entry.title), left: plainText(entry.visual!.left), right: plainText(entry.visual!.right), explanation: plainText(entry.visual!.explanation), ...(entry.brief ? { changed: plainText(entry.brief.result) } : {}), href: publicPath(entry.path), ...(entry.status ? { outcome: entry.status.kind } : {}) }))
@@ -100,6 +102,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
     return () => { window.removeEventListener('hashchange', followLegacyFragment); window.removeEventListener('hashchange', openTarget) }
   }, [])
   useInitialFragment(true)
+  useReadingReturn(areaList, areaGroups.length > 0)
   const proof = <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
   const credentials = <><a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>}</>
   const actions = <div className="pc-hero-action pc-cluster" id="pc-hero-work">
@@ -161,9 +164,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
         <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
         {spiral ? <div className="pc-home-purpose">{purpose}<p>{value}</p>{scope}</div> : null}
         <div className="pc-section-heading"><h2 id="pc-areas-title">Capabilities and <em className="pc-accent">deliverables</em>.</h2></div>
-        {/* Each area's approved line and its full list of deliverables (website directive v2.1 §7.0: the second-largest
-            section, practice areas and practical outputs), from the engagement record. */}
-        <ul className="pc-area-list pc-area-grid">{areaGroups.map(group => <li key={group.id}><a href={publicPath(workHref(group.id))}><strong>{group.label}</strong> <span className="pc-area-count">{group.slugs.length} {group.slugs.length === 1 ? 'case study' : 'case studies'}</span></a><span className="pc-area-line">{areaStartingPoints[group.id].line}</span><span className="pc-area-delivers"><em>Delivers</em></span><ul className="pc-area-outputs">{areaStartingPoints[group.id].receive.map(item => <li key={item}>{item}</li>)}</ul></li>)}</ul>
+        <ul className="pc-area-list" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areaGroups.map(group => <li key={group.id}><PracticeArea area={group}/></li>)}</ul>
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
       </section> : null}
       {/* 4 · Professional experience (directive §3.2): the eras, newest first, from the same record as About. */}

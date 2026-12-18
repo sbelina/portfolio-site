@@ -391,21 +391,11 @@
   .reading-path-work { display: block; font-size: var(--step--1); color: var(--muted); }
   .reading-path-sep { display: none; }
   .reading-descriptor { margin: var(--space-3) 0 0; font-weight: 650; font-size: var(--step-0); max-width: 60ch; }
-  :is(.pc-area-list, .pc-path-list) { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 75ch; }
-  :is(.pc-area-list, .pc-path-list) li { display: grid; gap: var(--space-1); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
-  @media (min-width: 760px) { :is(.pc-area-list, .pc-path-list) li { grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-5); align-items: baseline; } }
-  :is(.pc-area-list, .pc-path-list) a { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; min-height: 44px; }
+  .pc-path-list { list-style: none; padding: 0; margin: var(--space-4) 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 75ch; }
+  .pc-path-list li { display: grid; gap: var(--space-1); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+  @media (min-width: 760px) { .pc-path-list li { grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-5); align-items: baseline; } }
+  .pc-path-list a { display: inline-flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; min-height: 44px; }
   .pc-area-count { font-size: var(--step--1); color: var(--muted); font-weight: 400; }
-  /* What each practice area delivers (owner, 9 December: capabilities and deliverables), from the engagement record. */
-  .pc-area-delivers { display: block; color: var(--muted); }
-  /* On the homepage the five areas sit in a grid: the capability, then what it delivers. */
-  .pc-area-list.pc-area-grid { max-width: none; border-top: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 var(--space-6); }
-  .pc-area-list.pc-area-grid li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); align-content: start; border-top: 1px solid var(--line); border-bottom: 0; }
-  .pc-area-delivers em { font-style: normal; font-weight: 650; color: var(--ink); }
-  .pc-area-line { display: block; }
-  .pc-area-grid .pc-area-outputs { margin: 0; padding-left: 1.1em; color: var(--muted); }
-  .pc-area-grid .pc-area-outputs li { display: list-item; padding: 0; border: 0; }
-  .pc-area-grid .pc-area-outputs li + li { margin-top: var(--space-1); }
   /* The two paths sit inside Selected investigations, after the four cases. */
   .pc-paths { margin-block: var(--space-7) var(--space-5); }
   .pc-paths h3 { margin: 0; font-size: var(--step-1); }
@@ -482,14 +472,6 @@
 @layer pc-components {
   .pc-work-when, .pc-work-limits { display: grid; gap: var(--space-2); padding-left: 1.2rem; max-width: 62ch; }
   .pc-work-fees { max-width: 62ch; margin-top: var(--space-4); }
-  .pc-entry-points { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); margin-top: var(--space-5); }
-  .pc-entry-point { border-top: 2px solid var(--signal-art); padding-top: var(--space-4); min-width: 0; }
-  .pc-entry-point h3 { margin: 0; }
-  .pc-entry-point dl { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; }
-  .pc-entry-point dt { font-weight: 600; font-size: var(--step--1); color: var(--muted); }
-  .pc-entry-point dd { margin: var(--space-1) 0 0; }
-  .pc-entry-point dd ul { margin: 0; padding-left: 1.1rem; }
-  .pc-entry-line { margin: var(--space-1) 0 0; font-size: var(--step-1); }
   .pc-stages { display: grid; gap: var(--space-4); padding-left: 1.4rem; max-width: 64ch; }
   .pc-stages h3 { margin: 0; }
   .pc-stages p { margin: var(--space-1) 0 0; }
