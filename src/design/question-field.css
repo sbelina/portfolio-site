@@ -17,6 +17,9 @@
     .pc-qf-visitor { left: calc(var(--band-inset) + var(--band-copy) + var(--space-5)); max-width: 18rem; }
   }
   /* Phones: nine works and three domains need more height than the spiral's own 2:3 stage to keep 44px labels apart. */
+  @media (min-width: 40rem) and (max-width: 48rem) {
+    .pc-qf .pc-spiral-stage { width: 100%; min-height: 30rem; }
+  }
   @media (max-width: 39.99rem) {
     .pc-qf .pc-spiral-stage { width: 100%; min-height: 50rem; aspect-ratio: 9 / 16; }
   }

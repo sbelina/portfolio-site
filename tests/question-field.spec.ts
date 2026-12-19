@@ -338,13 +338,13 @@ async function openLive(browser: Browser, viewport: { width: number; height: num
   await hold(opened.page)
   return opened
 }
-test('the reordered paths leave room for all nine work labels and all three domains on small phones', async ({ browser }) => {
+test('the reordered paths leave room for all nine work labels and all three domains across narrow layouts', async ({ browser }) => {
   const { context, page } = await open(browser, { viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' })
   try {
     await page.goto(origin + route)
     await live(page)
     await button(page, /^Reading order/).click()
-    for (const width of [320, 360, 375, 390, 412, 430]) {
+    for (const width of [320, 360, 375, 390, 412, 430, 640, 660, 768]) {
       await page.setViewportSize({ width, height: 700 })
       await expect.poll(async () => (await labels(page)).length).toBe(12)
       await expect(async () => {
