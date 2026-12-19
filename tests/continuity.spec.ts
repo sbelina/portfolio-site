@@ -121,7 +121,7 @@ for (const javaScriptEnabled of [false, true]) {
       await expect(trust.locator('details[open] p:visible')).toHaveCount(2)
       await expect(trust.locator('a[href$="#how-i-knew"]')).toBeVisible()
       await expect(trust.getByText('Trace the questions')).toHaveAttribute('href', '/system/question-field/#pc-qf-thread-brand-research')
-      await trust.getByRole('link', { name: 'Follow the investigation' }).press('Enter')
+      await trust.getByRole('link', { name: 'Try the two questions' }).press('Enter')
       await expect(page.locator('#ask-differently-title')).toBeInViewport()
       const example = page.locator('.case-visual:has(#ask-differently-title)')
       const qualification = example.getByText(/example wording, not the survey instrument/)

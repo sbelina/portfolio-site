@@ -13,9 +13,9 @@ import { areaStartingPoints } from '../src/content/engagement'
 const origin = 'http://127.0.0.1:4175'
 const turning = (page: import('@playwright/test').Page) => page.evaluate(() => document.getAnimations().filter(animation => (animation as CSSAnimation).animationName === 'pc-cosmos-turn').length)
 
-test('the homepage follows the owner’s order: professional evidence first, the inquiry folded, then next steps', async () => {
+test('PC-EMP-01 puts professional evidence and employment contact before optional exploration', async () => {
   const home = await readFile('dist/index.html', 'utf8')
-  const ids = ['index-title', 'pc-selected-title', 'pc-paths-title', 'pc-areas-title', 'pc-career-title', 'pc-folds-title', 'pc-practice-title', 'pc-pattern-title', 'pc-explore-title', 'contact-title']
+  const ids = ['index-title', 'pc-areas-title', 'pc-selected-title', 'pc-paths-title', 'pc-career-title', 'contact-title', 'pc-folds-title', 'pc-practice-title', 'pc-pattern-title', 'pc-explore-title']
   for (const [index, id] of ids.entries()) {
     expect(home, id).toContain(`id="${id}"`)
     if (index) expect(home.indexOf(`id="${id}"`), id).toBeGreaterThan(home.indexOf(`id="${ids[index - 1]}"`))

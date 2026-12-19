@@ -11,7 +11,7 @@ test('direct Read skips the live resources and retains proof across inquiry link
   await expect(reading).toBeFocused()
   await expect(reading).toBeInViewport()
   await expect(page.locator('.pc-spiral-stage')).toHaveCount(0)
-  await expect(page.locator('#pc-hero-proof a')).toHaveCount(4)
+  await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
   await expect(page.locator('#spiral-reading h4')).toContainText(['What exists', 'How we understand it', 'What else is possible'])
   await page.locator('.pc-inquiry-entry').press('Enter')
   await expect(page).toHaveURL(/\?view=read#inquiry-/)
@@ -48,7 +48,7 @@ test('without script the same reading and case links remain in the native disclo
     const disclosure = page.locator('.pc-home-reading')
     if (!await disclosure.evaluate(el => el.hasAttribute('open'))) await disclosure.locator('summary').press('Enter')
     await expect(page.locator('#spiral-reading')).toBeVisible()
-    await expect(page.locator('#pc-hero-proof a')).toHaveCount(4)
+    await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
     await expect(page.locator('#spiral-reading a[href="/investigations/"]')).toBeVisible()
   } finally { await page.close() }
 })
@@ -80,4 +80,37 @@ test('a delayed synthetic location cannot start a request after entering Read', 
     return calls
   })
   expect(requests).toEqual([])
+})
+
+test('forward retries deferred reading focus once and respects a new keyboard destination', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 820 })
+  for (const move of [false, true]) {
+    await page.goto(home)
+    const canvas = page.locator('.pc-spiral-canvas')
+    const trigger = page.getByRole('link', { name: 'Read without the spiral', exact: true })
+    const target = page.locator('#spiral-reading')
+    await expect(canvas).toBeVisible()
+    await trigger.press('Enter')
+    await expect(target).toBeFocused()
+    await page.goBack()
+    await expect(canvas).toBeVisible()
+    await expect(trigger).toBeFocused()
+    // Emulate the browser deferring one focus request for newly disclosed
+    // content. On the second pass a reader moves away before the retry.
+    await target.evaluate((node, move) => {
+      const el = node as HTMLElement
+      const focus = el.focus.bind(el)
+      el.focus = () => {
+        el.focus = focus
+        if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+        if (move) document.querySelector<HTMLAnchorElement>('.pc-hiring a[href="/resume/"]')!.focus()
+      }
+    }, move)
+    await page.goForward()
+    await expect(canvas).toHaveCount(0)
+    const destination = move ? page.locator('.pc-hiring a[href="/resume/"]') : target
+    await expect(destination).toBeFocused()
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+    await expect(destination).toBeFocused()
+  }
 })

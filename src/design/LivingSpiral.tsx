@@ -280,7 +280,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       expandButton.current.focus()
     }
   }} data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
-    <a className="pc-spiral-bypass" href="#spiral-reading">{spiralCopy.bypass}</a>
+    <a className="pc-spiral-bypass" href={onHome ? '#employment-evidence' : '#spiral-reading'}>{spiralCopy.bypass}</a>
     {!data.encounter ? <nav id="spiral-studies" className="pc-study-index" aria-label="Living spiral studies">
       <a href={publicPath('/lab/')}>Experiments</a>
       {live ? <>
@@ -482,8 +482,8 @@ export function SpiralReading({ data }: { data: SpiralData }) {
 }
 
 // One entrance renderer for the ordinary homepage and the comparison study.
-export function SpiralEntrance({ spiral, band, home, controls, reading = false }: {
-  spiral: SpiralData; band: BandComposition; home?: React.ReactNode; controls?: React.ReactNode; reading?: boolean
+export function SpiralEntrance({ spiral, band, home, introduction, controls, reading = false }: {
+  spiral: SpiralData; band: BandComposition; home?: React.ReactNode; introduction?: React.ReactNode; controls?: React.ReactNode; reading?: boolean
 }) {
   const origins = spiral.origins ?? {}
   const title = home ? 'index-title' : 'pc-spiral-title'
@@ -492,8 +492,9 @@ export function SpiralEntrance({ spiral, band, home, controls, reading = false }
       <div className="pc-spiral-copy">
         {/* Neutral labels: the identity line leaves .pc-kicker (whose orange is an unlayered rule) for its own neutral class. */}
         <p id={home ? 'pc-hero-identity' : undefined} className={band.labels === 'neutral' ? 'pc-identity pc-identity--neutral' : 'pc-kicker pc-identity'}><span className="pc-identity-name">Sami Belina</span> <span className="pc-identity-role">{professionalIdentity}</span></p>
-        <HeroLead intro={band.intro} origins={origins}/>
+        {introduction ? null : <HeroLead intro={band.intro} origins={origins}/> }
         <h1 id={title}><HeroHeadline text={spiralHeadline} headline={band.headline} origins={origins}/></h1>
+        {introduction}
         {home ? null : <p className="pc-spiral-actions"><a className="pc-cta-primary" href={publicPath('/investigations/')}>{spiralCopy.actions.work}</a> <a className="pc-text-link" href={publicPath('/contact/')}>{spiralCopy.actions.contact}</a>
           {spiral.encounter ? <a className="pc-text-link" href="#spiral-reading">Read without the spiral</a> : null}
           {spiral.inquiries?.length ? <a className="pc-inquiry-entry" href={`#inquiry-${spiral.inquiries[0].slug}`}>Selected inquiries <span aria-hidden="true">↓</span></a> : null}

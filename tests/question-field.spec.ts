@@ -338,6 +338,23 @@ async function openLive(browser: Browser, viewport: { width: number; height: num
   await hold(opened.page)
   return opened
 }
+test('the reordered paths leave room for all nine work labels and all three domains across narrow layouts', async ({ browser }) => {
+  const { context, page } = await open(browser, { viewport: { width: 320, height: 700 }, reducedMotion: 'reduce' })
+  try {
+    await page.goto(origin + route)
+    await live(page)
+    await button(page, /^Reading order/).click()
+    for (const width of [320, 360, 375, 390, 412, 430, 640, 660, 768]) {
+      await page.setViewportSize({ width, height: 700 })
+      await expect.poll(async () => (await labels(page)).length).toBe(12)
+      await expect(async () => {
+        await labelsFit(page, 'reading at ' + width)
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      }).toPass({ timeout: 4000 })
+    }
+  } finally { await context.close() }
+})
+
 for (const viewport of [{ width: 1440, height: 900 }, { width: 375, height: 812 }]) {
   test(`live at ${viewport.width}: four arrangements as pressed buttons that redraw over nine works; labels of at least 44px, inside the stage and apart; a thread numbers its elements`, async ({ browser }) => {
     const { context, page, errors } = await openLive(browser, viewport)

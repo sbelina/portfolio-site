@@ -18,7 +18,7 @@ for (const [width, height] of [[1440, 960], [768, 1024], [390, 844], [320, 568]]
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(panel).toBeHidden()
     await expect(page.locator('#spiral-construction, .pc-spiral-inspector')).toHaveCount(0)
-    await expect(page.locator('#pc-hero-proof a')).toHaveCount(4)
+    await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
     await page.evaluate(() => document.fonts.ready)
     const original = await drawing.elementHandle()
     const frame = () => drawing.evaluate(element => {

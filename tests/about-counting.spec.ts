@@ -98,6 +98,6 @@ test('employers are described by their field, not named, in the public output', 
   const walk = async (dir: string): Promise<string[]> => (await Promise.all((await readdir(dir, { withFileTypes: true })).map(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]))).flat()
   for (const file of (await walk('dist')).filter(file => /\.(html|js|json)$/.test(file))) {
     const text = (await readFile(file, 'utf8')).toLowerCase()
-    for (const name of names) expect(text.includes(name.toLowerCase()), `${name} in ${file}`).toBe(false)
+    for (const name of names) expect(text.includes(name.toLowerCase()), 'Restricted employer name in public output').toBe(false)
   }
 })

@@ -13,7 +13,10 @@ test('the address is on the page as text, even without JavaScript', async () => 
   const html = await readFile('dist/contact/index.html', 'utf8')
   const text = html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')
   expect(text).toContain(recruiterContact.email)
-  expect(text).toContain('Prefer your own email?')
+  // The employment entrance puts the direct address before every form field.
+  const direct = html.match(/<p class="pc-contact-direct">([\s\S]*?)<\/p>/)?.[1]
+  expect(direct).toContain(`href="mailto:${recruiterContact.email}">${recruiterContact.email}</a>`)
+  expect(html.indexOf('class="pc-contact-direct"')).toBeLessThan(html.indexOf('<form'))
 })
 
 test('after Prepare email, the message can be copied for any email account', async ({ page, browserName }) => {

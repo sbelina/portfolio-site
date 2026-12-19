@@ -217,14 +217,20 @@
       "verification": "present in initial home HTML"
     },
     {
+      "id": "pc-hero-work",
+      "destination": "/#pc-hero-work",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
       "id": "pc-hero-proof",
       "destination": "/#pc-hero-proof",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-hero-work",
-      "destination": "/#pc-hero-work",
+      "id": "employment-evidence",
+      "destination": "/#employment-evidence",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -267,6 +273,18 @@
     {
       "id": "pc-spiral-path-process-transformation",
       "destination": "/#pc-spiral-path-process-transformation",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-capabilities-title",
+      "destination": "/#pc-capabilities-title",
+      "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "pc-areas-title",
+      "destination": "/#pc-areas-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -337,9 +355,21 @@
       "verification": "present in initial home HTML"
     },
     {
-      "id": "pc-capabilities-title",
-      "destination": "/#pc-capabilities-title",
+      "id": "pc-career-title",
+      "destination": "/#pc-career-title",
       "source": "new reading gateway/bootstrap",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "contact",
+      "destination": "/#contact",
+      "source": "legacy baseline",
+      "verification": "present in initial home HTML"
+    },
+    {
+      "id": "contact-title",
+      "destination": "/#contact-title",
+      "source": "legacy baseline",
       "verification": "present in initial home HTML"
     },
     {
@@ -351,18 +381,6 @@
     {
       "id": "pc-hero-lead",
       "destination": "/#pc-hero-lead",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "pc-areas-title",
-      "destination": "/#pc-areas-title",
-      "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "pc-career-title",
-      "destination": "/#pc-career-title",
       "source": "new reading gateway/bootstrap",
       "verification": "present in initial home HTML"
     },
@@ -406,18 +424,6 @@
       "id": "pc-explore-title",
       "destination": "/#pc-explore-title",
       "source": "new reading gateway/bootstrap",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "contact",
-      "destination": "/#contact",
-      "source": "legacy baseline",
-      "verification": "present in initial home HTML"
-    },
-    {
-      "id": "contact-title",
-      "destination": "/#contact-title",
-      "source": "legacy baseline",
       "verification": "present in initial home HTML"
     },
     {

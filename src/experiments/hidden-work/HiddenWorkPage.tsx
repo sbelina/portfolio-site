@@ -1,3 +1,4 @@
+import { HiringLinks } from '../../components/HiringLinks'
 import { publicPath } from '../../public-path'
 import React, { useEffect, useRef, useState } from 'react'
 import { ExperimentNote } from '../../components/ExperimentNote'
@@ -82,6 +83,7 @@ export function HiddenWorkPage({ legacy = false }: { legacy?: boolean }) {
     <a className="main-skip-link" href="#experiment">Skip to experiment</a>
     <main className="hidden-work-page" id="experiment" tabIndex={-1}>
       <header className="experiment-header"><a href={publicPath("/")}><span aria-hidden="true">{legacy ? '△' : '*'}</span> Producing Curiosity</a><PublicNavigation legacy={legacy} currentPath="/experiments/reveal-hidden-work/" /></header>
+      {!legacy && <HiringLinks/>}
       <p className="eyebrow">An interaction experiment · illustrative content</p>
       <h1>{hiddenWork.title}</h1>
       <p className="experiment-question">{hiddenWork.question}</p>

@@ -1,3 +1,5 @@
+import { artifacts } from '../content/portfolio'
+import { HiringLinks } from '../components/HiringLinks'
 import { changeInPlace, rememberReading, useReadingReturn } from '../components/localSelection'
 import { publicPath } from '../public-path'
 import { InvestigationVisual } from '../visuals/InvestigationVisual'
@@ -178,6 +180,12 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
+        {showContribution && entry.investigation?.brief && !page.fixture && !page.candidate && !page.composition &&
+          <nav className="pc-case-path" aria-label="Evaluate the work">
+            <a href="#contribution">My contribution</a>
+            <a href="#investigation-glance-title">The short read</a>
+            <a href="#how-i-know">Evidence and limits</a>
+          </nav>}
         {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null}
         <dl className="reading-metadata">
           <div><dt>{page.fixture ? 'Fixture revision date' : page.illustrative ? 'Illustration revision date' : page.candidate ? 'Candidate drafted' : 'Created'}</dt><dd><time dateTime={entry.createdAt ?? undefined}>{dateLabel(entry.createdAt)}</time></dd></div>
@@ -194,7 +202,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         </section> : null}
       </header>
       {/* The short read comes first: a reader gets the result, the problem, my part and the evidence before the contents list. */}
-      {entry.investigation?.brief ? <CaseGlance brief={entry.investigation.brief} sources={page.projection.evidence}/> : null}
+      {entry.investigation?.brief ? <CaseGlance claims={entry.slug === 'claims-operations' && !!entry.investigation.blueprint && !page.composition} brief={entry.investigation.brief} sources={page.projection.evidence}/> : null}
       {!fragment || entry.blocks.length > 1 ? <nav className="reading-contents" aria-label="On this page">
         <h2>In this reading</h2>
         <ol>
@@ -252,18 +260,22 @@ function CaseScope({ slug, howIKnow }: { slug?: string; howIKnow: boolean }) {
  * not a claim that the cases influenced each other.
  */
 function NextActions({ slug, related }: { slug: string; related: NonNullable<ReadingPageData['related']> }) {
+  const suggest = artifacts[slug]
   const mine = caseAreas[slug] ?? []
   const groups = mine.map(id => ({ id, label: areaLabel(id)!, cases: related.filter(item => caseAreas[item.slug]?.includes(id)) })).filter(group => group.cases.length)
   return <section className="reading-next" aria-labelledby="reading-next-title">
     <h2 id="reading-next-title">Where to go next</h2>
     {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label}</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><CaseTitle title={item.title} slug={item.slug}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label} case studies</a></dd></div>)}</dl> : null}
-    <p className="reading-next-actions"><a href={publicPath('/practice/')}>How I investigate: methods and practice</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
+    {suggest && related.some(item => item.slug === suggest.next) && <p className="case-bridge">{suggest.bridge} <a href={publicPath('/investigations/' + suggest.next + '/')}>{caseNames[suggest.next]} →</a></p>}
+    {suggest && <p>Does your team need someone to {suggest.task}?</p>}
+    <p className="reading-next-actions"><a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/practice/')}>How I investigate: methods and practice</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }
 
 /** One case card, in the directive's order: setting, title, problem, my part, what changed, practice areas. */
 function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entries'][number]; fixture: boolean; candidate: boolean }) {
   const brief = entry.brief
+  const artifact = !fixture && !candidate && entry.slug ? artifacts[entry.slug] : null
   const areas = fixture ? [] : areasOf(entry.slug)
   return <li data-areas={areas.map(area => area.id).join(' ')}>
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
@@ -275,6 +287,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
+    {artifact && <p className="artifact-link">I can {artifact.task}. <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <span aria-hidden="true">↗︎</span></a></p>}
     {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}
     <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
   </li>
@@ -414,6 +427,8 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   const bySlug = new Map(investigations.map(entry => [entry.slug, entry]))
   const filter = useAreaFilter(groups.map(group => group.id))
   const shown = filter.active ? investigations.filter(entry => entry.slug && caseAreas[entry.slug]?.includes(filter.active as never)) : investigations
+  const cards = React.useRef<HTMLUListElement>(null)
+  useReadingReturn(cards, filter.enhanced)
   const activeLabel = filter.active ? areaLabel(filter.active) : undefined
   return (
     <>
@@ -433,6 +448,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
           <h3 id={`${path.id}-title`}>{path.label}</h3>
           <p>{path.question}</p>
           <ol>{path.slugs.map(slug => { const entry = bySlug.get(slug)!; return <li key={slug}><a href={publicPath(entry.path)}>{caseNames[slug] ?? plainText(entry.title)}</a>{caseWork[slug] && caseWork[slug] !== caseNames[slug] ? <span className="reading-path-work"><span className="reading-path-sep"> · </span>{caseWork[slug]}</span> : null}</li> })}</ol>
+          {path.id === 'process-transformation' && bySlug.has('accessibility-ai') && <p>Another question · <a href={publicPath('/investigations/accessibility-ai/#review-map')}>When could a specialist help?</a></p>}
         </section>)}</div>
       </section> : null}
       <span id="by-area"/>
@@ -449,7 +465,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
       </div> : null}
       <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
-      {shown.length ? <ul className="reading-cards">{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
+      {shown.length ? <ul className="reading-cards" ref={cards} data-reading-scope="cards" onClick={rememberReading}>{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {patterns.length ? <section className="reading-patterns" aria-labelledby="reading-patterns-title"><p className="reading-kicker">Connected interpretation</p><h2 id="reading-patterns-title">Patterns to investigate</h2><ul>{patterns.map(entry => <li key={entry.id}><a href={publicPath(entry.path)}>{entry.title}</a><p>{entry.summary}</p></li>)}</ul></section> : null}
     </>
   )
@@ -467,6 +483,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
     <div data-surface={current ? 'observatory' : undefined} className={`reading-page${current ? ' pc-site pc-reading' : ''}`}>
       <a className="reading-skip" href="#reading-main">Skip to reading</a>
       <header className="reading-site-header"><a className="reading-wordmark" href={publicPath("/")}><span aria-hidden="true">{current ? '*' : '△'}</span> Producing Curiosity</a><PublicNavigation legacy={!current} currentPath={page.kind === 'collection' ? '/investigations/' : entry?.kind === 'investigation' && !page.fixture && !page.candidate && !page.composition ? entry.path : undefined} /></header>
+      {current && <HiringLinks/>}
       {page.fixture ? <aside className="reading-fixture" aria-label="Development fixture"><strong>Development fixture — not publication-approved content.</strong><p>This synthetic reading demonstrates templates and connections. It is not Sami’s manuscript, source evidence, or a measured project outcome. Fixtures are excluded from production builds.</p></aside> : null}
       {page.illustrative ? <aside className="reading-fixture" aria-label="Synthetic inquiry experiment"><strong>Experimental illustration — invented writing.</strong><p>This is a synthetic example, not Sami’s manuscript, project evidence or an observed response. Its revision date records the illustration; it is not a research date.</p></aside> : null}
       {current && entry?.investigation ? <div className="pc-progress" aria-hidden="true"/> : null}

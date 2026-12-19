@@ -164,11 +164,14 @@ test('the longest related investigation name fits the open phone diagram', async
 })
 
 const site = 'http://127.0.0.1:4175'
-test('Home admits only the proposed sourced lead and returns to the selected inquiry from a case', async ({ page }) => {
+test('Home leads with the employment descriptor and returns to the selected inquiry from a case', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(site)
   await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
-  await expect(page.locator('.pc-origin')).toHaveText('My work begins where existing explanations become insufficient.')
+  // PC-EMP-01 keeps the origination study available without a second opening claim.
+  await expect(page.locator('.pc-origin')).toHaveCount(0)
+  await expect(page.locator('.pc-spiral-copy .pc-identity-role')).toHaveText('Human Systems Strategist & Applied Polymath')
+  await expect(page.locator('h1')).toHaveText('I investigate what exists to discover what else is possible.')
   await page.locator('.pc-inquiry-entry').click()
   await page.locator('.pc-inquiries nav:visible [href="#inquiry-accessibility-ai"]').click()
   await page.locator('.pc-inquiries article:visible .pc-inquiry-copy a[href*="/investigations/"]').press('Enter')

@@ -53,7 +53,7 @@ export type Context = {
 }
 
 export const careerContexts: readonly Context[] = [
-  { id: 'auto-insurer', years: 'Sep 2022–present', short: 'Auto insurer', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers, known for usage-based pricing', note: 'Described by function; the official title is on the résumé. The research and innovation work listed with it ran alongside the role as separate assignments.' },
+  { id: 'auto-insurer', years: 'Sep 2022–present', short: 'Auto insurer', role: 'Claims operations and administrative support', setting: 'One of the largest U.S. auto insurers, known for usage-based pricing', note: 'Described by function; the official title is on the full résumé available by request. The research and innovation work listed with it ran alongside the role as separate assignments.' },
   { id: 'university-guest', years: '2023', short: 'University guest', role: 'Guest speaker and mentor', setting: 'Carnegie Mellon University, Human-Computer Interaction Institute', alongside: true },
   { id: 'consumer-technology', years: 'Jul 2019–Jul 2022', short: 'Consumer technology', role: 'Product Zone Specialist', setting: 'A global consumer-technology company known for its devices and its support experience', note: 'One continuous employment: retail was the home role, with the assignments listed with it. Dates after the last assignment are not recorded here.', assignments: [
     { id: 'creative', years: 'Nov 2019–Jan 2020', text: 'Selected for Creative, a career experience in retail teaching' },

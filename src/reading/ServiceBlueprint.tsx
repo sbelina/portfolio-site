@@ -65,6 +65,7 @@ export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: B
     <h2 id="blueprint-title">{blueprint.title}</h2>
     <p>{blueprint.caption}</p>
     {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
+    <p>Retrospective service blueprint. Letters and requests are visible to the customer. Internal review sits below the line of visibility. An empty cell means the record does not specify that handoff.</p>
     <ul className="blueprint-key" aria-label="Key">
       <li><span aria-hidden="true" className="blueprint-symbol" data-mark="failure">{markSymbol.failure}</span> Failure point: where a problem could enter or surface</li>
       <li><span aria-hidden="true" className="blueprint-symbol" data-mark="change">{markSymbol.change}</span> Changed: what is different after</li>

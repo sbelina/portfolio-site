@@ -115,10 +115,15 @@ export function narrativeContents(narrative: Investigation) {
  * The short read: the first thing on every public case study, after the
  * owner's reference. Four numbered points, result first: what changed, the problem, what I did, how I knew.
  */
-export function CaseGlance({ brief, sources = [] }: { brief: NonNullable<Investigation['brief']>; sources?: PublicEvidence[] }) {
+export function CaseGlance({ brief, sources = [], claims }: { claims?: boolean; brief: NonNullable<Investigation['brief']>; sources?: PublicEvidence[] }) {
   const points = [['What changed', brief.result], ['The problem', brief.tension], ['What I did', brief.call], ['How I knew', brief.evidence]] as const
   return <section className="investigation-glance pc-short-read" aria-labelledby="investigation-glance-title">
     <h2 id="investigation-glance-title" className="pc-short-read-title"><span className="pc-short-read-rule" aria-hidden="true"/>The short read</h2>
+    {claims && <div className="rule-comparison">
+      <p><strong>Former rule</strong> <span>Delivery</span> → <b>Payment</b> → Verification</p>
+      <p><strong>Adopted rule</strong> <span>Verification</span> + pickup → <b>Payment</b></p>
+      <div className="rule-links"><a href="#blueprint">Compare the service blueprint</a> · <a href="#checkpoint-title">Move the checkpoint</a></div>
+    </div>}
     <ol className="pc-short-read-list">{points.map(([term, detail], index) => <li key={term}>
       <h3><span className="pc-short-read-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {term}</h3>
       <p><Stressed text={detail}/>{term === 'How I knew' && sources.length ? <> <SourceCites sources={sources} idPrefix="glance-source"/></> : null}</p>

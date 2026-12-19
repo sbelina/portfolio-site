@@ -73,7 +73,7 @@ export const workHref = (id?: string) => id ? `/investigations/?area=${id}` : '/
  * release: a staged case joins a path only once the owner approves it. The ids are stable anchors on Work.
  */
 export const workPaths = [
-  { id: 'research-design-strategy', label: 'Research & design strategy', question: 'Framing an unclear question, designing the research, and turning findings and opportunities into options people can decide on.', slugs: ['brand-research', 'enterprise-ai', 'accessibility-ai', 'telematics', 'civic-service'] },
+  { id: 'research-design-strategy', label: 'Research & design strategy', question: 'Framing an unclear question, designing the research, and turning findings and opportunities into options people can decide on.', slugs: ['brand-research', 'civic-service', 'telematics', 'enterprise-ai', 'accessibility-ai'] },
   { id: 'process-transformation', label: 'Business process & transformation', question: 'Tracing a recurring problem to its cause, then putting a change in place that people keep using.', slugs: ['claims-operations', 'operational-friction', 'knowledge-binder', 'knowledge-publishing'] },
 ] as const
 

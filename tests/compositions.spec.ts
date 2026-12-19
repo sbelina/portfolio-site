@@ -460,7 +460,21 @@ test('published integrated readings: each investigation in its own character; Vo
       const residents = page.locator('.pc-int-residents')
       await expect(residents).toHaveAttribute('data-arrangement', 'questions')
       await expect(residents.locator('li')).toHaveCount(rows.length)
-      for (const [n, row] of rows.entries()) await expect(residents.locator('li').nth(n)).toHaveText(new RegExp(row.map(cell => cell.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*')))
+      // The no-script journey pairs each documented barrier with a distinct
+      // editorial question. Preserve the exact response and qualification.
+      const questions = [
+        'Where do I start?', 'Where do I apply?', 'How can I vote absentee?',
+        'Where can I learn about candidates?', 'How can I get there?', 'Who can help me apply?',
+      ]
+      expect(rows).toHaveLength(questions.length)
+      for (const [n, [barrier, response, record]] of rows.entries()) {
+        const item = residents.locator('li').nth(n)
+        await expect(item.locator('.pc-int-residents-barrier')).toHaveText(barrier)
+        await expect(item.locator('.resident-question')).toHaveText(questions[n])
+        await expect(item.locator('.pc-int-residents-response')).toHaveText(questions[n] + response)
+        await expect(item.locator('.pc-int-residents-record')).toHaveText(record)
+        await expect(item).toHaveText(barrier + questions[n] + response + record)
+      }
       // Editorial governance: what is approved, what is Claude's, and how it is published, in the reading itself.
       const governance = page.locator('.pc-int-governance')
       await expect(governance).toContainText(`revision ${civic.revision}`)

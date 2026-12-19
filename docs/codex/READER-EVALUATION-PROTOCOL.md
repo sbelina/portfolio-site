@@ -45,6 +45,10 @@ Added from the [evidence directive record](DEC-09-EVIDENCE-DIRECTIVE.md). These 
 | T07 Trust and access | “Read a case without animation or scripts; find its limits and how to get in touch.” | Text and navigation work; the protected deep dive is not exposed |
 | T08 Intellectual continuity | “Find the experimental or philosophical work.” | Finds Field Notes, the Observatory or Practice's philosophy, and does not take them for verified professional evidence |
 
+### Professional trust follow-up to T01 and T05
+
+After the first answer, let the reader choose a case. Ask “What would you trust Sami to take on for your team? What did you see that led you there? What would you still want to ask her?” Allow uncertainty or a decision against hiring. Record the task, the example they cite, who they believe made the decision and which outcomes they think were established. Check their account against the case's contribution and limitations. A repeated headline, a link visit or a favorable impression alone leaves this question open.
+
 ## Observation template
 
 For each participant and task, record:

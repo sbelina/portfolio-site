@@ -8,6 +8,7 @@ import { inquirySpacePath } from '../inquiry-space/paths'
  * FoundationPage.tsx and PublicNavigation.tsx, which re-export what they used to define.)
  */
 export const foundationPages = {
+  resume: { path: '/resume/', title: 'Sami Belina · Résumé', description: 'Applied research, business analysis and technology enablement. Experience, selected contributions, methods and education.', indexable: false },
   practice: { path: '/practice/', title: 'Research methods and practice', description: 'Test. Show. Enable. A flexible inquiry practice for examining explanations, evidence and useful action.', indexable: true },
   patterns: { path: '/patterns/', title: 'Related. Not equivalent.', description: 'Conceptual distinctions and questions for exploring how explanations change. Case-supported connections remain subject to evidence review.', indexable: true },
   writing: { path: '/writing/', title: 'Field Notes: essays and research writing', description: 'Field notes, essays and earlier writing by Sami Belina: questions still being worked out, and how she got here.', indexable: true },

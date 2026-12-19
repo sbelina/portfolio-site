@@ -28,16 +28,15 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
       await page.goto(`${origin}/`)
       const identity = page.locator('.pc-hero .pc-identity')
       await expect(identity).toContainText('Sami Belina')
-      await expect(identity).toContainText(professionalIdentity)
-      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'See the case studies' })]) {
+      await expect(identity).toContainText('Human Systems Strategist & Applied Polymath')
+      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'View résumé' })]) {
         const box = (await target.boundingBox())!
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
-      // The proof names the four investigations; then one action group: the Work collection, the résumé by request
-      // through Contact (D5), and Contact. The words never send a reader to the Atlas or Observatory; the living field
-      // under them marks every destination, those included (owner's candidate, 13 December).
-      expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/brand-research/', '/investigations/civic-service/', '/investigations/accessibility-ai/'])
-      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['See the case studies', '/investigations/'], ['Professional experience', '/about/#about-history-title'], ['Request my résumé', '/contact/?reason=employment'], ['Contact me', '/contact/']])
+      // PC-EMP-01 brings the employment actions and a first example ahead of the spiral.
+      expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/enterprise-ai/', '/about/#ai-literacy', '/investigations/operational-friction/'])
+      expect(await page.locator('#pc-hero-work a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['View experience', '/about/#about-history-title'], ['View résumé', '/resume/'], ['Email Sami', 'mailto:hello@sbelina.com']])
+      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/contact/'])
       expect(await page.locator('.pc-spiral-copy a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
@@ -72,11 +71,10 @@ test('the homepage follows the directive’s order and budget: one classificatio
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/`)
-    // The owner's order of 9 December: identity, value and contact; selected work (with the two paths); capabilities
-    // and deliverables; professional experience; the practice and independent inquiry, folded; next steps.
+    // PC-EMP-01 surfaces the employer questions first and retains the established editorial selection.
     const headings = (await page.locator('main :is(h2, h3)').allInnerTexts()).map(heading => heading.replace(/\s+/g, ' ').trim())
     const at = (text: string) => headings.indexOf(text)
-    const order = ['Selected investigations', 'Or follow one of two paths through the work', 'Capabilities and deliverables.', 'The domain changes; the investigative practice remains.', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments', 'Before the next costly fix, understand the problem.']
+    const order = ['What can you trust Sami to do?', 'Selected investigations', 'Or follow one of two paths through the work', 'The domain changes; the investigative practice remains.', 'Have a role in mind?', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
     // C3 adds the text route and four integrated findings before the five original sections.
     await expect(page.locator('.pc-home-reading h2')).toHaveCount(1)
@@ -92,7 +90,7 @@ test('the homepage follows the directive’s order and budget: one classificatio
     // The functions are carried by the descriptors, never as a component of their own (directive §3.1).
     await expect(page.locator('.pc-functions, .pc-function-list')).toHaveCount(0)
     // The supporting benefit is in the closing narrative, not a second headline.
-    await expect(page.locator('.pc-cta-lead')).toContainText('I help organizations avoid costly solutions to misunderstood problems.')
+    await expect(page.locator('.pc-cta-lead')).toContainText('Tell me about the team, the decision ahead and what you need to understand before making it.')
     await expect(page.getByRole('heading', { name: /avoid costly solutions/ })).toHaveCount(0)
     // Career continuity, from the same record as About, newest first.
     await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2012–2019'])
@@ -110,7 +108,7 @@ test('the purpose is stated as an intention, never as a result', async ({ page }
   await expect(page.locator('.pc-purpose')).toHaveText(/longer aim .* an intention behind the work, not a measured result of it\./)
 })
 
-test('contact stays reachable; no résumé is linked until one is approved', async ({ page }) => {
+test('contact stays reachable; no PDF download is linked until approved', async ({ page }) => {
   expect(recruiterContact.resumeHref).toBeNull()
   await page.goto(`${origin}/`)
   await expect(page.locator(`a[href="mailto:${recruiterContact.email}"]`).first()).toBeVisible()
