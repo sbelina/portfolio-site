@@ -55,17 +55,23 @@ function useReadingView(enabled: boolean) {
     returnToReadingLink.current = reading
     if (!returning && (!reading || location.hash !== '#spiral-reading')) return
     // Chromium defers the contents of a newly opened disclosure until layout.
-    const restore = () => {
+    const restore = (retry: boolean) => {
       const target = returning
         ? document.querySelector<HTMLAnchorElement>('.pc-home-actions a[href="#spiral-reading"]')
         : document.getElementById('spiral-reading')
       const active = document.activeElement
       const leavingDisclosure = returning && active?.closest('#spiral-reading')
       if (!target || (active !== document.body && active !== target && !leavingDisclosure)) return
-      target.focus({ preventScroll: true })
+      // Forward may reopen <details> before its contents participate in layout.
+      // Resolve the target box first. Retry once only while focus is unclaimed.
+      if (target.getClientRects().length) target.focus({ preventScroll: true })
+      if (document.activeElement !== target) {
+        if (retry && document.activeElement === document.body) frame = requestAnimationFrame(() => restore(false))
+        return
+      }
       target.scrollIntoView({ block: returning ? 'nearest' : 'start', behavior: 'instant' })
     }
-    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(restore) })
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => restore(true)) })
     return () => cancelAnimationFrame(frame)
   }, [reading])
   return reading
