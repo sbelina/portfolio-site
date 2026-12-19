@@ -18,7 +18,7 @@
   }
   /* Phones: nine works and three domains need more height than the spiral's own 2:3 stage to keep 44px labels apart. */
   @media (max-width: 39.99rem) {
-    .pc-qf .pc-spiral-stage { aspect-ratio: 9 / 16; }
+    .pc-qf .pc-spiral-stage { width: 100%; min-height: 50rem; aspect-ratio: 9 / 16; }
   }
   .pc-qf-legend dl { display: grid; gap: var(--space-2); margin: 0; }
   .pc-qf-legend dt { color: var(--ink); font-weight: 600; }
