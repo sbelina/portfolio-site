@@ -42,8 +42,10 @@
 .pc-home-entrance .pc-home-actions ul.pc-hero-proof { list-style:none; padding:0; margin:0; max-width:56ch; font-size:1rem; }
 .pc-home-entrance ul.pc-hero-proof li { border-top:1px solid var(--line); padding:.47em 0; }
 .pc-home-entrance ul.pc-hero-proof a { text-underline-offset:.15em; text-decoration-color:var(--signal); text-decoration-thickness:2px; }
-.pc-site .pc-hiring-example { max-width:48ch; line-height:1.5; }
-.pc-site .pc-hiring-example strong { display:block; color:var(--signal); font-size:1.15em; line-height:1.22; margin-bottom:.5em; }
+@layer pc-components {
+  .pc-areas h2 { text-wrap:balance; }
+  .pc-hiring-example { max-width:48ch; line-height:1.5; padding-block-start:var(--space-3); }
+}
 .pc-home-entrance .pc-spiral-copy:has(.pc-roles) h1 { font-size:clamp(2.35rem,4vw,4.7rem); }
 @media (max-width:961px) {
   .pc-home-entrance .pc-spiral-copy:has(.pc-roles) h1 { font-size:clamp(1.85rem,8vw,3.6rem); margin-top:.85rem; }

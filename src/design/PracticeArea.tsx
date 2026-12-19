@@ -6,35 +6,36 @@ import { publicPath } from '../public-path'
 
 // The example gives each drawing a reading. It never adds a case to a group.
 // Filament density and colour are optical choices, independent of case data.
-const hiring: Record<PracticeAreaId, [string, string, string]> = {
-  measurement: ['What can a metric miss?', 'brand-research', 'I co-designed survey questions that separated agreement from reported influence on trust.'],
-  'process-evaluation': ['Where does a handoff break down?', 'claims-operations', 'I logged exceptions and traced the handoffs behind a change in when claims paperwork was verified.'],
-  'technology-assessment': ['How would you evaluate an AI use case?', 'accessibility-ai', 'I paired automated checks with a developer’s review in an accessibility experiment I co-facilitated.'],
-  'knowledge-systems': ['How can people learn a changed process?', 'knowledge-binder', 'I organized onboarding guidance around the tasks people needed to perform.'],
-  'organizational-capacity': ['Which requests point to a shared problem?', 'enterprise-ai', 'I grouped proposals by challenge and checked the groupings with the facilitator.'],
-}
-const studies = {
+type Study = { slug: string; labels: [string, string]; reading: string; contribution: string; also?: string }
+const studies: Record<PracticeAreaId, Study> = {
   'process-evaluation': {
     slug: 'claims-operations', labels: ['Verify the file', 'Release payment'],
+    contribution: 'I traced paperwork problems across three departments and recommended checking earlier. Leadership moved verification ahead of payment.',
     reading: 'The loop traces a recurring problem back to the check that moved ahead of payment.',
   },
   'technology-assessment': {
     slug: 'accessibility-ai', labels: ['Automated checks', 'Human review'],
+    contribution: 'In a prototype test I co-facilitated, an AI agent restored code we deliberately removed. A developer’s planned color vision simulation showed how similar two labeled states could look.',
     reading: 'The tool can repeat its own checks inside a loop. A separate path outside the loop leaves a question for human review.',
   },
   measurement: {
     slug: 'brand-research', labels: ['Agreement', 'Influence on trust'],
+    contribution: 'I co-designed a survey so people could say they agreed with a statement and still say it had little influence on their trust.',
     reading: 'Two distinct openings around the same subject. Agreement and reported influence on trust were asked about separately.',
   },
   'knowledge-systems': {
     slug: 'civic-service', labels: ['By office', 'By voting step'],
+    contribution: 'I co-founded Vote Huntsville. With other volunteers, I organized voting guidance around the questions residents asked at each step.',
+    also: 'knowledge-binder',
     reading: 'Strands from separate offices change order to follow the steps a resident takes.',
   },
   'organizational-capacity': {
     slug: 'knowledge-binder', labels: ['Shared reference', 'Team revisions'],
+    contribution: 'I built a shared guide around the tasks new hires face. The team revised it with me and keeps it current.',
+    also: 'enterprise-ai',
     reading: 'Separate sources meet in a shared reference. A path returns from the people using it, who can revise it themselves.',
   },
-} satisfies Record<PracticeAreaId, { slug: string; labels: [string, string]; reading: string }>
+}
 
 function Drawing({ id }: { id: PracticeAreaId }) {
   // One family of curves, with a different geometric operation for each subject.
@@ -93,7 +94,6 @@ export function PracticeArea({ area, engagement = false }: { area: Area; engagem
   const { id, label, slugs } = area
   const point = areaStartingPoints[id]
   const study = studies[id]
-  const [question, evidence, contribution] = hiring[id]
   const example = slugs.includes(study.slug) ? study.slug : undefined
   const methods = [...new Set(slugs.flatMap(slug => methodsOf(slug)))]
   const caseLink = (slug: string) => <a key={slug} className={slug === example ? 'pc-area-example' : undefined} href={publicPath(`/investigations/${slug}/`)}>{caseNames[slug]}</a>
@@ -101,8 +101,8 @@ export function PracticeArea({ area, engagement = false }: { area: Area; engagem
     {engagement && point.was.map(alias => <span key={alias} id={alias}/>)}
     <header>
       <h3 id={engagement ? `entry-${id}` : undefined}>{label}</h3>
-      {!engagement && slugs.includes(evidence) && <p className="pc-hiring-example"><strong>{question}</strong> {contribution} {evidence !== example && caseLink(evidence)}</p>}
       <p className="pc-entry-line">{point.line}</p>
+      {!engagement && example && <p className="pc-hiring-example">{study.contribution}</p>}
       {engagement && <p className="pc-area-when"><span className="pc-sr-only">When to bring me in. </span>{point.when}</p>}
     </header>
     {example && <figure>
@@ -117,7 +117,10 @@ export function PracticeArea({ area, engagement = false }: { area: Area; engagem
       {engagement ? <>
         {slugs.filter(slug => slug !== example).map(caseLink)}
         {'alsoShown' in point && <a href={publicPath(point.alsoShown.href)}>{point.alsoShown.label}</a>}
-      </> : <a href={publicPath(workHref(id))}>{slugs.length} {slugs.length === 1 ? 'case study' : 'case studies'}<span className="pc-sr-only"> in {label}</span> <span aria-hidden="true">→</span></a>}
+      </> : <>
+        {study.also && slugs.includes(study.also) && caseLink(study.also)}
+        <a href={publicPath(workHref(id))}>{slugs.length} {slugs.length === 1 ? 'case study' : 'case studies'}<span className="pc-sr-only"> in {label}</span> <span aria-hidden="true">→</span></a>
+      </>}
     </div>
     <details className="pc-area-delivers">
       <summary>Methods and deliverables<span className="pc-sr-only"> for {label}</span></summary>

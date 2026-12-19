@@ -74,7 +74,7 @@ test('the homepage follows the directive’s order and budget: one classificatio
     // PC-EMP-01 surfaces the employer questions first and retains the established editorial selection.
     const headings = (await page.locator('main :is(h2, h3)').allInnerTexts()).map(heading => heading.replace(/\s+/g, ' ').trim())
     const at = (text: string) => headings.indexOf(text)
-    const order = ['Capabilities and deliverables.', 'Selected investigations', 'Or follow one of two paths through the work', 'The domain changes; the investigative practice remains.', 'Have a role in mind?', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments']
+    const order = ['What can you trust Sami to do?', 'Selected investigations', 'Or follow one of two paths through the work', 'The domain changes; the investigative practice remains.', 'Have a role in mind?', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
     // C3 adds the text route and four integrated findings before the five original sections.
     await expect(page.locator('.pc-home-reading h2')).toHaveCount(1)

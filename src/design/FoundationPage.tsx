@@ -20,6 +20,7 @@ import { CareerThread } from './CareerThread'
 import { alsoInTheCareer, careerRecords, contextOf, education, methodAnchor, moves, periodOf, type Move } from '../content/career'
 import { caseAreas, demonstratedAreas, methodFamilies, researchAgenda } from '../content/capabilities'
 import { caseLabels, caseNames } from '../content/primary-evidence'
+import { artifacts } from '../content/portfolio'
 import { count, isLive } from '../analytics'
 import { CountingChoice } from './CountingChoice'
 import { inquirySpacePath, inquirySpacePhrase, inquirySpaceTitle } from '../inquiry-space/paths'
@@ -324,7 +325,7 @@ function Contact() {
     <div className="pc-contact-invite">
       <p className="pc-kicker">Contact</p>
       {chosen && reason === 'employment' ? <><h1>Have a <em className="pc-accent">role</em> in mind?</h1>
-        <p className="pc-lead">Share the position, team or problem you’re hiring someone to solve.</p></> : <><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
+        <p className="pc-lead">What would you like me to take on? Tell me about the team and the first decision you’d want my help with.</p></> : <><h1>What are you trying to <em className="pc-accent">understand</em>?</h1>
       <p className="pc-lead">A role to lead, a problem in your organization, a research collaboration, or an invitation to teach or speak: start with a conversation, not a commitment. I reply to every message.</p></>}
       <p className="pc-contact-direct"><a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
       <p className="pc-area-bridge"><a href="#contact-form-title">Go to the form ↓</a>
@@ -433,6 +434,12 @@ function Writing() {
   </>
 }
 
+const roleExamples = [
+  ['Research strategy', 'brand-research'],
+  ['Service transformation', 'claims-operations'],
+  ['Technology assessment', 'accessibility-ai'],
+] as const
+
 /** Work with me: what bringing Sami in looks like (src/content/engagement.ts). */
 function WorkWithMe() {
   const areaList = React.useRef<HTMLDivElement>(null)
@@ -443,11 +450,12 @@ function WorkWithMe() {
       <Traces form="opening"/>
       <p className="pc-kicker">{engagementIntro.kicker}</p>
       <h1>{engagementIntro.lead} <em className="pc-accent">{engagementIntro.accent}</em>.</h1>
-      <p className="pc-lead">When does expertise have the greatest effect?</p>
+      <p className="pc-lead">Where could I help your team?</p>
       <ul className="pc-roles-list">
-        <li><a href={publicPath('/investigations/brand-research/#ask-differently-title')}>Research strategy</a> · A metric leaves the decision unexplained.</li>
-        <li><a href={publicPath('/investigations/claims-operations/#blueprint')}>Service transformation</a> · A handoff looks complete until work comes back.</li>
-        <li><a href={publicPath('/investigations/accessibility-ai/#review-map')}>Technology assessment</a> · A tool passes a check while a human question remains.</li>
+        {roleExamples.map(([label, slug]) => {
+          const example = artifacts[slug]
+          return example && <li key={slug}><a href={publicPath(`/investigations/${slug}/#${example.anchor}`)}>{label}</a> · I can {example.task}.</li>
+        })}
       </ul>
       <p className="pc-cta-actions"><a href={publicPath('/resume/')}>View résumé</a> <a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a></p>
       <p>{engagementIntro.text}</p>

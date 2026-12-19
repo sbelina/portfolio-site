@@ -514,7 +514,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 }
 .rule-comparison strong { display:block; font-size:.92rem; letter-spacing:.04em; }
 .rule-comparison b, .artifact-link a { color:var(--signal, currentColor); }
-.artifact-link a, .case-bridge a { display:inline-block; padding-block:.6rem; text-underline-offset:.23em; }
+.artifact-link a, .case-bridge a { padding-block:.6rem; text-underline-offset:.23em; }
+.case-bridge a { display:inline-block; }
+.artifact-link a { display:block; width:fit-content; }
 :is(.case-operation, .evaluation-map, .capacity-question, .response-table, .resident-example, .stage-neighbours, .audit-choice) summary {
   cursor:pointer; padding-block:.9rem; text-decoration:underline; text-underline-offset:.24em;
 }

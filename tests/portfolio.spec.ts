@@ -8,21 +8,54 @@ test('each public artifact can be reached from its card or read directly without
   const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:568}})
   try {
     await page.goto(site + '/investigations/')
-    const links = await page.locator('.artifact-link a').evaluateAll(list => list.map(el => el.getAttribute('href')))
-    expect(links).toHaveLength(9)
+    const offers = await page.locator('.artifact-link').evaluateAll(list => list.map(el => ({
+      href: el.querySelector('a')?.getAttribute('href'),
+      text: el.textContent,
+    })))
+    expect(offers).toHaveLength(9)
+    expect(new Set(Object.values(artifacts).map(item => item!.task)).size).toBe(9)
     for (const [slug, item] of Object.entries(artifacts)) {
       const url = '/investigations/' + slug + '/#' + item!.anchor
-      expect(links).toContain(url)
+      expect(offers.find(offer => offer.href === url)?.text).toContain(item!.task)
       await page.goto(site + url)
       const target = page.locator('#' + item!.anchor)
       await expect(target).toHaveCount(1)
       await expect(target).toBeVisible()
       await expect(target).toBeInViewport()
       await expect(page.locator('.case-bridge a')).toHaveAttribute('href', '/investigations/' + item!.next + '/')
+      await expect(page.locator('.reading-next')).toContainText('Does your team need someone to ' + item!.task + '?')
+      await expect(page.locator('#contribution')).not.toContainText(item!.task)
       await expect(page.locator('.reading-next a[href*="reason=employment"]')).toHaveCount(1)
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
     }
   } finally { await page.close() }
+})
+
+test('the professional invitation connects a responsibility to its example and a conversation', async ({ page }) => {
+  await page.goto(site + '/')
+  const areas = page.getByRole('region', { name: 'What can you trust Sami to do?' })
+  await expect(areas.locator('.pc-hiring-example')).toHaveCount(5)
+  for (const [slug, proof] of [
+    ['claims-operations', 'Leadership moved verification ahead of payment.'],
+    ['accessibility-ai', 'simulation'],
+    ['brand-research', 'influence on their trust'],
+    ['civic-service', 'other volunteers'],
+    ['knowledge-binder', 'keeps it current'],
+  ]) {
+    const study = areas.locator('article').filter({ has: page.locator(`.pc-area-example[href="/investigations/${slug}/"]`) })
+    await expect(study.locator('.pc-hiring-example')).toContainText(proof)
+  }
+  await page.goto(site + '/work-with-me/')
+  const roles = page.locator('.pc-roles-list li')
+  await expect(roles).toHaveCount(3)
+  for (const slug of ['brand-research', 'claims-operations', 'accessibility-ai']) {
+    const example = artifacts[slug]!
+    const link = page.locator(`a[href="/investigations/${slug}/#${example.anchor}"]`)
+    await expect(roles.filter({ has: link })).toContainText(example.task)
+  }
+  await page.getByRole('link', { name: 'Discuss a role', exact: true }).press('Enter')
+  await expect(page.locator('select[name=reason]')).toHaveValue('employment')
+  await expect(page.locator('.pc-contact-invite')).toContainText('What would you like me to take on?')
 })
 
 test('the adopted release rule stays independent of the illustrative file', async ({ page }) => {

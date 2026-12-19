@@ -127,7 +127,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       {spiral ? <>
         <div className="pc-hero pc-home-entrance pc-document--encounter" data-surface="observatory">
           <SpiralEntrance spiral={spiral} reading={reading} band={BAND_PROPOSED_ORIGIN} introduction={<>
-            <p className="pc-employment-intro">I follow a problem across teams to find the decision that could prevent it. I work with the people doing the work to test what could change.</p>
+            <p className="pc-employment-intro">When a problem keeps coming back, I trace it across teams. I help the people doing the work test possible explanations and decide what to change.</p>
             <p className="pc-roles">Open to roles in applied research, service design, business analysis, organizational effectiveness and technology assessment.</p>
             <HiringLinks home/>
             <p id="pc-hero-proof" className="pc-hero-proof">In <a href={publicPath('/investigations/claims-operations/')}>claims operations</a>, I facilitated sessions behind a collective guide used across four offices for over two years.</p>
@@ -170,7 +170,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       {/* 2 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
         <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
-        <div className="pc-section-heading"><h2 id="pc-areas-title">Capabilities and <em className="pc-accent">deliverables</em>.</h2></div>
+        <div className="pc-section-heading"><h2 id="pc-areas-title">What can you <em className="pc-accent">trust</em> Sami to do?</h2></div>
         <ul className="pc-area-list" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areaGroups.map(group => <li key={group.id}><PracticeArea area={group}/></li>)}</ul>
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
       </section> : null}

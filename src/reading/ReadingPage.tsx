@@ -267,6 +267,7 @@ function NextActions({ slug, related }: { slug: string; related: NonNullable<Rea
     <h2 id="reading-next-title">Where to go next</h2>
     {groups.length ? <dl className="reading-next-groups">{groups.map(group => <div key={group.id}><dt>More {group.label}</dt><dd><ul>{group.cases.map(item => <li key={item.slug}><a href={publicPath(item.path)}><CaseTitle title={item.title} slug={item.slug}/></a> <span className="reading-next-meta">{item.status ? <CaseStatus status={item.status}/> : null} <span className="reading-next-setting">{caseLabel(item.slug)}</span></span></li>)}</ul><a href={publicPath(workHref(group.id))}>All {group.label} case studies</a></dd></div>)}</dl> : null}
     {suggest && related.some(item => item.slug === suggest.next) && <p className="case-bridge">{suggest.bridge} <a href={publicPath('/investigations/' + suggest.next + '/')}>{caseNames[suggest.next]} →</a></p>}
+    {suggest && <p>Does your team need someone to {suggest.task}?</p>}
     <p className="reading-next-actions"><a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/practice/')}>How I investigate: methods and practice</a> <a href={publicPath('/contact/?reason=organization')}>Discuss a similar question</a></p>
   </section>
 }
@@ -286,7 +287,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
-    {artifact && <p className="artifact-link"><a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <span aria-hidden="true">↗</span></a></p>}
+    {artifact && <p className="artifact-link">I can {artifact.task}. <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <span aria-hidden="true">↗︎</span></a></p>}
     {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}
     <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
   </li>
