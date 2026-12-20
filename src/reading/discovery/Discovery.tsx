@@ -1,0 +1,47 @@
+import React, { useEffect, useRef, useState, type ReactNode } from 'react'
+import { publicPath } from '../../public-path'
+
+type Props = { slug?: string | null; collection?: boolean; children: ReactNode }
+
+// Keep the published reading intact, including on script failure. Only the two
+// reviewed cases load this enhancement. Native links stay in the reading scope.
+export function Discovery({ slug, collection = false, children }: Props) {
+  if (slug !== 'brand-research' && slug !== 'enterprise-ai') return <>{children}</>
+  return <Instrument key={slug} slug={slug} collection={collection}>{children}</Instrument>
+}
+
+function Instrument({ slug, collection, children }: Required<Props>) {
+  const ref = useRef<HTMLDivElement>(null)
+  const overview = useRef<HTMLDetailsElement>(null)
+  const [ready, setReady] = useState(false)
+  const enterprise = slug === 'enterprise-ai'
+  const path = collection ? publicPath('/investigations/' + slug + '/') : ''
+
+  useEffect(() => {
+    const host = ref.current!
+    const original = overview.current!
+    let disposed = false
+    let cleanup: (() => void) | undefined
+    import('./instrument.js').then(({ mount }) => {
+      if (disposed) return
+      cleanup = mount(host, enterprise, collection)
+      if (!original.contains(document.activeElement) && !original.querySelector(':target')) original.open = false
+      setReady(true)
+    }).catch(() => { if (!disposed) original.open = true })
+    return () => { disposed = true; cleanup?.() }
+  }, [enterprise, collection])
+
+  return <div className="pc-discovery" data-case={slug} data-ready={ready || undefined}>
+    <div className="pc-instrument" ref={ref}>
+      <a slot="continue" href={collection ? path : '#contribution'}>{collection ? 'Read the case study' : 'Contribution and scope'} →</a>
+      <a slot="source" href={path + '#how-i-know'}>Sources and attribution →</a>
+      <a slot="activity" href={path + (enterprise ? '#proposals-title' : '#ask-differently-title')}>
+        {enterprise ? 'Check a grouping against a request' : 'Compare the survey questions'} →
+      </a>
+    </div>
+    <details ref={overview} className="pc-discovery-record" open>
+      <summary>{collection ? 'Problem, role and outcome' : 'Case summary and original figure'}</summary>
+      {children}
+    </details>
+  </div>
+}
