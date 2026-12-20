@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react'
 import { publicPath } from '../../public-path'
 
+// The Studio worker and static renderer share the reading without bundling browser assets.
+type LoadInstrument = () => Promise<typeof import('./instrument.js')>
+export const DiscoveryLoader = React.createContext<LoadInstrument | null>(null)
+
 type Props = { slug?: string | null; collection?: boolean; children: ReactNode }
 
 // Keep the published reading intact, including on script failure. Only the two
@@ -11,6 +15,7 @@ export function Discovery({ slug, collection = false, children }: Props) {
 }
 
 function Instrument({ slug, collection, children }: Required<Props>) {
+  const load = React.useContext(DiscoveryLoader)
   const ref = useRef<HTMLDivElement>(null)
   const overview = useRef<HTMLDetailsElement>(null)
   const [ready, setReady] = useState(false)
@@ -18,18 +23,19 @@ function Instrument({ slug, collection, children }: Required<Props>) {
   const path = collection ? publicPath('/investigations/' + slug + '/') : ''
 
   useEffect(() => {
+    if (!load) return
     const host = ref.current!
     const original = overview.current!
     let disposed = false
     let cleanup: (() => void) | undefined
-    import('./instrument.js').then(({ mount }) => {
+    load().then(({ mount }) => {
       if (disposed) return
       cleanup = mount(host, enterprise, collection)
       if (!original.contains(document.activeElement) && !original.querySelector(':target')) original.open = false
       setReady(true)
     }).catch(() => { if (!disposed) original.open = true })
     return () => { disposed = true; cleanup?.() }
-  }, [enterprise, collection])
+  }, [enterprise, collection, load])
 
   return <div className="pc-discovery" data-case={slug} data-ready={ready || undefined}>
     <div className="pc-instrument" ref={ref}>

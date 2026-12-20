@@ -1,5 +1,6 @@
 import { hydrateRoot } from 'react-dom/client'
 import { ReadingPage, type ReadingPageData } from './ReadingPage'
+import { DiscoveryLoader } from './discovery/Discovery'
 import './reading.css'
 import '../design/foundation.css'
 import { initCounting } from '../analytics'
@@ -10,7 +11,10 @@ const bootstrap = document.getElementById('reading-data')
 if (root && bootstrap?.textContent) {
   try {
     const page = JSON.parse(bootstrap.textContent) as ReadingPageData
-    hydrateRoot(root, <ReadingPage page={page} />)
+    // Only this browser entry can resolve the artwork's Vite template and styles.
+    hydrateRoot(root, <DiscoveryLoader.Provider value={() => import('./discovery/instrument.js')}>
+      <ReadingPage page={page} />
+    </DiscoveryLoader.Provider>)
     // Native document navigation supplies history and scroll restoration. Do not
     // move focus/scroll during Back/Forward or a direct section link.
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
