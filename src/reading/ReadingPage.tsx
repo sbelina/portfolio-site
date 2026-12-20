@@ -1,3 +1,4 @@
+import { Discovery } from './discovery/Discovery'
 import { artifacts } from '../content/portfolio'
 import { HiringLinks } from '../components/HiringLinks'
 import { changeInPlace, rememberReading, useReadingReturn } from '../components/localSelection'
@@ -161,6 +162,9 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const roles = entry.kind === 'investigation' && !page.fixture && !page.candidate && entry.slug ? caseRoles[entry.slug] : undefined
   // The integrated reading (owner, 15 December; DEC-16) on the investigations composed that way; every other case keeps its narrative.
   const integrated = !!entry.investigation && !!entry.slug && !page.fixture && !page.candidate && !page.composition && integratedSlugs.includes(entry.slug)
+  const discovery = entry.investigation && !page.fixture && !page.candidate && !page.composition &&
+    (entry.slug === 'brand-research' || entry.slug === 'enterprise-ai')
+  const figure = entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null
   const contents = entry.investigation ? integrated ? integratedContents(entry.investigation) : narrativeContents(entry.investigation) : []
   return (
     <article className={`reading-article${poetry ? ' reading-article--poetry' : ''}${fragment ? ' reading-article--fragment' : ''}`} data-composition={page.composition ?? (integrated ? 'integrated' : undefined)}>
@@ -172,6 +176,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         <span aria-current="page"><Spoken text={entry.kind === 'investigation' && entry.slug && !page.fixture ? caseNames[entry.slug] ?? plainText(entry.title) : plainText(entry.title)}/></span>
       </nav>
       <header className="reading-entry-header">
+        <Discovery slug={discovery ? entry.slug : undefined}>
         <p className="reading-kicker">{inquiry ? inquiryForms[inquiry.form] : poetry ? 'Poetry' : entry.kind === 'investigation' ? (page.fixture ? 'Investigation' : `Case study${entry.investigation?.descriptor && entry.slug && caseLabels[entry.slug] ? ` · ${caseLabels[entry.slug]}` : caseLabel(entry.slug) ? ` · ${caseLabel(entry.slug)}` : ''}`) : entry.kind}{page.fixture ? ' · synthetic fixture' : page.illustrative ? ' · invented example' : page.candidate ? ' · unapproved candidate' : ''}</p>
         {/* The professional descriptor sits with the distinctive title, never in place of it (directive PC-2026-12-08 §5). */}
         {entry.investigation?.descriptor ? <hgroup className="reading-title-group">
@@ -180,13 +185,15 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
+        {discovery && figure}
+        </Discovery>
         {showContribution && entry.investigation?.brief && !page.fixture && !page.candidate && !page.composition &&
           <nav className="pc-case-path" aria-label="Evaluate the work">
             <a href="#contribution">My contribution</a>
             <a href="#investigation-glance-title">The short read</a>
             <a href="#how-i-know">Evidence and limits</a>
           </nav>}
-        {entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null}
+        {!discovery && figure}
         <dl className="reading-metadata">
           <div><dt>{page.fixture ? 'Fixture revision date' : page.illustrative ? 'Illustration revision date' : page.candidate ? 'Candidate drafted' : 'Created'}</dt><dd><time dateTime={entry.createdAt ?? undefined}>{dateLabel(entry.createdAt)}</time></dd></div>
           {entry.updatedAt !== entry.createdAt ? <div><dt>Updated</dt><dd><time dateTime={entry.updatedAt ?? undefined}>{dateLabel(entry.updatedAt)}</time></dd></div> : null}
@@ -278,6 +285,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
   const artifact = !fixture && !candidate && entry.slug ? artifacts[entry.slug] : null
   const areas = fixture ? [] : areasOf(entry.slug)
   return <li data-areas={areas.map(area => area.id).join(' ')}>
+    <Discovery collection slug={!fixture && !candidate ? entry.slug : undefined}>
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
     {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
@@ -287,6 +295,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
+    </Discovery>
     {artifact && <p className="artifact-link">I can {artifact.task}. <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <span aria-hidden="true">↗︎</span></a></p>}
     {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}
     <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>

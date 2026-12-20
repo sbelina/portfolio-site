@@ -547,3 +547,17 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
   .rule-comparison { grid-template-columns:1fr 1fr; }
   .rule-comparison .rule-links { grid-column:1 / -1; }
 }
+
+/* Keep the canonical reading available before enhancement and on paper. */
+.pc-discovery:not([data-ready]) .pc-instrument,
+.pc-discovery:not([data-ready]) .pc-discovery-record > summary { display:none }
+.pc-discovery-record > summary { cursor:pointer; padding-block:.8rem; color:var(--reading-muted); min-height:44px }
+.pc-discovery-record > summary:focus-visible { outline:3px solid var(--focus) }
+.pc-discovery .pc-instrument { width:min(100vw - 1.5rem,88rem); margin-inline:calc(50% - min(50vw - .75rem,44rem)); }
+.pc-discovery .pc-instrument a { font:inherit; color:inherit }
+.pc-reading:has(.pc-work-opening) .reading-cards > li:has(.pc-discovery) { display:block }
+.pc-discovery-record > .pc-thumb { max-width:32rem }
+@media print {
+  .pc-discovery .pc-instrument, .pc-discovery-record > summary { display:none }
+  .pc-discovery-record::details-content { content-visibility:visible }
+}
