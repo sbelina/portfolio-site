@@ -60,3 +60,53 @@ html[data-edition="current"], .pc-site, .pc-material {
 
 /* Optical accents for the illustrative studies. No analytical scale. */
 .pc-study { --study-cyan: #92d7fd; --study-violet: #ba91ff; }
+
+/* Optical material and foregrounds scoped to the two case instruments.
+   Thread colours distinguish illustrative groups, never size or strength. */
+.pc-instrument {
+  --discovery-muted: #bbc4c9;
+  --discovery-ink: #f4f1ec;
+  --discovery-turn: #ffa472;
+  --discovery-influence: #98c8ff;
+  --discovery-agreement: #dab6ff;
+  --discovery-line: #42484a;
+  --discovery-focus: #a9deff;
+  --discovery-lead: #d6dadb;
+  --discovery-choice: #b6d8fb;
+  --discovery-projection: #171a2b90;
+  --discovery-field: #20233188;
+  --discovery-shadow: #11161b;
+  --discovery-veil: #15191be8;
+  --discovery-selected: #ffbd96;
+  --discovery-body: #d5dadb;
+  --discovery-link: #b1d6ff;
+  --discovery-mobile-choice: #b8d5ee;
+  --discovery-hover: #ffffff;
+  --discovery-ember: #ff8950;
+  --discovery-light: #eff6ff;
+  --discovery-silver: #b5c7d8;
+  --discovery-violet: #a453ff;
+  --discovery-blue: #1264ff;
+  --discovery-core: #fff0be;
+  --discovery-shade: #101418;
+  --discovery-influence-depth: #276cff;
+  --discovery-agreement-depth: #a15dff;
+  --discovery-influence-edge: #8be8ff;
+  --discovery-agreement-edge: #f38bff;
+  --discovery-agreement-ring: #ddb7ff;
+  --discovery-influence-ring: #80caff;
+  --discovery-joint: #687585;
+  --discovery-question: #ffbc91;
+  --discovery-thread-0: #ac95fd;
+  --discovery-thread-1: #6eb2fa;
+  --discovery-thread-2: #61cdc3;
+  --discovery-thread-3: #fbaf80;
+  --discovery-thread-4: #9593ff;
+  --discovery-thread-5: #8ad6eb;
+  --discovery-thread-6: #f89da2;
+  --discovery-thread-7: #9daffd;
+  --discovery-request-0: #8178c9;
+  --discovery-request-1: #6497c0;
+  --discovery-request-2: #bcb9e0;
+  --discovery-request-3: #6594a2;
+}

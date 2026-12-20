@@ -21,15 +21,24 @@ const families=[
 const records=families.flatMap(([,,,items],g)=>items.split('|').map((word,j)=>({g,j,word,count:items.split('|').length})))
 const rand=seeded(3817), pts=records.map((e,i)=>({...e,id:(i*17+3)%38,phase:rand()*TAU,tilt:rand(),size:.76+rand()*.38})).sort((a,b)=>a.id-b.id)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
-const amber='#ff8950',white='#eff6ff',silver='#b5c7d8',violet='#a453ff',blue='#1264ff',tones=['#ab77ff','#5490fd','#2bb6cd','#ff8752','#896efe','#61c8b6','#fa99ad','#73b8ff']
+// Capture the scoped palette once, outside the animation loop.
+const computed = getComputedStyle(host)
+const material = Object.fromEntries([
+  'ember','light','silver','violet','blue','core','shade','influence-depth','agreement-depth',
+  'influence-edge','agreement-edge','agreement-ring','influence-ring','joint','question',
+  ...Array.from({length:8},(_,i)=>'thread-'+i),
+  ...Array.from({length:4},(_,i)=>'request-'+i),
+].map(key=>[key,computed.getPropertyValue('--discovery-'+key).trim()]))
+const inkOf = key => material[key]
+const amber=inkOf('ember'),white=inkOf('light'),silver=inkOf('silver'),violet=inkOf('violet'),blue=inkOf('blue')
 function stroke(col,a,b=.7){c.globalAlpha=clamp(a);c.lineWidth=b;c.strokeStyle=col;c.stroke()}
 function line(x,y,X,Y,col=silver,a=.4,b=.7){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);stroke(col,a,b)}
 function dot(x,y,r,col=white,a=1){c.globalAlpha=clamp(a);c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
 function glow(x,y,r,col,a){if(a<.002)return;let z=c.createRadialGradient(x,y,0,x,y,r);z.addColorStop(0,col);z.addColorStop(.32,col+'65');z.addColorStop(1,col+'00');c.globalAlpha=clamp(a);c.fillStyle=z;c.fillRect(x-r,y-r,r*2,r*2)}
 function ring(x,y,r,col,a,b=1){c.beginPath();c.arc(x,y,r,0,TAU);stroke(col,a,b)}
-function spark(x,y,k=1){glow(x,y,S*.1,amber,.52*k);glow(x,y,18,amber,.9*k);dot(x,y,4.6,amber,k);dot(x,y,2.6,'#fff0be',k);ring(x,y,10,amber,.85*k,.9)}
+function spark(x,y,k=1){glow(x,y,S*.1,amber,.52*k);glow(x,y,18,amber,.9*k);dot(x,y,4.6,amber,k);dot(x,y,2.6,inkOf('core'),k);ring(x,y,10,amber,.85*k,.9)}
 function text(str,x,y,color=white,size=13,align='left',alpha=1,style='460',font='Spline Sans Variable'){
- c.save();c.globalCompositeOperation='source-over';c.font=style+' '+size+'px '+font+',sans-serif';c.globalAlpha=clamp(alpha);c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.shadowColor='#101418';c.shadowBlur=4;c.fillText(str,x,y);c.restore()
+ c.save();c.globalCompositeOperation='source-over';c.font=style+' '+size+'px '+font+',sans-serif';c.globalAlpha=clamp(alpha);c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.shadowColor=inkOf('shade');c.shadowBlur=4;c.fillText(str,x,y);c.restore()
 }
 
 const root=$('study'), heading=scope.querySelector('.discovery-title')
@@ -38,7 +47,7 @@ root.classList.toggle('ai',ai)
 const D=()=>c.globalCompositeOperation='lighter'
 const Z=ai ? {stage:0,f:0,chosen:-1,contrast:false} : {stage:0,a:1,b:0,last:'',prev:[1,0]}
 let w,h,S,ratio,small,anim,view,drag=null
-const wordNodes=[],verbs=[],cells=[],pal=['#ac95fd','#6eb2fa','#61cdc3','#fbaf80','#9593ff','#8ad6eb','#f89da2','#9daffd']
+const wordNodes=[],verbs=[],cells=[],pal=Array.from({length:8},(_,i)=>inkOf('thread-'+i))
 const roots=()=>pts.filter(e=>e.g===Z.f)
 const point=(i,j)=>[mix(.234,.766,i),mix(.693,.307,j)]
 function frame(){
@@ -89,7 +98,7 @@ function trust({tilt:p,map:q,a,b}){
  const phi=p*.98,sp=sin(phi),cp=cos(phi)
  const registration=[]
  for(let d=0;d<2;d++){
-   const k=d?1:-1,ans=d?b:a,col=d?'#276cff':'#a15dff',ink=d?'#8be8ff':'#f38bff'
+   const k=d?1:-1,ans=d?b:a,col=d?inkOf('influence-depth'):inkOf('agreement-depth'),ink=d?inkOf('influence-edge'):inkOf('agreement-edge')
    const focus=mix(.33,.67,ans)
    const get=(x,m)=>{
     const z=k*(.13+.036*cos(x*TAU+m*.65)+.078*(.5-ans))+.055*m
@@ -120,8 +129,8 @@ function trust({tilt:p,map:q,a,b}){
    line(x,y,xx,yy,amber,p*(1-q)*.78,1.18)
    line(x,y,x,h*.235,silver,p*(1-q)*.59,.85)
    line(xx,yy,xx,h*.77,silver,p*(1-q)*.59,.85)
-   dot(x,y,3.5,white,p);ring(x,y,8,'#ddb7ff',p*(1-q),1.3)
-   ring(xx,yy,7,'#80caff',p*(1-q),1.3);dot(xx,yy,3.5,white,p)
+   dot(x,y,3.5,white,p);ring(x,y,8,inkOf('agreement-ring'),p*(1-q),1.3)
+   ring(xx,yy,7,inkOf('influence-ring'),p*(1-q),1.3);dot(xx,yy,3.5,white,p)
  }
  if(q>0){
    const L=w*.234,R=w*.766,T=h*.307,B=h*.693
@@ -131,7 +140,7 @@ function trust({tilt:p,map:q,a,b}){
      line(L,mix(T,B,f),R,mix(T,B,f),silver,(i%8?.21:.76)*q,.7)
    }
    line(x0,T,x0,B,violet,q,1.63);line(L,y0,R,y0,blue,q,1.63)
-   for(let i of [L,R])for(let j of [T,B]){dot(i,j,5,'#687585',q*.51);ring(i,j,7,white,.78*q)}
+   for(let i of [L,R])for(let j of [T,B]){dot(i,j,5,inkOf('joint'),q*.51);ring(i,j,7,white,.78*q)}
    spark(x0,y0,q)
  }
  // Keep optical material behind the two voices, including when magnified.
@@ -264,7 +273,7 @@ function enterprise(v){
   const y1=selected?offset(e,list):y
   const pick=selected?1:0
   const fade=1-L*(1-pick)
-  const hue=pal[e.g],originTone=['#8178c9','#6497c0','#bcb9e0','#6594a2'][e.id%4]
+  const hue=pal[e.g],originTone=inkOf('request-'+(e.id%4))
   let left=mix(x,.082+.035*sin(e.id),L*pick),top=mix(y,y1,L*pick)
   left=mix(left,.48+e.tilt*.46,O*(1-pick))
   left=mix(left,.082,W);top=mix(top,.079+.84*e.id/37,W)
@@ -317,7 +326,7 @@ function enterprise(v){
    if(K>0){
     c.beginPath();c.moveTo(.41*w,.92*h);c.quadraticCurveTo(.57*w,.92*h,.638*w,.793*h);c.setLineDash([4,5]);stroke(amber,K,.98);c.setLineDash([])
     ring(.638*w,.793*h,4,amber,K)
-    text(families[other.g][0]+'?',w*.68,h*.80,'#ffbc91',small?16:27,'left',K,'italic 470','Montserrat Variable')
+    text(families[other.g][0]+'?',w*.68,h*.80,inkOf('question'),small?16:27,'left',K,'italic 470','Montserrat Variable')
    }
  }
  for(let i=0;i<8;i++)if(W>.05){
