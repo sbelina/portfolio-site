@@ -12,70 +12,60 @@ const pages = async (dir = 'dist'): Promise<string[]> => (await Promise.all((awa
   return entry.isDirectory() ? pages(full) : Promise.resolve(entry.name.endsWith('.html') ? [full] : [])
 }))).flat()
 
-test('the proposals figure draws 38 proposals and 8 alike areas, with no invented group sizes, readable without JavaScript', async ({ browser }) => {
+test('the eight task readings trace all 38 invented examples with their qualification, without scripts', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const page = await context.newPage()
-    await page.goto(`${origin}/investigations/enterprise-ai/`)
-    const figure = page.getByRole('region', { name: 'From proposals to problems' })
-    await expect(figure.getByRole('img', { name: '38 separate proposals' }).locator('.case-dot')).toHaveCount(38)
-    const areas = figure.getByRole('list', { name: 'Eight shared challenge areas' })
-    await expect(areas.getByRole('listitem')).toHaveText(Array.from({ length: 8 }, (_, index) => `Challenge area ${index + 1}`))
-    // Nothing inside an area can be counted: the record does not say how many proposals each holds.
-    await expect(areas.locator('.case-dot, svg, [style*="width"]')).toHaveCount(0)
-    const sizes = await areas.getByRole('listitem').evaluateAll(items => items.map(item => Math.round(item.getBoundingClientRect().height)))
-    expect(new Set(sizes).size, `area heights ${sizes}`).toBe(1)
-    await expect(figure.locator('.case-visual-caption')).toContainText('how many proposals each area holds, and the areas’ names, are not published')
-    await expect(figure.locator('.case-visual-count')).toHaveText('8 challenge areas, from 38 proposals')
+    await page.goto(origin + '/investigations/enterprise-ai/')
+    await expect(page.locator('#proposals-title + p')).toContainText('The names, wording, membership and sizes below are invented.')
+    const groups = page.locator('.case-interpretations details')
+    await expect(groups).toHaveCount(8)
+    const terms: string[] = []
+    for (const group of await groups.all()) {
+      await group.locator('summary').press('Enter')
+      await expect(group.locator('p strong')).toContainText(/Would .+ belong/)
+      await expect(group.locator('ul')).toBeVisible()
+      terms.push(...await group.locator('li strong').allTextContents())
+    }
+    expect(terms).toHaveLength(38)
+    expect(new Set(terms).size).toBe(38)
   } finally { await context.close() }
 })
 
-test('the proposals figure switches views by keyboard, says so in one line, and its number is plain text', async ({ page }) => {
-  await page.goto(`${origin}/investigations/enterprise-ai/`)
-  const figure = page.getByRole('region', { name: 'From proposals to problems' })
-  await expect(figure.getByRole('list', { name: 'Eight shared challenge areas' })).toBeVisible()
-  const status = figure.locator('[aria-live="polite"]')
-  // Nothing is announced on arrival; a change of view is announced as one sentence, not as eight list items.
-  await expect(status).toHaveText('')
-  await figure.getByRole('radio', { name: 'One by one' }).focus()
-  await page.keyboard.press('Space')
-  await expect(figure.getByRole('img', { name: '38 separate proposals' })).toBeVisible()
-  await expect(figure.getByRole('list', { name: 'Eight shared challenge areas' })).toHaveCount(0)
-  await expect(status).toHaveText('Showing 38 separate proposals.')
-  await expect(status.locator('li, [role="img"]')).toHaveCount(0)
-  // A count that ticked from 38 proposals to 8 areas changed units mid-count; nothing on the page counts now.
-  await expect(page.locator('.pc-count, [data-count]')).toHaveCount(0)
-  await expect(figure.locator('.case-visual-number')).toHaveText('8')
+test('keyboard synthesis announces the change while retaining the recorded units', async ({page}) => {
+  await page.goto(origin + '/investigations/enterprise-ai/')
+  const instrument = page.locator('.pc-instrument')
+  await expect(instrument.locator('#words button:visible')).toHaveCount(38)
+  await instrument.locator('#words button').filter({hasText:'Directory'}).press('Enter')
+  await expect(instrument.locator('#status')).toContainText('Directory')
+  await instrument.locator('#next').press('Enter')
+  await instrument.locator('#alternate').press('Space')
+  await expect(instrument.locator('#status')).toContainText('glossary')
+  await instrument.locator('#next').press('Enter')
+  await expect(instrument.locator('#verbs button:visible')).toHaveCount(8)
+  await expect(instrument.locator('#status')).toContainText('Eight illustrative challenges')
+  await expect(instrument.locator('#status li, #status img, .pc-count')).toHaveCount(0)
 })
 
-test('the case-header structures draw no invented sample or group sizes, in the header and the gallery thumbnails', async ({ page }) => {
-  // Enterprise AI's drawing is its case header and its card on Work (the homepage does not feature it).
-  for (const url of ['/investigations/enterprise-ai/', '/investigations/']) {
-    await page.goto(`${origin}${url}`)
-    const drawing = page.locator('svg:has([data-area])').first()
-    // Thirty-eight proposals and eight alike areas, as recorded; no proposal is joined to an area, none is singled out.
-    await expect(drawing.locator('[data-proposal]'), url).toHaveCount(38)
-    await expect(drawing.locator('[data-area]'), url).toHaveCount(8)
-    expect(new Set(await drawing.locator('[data-area]').evaluateAll(areas => areas.map(area => area.getAttribute('r')))).size, url).toBe(1)
-    await expect(drawing.locator('.pc-legend-turn, .pc-legend-thread[stroke-dasharray]'), url).toHaveCount(0)
-    await expect(drawing.locator('path.pc-legend-thread'), url).toHaveCount(1)
+test('the illustrated links and curves stay distinct from measurements in each compact reading', async ({page}) => {
+  await page.goto(origin + '/investigations/')
+  const proposals = page.locator('.work-edition [data-plate="enterprise-ai"]')
+  await expect(proposals).toContainText('group sizes and connections here are illustrative')
+  await expect(proposals.locator('ellipse[rx="12"]')).toHaveCount(38)
+  await expect(proposals.locator('path')).toHaveCount(38)
+  await expect(proposals.locator('circle[r="16"]')).toHaveCount(8)
+  await expect(page.locator('[data-plate="telematics"]')).toContainText('do not encode scores')
+  const readings = page.locator('[data-plate="telematics"] p')
+  await expect(readings).toContainText('SUS ≈ 70, 0 to 100')
+  await expect(readings).toContainText('NPS ≈ −20, −100 to 100')
+  for (const path of ['/investigations/', '/#inquiry-brand-research']) {
+    await page.goto(origin + path)
+    const plate = page.locator('[data-plate="brand-research"]')
+    await expect(plate).toContainText('not survey results')
+    await expect(plate.locator('path')).toHaveCount(86)
   }
-  // Trust: two separate scales and no plotted points (the case publishes no individual responses), in its header,
-  // on Work and on the homepage, which features it.
-  await page.goto(`${origin}/investigations/brand-research/`)
-  await expect(page.locator('.investigation-visual')).toContainText('Two separate scales')
-  await expect(page.locator('svg.investigation-visual__structure path')).not.toHaveCount(0)
-  await expect(page.locator('svg.investigation-visual__structure circle')).toHaveCount(0)
-  for (const url of ['/investigations/', '/']) {
-    await page.goto(`${origin}${url}`)
-    const thumb = page.locator('.pc-thumb').filter({ hasText: 'Two separate scales' })
-    await expect(thumb, url).toHaveCount(1)
-    await expect(thumb.locator('svg path'), url).not.toHaveCount(0)
-    await expect(thumb.locator('svg circle'), url).toHaveCount(0)
-  }
-  await page.goto(`${origin}/investigations/telematics/`)
-  await expect(page.locator('.investigation-visual')).toContainText('measure different things')
-  await expect(page.locator('.investigation-visual')).not.toContainText('unconnected')
+  await page.goto(origin + '/investigations/brand-research/')
+  await expect(page.locator('.pc-study')).toContainText('Neither answer establishes a cause or represents a respondent')
 })
 
 test('the retired count leaves nothing behind in source or output', async ({ browserName }) => {
@@ -117,5 +107,5 @@ test('rights and alt register: every image is first-party with real alt text, an
   }
   // The register (DEC-09, updated in DEC-13, the field studies record and the living spiral record, which also
   // registers the question field's stills) lists these page images; a new one needs its own source, rights and alt record.
-  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/questions/portrait.svg', '/art/questions/wide.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
+  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/questions/portrait.svg', '/art/questions/wide.svg', '/art/spiral/inquiry.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
 })

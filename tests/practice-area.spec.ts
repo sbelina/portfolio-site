@@ -16,6 +16,7 @@ for (const [path, root] of pages) {
     try {
       const page = await context.newPage()
       await page.goto(origin + path)
+      if (path === '/') await page.locator('.hire-more > summary').press('Enter')
       const articles = page.locator(root + ' article')
       await expect(articles).toHaveCount(areas.length)
       for (const [index, area] of areas.entries()) {
@@ -53,6 +54,7 @@ for (const [path, root] of pages) {
 
   test(`disclosures stay independent and hold the reading position on ${path}`, async ({ page, browserName }) => {
     await page.goto(origin + path)
+    if (path === '/') await page.locator('.hire-more > summary').press('Enter')
     await page.evaluate(() => document.fonts.ready)
     const summaries = page.locator(root + ' summary')
     for (const i of [0, 2, 2, 4]) {
@@ -81,6 +83,7 @@ for (const [path, root] of pages) {
 for (const [path, root] of pages) {
   test(`returning from a method restores its disclosure and focused link on ${path}`, async ({ page }) => {
     await page.goto(origin + path)
+    if (path === '/') await page.locator('.hire-more > summary').press('Enter')
     await page.evaluate(() => document.fonts.ready)
     const item = page.locator(root + ' article').nth(2)
     await item.locator('summary').press('Enter')

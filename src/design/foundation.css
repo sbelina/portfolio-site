@@ -22,8 +22,10 @@
 
 @import './destinations.css';
 @import './employment.css';
+@import './hiring-opening.css';
 @import './practice-area.css';
 @import './career.css';
+@import './plates.css';
 
 html[data-edition="current"] { scroll-behavior: auto; scroll-padding-top: calc(var(--site-header-height, 0px) + 1rem); }
 html[data-edition="current"] body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
@@ -376,7 +378,7 @@ html[data-edition="current"] body { margin: 0; min-width: 320px; background: var
   .build-index > .pc-hero .pc-living-caption { position: absolute; z-index: 2; top: var(--space-5); right: var(--hero-inset); max-width: 16rem; text-align: right; }
 }
 .build-index .pc-section-heading { margin-bottom: 1.5rem; }
-.pc-main .pc-lead, .pc-main .pc-cta-lead, .pc-main .pc-pattern-lead { font-size: 1.25rem; line-height: 1.55; }
+.pc-main .pc-lead, .pc-main .pc-pattern-lead { font-size: 1.25rem; line-height: 1.55; }
 /* On phones the hero lead steps down under the H1. */
 @media (max-width: 540px) {
   .pc-main .pc-hero .pc-lead { font-size: 1.0625rem; line-height: 1.55; }

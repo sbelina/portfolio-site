@@ -32,7 +32,7 @@
   .pc-spiral-stage { position: relative; min-width: 0; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper); }
   .pc-spiral-stage picture, .pc-spiral-still, .pc-spiral-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .pc-spiral-still { object-fit: cover; object-position: 74% 50%; }
-  .pc-spiral-canvas { display: none; touch-action: pan-y; cursor: grab; }
+  .pc-spiral-canvas { display: none; touch-action: pan-y pinch-zoom; cursor: grab; }
   .pc-spiral-canvas:active { cursor: grabbing; }
   .pc-spiral-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
   .pc-spiral[data-mode="live"] .pc-spiral-canvas { display: block; }

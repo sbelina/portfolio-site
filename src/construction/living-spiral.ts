@@ -303,12 +303,19 @@ export const viewpointPitch = (viewpoint: SpiralStudies['viewpoint'], zone: Zone
  * `currents`, `local` and `light` are the studies' blends; `opening` is the Possibilities lens's experiment in form (1: none).
  */
 export type SpiralView = {
+  inquiry?: boolean
   t: number; yaw: number; pitch: number; zoom: number; focus: number; shape: number; lens: SpiralLens; path: string | null; zone: ZoneId | null; conditions: Conditions; moving: boolean
   crest: number; returns: number; currents: number; local: number; light: number; opening: number
 }
 export const spiralRest = (form: Form = 'cone', studies: SpiralStudies = SPIRAL_DEFAULTS): SpiralView => ({ t: 0, yaw: -.1, pitch: viewpointPitch(studies.viewpoint, null), zoom: WHOLE.zoom, focus: WHOLE.focus, shape: form === 'vortex' ? 1 : 0, lens: 'structure', path: null, zone: null, conditions: neutralConditions, moving: false, ...studyBlend(studies), opening: 1 })
 export function zoneCamera(zone: ZoneId | null): ZoneCamera { return zone ? ZONES[zone] : WHOLE }
-const radiusOf = (view: SpiralView, h: number) => spiralRadius(view.shape, h, view.crest, view.opening)
+// The Home exposure reads the cone from its wide rim toward its open waist.
+// Sample the same profile for marks, the optical surface and hit positions. Height
+// still means inquiry zone. Bearings and the site records never change.
+const homeExposure = (v: SpiralView) => v.inquiry && v.lens === 'structure'
+const radiusOf = (view: SpiralView, h: number) => homeExposure(view)
+  ? 1.34 * spiralRadius(view.shape, 1 - (1 - PROFILES.cone.waistAt) * h, view.crest, view.opening) - .12
+  : spiralRadius(view.shape, h, view.crest, view.opening)
 
 /**
  * A strand's local clock τ(t) (PC-WD-04 §6.4): its own rate plus a bounded wobble whose amplitude times frequency is
@@ -336,9 +343,10 @@ export const DISTANCE = 4.6
 export const NEAR = .4
 /** The camera, as the living field's (yaw, then pitch, then a gentle perspective), centred on the view's focus height; writes [x, y, depth, scale]. */
 export function spiralProjector(view: SpiralView, stage: Stage) {
-  const cosY = Math.cos(view.yaw), sinY = Math.sin(view.yaw), cosP = Math.cos(view.pitch), sinP = Math.sin(view.pitch), k = stage.scale * view.zoom, fy = BASE_Y - view.focus * HEIGHT
+  const home = homeExposure(view), pitch = home ? view.pitch - .115 : view.pitch
+  const cosY = Math.cos(view.yaw), sinY = Math.sin(view.yaw), cosP = Math.cos(pitch), sinP = Math.sin(pitch), k = stage.scale * view.zoom * (home ? .958 : 1), fy = BASE_Y - view.focus * HEIGHT
   return (x: number, y: number, z: number, out: Float64Array) => {
-    const yy0 = y - fy, xx = x * cosY + z * sinY, z0 = -x * sinY + z * cosY
+    const yy0 = y - fy - (home ? .225 : 0), xx = x * cosY + z * sinY, z0 = -x * sinY + z * cosY
     const yy = yy0 * cosP - z0 * sinP, zz = yy0 * sinP + z0 * cosP, p = DISTANCE / Math.max(NEAR, DISTANCE + zz)
     out[0] = stage.cx + xx * k * p; out[1] = stage.cy + yy * k * p; out[2] = zz; out[3] = p
   }
@@ -454,7 +462,44 @@ const ZONE_SPANS = zoneIds.map(id => [ZONES[id].from, ZONES[id].to] as const)
  * (rising and emitted particles); the threads that return to the bed; and the emphasized trajectory or, in the
  * Relationships lens, the reading paths. In the Possibilities lens, the baseline's outline while an experiment in form is shown.
  */
+function inquiryLight(view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail) {
+  const project = spiralProjector(view, stage)
+  const { xy, p, q } = scratch
+  const fine = detail.filaments
+  const light = Math.max(.66, Math.min(1.22, stage.scale / 195))
+  // Two rulings of a single surface. Phase changes optical density, never the
+  // number, placement or strength of the relationships in the other lenses.
+  function trace(phase: number, turns: number, spread: number, n: number) {
+    for (let j = 0; j <= n; j++) {
+      const h = j / n, theta = phase + turns * h + (spread < 1 ? .72 * Math.sin(h * TAU + phase * .36) : 0) + view.t * SPIN
+      spiralPointAt(view, h, theta, spread, 0, q)
+      project(q[0], q[1], q[2], p)
+      xy[2*j] = p[0]; xy[2*j+1] = p[1]
+    }
+    return n + 1
+  }
+  for (let i = 0; i < fine * 2; i++) {
+    const u = (i % fine) / (fine - 1), outward = i < fine
+    const n = trace((outward ? 2.8 : .2) + u * 5.55, outward ? 5.55 - 4*u : -3.95 - 1.8*u, .98, detail.samples)
+    sink.line(xy, n, outward ? (u < .68 ? 0 : 1) : (u < .58 ? 2 : 0), .76 * light, .20 + .24 * Math.sin(Math.PI*u))
+  }
+  // A quiet return and one uninterrupted inquiry. Same samples in the print,
+  // paused and moving renderings. Only the live camera changes with input.
+  const back = trace(2.85, -TWIST * .68, .91, detail.samples)
+  sink.line(xy, back, TONE.measure, 1.45 * light, .89)
+  const n = trace(3.64, TWIST * .78, 1, detail.samples * 2)
+  sink.line(xy, n, TONE.turn, 3.5 * light, .55)
+  sink.line(xy, n, TONE.turn, 2.1 * light, 1)
+  sink.line(xy, n, TONE.core, .7 * light, .84)
+  for (const i of [0, n - 1]) {
+    sink.haze(xy[2*i], xy[2*i+1], 24 * light, TONE.turn, 2)
+    sink.dot(xy[2*i], xy[2*i+1], 3 * light, TONE.turn, 1)
+    sink.dot(xy[2*i], xy[2*i+1], 1.5 * light, TONE.core, 1)
+  }
+}
+
 export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail = SPIRAL_DETAIL.full) {
+  if (homeExposure(view)) return inquiryLight(view, stage, sink, detail)
   const project = spiralProjector(view, stage), p = scratch.p, q = scratch.q, xy = scratch.xy
   const { lens, t, conditions: c } = view
   const shift = Math.floor(clamp(c.temp, 0, 1) * 3), hue = (n: number) => (n + shift) % 12
@@ -774,8 +819,8 @@ const n1 = (x: number) => (Math.round(x * 10) / 10).toString()
  * `over` lets another figure built on the spiral (the question field) draw its own marks in place of the registered
  * points, in the lens it chooses.
  */
-export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId, over?: { lens: SpiralLens; draw: (view: SpiralView, stage: Stage, sink: SpiralSink) => void }): string {
-  const frame = SPIRAL_STILLS[still], { width, height } = frame, stage = spiralStage(width, height, frame.composition, frame.region)
+export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId, over?: { lens: SpiralLens; draw: (view: SpiralView, stage: Stage, sink: SpiralSink) => void }, inquiry = false): string {
+  const frame = inquiry ? {width: 600, height: 520, composition: 'narrow' as const, region: undefined} : SPIRAL_STILLS[still], { width, height } = frame, stage = spiralStage(width, height, frame.composition, frame.region)
   const fill = palette.tones.map(hex), defs: string[] = [], shapes: string[] = [], dots = new Map<string, string[]>()
   const flush = () => { for (const [style, parts] of dots) shapes.push(`<path ${style} d="${parts.join('')}"/>`); dots.clear() }
   const sink: SpiralSink = {
@@ -804,9 +849,10 @@ export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still
     ring(x, y, r, tone, w, alpha) { flush(); shapes.push(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="none" stroke="${fill[tone]}" stroke-width="${n1(w)}" stroke-opacity="${alpha.toFixed(2)}"/>`) },
   }
   const view = over ? { ...spiralRest(), lens: over.lens } : spiralRest()
+  view.inquiry = inquiry
   renderSpiral(model, view, stage, sink, SPIRAL_DETAIL.still)
   flush()
-  if (over) over.draw(view, stage, sink); else renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)
+  if (over) over.draw(view, stage, sink); else if (!inquiry) renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)
   flush()
   const lift = `<radialGradient id="lift" cx="${n1(stage.cx / width)}" cy="${n1(stage.cy / height)}" r=".6"><stop offset="0" stop-color="${hex(palette.lift)}"/><stop offset="1" stop-color="${hex(palette.ground)}"/></radialGradient>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" data-revision="${model.revision}"><defs>${lift}${defs.join('')}</defs><rect width="${width}" height="${height}" fill="url(#lift)"/>${shapes.join('')}</svg>`

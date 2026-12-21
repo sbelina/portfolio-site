@@ -43,28 +43,36 @@ export function usePublicHeader() {
   return { header, compactHeader, headerMeasured, oversizedHeader }
 }
 
-export function useInitialFragment(home = false) {
+export function useInitialFragment(scope: 'home' | 'reading' | 'page' = 'page') {
+  const home = scope === 'home'
+  const reading = scope === 'reading'
   // Both the header and the live field can settle after native fragment navigation.
   // Follow their layout only until the visitor takes control. Preserve browser Back restoration.
   useEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     const hash = location.hash
-    if (!hash || (home && hash !== '#selected-work' && !hash.startsWith('#inquiry-') && hash !== '#spiral-reading') || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
+    if (!hash || (home && !['#selected-work', '#spiral-reading', '#pc-capabilities-title', '#pc-areas-title', '#contact'].includes(hash) && !hash.startsWith('#inquiry-')) || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
     const section = document.getElementById(hash.slice(1))
-    const header = document.querySelector('.pc-header')
-    const hero = document.querySelector(home ? '.pc-hero' : '.pc-spiral-band')
+    const header = document.querySelector(reading ? '.reading-site-header' : '.pc-header')
+    // A reading can change height twice, when the static overview folds and
+    // when an optional instrument loads. Its header is in normal flow.
+    const content = document.querySelector(reading ? '#reading-main' : home ? '.hire, .pc-hero' : '.pc-spiral-band')
+    // On Experiments the full text reading above the introduction folds
+    // when its interactive equivalent arrives, even after the header has left.
+    const field = hash === '#intro-piece-title' ? document.getElementById('connections-field') : null
     if (!section || !header) return
     const observer = new ResizeObserver(() => {
-      if (header.getBoundingClientRect().bottom > 0 && location.hash === hash)
+      if ((reading || field || header.getBoundingClientRect().bottom > 0) && location.hash === hash && section.getClientRects().length)
         section.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
     observer.observe(header)
-    if (hero) observer.observe(hero)
+    if (content) observer.observe(content)
+    if (field) observer.observe(field)
     const controller = new AbortController()
     const cancel = () => { observer.disconnect(); controller.abort() }
     for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange', 'pagehide']) {
       window.addEventListener(event, cancel, { signal: controller.signal, passive: true })
     }
     return cancel
-  }, [home])
+  }, [home, reading])
 }

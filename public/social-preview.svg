@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Producing Curiosity — Sami Belina, Human Systems Strategist &amp; Applied Polymath</title>
+  <title id="title">Producing Curiosity — Sami Belina, Applied Research &amp; Systems Strategy</title>
   <desc id="description">I investigate what exists to discover what else is possible. Increasing understanding, effectiveness, and adaptability in complex systems. Applied research, process and service design, technology assessment, and change enablement. Test. Show. Enable. Temporary typographic asterisk pending final owner artwork.</desc>
   <!-- Colours mirror src/design/tokens.css (tests/palette.spec.ts); scripts/render-social-preview.ts renders the PNG with the live tokens and the site's fonts. -->
   <style>
@@ -7,19 +7,21 @@
     text { font-family: 'Spline Sans', 'Spline Sans Variable', Arial, sans-serif } .head { font-family: 'Montserrat', 'Montserrat Variable', Arial, sans-serif }
   </style>
   <rect class="paper" width="1200" height="630"/>
-  <g class="ink">
-    <text x="70" y="100" font-size="36" font-weight="600"><tspan class="signal">*</tspan> Producing Curiosity</text>
-    <text x="70" y="160" font-size="20"><tspan class="ink">Sami Belina</tspan><tspan class="muted"> · Human Systems Strategist &amp; Applied Polymath</tspan></text>
-    <g class="head" font-size="44" font-weight="500" letter-spacing="-1">
-      <text class="head" x="70" y="256">I investigate what exists</text>
-      <text class="head" x="70" y="312">to <tspan class="signal">discover</tspan> what else is possible.</text>
+  <g class="ink" transform="translate(310 0)">
+    <text y="74" font-size="34" font-weight="600"><tspan class="signal">*</tspan> Producing Curiosity</text>
+    <text y="117" font-size="22"><tspan class="ink">Sami Belina</tspan><tspan class="muted"> · Applied Research &amp; Systems Strategy</tspan></text>
+    <g class="head" font-size="45" font-weight="500" letter-spacing="-1">
+      <text y="205">I investigate what exists</text>
+      <text y="261">to <tspan class="signal">discover</tspan> what else</text>
+      <text y="317">is possible.</text>
     </g>
     <g class="muted" font-size="24">
-      <text x="70" y="400">Increasing understanding, effectiveness, and adaptability</text>
-      <text x="70" y="432">in complex systems.</text>
+      <text y="382">Increasing understanding, effectiveness,</text>
+      <text y="414">and adaptability in complex systems.</text>
     </g>
-    <path class="line" d="M70 505H1130"/>
-    <text class="muted" x="70" y="560" font-size="20">Applied research · Process &amp; service design · Technology assessment · Change enablement</text>
-    <text x="1130" y="560" font-size="20" text-anchor="end">Test. Show. Enable.</text>
+    <path class="line" d="M0 458H580"/>
+    <text class="muted" y="501" font-size="22">Applied research · Process &amp; service design ·</text>
+    <text class="muted" y="532" font-size="22">Technology assessment · Change enablement</text>
+    <text y="588" font-size="24" font-weight="600">Test. Show. Enable.</text>
   </g>
 </svg>

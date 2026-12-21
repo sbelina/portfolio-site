@@ -63,8 +63,9 @@ test('case visuals keep their full meaning without JavaScript and switch with na
     await page.goto(`${origin}/investigations/brand-research/`)
     await expect(page.locator('.case-visual-card')).toHaveCount(2)
     await page.goto(`${origin}/investigations/enterprise-ai/`)
-    await expect(page.getByRole('img', { name: '38 separate proposals' })).toBeVisible()
-    await expect(page.getByRole('list', { name: 'Eight shared challenge areas' }).getByRole('listitem')).toHaveCount(8)
+    await expect(page.locator('.case-interpretations summary')).toHaveCount(8)
+    await expect(page.locator('.case-interpretations ul li')).toHaveCount(38)
+    await expect(page.locator('#proposals-title + p')).toContainText('invented')
   } finally { await staticContext.close() }
   const context = await browser.newContext({ reducedMotion: 'reduce' })
   try {
@@ -83,7 +84,7 @@ test('Field Notes keeps the writing from the previous edition, without date call
   for (const id of ['the-bends', 'calculus-of-syntax', 'conjunction-conjecture', 'tool-vs-toy', 'mundane-evidence', 'archive-wage', 'archive-left']) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1)
   await expect(page.locator('#earlier-work')).not.toContainText(/\b20\d{2}\b/)
   const navigation = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link')
-  await expect(navigation).toHaveText(['Work', 'Practice', 'Notes', 'Experiments*', 'About', 'Work with me', 'Contact'])
+  await expect(navigation).toHaveText(['Work', 'Practice', 'About', 'Explore', 'Contact'])
 })
 
 test('readers find the work by the words they use: Work, case studies, setting and kind of work', async ({ page, request }) => {
@@ -99,8 +100,8 @@ test('readers find the work by the words they use: Work, case studies, setting a
   // "Claims" alone reads as claims-as-assertions on an evidence site; it never labels the work.
   await page.goto(`${origin}/`)
   // On the homepage the professional descriptor qualifies it: "Claims process evaluation", never "Claims" alone.
-  await expect(page.locator('.pc-selected-list h3').first()).toHaveText('Claims process evaluation, redesign and change enablement')
-  for (const label of await page.locator('.pc-selected-list h3, .pc-pattern-pairs .pc-kicker, .pc-hero a').allInnerTexts()) expect(label.trim()).not.toMatch(/^claims$/i)
+  await expect(page.locator('.hire-stories h3').first()).toHaveText('The paperwork arrived. Was it complete?')
+  for (const label of await page.locator('.hire-stories h3, .pc-pattern-pairs .pc-kicker, .hire a').allInnerTexts()) expect(label.trim()).not.toMatch(/^claims$/i)
 })
 
 test('cases comparing two propositions show their before and after near the top, in their own words, without JavaScript', async ({ browser }) => {
@@ -114,13 +115,13 @@ test('cases comparing two propositions show their before and after near the top,
       await expect(figure.locator('[data-state="before"] .pc-ba-pair')).toContainText('was treated as')
       await expect(figure.locator('[data-state="after"] .pc-ba-pair')).toContainText('is not')
     }
-    for (const [slug, left, relation, right] of [
-      ['enterprise-ai', '38 proposals', 'grouped into', '8 challenge areas'],
-      ['knowledge-binder', 'Scattered sources', 'gathered in', 'One place to look'],
-      ['operational-friction', 'Typed by hand', 'replaced by', 'Typed once'],
+    for (const [slug, left, right] of [
+      ['enterprise-ai', '38 proposals', '8 challenge areas'],
+      ['knowledge-binder', 'Scattered sources', 'One place to look'],
+      ['operational-friction', 'Typed by hand', 'Typed once'],
     ]) {
       await page.goto(`${origin}/investigations/${slug}/`)
-      await expect(page.locator('.investigation-visual__labels .pc-relation')).toHaveText(relation)
+      await expect(page.locator('.pc-ba figcaption')).toHaveCount(2)
       await expect(page.locator('.pc-ba-pair')).toHaveText([left, right])
       await expect(page.locator('.pc-ba-sign')).toHaveCount(0)
     }

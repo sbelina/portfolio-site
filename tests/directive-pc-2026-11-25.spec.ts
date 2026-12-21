@@ -31,7 +31,8 @@ test('without JavaScript, Work lists all nine cases with problem, my part, what 
 test('the practice-area filter is optional, keyboard operable, announces its count and keeps state in the address', async ({ page }) => {
   await page.goto(`${origin}/investigations/`)
   await expect(page.locator('.reading-cards > li')).toHaveCount(9)
-  const filter = page.getByRole('group', { name: /Show work by practice area/ })
+  const filter = page.locator('details.reading-filter')
+  await filter.locator('summary').press('Enter')
   await filter.getByRole('button', { name: /Process & Program Evaluation/ }).focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/\?area=process-evaluation$/)
@@ -47,12 +48,12 @@ test('the practice-area filter is optional, keyboard operable, announces its cou
 test('the homepage orients first: identity, tagline, explore and work-with-me actions, practice areas and three pathways', async () => {
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain('Increasing understanding, effectiveness, and adaptability in complex systems.')
-  expect(home).toMatch(/href="\/investigations\/"[^>]*>See the case studies/)
+  expect(home.replaceAll('<!-- -->', '')).toMatch(/href="\/investigations\/"[^>]*>See all 9 case studies/)
   expect(home).toContain('>Work with me')
   for (const area of practiceAreas) expect(home).toContain(`href="/investigations/?area=${area.id}"`)
   for (const reason of ['employment', 'organization', 'research']) expect(home).toContain(`href="/contact/?reason=${reason}"`)
   // No résumé link until an approved file exists.
-  expect(home).not.toContain('View my résumé')
+  expect(home).toContain('View résumé')
 })
 
 test('Contact asks why, adapts its prompt, says it prepares an email, never claims delivery, and links to About', async ({ page }) => {

@@ -440,8 +440,16 @@ test('Pause holds the frame and Play resumes; off screen and in a hidden tab not
     await live(page)
     const pause = page.locator('.pc-living-tools button').first()
     if (await moving(page)) {
-      const a = await frame(page); await page.waitForTimeout(300)
-      expect(await frame(page), 'moving').not.toBe(a)
+      const a = await frame(page)
+      // The renderer may exhaust its frame budget between the two samples
+      // on a slow host. A still frame is valid only with the public pause
+      // state and its explanation. A frozen field claiming to play must fail.
+      await expect.poll(async () => {
+        if (await frame(page) !== a) return true
+        return await field(page).getAttribute('data-cause') === 'frame-budget'
+          && await pause.innerText() === 'Play'
+          && await page.locator('.pc-living-motion').innerText() === fieldCopy.slow
+      }, { message: 'render another frame or surface the frame-budget pause' }).toBe(true)
     }
     await hold(page)
     const held = await frame(page); await page.waitForTimeout(400)

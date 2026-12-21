@@ -34,6 +34,7 @@ test('each period lands on its dated evidence, with the same attributed contribu
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const era of newestFirst) {
     await page.goto(origin)
+    await page.locator('.hire-more > summary').press('Enter')
     await page.locator(`[data-era="${era.id}"] h3 a`).press('Enter')
     const target = page.locator('#career-era-' + era.id)
     await expect(target).toBeFocused()
@@ -52,6 +53,7 @@ test('each period lands on its dated evidence, with the same attributed contribu
 test('the overview and paired Practice stages retain accessible reading paths', async ({ page }) => {
   for (const [path, section] of [['/', '.pc-career-brief'], ['/practice/', '[aria-labelledby="practice-outputs-title"]']]) {
     await page.goto(origin + path)
+    if (path === '/') await page.locator('.hire-more > summary').press('Enter')
     await expect(page.locator(section)).toBeVisible()
     const result = await new AxeBuilder({ page }).include(section).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()
     expect(result.violations).toEqual([])

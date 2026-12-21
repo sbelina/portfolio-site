@@ -59,6 +59,18 @@ test('each study changes only its local condition and offers a way back', async 
   ]) {
     await page.goto(site + '/investigations/' + slug + '/')
     const study = page.locator('.pc-study')
+    if (slug === 'brand-research') {
+      // Compare interactive readings. The static text pre-dates the two radio groups.
+      const little = study.getByLabel('Little', { exact:true })
+      await expect(little).toBeChecked()
+      const initial = await study.innerText()
+      await study.getByLabel('Strong', { exact:true }).press('Space')
+      await expect(study).toContainText(phrase)
+      await little.press('Space')
+      await expect(little).toBeChecked()
+      await expect(study).toHaveText(initial, {useInnerText:true})
+      continue
+    }
     const selection = study.getByRole('button')
     await expect(selection.first()).toHaveAttribute('aria-pressed', 'true')
     const initial = await study.innerText()

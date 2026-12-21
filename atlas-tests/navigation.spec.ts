@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 
 const atlas='/lab/atlas/'
 const hub='/lab/'
-const label='Experiments — experimental'
+const label='Explore'
 const atlasLabel='Atlas of Inquiry — experimental'
 
 test('current primary menus expose one native experimental Observatory link in initial HTML',async({browser,baseURL})=>{
@@ -12,9 +12,11 @@ test('current primary menus expose one native experimental Observatory link in i
     for(const route of ['/','/investigations/','/patterns/','/practice/','/system/',hub,atlas,`${atlas}text/`,'/lab/edge-case/','/missing-atlas-page/']){
       const response=await page.goto(route);expect(response?.status()).toBe(route.startsWith('/missing')?404:200)
       const nav=page.getByRole('navigation',{name:'Primary navigation',exact:true})
-      await expect(nav.getByRole('link')).toHaveCount(7)
+      const destinations=['/investigations/','/practice/','/about/','/lab/','/contact/']
+      if(route==='/') destinations.push('/resume/')
+      expect(await nav.getByRole('link').evaluateAll(links=>links.map(link=>link.getAttribute('href')))).toEqual(destinations)
       const link=nav.getByRole('link',{name:label,exact:true})
-      await expect(link).toHaveText('Experiments*');await expect(link).toHaveAttribute('href',hub)
+      await expect(link).toHaveText('Explore');await expect(link).toHaveAttribute('href',hub)
       expect(await link.evaluate(element=>element.tagName)).toBe('A')
       expect(await link.getAttribute('target')).toBeNull()
     }
@@ -62,7 +64,9 @@ test('touch and enlarged menus preserve all destinations and reflow on narrow sc
         await menu.tap()
         await expect(menu).toHaveAttribute('aria-expanded', 'true')
       }
-      await expect(nav.getByRole('link')).toHaveCount(7)
+      const destinations=['/investigations/','/practice/','/about/','/lab/','/contact/']
+      if(route==='/') destinations.push('/resume/')
+      expect(await nav.getByRole('link').evaluateAll(links=>links.map(link=>link.getAttribute('href')))).toEqual(destinations)
       expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
       for(const link of await nav.getByRole('link').all())expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
     }

@@ -36,13 +36,14 @@ test('both paths are reachable from the homepage, and each case in two activatio
   }
   // PC-EMP-01 introduces the five capabilities before the featured work.
   // Both curated paths still follow the four featured investigations.
-  const order = ['pc-areas-title', 'pc-selected-title', 'pc-paths-title']
+  const order = ['pc-selected-title', 'pc-paths-title', 'pc-areas-title']
     .map(id => home.indexOf(`id="${id}"`))
   expect(order.every(position => position >= 0)).toBe(true)
   expect(order[0]).toBeLessThan(order[1])
   expect(order[1]).toBeLessThan(order[2])
-  // The full library stays, after the paths.
-  expect(work.indexOf('id="reading-paths-title"')).toBeLessThan(work.indexOf('class="reading-cards"'))
+  // The path link precedes the collection. Full paths follow the briefs.
+  expect(work).toContain('href="#reading-paths-title"')
+  expect(work.indexOf('id="reading-paths-title"')).toBeGreaterThan(work.indexOf('class="reading-cards"'))
 })
 
 test('a path link lands on its anchor and every case link in it opens the case', async ({ page }) => {
@@ -57,8 +58,8 @@ test('a path link lands on its anchor and every case link in it opens the case',
 
 test('the hero links to professional experience on About', async () => {
   const home = await html('/')
-  const hero = home.slice(home.indexOf('class="pc-hero'), home.indexOf('</section>', home.indexOf('class="pc-hero')))
-  expect(hero).toContain('href="/about/#about-history-title">View experience</a>')
+  const hero = home.slice(home.indexOf('class="hire-copy'), home.indexOf('</section>', home.indexOf('class="hire-copy')))
+  expect(hero).toContain('href="/about/#about-history-title">Experience</a>')
 })
 
 test('career history is dated, newest first, with assignments under one employment', async () => {
@@ -117,6 +118,6 @@ test('the staged cases are not in the public build', async () => {
   const manifest = JSON.parse(await readFile('dist/route-manifest.json', 'utf8')) as { routes: string[] }
   for (const slug of ['web-delivery', 'shipping-escalation']) expect(manifest.routes.some(route => route.includes(slug)), slug).toBe(false)
   const work = await html('/investigations/')
-  expect(work).toContain(`${published.length} case studies.`)
+  expect(work).toContain(`All ${published.length} case studies`)
   expect(published).toHaveLength(9)
 })

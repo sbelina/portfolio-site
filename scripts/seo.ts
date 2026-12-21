@@ -11,10 +11,10 @@ import { practiceAreas } from '../src/content/capabilities'
 export const siteOrigin = 'https://producingcuriosity.com'
 export const siteName = 'Producing Curiosity'
 export const homeTitle = `Sami Belina — ${professionalIdentity}`
-// The entrance, social card and search description share the owner’s governing line.
+// The entrance and social card share the owner’s governing line.
 const homeHeadlineText = plainText(spiralHeadline)
 /** A concise description. Search engines may select another passage. */
-export const homeDescription = `Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`
+export const homeDescription = 'Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.'
 const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} Test. Show. Enable.`
 // Share the same public strings between the PNG renderer and its text equivalent.
 function card(slug: string, label: string, title: string, line: string) {
@@ -34,7 +34,7 @@ const personId = `${siteOrigin}/#sami-belina`
  */
 export const personSchema = {
   '@type': 'Person', '@id': personId, name: 'Sami Belina', url: `${siteOrigin}/`,
-  jobTitle: professionalIdentity, description: tagline, disambiguatingDescription: `${differentiator.lead} ${differentiator.turn}`, sameAs: [recruiterContact.linkedin],
+  description: professionalIdentity + '. ' + tagline, disambiguatingDescription: `${differentiator.lead} ${differentiator.turn}`, sameAs: [recruiterContact.linkedin],
   knowsAbout: [...professionalFunctions, ...practiceAreas.map(area => area.label), 'Human-centered research', 'Research strategy', 'Organizational effectiveness', 'Innovation strategy', 'Human systems research', 'Knowledge management', 'Survey and measurement design', 'Information architecture', 'Content governance'],
 }
 export const escapeAttribute = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

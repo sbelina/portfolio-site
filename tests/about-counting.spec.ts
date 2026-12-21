@@ -78,7 +78,7 @@ test('About carries the career thread in place of a résumé, with proof links a
     await expect(thread.locator('.pc-career-eras > li')).toHaveCount(3)
     await expect(thread.locator('.pc-career-next-note')).toHaveCount(1)
     for (const href of await thread.locator('a[href^="/investigations/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href')!))])) expect((await plain.request.get(`${origin}${href}`)).status(), href).toBe(200)
-    await expect(thread.getByRole('link', { name: 'Request the full résumé' }).first()).toHaveAttribute('href', /^mailto:[^?]+\?subject=R%C3%A9sum%C3%A9%20request$/)
+    await expect(thread.getByRole('link', { name: 'Email Sami for the full résumé' }).first()).toHaveAttribute('href', /^mailto:[^?]+\?subject=Full%20r%C3%A9sum%C3%A9%20request$/)
     await plain.goto(`${origin}/contact/`)
     await expect(plain.locator('.pc-contact-form')).toBeVisible()
     // career history lives on About; Contact links there instead of repeating it.

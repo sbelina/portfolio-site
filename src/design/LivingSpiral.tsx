@@ -18,6 +18,7 @@ import type { BudgetStep } from './living-field-canvas'
 import { describeObservation, requestConditions, type WeatherQuery } from './living-field-weather'
 
 /** The two stills, one per composition, written by scripts/prerender.tsx from the same recipe as the live renderer. */
+export const inquiryStill = '/art/spiral/inquiry.svg'
 export const spiralStillPaths = { wide: '/art/spiral/wide.svg', portrait: '/art/spiral/portrait.svg' } as const
 /** `origins`: the origination study's selections as the projection admitted them (scripts/prerender.tsx). */
 export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays; encounter?: boolean; inquiries?: Inquiry[] }
@@ -54,7 +55,7 @@ export function readingHome() {
  * reading paths, form, the construction studies (Spiral · S01–S05), one bounded experiment in form, pause, the weather and its fixtures. The living field's rules hold: motion only when allowed and on screen, pause, the
  * frame budget, and the still on any failure.
  */
-export function LivingSpiral({ data, material = 'instrument', homeActions }: { data: SpiralData; homeActions?: React.ReactNode; material?: SpiralMaterial }) {
+export function LivingSpiral({ data, material = 'instrument', homeActions, signature }: { data: SpiralData; signature?: React.ReactNode; homeActions?: React.ReactNode; material?: SpiralMaterial }) {
   const destinations = useMemo(() => fieldDestinations(data.caseCount), [data.caseCount])
   const stated = useMemo(() => statedMemberships(destinations), [destinations])
   const input = useMemo((): SpiralInput => ({ points: destinations, placements: spiralPlacements, relations: stated, paths: data.paths, zones: zoneNames }), [destinations, stated, data.paths])
@@ -81,6 +82,9 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
   const [inspected, setInspected] = useState<string | null>(null)
   // The phone composition: the zones' names are the way in; a zone's destinations are labelled once it is chosen
   // (all of them stay in the reading alternative after the band).
+  const [oriented, orient] = useState(false)
+  // A paused camera also needs to reveal or clear registration marks.
+  useEffect(() => { if (signature) controller.current?.rotate(0) }, [oriented])
   const [portrait, setPortrait] = useState(false)
   const [weather, setWeather] = useState<string>(fieldCopy.weather.idle)
   const weatherRequest = useRef<AbortController | null>(null)
@@ -95,7 +99,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
   const closePerspectives = () => {
     cancelLocation()
     setPerspectives(false)
-    perspectiveButton.current?.focus()
+    perspectiveButton.current?.focus({ preventScroll: true })
   }
   useEffect(() => {
     if (onHome && readingHome()) return
@@ -124,7 +128,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
         composition: wide ? 'wide' : 'narrow',
         region: { left: 0, top: wide ? height * .035 : 0, right: width, bottom: wide ? height * .88 : height },
       }
-      if (!wide) return { composition: 'narrow', region: { left: 0, top: 0, right: width, bottom: height } }
+      if (!wide || signature) return { composition: 'narrow', region: { left: 0, top: 0, right: width, bottom: height } }
       const band = stageElement.closest('.pc-spiral-band')
       const copy = band?.querySelector('.pc-spiral-copy')?.getBoundingClientRect(), caption = band?.querySelector('.pc-spiral-caption')?.getBoundingClientRect()
       // The caption sits over the stage's top right corner: the labels (and docked rows) keep below it; the spiral does not move.
@@ -209,11 +213,12 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       { enableHighAccuracy: false, maximumAge: 600_000, timeout: 15_000 },
     )
   }
+  const requestWeather = !signature || lens === 'conditions'
   useEffect(() => {
-    if (phase !== 'live') return
+    if (phase !== 'live' || !requestWeather) return
     if (!lowData()) askMadison()
     return () => { locationChoice.current++; weatherRequest.current?.abort() }
-  }, [phase]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [phase, requestWeather]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const live = phase !== 'still'
   const chooseZone = (next: ZoneId | null) => { setZone(next); controller.current?.setZone(next); setInspected(next ? zoneKey(next) : null) }
@@ -269,6 +274,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
     setForm(next)
     controller.current?.setForm(next)
   }
+  const caption = data.encounter ? 'Living spiral · An expressive model. Positions guide navigation and carry no classification.' : spiralCopy.label
   return <figure className="pc-spiral" onKeyDown={event => {
     if (onHome && perspectives && event.key === 'Escape' && !event.defaultPrevented) {
       event.preventDefault()
@@ -280,7 +286,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       expandButton.current.focus()
     }
   }} data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
-    <a className="pc-spiral-bypass" href={onHome ? '#employment-evidence' : '#spiral-reading'}>{spiralCopy.bypass}</a>
+    {!signature && <a className="pc-spiral-bypass" href={onHome ? '#selected-work' : '#spiral-reading'}>{spiralCopy.bypass}</a>}
     {!data.encounter ? <nav id="spiral-studies" className="pc-study-index" aria-label="Living spiral studies">
       <a href={publicPath('/lab/')}>Experiments</a>
       {live ? <>
@@ -297,10 +303,17 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
       </> : <a href="#spiral-reading">Read the destinations and paths</a>}
       <a href={publicPath('/')}>S09 · Integrated entrance</a>
     </nav> : null}
-    <div className="pc-spiral-stage" id={data.encounter ? undefined : "spiral-map"} ref={stage} data-expanded={live && expanded ? true : undefined}>
+    {signature && <><div className="hire-orientation">
+      <a className="hire-skip" href="#selected-work">Skip to selected work ↓</a>
+      {live && !expanded && <button className="hire-orient" aria-pressed={oriented} onClick={() => orient(!oriented)}>Show destinations</button>}
+    </div>{signature}</>}
+    <div className="pc-spiral-stage" id={data.encounter ? undefined : "spiral-map"} ref={stage} data-oriented={oriented || undefined} data-expanded={live && expanded ? true : undefined}>
       <picture>
+        {signature ? <img className="pc-spiral-still" src={publicPath(inquiryStill)} width={600} height={520} decoding="async"
+          alt="One warm thread crosses a cool, open spiral. A quieter line returns from what else is possible, through how we understand it, to what exists."/> : <>
         <source media={PORTRAIT} srcSet={publicPath(spiralStillPaths.portrait)} width={750} height={1125}/>
         <img className="pc-spiral-still" src={publicPath(spiralStillPaths.wide)} alt={spiralCopy.still} width={1600} height={900} decoding="async"/>
+        </>}
       </picture>
       {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img" aria-label={spiralCopy.canvas}/> : null}
       {live ? <nav hidden={expanded} className="pc-spiral-points" aria-label={spiralCopy.points}>
@@ -328,7 +341,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
         <div className="pc-spiral-tools">
           {onHome ? <button type="button" className="pc-perspective-trigger" ref={perspectiveButton}
             aria-expanded={perspectives} aria-controls="spiral-perspectives"
-            onClick={() => perspectives ? closePerspectives() : setPerspectives(true)}>
+            onClick={() => { if (perspectives) closePerspectives(); else { setPerspectives(true); orient(true) } }}>
             Perspective{lens !== 'structure' ? <span className="pc-sr-only"> · {spiralLensCopy[lens].label}</span> : null}
           </button> : null}
           {data.encounter ? <button type="button" ref={expandButton} className="pc-frame-toggle" onClick={event => changeFrame(event.currentTarget)}>
@@ -337,11 +350,12 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
           {reduced ? null : <button type="button" onClick={() => { const next = !paused; setPaused(next); if (!next && cause === 'frame-budget') setCause(null); controller.current?.setPaused(next) }}>{paused ? spiralCopy.play : spiralCopy.pause}</button>}
           {onHome ? null : viewTools}
         </div>
-        {reduced ? <p className={onHome ? "pc-sr-only" : "pc-spiral-motion"}>{spiralCopy.reduced}</p> : cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
+        {reduced ? <p className={onHome ? "pc-sr-only" : "pc-spiral-motion"}>{spiralCopy.reduced}</p> : !signature && cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
         {!onHome && data.encounter && chosen ? <>
           <div className="pc-spiral-tools">
             <button type="button" aria-pressed={!expanded && lens === 'relationships'} onClick={event => changeInPlace(event.currentTarget, () => {
               setExpanded(false)
+              orient(true)
               chooseLens(expanded || lens !== 'relationships' ? 'relationships' : 'structure')
             })}>Trace a reading path</button>
             <button type="button" aria-pressed={form === 'vortex'} onClick={toggleForm}>Open into a vortex</button>
@@ -351,6 +365,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
             : 'Change the form. The destinations and reading order stay the same.'}</p>
         </> : null}
         <SpiralOptions compact={data.encounter} home={onHome} open={perspectives}>
+          {signature && <p className="pc-spiral-detail">{caption}</p>}
           <fieldset className="pc-spiral-set" id="spiral-views">
             <legend className={onHome ? "pc-sr-only" : undefined}>{spiralCopy.lenses}</legend>
             {spiralLenses.map(id => <button type="button" key={id} data-view={id} aria-pressed={lens === id} onClick={event => changeInPlace(event.currentTarget, () => chooseLens(id))}>{onHome ? shortLens[id] : spiralLensCopy[id].label}</button>)}
@@ -410,7 +425,8 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
         </SpiralOptions>
       </div>
       {onHome && !(sources && perspectives && !expanded) ? <p className="pc-spiral-hint">
-        {expanded ? 'Drag or use the arrow keys to turn the spiral.'
+        {signature && cause === 'frame-budget' && paused && !target && !inspectedZone ? 'Paused for performance. Press Play to resume.'
+          : expanded ? 'Drag or use the arrow keys to turn the spiral.'
           : caseOf && pathOf ? spiralCopy.inPath(pathOf.label, pathOf.cases.indexOf(caseOf) + 1, pathOf.cases.length)
           : target ? target.description : inspectedZone ? zoneDescriptions[inspectedZone]
           : lens === 'relationships' ? chosen?.label + ' · Crossings alone imply no link.'
@@ -418,7 +434,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
           : lens === 'knowledge' ? 'Focus a destination to inspect its sources.'
           : lens === 'time' ? 'The trails show motion over 1.4 seconds.'
           : lens === 'possibilities' ? 'Compare the outline. Only the drawing changes.'
-          : 'Choose a zone or turn the spiral.'}
+          : oriented ? 'Choose a zone or turn the spiral.' : 'Turn the spiral or show destinations to choose a zone.'}
       </p> : <div className="pc-spiral-inspector">
         <p className="pc-spiral-kind">{inspectedZone ? spiralCopy.zoneKind : caseOf ? spiralCopy.caseKind : target ? spiralCopy.pointKind : spiralCopy.orientation.kind}</p>
         <p className="pc-spiral-title">{expanded ? 'The construction alone' : inspectedZone ? zoneNames[inspectedZone] : caseOf ? caseOf.name : target ? target.label : spiralCopy.orientation.title}</p>
@@ -431,7 +447,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions }: { d
         <p className="pc-spiral-status">{spiralCopy.status}</p>
       </div>}
     </div> : null}
-    <figcaption className="pc-spiral-caption">{data.encounter ? 'Living spiral · An expressive model. Positions guide navigation and carry no classification.' : spiralCopy.label}</figcaption>
+    {(!signature || !live) && <figcaption className="pc-spiral-caption">{caption}</figcaption>}
   </figure>
 }
 

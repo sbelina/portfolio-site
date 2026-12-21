@@ -35,14 +35,14 @@ try {
     const c = item.line ? palette.dark : palette.light
     await page.setContent(`<!doctype html><html><head><style>
       @font-face { font-family: Text; src: ${text}; font-weight: 300 700; } @font-face { font-family: Head; src: ${head}; font-weight: 100 900; }
-      body { margin: 0; width: 1200px; height: 630px; background: ${c.paper}; color: ${c.ink}; font-family: Text, sans-serif; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: 64px 72px; }
+      body { margin: 0; width: 1200px; height: 630px; background: ${c.paper}; color: ${c.ink}; font-family: Text, sans-serif; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: 48px 308px; }
       body > div { flex-shrink: 0; }
       .brand { font-size: 30px; font-weight: 600; } .brand span { color: ${c.signal}; }
-      .kicker { margin-top: 28px; font-size: 30px; color: ${c.muted}; }
-      h1 { margin: 22px 0 0; font-family: Head, sans-serif; font-size: 70px; line-height: 1.06; letter-spacing: -1.5px; font-weight: 600; max-width: 1020px; }
-      .turn { color: ${c.signal}; font-weight: 700; } .rule { width: 96px; height: 6px; background: ${c['signal-art']}; margin-bottom: 22px; }
-      .line { font-size: 34px; margin-top: 20px; max-width: 900px; line-height: 1.2; color: ${c.muted}; }
-      .foot { font-size: 30px; color: ${c.muted}; } .foot strong { color: ${c.ink}; }
+      .kicker { margin-top: 24px; font-size: 25px; color: ${c.muted}; }
+      h1 { margin: 22px 0 0; font-family: Head, sans-serif; font-size: 59px; text-wrap: balance; line-height: 1.06; letter-spacing: -1.5px; font-weight: 600; max-width: 1020px; }
+      .turn { color: ${c.signal}; font-weight: 700; } .rule { width: 96px; height: 6px; background: ${c['signal-art']}; margin-bottom: 16px; }
+      .line { font-size: 28px; margin-top: 20px; max-width: 900px; line-height: 1.2; color: ${c.muted}; }
+      .foot { font-size: 24px; color: ${c.muted}; } .foot strong { color: ${c.ink}; }
     </style></head><body>
       <div><div class="brand"><span>*</span> Producing Curiosity</div><div class="kicker">${escape(item.label)}</div><h1>${stressed(item.title)}</h1>${item.line ? `<div class="line">${escape(item.line)}</div>` : ''}</div>
       <div><div class="rule"></div><div class="foot"><strong>Sami Belina</strong>${item.line ? '' : ' · ' + escape(professionalIdentity)}</div></div>
@@ -50,9 +50,13 @@ try {
     await page.evaluate(async () => {
       await document.fonts.ready
       const title = document.querySelector('h1')!
-      const limit = 630 - 64 - document.querySelector('.rule')!.parentElement!.getBoundingClientRect().height - 24
-      for (let size = 68; title.parentElement!.getBoundingClientRect().bottom > limit && size >= 46; size -= 2) title.style.fontSize = `${size}px`
-      if (title.parentElement!.getBoundingClientRect().bottom > limit || document.body.scrollWidth > 1200 || document.body.scrollHeight > 630)
+      const limit = 630 - 48 - document.querySelector('.rule')!.parentElement!.getBoundingClientRect().height - 24
+      for (let size = 58; title.parentElement!.getBoundingClientRect().bottom > limit && size >= 39; size -= 2) title.style.fontSize = `${size}px`
+      // A center-square thumbnail must retain every word and the credit.
+      const crop = document.createRange()
+      crop.selectNodeContents(document.body)
+      const clipped = Array.from(crop.getClientRects()).some(rect => rect.left < 285 || rect.right > 915)
+      if (clipped || title.parentElement!.getBoundingClientRect().bottom > limit || document.body.scrollWidth > 1200 || document.body.scrollHeight > 630)
         throw new Error(`Sharing card overflow: ${title.textContent}`)
     })
     await page.screenshot({ path: 'public' + item.path })

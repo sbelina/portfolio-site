@@ -76,10 +76,13 @@ test.beforeEach(async ({ page }) => {
 test('featured cases stay at the touch point and Back restores the reading', async ({ page }) => {
   await open(page, '/')
   await expect(page.locator('.pc-spiral-canvas')).toBeVisible()
-  const controls = page.locator('.pc-inquiries nav:visible a')
+  const controls = page.locator('.hire-stories nav:visible a')
   await stage(controls.first())
-  for (const number of await controls.locator('span').all()) {
-    expect(await number.evaluate(e => e.clientHeight <= Math.ceil(parseFloat(getComputedStyle(e).lineHeight)))).toBe(true)
+  await expect(controls).toHaveCount(4)
+  // Firefox can subtract two page coordinates to 43.99997 for a 44px box.
+  // Use the rendered border box in layout pixels, independent of scroll offset.
+  for (const link of await controls.all()) {
+    expect(await link.evaluate(el => (el as HTMLElement).offsetHeight)).toBeGreaterThanOrEqual(44)
   }
   const start = await point(controls.first())
   for (const n of [1, 2, 3, 0, 3, 1, 1, 2]) {
@@ -88,46 +91,54 @@ test('featured cases stay at the touch point and Back restores the reading', asy
     // Catch small per-tap errors accumulating across a full circuit.
     if (n === 0) expect(Math.abs((await point(control)).y - start.y)).toBeLessThan(.51)
     await expect(control).toHaveAttribute('aria-current', 'location')
-    await expect(page.locator('.pc-inquiries article:visible')).toHaveAttribute('id', (await control.getAttribute('href'))!.slice(1))
-    await expect(page.locator('.pc-inquiries [role=status]')).toContainText((n + 1) + ' of 4')
+    await expect(page.locator('.hire-stories article:visible')).toHaveAttribute('id', (await control.getAttribute('href'))!.slice(1))
+    await expect(page.locator('.hire-stories > [role=status]')).toContainText((n + 1) + ' of 4')
     expect(page.url()).toBe(origin + '/')
   }
-  const article = page.locator('.pc-inquiries article:visible')
-  const summary = article.locator('.pc-inquiry-depth summary').first()
+  const article = page.locator('.hire-stories article:visible')
+  const summary = article.locator('details summary').first()
   await stage(summary)
   await activate(summary, 'My part', 'Enter')
-  await visitAndReturn(article.locator('.pc-inquiry-copy a').first(), 'Home finding')
+  await visitAndReturn(article.locator('a').first(), 'Home finding')
   await expect(article).toHaveAttribute('id', 'inquiry-brand-research')
-  await expect(article.locator('.pc-inquiry-depth details').first()).toHaveAttribute('open', /.*/)
-  await page.locator('.pc-inquiry-entry').tap()
-  await expect(page.locator('#inquiry-claims-operations h2')).toBeInViewport()
+  await expect(article.locator('details').first()).toHaveAttribute('open', /.*/)
+  await page.locator('#pc-hero-proof a').tap()
+  await expect(page.locator('#blueprint')).toBeInViewport()
   await page.goBack()
+  // The server sends all four readings. Wait for client selection before asserting identity.
+  await expect(article).toHaveCount(1)
   await expect(article).toHaveAttribute('id', 'inquiry-brand-research')
 })
 
 test('native entry and overview still navigate, keyboard selection does not', async ({ page }) => {
-  await open(page, '/?view=read#selected-work')
-  await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(4)
-  await page.locator('#inquiry-claims-operations .pc-inquiry-toggle').press('Enter')
-  await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(1)
-  const link = page.locator('.pc-inquiries nav:visible a').nth(1)
+  await open(page, '/?view=read#inquiry-claims-operations')
+  await expect(page.locator('#inquiry-claims-operations')).toBeInViewport()
+  await expect(page.locator('.hire-stories article:visible')).toHaveCount(1)
+  const link = page.locator('.hire-stories nav:visible a').nth(1)
   await stage(link)
   await activate(link, 'Keyboard case', 'Enter')
   await expect(page).toHaveURL(/\?view=read#inquiry-civic-service$/)
-  await visitAndReturn(page.locator('.pc-inquiries article:visible .pc-selected-links a').first(), 'Deep link')
-  await page.locator('.pc-inquiries article:visible .pc-inquiry-overview').press('Enter')
-  await expect(page.locator('.pc-inquiries article:visible')).toHaveCount(4)
-  await expect(page.locator('#pc-selected-title')).toBeInViewport()
+  await visitAndReturn(page.locator('.hire-stories article:visible a').first(), 'Deep link')
+  await page.getByRole('button', {name:'Read all four'}).press('Enter')
+  await expect(page.locator('.hire-stories article:visible')).toHaveCount(4)
+  await expect(page.getByRole('button', {name:'Read all four'})).toBeInViewport()
 })
 
 test('Work turns, pairs and restores either case at its own point', async ({ page }) => {
   await open(page, '/investigations/?area=technology-assessment')
-  const turn = page.locator('.pc-work-turn button')
-  await stage(turn.last())
-  for (let n = 0; n < 4; n++) await activate(turn.last(), 'Work next ' + n)
-  await stage(turn.first())
-  await activate(turn.first(), 'Compare', 'Enter')
-  const aspect = page.locator('.pc-compare-views button').nth(1)
+  const turn = page.locator('.hire-compare > button')
+  await stage(turn)
+  await activate(turn, 'Compare', 'Enter')
+  const second = page.getByLabel('Second case')
+  await stage(second)
+  const y = (await point(second)).y
+  for (const label of ['Operational automation','AI accessibility evaluation']) {
+    await second.selectOption({label})
+    await frame(page)
+    expect(Math.abs((await point(second)).y - y)).toBeLessThanOrEqual(1.1)
+    await expect(page.locator('.pc-pair .pc-kicker').last()).toHaveText(label)
+  }
+  const aspect = page.getByRole('button', {name:'My part',exact:true})
   await stage(aspect)
   await activate(aspect, 'My part comparison', 'Enter')
   const pair = page.locator('.pc-pair a')
@@ -173,11 +184,13 @@ test('practice, contextual choices and the Work filter keep their position', asy
     await expect(moves.nth(n)).toBeChecked()
   }
   await open(page, '/investigations/brand-research/')
-  const choice = page.locator('.study-controls button').last()
+  const choice = page.getByLabel('Strong', { exact:true })
   await stage(choice)
-  await activate(choice, 'Trust interpretation', 'Enter')
-  await expect(choice).toHaveAttribute('aria-pressed', 'true')
+  await activate(choice, 'Trust interpretation', 'Space')
+  await expect(choice).toBeChecked()
+  await expect(page.getByLabel('Agree', {exact:true})).toBeChecked()
   await open(page, '/investigations/')
+  await page.locator('#reading-filter-label').press('Enter')
   const filters = page.locator('.reading-filter button')
   for (const n of [2, 3, 0]) {
     const button = filters.nth(n)
@@ -210,7 +223,10 @@ test('reframing the spiral keeps the map control at its activation point', async
 async function expectClearExplanation(control: Locator) {
   const gap = await control.evaluate(summary => {
     const style = getComputedStyle(summary)
-    const firstLine = summary.nextElementSibling!.querySelector('strong')!.getBoundingClientRect()
+    const range = document.createRange()
+    const following = summary.nextElementSibling ?? summary.nextSibling!
+    range.selectNodeContents(following)
+    const firstLine = range.getBoundingClientRect()
     return firstLine.top - summary.getBoundingClientRect().bottom - parseFloat(style.outlineWidth) - parseFloat(style.outlineOffset)
   })
   expect(gap).toBeGreaterThan(0)
@@ -219,10 +235,10 @@ async function expectClearExplanation(control: Locator) {
 test('opening a relationship and separating evidence preserve reading position', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await open(page, '/investigations/')
-  const note = page.locator('.pc-work-finding summary')
+  const note = page.locator('.reading-card-areas summary').first()
   await stage(note)
   await activate(note, 'Relationship', 'Enter')
-  await expect(page.locator('.pc-work-finding .pc-struct-name')).toBeVisible()
+  await expect(page.locator('.reading-card-areas[open]')).toContainText('Process & Program Evaluation')
   await expectClearExplanation(note)
   await activate(note, 'Close relationship', 'Enter')
   await open(page, '/investigations/enterprise-ai/')
@@ -236,10 +252,10 @@ test('opening a relationship and separating evidence preserve reading position',
   await activate(layers, 'Restack layers', 'Enter')
 })
 
-test('a desktop drawing opens downward from its named relationship', async ({ page }) => {
+test('desktop practice disclosures open downward from the activated summary', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 980 })
   await open(page, '/investigations/')
-  for (const selector of ['.pc-work-finding summary', '.reading-cards .pc-thumb summary']) {
+  for (const selector of ['.reading-card-areas summary', '#reading-filter-label']) {
     const control = page.locator(selector).first()
     await stage(control)
     await activate(control, 'Inspect drawing', 'Enter')
@@ -271,4 +287,29 @@ test('the field comparison scrolls from the keyboard at phone width', async ({ p
   await expect(table).toHaveAccessibleName(/.+/)
   await table.press('ArrowRight')
   await expect.poll(() => table.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
+})
+
+test('the initial Claims article also restores its evidence without a prior selection', async ({ page }) => {
+  await open(page, '/')
+  const claims = page.locator('#inquiry-claims-operations')
+  await expect(page.locator('.hire-stories article:visible')).toHaveCount(1)
+  await claims.locator('summary').press('Enter')
+  await visitAndReturn(claims.locator('details a'), 'Initial Claims evidence')
+  await expect(claims.locator('details')).toHaveJSProperty('open', true)
+})
+
+test('Trust retains both answers and its exact source link on return to filtered Work', async ({ page }) => {
+  await open(page, '/investigations/?area=measurement')
+  const pair = page.locator('.trust-pair')
+  await pair.locator('summary').press('Enter')
+  const answers = pair.getByRole('button')
+  for (const n of [0, 1]) {
+    await stage(answers.nth(n))
+    await activate(answers.nth(n), 'Trust pair ' + n, 'Enter')
+  }
+  await visitAndReturn(pair.locator('a'), 'Trust from filtered Work')
+  await expect(page).toHaveURL(/\?area=measurement$/)
+  await expect(answers.first()).toHaveAttribute('aria-pressed', 'false')
+  await expect(answers.last()).toHaveAttribute('aria-pressed', 'true')
+  await expect(pair).toHaveJSProperty('open', true)
 })

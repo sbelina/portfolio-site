@@ -48,6 +48,19 @@
   }
  },
  "candidateExcerpts": {
+  "C1-A-015": {
+   "file": "scripts/seo.ts",
+   "text": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",
+   "previous_revision": "3e8228e"
+  },
+  "C1-B-023": {
+   "file": "src/reading/CaseVisuals.tsx",
+   "text": "“How much does keeping its promises matter to your trust in this company?”"
+  },
+  "C1-C-003": {
+   "file": "src/reading/CaseVisuals.tsx",
+   "text": "I grouped 38 proposals into eight shared challenges. The names, wording, membership and sizes below are invented."
+  },
   "C1-A-009": {
    "file": "src/design/PracticeArea.tsx",
    "text": "<summary>Methods and deliverables<span className=\"pc-sr-only\"> for {label}</span></summary>"
@@ -70,7 +83,9 @@
   },
   "C1-A-014": {
    "file": "src/BuildIndex.tsx",
-   "text": "Tell me about the team, the decision ahead and what you need to understand before making it."
+   "text": "What would you like me to investigate with your team?",
+   "previous_candidate": "Tell me about the team, the decision ahead and what you need to understand before making it.",
+   "previous_revision": "6da5015"
   },
   "C1-A-026": {
    "file": "src/content/career.ts",

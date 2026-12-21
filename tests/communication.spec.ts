@@ -4,22 +4,17 @@ const site = 'http://127.0.0.1:4175'
 
 test('a case keeps Work current and speaks the comparison once', async ({ page }) => {
   await page.goto(site + '/investigations/')
-  const civic = page.locator('.reading-card-links a[href*="civic-service"]')
-  await expect(civic).toHaveCount(2)
+  const civic = page.locator('.work-edition h2 a[href*="civic-service"]')
+  await expect(civic).toHaveCount(1)
   for (const link of await civic.all()) await expect(link).toHaveAccessibleName(/Participation is not access\./)
   await civic.first().press('Enter')
   await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName('Participation is not access.')
   await expect(page.locator('.public-navigation [aria-current]')).toHaveText('Work')
   await expect(page.locator('.reading-breadcrumbs [aria-current]')).toHaveText('Vote Huntsville')
   // The heading distinguishes participation from access. The diagram compares two perspectives.
-  const labels = page.locator('.investigation-visual__labels')
-  await expect(labels.locator('strong')).toHaveText(['Organized by office', 'Asked by step'])
-  await expect(labels.locator('.pc-relation')).toHaveText('versus')
-  await expect(labels).toMatchAriaSnapshot(`
-    - strong: Organized by office
-    - text: versus
-    - strong: Asked by step
-  `)
+  const figure = page.locator('.pc-int-convergence svg')
+  await expect(figure).toHaveAccessibleName(/Organized by office.*Asked by step/i)
+  await expect(page.locator('#resident-journey .resident-question')).toHaveCount(6)
 })
 
 test('publication status and section survive without scripts', async ({ browser }) => {
@@ -28,7 +23,7 @@ test('publication status and section survive without scripts', async ({ browser 
     await page.goto(site + '/writing/')
     await expect(page.locator('main')).not.toContainText('will be published here')
     await page.goto(site + '/writing/conjunction-conjecture/')
-    await expect(page.locator('.public-navigation [aria-current]')).toHaveText('Notes')
+    await expect(page.locator('.hire-footer [aria-current]')).toHaveText('Writing')
     await page.goto(site + '/investigations/telematics/')
     await expect(page.locator(".study-scales")).toHaveCount(2)
     for (const view of await page.locator('.study-scales').all()) {

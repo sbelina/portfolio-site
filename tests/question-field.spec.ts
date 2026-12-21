@@ -266,7 +266,8 @@ async function open(browser: Browser, options: BrowserContextOptions = {}) {
   return { context, page, errors }
 }
 const figure = (page: Page) => page.locator('.pc-qf')
-const live = (page: Page) => expect(figure(page)).toHaveAttribute('data-mode', 'live')
+// The static fallback is present while the lazily imported renderer mounts.
+const live = (page: Page) => expect(figure(page)).toHaveAttribute('data-mode', 'live', { timeout: 12_000 })
 const frame = (page: Page) => page.locator('.pc-spiral-canvas').evaluate(canvas => (canvas as HTMLCanvasElement).toDataURL())
 const button = (page: Page, name: string | RegExp) => page.locator('.pc-spiral-console').getByRole('button', { name, exact: typeof name === 'string' })
 const hold = async (page: Page) => {

@@ -1,3 +1,4 @@
+import { ReviewStudy } from './InquiryStudies'
 import React from 'react'
 
 const steps = [
@@ -21,6 +22,7 @@ export function EvaluationMap() {
       <summary>{title}</summary><p>{description}</p>
     </details></li>)}</ol>
     <p>I originated the idea and co-facilitated. My co-lead sponsored the pitch. The experiment lasted a day and a half. The later share-out had 21 attendees, including three IT managers.</p>
+    <ReviewStudy/>
   </section>
 }
 

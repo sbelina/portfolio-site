@@ -49,6 +49,10 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
     if (navigation?.type !== 'back_forward' || !saved || saved.scope !== scope.current.dataset.readingScope) return
     const node = scope.current.querySelectorAll<HTMLAnchorElement>('a[href]')[saved.index]
     if (!node || node.getAttribute('href') !== saved.href) return
+    // A returned method can also be inside a folded section outside the list.
+    for (let ancestor = node.closest('details'); ancestor; ancestor = ancestor.parentElement?.closest('details') ?? null) {
+      ancestor.open = true
+    }
     // A method link may be inside a disclosure that was closed on fresh load.
     scope.current.querySelectorAll('details').forEach((item, n) => { if (saved.open.includes(n)) item.open = true })
     if (!node.getClientRects().length) return
@@ -67,7 +71,8 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
         // A native fragment can have focused the article while Back was loading.
         const nativeTarget = location.hash && active?.id === location.hash.slice(1)
         if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return stop()
-        history.replaceState({ ...history.state, readingPoint: undefined }, '')
+        // Leave this entry intact for another Forward / Back cycle. A later
+        // outbound link replaces its own reading point. No trail is stored.
         node.focus({ preventScroll: true })
         // A keyboard activation may precede the browser's focus scroll. Also
         // allow for a shorter viewport on return. Never restore an invisible
@@ -85,7 +90,7 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
           align(node, target)
         })
         layout = observer
-        document.querySelectorAll('.pc-header, .pc-hero').forEach(el => observer.observe(el))
+        document.querySelectorAll('.pc-header, .pc-hero, .hire').forEach(el => observer.observe(el))
       })
     })
     return stop

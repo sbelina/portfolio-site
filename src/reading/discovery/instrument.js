@@ -1,3 +1,4 @@
+import { families, records, requests, contrasts } from './examples'
 import { seeded } from '../../construction/identity'
 import template from './instrument.html?raw'
 import styles from './instrument.css?inline'
@@ -9,17 +10,10 @@ const scope=host.shadowRoot || host.attachShadow({mode:'open'})
 scope.innerHTML='<style>'+styles+'</style>'+template
 const $=x=>scope.getElementById(x), field=$('field'), c=field.getContext('2d'), TAU=Math.PI*2, {sin,cos,exp,sqrt,pow,PI}=Math
 const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),mix=(x,y,k)=>x+(y-x)*k, ease=x=>(x=clamp(x),x*x*(3-2*x)), pad=x=>('0'+x).slice(-2)
-const families=[
-['Find','Find the right source','A search box and a directory look different. Both help someone locate a source, even if neither explains it.','Finder|Directory|Search|Index|Locator'],
-['Check','Check a record','Each request asks whether a record meets a condition. Only some would also correct the record.','Validator|Audit|Flag|Matcher|Verifier'],
-['Route','Reach the right person','A queue and a referral both move work to someone who can act. A reminder alone could leave ownership unchanged.','Intake|Transfer|Dispatch|Queue|Referral'],
-['Explain','Make a rule understandable','Different formats help someone interpret a rule they already have. Finding the document is a separate task.','Glossary|Tutor|Guide|Example|Explainer'],
-['Recall','Remember an obligation','Each prompt brings an existing commitment back into view. None has to choose the next owner.','Alert|Calendar|Reminder|Digest|Timer'],
-['Draft','Start a document','Each tool helps produce a first version. Checking the finished document would answer a different need.','Outline|Template|Composer|Writer|Sketch'],
-['Compare','Choose between options','The common task is evaluating alternatives against one another, even if a report could also explain each option.','Matrix|Contrast|Review|Shortlist'],
-['Capture','Keep a usable record','These tools preserve something already said or seen. A transcript and a scan can serve the same purpose.','Scanner|Transcript|Notes|Archive']]
-const records=families.flatMap(([,,,items],g)=>items.split('|').map((word,j)=>({g,j,word,count:items.split('|').length})))
-const rand=seeded(3817), pts=records.map((e,i)=>({...e,id:(i*17+3)%38,phase:rand()*TAU,tilt:rand(),size:.76+rand()*.38})).sort((a,b)=>a.id-b.id)
+// Ask for a judgment before traversing all thirty-eight requests. Move
+// the existing controls in source order so keyboard and touch agree.
+if(ai)$('scene').before($('action'))
+const rand=seeded(3817), pts=records.map(e=>({...e,phase:rand()*TAU,tilt:rand(),size:.76+rand()*.38})).sort((a,b)=>a.id-b.id)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 // Capture the scoped palette once, outside the animation loop.
 const computed = getComputedStyle(host)
@@ -42,7 +36,7 @@ function text(str,x,y,color=white,size=13,align='left',alpha=1,style='460',font=
 }
 
 const root=$('study'), heading=scope.querySelector('.discovery-title')
-heading.setAttribute('aria-level',collection?'2':'1')
+heading.setAttribute('aria-hidden','true')
 root.classList.toggle('ai',ai)
 const D=()=>c.globalCompositeOperation='lighter'
 const Z=ai ? {stage:0,f:0,chosen:-1,contrast:false} : {stage:0,a:1,b:0,last:'',prev:[1,0]}
@@ -130,7 +124,12 @@ function trust({tilt:p,map:q,a,b}){
    line(x,y,x,h*.235,silver,p*(1-q)*.59,.85)
    line(xx,yy,xx,h*.77,silver,p*(1-q)*.59,.85)
    dot(x,y,3.5,white,p);ring(x,y,8,inkOf('agreement-ring'),p*(1-q),1.3)
-   ring(xx,yy,7,inkOf('influence-ring'),p*(1-q),1.3);dot(xx,yy,3.5,white,p)
+   const edge=inkOf('influence-ring')
+   for(const sign of [-1,1]){
+     line(xx-7,yy+7*sign,xx+7,yy+7*sign,edge,p*(1-q),1.6)
+     line(xx+7*sign,yy-7,xx+7*sign,yy+7,edge,p*(1-q),1.6)
+   }
+   dot(xx,yy,3.5,white,p)
  }
  if(q>0){
    const L=w*.234,R=w*.766,T=h*.307,B=h*.693
@@ -212,27 +211,6 @@ function puff(x,y,size,k,time,active){
  dot(x,y,1.55,white,a)
 }
 
-// Each entry elaborates one illustrative tool name. These are not project records.
-const requests=[
- ['Locate the current policy.','Look up the person responsible for a decision.','Retrieve a document from a phrase.','Jump straight to the right section.','Find my nearest service desk.'],
- ['Check that all fields are complete.','Check a set of expenses against a rule.','Flag a missing document before I send a file.','Confirm that two records refer to the same account.','Make sure the signature is valid.'],
- ['Send a new request to the right department.','Move this case to a specialist.','Assign a technician to a service call.','Put incoming work in front of the next available team.','Connect a customer to the right adviser.'],
- ['Explain an unfamiliar policy term.','Walk me through an eligibility rule.','Explain the exceptions in plain language.','Show me how the rule applies to a specific case.','Explain why a requirement applies.'],
- ['Tell me before a deadline passes.','Keep track of a scheduled review.','Bring an unfinished follow-up back to my attention.','Collect my outstanding commitments each morning.','Signal when it is time to check again.'],
- ['Give me a starting structure for my report.','Lay out the first version of a letter.','Start a response to this inquiry.','Turn my notes into a first draft.','Rough out a project brief.'],
- ['Weigh several options against one set of criteria.','Find the differences between two offers.','Evaluate the alternatives side by side.','Narrow these candidates down to a few options.'],
- ['Save a readable copy of a form.','Preserve the words of a meeting.','Record the decisions from a call.','Keep a copy of the final correspondence.']
-]
-const contrasts=[
- ['Glossary','An index and a glossary can both list terms. One points to a source. The other explains a meaning.'],
- ['Search','Searching can find the file. Checking it asks whether something is missing.'],
- ['Reminder','A reminder brings a task back to mind. A referral changes who can act on it.'],
- ['Index','An index can locate a rule without telling anyone what it means.'],
- ['Queue','A queue can assign ownership. A reminder can leave the task with its current owner.'],
- ['Transcript','A transcript preserves what was said. A draft proposes what to say next.'],
- ['Audit','An audit can check a single record. Comparison needs at least two alternatives.'],
- ['Writer','A transcript preserves the conversation. A writing tool may create something new from it.']
-]
 const purpose=['locate a source','check a record','route the work','explain a rule','remember a task','begin a draft','compare options','keep a record']
 const phrase=e=>requests[e.g][e.j]
 const band=k=>.11+.1114*k
@@ -241,6 +219,7 @@ function origin(e){
  const col=e.id%4,row=Math.floor(e.id/4)
  return [.048+col*.242+(row===9?.228:0)+.011*sin(row*1.42),.079+row*.092+.018*sin(col*1.7+row*.7)]
 }
+function labelOffset(bundle){return mix(.035,.042,bundle)}
 function slot(btn,x,y,width){
  btn.style.left=(100*x)+'%';btn.style.top=(100*y)+'%'
  if(width)btn.style.width=width
@@ -294,7 +273,7 @@ function enterprise(v){
   }
   const node=wordNodes[e.id]
   if(!node.hidden){
-   const xText=sourceX+mix(.035,.042,bundle)
+   const xText=sourceX+labelOffset(bundle)
    slot(node,xText,top)
   }
   if(W>0||selected&&L>0){
@@ -354,6 +333,18 @@ function makeStreams(){
  for(const e of pts){
   const btn=document.createElement('button')
   btn.onclick=()=>chooseProposal(e)
+  btn.onkeydown=event=>{
+   const visible=wordNodes.filter(node=>!node.hidden)
+   const delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:Z.stage?1:4,ArrowUp:Z.stage?-1:-4}[event.key]
+   if(!delta)return
+   event.preventDefault()
+   const target=visible[(visible.indexOf(btn)+delta+visible.length)%visible.length]
+   btn.tabIndex=-1;target.tabIndex=0;target.focus()
+  }
+  // The host is still hidden at mount. Place labels on the same opening
+  // coordinates as the first canvas frame, before ResizeObserver runs.
+  const [x,y]=origin(e)
+  slot(btn,x+labelOffset(0),y)
   btn.id='p'+pad(e.id+1)
   wordNodes.push(btn);$('words').append(btn)
  }
@@ -374,11 +365,15 @@ function displayEnterprise(){
   if(!visible)continue
   const key=(n>=2?'<span>'+pad(e.id+1)+'</span> ':'')+e.word
   if(btn.innerHTML!==key)btn.innerHTML=key
+  btn.dataset.guided=String(['Directory','Locator','Glossary'].includes(e.word))
   btn.title=phrase(e)
   btn.setAttribute('aria-description',phrase(e))
   if(n>0)btn.setAttribute('aria-pressed',String(e.id===chosen))
   else btn.removeAttribute('aria-pressed')
  }
+ const available=wordNodes.filter(btn=>!btn.hidden)
+ const active=available.includes(scope.activeElement)?scope.activeElement:available[0]
+ for(const btn of available)btn.tabIndex=btn===active?0:-1
  verbs.forEach((btn,i)=>{
    btn.hidden=n===0||(n<=2&&i!==f)
    btn.disabled=n<3
@@ -389,13 +384,14 @@ function displayEnterprise(){
    if(n>=3)btn.setAttribute('aria-pressed',String(n===4&&f===i));else btn.removeAttribute('aria-pressed')
  })
  const prompt=[
-  'Choose a request. Which others might serve the same purpose?',
-  (focus?'“'+phrase(focus)+'” ':'')+'What do these requests share?',
+  'Which help you find a source? Compare Directory, Locator and Glossary.',
+  (focus?'“'+phrase(focus)+'” ':'')+(focus?.word==='Directory'?'Locator also finds a source. Does Glossary?':'What do these requests share?'),
   contrast?foil[1]:focus?'“'+phrase(focus)+'” '+family[1]+'.':family[2],
   'Follow a challenge back to the requests behind it.',
   focus?'“'+phrase(focus)+'” '+family[1]+'.':family[2]
  ][n]
  setText($('prompt'),prompt)
+ $('all').hidden=n>=3
  setText($('next'),['Start with Directory','Consider the common task','See the synthesis','Trace “'+family[0]+'”','See all eight'][n])
  $('alternate').hidden=n!==2&&n!==4
  setText($('alternate'),n===4?'Compare another request':contrast?'Set the example aside':'Would “'+foil[0]+'” fit here?')
@@ -452,7 +448,8 @@ function describe(){
  $('story').setAttribute('aria-label', (ai?'Enterprise AI':'Customer Trust')+' · Professional contribution')
  $('topic').textContent=ai?'Enterprise AI · Opportunity synthesis':'Customer trust · Survey design'
  $('intro').textContent=ai?'I read every proposal against the others and checked the AI-assisted groupings myself.':'In the survey I proposed and co-designed, I made sure agreement and trust influence were asked separately.'
- $('note').textContent=ai?'Illustrative requests and groupings':'Illustration · “This company keeps its promises.”'
+ if(ai)$('intro').textContent+=' The counts are documented. These examples and their groupings are invented.'
+ $('note').textContent=ai?'38 proposals · Eight challenges · Illustrative reconstruction':'Illustration · “This company keeps its promises.”'
  $('part').textContent=ai?'I led the synthesis, tested the groupings with the sprint facilitator and walked them through with innovation leadership. Teams chose among eight shared challenge areas.':'I set the interview sequence and co-built a perception-mapping framework with two marketing and analytics leads. A year later, the survey readout was still cited in strategy briefs.'
  $('basis').textContent=ai?'I checked the AI-assisted groupings against the original proposals. The innovation team owned the program and its design. I led two ideas with one combined team.':'The research partner conducted and synthesized the interviews and fielded the survey, which received 800+ responses. Marketing and analytics leads owned the decisions that followed.'
  $('boundary').textContent=ai?'The 38 proposals and eight challenge areas are documented in my project records. The names, connections and requests here are invented. The counts do not measure implementation or business impact.':'The answers here are imagined. The study measured self-reports. It establishes no causal effect or change in trust. The full framework was not implemented. Detractors were not sampled.'
@@ -499,6 +496,10 @@ field.onpointerup=e=>{
 }
 field.onpointercancel=()=>{drag=null;settle()}
 scope.querySelector('.skip').onclick=e=>{e.preventDefault();$('next').focus()}
+$('all').onclick=()=>{
+ Z.stage=3;Z.chosen=-1;Z.contrast=false;refresh()
+ verbs[0].focus()
+}
 describe()
 refresh(0)
 if(!c) {

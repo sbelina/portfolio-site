@@ -1,3 +1,6 @@
+import { ExternalArrow } from '../design/ExternalArrow'
+import { InquiryPlate } from './InquiryPlate'
+import { Packet } from './Packet'
 import { flushSync } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
 import { artifacts } from '../content/portfolio'
@@ -78,9 +81,15 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
   const region = useRef<HTMLElement>(null)
   const [local, select] = useState<string>()
   const [announcement, announce] = useState('')
+  // The first article and direct fragments can be visited without a prior switch.
+  const requested = () => {
+    const id = location.hash.match(/^#(?:inquiry|finding)-(.+)$/)?.[1]
+    if (records && id && items.some(item => item.slug === id)) return id
+    return history.state?.inquiry ?? (records ? items[0]?.slug : undefined)
+  }
   useEffect(() => {
     const sync = () => {
-      select(history.state?.inquiry)
+      select(requested())
       announce('')
     }
     sync()
@@ -104,25 +113,50 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
     entry.addEventListener('click', reveal)
     return () => entry.removeEventListener('click', reveal)
   }, [selected])
-  useReadingReturn(region, typeof window !== 'undefined' && local === history.state?.inquiry)
+  useReadingReturn(region, typeof window !== 'undefined' && local === requested())
   const choose = (event: React.MouseEvent<HTMLAnchorElement>, item: Inquiry, index: number) => {
     if (!plainActivation(event)) return
     event.preventDefault()
     const link = event.currentTarget
     if (link.hasAttribute('aria-current')) return
-    const fragment = location.hash.startsWith('#inquiry-') ? link.hash : undefined
+    const fragment = /^#(inquiry|finding)-/.test(location.hash) ? link.hash : undefined
     history.replaceState({ ...history.state, inquiry: item.slug }, '', fragment)
     changeInPlace(link, () => {
       select(item.slug)
       announce(`${index + 1} of ${items.length} · ${caseNames[item.slug]}. ${plainText(item.discovery)}`)
-    }, () => document.getElementById('inquiry-' + item.slug)?.querySelector('nav a[aria-current]') ?? null)
+    }, records ? undefined : () => document.getElementById('inquiry-' + item.slug)?.querySelector('nav a[aria-current]') ?? null)
   }
   if (!items.length) return null
+  if (records) return <section ref={region} className="hire-stories" aria-label="Selected inquiries" data-reading-scope="featured" onClick={rememberReading}>
+    <nav aria-label="Choose an inquiry">
+      {items.map((item, n) => <a key={item.slug} href={'#inquiry-' + item.slug} onClick={event => choose(event, item, n)}
+        aria-current={selected === item ? 'location' : undefined}>{['Claims', 'Vote Huntsville', 'Customer Trust', 'AI accessibility'][n]}</a>)}
+      {local && <button onClick={e => changeInPlace(e.currentTarget, () => {
+        history.replaceState({ ...history.state, inquiry: 'all' }, '', /^#(inquiry|finding)-/.test(location.hash) ? '#selected-work' : undefined)
+        select('all')
+        announce('All four summaries')
+      })} aria-pressed={!selected}>Read all four</button>}
+    </nav>
+    <span className="pc-sr-only" role="status">{announcement}</span>
+    {items.map(item => {
+      const entry = records.find(r => r.slug === item.slug)
+      const claims = item.slug === 'claims-operations'
+      const artifact = artifacts[item.slug]
+      return <article key={item.slug} id={'inquiry-' + item.slug} hidden={!!selected && selected !== item} tabIndex={-1}>
+        <div><h3 id={'finding-' + item.slug} style={{ viewTransitionName: 'case-' + item.slug }}>{claims ? 'The paperwork arrived. Was it complete?' : <Stressed text={item.discovery}/>}</h3>
+          <p>{claims ? 'An adjuster could release payment on receipt. A missing requirement might surface only when the salvage partner checked the paperwork.' : artifact?.invite?.[0] ?? item.tension}</p>
+          <p><a href={publicPath(item.path)}>Read the case study · {caseNames[item.slug]}</a></p>
+          {artifact && <p><a href={publicPath(item.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a></p>}
+          {entry?.brief && <details><summary>My part and evidence</summary><p><Stressed text={entry.brief.call}/></p><p><Stressed text={entry.brief.evidence}/></p>
+            <a href={publicPath(item.path + '#how-i-know')}>Sources and limits</a></details>}
+        </div>
+        {claims ? <Packet/> : <InquiryPlate slug={item.slug}/>}
+      </article>
+    })}
+  </section>
   return <section className="pc-inquiries" aria-label="Selected inquiries" ref={region} data-local={selected?.slug} onClick={rememberReading}>
     <span className="pc-sr-only" role="status" aria-atomic="true">{announcement}</span>
     <ul className={records ? 'pc-selected-list' : 'pc-study-list'}>{items.map((item, index) => {
-      const entry = records?.find(record => record.slug === item.slug)
-      const invite = entry && artifacts[item.slug]?.invite
       const finding = item.slug === 'enterprise-ai' ? '#how-i-knew' : item.slug === 'brand-research' ? '#ask-differently-title' : '#pc-int-relationshipDiscovered'
       return <li key={item.slug} hidden={!!selected && selected.slug !== item.slug}>
         <article id={`inquiry-${item.slug}`} tabIndex={-1} aria-labelledby={`finding-${item.slug}`} data-study={item.slug}>
@@ -130,8 +164,8 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
             <p className="pc-inquiry-index">Selected inquiries &nbsp; / &nbsp; 0{index + 1} &nbsp; {caseNames[item.slug]}</p>
             <h2 id={`finding-${item.slug}`}><Stressed text={item.discovery}/></h2>
             <p><Stressed text={item.tension}/></p>
-            {invite && <p className="pc-personal-proof">{invite[0]}</p>}
-            <a className="pc-text-link" href={publicPath(item.path + finding)}>{invite?.[1] ?? "Follow the investigation"} <span aria-hidden="true">→</span></a>
+
+            <a className="pc-text-link" href={publicPath(item.path + finding)}>Follow the investigation <span aria-hidden="true">→</span></a>
             <a className="pc-text-link" href={publicPath('/system/question-field/#pc-qf-thread-' + item.slug)}>Trace the questions</a>
           </div>
           <Filaments slug={item.slug}/>
@@ -140,11 +174,6 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
               <span aria-hidden="true">0{n + 1}</span> {caseNames[option.slug]}
             </a>)}
           </nav>
-          {entry ? <div className="pc-inquiry-record">
-            <ProfessionalReading entry={entry} inquiry={item}/>
-            <a className="pc-inquiry-toggle" href={`#inquiry-${item.slug}`}>Explore the finding<span className="pc-sr-only"> · {caseNames[item.slug]}</span></a>
-          </div> : null}
-          {entry ? <a className="pc-inquiry-overview" href="#selected-work">See all four summaries</a> : null}
         </article>
       </li>
     })}</ul>

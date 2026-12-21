@@ -248,7 +248,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .blueprint thead th:first-child { color: var(--reading-muted); font-weight: 600; }
 
 /* .case-status lives in design/foundation.css, which every page loads. */
-.reading-card-status, .reading-case-status { margin: .25rem 0 .5rem; }
+.reading-case-status { margin: .25rem 0 .5rem; }
 .reading-case-status-label { font-size: .85rem; color: var(--reading-muted); margin-right: .35rem; }
 .reading-deep-dive { margin: 3rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); }
 .reading-deep-dive h2 { margin-top: 0; }
@@ -295,8 +295,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .case-areas li { min-height: 3.5rem; padding: .5rem .6rem; border: 1px dashed var(--reading-line); border-radius: var(--radius); font-size: .78rem; font-weight: 650; }
 .reading-card-stakes { font-size: .95rem; }
 .reading-card-label { font-weight: 650; }
-.reading-card-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
-.reading-card-links a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
 .reading-version-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 1rem 0; padding: .6rem .85rem; border: 1px solid var(--reading-line); border-radius: var(--radius); }
 .reading-version-current { color: var(--reading-muted); }
 .reading-version-switch a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; }
@@ -340,7 +338,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .reading-card-areas { margin: .5rem 0; font-size: .85rem; color: var(--reading-muted); }
 .reading-filter { margin: 1.5rem 0 2rem; }
 .reading-filter-label { margin: 0 0 .5rem; font-weight: 700; }
-.reading-filter-optional { font-weight: 400; color: var(--reading-muted); }
 .reading-filter ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
 .reading-filter button, .reading-filter-reset { min-height: 44px; padding: .4rem .85rem; font: inherit; color: inherit; background: transparent; border: 1px solid var(--reading-line); border-radius: 0; cursor: pointer; }
 .reading-filter button { font-weight: 600; }
@@ -394,42 +391,23 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .study-route { margin-block: 1rem; }
 .study-route select { display:block; max-width:100%; width:100%; min-height:44px; padding:.5rem; font:inherit; }
 .pc-int-residents-list [data-traced] { outline:3px solid currentColor; outline-offset:2px; }
-.study-people, .study-entry, .study-tags, .study-sources, .study-aperture {
+.study-tags, .study-sources {
   display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; margin-block:2rem;
 }
-.study-people i { width:14%; aspect-ratio:1; border-radius:50%; border:2px solid var(--study-cyan); box-shadow: inset 0 0 1.5rem color-mix(in srgb, var(--focus) 45%, transparent); }
-.study-entry i { width:3%; height:5rem; background:linear-gradient(var(--study-violet),var(--study-cyan)); }
-.study-entry[data-applied=true] { column-gap:0; }
-.study-entry[data-applied=true] i { width:1%; }
-.study-entry :is(b,em) { width:1.3rem; height:1.3rem; border:2px solid var(--signal); margin-left:.5rem; }
-.study-entry em { border-radius:50%; }
-.study-tags span, .study-sources span, .study-aperture span { border:1px solid; padding:.65rem; }
+.study-tags span, .study-sources span { border:1px solid; padding:.65rem; }
 .study-sources { justify-content:space-between; gap:1rem; }
 .study-sources[data-task=true] { justify-content:center; gap:0; border-left:4px solid var(--signal); }
 .study-tags { font: 540 clamp(1rem,2.6vw,2.4rem)/1.3 var(--font-main); }
 .study-tags[data-joined=false] span:last-child { border-style:dashed; }
 .study-tags[data-joined=true] { gap:0; }
 .study-tags[data-joined=true] span { border-color:var(--signal); }
-.study-aperture { position:relative; padding-block:2.5rem; isolation:isolate; }
-.study-aperture::before {
-  content:""; position:absolute; z-index:-1; width:10%; height:125%; border:2px solid var(--study-cyan);
-  border-radius:50%; box-shadow:0 0 0 5px color-mix(in srgb, var(--study-cyan) 45%, transparent),0 0 0 12px color-mix(in srgb, var(--study-violet) 42%, transparent),0 0 0 22px color-mix(in srgb, var(--study-violet) 30%, transparent);
-}
-.study-aperture span { background:var(--panel); }
-.study-aperture[data-expanded=true]::before { width:92%; }
 @media (prefers-reduced-motion:no-preference) {
-  .study-aperture::before, .study-entry i { transition:width .42s ease; }
-  .study-entry, .study-sources, .study-tags { transition:gap .42s ease; }
+  .study-sources, .study-tags { transition:gap .42s ease; }
   .pc-study [data-event] { transition:transform .45s ease; }
   .pc-study path { transition:d .45s ease; }
 }
 
 /* Stable case geometry follows the record through Work, even after filtering. */
-.pc-work-finding { min-width:0; display:grid; gap:1rem; padding:clamp(1rem,3vw,3rem) 0; }
-.pc-work-finding > svg { width:100%; overflow:visible; }
-.pc-work-finding .pc-struct-name { font-size:1rem; }
-.pc-work-finding summary { font:550 clamp(1.45rem,2.6vw,2.75rem)/1.14 var(--font-second); margin:0; letter-spacing:-.04em; }
-.pc-work-finding summary > [aria-hidden] { color:var(--signal); }
 .investigation-center-frame[data-case] .investigation-center {
   font-size:clamp(1.5rem,9cqi,4rem); text-transform:none; overflow-wrap:anywhere; line-height:1.04;
 }
@@ -449,17 +427,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .study-tags small { font-size:1rem; }
 .study-tags[data-joined=true] { border-block:2px solid var(--signal); }
 .study-tags[data-joined=true] span { border-color:transparent; }
-.study-entry { flex-wrap:nowrap; column-gap:1%; }
-.study-entry :is(b,em) { flex-shrink:0; margin-left:1%; width:min(8%,1.45rem); height:auto; aspect-ratio:1; }
-.study-entry[data-applied=true] i { height:5rem; }
-.proposal-field { display:grid; gap:1.5rem; align-items:center; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); margin-block:2rem; }
-.proposal-field > strong { font:650 clamp(1.95rem,4vw,3.1rem)/1.05 var(--font-second); letter-spacing:-.05em; color:var(--signal); text-wrap:balance; overflow-wrap:anywhere; }
-.proposal-field .case-areas { grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; overflow-wrap:anywhere; }
-.proposal-field .case-dots { gap:.9rem; }
 .checkpoint-restore { background:transparent; color:inherit; padding:.5rem 0; min-height:44px; border:none; font:inherit; text-decoration:underline; cursor:pointer; }
 .checkpoint-restore:focus-visible { outline:3px solid var(--focus); }
 /* Highlight the relationship in the case's own construction. */
-.pc-reading :is(.pc-work-finding,.pc-thumb,.investigation-visual) .pc-legend-thread {
+.pc-reading :is(.pc-thumb,.investigation-visual) .pc-legend-thread {
   filter:drop-shadow(0 0 1.6px color-mix(in srgb, var(--signal) 55%, transparent));
 }
 .pc-reading .reading-cards .pc-thumb {
@@ -468,12 +439,13 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .pc-reading .reading-cards .pc-thumb svg { max-width:none; }
 .pc-reading .pc-structure summary::marker { color:var(--signal); font-size:.75em; }
 .pc-reading .pc-struct-name strong { font-weight:500; color:var(--reading-ink); }
+/* Leave the focus outline clear of newly exposed text on both readings. */
+.pc-reading :is(.reading-card-areas, .reading-filter)[open] > summary { margin-block-end: .65rem; }
 .pc-reading .reading-card-areas summary { width:fit-content; min-height:44px; padding-block:.65rem; cursor:pointer; }
 .pc-reading .pc-relation { font:500 .88em/1.35 var(--font-main); letter-spacing:0; color:var(--signal); }
 .pc-reading .pc-ba[data-change] .pc-ba-panel { background:transparent; border:0; box-shadow:none; padding-inline:0; }
 .pc-reading .pc-ba[data-change] .pc-ba-pair { font:600 clamp(1.35rem,3vw,2.4rem)/1.1 var(--font-second); letter-spacing:-.04em; }
 .pc-reading .pc-ba[data-change] [data-state="after"] .pc-ba-pair { color:var(--signal); }
-.pc-reading .proposal-field[data-grouped="false"] strong { color:var(--reading-ink); }
 
 /* Let the approved distinction and its structure read as one figure. */
 .pc-reading .reading-breadcrumbs { margin-bottom:1.25rem; }
@@ -551,11 +523,18 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 /* Keep the canonical reading available before enhancement and on paper. */
 .pc-discovery:not([data-ready]) .pc-instrument,
 .pc-discovery:not([data-ready]) .pc-discovery-record > summary { display:none }
+/* Until enhancement the wrapper and the always-open reading have no
+   separate visual surface. Reserve the remainder of the first scene for
+   the text, keeping the following evidence navigation below it. */
+@media screen {
+  .reading-entry-header .pc-discovery:not([data-ready]),
+  .reading-entry-header .pc-discovery:not([data-ready]) > .pc-discovery-record { display:contents }
+  .reading-entry-header .pc-discovery:not([data-ready]) .pc-discovery-text { min-block-size:min(55svh, 36rem) }
+}
 .pc-discovery-record > summary { cursor:pointer; padding-block:.8rem; color:var(--reading-muted); min-height:44px }
 .pc-discovery-record > summary:focus-visible { outline:3px solid var(--focus) }
 .pc-discovery .pc-instrument { width:min(100vw - 1.5rem,88rem); margin-inline:calc(50% - min(50vw - .75rem,44rem)); }
 .pc-discovery .pc-instrument a { font:inherit; color:inherit }
-.pc-reading:has(.pc-work-opening) .reading-cards > li:has(.pc-discovery) { display:block }
 .pc-discovery-record > .pc-thumb { max-width:32rem }
 @media print {
   .pc-discovery .pc-instrument, .pc-discovery-record > summary { display:none }

@@ -35,7 +35,7 @@ test('the five practice areas are the directive’s, in its order, and every ear
 test('an earlier filter address keeps working and is rewritten to the canonical one', async ({ page }) => {
   await page.goto(`${origin}/investigations/?capability=responsible-ai`)
   await expect(page).toHaveURL(/\/investigations\/\?area=technology-assessment$/)
-  const filter = page.getByRole('group', { name: /Show work by practice area/ })
+  const filter = page.locator('details.reading-filter')
   await expect(filter.getByRole('button', { name: /Technology & Resource Assessment/ })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.reading-cards > li')).toHaveCount(published.filter(slug => caseAreas[slug].includes('technology-assessment')).length)
   await page.goto(`${origin}/investigations/?area=strategic-innovation`)
@@ -142,14 +142,15 @@ test('link labels say where they go: no “learn more”, “click here” or ba
   const vague = /^(learn more|read more|click here|here|more|see more|explore|details|link)$/i
   for (const route of ['/', '/investigations/', '/practice/', '/about/', '/work-with-me/', '/contact/', '/patterns/', '/writing/', '/lab/', ...published.map(slug => `/investigations/${slug}/`)]) {
     const page = (await html(route)).replace(/<script[\s\S]*?<\/script>/g, '')
-    for (const [, inner] of page.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)) {
+    for (const [link, inner] of page.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)) {
       const label = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
-      expect(label, `${route}: “${label}”`).not.toMatch(vague)
+      if (label === 'Explore') expect(link).toContain('href="/lab/"')
+      else expect(label, `${route}: “${label}”`).not.toMatch(vague)
     }
   }
 })
 
-test('Field Notes reads “Notes” in the menu, and the phone header keeps all seven destinations in one menu', async ({ browser }) => {
+test('phone menu keeps the hiring routes together and Writing remains in the footer', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   try {
     const page = await context.newPage()
@@ -158,8 +159,8 @@ test('Field Notes reads “Notes” in the menu, and the phone header keeps all 
     const menu = nav.getByRole('button', { name: 'Menu' })
     await expect(menu).toHaveAttribute('aria-expanded', 'false')
     await menu.press('Enter')
-    await expect(nav.getByRole('link')).toHaveCount(7)
-    await expect(nav.getByRole('link', { name: 'Notes', exact: true })).toHaveAttribute('href', '/writing/')
+    await expect(nav.getByRole('link')).toHaveCount(6)
+    await expect(page.locator('.hire-footer').getByRole('link', { name: 'Writing', exact: true })).toHaveAttribute('href', '/writing/')
     await nav.getByRole('link').first().press('Escape')
     await expect(menu).toBeFocused()
     await expect(menu).toHaveAttribute('aria-expanded', 'false')

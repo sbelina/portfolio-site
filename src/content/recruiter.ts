@@ -1,5 +1,6 @@
 /** Owner’s C3 positioning, 17 December. Individual project roles remain in their records. */
-export const professionalIdentity = 'Human Systems Strategist & Applied Polymath'
+export const professionalIdentity = 'Applied Research & Systems Strategy'
+export const aboutIdentity = 'Human Systems Strategist & Applied Polymath'
 /**
  * The four professional functions (directive PC-2026-12-08 §6): communication signals, not a filter, navigation or a
  * component of their own. They carry the case descriptors, the Work page's kicker and the structured data.
@@ -57,6 +58,8 @@ export const engagementPaths = [
   { reason: 'organization', title: 'An organizational challenge', text: 'A problem that keeps coming back, competing explanations, or a measure you no longer trust.' },
   { reason: 'research', title: 'Research, teaching or collaboration', text: 'A question worth investigating together, or a conversation to teach or speak.' },
 ] as const
+
+export const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Full résumé request')}`
 
 /** Reasons for contact, with the prompt each one asks (Contact form). */
 export const contactReasons = [
