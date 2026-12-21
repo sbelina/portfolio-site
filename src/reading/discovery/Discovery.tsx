@@ -36,7 +36,7 @@ function Instrument({ slug, collection, children }: Required<Props>) {
       // Preserve a trace opened while the optional drawing was in flight.
       const active = document.activeElement
       const anchor = active instanceof HTMLElement && original.contains(active)
-        ? active : original.querySelector<HTMLElement>('details[open] > summary, :target')
+        ? active : original.querySelector<HTMLElement>(':scope details[open] > summary, :target')
       cleanup = mount(host, enterprise, collection)
       if (anchor) changeInPlace(anchor, () => setMode('reading'))
       else {

@@ -8,6 +8,8 @@ test('the second answer is independent and a pairing can be revisited without mo
   await page.goto(site + 'brand-research/')
   const instrument = page.locator('.pc-instrument')
   const next = instrument.locator('#next')
+  await expect(next).toBeVisible()
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
   await next.press('Enter')
   const agreement = instrument.locator('#agreement')
   const influence = instrument.locator('#influence')
