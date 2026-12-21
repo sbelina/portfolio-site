@@ -450,6 +450,12 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   const shown = filter.active ? investigations.filter(entry => entry.slug && caseAreas[entry.slug]?.includes(filter.active as never)) : investigations
   const cards = React.useRef<HTMLUListElement>(null)
   useReadingReturn(cards, filter.enhanced)
+  const disclosure = React.useRef<HTMLDetailsElement>(null)
+  // Reveal the filter on direct entry and history traversal. Clearing the
+  // selection must leave the disclosure and its focused button in place.
+  React.useLayoutEffect(() => {
+    if (filter.active && disclosure.current) disclosure.current.open = true
+  }, [filter.active])
   const activeLabel = filter.active ? areaLabel(filter.active) : undefined
   return (
     <>
@@ -463,7 +469,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         <div id="browse-findings"><WorkOpening key={filter.active ?? 'all'} cases={shown} enhanced={filter.enhanced}/></div>
       </> : null}
       <span id="by-area"/>
-      {filter.enhanced && groups.length ? <details className="reading-filter" open={!!activeLabel || undefined} aria-labelledby="reading-filter-label">
+      {filter.enhanced && groups.length ? <details className="reading-filter" ref={disclosure} aria-labelledby="reading-filter-label">
         <summary id="reading-filter-label">Practice areas · {activeLabel ?? 'All work'} ({shown.length})</summary>
         <ul>
           <li><button type="button" aria-pressed={!filter.active} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
