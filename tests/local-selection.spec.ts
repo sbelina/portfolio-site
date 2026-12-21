@@ -79,7 +79,11 @@ test('featured cases stay at the touch point and Back restores the reading', asy
   const controls = page.locator('.hire-stories nav:visible a')
   await stage(controls.first())
   await expect(controls).toHaveCount(4)
-  for (const link of await controls.all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44)
+  // Firefox can subtract two page coordinates to 43.99997 for a 44px box.
+  // Use the rendered border box in layout pixels, independent of scroll offset.
+  for (const link of await controls.all()) {
+    expect(await link.evaluate(el => (el as HTMLElement).offsetHeight)).toBeGreaterThanOrEqual(44)
+  }
   const start = await point(controls.first())
   for (const n of [1, 2, 3, 0, 3, 1, 1, 2]) {
     const control = controls.nth(n)
