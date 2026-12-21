@@ -102,6 +102,7 @@
 .pc-site .pc-inquiry-copy .pc-personal-proof { font-size:1rem; line-height:1.5; max-width:52ch; }
 
 @media screen {
+  .pc-site .pc-resume-request { display:flex; flex-wrap:wrap; gap:0 1em; }
   .pc-site :is(.pc-contact-direct,.pc-resume) .pc-copy,
   .pc-site .pc-contact-submit button[value="draft"] {
     font:inherit; font-size:.94rem; color:var(--ink); background:transparent;

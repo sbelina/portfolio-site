@@ -274,6 +274,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
     setForm(next)
     controller.current?.setForm(next)
   }
+  const caption = data.encounter ? 'Living spiral · An expressive model. Positions guide navigation and carry no classification.' : spiralCopy.label
   return <figure className="pc-spiral" onKeyDown={event => {
     if (onHome && perspectives && event.key === 'Escape' && !event.defaultPrevented) {
       event.preventDefault()
@@ -364,6 +365,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
             : 'Change the form. The destinations and reading order stay the same.'}</p>
         </> : null}
         <SpiralOptions compact={data.encounter} home={onHome} open={perspectives}>
+          {signature && <p className="pc-spiral-detail">{caption}</p>}
           <fieldset className="pc-spiral-set" id="spiral-views">
             <legend className={onHome ? "pc-sr-only" : undefined}>{spiralCopy.lenses}</legend>
             {spiralLenses.map(id => <button type="button" key={id} data-view={id} aria-pressed={lens === id} onClick={event => changeInPlace(event.currentTarget, () => chooseLens(id))}>{onHome ? shortLens[id] : spiralLensCopy[id].label}</button>)}
@@ -445,7 +447,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
         <p className="pc-spiral-status">{spiralCopy.status}</p>
       </div>}
     </div> : null}
-    <figcaption className="pc-spiral-caption">{data.encounter ? 'Living spiral · An expressive model. Positions guide navigation and carry no classification.' : spiralCopy.label}</figcaption>
+    {(!signature || !live) && <figcaption className="pc-spiral-caption">{caption}</figcaption>}
   </figure>
 }
 

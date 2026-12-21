@@ -48,6 +48,11 @@
   }
  },
  "candidateExcerpts": {
+  "C1-A-015": {
+   "file": "scripts/seo.ts",
+   "text": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",
+   "previous_revision": "3e8228e"
+  },
   "C1-B-023": {
    "file": "src/reading/CaseVisuals.tsx",
    "text": "“How much does keeping its promises matter to your trust in this company?”"

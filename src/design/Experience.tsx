@@ -42,7 +42,7 @@ export function Resume() {
       <p className="pc-contact-direct"><a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
       <p>I investigate where work breaks down, test how technology changes it and turn findings into processes and training that teams can use.</p>
     </header>
-    <p className="pc-resume-request"><a href={resumeRequest}>Email Sami for the full résumé</a> · <a href={publicPath('/contact/?reason=employment')}>Use the employment form</a></p>
+    <p className="pc-resume-request"><a href={resumeRequest}>Email Sami for the full résumé</a> <a href={publicPath('/contact/?reason=employment')}>Use the employment form</a></p>
     <h2>Selected contributions</h2>
     <ul>{['ai-proposal-synthesis', 'claims-guide', 'operational-automation'].map(id => {
       const item = achievement(id)
