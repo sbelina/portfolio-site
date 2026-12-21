@@ -7,7 +7,7 @@
 .pc-main .hire-copy p, .pc-main .hire-copy li { margin:0; max-width:56ch; font-size:clamp(1rem,1.25vw,1.25rem); line-height:1.42; }
 .hire #pc-hero-identity { color:var(--signal); font-size:clamp(1.13rem,1.7vw,1.65rem); font-weight:540; text-wrap:balance; line-height:1.2; }
 .hire #pc-hero-identity strong { display:block; color:var(--ink); font:650 clamp(2.24rem,4.5vw,4.25rem)/1.08 var(--font-second); letter-spacing:-.06em; margin-bottom:.35rem; }
-html:not([data-study="b"]) .hire .second, html[data-study="b"] .hire .first { display:none; }
+
 .hire .hire-copy .hire-place { font-size:.95rem; color:var(--muted); margin-top:.32rem; }
 .hire a, .hire-stories a, .hire-footer a { color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px; }
 .hire .hire-copy .hire-intro { margin-block:clamp(.8rem,1.4vw,1.45rem); font-size:clamp(1.05rem,1.48vw,1.45rem); max-width:48ch; text-wrap:pretty; }

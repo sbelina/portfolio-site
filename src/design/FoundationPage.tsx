@@ -10,7 +10,7 @@ import { publicPath } from '../public-path'
 import { LensInterlude } from './LensInterlude'
 import { AnnotatedPlate, StrandLine } from './Interactions'
 import { archiveItems, writings } from '../content/writing'
-import { contactDelivery, contactReasons, ctaOffer, professionalIdentity, recruiterContact, tagline } from '../content/recruiter'
+import { contactDelivery, contactReasons, ctaOffer, aboutIdentity, recruiterContact, tagline } from '../content/recruiter'
 import { ExternalArrow } from './ExternalArrow'
 import { Traces } from './Traces'
 import { ProjectionStudy } from './ProjectionStudy'
@@ -363,7 +363,7 @@ function About() {
   return <>
     <div className="pc-biography">
       <Traces form="thread"/>
-      <p className="pc-kicker">About · Sami Belina, {professionalIdentity}</p>
+      <p className="pc-kicker">About · Sami Belina, {aboutIdentity}</p>
       <h1>I investigate why outcomes and their <em className="pc-accent">explanations</em> part ways.</h1>
     </div>
     <nav className="pc-ways" aria-label="Explore the career">

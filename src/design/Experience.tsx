@@ -1,5 +1,5 @@
 import { careerContexts, careerRecords, education, recognition } from '../content/career'
-import { recruiterContact } from '../content/recruiter'
+import { professionalIdentity, recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
 
 const context = (id: string) => careerContexts.find(item => item.id === id)!
@@ -36,7 +36,7 @@ export function ExperienceSummary({ resume = false }: { resume?: boolean }) {
 export function Resume() {
   return <article className="pc-resume">
     <header>
-      <p className="pc-kicker">Résumé · Applied Research &amp; Systems Strategy</p>
+      <p className="pc-kicker">Résumé · {professionalIdentity}</p>
       <h1>Sami Belina</h1>
       <a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a>
       <p>I investigate where work breaks down, test how technology changes it and turn findings into processes and training that teams can use.</p>

@@ -1,5 +1,5 @@
 import { EvaluationMap, CapacityQuestion } from './EvaluationMap'
-import { ReviewStudy } from './InquiryStudies'
+import { InquiryPlate } from '../design/InquiryPlate'
 import { Filaments } from '../design/SelectedInquiries'
 import React, { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -224,7 +224,7 @@ function Convergence({ visual, note, after }: { visual: Investigation['visual'];
 /**
  * Vote Huntsville's culmination, at what was done: the case's own table of what residents ran into, first scattered as
  * information is when it is organized by office, then rearranged around residents' questions, each with what was done
- * and what the record shows. It happens once as the reading arrives, and either arrangement can be chosen again.
+ * and what the record shows. Readers choose when to rearrange the information.
  * Without JavaScript it rests rearranged.
  */
 // Editorial paraphrases tied to the existing barrier records. Channel labels
@@ -240,14 +240,12 @@ const routes = new Map([
 
 function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<Investigation['artifacts']>[number]; visual: Investigation['visual']; reached: boolean | null }) {
   const [arrangement, setArrangement] = useState<'office' | 'questions' | 'channel' | null>(null)
-  const [chosen, setChosen] = useState(false)
-  useEffect(() => { if (reached === null) return; if (!chosen) setArrangement(reached ? 'questions' : 'office') }, [reached, chosen])
+  useEffect(() => { if (reached !== null) setArrangement(previous => previous ?? 'office') }, [reached])
   const [barrier, setBarrier] = useState('')
   const rows = artifact.table?.rows ?? []
   const current = rows.find(row => row[0] === barrier)
   const shown = arrangement ?? 'questions'
   const choose = (next: 'office' | 'questions' | 'channel') => {
-    setChosen(true)
     const swap = () => setArrangement(next)
     const doc = document as Document & { startViewTransition?: (update: () => void) => unknown }
     if (doc.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) doc.startViewTransition(() => flushSync(swap))
@@ -282,7 +280,8 @@ function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<
     </li>)}</ol>
     <details className="resident-example"><summary>Follow a registration question to the application</summary>
       <p>We gathered questions through visits, calls, events and community organizations. We checked official sources and shared plain-language guidance. A person could start with a QR code on a flyer or with a volunteer using either person’s phone.</p>
-      <p>Both paths led to the state’s application. The resident submitted it, with help if needed. We cannot infer a completed registration or turnout from providing help.</p>
+      <InquiryPlate slug="civic-service" caption={false}/>
+      <p>Both paths led to the state’s application. A resident could apply there, with help if needed. We cannot infer a completed registration or turnout from providing help.</p>
     </details>
     <p className="pc-sr-only" aria-live="polite">{shown === 'channel' ? 'By channel' : arrangement === null ? '' : shown === 'office' ? plainText(visual.left) : plainText(visual.right)}</p>
   </figure>
@@ -410,7 +409,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     if (key === 'relationshipDiscovered') return <>
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
       {claimsCase ? <MoveTheCheckpoint/> : null}
-      {slug === 'accessibility-ai' && <ReviewStudy/>}
+
     </>
     if (key === 'response') return <>
       {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}

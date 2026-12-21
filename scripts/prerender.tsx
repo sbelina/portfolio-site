@@ -1,3 +1,4 @@
+import { professionalIdentity } from '../src/content/recruiter'
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
 import { FoundationPage, foundationPages, type FoundationData, type FoundationKind } from '../src/design/FoundationPage'
@@ -186,7 +187,7 @@ for (const entry of projection.entries) {
   const search = !fixture && !candidate && entry.slug ? caseSearch[entry.slug] : undefined
   const url = siteOrigin + entry.path
   const headline = plainText(entry.title)
-  const image = entry.slug && existsSync(path.join('public', 'social', `${entry.slug}.png`)) ? { path: `/social/${entry.slug}.png`, alt: [caseLabel(entry.slug), headline, 'Sami Belina', personSchema.jobTitle].filter(Boolean).join(' · ') } : undefined
+  const image = entry.slug && existsSync(path.join('public', 'social', `${entry.slug}.png`)) ? { path: `/social/${entry.slug}.png`, alt: [caseLabel(entry.slug), headline, 'Sami Belina', professionalIdentity].filter(Boolean).join(' · ') } : undefined
   const jsonLd: JsonLd[] = search ? [
     { '@type': 'Article', '@id': `${url}#article`, headline, alternativeHeadline: search.title, description: search.description, url, mainEntityOfPage: url,
       author: personRef, publisher: personRef, isPartOf: websiteRef, inLanguage: 'en',

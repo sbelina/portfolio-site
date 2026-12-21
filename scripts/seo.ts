@@ -34,7 +34,7 @@ const personId = `${siteOrigin}/#sami-belina`
  */
 export const personSchema = {
   '@type': 'Person', '@id': personId, name: 'Sami Belina', url: `${siteOrigin}/`,
-  jobTitle: professionalIdentity, description: tagline, disambiguatingDescription: `${differentiator.lead} ${differentiator.turn}`, sameAs: [recruiterContact.linkedin],
+  description: professionalIdentity + '. ' + tagline, disambiguatingDescription: `${differentiator.lead} ${differentiator.turn}`, sameAs: [recruiterContact.linkedin],
   knowsAbout: [...professionalFunctions, ...practiceAreas.map(area => area.label), 'Human-centered research', 'Research strategy', 'Organizational effectiveness', 'Innovation strategy', 'Human systems research', 'Knowledge management', 'Survey and measurement design', 'Information architecture', 'Content governance'],
 }
 export const escapeAttribute = (text: string) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')

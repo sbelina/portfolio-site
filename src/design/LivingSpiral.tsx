@@ -96,7 +96,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
   const closePerspectives = () => {
     cancelLocation()
     setPerspectives(false)
-    perspectiveButton.current?.focus()
+    perspectiveButton.current?.focus({ preventScroll: true })
   }
   useEffect(() => {
     if (onHome && readingHome()) return
@@ -303,7 +303,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
       <a className="hire-skip" href="#selected-work">Skip to selected work ↓</a>
       {live && !expanded && <button className="hire-orient" aria-pressed={oriented} onClick={() => orient(!oriented)}>Show destinations</button>}
     </div>{signature}</>}
-    <div className="pc-spiral-stage" id={data.encounter ? undefined : "spiral-map"} ref={stage} data-oriented={(oriented || perspectives || lens === 'relationships') || undefined} data-expanded={live && expanded ? true : undefined}>
+    <div className="pc-spiral-stage" id={data.encounter ? undefined : "spiral-map"} ref={stage} data-oriented={oriented || undefined} data-expanded={live && expanded ? true : undefined}>
       <picture>
         <source media={PORTRAIT} srcSet={publicPath(spiralStillPaths.portrait)} width={750} height={1125}/>
         <img className="pc-spiral-still" src={publicPath(spiralStillPaths.wide)} alt={spiralCopy.still} width={1600} height={900} decoding="async"/>
@@ -334,7 +334,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
         <div className="pc-spiral-tools">
           {onHome ? <button type="button" className="pc-perspective-trigger" ref={perspectiveButton}
             aria-expanded={perspectives} aria-controls="spiral-perspectives"
-            onClick={() => perspectives ? closePerspectives() : setPerspectives(true)}>
+            onClick={() => { if (perspectives) closePerspectives(); else { setPerspectives(true); orient(true) } }}>
             Perspective{lens !== 'structure' ? <span className="pc-sr-only"> · {spiralLensCopy[lens].label}</span> : null}
           </button> : null}
           {data.encounter ? <button type="button" ref={expandButton} className="pc-frame-toggle" onClick={event => changeFrame(event.currentTarget)}>
@@ -348,6 +348,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
           <div className="pc-spiral-tools">
             <button type="button" aria-pressed={!expanded && lens === 'relationships'} onClick={event => changeInPlace(event.currentTarget, () => {
               setExpanded(false)
+              orient(true)
               chooseLens(expanded || lens !== 'relationships' ? 'relationships' : 'structure')
             })}>Trace a reading path</button>
             <button type="button" aria-pressed={form === 'vortex'} onClick={toggleForm}>Open into a vortex</button>

@@ -9,7 +9,7 @@ const origin = 'http://127.0.0.1:4175'
 
 test('identity is consistent across the homepage, title and description', async () => {
   // The identity and the line under it (owner, 8 December), and the four functions (directive §6).
-  expect(professionalIdentity).toBe('Human Systems Strategist & Applied Polymath')
+  expect(professionalIdentity).toBe('Applied Research & Systems Strategy')
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
   expect(professionalFunctions).toEqual(['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
@@ -26,17 +26,17 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
     try {
       const page = await context.newPage()
       await page.goto(`${origin}/`)
-      const identity = page.locator('.pc-hero .pc-identity')
+      const identity = page.locator('#pc-hero-identity')
       await expect(identity).toContainText('Sami Belina')
-      await expect(identity).toContainText('Human Systems Strategist & Applied Polymath')
-      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('.pc-hero').getByRole('link', { name: 'View résumé' })]) {
+      await expect(identity).toContainText('Applied Research & Systems Strategy')
+      for (const target of [identity, page.getByRole('heading', { level: 1 }), page.locator('#pc-hero-work').getByRole('link', { name: 'View résumé' })]) {
         const box = (await target.boundingBox())!
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
       // PC-EMP-01 brings the employment actions and a first example ahead of the spiral.
-      expect(await page.locator('.pc-hero-proof a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/', '/investigations/enterprise-ai/', '/about/#ai-literacy', '/investigations/operational-friction/'])
-      expect(await page.locator('#pc-hero-work a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['View experience', '/about/#about-history-title'], ['View résumé', '/resume/'], ['Email Sami', 'mailto:hello@sbelina.com']])
-      expect(await page.locator('.pc-hero-action a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/', '/contact/'])
+      expect(await page.locator('#employment-evidence a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/#blueprint', '/investigations/enterprise-ai/'])
+      expect(await page.locator('#pc-hero-work a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['View résumé', '/resume/'], ['Experience', '/about/#about-history-title'], ['Email Sami', 'mailto:hello@sbelina.com']])
+      await expect(page.locator('.hire-signature')).toHaveAttribute('href', '/about/')
       expect(await page.locator('.pc-spiral-copy a[href*="/lab/"]').count()).toBe(0)
     } finally { await context.close() }
   }
@@ -163,7 +163,7 @@ test('homepage structured data names Sami as a Person linked to LinkedIn, and th
   const person = graph.find(node => node['@type'] === 'Person')!
   const site = graph.find(node => node['@type'] === 'WebSite')!
   expect(person).toEqual(personSchema)
-  expect(person).toMatchObject({ name: 'Sami Belina', jobTitle: professionalIdentity, sameAs: [recruiterContact.linkedin], url: `${siteOrigin}/` })
+  expect(person).toMatchObject({ name: 'Sami Belina', description: professionalIdentity + '. ' + tagline, sameAs: [recruiterContact.linkedin], url: `${siteOrigin}/` })
   expect(site).toMatchObject({ author: { '@id': person['@id'] }, publisher: { '@id': person['@id'] } })
   // Public, owner-supplied facts only: no email address or employer in machine-readable data.
   expect(JSON.stringify(person)).not.toMatch(/@sbelina|mailto|employer|worksFor/i)
@@ -175,11 +175,11 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Human Systems Strategist &amp; Applied Polymath', 'I investigate what exists to discover what else is possible.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategy', 'I investigate what exists to discover what else is possible.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
   expect(words).not.toContain('Applied Research &amp; Systems Strategist')
   expect(svg).not.toContain('I investigate situations where')
   const home = await readFile('dist/index.html', 'utf8')
-  expect(home).toContain('content="Producing Curiosity by Sami Belina, Human Systems Strategist &amp; Applied Polymath. I investigate what exists to discover what else is possible.')
+  expect(home).toContain('content="Producing Curiosity by Sami Belina, Applied Research &amp; Systems Strategy. I investigate what exists to discover what else is possible.')
   const png = await readFile('dist/social-preview.png')
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
 })

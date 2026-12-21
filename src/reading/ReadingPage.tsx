@@ -21,7 +21,7 @@ import type { ReadingPageData, ReadingContext } from './page-data'
 import { CaseTitle, plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseNames, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
-import { CaseThumb } from '../design/CaseFigures'
+import { InquiryPlate } from '../design/InquiryPlate'
 import { RoleMap } from './RoleMap'
 import { caseRoles } from '../content/case-roles'
 import { useCurrentSection } from './useCurrentSection'
@@ -163,6 +163,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
   const integrated = !!entry.investigation && !!entry.slug && !page.fixture && !page.candidate && !page.composition && integratedSlugs.includes(entry.slug)
   const discovery = entry.investigation && !page.fixture && !page.candidate && !page.composition &&
     (entry.slug === 'brand-research' || entry.slug === 'enterprise-ai')
+  const study = entry.slug && !page.fixture && !page.composition && !page.candidate && !discovery && entry.investigation ? artifacts[entry.slug] : undefined
   const figure = entry.investigation ? <InvestigationVisual composition={entry.investigation.composition} {...entry.investigation.visual} slug={page.fixture ? undefined : entry.slug} /> : null
   const contents = entry.investigation ? integrated ? integratedContents(entry.investigation) : narrativeContents(entry.investigation) : []
   return (
@@ -176,6 +177,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
       </nav>
       <header className="reading-entry-header">
 
+
         <p className="reading-kicker">{inquiry ? inquiryForms[inquiry.form] : poetry ? 'Poetry' : entry.kind === 'investigation' ? (page.fixture ? 'Investigation' : `Case study${entry.investigation?.descriptor && entry.slug && caseLabels[entry.slug] ? ` · ${caseLabels[entry.slug]}` : caseLabel(entry.slug) ? ` · ${caseLabel(entry.slug)}` : ''}`) : entry.kind}{page.fixture ? ' · synthetic fixture' : page.illustrative ? ' · invented example' : page.candidate ? ' · unapproved candidate' : ''}</p>
         {/* The professional descriptor sits with the distinctive title, never in place of it (directive PC-2026-12-08 §5). */}
         {entry.investigation?.descriptor ? <hgroup className="reading-title-group">
@@ -183,6 +185,10 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           <h1 id="reading-title" style={!page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>
         </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
+        {study && <div className="case-front">
+          <InquiryPlate slug={entry.slug!}/>
+          <a href={'#' + study.anchor}>{study.label} <ExternalArrow/></a>
+        </div>}
         <Discovery slug={discovery ? entry.slug : undefined}>
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
 
@@ -193,7 +199,8 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
             <a href="#investigation-glance-title">The short read</a>
             <a href="#how-i-know">Evidence and limits</a>
           </nav>}
-        {!discovery && figure}
+
+        {!study && !discovery && figure}
         <dl className="reading-metadata">
           <div><dt>{page.fixture ? 'Fixture revision date' : page.illustrative ? 'Illustration revision date' : page.candidate ? 'Candidate drafted' : 'Created'}</dt><dd><time dateTime={entry.createdAt ?? undefined}>{dateLabel(entry.createdAt)}</time></dd></div>
           {entry.updatedAt !== entry.createdAt ? <div><dt>Updated</dt><dd><time dateTime={entry.updatedAt ?? undefined}>{dateLabel(entry.updatedAt)}</time></dd></div> : null}
@@ -203,6 +210,11 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         {inquiry?.prompt ? <p className="reading-inquiry-prompt">{inquiry.prompt}</p> : null}
         {showContribution ? <section className="reading-contribution" id="contribution" aria-labelledby="reading-contribution-title">
           <h2 id="reading-contribution-title">Contribution and scope</h2>
+          {study && entry.investigation && <details className="case-reading">
+            <summary>Read the distinction in words</summary>
+            <p>{entry.investigation.visual.left} · {entry.investigation.visual.right}</p>
+            <p>{entry.investigation.visual.explanation}</p>
+          </details>}
           <p><Stressed text={entry.contribution!}/></p>
           {entry.kind === 'investigation' && !page.fixture && !page.candidate ? <CaseScope slug={entry.slug} howIKnow={contents.some(item => item.id === 'how-i-know')}/> : null}
           {roles ? <RoleMap roles={roles}/> : null}
@@ -300,19 +312,21 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
   const brief = entry.brief
   const artifact = !fixture && !candidate && entry.slug ? artifacts[entry.slug] : null
   const areas = fixture ? [] : areasOf(entry.slug)
-  return <li data-areas={areas.map(area => area.id).join(' ')}>
+  return <li className={artifact ? "work-edition" : undefined} data-areas={areas.map(area => area.id).join(' ')}>
 
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
-    {entry.thumb && !fixture && entry.slug !== 'brand-research' && entry.slug !== 'enterprise-ai' ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
-
+    {artifact && entry.slug && <div className="case-print">
+      <InquiryPlate slug={entry.slug}/>
+      <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a>
+    </div>}
     {brief ? <dl className="reading-card-brief">
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
     {entry.slug === 'brand-research' && <TrustPair href={publicPath(entry.path)}/>}
-    {artifact && <p className="artifact-link">I can {artifact.task}. <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a></p>}
+    {artifact && <p className="artifact-link">I can {artifact.task}.</p>}
     {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}
     <a className="brief-source" href={publicPath(entry.path + '#how-i-know')}>Evidence and limits · {entry.slug && caseNames[entry.slug]}</a>
   </li>

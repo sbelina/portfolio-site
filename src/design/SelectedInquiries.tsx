@@ -1,4 +1,5 @@
 import { ExternalArrow } from '../design/ExternalArrow'
+import { InquiryPlate } from './InquiryPlate'
 import { Packet } from './Packet'
 import { flushSync } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
@@ -144,7 +145,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
           {entry?.brief && <details><summary>My part and evidence</summary><p><Stressed text={entry.brief.call}/></p><p><Stressed text={entry.brief.evidence}/></p>
             <a href={publicPath(item.path + '#how-i-know')}>Sources and limits</a></details>}
         </div>
-        {claims ? <Packet/> : <Filaments slug={item.slug}/>}
+        {claims ? <Packet/> : <InquiryPlate slug={item.slug}/>}
       </article>
     })}
   </section>
