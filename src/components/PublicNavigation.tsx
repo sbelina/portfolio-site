@@ -25,7 +25,11 @@ const currentState = (href: string, currentPath?: string) => href === currentPat
 export function PublicNavigation({ currentPath, home = false, legacy = false }: { currentPath?: string; home?: boolean; legacy?: boolean }) {
   const historical = legacy || home
   const destinations: readonly { href: string; label: string }[] = historical ? legacyDestinations : currentDestinations
-  const [compact, setCompact] = React.useState(false)
+  // While the browser loads React, a native disclosure uses the same links
+  // and the same line height. Browsers without scripting show the list.
+  const [compact, setCompact] = React.useState<boolean | null>(null)
+  const pending = React.useRef<HTMLDetailsElement>(null)
+  const restoreTrigger = React.useRef(false)
   const [open, setOpen] = React.useState(false)
   const trigger = React.useRef<HTMLButtonElement>(null)
   const list = React.useId()
@@ -33,10 +37,16 @@ export function PublicNavigation({ currentPath, home = false, legacy = false }: 
     if (historical || !window.matchMedia) return
     const phone = matchMedia('(max-width: 42rem)')
     const sync = () => { setCompact(phone.matches); setOpen(false) }
-    sync()
+    restoreTrigger.current = !!pending.current?.contains(document.activeElement)
+    setOpen(phone.matches && !!pending.current?.open)
+    setCompact(phone.matches)
     phone.addEventListener('change', sync)
     return () => phone.removeEventListener('change', sync)
   }, [historical])
+  React.useEffect(() => {
+    if (compact && restoreTrigger.current) trigger.current?.focus({ preventScroll: true })
+    if (compact !== null) restoreTrigger.current = false
+  }, [compact])
   return <nav className="public-navigation" aria-label="Primary navigation"
     onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}
     onKeyDown={event => {
@@ -46,9 +56,12 @@ export function PublicNavigation({ currentPath, home = false, legacy = false }: 
         trigger.current?.focus()
       }
     }}>
+    {!historical && compact === null && <details className="pc-menu-pending" ref={pending}>
+      <summary className="pc-menu-trigger" aria-controls={list}>Menu</summary>
+    </details>}
     {compact && <button type="button" className="pc-menu-trigger" ref={trigger}
       onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={list}>Menu</button>}
-    <ul id={compact ? list : undefined} hidden={compact && !open}>{destinations.map(({ href, label }) => <li key={href}>
+    <ul id={!historical && compact !== false ? list : undefined} hidden={compact === true && !open}>{destinations.map(({ href, label }) => <li key={href}>
       <a href={home && href.startsWith('/#') ? href.slice(1) : publicPath(href)} aria-current={historical ? undefined : currentState(href, currentPath)}>{label}</a>
     </li>)}{currentPath === '/' && <li><a href={publicPath('/resume/')}>Résumé</a></li>}</ul>
   </nav>

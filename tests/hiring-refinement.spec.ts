@@ -112,3 +112,30 @@ test('evidence fragments survive late enhancement, reload and a reader taking co
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
   expect(await page.evaluate(() => window.scrollY)).toBe(0)
 })
+
+test('the phone menu keeps its height and an early choice while reading scripts load', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  let resume!: () => void
+  const waiting = new Promise<void>(resolve => { resume = resolve })
+  await page.route('**/assets/*.js', async route => { await waiting; await route.continue() })
+  const top = () => page.locator('#reading-main').evaluate(node => node.getBoundingClientRect().top)
+  const nav = page.locator('.public-navigation')
+  let closed: number, expanded: number
+  try {
+    await page.goto(site + '/investigations/brand-research/', { waitUntil: 'commit' })
+    const early = nav.locator('summary')
+    await expect(early).toBeVisible()
+    await expect(page.locator('.pc-hiring')).toBeVisible()
+    closed = await top()
+    await early.press('Enter')
+    await expect(nav.getByRole('link', { name: 'Work', exact: true })).toBeVisible()
+    expanded = await top()
+  } finally { resume() }
+  const menu = nav.locator('button')
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await expect(menu).toBeFocused()
+  expect(Math.abs(await top() - expanded)).toBeLessThanOrEqual(1)
+  await menu.press('Escape')
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  expect(Math.abs(await top() - closed)).toBeLessThanOrEqual(1)
+})

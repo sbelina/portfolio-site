@@ -18,7 +18,7 @@ if (root && bootstrap?.textContent) {
     // Native document navigation supplies history and scroll restoration. Do not
     // move focus/scroll during Back/Forward or a direct section link.
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
-    if (navigation?.type === 'navigate' && !location.hash) {
+    if (navigation?.type === 'navigate' && !location.hash && document.activeElement === document.body) {
       document.getElementById('reading-main')?.focus({ preventScroll: true })
     }
   } catch {
