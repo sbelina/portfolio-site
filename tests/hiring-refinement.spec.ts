@@ -139,3 +139,33 @@ test('the phone menu keeps its height and an early choice while reading scripts 
   await expect(menu).toHaveAttribute('aria-expanded', 'false')
   expect(Math.abs(await top() - closed)).toBeLessThanOrEqual(1)
 })
+
+test('Experiments keeps the requested heading in view as the long text field folds', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const address = site + '/lab/#intro-piece-title'
+  const heading = page.locator('#intro-piece-title')
+  let resume!: () => void
+  const waiting = new Promise<void>(resolve => { resume = resolve })
+  await page.route('**/assets/*.js', async route => { await waiting; await route.continue() })
+  try {
+    await page.goto(address, { waitUntil: 'commit' })
+    await expect(page.locator('.pc-cfield-text[open]')).toBeAttached()
+    // Reproduce native arrival before the optional interactive field is ready.
+    await heading.evaluate(node => node.scrollIntoView({ behavior: 'instant' }))
+    await expect(heading).toBeInViewport()
+  } finally { resume() }
+  await expect(page.locator('.pc-cfield-stage')).toBeVisible({ timeout: 15_000 })
+  await page.evaluate(() => document.fonts.ready)
+  await expect(heading).toBeInViewport()
+  await page.reload()
+  await expect(page.locator('.pc-cfield-stage')).toBeVisible({ timeout: 15_000 })
+  await expect(heading).toBeInViewport()
+  await page.keyboard.press('Home')
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+  await page.locator('#connections-field').evaluate(el => { el.style.paddingBottom = '200px' })
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+  expect(await page.evaluate(() => scrollY)).toBe(0)
+  await expect(page).toHaveURL(address)
+})

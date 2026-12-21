@@ -57,13 +57,17 @@ export function useInitialFragment(scope: 'home' | 'reading' | 'page' = 'page') 
     // A reading can change height twice, when the static overview folds and
     // when an optional instrument loads. Its header is in normal flow.
     const content = document.querySelector(reading ? '#reading-main' : home ? '.hire, .pc-hero' : '.pc-spiral-band')
+    // On Experiments the full text reading above the introduction folds
+    // when its interactive equivalent arrives, even after the header has left.
+    const field = hash === '#intro-piece-title' ? document.getElementById('connections-field') : null
     if (!section || !header) return
     const observer = new ResizeObserver(() => {
-      if ((reading || header.getBoundingClientRect().bottom > 0) && location.hash === hash && section.getClientRects().length)
+      if ((reading || field || header.getBoundingClientRect().bottom > 0) && location.hash === hash && section.getClientRects().length)
         section.scrollIntoView({ block: 'start', behavior: 'instant' })
     })
     observer.observe(header)
     if (content) observer.observe(content)
+    if (field) observer.observe(field)
     const controller = new AbortController()
     const cancel = () => { observer.disconnect(); controller.abort() }
     for (const event of ['pointerdown', 'keydown', 'wheel', 'touchstart', 'hashchange', 'pagehide']) {
