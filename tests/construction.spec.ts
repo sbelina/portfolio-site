@@ -309,8 +309,11 @@ test.describe('the Claims case: three lenses, a role map and a contents rail', (
   })
 })
 
-test('A11 · the new surfaces pass axe at desktop and 320px: hero, specimens, lenses and the open role map', async ({ browser }) => {
-  for (const width of [1440, 320]) {
+// Each viewport runs three independent scans. Keep their time budgets
+// separate so WebKit can finish both profiles on shared Linux runners.
+for (const width of [1440, 320]) {
+  test(`A11 · the new surfaces pass axe at ${width}px: hero, specimens, lenses and the open role map`, async ({ browser }) => {
+    test.setTimeout(60_000)
     const context = await browser.newContext({ viewport: { width, height: 900 } })
     try {
       const page = await context.newPage()
@@ -325,8 +328,8 @@ test('A11 · the new surfaces pass axe at desktop and 320px: hero, specimens, le
       expect((await new AxeBuilder({ page }).include('#lenses').include('#contribution').include('.reading-contents').analyze()).violations, `${width} claims`).toEqual([])
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} reflow`).toBe(true)
     } finally { await context.close() }
-  }
-})
+  })
+}
 
 test('the Claims case and the new surfaces reflow at 320px with text at 200%, with and without JavaScript', async ({ browser }) => {
   for (const javaScriptEnabled of [false, true]) {

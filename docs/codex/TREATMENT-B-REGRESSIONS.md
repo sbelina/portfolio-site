@@ -21,3 +21,9 @@ The owner retained Applied Research & Systems Strategy as the primary positionin
 Restore all ancestors of nested practice links on fresh history loads. Keep the focus ring clear of disclosed material. Wait for the actual default inquiry when restoring its source. Preserve the selected case's transition name. Apply compact label bounds to the hiring spiral. Keep the resident list in step with the case narrative until someone chooses a view. Restore secondary destinations on reading pages. Preserve the status of earlier editorial decisions while tracing three current candidate excerpts. Remove unused CSS for retired controls and figures.
 
 The location-by-location accounting belongs in the private verification package. These tests cannot establish hiring effectiveness, editorial acceptance, human accessibility or release authority.
+
+## Final stabilization
+
+On 02b920b the combined six-scan WebKit task passed three times in isolation but exhausted its shared 30 seconds twice in the full run. Isolate each viewport and retain all three scans in each. The AI accessibility round trip sometimes observed the four-article prerender before the selection was ready. Wait for the actual destination and selected link, then check viewport and count.
+
+Delaying the optional drawing module exposed a shift in both 3e8228e and 02b920b. Reserve the first reading area, initialize proposal labels from the same origin used for drawing and retain an already activated trace when enhancement arrives. Check the delayed keyboard interaction and keep both the no-script and hydrated readings. This is a correction to loading and focus. It confers no new creative approval.

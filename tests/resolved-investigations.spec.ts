@@ -60,3 +60,29 @@ test('Work keeps each illustrative request through synthesis and the two instrum
   await expect(page.locator('.pc-discovery[data-case="brand-research"] #study')).toHaveAttribute('data-state', '0')
   expect((await new AxeBuilder({page}).include('.pc-discovery').analyze()).violations).toEqual([])
 })
+
+test('late artwork preserves an already opened proposal trace and its keyboard position', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  let resume!: () => void
+  const pending = new Promise<void>(resolve => { resume = resolve })
+  await page.route('**/assets/instrument-*.js', async route => {
+    await pending
+    await route.continue()
+  })
+  try {
+    await page.goto(site + 'enterprise-ai/', { waitUntil: 'domcontentloaded' })
+    const trace = page.locator('.pc-discovery-record details > summary')
+    await trace.press('Enter')
+    await expect(page.locator('.pc-discovery-record details[open] li')).toHaveCount(38)
+    await page.evaluate(() => document.fonts.ready)
+    const top = () => trace.evaluate(el => el.getBoundingClientRect().top)
+    const before = await top()
+    resume()
+    await expect(page.locator('.pc-discovery #next')).toBeVisible()
+    await expect(trace).toBeFocused()
+    await expect(page.locator('.pc-discovery-record details[open] li')).toHaveCount(38)
+    await expect.poll(async () => Math.abs(await top() - before)).toBeLessThan(2)
+  } finally {
+    resume()
+  }
+})

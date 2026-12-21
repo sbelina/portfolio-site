@@ -177,6 +177,10 @@ test('Home leads with the employment descriptor and returns to the selected inqu
   await page.locator('.hire-stories article:visible a[href$="/accessibility-ai/"]').press('Enter')
   await expect(page.locator('#reading-title')).toBeInViewport()
   await page.locator('.pc-int-traces a[href*="#inquiry-"]').press('Enter')
+  // Wait for the destination and its local selection. All four articles
+  // are intentionally visible during the initial no-script reading.
+  await page.waitForURL('**/#inquiry-accessibility-ai')
+  await expect(page.locator('.hire-stories [aria-current="location"]')).toHaveAttribute('href', '#inquiry-accessibility-ai', { timeout: 15_000 })
   await expect(page.locator('#inquiry-accessibility-ai')).toBeInViewport()
   await expect(page.locator('.hire-stories article:visible')).toHaveCount(1)
 })

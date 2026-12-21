@@ -211,6 +211,7 @@ function origin(e){
  const col=e.id%4,row=Math.floor(e.id/4)
  return [.048+col*.242+(row===9?.228:0)+.011*sin(row*1.42),.079+row*.092+.018*sin(col*1.7+row*.7)]
 }
+function labelOffset(bundle){return mix(.035,.042,bundle)}
 function slot(btn,x,y,width){
  btn.style.left=(100*x)+'%';btn.style.top=(100*y)+'%'
  if(width)btn.style.width=width
@@ -264,7 +265,7 @@ function enterprise(v){
   }
   const node=wordNodes[e.id]
   if(!node.hidden){
-   const xText=sourceX+mix(.035,.042,bundle)
+   const xText=sourceX+labelOffset(bundle)
    slot(node,xText,top)
   }
   if(W>0||selected&&L>0){
@@ -332,6 +333,10 @@ function makeStreams(){
    const target=visible[(visible.indexOf(btn)+delta+visible.length)%visible.length]
    btn.tabIndex=-1;target.tabIndex=0;target.focus()
   }
+  // The host is still hidden at mount. Place labels on the same opening
+  // coordinates as the first canvas frame, before ResizeObserver runs.
+  const [x,y]=origin(e)
+  slot(btn,x+labelOffset(0),y)
   btn.id='p'+pad(e.id+1)
   wordNodes.push(btn);$('words').append(btn)
  }
