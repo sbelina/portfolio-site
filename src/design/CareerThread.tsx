@@ -2,7 +2,7 @@ import { ExperienceSummary } from './Experience'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, isMethodAnchor, methodAnchor, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
 import { differentiator, stormWorkflow } from '../content/about'
-import { recruiterContact } from '../content/recruiter'
+import { resumeRequest } from '../content/recruiter'
 import { publicPath } from '../public-path'
 
 /**
@@ -13,7 +13,6 @@ import { publicPath } from '../public-path'
  * `#career-method-storm-workflow` (Practice links to these) opens *By method* at that item, without movement.
  */
 type View = 'time' | 'method'
-const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Résumé request')}`
 const byMove = recordsByMove()
 const left = omittedRecords()
 const inMethod = careerRecords.length - left.length
@@ -150,7 +149,7 @@ function NextNote() {
     <p className="pc-career-turn">{careerNext.turn}</p>
     <p>{careerNext.text} {careerNext.ready}</p>
     <p className="pc-career-ask"><strong>{careerNext.ask}</strong></p>
-    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/work-with-me/')}>How an engagement works</a> <a href={resumeRequest} data-count="resume-request">Request the full résumé</a></p>
+    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/work-with-me/')}>How an engagement works</a> <a href={resumeRequest} data-count="resume-request">Email Sami for the full résumé</a></p>
   </div>
 }
 

@@ -1,5 +1,6 @@
+import { CopyButton } from './CopyButton'
 import { careerContexts, careerRecords, education, recognition } from '../content/career'
-import { professionalIdentity, recruiterContact } from '../content/recruiter'
+import { professionalIdentity, recruiterContact, resumeRequest } from '../content/recruiter'
 import { publicPath } from '../public-path'
 
 const context = (id: string) => careerContexts.find(item => item.id === id)!
@@ -38,17 +39,18 @@ export function Resume() {
     <header>
       <p className="pc-kicker">Résumé · {professionalIdentity}</p>
       <h1>Sami Belina</h1>
-      <a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a>
+      <p className="pc-contact-direct"><a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
       <p>I investigate where work breaks down, test how technology changes it and turn findings into processes and training that teams can use.</p>
     </header>
-    <h2>Experience</h2>
-    <p>Employers are described by field. Claims operations describes my function. <a href={publicPath('/contact/?reason=employment')}>Request the full résumé with names and titles.</a></p>
-    <ExperienceSummary resume/>
+    <p className="pc-resume-request"><a href={resumeRequest}>Email Sami for the full résumé</a> · <a href={publicPath('/contact/?reason=employment')}>Use the employment form</a></p>
     <h2>Selected contributions</h2>
     <ul>{['ai-proposal-synthesis', 'claims-guide', 'operational-automation'].map(id => {
       const item = achievement(id)
       return <li key={id}>{item.text}. <a href={publicPath(item.proof!.href)}>{item.proof!.label}</a></li>
     })}</ul>
+    <h2>Experience</h2>
+    <p>Employers are described by field. Claims operations describes my function.</p>
+    <ExperienceSummary resume/>
     <h2>Methods and tools</h2>
     <p>Survey design, workflow analysis, synthesis and facilitation. Exception logs, metadata spreadsheets, text shortcuts and human review of AI-generated work. <a href={publicPath('/practice/')}>Methods in practice</a></p>
     <h2>Education</h2>

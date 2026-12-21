@@ -27,9 +27,9 @@ test('change the reading without losing the underlying subjects or focus', async
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 320, height: 568 })
   for (const [slug, selector, count] of [
-    ['telematics', '[data-plate] circle[cy="42"]', 5],
+    ['telematics', '[data-plate] circle[data-participant]', 5],
     ['knowledge-publishing', '.study-tags code', 2],
-    ['operational-friction', '[data-plate] rect[x="531"], [data-plate] circle[cx="544"]', 5],
+    ['operational-friction', '[data-plate] rect[data-field="security"], [data-plate] circle[data-field="choice"]', 5],
     ['knowledge-binder', '.study-sources span', 6],
     ['brand-research', 'svg circle', 3],
     ['accessibility-ai', '.review-scope span', 2],

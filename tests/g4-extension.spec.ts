@@ -55,6 +55,9 @@ test('the illustrated links and curves stay distinct from measurements in each c
   await expect(proposals.locator('path')).toHaveCount(38)
   await expect(proposals.locator('circle[r="16"]')).toHaveCount(8)
   await expect(page.locator('[data-plate="telematics"]')).toContainText('do not encode scores')
+  const readings = page.locator('[data-plate="telematics"] p')
+  await expect(readings).toContainText('SUS ≈ 70, 0 to 100')
+  await expect(readings).toContainText('NPS ≈ −20, −100 to 100')
   for (const path of ['/investigations/', '/#inquiry-brand-research']) {
     await page.goto(origin + path)
     const plate = page.locator('[data-plate="brand-research"]')
@@ -104,5 +107,5 @@ test('rights and alt register: every image is first-party with real alt text, an
   }
   // The register (DEC-09, updated in DEC-13, the field studies record and the living spiral record, which also
   // registers the question field's stills) lists these page images; a new one needs its own source, rights and alt record.
-  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/questions/portrait.svg', '/art/questions/wide.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
+  expect([...sources].sort()).toEqual(['/art/living-field-rest.svg', '/art/questions/portrait.svg', '/art/questions/wide.svg', '/art/spiral/inquiry.svg', '/art/spiral/portrait.svg', '/art/spiral/wide.svg', '/art/studies/domains.svg', '/art/studies/families.svg', '/art/studies/paths.svg'])
 })

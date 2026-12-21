@@ -1,4 +1,4 @@
-import { InquiryPlate } from '../design/InquiryPlate'
+import { InquiryPlate, sourceTypes } from '../design/InquiryPlate'
 import { artifacts as artifactLinks } from '../content/portfolio'
 import { changeInPlace } from '../components/localSelection'
 import type { Investigation } from '../content/investigation'
@@ -80,7 +80,7 @@ export function ReviewStudy() {
     <p className="study-lead">{human ? 'Can people tell the states apart?' : 'Was the removed code restored?'}</p>
     <p>{human ? 'Open. Both states had text labels. A developer’s simulation raised a concern. Ask people with relevant visual differences to identify the active state as it changes.'
       : 'Yes. The accessibility agent restored the code. That check leaves perception unresolved.'}</p>
-    <p>Conceptual reconstruction. The closed loop marks the bounded code test. The open arc marks perception. This drawing does not simulate anyone’s vision or establish a violation.</p>
+    <p>Conceptual reconstruction. A check marks the restored code. The square and circle identify the two states under review. This drawing does not simulate anyone’s vision or establish a violation.</p>
   </>}</Pair>
 }
 
@@ -101,7 +101,7 @@ function Measures({ figures }: { figures: Investigation['figures'] }) {
         {figure.qualifier && <span>{figure.qualifier}</span>}
       </div>)}
     </div>
-    <p>{program ? 'What about the wider program would you investigate?' : 'Usability concerns the app. Would you recommend the program on that evidence alone?'}</p>
+    <p>{program ? 'Program recommendation uses a scale from −100 to 100. What about the wider program would you investigate?' : 'App usability uses a scale from 0 to 100. Would you recommend the program on that evidence alone?'}</p>
     <details><summary>Read both measures with their limits</summary>
       <table><caption>Same five people · small sample</caption>
         <thead><tr><th>Question</th><th>Result</th><th>Limit</th></tr></thead>
@@ -122,11 +122,11 @@ function Shortcut() {
       <p>Illustrative progression · Enter each field by hand. Try carrying over a single repeated phrase. Then apply the reusable text together. At every level, stop for the secure inputs, make the selections and review the entry.</p>
       <p>These are ways to inspect the work. The middle step has no separate timing. A faster entry does not measure the entire transaction.</p>
     </details>
-    <p>Lines stand for repeated text, with no count or time implied. Two security inputs (squares), three choices (circles) and final review stay with the person. Which fields would need fresh judgment on another form?</p>
+    <p>Text A stands for repeated entries. The example gives no estimate of time saved. Two security inputs (squares), three choices (circles) and final review stay with the person. Which fields would need fresh judgment on another form?</p>
   </>}</Pair>
 }
 
-const sources = ['Email', 'Print', 'Training', 'Documents', 'Spreadsheets', 'Templates']
+const sources = sourceTypes
 function Binder({ artifacts }: { artifacts: Investigation['artifacts'] }) {
   const contents = artifacts?.find(a => a.id === 'sources-to-binder')?.steps?.find(step => step.by === 'me' && step.text?.includes('new-hire support'))?.text
   return <Pair title="Find support for a new hire" choices={['Search by source', 'Organize by task']}>{task => <>

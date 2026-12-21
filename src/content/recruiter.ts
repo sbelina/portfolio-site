@@ -59,6 +59,8 @@ export const engagementPaths = [
   { reason: 'research', title: 'Research, teaching or collaboration', text: 'A question worth investigating together, or a conversation to teach or speak.' },
 ] as const
 
+export const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Full résumé request')}`
+
 /** Reasons for contact, with the prompt each one asks (Contact form). */
 export const contactReasons = [
   { value: 'employment', label: 'Employment or leadership opportunity', prompt: 'Tell me about the role or initiative.' },

@@ -2,7 +2,7 @@
 .hire .pc-spiral-stage {
   background:radial-gradient(ellipse at 55% 45%,color-mix(in srgb,var(--unresolved) 8%,transparent),transparent 67%);
 }
-.hire .pc-spiral-canvas { filter:saturate(1.23) brightness(1.12); }
+.hire .pc-spiral-still { object-fit:contain; object-position:center; }
 .hire .hire-field #index-title em { font-style:italic; }
 .hire .hire-field #index-title { letter-spacing:-.055em; }
 .hire .hire-field { align-self:start; }

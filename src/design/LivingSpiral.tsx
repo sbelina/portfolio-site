@@ -18,6 +18,7 @@ import type { BudgetStep } from './living-field-canvas'
 import { describeObservation, requestConditions, type WeatherQuery } from './living-field-weather'
 
 /** The two stills, one per composition, written by scripts/prerender.tsx from the same recipe as the live renderer. */
+export const inquiryStill = '/art/spiral/inquiry.svg'
 export const spiralStillPaths = { wide: '/art/spiral/wide.svg', portrait: '/art/spiral/portrait.svg' } as const
 /** `origins`: the origination study's selections as the projection admitted them (scripts/prerender.tsx). */
 export type SpiralData = { caseCount: number; paths: StudyPath[]; origins?: OriginDisplays; encounter?: boolean; inquiries?: Inquiry[] }
@@ -82,6 +83,8 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
   // The phone composition: the zones' names are the way in; a zone's destinations are labelled once it is chosen
   // (all of them stay in the reading alternative after the band).
   const [oriented, orient] = useState(false)
+  // A paused camera also needs to reveal or clear registration marks.
+  useEffect(() => { if (signature) controller.current?.rotate(0) }, [oriented])
   const [portrait, setPortrait] = useState(false)
   const [weather, setWeather] = useState<string>(fieldCopy.weather.idle)
   const weatherRequest = useRef<AbortController | null>(null)
@@ -305,8 +308,11 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
     </div>{signature}</>}
     <div className="pc-spiral-stage" id={data.encounter ? undefined : "spiral-map"} ref={stage} data-oriented={oriented || undefined} data-expanded={live && expanded ? true : undefined}>
       <picture>
+        {signature ? <img className="pc-spiral-still" src={publicPath(inquiryStill)} width={600} height={520} decoding="async"
+          alt="One warm thread crosses a cool, open spiral. A quieter line returns from what else is possible, through how we understand it, to what exists."/> : <>
         <source media={PORTRAIT} srcSet={publicPath(spiralStillPaths.portrait)} width={750} height={1125}/>
         <img className="pc-spiral-still" src={publicPath(spiralStillPaths.wide)} alt={spiralCopy.still} width={1600} height={900} decoding="async"/>
+        </>}
       </picture>
       {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img" aria-label={spiralCopy.canvas}/> : null}
       {live ? <nav hidden={expanded} className="pc-spiral-points" aria-label={spiralCopy.points}>
@@ -343,7 +349,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
           {reduced ? null : <button type="button" onClick={() => { const next = !paused; setPaused(next); if (!next && cause === 'frame-budget') setCause(null); controller.current?.setPaused(next) }}>{paused ? spiralCopy.play : spiralCopy.pause}</button>}
           {onHome ? null : viewTools}
         </div>
-        {reduced ? <p className={onHome ? "pc-sr-only" : "pc-spiral-motion"}>{spiralCopy.reduced}</p> : cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
+        {reduced ? <p className={onHome ? "pc-sr-only" : "pc-spiral-motion"}>{spiralCopy.reduced}</p> : !signature && cause === 'frame-budget' && paused ? <p className="pc-spiral-motion">{spiralCopy.slow}</p> : null}
         {!onHome && data.encounter && chosen ? <>
           <div className="pc-spiral-tools">
             <button type="button" aria-pressed={!expanded && lens === 'relationships'} onClick={event => changeInPlace(event.currentTarget, () => {
@@ -417,7 +423,8 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
         </SpiralOptions>
       </div>
       {onHome && !(sources && perspectives && !expanded) ? <p className="pc-spiral-hint">
-        {expanded ? 'Drag or use the arrow keys to turn the spiral.'
+        {signature && cause === 'frame-budget' && paused && !target && !inspectedZone ? 'Paused for performance. Press Play to resume.'
+          : expanded ? 'Drag or use the arrow keys to turn the spiral.'
           : caseOf && pathOf ? spiralCopy.inPath(pathOf.label, pathOf.cases.indexOf(caseOf) + 1, pathOf.cases.length)
           : target ? target.description : inspectedZone ? zoneDescriptions[inspectedZone]
           : lens === 'relationships' ? chosen?.label + ' · Crossings alone imply no link.'

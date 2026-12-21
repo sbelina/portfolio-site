@@ -16,7 +16,7 @@ export function HiringOpening({ spiral, reading }: { spiral: SpiralData; reading
         <span className="pc-identity-role">{professionalIdentity}</span>
       </p>
       <p className="hire-place">{location} · <a href={publicPath('/contact/?reason=employment')}>{availability}</a></p>
-      <p className="hire-intro">I study how people work, test where AI can help and turn what we learn into better processes, tools and training.</p>
+      <p className="hire-intro">I investigate why problems persist across people, processes and technology, then help organizations determine what to change.</p>
       <nav id="pc-hero-work" aria-label="Employment">
         <a href={publicPath('/resume/')}>View résumé</a>
         <a href={publicPath('/about/#about-history-title')}>Experience</a>

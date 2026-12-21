@@ -10,6 +10,9 @@ const scope=host.shadowRoot || host.attachShadow({mode:'open'})
 scope.innerHTML='<style>'+styles+'</style>'+template
 const $=x=>scope.getElementById(x), field=$('field'), c=field.getContext('2d'), TAU=Math.PI*2, {sin,cos,exp,sqrt,pow,PI}=Math
 const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x)),mix=(x,y,k)=>x+(y-x)*k, ease=x=>(x=clamp(x),x*x*(3-2*x)), pad=x=>('0'+x).slice(-2)
+// Ask for a judgment before traversing all thirty-eight requests. Move
+// the existing controls in source order so keyboard and touch agree.
+if(ai)$('scene').before($('action'))
 const rand=seeded(3817), pts=records.map(e=>({...e,phase:rand()*TAU,tilt:rand(),size:.76+rand()*.38})).sort((a,b)=>a.id-b.id)
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 // Capture the scoped palette once, outside the animation loop.
@@ -121,7 +124,12 @@ function trust({tilt:p,map:q,a,b}){
    line(x,y,x,h*.235,silver,p*(1-q)*.59,.85)
    line(xx,yy,xx,h*.77,silver,p*(1-q)*.59,.85)
    dot(x,y,3.5,white,p);ring(x,y,8,inkOf('agreement-ring'),p*(1-q),1.3)
-   ring(xx,yy,7,inkOf('influence-ring'),p*(1-q),1.3);dot(xx,yy,3.5,white,p)
+   const edge=inkOf('influence-ring')
+   for(const sign of [-1,1]){
+     line(xx-7,yy+7*sign,xx+7,yy+7*sign,edge,p*(1-q),1.6)
+     line(xx+7*sign,yy-7,xx+7*sign,yy+7,edge,p*(1-q),1.6)
+   }
+   dot(xx,yy,3.5,white,p)
  }
  if(q>0){
    const L=w*.234,R=w*.766,T=h*.307,B=h*.693
@@ -357,6 +365,7 @@ function displayEnterprise(){
   if(!visible)continue
   const key=(n>=2?'<span>'+pad(e.id+1)+'</span> ':'')+e.word
   if(btn.innerHTML!==key)btn.innerHTML=key
+  btn.dataset.guided=String(['Directory','Locator','Glossary'].includes(e.word))
   btn.title=phrase(e)
   btn.setAttribute('aria-description',phrase(e))
   if(n>0)btn.setAttribute('aria-pressed',String(e.id===chosen))
@@ -375,8 +384,8 @@ function displayEnterprise(){
    if(n>=3)btn.setAttribute('aria-pressed',String(n===4&&f===i));else btn.removeAttribute('aria-pressed')
  })
  const prompt=[
-  'Choose a request. Which others might serve the same purpose?',
-  (focus?'“'+phrase(focus)+'” ':'')+(focus?.word==='Directory'?'Compare Locator. How are these tasks alike?':'What do these requests share?'),
+  'Which help you find a source? Compare Directory, Locator and Glossary.',
+  (focus?'“'+phrase(focus)+'” ':'')+(focus?.word==='Directory'?'Locator also finds a source. Does Glossary?':'What do these requests share?'),
   contrast?foil[1]:focus?'“'+phrase(focus)+'” '+family[1]+'.':family[2],
   'Follow a challenge back to the requests behind it.',
   focus?'“'+phrase(focus)+'” '+family[1]+'.':family[2]

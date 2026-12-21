@@ -14,7 +14,7 @@ test('identity is consistent across the homepage, title and description', async 
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
   expect(professionalFunctions).toEqual(['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription).toBe(`Sami Belina, ${professionalIdentity}. I investigate what exists to discover what else is possible.`)
+  expect(homeDescription).toBe('Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.')
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)

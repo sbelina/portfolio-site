@@ -11,10 +11,10 @@ import { practiceAreas } from '../src/content/capabilities'
 export const siteOrigin = 'https://producingcuriosity.com'
 export const siteName = 'Producing Curiosity'
 export const homeTitle = `Sami Belina — ${professionalIdentity}`
-// The entrance, social card and search description share the owner’s governing line.
+// The entrance and social card share the owner’s governing line.
 const homeHeadlineText = plainText(spiralHeadline)
 /** A concise description. Search engines may select another passage. */
-export const homeDescription = `Sami Belina, ${professionalIdentity}. ${homeHeadlineText}`
+export const homeDescription = 'Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.'
 const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} Test. Show. Enable.`
 // Share the same public strings between the PNG renderer and its text equivalent.
 function card(slug: string, label: string, title: string, line: string) {

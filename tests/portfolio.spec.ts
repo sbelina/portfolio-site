@@ -56,7 +56,7 @@ test('the professional invitation connects a responsibility to its example and a
   }
   await page.getByRole('link', { name: 'Discuss a role', exact: true }).press('Enter')
   await expect(page.locator('select[name=reason]')).toHaveValue('employment')
-  await expect(page.locator('.pc-contact-invite')).toContainText('What would you like me to take on?')
+  await expect(page.locator('.pc-contact-invite')).toContainText('Tell me about the team, the role and the first problem you’d like me to investigate.')
 })
 
 test('the adopted release rule stays independent of the illustrative file', async ({ page }) => {

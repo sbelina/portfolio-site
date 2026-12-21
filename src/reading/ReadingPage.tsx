@@ -185,14 +185,15 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           <h1 id="reading-title" style={!page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>
         </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
-        {study && <div className="case-front">
-          <InquiryPlate slug={entry.slug!}/>
-          <a href={'#' + study.anchor}>{study.label} <ExternalArrow/></a>
-        </div>}
         <Discovery slug={discovery ? entry.slug : undefined}>
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
 
         </Discovery>
+        {study && <div className="case-front">
+          <InquiryPlate slug={entry.slug!}/>
+          <a href={'#' + study.anchor}>{study.label} <ExternalArrow/></a>
+        </div>}
+
         {showContribution && entry.investigation?.brief && !page.fixture && !page.candidate && !page.composition &&
           <nav className="pc-case-path" aria-label="Evaluate the work">
             <a href="#contribution">My contribution</a>
@@ -316,15 +317,16 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
 
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
-    {artifact && entry.slug && <div className="case-print">
-      <InquiryPlate slug={entry.slug}/>
-      <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a>
-    </div>}
     {brief ? <dl className="reading-card-brief">
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
+
+    {artifact && entry.slug && <div className="case-print">
+      <InquiryPlate slug={entry.slug}/>
+      <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a>
+    </div>}
     {entry.slug === 'brand-research' && <TrustPair href={publicPath(entry.path)}/>}
     {artifact && <p className="artifact-link">I can {artifact.task}.</p>}
     {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}

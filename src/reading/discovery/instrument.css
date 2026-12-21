@@ -130,3 +130,9 @@ button[aria-expanded]:after{content:'+'}button[aria-expanded=true]:after{content
 
 .alternative {display:flex; flex-wrap:wrap; gap:0 1.3rem}
 #all {text-decoration:underline;text-underline-offset:.24em}
+
+.ai[data-state="0"] #words button[data-guided="false"]:not(:hover,:focus-visible) {color:var(--muted)}
+.ai[data-state="0"] #words button[data-guided="true"] {color:var(--fire);font-weight:650;text-decoration:underline;text-underline-offset:.18em}
+.voice span:before {content:"";display:inline-block;width:.58em;height:.58em;border:2px solid currentColor;margin-right:.42em}
+#agreement span:before {border-radius:50%}
+@media(min-width:801px){#story #links{grid-column:2}}

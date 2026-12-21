@@ -40,7 +40,7 @@ import { domainNames, studyPaths } from '../src/content/field-studies'
 import { domainsSubject, familiesSubject, pathsSubject, studyModel, studyPalette, studyStillSvg } from '../src/construction/field-studies'
 import { spiralModel, spiralPalette, spiralStillSvg, spiralSubject } from '../src/construction/living-spiral'
 import { spiralPlacements, zoneNames } from '../src/content/living-spiral'
-import { spiralStillPaths } from '../src/design/LivingSpiral'
+import { inquiryStill, spiralStillPaths } from '../src/design/LivingSpiral'
 import { questionStillPaths } from '../src/design/QuestionField'
 import { questionFieldModel, questionFieldStillSvg, questionFieldSubject } from '../src/construction/question-field'
 import { fieldInvestigations, perspectives } from '../src/content/question-field'
@@ -279,6 +279,9 @@ await writeFile(path.join(output, 'public-content.json'), JSON.stringify(project
     const target = path.join(output, spiralStillPaths[still].slice(1)); await mkdir(path.dirname(target), { recursive: true })
     await writeFile(target, spiralStillSvg(spiral, spiralColours, still))
   }
+  // First-party rendering, same model and palette as Home. Alt text in LivingSpiral.
+  const homeLight = spiralPalette({ ...anchors, cyanotype: rampAnchors('cyanotype').map(colour) }, 'optical')
+  await writeFile(path.join(output, inquiryStill.slice(1)), spiralStillSvg(spiral, homeLight, 'portrait', undefined, true))
   // The question field's stills (/system/question-field/, noindex): the question arrangement over the same spiral.
   const questions = questionFieldModel(questionFieldSubject(questionFieldInput), spiral)
   for (const still of ['wide', 'portrait'] as const) {

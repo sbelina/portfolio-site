@@ -91,6 +91,8 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
 
   const studies: SpiralStudies = { ...options.studies }
   const view = spiralRest(options.form, studies)
+  view.inquiry = !!stage.closest('.hire-field')
+  let coast = 0
   const target = { ...zoneCamera(null), pitch: view.pitch, shape: view.shape, ...studyBlend(studies), opening: 1 }
   let width = 0, height = 0, cap: number = RATIO_CAP, ratio = 1, frame = 0, last = 0, previous = 0, judged = 0
   let paused = options.paused, onScreen = true, destroyed = false, quality: SpiralQuality = 'full', active: string | null = null
@@ -250,7 +252,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     const positions = overlay ? overlay.positions(model, view, geometry) : spiralPositions(model, view, geometry)
     labels = layoutLabels(positions, zoneAnchors(model, view, geometry), bounds)
     if (overlay) overlay.render(model, view, geometry, labels, active, sink)
-    else renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
+    else if (!view.inquiry || stage.hasAttribute('data-oriented') || active) renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
     flush()
     return performance.now() - began
   }
@@ -269,6 +271,12 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     // A full step lands exactly on the target: a + (b − a) is not always b in floating point, so a paused frame would
     // otherwise depend on where motion stopped and on the path taken since (seen as single-pixel drift in WebKit).
     const to = (from: number, goal: number) => k === 1 ? goal : from + (goal - from) * k
+    if (!running()) coast = 0
+    if (!drag && coast) {
+      view.yaw += coast * dt
+      coast *= Math.exp(-6 * dt)
+      if (Math.abs(coast) < .001) coast = 0
+    }
     view.focus = to(view.focus, target.focus); view.zoom = to(view.zoom, target.zoom)
     view.pitch = to(view.pitch, target.pitch); view.shape = to(view.shape, target.shape)
     for (const key of BLENDS) view[key] = to(view[key], target[key])
@@ -306,9 +314,10 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
 
   // Drag turns the view (mouse and pen in both axes; touch only sideways, so vertical swipes still scroll).
   let drag: { id: number; x: number; y: number; touch: boolean } | null = null
-  const onDown = (event: PointerEvent) => { drag = { id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' }; if (!drag.touch) canvas.setPointerCapture(event.pointerId) }
+  const onDown = (event: PointerEvent) => { coast = 0; drag = { id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' }; if (!drag.touch) canvas.setPointerCapture(event.pointerId) }
   const onMove = (event: PointerEvent) => {
     if (drag?.id !== event.pointerId) return
+    if (view.inquiry && running()) coast = Math.max(-1.4, Math.min(1.4, .063 * (event.clientX - drag.x)))
     view.yaw += .004 * (event.clientX - drag.x)
     if (!drag.touch) { view.pitch = Math.max(-SPIRAL_PITCH_LIMIT, Math.min(SPIRAL_PITCH_LIMIT, view.pitch + .004 * (event.clientY - drag.y))); target.pitch = view.pitch }
     drag.x = event.clientX; drag.y = event.clientY; redraw()
@@ -317,7 +326,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const onKey = (event: KeyboardEvent) => {
     const turn = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[event.key]
     if (!turn) return
-    event.preventDefault(); controller.rotate(turn[0], turn[1])
+    coast = 0; event.preventDefault(); controller.rotate(turn[0], turn[1])
   }
   const onVisibility = () => schedule()
   const onShow = (event: PageTransitionEvent) => { if (event.persisted) { resize(); schedule() } }
@@ -352,7 +361,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     },
     setQuality(value) { quality = value === 'light' ? 'light' : 'full'; costs.length = 0; judged = 0; redraw() },
     rotate(yaw, pitch = 0) { view.yaw += yaw; view.pitch = Math.max(-SPIRAL_PITCH_LIMIT, Math.min(SPIRAL_PITCH_LIMIT, view.pitch + pitch)); target.pitch = view.pitch; redraw() },
-    resetView() { const rest = spiralRest(); view.yaw = rest.yaw; controller.setZone(null) },
+    resetView() { coast = 0; const rest = spiralRest(); view.yaw = rest.yaw; controller.setZone(null) },
     setPaused(value) { paused = value; schedule(); redraw() },
     hold(id, on) { const at = labels.get(id); if (on && at) held.set(id, at); else held.delete(id) },
     setActive(id) { active = id; redraw() },
