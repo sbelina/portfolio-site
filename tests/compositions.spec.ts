@@ -444,6 +444,9 @@ test('integrated composition: noindex; the approved case and the question fieldâ
 })
 
 test('published integrated readings: each investigation in its own character; Vote Huntsville culminates around residentsâ€™ questions; editorial governance is in the reading', async ({ browser }) => {
+  // Seven navigations across three isolated contexts exceeded the shared
+  // 30-second budget on WebKit. Keep each individual assertion deadline.
+  test.setTimeout(75_000)
   const civic = releaseStore.entries.find(entry => entry.slug === 'civic-service')!
   const rows = civic.investigation!.artifacts!.find(item => item.id === 'barriers')!.table!.rows
   {

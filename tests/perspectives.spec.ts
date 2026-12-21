@@ -186,15 +186,21 @@ test('Home leads with the employment descriptor and returns to the selected inqu
 })
 
 test('the Work focus follows the area filter and links through to the corresponding engagement', async ({ page }) => {
+  // WebKit can rebuild Work from the static HTML after Back. The area
+  // filter and keyboard-return handler are enabled together on that page.
+  test.setTimeout(60_000)
   await page.goto(site + '/investigations/')
+  const filter = page.locator('#reading-filter-label')
+  await expect(filter).toBeVisible({ timeout: 15_000 })
   const current = page.locator('.work-edition h2 a')
   await expect(current.first()).toHaveAttribute('href', '/investigations/claims-operations/')
   const trust = page.locator('.work-edition h2 a[href="/investigations/brand-research/"]')
   await trust.press('Enter')
   await page.waitForURL('**/brand-research/')
   await page.goBack()
+  await expect(filter).toBeVisible({ timeout: 15_000 })
   await expect(trust).toBeFocused()
-  await page.locator('#reading-filter-label').press('Enter')
+  await filter.press('Enter')
   await page.locator('.reading-filter button').nth(2).press('Enter')
   await expect(page.locator('.reading-cards > li')).toHaveCount(4)
   await page.locator('.pc-area-bridge a').first().press('Enter')
