@@ -35,6 +35,7 @@ test('Work keeps each illustrative request through synthesis and the two instrum
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(site)
+  await page.locator('.work-edition h2 a[href$="/enterprise-ai/"]').press('Enter')
   const ai = page.locator('.pc-discovery[data-case="enterprise-ai"]')
   await expect(ai.locator('#words button:visible')).toHaveCount(38)
   const names = await ai.locator('#words button').allTextContents()
@@ -53,7 +54,9 @@ test('Work keeps each illustrative request through synthesis and the two instrum
     await expect(ai.locator('#prompt')).toContainText((await words.first().getAttribute('title'))!)
   }
   expect(traced.sort()).toEqual(names.map((word,i) => String(i+1).padStart(2,'0') + ' ' + word))
+  await expect(ai.locator('[slot="continue"]')).toHaveAttribute('href', '#contribution')
+  await page.goBack()
+  await page.locator('.work-edition h2 a[href$="/brand-research/"]').press('Enter')
   await expect(page.locator('.pc-discovery[data-case="brand-research"] #study')).toHaveAttribute('data-state', '0')
-  await expect(ai.locator('[slot="continue"]')).toHaveAttribute('href', '/investigations/enterprise-ai/')
   expect((await new AxeBuilder({page}).include('.pc-discovery').analyze()).violations).toEqual([])
 })

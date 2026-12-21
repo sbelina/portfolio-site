@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { foundationPages, menuDestinations } from '../src/content/site-map'
+import { foundationPages } from '../src/content/site-map'
 
 const home = 'http://127.0.0.1:4175/'
 test.use({ reducedMotion: 'reduce' })
@@ -18,7 +18,7 @@ for (const [width, height] of [[1440, 960], [768, 1024], [390, 844], [320, 568]]
     await expect(trigger).toHaveAttribute('aria-expanded', 'false')
     await expect(panel).toBeHidden()
     await expect(page.locator('#spiral-construction, .pc-spiral-inspector')).toHaveCount(0)
-    await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
+    await expect(page.locator('#employment-evidence a')).toHaveCount(2)
     await page.evaluate(() => document.fonts.ready)
     const original = await drawing.elementHandle()
     const frame = () => drawing.evaluate(element => {
@@ -125,8 +125,8 @@ test('phone menu keeps the native destinations with touch and without JavaScript
       const nav = page.locator('.public-navigation')
       if (javaScriptEnabled) await nav.getByRole('button', { name: 'Menu' }).tap()
       const links = nav.getByRole('link')
-      await expect(links).toHaveCount(menuDestinations.length)
-      expect(await links.evaluateAll(items => items.map(a => a.getAttribute('href')))).toEqual(menuDestinations.map(item => item.href))
+      await expect(links).toHaveCount(6)
+      expect(await links.evaluateAll(items => items.map(a => a.getAttribute('href')))).toEqual(['/investigations/', '/practice/', '/about/', '/lab/', '/contact/', '/resume/'])
       await nav.getByRole('link', { name: 'Work', exact: true }).tap()
       await expect(page).toHaveURL(home + 'investigations/')
     } finally { await page.close() }

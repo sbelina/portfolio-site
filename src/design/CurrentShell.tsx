@@ -1,7 +1,7 @@
 import { HiringLinks } from '../components/HiringLinks'
 import React, { type ReactNode } from 'react'
 import { professionalIdentity } from '../content/recruiter'
-import { PublicNavigation } from '../components/PublicNavigation'
+import { PublicNavigation, MoreDestinations } from '../components/PublicNavigation'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { usePublicHeader } from '../components/usePublicHeader'
 import { publicPath } from '../public-path'
@@ -22,11 +22,7 @@ export function CurrentShell({ route, children, surface = 'observatory', onSkipI
     {route !== '/' && !covered && <HiringLinks resume={route === '/resume/'}/>}
     <main aria-label={route === '/' ? 'Sami Belina · Work and experience' : undefined} id={mainId} inert={covered || undefined} className="pc-main" tabIndex={-1}>{children}</main>
     <footer inert={covered || undefined} className="pc-footer site-footer build-index-footer">
-      <nav className="hire-footer" aria-label="More destinations">
-        <a href={publicPath('/about/#about-history-title')}>Experience</a><a href={publicPath('/resume/')}>Résumé</a>
-        <a href={publicPath('/writing/')}>Writing</a><a href={publicPath('/lab/')}>Experiments</a>
-        <a href={publicPath('/work-with-me/')}>Work with me</a><a href={publicPath('/contact/')}>Contact</a>
-      </nav>
+      <MoreDestinations route={route}/>
       <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina{route !== '/' && route !== '/about/' ? <> · {professionalIdentity}</> : null}</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>
       <ExperimentNote inquirySpace={inquirySpace}/>
     </footer>

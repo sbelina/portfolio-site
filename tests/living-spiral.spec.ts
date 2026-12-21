@@ -422,6 +422,9 @@ test('Trace connections labels the chosen path’s cases in order; lenses and fo
 
 test('the construction studies switch in place against S1, keep every label, and say what each changes', async ({ browser }) => {
   const { context, page, errors } = await open(browser)
+  // This test walks every study and captures each frame. Linux WebKit
+  // needed 56 s on two cores. Keep the individual interaction deadlines.
+  test.setTimeout(100_000)
   const study = (key: keyof typeof spiralStudyCopy, choice: string) => {
     const label = (spiralStudyCopy[key].choices as Record<string, { label: string }>)[choice].label
     return page.locator('.pc-spiral-studies fieldset').filter({ hasText: spiralStudyCopy[key].label }).getByRole('button', { name: SPIRAL_BASELINE[key] === choice ? `${label} ${spiralCopy.studies.baseline}` : label, exact: true })

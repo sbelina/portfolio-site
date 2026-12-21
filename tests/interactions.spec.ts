@@ -52,13 +52,13 @@ test('derived tokens resolve on paper and observatory surfaces', async ({ page }
   await page.goto(`${origin}/system/`)
   const paper = await page.locator('.pc-site').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
   await page.goto(`${origin}/`)
-  const dark = await page.locator('.pc-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
+  const dark = await page.locator('.hire').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())
   expect(paper).toContain('color-mix')
   expect(dark).toContain('color-mix')
   // The same token resolves differently on the dark surface, because it derives from that surface's own colors.
   expect(dark).not.toBe(paper)
   expect(await page.locator('.pc-selected').evaluate(element => getComputedStyle(element).getPropertyValue('--signal-3').trim())).toBe(dark)
-  expect(await page.locator('.pc-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--space-4').trim())).toBe('1rem')
+  expect(await page.locator('.hire').evaluate(element => getComputedStyle(element).getPropertyValue('--space-4').trim())).toBe('1rem')
 })
 
 test('without JavaScript every new element reads completely', async ({ browser }) => {
@@ -79,7 +79,7 @@ test('without JavaScript every new element reads completely', async ({ browser }
     await page.getByRole('button', { name: /^Source 1:/ }).click()
     await expect(page.locator('#glance-source-1')).toBeVisible()
     await page.goto(`${origin}/investigations/enterprise-ai/`)
-    await expect(page.locator('.case-visual-count')).toHaveText('8 challenge areas, from 38 proposals')
+    await expect(page.locator('#proposals-title + p')).toContainText('38 proposals into eight shared challenges')
     await page.goto(`${origin}/practice/`)
     await expect(page.getByRole('region', { name: 'The parts of a case study page' }).getByRole('listitem')).toHaveCount(5)
     await expect(page.locator('.pc-strand svg title')).toHaveText(/one orange thread/i)
@@ -132,7 +132,7 @@ test('each case title shares one view-transition name between its card and its p
   await page.goto(claims)
   expect(name(await page.locator('#reading-title').getAttribute('style'))).toBe('case-claims-operations')
   await page.goto(`${origin}/`)
-  expect(name(await page.locator('.pc-selected-list .pc-selected-title').first().getAttribute('style'))).toBe('case-claims-operations')
+  expect(name(await page.locator('.hire-stories article h3').first().getAttribute('style'))).toBe('case-claims-operations')
 })
 
 test('verbal stress: orange turn, bold finding, italic label; never an underline outside links', async ({ page }) => {
@@ -193,8 +193,8 @@ test('conceptual drawings use the deck palette: ink, orange, sage, not the statu
   void sage
   await page.goto(claims)
   // Each case draws its own structure; its lines use ink and orange, never the status colours.
-  for (const selector of ['.investigation-visual svg path', '.investigation-visual__structure .pc-legend-thread']) expect([unresolved, holds]).not.toContain(await stroke(selector))
-  expect(await page.locator('.investigation-visual').evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe('rgb(21, 21, 27)')
+  for (const selector of ['.pc-int-order svg path', '.pc-int-order svg circle']) expect([unresolved, holds]).not.toContain(await stroke(selector))
+  expect(await page.locator('.pc-int-order').first().evaluate(element => getComputedStyle(element).backgroundColor)).not.toBe('rgb(21, 21, 27)')
   await page.goto(`${origin}/writing/`)
   expect(await stroke('.pc-interlude-geometry')).not.toBe(holds)
 })
@@ -213,8 +213,8 @@ test('case figures: method profile, process dial, legend and card thumbnails rea
     await page.goto(`${origin}/investigations/brand-research/`)
     await expect(page.locator('.pc-method-tags li[data-unknown]')).toContainText(['Survey mode not stated'])
     await page.goto(`${origin}/investigations/`)
-    await expect(page.locator('.reading-cards .pc-thumb-pair')).toHaveCount(9)
-    await expect(page.locator('.reading-cards .pc-thumb-pair').first()).toHaveText(/Delivered\s*≠\s*is not\s*Verified/)
+    await expect(page.locator('.reading-cards .case-print .inquiry-plate')).toHaveCount(9)
+    await expect(page.locator('.reading-cards .case-print .inquiry-plate').first()).toContainText('Checking first allows a hold for correction')
   } finally { await context.close() }
 })
 

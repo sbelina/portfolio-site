@@ -317,7 +317,7 @@ test('A11 · the new surfaces pass axe at desktop and 320px: hero, specimens, le
       await page.goto(`${origin}/`)
       // The spiral and its console on the current landing.
       await expect(page.locator('.pc-spiral')).toHaveAttribute('data-mode', 'live')
-      expect((await new AxeBuilder({ page }).include('.pc-hero').analyze()).violations, `${width} hero`).toEqual([])
+      expect((await new AxeBuilder({ page }).include('.hire').analyze()).violations, `${width} hero`).toEqual([])
       await page.goto(`${origin}/system/#construction`)
       expect((await new AxeBuilder({ page }).include('#construction').analyze()).violations, `${width} specimens`).toEqual([])
       await page.goto(`${origin}/investigations/claims-operations/`)

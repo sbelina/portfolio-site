@@ -240,12 +240,17 @@ const routes = new Map([
 
 function AroundResidents({ artifact, visual, reached }: { artifact: NonNullable<Investigation['artifacts']>[number]; visual: Investigation['visual']; reached: boolean | null }) {
   const [arrangement, setArrangement] = useState<'office' | 'questions' | 'channel' | null>(null)
-  useEffect(() => { if (reached !== null) setArrangement(previous => previous ?? 'office') }, [reached])
+  // The reading can advance the first view, but never override a visitor's choice.
+  const chosen = React.useRef(false)
+  useEffect(() => {
+    if (reached !== null && !chosen.current) setArrangement(reached ? 'questions' : 'office')
+  }, [reached])
   const [barrier, setBarrier] = useState('')
   const rows = artifact.table?.rows ?? []
   const current = rows.find(row => row[0] === barrier)
   const shown = arrangement ?? 'questions'
   const choose = (next: 'office' | 'questions' | 'channel') => {
+    chosen.current = true
     const swap = () => setArrangement(next)
     const doc = document as Document & { startViewTransition?: (update: () => void) => unknown }
     if (doc.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) doc.startViewTransition(() => flushSync(swap))

@@ -104,7 +104,16 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
     }
     followLegacyFragment()
     // A link or address that targets something inside a folded card opens that card first.
-    const openTarget = () => { const id = location.hash.slice(1); const target = id ? document.getElementById(id) : null; const fold = target?.closest('details'); if (fold && !fold.open) { fold.open = true; target!.scrollIntoView() } }
+    const openTarget = () => {
+      const target = document.getElementById(location.hash.slice(1))
+      if (!target) return
+      const folds = []
+      for (let fold = target.closest('details'); fold; fold = fold.parentElement?.closest('details') ?? null) {
+        if (!fold.open) folds.push(fold)
+      }
+      for (const fold of folds.reverse()) fold.open = true
+      if (folds.length) target.scrollIntoView()
+    }
     openTarget()
     window.addEventListener('hashchange', openTarget)
     window.addEventListener('hashchange', followLegacyFragment)

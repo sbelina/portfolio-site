@@ -455,14 +455,14 @@
 @media(max-width:42rem) {
   .pc-site .pc-header[data-compact=true] { padding-block:.32rem; }
   .pc-menu-trigger { margin-left:auto; }
-  .pc-home-entrance .pc-spiral-points :is(ol a,.pc-spiral-zone) {
+  :is(.pc-home-entrance,.hire) .pc-spiral-points :is(ol a,.pc-spiral-zone) {
     max-width:calc(100% - 1rem);
     white-space:normal;
     padding-inline:.5rem;
     gap:.35rem;
     line-height:1.15;
   }
-  .pc-home-entrance .pc-spiral-order { flex:none; }
+  :is(.pc-home-entrance,.hire) .pc-spiral-order { flex:none; }
   .pc-site :is(.pc-header,.reading-site-header) .pc-menu-trigger + ul:not([hidden]) {
     display:flex; flex-basis:100%; gap:0 1rem; padding:.35rem 0; border-top:1px solid var(--line);
   }

@@ -79,7 +79,7 @@ test('audit fixes: a selection, distinctive Practice links, short read first, on
     if (shortRead > 0) expect(shortRead, slug).toBeLessThan(contents)
   }
   // Each selected investigation is linked once from its card.
-  const selected = home.slice(home.indexOf('class="pc-selected-list"'), home.indexOf('</ul>', home.indexOf('class="pc-selected-list"')))
+  const selected = home.slice(home.indexOf('class="hire-stories"'), home.indexOf('<section class="hire-method"'))
   const cases = [...selected.matchAll(/href="\/investigations\/([a-z-]+)\/"/g)].map(match => match[1])
   expect(cases).toHaveLength(4)
   expect(new Set(cases).size).toBe(cases.length)

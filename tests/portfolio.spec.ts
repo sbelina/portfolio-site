@@ -8,8 +8,8 @@ test('each public artifact can be reached from its card or read directly without
   const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:568}})
   try {
     await page.goto(site + '/investigations/')
-    const offers = await page.locator('.artifact-link').evaluateAll(list => list.map(el => ({
-      href: el.querySelector('a')?.getAttribute('href'),
+    const offers = await page.locator('.work-edition').evaluateAll(list => list.map(el => ({
+      href: el.querySelector('.case-print a')?.getAttribute('href'),
       text: el.textContent,
     })))
     expect(offers).toHaveLength(9)
@@ -33,6 +33,7 @@ test('each public artifact can be reached from its card or read directly without
 
 test('the professional invitation connects a responsibility to its example and a conversation', async ({ page }) => {
   await page.goto(site + '/')
+  await page.locator('.hire-more > summary').press('Enter')
   const areas = page.getByRole('region', { name: 'What can you trust Sami to do?' })
   await expect(areas.locator('.pc-hiring-example')).toHaveCount(5)
   for (const [slug, proof] of [
@@ -75,18 +76,19 @@ test('the adopted release rule stays independent of the illustrative file', asyn
 test('the same trust example can hold either answer fixed', async ({page}) => {
   await page.goto(site + '/investigations/brand-research/#ask-differently-title')
   const study = page.locator('.pc-study')
-  await study.getByRole('button',{name:'Strong influence'}).click()
-  await page.locator('[name=trust-fixed]').last().check()
-  await study.getByRole('button',{name:'Disagree'}).press('Enter')
+  await study.getByLabel('Strong', {exact:true}).check()
+  await expect(study.getByLabel('Agree', {exact:true})).toBeChecked()
+  await study.getByLabel('Disagree').press('Space')
+  await expect(study.getByLabel('Strong', {exact:true})).toBeChecked()
   await expect(study).toContainText('I disagree. It shapes my trust.')
-  await expect(study.getByRole('button',{name:'Disagree'})).toBeFocused()
+  await expect(study.getByLabel('Disagree')).toBeFocused()
   await page.locator('.response-table summary').click()
-  await expect(page.locator('.response-table tbody tr')).toHaveCount(3)
+  await expect(page.locator('.response-table tbody tr')).toHaveCount(4)
 })
 
 test('resident focus persists when regrouping by channel and on Work return', async ({page}) => {
   await page.goto(site + '/investigations/')
-  const link=page.locator('.artifact-link a[href$="#resident-journey"]')
+  const link=page.locator('.case-print a[href$="#resident-journey"]')
   await link.evaluate(el => el.scrollIntoView({block:'center'}))
   await link.focus()
   const y = (await link.boundingBox())!.y

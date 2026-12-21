@@ -12,7 +12,7 @@ import { recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { professionalIdentity } from '../content/recruiter'
-import { PublicNavigation } from '../components/PublicNavigation'
+import { PublicNavigation, MoreDestinations } from '../components/PublicNavigation'
 import { inquiryForms, inquiryModes, pairingLevels } from '../inquiry-space/labels'
 import { inquirySpaceTitle } from '../inquiry-space/paths'
 import React, { type ReactNode } from 'react'
@@ -462,7 +462,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
       <header className="reading-collection-header"><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1></header>
       {!fixture && !candidate && investigations.length ? <>
         <nav className="pc-ways" aria-label="Ways through the work">
-          <a href="#by-area">{filter.enhanced ? 'Browse by practice area' : 'All case studies'}</a>
+          <a href="#by-area">{filter.enhanced ? 'Browse by practice area' : `All ${investigations.length} case studies`}</a>
           {paths.length ? <a href="#reading-paths-title">Follow a reading path</a> : null}
           <a href={publicPath('/system/question-field/')}>Explore by question</a>
         </nav>
@@ -515,7 +515,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
       {page.illustrative ? <aside className="reading-fixture" aria-label="Synthetic inquiry experiment"><strong>Experimental illustration — invented writing.</strong><p>This is a synthetic example, not Sami’s manuscript, project evidence or an observed response. Its revision date records the illustration; it is not a research date.</p></aside> : null}
       {current && entry?.investigation ? <div className="pc-progress" aria-hidden="true"/> : null}
       <main id="reading-main" tabIndex={-1}>{content}</main>
-      <footer className="reading-footer"><span>Sami Belina · {professionalIdentity}</span><a href={publicPath("/")}>Producing Curiosity home</a><a href={publicPath("/about/#counting")}>What this site counts</a><span>Questions are connected. Their evidence remains distinct.</span><ExperimentNote inquirySpace={!!entry?.inquirySpace} /></footer>
+      <footer className="reading-footer">{current && <MoreDestinations/>}<span>Sami Belina · {professionalIdentity}</span><a href={publicPath("/")}>Producing Curiosity home</a><a href={publicPath("/about/#counting")}>What this site counts</a><span>Questions are connected. Their evidence remains distinct.</span><ExperimentNote inquirySpace={!!entry?.inquirySpace} /></footer>
     </div>
   )
 }

@@ -40,17 +40,19 @@ test('AI accessibility distinguishes a simulation from participant evidence befo
 test('the four homepage investigations lead straight to the inquiry and keep the full case link', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 850 })
   await page.goto(origin + '/#selected-work')
-  const cards = page.locator('#selected-work .pc-selected-list > li')
+  const cards = page.locator('#selected-work .hire-stories article')
   await expect(cards).toHaveCount(4)
   await page.evaluate(() => document.fonts.ready)
   await expect.poll(async () => page.evaluate(() => document.querySelector('#pc-selected-title')!.getBoundingClientRect().top -
     document.querySelector('.pc-header')!.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0)
+  await page.getByRole('button', { name: 'Read all four' }).press('Enter')
   for (const card of await cards.all()) {
-    const full = await card.locator('[data-count="case-open"]').getAttribute('href')
-    await expect(card.getByRole('link', { name: /^How I knew/ })).toHaveAttribute('href', full + '#how-i-knew')
+    await card.locator('summary').press('Enter')
+    const full = await card.getByRole('link', { name: /^Read the case study/ }).getAttribute('href')
+    await expect(card.getByRole('link', { name: /^Sources and limits/ })).toHaveAttribute('href', full + '#how-i-know')
   }
-  await cards.nth(1).getByRole('link', { name: /^How I knew/ }).click()
-  await expect(page.locator('#how-i-knew-title')).toBeInViewport()
+  await cards.nth(1).getByRole('link', { name: /^Sources and limits/ }).click()
+  await expect(page.locator('#how-i-know-title')).toBeInViewport()
   await expect(page.locator('#question summary')).toContainText('What happens when information is sorted differently')
   await expect(page.locator('#question summary')).toContainText('proposed by Claude')
   await page.locator('#question summary').press('Enter')

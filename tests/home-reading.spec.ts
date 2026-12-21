@@ -11,16 +11,19 @@ test('direct Read skips the live resources and retains proof across inquiry link
   await expect(reading).toBeFocused()
   await expect(reading).toBeInViewport()
   await expect(page.locator('.pc-spiral-stage')).toHaveCount(0)
-  await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
+  await expect(page.locator('#employment-evidence a')).toHaveCount(2)
   await expect(page.locator('#spiral-reading h4')).toContainText(['What exists', 'How we understand it', 'What else is possible'])
-  await page.locator('.pc-inquiry-entry').press('Enter')
-  await expect(page).toHaveURL(/\?view=read#inquiry-/)
+  await page.locator('.hire-stories nav a').nth(1).press('Enter')
+  await expect(page).toHaveURL(/\?view=read#spiral-reading/)
   await page.reload()
-  await expect(page.locator('.pc-home-actions a', { hasText: 'Explore the spiral' })).toBeVisible()
+  await expect(page.locator('.hire-field a', { hasText: 'Explore the spiral' })).toBeVisible()
   expect(requests).toEqual([])
   await page.getByRole('link', { name: 'Explore the spiral', exact: true }).press('Enter')
   await expect(page.locator('.pc-spiral-canvas')).toBeVisible()
   await expect.poll(() => requests.some(url => url.includes('living-spiral-canvas'))).toBe(true)
+  expect(requests.some(url => url.includes('/api/conditions'))).toBe(false)
+  await page.getByRole('button', { name: 'Perspective' }).press('Enter')
+  await page.getByRole('button', { name: 'Conditions' }).press('Enter')
   await expect.poll(() => requests.some(url => url.includes('/api/conditions'))).toBe(true)
 })
 
@@ -48,7 +51,7 @@ test('without script the same reading and case links remain in the native disclo
     const disclosure = page.locator('.pc-home-reading')
     if (!await disclosure.evaluate(el => el.hasAttribute('open'))) await disclosure.locator('summary').press('Enter')
     await expect(page.locator('#spiral-reading')).toBeVisible()
-    await expect(page.locator('.pc-hero-proof a')).toHaveCount(4)
+    await expect(page.locator('#employment-evidence a')).toHaveCount(2)
     await expect(page.locator('#spiral-reading a[href="/investigations/"]')).toBeVisible()
   } finally { await page.close() }
 })
@@ -103,12 +106,12 @@ test('forward retries deferred reading focus once and respects a new keyboard de
       el.focus = () => {
         el.focus = focus
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
-        if (move) document.querySelector<HTMLAnchorElement>('.pc-hiring a[href="/resume/"]')!.focus()
+        if (move) document.querySelector<HTMLAnchorElement>('#pc-hero-work a[href="/resume/"]')!.focus()
       }
     }, move)
     await page.goForward()
     await expect(canvas).toHaveCount(0)
-    const destination = move ? page.locator('.pc-hiring a[href="/resume/"]') : target
+    const destination = move ? page.locator('#pc-hero-work a[href="/resume/"]') : target
     await expect(destination).toBeFocused()
     await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
     await expect(destination).toBeFocused()

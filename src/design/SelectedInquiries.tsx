@@ -81,10 +81,15 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
   const region = useRef<HTMLElement>(null)
   const [local, select] = useState<string>()
   const [announcement, announce] = useState('')
+  // The first article and direct fragments can be visited without a prior switch.
+  const requested = () => {
+    const id = location.hash.match(/^#(?:inquiry|finding)-(.+)$/)?.[1]
+    if (records && id && items.some(item => item.slug === id)) return id
+    return history.state?.inquiry ?? (records ? items[0]?.slug : undefined)
+  }
   useEffect(() => {
     const sync = () => {
-      const id = location.hash.replace(/^#(inquiry|finding)-/, '')
-      select(records && items.some(item => item.slug === id) ? id : history.state?.inquiry ?? (records ? items[0]?.slug : undefined))
+      select(requested())
       announce('')
     }
     sync()
@@ -108,7 +113,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
     entry.addEventListener('click', reveal)
     return () => entry.removeEventListener('click', reveal)
   }, [selected])
-  useReadingReturn(region, typeof window !== 'undefined' && local === history.state?.inquiry)
+  useReadingReturn(region, typeof window !== 'undefined' && local === requested())
   const choose = (event: React.MouseEvent<HTMLAnchorElement>, item: Inquiry, index: number) => {
     if (!plainActivation(event)) return
     event.preventDefault()
@@ -138,7 +143,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
       const claims = item.slug === 'claims-operations'
       const artifact = artifacts[item.slug]
       return <article key={item.slug} id={'inquiry-' + item.slug} hidden={!!selected && selected !== item} tabIndex={-1}>
-        <div><h3 id={'finding-' + item.slug}>{claims ? 'The paperwork arrived. Was it complete?' : <Stressed text={item.discovery}/>}</h3>
+        <div><h3 id={'finding-' + item.slug} style={{ viewTransitionName: 'case-' + item.slug }}>{claims ? 'The paperwork arrived. Was it complete?' : <Stressed text={item.discovery}/>}</h3>
           <p>{claims ? 'An adjuster could release payment on receipt. A missing requirement might surface only when the salvage partner checked the paperwork.' : artifact?.invite?.[0] ?? item.tension}</p>
           <p><a href={publicPath(item.path)}>Read the case study · {caseNames[item.slug]}</a></p>
           {artifact && <p><a href={publicPath(item.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a></p>}

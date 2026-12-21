@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { homeTitle, homeDescription, personSchema, siteOrigin } from '../scripts/seo'
 import { professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
+import { artifacts } from '../src/content/portfolio'
 import { caseNames, selectedSlugs } from '../src/content/primary-evidence'
 
 // 19 November professional alignment (docs/codex/NOV-19-PROFESSIONAL-ALIGNMENT.md).
@@ -42,21 +43,24 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
   }
 })
 
-test('four selected investigations, each led by its professional descriptor, with status, evidence and a descriptive link', async ({ page }) => {
+test('four selected investigations keep discovery, attribution, evidence and a descriptive link', async ({ page }) => {
   await page.goto(`${origin}/#selected-work`)
   const section = page.getByRole('region', { name: 'Selected investigations' })
-  // An unordered list in editorial order: Claims, Vote Huntsville, brand trust, AI accessibility (directive §5).
+  // A selector in editorial order: Claims, Vote Huntsville, brand trust, AI accessibility (directive §5).
   expect(selectedSlugs).toEqual(['claims-operations', 'civic-service', 'brand-research', 'accessibility-ai'])
-  await expect(section.locator('ul.pc-selected-list > li')).toHaveCount(4)
-  await expect(section.locator('.pc-selected-descriptor')).toHaveText(['Claims process evaluation, redesign and change enablement', 'Civic infrastructure and human-centered institutional design', 'Research and measurement design informing enterprise strategy', 'Experimental technology assessment and human-in-the-lead evaluation'])
+  await expect(section.locator('.hire-stories article')).toHaveCount(4)
   for (const [index, slug] of selectedSlugs.entries()) {
-    const item = section.locator('ul.pc-selected-list > li').nth(index)
-    // Descriptor, distinctive title, summary, status, then the link: no bare "Read more". No evidence marker (owner, 9 December).
-    await expect(item.locator('.pc-selected-title')).toHaveCount(1)
-    await expect(item.locator('.case-status')).toHaveCount(1)
-    await expect(item.getByRole('link', { name: `Read the case study: ${caseNames[slug]}` })).toHaveAttribute('href', `/investigations/${slug}/`)
-    // Case-card summaries are at most two sentences (directive §4).
-    expect((await item.locator('.pc-selected-title + p').innerText()).split(/[.!?](?:\s|$)/).filter(Boolean).length).toBeLessThanOrEqual(2)
+    await section.locator('.hire-stories nav a').nth(index).press('Enter')
+    const item = section.locator('.hire-stories article:visible')
+    await expect(item).toHaveId('inquiry-' + slug)
+    await expect(item.locator('h3')).toBeVisible()
+    await expect(item.getByRole('link', { name: `Read the case study · ${caseNames[slug]}` })).toHaveAttribute('href', `/investigations/${slug}/`)
+    await item.locator('summary').press('Enter')
+    await expect(item.locator('details p')).toHaveCount(2)
+    await expect(item.getByRole('link', { name: 'Sources and limits' })).toHaveAttribute('href', `/investigations/${slug}/#how-i-know`)
+    await expect(item.locator('h3 + p')).toHaveText(slug === 'claims-operations'
+      ? 'An adjuster could release payment on receipt. A missing requirement might surface only when the salvage partner checked the paperwork.'
+      : artifacts[slug]!.invite![0])
   }
   // Owner, 9 December: the "Evidence: …" marker did nothing for a reader and is gone; how each status is known stays in the record.
   await expect(section).not.toContainText('Evidence:')
@@ -71,26 +75,27 @@ test('the homepage follows the directive’s order and budget: one classificatio
   try {
     const page = await context.newPage()
     await page.goto(`${origin}/`)
+    await page.locator('.hire-more > summary').press('Enter')
     // PC-EMP-01 surfaces the employer questions first and retains the established editorial selection.
     const headings = (await page.locator('main :is(h2, h3)').allInnerTexts()).map(heading => heading.replace(/\s+/g, ' ').trim())
     const at = (text: string) => headings.indexOf(text)
-    const order = ['What can you trust Sami to do?', 'Selected investigations', 'Or follow one of two paths through the work', 'The domain changes; the investigative practice remains.', 'Have a role in mind?', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments']
+    const order = ['Selected investigations', 'Or follow one of two paths through the work', 'What would you like me to investigate with your team?', 'What can you trust Sami to do?', 'The domain changes; the investigative practice remains.', 'Practice and independent inquiry', 'Test. Show. Enable.', 'Related. Not equivalent.', 'Writing and experiments']
     for (const [index, text] of order.entries()) { expect(at(text), text).toBeGreaterThanOrEqual(0); if (index) expect(at(text), text).toBeGreaterThan(at(order[index - 1])) }
     // C3 adds the text route and four integrated findings before the five original sections.
     await expect(page.locator('.pc-home-reading h2')).toHaveCount(1)
-    await expect(page.locator('.pc-inquiries h2')).toHaveCount(4)
-    await expect(page.locator('main h2:not(.pc-home-reading h2, .pc-inquiries h2)')).toHaveCount(5)
+    await expect(page.locator('.hire-stories h3')).toHaveCount(4)
+    await expect(page.locator('main h2:not(.pc-home-reading h2)')).toHaveCount(5)
     // Each framework appears once, folded below the professional evidence.
     expect(headings.filter(text => /Test\. Show\. Enable\./.test(text))).toHaveLength(1)
     expect(headings.filter(text => /Related\. Not equivalent\./.test(text))).toHaveLength(1)
     await expect(page.locator('details#practice-fold, details#pattern-fold, details#explore-fold')).toHaveCount(3)
-    // One primary action in the hero and one in the closing group; no mid-page call to action.
-    await expect(page.locator('.pc-cta-primary')).toHaveCount(2)
+    // One primary closing action. The hero links directly to the résumé.
+    await expect(page.locator('.pc-cta-primary')).toHaveCount(1)
     await expect(page.locator('.pc-cta-band, .pc-results, .pc-cta-proof')).toHaveCount(0)
     // The functions are carried by the descriptors, never as a component of their own (directive §3.1).
     await expect(page.locator('.pc-functions, .pc-function-list')).toHaveCount(0)
-    // The supporting benefit is in the closing narrative, not a second headline.
-    await expect(page.locator('.pc-cta-lead')).toContainText('Tell me about the team, the decision ahead and what you need to understand before making it.')
+    // The closing action preselects the employment context.
+    await expect(page.locator('.pc-cta-primary')).toHaveAttribute('href', '/contact/?reason=employment')
     await expect(page.getByRole('heading', { name: /avoid costly solutions/ })).toHaveCount(0)
     // Career continuity, from the same record as About, newest first.
     await expect(page.locator('.pc-career-brief-years')).toHaveText(['2022–2026', '2019–2022', '2012–2019'])

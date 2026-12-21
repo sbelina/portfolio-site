@@ -49,6 +49,10 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
     if (navigation?.type !== 'back_forward' || !saved || saved.scope !== scope.current.dataset.readingScope) return
     const node = scope.current.querySelectorAll<HTMLAnchorElement>('a[href]')[saved.index]
     if (!node || node.getAttribute('href') !== saved.href) return
+    // A returned method can also be inside a folded section outside the list.
+    for (let ancestor = node.closest('details'); ancestor; ancestor = ancestor.parentElement?.closest('details') ?? null) {
+      ancestor.open = true
+    }
     // A method link may be inside a disclosure that was closed on fresh load.
     scope.current.querySelectorAll('details').forEach((item, n) => { if (saved.open.includes(n)) item.open = true })
     if (!node.getClientRects().length) return

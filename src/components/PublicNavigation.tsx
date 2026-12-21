@@ -53,3 +53,11 @@ export function PublicNavigation({ currentPath, home = false, legacy = false }: 
     </li>)}{currentPath === '/' && <li><a href={publicPath('/resume/')}>Résumé</a></li>}</ul>
   </nav>
 }
+
+export function MoreDestinations({ route }: { route?: string }) {
+  return <nav className="hire-footer" aria-label="More destinations">
+    <a href={publicPath('/about/#about-history-title')}>Experience</a><a href={publicPath('/resume/')}>Résumé</a>
+    <a href={publicPath('/writing/')} aria-current={route === '/writing/' ? 'page' : route?.startsWith('/writing/') ? 'true' : undefined}>Writing</a><a href={publicPath('/lab/')}>Experiments</a>
+    <a href={publicPath('/work-with-me/')} aria-current={route === '/work-with-me/' ? 'page' : undefined}>Work with me</a><a href={publicPath('/contact/')}>Contact</a>
+  </nav>
+}

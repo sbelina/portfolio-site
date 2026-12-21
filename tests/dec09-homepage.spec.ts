@@ -15,7 +15,7 @@ const turning = (page: import('@playwright/test').Page) => page.evaluate(() => d
 
 test('PC-EMP-01 puts professional evidence and employment contact before optional exploration', async () => {
   const home = await readFile('dist/index.html', 'utf8')
-  const ids = ['index-title', 'pc-areas-title', 'pc-selected-title', 'pc-paths-title', 'pc-career-title', 'contact-title', 'pc-folds-title', 'pc-practice-title', 'pc-pattern-title', 'pc-explore-title']
+  const ids = ['employment-evidence', 'index-title', 'pc-selected-title', 'pc-paths-title', 'contact-title', 'pc-areas-title', 'pc-career-title', 'pc-folds-title', 'pc-practice-title', 'pc-pattern-title', 'pc-explore-title']
   for (const [index, id] of ids.entries()) {
     expect(home, id).toContain(`id="${id}"`)
     if (index) expect(home.indexOf(`id="${id}"`), id).toBeGreaterThan(home.indexOf(`id="${ids[index - 1]}"`))
@@ -40,15 +40,15 @@ test('the hero sits on the observatory surface over the spiral, which never adds
       const page = await context.newPage()
       await page.route('**/api/conditions**', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"status":"unavailable"}' }))
       await page.goto(`${origin}/`)
-      const hero = page.locator('.pc-hero')
-      await expect(hero).toHaveAttribute('data-surface', 'observatory')
+      const hero = page.locator('.hire')
+      await expect(page.locator('.pc-site:has(.hire)')).toHaveAttribute('data-surface', 'observatory')
       await expect(hero.locator('.pc-hero-cosmos')).toHaveCount(0)
       const figure = hero.locator('.pc-spiral')
       await expect(figure).toHaveAttribute('data-mode', 'live')
       await expect(figure.locator('.pc-spiral-canvas')).toBeVisible()
       // The words come first and stay reachable.
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-      await expect(hero.getByRole('link', { name: 'See the case studies' })).toBeVisible()
+      await expect(hero.getByRole('link', { name: 'View résumé' })).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width)).toBe(true)
       // No CSS animation turns on the homepage. The field's motion is drawn, can be paused, and stops off screen
       // (the owner's living-field candidate supersedes E09 here; docs/codex/DEC-13-LIVING-FIELD.md).
