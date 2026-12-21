@@ -9,7 +9,10 @@ const legacyDestinations = [
   { href: '/#field-notes', label: 'Field notes' },
   { href: '/#contact', label: 'Contact' },
 ] as const
-const currentDestinations: readonly { href: string; label: string }[] = menuDestinations
+const currentDestinations: readonly { href: string; label: string }[] = ['investigations', 'practice', 'about', 'observatory', 'contact'].map(id => {
+  const item = menuDestinations.find(destination => destination.id === id)!
+  return { href: item.href, label: id === 'observatory' ? 'Explore' : item.label }
+})
 
 export { observatoryMembers }
 const currentState = (href: string, currentPath?: string) => href === currentPath ? 'page' as const
@@ -46,7 +49,7 @@ export function PublicNavigation({ currentPath, home = false, legacy = false }: 
     {compact && <button type="button" className="pc-menu-trigger" ref={trigger}
       onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={list}>Menu</button>}
     <ul id={compact ? list : undefined} hidden={compact && !open}>{destinations.map(({ href, label }) => <li key={href}>
-      <a href={home && href.startsWith('/#') ? href.slice(1) : publicPath(href)} aria-label={href === '/lab/' ? 'Experiments — experimental' : undefined} aria-current={historical ? undefined : currentState(href, currentPath)}>{label}{href === '/lab/' ? <span aria-hidden="true">*</span> : null}</a>
-    </li>)}</ul>
+      <a href={home && href.startsWith('/#') ? href.slice(1) : publicPath(href)} aria-current={historical ? undefined : currentState(href, currentPath)}>{label}</a>
+    </li>)}{currentPath === '/' && <li><a href={publicPath('/resume/')}>Résumé</a></li>}</ul>
   </nav>
 }

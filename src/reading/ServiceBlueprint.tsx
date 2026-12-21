@@ -1,3 +1,4 @@
+import { publicPath } from '../public-path'
 import React from 'react'
 import type { Blueprint } from '../content/investigation'
 import { BlueprintMap } from './BlueprintMap'
@@ -55,6 +56,8 @@ export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: B
   if (composed) return <section className="blueprint" id="blueprint" aria-labelledby="blueprint-title" data-composed="true">
     <p className="blueprint-kicker">Service blueprint · before and after</p>
     <h2 id="blueprint-title">{blueprint.title}</h2>
+    <p><strong>Claims operations · Sami Belina</strong> · I traced the exceptions and recommended checking earlier. Leadership changed the release rule.</p>
+    <p><a href="#reading-title">Full case</a> · <a href={publicPath('/investigations/')}>Work</a> · <a href={publicPath('/resume/')}>Résumé</a></p>
     <p>{blueprint.caption}</p>
     {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
     <BlueprintMap blueprint={blueprint}/>
@@ -63,6 +66,8 @@ export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: B
   return <section className="blueprint" id="blueprint" aria-labelledby="blueprint-title">
     <p className="blueprint-kicker">Service blueprint · before and after</p>
     <h2 id="blueprint-title">{blueprint.title}</h2>
+    <p><strong>Claims operations · Sami Belina</strong> · I traced the exceptions and recommended checking earlier. Leadership changed the release rule.</p>
+    <p><a href="#reading-title">Full case</a> · <a href={publicPath('/investigations/')}>Work</a> · <a href={publicPath('/resume/')}>Résumé</a></p>
     <p>{blueprint.caption}</p>
     {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
     <p>Retrospective service blueprint. Letters and requests are visible to the customer. Internal review sits below the line of visibility. An empty cell means the record does not specify that handoff.</p>

@@ -20,8 +20,13 @@ export function CurrentShell({ route, children, surface = 'observatory', onSkipI
       <PublicNavigation currentPath={route}/>
     </header>
     {route !== '/' && !covered && <HiringLinks resume={route === '/resume/'}/>}
-    <main id={mainId} inert={covered || undefined} className="pc-main" tabIndex={-1}>{children}</main>
+    <main aria-label={route === '/' ? 'Sami Belina · Work and experience' : undefined} id={mainId} inert={covered || undefined} className="pc-main" tabIndex={-1}>{children}</main>
     <footer inert={covered || undefined} className="pc-footer site-footer build-index-footer">
+      <nav className="hire-footer" aria-label="More destinations">
+        <a href={publicPath('/about/#about-history-title')}>Experience</a><a href={publicPath('/resume/')}>Résumé</a>
+        <a href={publicPath('/writing/')}>Writing</a><a href={publicPath('/lab/')}>Experiments</a>
+        <a href={publicPath('/work-with-me/')}>Work with me</a><a href={publicPath('/contact/')}>Contact</a>
+      </nav>
       <div className="pc-footer-line"><span>© {new Date().getFullYear()} Sami Belina{route !== '/' && route !== '/about/' ? <> · {professionalIdentity}</> : null}</span><a href={publicPath('/about/#counting')}>What this site counts</a><a href={`#${mainId}`}>Back to top ↑</a></div>
       <ExperimentNote inquirySpace={inquirySpace}/>
     </footer>

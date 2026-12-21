@@ -67,7 +67,8 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
         // A native fragment can have focused the article while Back was loading.
         const nativeTarget = location.hash && active?.id === location.hash.slice(1)
         if (!node.isConnected || (active !== document.body && active !== node && !nativeTarget)) return stop()
-        history.replaceState({ ...history.state, readingPoint: undefined }, '')
+        // Leave this entry intact for another Forward / Back cycle. A later
+        // outbound link replaces its own reading point. No trail is stored.
         node.focus({ preventScroll: true })
         // A keyboard activation may precede the browser's focus scroll. Also
         // allow for a shorter viewport on return. Never restore an invisible

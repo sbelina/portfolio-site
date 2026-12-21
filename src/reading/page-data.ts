@@ -3,7 +3,7 @@ import { diagramEvidenceIds } from '../content/assumed-observed'
 import type { PublicEntry, PublicProjection } from '../content/model'
 import { renderBlocks } from './render-blocks'
 
-export type LinkedEntry = Pick<PublicEntry, 'id' | 'path' | 'title'> & Partial<Pick<PublicEntry, 'kind' | 'summary' | 'slug'>> & { status?: NonNullable<NonNullable<PublicEntry['investigation']>['status']>; stakes?: string; deepDive?: boolean; brief?: NonNullable<NonNullable<PublicEntry['investigation']>['brief']>; thumb?: { composition: NonNullable<PublicEntry['investigation']>['composition']; left: string; right: string } }
+export type LinkedEntry = Pick<PublicEntry, 'id' | 'path' | 'title'> & Partial<Pick<PublicEntry, 'kind' | 'summary' | 'slug'>> & { status?: NonNullable<NonNullable<PublicEntry['investigation']>['status']>; limits?: string; method?: string; stakes?: string; deepDive?: boolean; brief?: NonNullable<NonNullable<PublicEntry['investigation']>['brief']>; thumb?: { composition: NonNullable<PublicEntry['investigation']>['composition']; left: string; right: string } }
 export type ReadingContext = {
   entries: LinkedEntry[]
   relationships: PublicProjection['relationships']
@@ -32,7 +32,7 @@ export type ReadingPageData = {
    */
   composition?: 'c3' | 'integrated'
 }
-const metadata = ({ id, kind, path, slug, title, summary, investigation }: PublicEntry): LinkedEntry => ({ id, kind, path, slug, title, summary, ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief } : {}), ...(investigation ? { thumb: { composition: investigation.composition, left: investigation.visual.left, right: investigation.visual.right } } : {}) })
+const metadata = ({ id, kind, path, slug, title, summary, investigation }: PublicEntry): LinkedEntry => ({ id, kind, path, slug, title, summary, ...(investigation?.status ? { status: investigation.status } : {}), ...(investigation?.decision ? { stakes: investigation.decision.stakes } : {}), ...(investigation?.deepDive ? { deepDive: true } : {}), ...(investigation?.brief ? { brief: investigation.brief, limits: investigation.limitations, method: investigation.method?.how.note } : {}), ...(investigation ? { thumb: { composition: investigation.composition, left: investigation.visual.left, right: investigation.visual.right } } : {}) })
 
 export function readingPageData(projection: PublicProjection, kind: ReadingPageData['kind'], fixture: boolean, entryId?: string, inquirySpacePath?: string): ReadingPageData {
   const empty: ReadingContext = { entries: [], relationships: [], evidence: [], assets: [] }

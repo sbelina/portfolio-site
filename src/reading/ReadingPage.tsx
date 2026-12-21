@@ -1,3 +1,4 @@
+import { ExternalArrow } from '../design/ExternalArrow'
 import { Discovery } from './discovery/Discovery'
 import { artifacts } from '../content/portfolio'
 import { HiringLinks } from '../components/HiringLinks'
@@ -7,7 +8,7 @@ import { InvestigationVisual } from '../visuals/InvestigationVisual'
 import { CaseGlance, InvestigationNarrative, narrativeContents } from './InvestigationNarrative'
 import { IntegratedBody, IntegratedInvestigation, integratedContents, integratedSlugs } from './IntegratedInvestigation'
 import { CaseStatus } from './CaseStatus'
-import { professionalFunctions, recruiterContact } from '../content/recruiter'
+import { recruiterContact } from '../content/recruiter'
 import { AssumedObserved } from '../visuals/AssumedObserved'
 import { ExperimentNote } from '../components/ExperimentNote'
 import { professionalIdentity } from '../content/recruiter'
@@ -20,8 +21,6 @@ import type { ReadingPageData, ReadingContext } from './page-data'
 import { CaseTitle, plainText, Spoken, Stressed } from '../content/emphasis'
 import { caseLabel, caseLabels, caseNames, caseWork, selectedSlugs } from '../content/primary-evidence'
 import { areaLabel, areasOf, caseAreas, demonstratedAreas, methodHref, methodsOf, publishedPaths, resolveArea, workHref } from '../content/capabilities'
-import { CaseRelation, CaseStructure, caseStructures } from '../design/CaseStructure'
-import { Traces } from '../design/Traces'
 import { CaseThumb } from '../design/CaseFigures'
 import { RoleMap } from './RoleMap'
 import { caseRoles } from '../content/case-roles'
@@ -176,7 +175,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         <span aria-current="page"><Spoken text={entry.kind === 'investigation' && entry.slug && !page.fixture ? caseNames[entry.slug] ?? plainText(entry.title) : plainText(entry.title)}/></span>
       </nav>
       <header className="reading-entry-header">
-        <Discovery slug={discovery ? entry.slug : undefined}>
+
         <p className="reading-kicker">{inquiry ? inquiryForms[inquiry.form] : poetry ? 'Poetry' : entry.kind === 'investigation' ? (page.fixture ? 'Investigation' : `Case study${entry.investigation?.descriptor && entry.slug && caseLabels[entry.slug] ? ` · ${caseLabels[entry.slug]}` : caseLabel(entry.slug) ? ` · ${caseLabel(entry.slug)}` : ''}`) : entry.kind}{page.fixture ? ' · synthetic fixture' : page.illustrative ? ' · invented example' : page.candidate ? ' · unapproved candidate' : ''}</p>
         {/* The professional descriptor sits with the distinctive title, never in place of it (directive PC-2026-12-08 §5). */}
         {entry.investigation?.descriptor ? <hgroup className="reading-title-group">
@@ -184,8 +183,9 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
           <h1 id="reading-title" style={!page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>
         </hgroup> : <h1 id="reading-title" style={entry.kind === 'investigation' && !page.fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><CaseTitle title={entry.title} slug={entry.slug}/></h1>}
         {page.candidate ? <p className="reading-candidate-notice" role="note">Owner-review preview. This candidate is not approved or published, and no statement has an attached source yet.</p> : null}
+        <Discovery slug={discovery ? entry.slug : undefined}>
         <p className="reading-summary"><Stressed text={entry.summary}/></p>
-        {discovery && figure}
+
         </Discovery>
         {showContribution && entry.investigation?.brief && !page.fixture && !page.candidate && !page.composition &&
           <nav className="pc-case-path" aria-label="Evaluate the work">
@@ -279,26 +279,42 @@ function NextActions({ slug, related }: { slug: string; related: NonNullable<Rea
   </section>
 }
 
+function TrustPair({ href }: { href: string }) {
+  const [pair, set] = React.useState<number[]>()
+  React.useEffect(() => set(history.state?.pair ?? [1, 0]), [])
+
+  return <details className="trust-pair"><summary>Try two answers</summary>
+    <p>Imagine a company keeps its promises. Change either answer and hold the other fixed. These examples are illustrative.</p>
+    {pair && ['I agree', 'It shapes my trust'].map((label, i) => <button key={label} aria-pressed={!!pair[i]}
+      onClick={e => changeInPlace(e.currentTarget, () => {
+        const next = pair.map((v, n) => n === i ? 1 - v : v)
+        history.replaceState({ ...history.state, pair: next }, '')
+        set(next)
+      })}>{label} · {pair[i] ? 'Yes' : 'No'}</button>)}
+    <p><a href={href}>Investigate customer trust →</a></p>
+  </details>
+}
+
 /** One case card, in the directive's order: setting, title, problem, my part, what changed, practice areas. */
 function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entries'][number]; fixture: boolean; candidate: boolean }) {
   const brief = entry.brief
   const artifact = !fixture && !candidate && entry.slug ? artifacts[entry.slug] : null
   const areas = fixture ? [] : areasOf(entry.slug)
   return <li data-areas={areas.map(area => area.id).join(' ')}>
-    <Discovery collection slug={!fixture && !candidate ? entry.slug : undefined}>
+
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
-    {entry.thumb && !fixture ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
-    {entry.status ? <p className="reading-card-status"><CaseStatus status={entry.status}/></p> : null}
+    {entry.thumb && !fixture && entry.slug !== 'brand-research' && entry.slug !== 'enterprise-ai' ? <CaseThumb composition={entry.thumb.composition} left={plainText(entry.thumb.left)} right={plainText(entry.thumb.right)} slug={entry.slug}/> : null}
+
     {brief ? <dl className="reading-card-brief">
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
       <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
-    </Discovery>
-    {artifact && <p className="artifact-link">I can {artifact.task}. <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <span aria-hidden="true">↗︎</span></a></p>}
+    {entry.slug === 'brand-research' && <TrustPair href={publicPath(entry.path)}/>}
+    {artifact && <p className="artifact-link">I can {artifact.task}. <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a></p>}
     {areas.length ? <details className="reading-card-areas"><summary>Practice areas</summary>{areas.map(area => area.label).join(' · ')}</details> : null}
-    <p className="reading-card-links"><a href={publicPath(entry.path)} aria-label={`Read the case study: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Read the case study</a>{entry.deepDive && entry.slug && !candidate ? <> <a href={publicPath(`/deep-dive/${entry.slug}/`)} aria-label={`Deep dive, password required: ${plainText(entry.title).replaceAll('≠', 'is not')}`}>Deep dive <span className="reading-deep-dive-note">(password)</span></a></> : null}</p>
+    <a className="brief-source" href={publicPath(entry.path + '#how-i-know')}>Evidence and limits · {entry.slug && caseNames[entry.slug]}</a>
   </li>
 }
 
@@ -348,7 +364,8 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
   // without recording a trail or adding a history stop for every turn.
   const [selected, setSelected] = React.useState<string>()
   const [other, setOther] = React.useState<string>()
-  const [aspect, setAspect] = React.useState<'tension' | 'call' | 'result'>('tension')
+  const fields = ['tension', 'method', 'call', 'authority', 'result', 'limits'] as const
+  const [aspect, setAspect] = React.useState<typeof fields[number]>('tension')
   React.useEffect(() => {
     const restore = () => {
       setSelected(history.state?.workCase)
@@ -376,46 +393,27 @@ function WorkOpening({ cases, enhanced }: { cases: ReadingContext['entries']; en
   const entry = cases[index]
   if (!entry) return null
   const paired = cases.find(item => item.id === other && item !== entry)
-  const name = entry.slug && caseNames[entry.slug]
-  const destination = entry.slug && integratedSlugs.includes(entry.slug) ? '#pc-int-relationshipDiscovered' : ''
   const renderCase = (item: typeof entry) => <>
     <h2><CaseTitle title={item.title} slug={item.slug}/></h2>
-    {item.status ? <CaseStatus status={item.status}/> : null}
-    <p><Stressed text={item.brief?.[aspect] ?? item.summary ?? ''}/></p>
+    {aspect === 'authority' ? caseRoles[item.slug ?? '']?.filter(r => r.decided).map(r =>
+      <p key={r.who}><strong>{r.who}</strong> · {r.decided}</p>) :
+      <p><Stressed text={(aspect === 'limits' || aspect === 'method' ? item[aspect] : item.brief?.[aspect]) ?? 'See the full record for context.'}/></p>}
     <a data-work-id={item.id} href={publicPath(item.path)}>Read the case study · {item.slug && caseNames[item.slug]}</a>
   </>
-  return <section ref={opening} onClick={rememberReading} className="pc-work-opening" data-paired={!!paired} aria-label="Browse investigations">
-    <div>
-      <div className="pc-work-story" aria-live="polite" aria-atomic="true">
-        <p className="pc-work-position">{index + 1} / {cases.length} &nbsp; {name}</p>
-        <h2><CaseTitle title={entry.title} slug={entry.slug}/></h2>
-        {entry.thumb && entry.slug && caseStructures[entry.slug] ?
-          <div className="pc-work-finding" data-subject={entry.id}>
-            <CaseStructure slug={entry.slug}>
-              <Stressed text={entry.thumb.left}/> <CaseRelation slug={entry.slug}/> <Stressed text={entry.thumb.right}/>
-            </CaseStructure>
-          </div> : <Traces form="work"/>}
-        <p><Stressed text={entry.summary ?? entry.brief?.tension ?? ''}/></p>
-        <a data-work-id={entry.id} href={publicPath(entry.path + destination)}>{destination ? 'Examine the finding' : 'Follow the investigation'} →</a>
-      </div>
-      {enhanced && cases.length > 1 ? <div className="pc-work-turn">
-        <button type="button" aria-pressed={!!paired} onClick={e => changeInPlace(e.currentTarget, () => compare(paired ? undefined : cases[(index + 1) % cases.length].id))}>Compare cases</button>
-        {paired ? <label>Compare {name} with
-          <select value={paired.id} onChange={e => changeInPlace(e.currentTarget, () => compare(e.target.value))}>{cases.filter(item => item !== entry).map(item =>
-            <option value={item.id} key={item.id}>{item.slug && caseNames[item.slug] || plainText(item.title)}</option>)}</select>
-        </label> : <>
-          <button type="button" onClick={e => changeInPlace(e.currentTarget, () => choose((index + cases.length - 1) % cases.length))}>← Previous</button>
-          <button type="button" onClick={e => changeInPlace(e.currentTarget, () => choose((index + 1) % cases.length))}>Next investigation →</button>
-        </>}
-      </div> : null}
-    </div>
+  if (!enhanced || cases.length < 2) return null
+  return <section ref={opening} data-reading-scope="comparison" onClick={rememberReading} className="hire-compare" aria-label="Compare investigations">
+    <button type="button" aria-expanded={!!paired} onClick={e => changeInPlace(e.currentTarget, () => compare(paired ? undefined : cases[(index + 1) % cases.length].id))}>Compare cases</button>
+    {paired && <div>{[entry, paired].map((current, which) => <label key={which}>{which ? 'Second case' : 'First case'}
+      <select value={current.id} onChange={e => changeInPlace(e.currentTarget, () => which ? compare(e.target.value) : choose(e.target.selectedIndex))}>
+        {cases.map(item => <option value={item.id} disabled={item === (which ? entry : paired)} key={item.id}>{item.slug && caseNames[item.slug] || plainText(item.title)}</option>)}
+      </select></label>)}</div>}
     {paired ? <>
       <div className="pc-compare-views" role="group" aria-label="Compare the same part of both accounts">
-        {(['tension', 'call', 'result'] as const).map((key, n) => <button type="button" key={key}
+        {fields.map((key, n) => <button type="button" key={key}
           aria-pressed={key === aspect} onClick={e => changeInPlace(e.currentTarget, () => {
             setAspect(key)
             history.replaceState({ ...history.state, workAspect: key }, '')
-          })}>{['The problem', 'My part', 'What changed'][n]}</button>)}
+          })}>{['The problem', 'Method', 'My part', 'Decision authority', 'What changed', 'Limits'][n]}</button>)}
       </div>
       <div className="pc-pair" aria-live="polite" aria-atomic="true">
         {[entry, paired].map(item => <div key={item.id}>
@@ -441,7 +439,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
   const activeLabel = filter.active ? areaLabel(filter.active) : undefined
   return (
     <>
-      <header className="reading-collection-header"><p className="reading-kicker">{fixture ? 'Seeing What Systems Miss' : professionalFunctions.join(' · ')}</p><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1><p className="reading-summary">{fixture ? 'Questions, evidence, contributions, and limits. Read the work directly, then follow a connection when its explanation is useful.' : `${investigations.length} case studies. Each gives the problem, my part, what changed, and the evidence and its limits.`}</p></header>
+      <header className="reading-collection-header"><h1 id="reading-title">{fixture ? 'Investigations' : 'Case studies'}</h1></header>
       {!fixture && !candidate && investigations.length ? <>
         <nav className="pc-ways" aria-label="Ways through the work">
           <a href="#by-area">{filter.enhanced ? 'Browse by practice area' : 'All case studies'}</a>
@@ -450,6 +448,21 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         </nav>
         <div id="browse-findings"><WorkOpening key={filter.active ?? 'all'} cases={shown} enhanced={filter.enhanced}/></div>
       </> : null}
+      <span id="by-area"/>
+      {filter.enhanced && groups.length ? <details className="reading-filter" open={!!activeLabel || undefined} aria-labelledby="reading-filter-label">
+        <summary id="reading-filter-label">Practice areas · {activeLabel ?? 'All work'} ({shown.length})</summary>
+        <ul>
+          <li><button type="button" aria-pressed={!filter.active} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
+          {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(group.id))}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
+        </ul>
+        <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
+      </details> : null}
+      {!fixture && !candidate && filter.active && shown.length ? <div className="pc-area-bridge">
+        <a href="#browse-findings">Compare the selected investigations ↑</a>
+        <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
+      </div> : null}
+      <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
+      {shown.length ? <ul className="reading-cards" ref={cards} data-reading-scope="cards" onClick={rememberReading}>{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {/* Two curated paths (evidence directive, 9 December; D02): plain anchored links to the canonical cases, read without JavaScript. */}
       {paths.length ? <section className="reading-paths" aria-labelledby="reading-paths-title">
         <h2 id="reading-paths-title">Two paths through the work</h2>
@@ -460,21 +473,6 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
           {path.id === 'process-transformation' && bySlug.has('accessibility-ai') && <p>Another question · <a href={publicPath('/investigations/accessibility-ai/#review-map')}>When could a specialist help?</a></p>}
         </section>)}</div>
       </section> : null}
-      <span id="by-area"/>
-      {filter.enhanced && groups.length ? <div className="reading-filter" role="group" aria-labelledby="reading-filter-label">
-        <p id="reading-filter-label" className="reading-filter-label">Show work by practice area <span className="reading-filter-optional">(optional)</span></p>
-        <ul>
-          <li><button type="button" aria-pressed={!filter.active} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>All work <span className="reading-filter-count">{investigations.length}</span></button></li>
-          {groups.map(group => <li key={group.id}><button type="button" aria-pressed={filter.active === group.id} onClick={e => changeInPlace(e.currentTarget, () => filter.choose(group.id))}>{group.label} <span className="reading-filter-count">{group.slugs.length}</span></button></li>)}
-        </ul>
-        <p className="reading-filter-status" role="status">{activeLabel ? `Showing ${shown.length} of ${investigations.length} case studies: ${activeLabel}.` : `Showing all ${investigations.length} case studies.`}</p>
-      </div> : null}
-      {!fixture && !candidate && filter.active && shown.length ? <div className="pc-area-bridge">
-        <a href="#browse-findings">Browse the selected investigations one at a time ↑</a>
-        <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
-      </div> : null}
-      <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
-      {shown.length ? <ul className="reading-cards" ref={cards} data-reading-scope="cards" onClick={rememberReading}>{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {patterns.length ? <section className="reading-patterns" aria-labelledby="reading-patterns-title"><p className="reading-kicker">Connected interpretation</p><h2 id="reading-patterns-title">Patterns to investigate</h2><ul>{patterns.map(entry => <li key={entry.id}><a href={publicPath(entry.path)}>{entry.title}</a><p>{entry.summary}</p></li>)}</ul></section> : null}
     </>
   )

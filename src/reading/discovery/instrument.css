@@ -127,3 +127,6 @@ button[aria-expanded]:after{content:'+'}button[aria-expanded=true]:after{content
 ::slotted(a:hover){text-decoration:underline}
 .reading>strong{font-weight:540}
 @media(min-width:801px){.lead,#action{margin-right:0}.ai .discovery-title{font-size:min(4.6vw,4.05rem)}.discovery-title{font-size:min(5vw,4.4rem)}}
+
+.alternative {display:flex; flex-wrap:wrap; gap:0 1.3rem}
+#all {text-decoration:underline;text-underline-offset:.24em}
