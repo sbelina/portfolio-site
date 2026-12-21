@@ -86,7 +86,7 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
           align(node, target)
         })
         layout = observer
-        document.querySelectorAll('.pc-header, .pc-hero').forEach(el => observer.observe(el))
+        document.querySelectorAll('.pc-header, .pc-hero, .hire').forEach(el => observer.observe(el))
       })
     })
     return stop

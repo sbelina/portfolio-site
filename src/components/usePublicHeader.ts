@@ -49,10 +49,10 @@ export function useInitialFragment(home = false) {
   useEffect(() => {
     const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
     const hash = location.hash
-    if (!hash || (home && hash !== '#selected-work' && !hash.startsWith('#inquiry-') && hash !== '#spiral-reading') || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
+    if (!hash || (home && !['#selected-work', '#spiral-reading', '#pc-capabilities-title', '#pc-areas-title', '#contact'].includes(hash) && !hash.startsWith('#inquiry-')) || navigation?.type === 'back_forward' || typeof ResizeObserver !== 'function') return
     const section = document.getElementById(hash.slice(1))
     const header = document.querySelector('.pc-header')
-    const hero = document.querySelector(home ? '.pc-hero' : '.pc-spiral-band')
+    const hero = document.querySelector(home ? '.hire, .pc-hero' : '.pc-spiral-band')
     if (!section || !header) return
     const observer = new ResizeObserver(() => {
       if (header.getBoundingClientRect().bottom > 0 && location.hash === hash)

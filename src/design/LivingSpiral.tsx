@@ -210,11 +210,12 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
       { enableHighAccuracy: false, maximumAge: 600_000, timeout: 15_000 },
     )
   }
+  const requestWeather = !signature || lens === 'conditions'
   useEffect(() => {
-    if (phase !== 'live' || (signature && lens !== 'conditions')) return
+    if (phase !== 'live' || !requestWeather) return
     if (!lowData()) askMadison()
     return () => { locationChoice.current++; weatherRequest.current?.abort() }
-  }, [phase, lens]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [phase, requestWeather]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const live = phase !== 'still'
   const chooseZone = (next: ZoneId | null) => { setZone(next); controller.current?.setZone(next); setInspected(next ? zoneKey(next) : null) }

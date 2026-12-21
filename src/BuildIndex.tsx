@@ -178,8 +178,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       <details className="hire-more"><summary>Practice areas, career and ways to work together</summary>
       {/* 2 · Capabilities and deliverables: the five practice areas (the one classification), each with what it delivers. */}
       {areaGroups.length ? <section className="pc-section pc-areas" aria-labelledby="pc-areas-title">
-        <span id="pc-capabilities-title"/>{/* the earlier anchor still lands here */}
-        <div className="pc-section-heading"><h2 id="pc-areas-title">What can you <em className="pc-accent">trust</em> Sami to do?</h2></div>
+        <div id="pc-capabilities-title" className="pc-section-heading" tabIndex={-1}><h2 id="pc-areas-title">What can you <em className="pc-accent">trust</em> Sami to do?</h2></div>
         <ul className="pc-area-list" ref={areaList} data-reading-scope="areas" onClick={rememberReading}>{areaGroups.map(group => <li key={group.id}><PracticeArea area={group}/></li>)}</ul>
         <a className="pc-text-link" href={publicPath('/work-with-me/')}>How an engagement works</a>
       </section> : null}
