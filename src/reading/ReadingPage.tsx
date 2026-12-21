@@ -1,3 +1,4 @@
+import { useInitialFragment } from '../components/usePublicHeader'
 import { ExternalArrow } from '../design/ExternalArrow'
 import { Discovery } from './discovery/Discovery'
 import { artifacts } from '../content/portfolio'
@@ -501,6 +502,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
 }
 
 export function ReadingPage({ page }: { page: ReadingPageData }) {
+  useInitialFragment('reading')
   const entry = page.kind === 'entry' ? page.entry : undefined
   const current = !page.fixture || !!entry?.inquirySpace
   let content: ReactNode

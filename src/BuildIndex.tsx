@@ -119,7 +119,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
     window.addEventListener('hashchange', followLegacyFragment)
     return () => { window.removeEventListener('hashchange', followLegacyFragment); window.removeEventListener('hashchange', openTarget) }
   }, [])
-  useInitialFragment(true)
+  useInitialFragment('home')
   useReadingReturn(areaList, areaGroups.length > 0)
   const proof = <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
   const credentials = <><a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>}</>

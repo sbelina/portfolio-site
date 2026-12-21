@@ -134,7 +134,7 @@
   .pc-int-open-ring { fill: none; stroke: var(--unresolved); stroke-width: 2; }
   /* Claims: the consequence before the change, a loop of rework over the work (coral: friction). */
   .pc-int-order-loop path { fill: none; stroke: var(--pressure); stroke-width: 1.5; stroke-dasharray: 3 3; }
-  .pc-int-order-loop text { fill: var(--ink); font: 700 11px/1 var(--font-main); }
+  .pc-int-order-loop text { fill: var(--ink); stroke: var(--panel); stroke-width: 4; stroke-linejoin: round; paint-order: stroke; font: 700 11px/1 var(--font-main); }
   .pc-int-order[data-state="after"] .pc-int-order-loop path { stroke: var(--soft-line); }
   .pc-int-order[data-state="after"] .pc-int-order-loop text { fill: var(--muted); }
   /* AI accessibility: a loop inside a boundary; the open question outside; people leading from outside both. */

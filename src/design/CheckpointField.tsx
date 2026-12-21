@@ -37,7 +37,7 @@ export function CheckpointField({ wait, missing, view = 'act', everyday = false 
           <circle cy="114" r="10" fill={node.lit ? 'currentColor' : 'var(--paper)'} stroke="currentColor" strokeWidth="2"/>}
         {node.id === 'check' && missing && visible && <>
           <path d="M0 130 V162" stroke="currentColor" strokeDasharray="3 3"/>
-          <text y="185" style={{fill:'var(--signal)',font:'inherit',stroke:'var(--paper)',strokeWidth:6,paintOrder:'stroke'}}>Missing</text>
+          <text y="185" style={{fill:'var(--signal)',font:'inherit',stroke:'var(--paper)',strokeWidth:8,strokeLinejoin:'round',paintOrder:'stroke'}}>Missing</text>
         </>}
         {node.id === 'act' && visible && wait && missing && <path d="M-3 109v10 M3 109v10" stroke="currentColor" strokeWidth="2"/>}
       </g>)}

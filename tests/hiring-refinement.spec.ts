@@ -83,3 +83,32 @@ test('desktop Trust keyboard selection keeps its point after a live spiral and a
   expect(await page.evaluate(() => history.length)).toBe(length+1)
   await expect(page).toHaveURL(site + '/')
 })
+
+test('evidence fragments survive late enhancement, reload and a reader taking control', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.route('**/assets/instrument-*.js', async route => {
+    await new Promise(resolve => setTimeout(resolve, 350))
+    await route.continue()
+  })
+  for (const [slug, id] of [['brand-research', 'contribution'], ['enterprise-ai', 'proposals-title'], ['claims-operations', 'checkpoint-title']]) {
+    const address = site + '/investigations/' + slug + '/#' + id
+    await page.goto(address)
+    for (const initial of [true, false]) {
+      if (!initial) await page.reload()
+      if (slug === 'claims-operations') await expect(page.locator('.checkpoint button').first()).toBeVisible()
+      else await expect(page.locator('.pc-discovery')).toHaveAttribute('data-ready', 'true')
+      await page.evaluate(async () => { await document.fonts.ready })
+      await expect(page).toHaveURL(address)
+      await expect(page.locator('#' + id)).toBeInViewport()
+    }
+  }
+  // A keyboard reader has moved away. More arriving content must never
+  // recenter the old fragment, even if it changes the article's height.
+  await page.keyboard.press('Home')
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
+  await page.locator('#reading-main').evaluate(el => { el.style.paddingBottom = '500px' })
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+  expect(await page.evaluate(() => window.scrollY)).toBe(0)
+})
