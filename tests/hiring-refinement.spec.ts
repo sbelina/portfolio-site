@@ -169,3 +169,21 @@ test('Experiments keeps the requested heading in view as the long text field fol
   expect(await page.evaluate(() => scrollY)).toBe(0)
   await expect(page).toHaveURL(address)
 })
+
+test('Practice links land on the requested move after the stacked text becomes one instrument', async ({ page }) => {
+  test.setTimeout(60_000)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const move of ['enable', 'show', 'test']) {
+    const address = site + '/practice/#practice-' + move
+    await page.goto(address)
+    for (const reload of [false, true]) {
+      if (reload) await page.reload()
+      const choice = page.locator('#practice-' + move + ' input')
+      await expect(choice).toBeChecked({ timeout: 12_000 })
+      await page.evaluate(() => document.fonts.ready)
+      await expect(choice.locator('..')).toBeInViewport()
+      await expect(page).toHaveURL(address)
+    }
+  }
+})

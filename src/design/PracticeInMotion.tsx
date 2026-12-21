@@ -48,18 +48,23 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
   const [playing, setPlaying] = useState(false)
   const [canPlay, setCanPlay] = useState(false)
   useEffect(() => {
-    if (!showStages) return
-    const follow = () => {
+    // The text steps and interactive controls share IDs but are different
+    // nodes. A frame scheduled before the controls mount can run too soon.
+    if (!showStages || !enhanced) return
+    const follow = (event?: HashChangeEvent) => {
       const at = practiceMoves.findIndex(item => location.hash === '#practice-' + item.title.toLowerCase())
       if (at < 0) return
       setPlaying(false)
       setStep(at as Step)
-      requestAnimationFrame(() => document.querySelector('.pc-tse')?.scrollIntoView({ block: 'start' }))
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+      if (event || navigation?.type !== 'back_forward') {
+        controls.current?.closest('.pc-tse')?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
     }
     follow()
     window.addEventListener('hashchange', follow)
     return () => window.removeEventListener('hashchange', follow)
-  }, [showStages])
+  }, [showStages, enhanced])
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => {
     setEnhanced(true)
