@@ -20,7 +20,9 @@ test('the field-only résumé downloads directly without scripts, a form or an a
     const bytes = await readFile('dist' + href)
     expect((await readFile(await result.path())).equals(bytes)).toBe(true)
     await expect(page).toHaveURL(host + '/resume/')
-    await expect(page.getByRole('link', { name: 'Email Sami for the full résumé' })).toBeVisible()
+    await expect(page.locator('main')).not.toContainText(/full résumé|request my résumé|résumé by request/i)
+    await expect(page.locator('main a[href^="mailto:"]')).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'Use the employment form' })).toHaveAttribute('href', '/contact/?reason=employment')
 
     const response = await request.get(host + href)
     expect(response.status()).toBe(200)

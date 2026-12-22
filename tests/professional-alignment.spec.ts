@@ -113,12 +113,12 @@ test('the purpose is stated as an intention, never as a result', async ({ page }
   await expect(page.locator('.pc-purpose')).toHaveText(/longer aim .* an intention behind the work, not a measured result of it\./)
 })
 
-test('contact stays reachable; no PDF download is linked until approved', async ({ page }) => {
-  expect(recruiterContact.resumeHref).toBeNull()
+test('Home keeps contact reachable and links to the résumé page before the PDF', async ({ page }) => {
   await page.goto(`${origin}/`)
   await expect(page.locator(`a[href="mailto:${recruiterContact.email}"]`).first()).toBeVisible()
   await expect(page.locator(`a[href="${recruiterContact.linkedin}"]`).first()).toBeVisible()
   expect(recruiterContact.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[a-z0-9-]+$/)
+  await expect(page.getByRole('link', { name: 'View résumé', exact: true })).toHaveAttribute('href', '/resume/')
   await expect(page.getByText('Download résumé')).toHaveCount(0)
 })
 

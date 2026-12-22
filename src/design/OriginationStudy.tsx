@@ -54,7 +54,7 @@ export function OriginSpecimen({ surface, treatment, display }: { surface: Study
     {surface.id === 'functional' ? <div className="pc-origin-controls" role="group" aria-label="Form controls, as on Contact">
       <span className="pc-origin-field">{copy.contactField}</span>
       <span className="pc-origin-button">{copy.contactButton}</span>
-      <a className="pc-origin-focus" href={publicPath('/contact/')}>{copy.contactLink}</a>
+      <a className="pc-origin-focus" href={publicPath('/resume/')}>{copy.contactLink}</a>
     </div> : null}
     {treatment === 'origination' && admitted?.kind === 'review-proposal' ? <p className="pc-origin-attribution">{copy.proposal} · {admitted.attribution}</p> : null}
   </div>

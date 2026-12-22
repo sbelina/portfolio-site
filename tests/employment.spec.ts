@@ -25,7 +25,7 @@ test('public résumé, dated experience, role inquiry and evidence work without 
     await expect(page.locator('#ai-literacy')).toContainText('2024')
     await page.goBack()
     await expect(page.locator('.pc-resume')).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Email Sami for the full résumé' })).toHaveAttribute('href', 'mailto:' + recruiterContact.email + '?subject=Full%20r%C3%A9sum%C3%A9%20request')
+    await expect(page.getByRole('link', { name: 'Download résumé (PDF)' })).toHaveAttribute('href', recruiterContact.resumeHref)
     await page.getByRole('link', { name: 'Use the employment form' }).click()
     await expect(page.locator('select[name=reason]')).toHaveValue('employment')
     await expect(page.locator('.pc-contact-direct a')).toHaveText(recruiterContact.email)

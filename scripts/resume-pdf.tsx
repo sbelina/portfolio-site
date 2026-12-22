@@ -7,7 +7,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Resume, publicResumePdf } from '../src/design/Experience'
+import { recruiterContact } from '../src/content/recruiter'
+import { Resume } from '../src/design/Experience'
 import { palette } from './palette'
 import { siteOrigin } from './seo'
 
@@ -35,7 +36,7 @@ const documentHtml = `<!doctype html>
   .pc-kicker { font-weight:600; color:${signal}; }
   .pc-contact-direct { grid-column:2; grid-row:1; }
   h1,header p:last-child,section p:not(.pc-years) { grid-column:1/-1; }
-  .pc-resume-download,.pc-resume-request { display:none; }
+  .pc-resume-download,.pc-resume-contact { display:none; }
   ul { padding-inline-start:14pt; }
   li::marker { color:${signal}; }
   li+li { margin-top:4pt; }
@@ -49,7 +50,7 @@ const documentHtml = `<!doctype html>
 <body><main>${renderToStaticMarkup(<Resume/>)}</main>
 <footer><a href="/">${new URL(siteOrigin).hostname}</a></footer></body></html>`
 
-const output = 'public' + publicResumePdf
+const output = 'public' + recruiterContact.resumeHref
 const manifest = 'scripts/resume-pdf.json'
 const digest = (data: string | Buffer) => createHash('sha256').update(data).digest('hex')
 const source = digest(documentHtml)

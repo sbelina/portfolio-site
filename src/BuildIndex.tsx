@@ -122,7 +122,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
   useInitialFragment('home')
   useReadingReturn(areaList, areaGroups.length > 0)
   const proof = <p className="pc-hero-proof" id="pc-hero-proof">{homeProof.lead}{homeProof.items.map((item, index) => <React.Fragment key={item.slug}>{index === homeProof.items.length - 1 ? 'and ' : null}<a href={publicPath(`/investigations/${item.slug}/`)}>{item.label}</a>{index < homeProof.items.length - 1 ? ', ' : '.'}</React.Fragment>)}</p>
-  const credentials = <><a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> {recruiterContact.resumeHref ? <a className="pc-text-link" href={publicPath(recruiterContact.resumeHref)}>View my résumé (PDF)</a> : <a className="pc-text-link" href={publicPath('/contact/?reason=employment')}>Request my résumé</a>}</>
+  const credentials = <><a className="pc-text-link" href={publicPath('/about/#about-history-title')}>Professional experience</a> <a className="pc-text-link" href={publicPath('/resume/')}>View résumé</a></>
   const actions = <div className="pc-hero-action pc-cluster" id="pc-hero-work">
     <a className="pc-cta-primary" href={publicPath('/investigations/')} data-count="cta-hero">See the case studies</a>
     {spiral ? <details className="pc-credentials"><summary>Experience &amp; résumé</summary>{credentials}</details> : credentials}
@@ -147,7 +147,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
           <h1 id="index-title">{value}</h1>
           {proof}
           {scope}
-          {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé by request (D5) and contact. */}
+          {/* One action group: the Work collection first, then professional experience (evidence directive, 9 December), the résumé and contact. */}
           {actions}
         </div>
         <LivingField caseCount={investigations.length}/>

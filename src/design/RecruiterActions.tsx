@@ -9,6 +9,6 @@ export function RecruiterActions({ label }: { label: string }) {
   return <div className="pc-actions" role="group" aria-label={label}>
     <a href={`mailto:${email}`}>Email me <span className="pc-actions-address">{email}</span></a>
     <a href={linkedin}>LinkedIn <ExternalArrow/></a>
-    {resumeHref ? <a href={publicPath(resumeHref)}>Download résumé (PDF)</a> : null}
+    <a href={publicPath(resumeHref)} download>Download résumé (PDF)</a>
   </div>
 }

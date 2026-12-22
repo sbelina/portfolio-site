@@ -17,7 +17,7 @@
 .pc-site .pc-resume { max-width:76ch; margin:auto; }
 .pc-site .pc-resume h2 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:.5em; }
 .pc-site .pc-resume li { margin-block:.8rem; }
-.pc-site .pc-resume-request a { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:.18em; }
+.pc-site .pc-resume-contact a { display:inline-flex; min-height:44px; align-items:center; text-underline-offset:.18em; }
 @layer pc-components {
   .pc-resume .pc-resume-download {
     max-width:100%; min-height:44px; margin-block:var(--space-3); padding:var(--space-2) var(--space-4);
@@ -28,7 +28,7 @@
 }
 @media print {
   .pc-site .pc-resume .pc-copy { display:none; }
-  .pc-site .pc-resume-request a { display:inline; min-height:0; }
+  .pc-site .pc-resume-contact a { display:inline; min-height:0; }
 }
 .pc-site .pc-contact-invite .pc-contact-direct { margin-block:1rem; font-size:1.15rem; }
 @media(min-width:60rem) { .pc-career .pc-experience-summary { grid-template-columns:repeat(3,minmax(0,1fr)); } }
@@ -109,7 +109,6 @@
 .pc-site .pc-inquiry-copy .pc-personal-proof { font-size:1rem; line-height:1.5; max-width:52ch; }
 
 @media screen {
-  .pc-site .pc-resume-request { display:flex; flex-wrap:wrap; gap:0 1em; }
   .pc-site :is(.pc-contact-direct,.pc-resume) .pc-copy,
   .pc-site .pc-contact-submit button[value="draft"] {
     font:inherit; font-size:.94rem; color:var(--ink); background:transparent;

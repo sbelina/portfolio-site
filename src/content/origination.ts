@@ -147,7 +147,7 @@ export const originationCopy = {
   formLabel: 'Kind of beginning (Claude’s reading)',
   contactField: 'What would you like to talk about?',
   contactButton: 'Send',
-  contactLink: 'Résumé by request',
+  contactLink: 'View résumé',
   works: {
     title: 'An introduction for each ==work==',
     intro: 'The question field shows these in its inspector. Each is the case’s own words, chosen by Claude as a proposal, and each begins in a different way. One work has none.',
