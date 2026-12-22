@@ -89,6 +89,7 @@ export function MoveTheCheckpoint({ contract }: { contract?: InstrumentContract 
     </div>}
     {!enhanced && <p>A sufficient file passes either review without a correction. In the earlier order payment could precede that review.</p>}
     <p className="checkpoint-note">Conceptual illustration, not measured data. In this case, missing details were the most common problem, by my account.</p>
+    {!contract && <p className="decision-path"><a href="#blueprint">Compare the documented orders</a> <a href="#how-i-know">Evidence and limits</a></p>}
     {contract ? <details className="checkpoint-contract"><summary>{contract.title}</summary><dl>{contract.rows.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl></details> : null}
   </section>
 }

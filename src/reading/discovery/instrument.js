@@ -5,7 +5,7 @@ import styles from './instrument.css?inline'
 
 // One projection per case. Keep the canvases, controls and listeners local even
 // when both investigations appear together or a filter remounts a case.
-export function mount(host, ai, collection) {
+export function mount(host, ai, collection, link) {
 const scope=host.shadowRoot || host.attachShadow({mode:'open'})
 scope.innerHTML='<style>'+styles+'</style>'+template
 const $=x=>scope.getElementById(x), field=$('field'), c=field.getContext('2d'), TAU=Math.PI*2, {sin,cos,exp,sqrt,pow,PI}=Math
@@ -43,6 +43,7 @@ const Z=ai ? {stage:0,f:0,chosen:-1,contrast:false} : {stage:0,a:1,b:0,last:'',p
 let w,h,S,ratio,small,anim,view,drag=null
 const wordNodes=[],verbs=[],cells=[],pal=Array.from({length:8},(_,i)=>inkOf('thread-'+i))
 const roots=()=>pts.filter(e=>e.g===Z.f)
+const example=pts.find(e=>e.word==='Directory')
 const point=(i,j)=>[mix(.234,.766,i),mix(.693,.307,j)]
 function frame(){
  if(ai)return {link:Z.stage>0?1:0,open:Z.stage>=2?1:0,weave:Z.stage>=3?1:0,trace:Z.stage===4?1:0,foil:+Z.contrast}
@@ -277,7 +278,8 @@ function enterprise(v){
    slot(node,xText,top)
   }
   if(W>0||selected&&L>0){
-    const weight=selected&&Z.chosen>=0&&O>.97&&!focused?.37:1
+    const inSynthesis=W>.97 && !F && Z.chosen>=0
+    const weight=focused ? 1 : inSynthesis ? (selected ? .67 : .25) : (selected && Z.chosen>=0 && O>.97 ? .37 : 1)
     const outY=mix(.485,band(e.g),W),outX=mix(.709,.667,W)
     const yEnd=outY+(.0095*(e.j-(e.count-1)/2))*W
     const from=mix(sx,.409*w,bundle*pick)
@@ -290,7 +292,13 @@ function enterprise(v){
     strand(start,sy,outX*w,yEnd*h,e,tone,mix(.37,1,W),weight*amount,W>.5)
     dot(start,sy,2.12,tone,weight*amount)
     dot(outX*w,yEnd*h,1.7,white,weight*amount)
-    if(focused&&selected){ring(sx,sy,scale+4,amber,.97);glow(start,sy,S*.079,amber,.32)}
+    if(focused&&selected){
+      ring(sx,sy,scale+4,amber,.97);glow(start,sy,S*.079,amber,.32)
+      if(W>.97&&!F){
+        strand(start,sy,outX*w,yEnd*h,e,amber,1,1,true)
+        spark(outX*w,yEnd*h,.9)
+      }
+    }
   }
  }
  if(L>0&&W<1){
@@ -318,15 +326,17 @@ function chooseProposal(e){
  if(Z.stage===0||Z.stage===1){
    Z.f=e.g;Z.chosen=e.id;Z.stage=1
  }else if(Z.stage===2&&e.g!==Z.f){
-   Z.contrast=!Z.contrast;Z.chosen=-1;$('alternate').focus({preventScroll:true})
+   Z.contrast=!Z.contrast;$('alternate').focus({preventScroll:true})
  }else {
-   Z.chosen=Z.chosen===e.id?-1:e.id
+   Z.chosen=e.id
    Z.contrast=false
  }
  refresh(660)
 }
 function trace(i){
- Z.f=i;Z.chosen=-1;Z.stage=4;Z.contrast=false
+ if(i!==Z.f)Z.chosen=-1
+ Z.f=i;Z.stage=4;Z.contrast=false
+ if(Z.chosen<0)Z.chosen=roots()[0].id
  refresh(760)
 }
 function makeStreams(){
@@ -386,8 +396,8 @@ function displayEnterprise(){
  const prompt=[
   'Which help you find a source? Compare Directory, Locator and Glossary.',
   (focus?'“'+phrase(focus)+'” ':'')+(focus?.word==='Directory'?'Locator also finds a source. Does Glossary?':'What do these requests share?'),
-  contrast?foil[1]:focus?'“'+phrase(focus)+'” '+family[1]+'.':family[2],
-  'Follow a challenge back to the requests behind it.',
+  contrast?foil[1]:family[2],
+  focus?focus.word+' belongs with “'+family[0]+'”. Follow that thread back to the requests.':'Follow a challenge back to the requests behind it.',
   focus?'“'+phrase(focus)+'” '+family[1]+'.':family[2]
  ][n]
  setText($('prompt'),prompt)
@@ -407,16 +417,24 @@ function refresh(ms=780){
  else heading.removeAttribute('aria-label')
  $('back').style.visibility=n?'visible':'hidden'
  $('back').disabled=!n
- if(ai){displayEnterprise();measure()}
+ if(ai){
+  displayEnterprise();measure()
+  const pick=pts[Z.chosen]
+  setText($('note'),pick && n>0 ? 'Illustration · '+pad(pick.id+1)+'  '+pick.word+(n>1?'  →  '+families[Z.f][0]:''):'38 proposals · Eight challenges · Illustrative reconstruction')
+ }
  else displayTrust()
+ if(link && c){
+   if(ai)link.publish({request:Z.chosen<0?example.id:Z.chosen})
+   else link.publish({pair:[!!Z.a,!!Z.b]})
+ }
  play(ms)
 }
 function previous(){
  const n=Z.stage
  if(!n)return
  if(ai){
-  if(Z.contrast){Z.contrast=false;Z.chosen=-1}
-  else{Z.stage--;Z.chosen=-1}
+  if(Z.contrast)Z.contrast=false
+  else if(--Z.stage===0){Z.chosen=-1;Z.f=example.g}
  }else{
   if(n===2){Z.a=Z.prev[0];Z.b=Z.prev[1]}
   Z.stage--
@@ -427,8 +445,9 @@ function previous(){
 function forward(){
  const n=Z.stage
  if(ai){
-  Z.contrast=false;Z.chosen=-1
-  if(n===0){chooseProposal(pts.find(e=>e.word==='Directory'));return}
+  Z.contrast=false
+  if(n===0){chooseProposal(example);return}
+  if(n===3){trace(Z.f);return}
   Z.stage=n===4?3:n+1
  }else{
    if(n===1){changeAnswer(1);return}
@@ -439,7 +458,7 @@ function forward(){
 }
 function alt(){
  if(ai){
-  if(Z.stage===2){Z.chosen=-1;Z.contrast=!Z.contrast}
+  if(Z.stage===2){Z.contrast=!Z.contrast}
   else{let list=roots();Z.chosen=list[(list.findIndex(e=>e.id===Z.chosen)+1)%list.length].id}
   refresh(480)
  }else changeAnswer(Z.stage===1?0:Number(Z.last==='a'))
@@ -497,11 +516,27 @@ field.onpointerup=e=>{
 field.onpointercancel=()=>{drag=null;settle()}
 scope.querySelector('.skip').onclick=e=>{e.preventDefault();$('next').focus()}
 $('all').onclick=()=>{
- Z.stage=3;Z.chosen=-1;Z.contrast=false;refresh()
- verbs[0].focus()
+ if(Z.chosen<0){Z.chosen=example.id;Z.f=example.g}
+ Z.stage=3;Z.contrast=false;refresh()
+ verbs[Z.f].focus()
+}
+// A selection changes the same subject in both representations. It never
+// navigates, moves focus, or submits a response.
+function receive(choice){
+ if(ai && 'request' in choice){
+  const e=pts[choice.request]
+  if(!e)return
+  Object.assign(Z,{stage:4,f:e.g,chosen:e.id,contrast:false})
+ }else if(!ai && 'pair' in choice){
+  const [a,b]=choice.pair.map(Number)
+  Object.assign(Z,{stage:Math.max(2,Z.stage),a,b,last:'',prev:[a,b]})
+ }else return
+ refresh(0)
 }
 describe()
-refresh(0)
+if(c && link)link.receive=receive
+if(c && link?.current)receive(link.current)
+else refresh(0)
 if(!c) {
  $('scene').hidden=$('action').hidden=$('read').hidden=scope.querySelector('.skip').hidden=true
  $('reading').hidden=false
@@ -514,6 +549,7 @@ const observer=new ResizeObserver(resize)
 observer.observe($('scene'))
 document.fonts.ready.then(()=>{if(root.isConnected)resize()})
 return ()=>{
+ if(link)link.receive=undefined
  observer.disconnect()
  motion.removeEventListener('change',settle)
  cancelAnimationFrame(anim)

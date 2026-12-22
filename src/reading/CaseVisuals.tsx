@@ -1,4 +1,7 @@
-import { contrasts, families, requests } from './discovery/examples'
+import { InquiryPlate } from '../design/InquiryPlate'
+import { changeInPlace } from '../components/localSelection'
+import { useSelection } from './discovery/selection'
+import { contrasts, families, requests, records } from './discovery/examples'
 import { TrustStudy } from './InquiryStudies'
 import React, { useEffect, useState } from 'react'
 
@@ -43,34 +46,66 @@ export function AskItDifferently() {
   const [enhanced, setEnhanced] = useState(false)
   const [current, setCurrent] = useState<QuestionKey>('agreement')
   useEffect(() => setEnhanced(true), [])
-  return <section className="case-visual" aria-labelledby="ask-differently-title">
-    <p className="case-visual-kicker">Try it</p>
-    <h2 id="ask-differently-title">Ask the question differently</h2>
-    <p>The same attribute, asked two ways. Each question supports different conclusions.</p>
-    {enhanced ? <>
-      <fieldset className="case-visual-controls"><legend>Which question?</legend>{(Object.keys(questions) as QuestionKey[]).map(key => <label key={key}><input type="radio" name="ask-differently" checked={current === key} onChange={() => setCurrent(key)}/>{questions[key].label}</label>)}</fieldset>
-      <div aria-live="polite"><QuestionCard id={current}/></div>
-    </> : <div className="case-visual-pair"><QuestionCard id="agreement"/><QuestionCard id="influence"/></div>}
-    <TrustStudy/>
-    <p className="case-visual-caption">FIG · Conceptual illustration · example wording, not the survey instrument; shows no results</p>
+  return <section className="case-visual decision-study" aria-labelledby="ask-differently-title">
+    <h2 id="ask-differently-title">Ask the question <em>differently</em></h2>
+    <p className="study-scope">I co-designed questions that separated agreement from reported influence. Illustration · example wording, not the survey instrument. The answers are invented.</p>
+    <div className="trust-comparison">
+      <TrustStudy onMeasure={setCurrent}/>
+      <div className="trust-questions">
+        {enhanced ? <>
+          <fieldset className="case-visual-controls">
+            <legend>Which question?</legend>
+            {(Object.keys(questions) as QuestionKey[]).map(key => <label key={key}>
+              <input type="radio" name="ask-differently" checked={current === key}
+                onChange={event => changeInPlace(event.currentTarget, () => setCurrent(key))}/>
+              {questions[key].label}
+            </label>)}
+          </fieldset>
+          <div aria-live="polite"><QuestionCard id={current}/></div>
+        </> : <div className="case-visual-pair"><QuestionCard id="agreement"/><QuestionCard id="influence"/></div>}
+      </div>
+    </div>
+    <p className="decision-path"><a href="#reading-title">Return to the two answers</a> <a href="#how-i-know">Survey evidence and limits</a></p>
   </section>
 }
 
 // The interactive loom and this text reading use one set of invented requests.
 export function ProposalsToProblems() {
-  return <section className="case-visual" aria-labelledby="proposals-title">
-    <h2 id="proposals-title">What makes two requests belong together?</h2>
-    <p>I grouped 38 proposals into eight shared challenges. The names, wording, membership and sizes below are invented. Open a task to test its boundary.</p>
+  const shared = useSelection()
+  const [ready, setReady] = useState(false)
+  useEffect(() => setReady(true), [])
+  const selected = shared?.choice && 'request' in shared.choice ? shared.choice.request : undefined
+  const current = records.find(item => item.id === selected) ?? records.find(item => item.word === 'Directory')!
+  const [,purpose,why] = families[current.g]
+  return <section className="case-visual decision-study" aria-labelledby="proposals-title">
+    <h2 id="proposals-title">What makes two requests <em>belong together?</em></h2>
+    <p className="study-scope">I grouped 38 proposals into eight shared challenges and tested the groupings with the sprint facilitator. The names, wording, membership and sizes below are invented.</p>
+    <div className="thread-reading">
+      <InquiryPlate slug="enterprise-ai" request={current.id} caption={false}/>
+      <div aria-live="polite" aria-atomic="true">
+        <p className="thread-name">{String(current.id+1).padStart(2,'0')} · {current.word}</p>
+        <p className="thread-quote">“{requests[current.g][current.j]}”</p>
+        <p className="thread-purpose">{purpose}</p>
+        <p>{why}</p>
+      </div>
+    </div>
+    <p className="thread-test"><strong>Would {contrasts[current.g][0]} belong?</strong> {contrasts[current.g][1]}</p>
+    <p className="decision-path"><a href="#reading-title">Return to the requests</a> <a href="#decision">How the sprint decisions were made</a> <a href="#how-i-know">Evidence and limits</a></p>
     <ol className="case-interpretations">
-      {families.map(([key,task,reason,words],i) => <li key={key}>
-        <details><summary>{task}</summary>
-          <ul>{words.split('|').map((word,j)=><li key={word}><strong>{word}</strong> · {requests[i][j]}</li>)}</ul>
+      {families.map(([key,task,reason],i) => <li key={key}>
+        <details><summary>{task}{i === current.g && <span className="thread-index"> · {current.word}</span>}</summary>
+          <ul>{records.filter(r => r.g === i).map(({word,id,j}) => {
+            const name = <><span className="thread-number">{String(id+1).padStart(2,'0')}</span> <strong>{word}</strong></>
+            return <li key={id}>{ready && shared
+              ? <button type="button" aria-pressed={id === current.id} onClick={e => changeInPlace(e.currentTarget, () => shared.link.choose({request:id}))}>{name}</button>
+              : name} · {requests[i][j]}</li>
+          })}</ul>
+          {ready && i === current.g && <a className="trace-return" href="#proposals-title">Follow {current.word} to “{key}” ↑</a>}
           <p>{reason}</p>
           <p><strong>Would {contrasts[i][0]} belong?</strong> {contrasts[i][1]}</p>
         </details>
       </li>)}
     </ol>
-    <p><a href="#reading-title">Return to the requests</a> · <a href="#decision">How the sprint decisions were made</a></p>
     <details className="audit-choice"><summary>Check a proposed grouping against the request</summary>
       <p>Invented example · “Flag a missing document before I send the file.” A first pass might group that with document search.</p>
       <details><summary>What does the person need to decide?</summary>

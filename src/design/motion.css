@@ -9,6 +9,13 @@
 /* A · Cross-page view transitions: a case title travels from its card into the case header. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+  /* Name the activated artwork only. A title link still takes the ordinary case path. */
+  .decision-link:is(:active,:focus) [data-plate="claims-operations"] > svg,
+  #blueprint:target .rule-print { view-transition-name: claims-file; }
+  .decision-link:is(:active,:focus) [data-plate="enterprise-ai"] > svg,
+  .decision-study:has(#proposals-title:target) .thread-reading svg { view-transition-name: proposal-threads; }
+  .decision-link:is(:active,:focus) [data-plate="brand-research"] > svg,
+  .decision-study:has(#ask-differently-title:target) .trust-map { view-transition-name: trust-pair; }
   ::view-transition-group(*) { animation-duration: .4s; animation-timing-function: cubic-bezier(.215, .61, .355, 1); }
 }
 

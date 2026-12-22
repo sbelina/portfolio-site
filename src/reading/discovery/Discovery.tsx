@@ -1,3 +1,4 @@
+import { useSelection } from './selection'
 import { families, requests, records, contrasts } from './examples'
 import React, { useEffect, useRef, useState, type ReactNode } from 'react'
 import { changeInPlace } from '../../components/localSelection'
@@ -18,6 +19,7 @@ export function Discovery({ slug, collection = false, children }: Props) {
 
 function Instrument({ slug, collection, children }: Required<Props>) {
   const load = React.useContext(DiscoveryLoader)
+  const link = useSelection()?.link
   const ref = useRef<HTMLDivElement>(null)
   const overview = useRef<HTMLDetailsElement>(null)
   const [mode, setMode] = useState<'static' | 'interactive' | 'reading'>('static')
@@ -37,7 +39,7 @@ function Instrument({ slug, collection, children }: Required<Props>) {
       const active = document.activeElement
       const anchor = active instanceof HTMLElement && original.contains(active)
         ? active : original.querySelector<HTMLElement>(':scope details[open] > summary, :target')
-      cleanup = mount(host, enterprise, collection)
+      cleanup = mount(host, enterprise, collection, link)
       if (anchor) changeInPlace(anchor, () => setMode('reading'))
       else {
         original.open = false
@@ -45,7 +47,7 @@ function Instrument({ slug, collection, children }: Required<Props>) {
       }
     }).catch(() => { if (!disposed) original.open = true })
     return () => { disposed = true; cleanup?.() }
-  }, [enterprise, collection, load])
+  }, [enterprise, collection, load, link])
 
   return <div className="pc-discovery" data-case={slug} data-ready={ready || undefined}>
     <div className="pc-instrument" ref={ref}>
