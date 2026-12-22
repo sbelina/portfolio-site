@@ -70,29 +70,44 @@
   /* Shared figure legend: the deck's vocabulary, explained under each figure. */
   .pc-legend { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--step--1); color: var(--reading-muted, var(--muted)); }
   .pc-legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
-  .pc-legend svg, .pc-thumb svg, .pc-method-glyph { overflow: visible; }
+  .pc-legend svg, .pc-thumb svg { overflow: visible; }
   .pc-legend-ink { fill: none; stroke: var(--reading-ink, var(--ink)); stroke-width: 2; }
   .pc-legend-thread { fill: none; stroke: var(--signal); stroke-width: 2.5; }
   .pc-legend-check { fill: none; stroke: var(--reading-sage, var(--sage)); stroke-width: 2; }
   .pc-legend-turn { fill: var(--reading-paper, var(--paper)); stroke: var(--signal); stroke-width: 2; }
 
-  /* Method profile: four decisions as bands (after a survey-types infographic), in the deck palette. */
+  /* Place the account first. The same four questions sit beside it when the reading column allows. */
   .pc-method { margin: var(--space-6) 0; }
-  .pc-method-lead { color: var(--reading-muted, var(--muted)); }
-  .pc-method-rows { display: grid; gap: 2px; border: 1px solid var(--reading-line, var(--line)); }
-  .pc-method-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-4); align-items: start; padding: var(--space-4); }
-  .pc-method-row:nth-child(odd) { background: var(--signal-1); }
-  .pc-method-row:nth-child(even) { background: var(--reading-panel, var(--panel)); }
-  .pc-method-glyph { width: 4rem; height: auto; fill: none; stroke: var(--reading-ink, var(--ink)); stroke-width: 1.5; }
-  .pc-method-glyph .pc-glyph-fill { fill: var(--signal); stroke: var(--signal); }
-  .pc-method-body { min-width: 0; }
-  .pc-method-body h3 { margin: 0 0 var(--space-2); font-size: var(--step-1); }
-  .pc-method-tag { margin-left: var(--space-2); font: 600 .7rem/1 var(--font-main); color: var(--reading-muted, var(--muted)); }
-  .pc-method-tags { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .pc-method-tags li { padding: .15rem .65rem; border: 1px solid var(--reading-ink, var(--ink)); border-radius: var(--radius); font-size: var(--step--1); }
-  .pc-method-tags li[data-unknown] { border-style: dashed; color: var(--reading-muted, var(--muted)); }
-  .pc-method-body p { margin: 0; }
-  @media (max-width: 560px) { .pc-method-row { grid-template-columns: minmax(0, 1fr); } .pc-method-glyph { width: 3rem; } }
+  .pc-method-rows { container-type: inline-size; margin-top: var(--space-4); }
+  .pc-method-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--soft-line);
+    border-image: linear-gradient(to right, var(--holds), var(--soft-line) 38%, transparent) 1;
+  }
+  .pc-method-row h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-3);
+    margin: 0;
+    font: 600 var(--step-1)/1.2 var(--font-second);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .pc-method-tag { color: var(--holds); font: 600 .75rem/1.4 var(--font-main); letter-spacing: .1em; text-transform: uppercase; }
+  .pc-method-body p { margin: 0; max-width: 58ch; line-height: 1.55; }
+  .pc-method-tags { margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--step--1); line-height: 1.6; color: var(--muted); }
+  .pc-method-tags li { display: inline; }
+  .pc-method-tags li + li::before { content: ' · '; white-space: pre; font-style: normal; color: var(--muted); }
+  .pc-method-tags li[data-unknown] { color: var(--unresolved); font-style: italic; }
+  @container (min-width: 38rem) {
+    .pc-method-row { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); align-items: start; }
+    .pc-method-row h3 { flex-direction: column; align-items: start; }
+  }
 
   /* Process dial (after a "typical day" clock): one segment per stage. */
   .pc-dial { margin: var(--space-6) 0; padding: var(--space-5); border: 1px solid var(--reading-line, var(--line)); }

@@ -312,8 +312,7 @@ export function zoneCamera(zone: ZoneId | null): ZoneCamera { return zone ? ZONE
 // The Home exposure reads the cone from its wide rim toward its open waist.
 // Sample the same profile for marks, the optical surface and hit positions. Height
 // still means inquiry zone. Bearings and the site records never change.
-const homeExposure = (v: SpiralView) => v.inquiry && v.lens === 'structure'
-const radiusOf = (view: SpiralView, h: number) => homeExposure(view)
+const radiusOf = (view: SpiralView, h: number) => view.inquiry
   ? 1.34 * spiralRadius(view.shape, 1 - (1 - PROFILES.cone.waistAt) * h, view.crest, view.opening) - .12
   : spiralRadius(view.shape, h, view.crest, view.opening)
 
@@ -343,7 +342,7 @@ export const DISTANCE = 4.6
 export const NEAR = .4
 /** The camera, as the living field's (yaw, then pitch, then a gentle perspective), centred on the view's focus height; writes [x, y, depth, scale]. */
 export function spiralProjector(view: SpiralView, stage: Stage) {
-  const home = homeExposure(view), pitch = home ? view.pitch - .115 : view.pitch
+  const home = view.inquiry, pitch = home ? view.pitch - .115 : view.pitch
   const cosY = Math.cos(view.yaw), sinY = Math.sin(view.yaw), cosP = Math.cos(pitch), sinP = Math.sin(pitch), k = stage.scale * view.zoom * (home ? .958 : 1), fy = BASE_Y - view.focus * HEIGHT
   return (x: number, y: number, z: number, out: Float64Array) => {
     const yy0 = y - fy - (home ? .225 : 0), xx = x * cosY + z * sinY, z0 = -x * sinY + z * cosY
@@ -455,33 +454,72 @@ function arrowhead(sink: SpiralSink, x0: number, y0: number, x1: number, y1: num
 }
 const ZONE_SPANS = zoneIds.map(id => [ZONES[id].from, ZONES[id].to] as const)
 
-/**
- * Everything but the registered points, back to front: the ambient field and the zones' hazes; the bed (sediment
- * rings, bodies of material, dust); the structures (counter-wound lattice, graduated rings); the strands, whose
- * material changes as they rise; the crown (dotted rings, fraying fibers, spectral filaments); the material in motion
- * (rising and emitted particles); the threads that return to the bed; and the emphasized trajectory or, in the
- * Relationships lens, the reading paths. In the Possibilities lens, the baseline's outline while an experiment in form is shown.
- */
-function inquiryLight(view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail) {
+/** Both compositions use the same two authored trajectories and the same sampling as their case markers. */
+function readingPaths(model: SpiralModel, view: SpiralView, project: Project, sink: SpiralSink) {
+  const { xy, p, q } = scratch
+  for (const path of model.paths) {
+    const chosen = !view.path || view.path === path.id
+    for (let i = 0; i <= 140; i++) {
+      pathAt(view, path, PATH_FROM + (PATH_TO - PATH_FROM) * i / 140, q)
+      project(q[0], q[1], q[2], p)
+      xy[2 * i] = p[0]; xy[2 * i + 1] = p[1]
+    }
+    sink.line(xy, 141, TONE.turn, chosen ? 2.2 : 1, chosen ? .95 : .28)
+    arrowhead(sink, xy[272], xy[273], xy[280], xy[281], TONE.turn, chosen ? 2.2 : 1, chosen ? .95 : .28)
+    if (view.moving && chosen) {
+      pathAt(view, path, PATH_FROM + (PATH_TO - PATH_FROM) * ((view.t * .05 + model.paths.indexOf(path) * .5) % 1), q)
+      project(q[0], q[1], q[2], p)
+      sink.dot(p[0], p[1], 2.8, TONE.core, .95)
+    }
+  }
+}
+
+/** On Home each lens works on the same ruled surface, with the same camera, point radius and axis. */
+function inquiryLight(model: SpiralModel, view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail) {
   const project = spiralProjector(view, stage)
   const { xy, p, q } = scratch
+  const { lens, conditions } = view
   const fine = detail.filaments
   const light = Math.max(.66, Math.min(1.22, stage.scale / 195))
   // Two rulings of a single surface. Phase changes optical density, never the
   // number, placement or strength of the relationships in the other lenses.
-  function trace(phase: number, turns: number, spread: number, n: number) {
+  function trace(phase: number, turns: number, spread: number, n: number, sample = view, clock = sample.t * SPIN) {
     for (let j = 0; j <= n; j++) {
-      const h = j / n, theta = phase + turns * h + (spread < 1 ? .72 * Math.sin(h * TAU + phase * .36) : 0) + view.t * SPIN
-      spiralPointAt(view, h, theta, spread, 0, q)
+      const h = j / n, theta = phase + turns * h + (spread < 1 ? .72 * Math.sin(h * TAU + phase * .36) : 0) + clock
+      spiralPointAt(sample, h, theta, spread, 0, q)
       project(q[0], q[1], q[2], p)
       xy[2*j] = p[0]; xy[2*j+1] = p[1]
     }
     return n + 1
   }
+  // With a reading path or stated link in front, the optical threads recede.
+  // On Conditions, wind already bends the shared axis. Humidity changes optical density, temperature the hue.
+  const depth = lens === 'relationships' || lens === 'knowledge' ? .48
+    : lens === 'conditions' ? .55 + .85 * conditions.humidity : 1
+  const shift = lens === 'conditions' ? Math.round(conditions.temp * 5) : 0
+  const earlier = lens === 'time' ? { ...view, t: view.t - 1.4 } : null
   for (let i = 0; i < fine * 2; i++) {
     const u = (i % fine) / (fine - 1), outward = i < fine
-    const n = trace((outward ? 2.8 : .2) + u * 5.55, outward ? 5.55 - 4*u : -3.95 - 1.8*u, .98, detail.samples)
-    sink.line(xy, n, outward ? (u < .68 ? 0 : 1) : (u < .58 ? 2 : 0), .76 * light, .20 + .24 * Math.sin(Math.PI*u))
+    const phase = (outward ? 2.8 : .2) + u * 5.55, turns = outward ? 5.55 - 4*u : -3.95 - 1.8*u
+    const tone = (outward ? (u < .68 ? 0 : 1) : (u < .58 ? 2 : 0)) + shift
+    // The Time lens shows pairs from the same strand clock, including when paused.
+    const strand = i % COUNTS.strands
+    if (earlier && i % 4 === 0) {
+      const prior = trace(phase, turns, .98, detail.samples, earlier, strandClock(model, strand, earlier.t, view.local))
+      sink.line(xy, prior, TONE.silver, .75 * light, .38)
+    }
+    const n = trace(phase, turns, .98, detail.samples, view, earlier ? strandClock(model, strand, view.t, view.local) : undefined)
+    sink.line(xy, n, tone, .76 * light, depth * (.20 + .24 * Math.sin(Math.PI*u)))
+  }
+  if (lens === 'relationships') return readingPaths(model, view, project, sink)
+  if (lens === 'knowledge') return // The map adds the registered links and placement guides over the exposed surface.
+  if (lens === 'possibilities' && view.opening !== 1) {
+    // Compare the very same return and lead with their original opening, keeping time, form and perspective.
+    const baseline = { ...view, opening: 1 }
+    const back = trace(2.85, -TWIST * .68, .91, detail.samples, baseline)
+    sink.line(xy, back, TONE.measure, 1.15 * light, .64)
+    const lead = trace(3.64, TWIST * .78, 1, detail.samples * 2, baseline)
+    sink.line(xy, lead, TONE.measure, 1.6 * light, .84)
   }
   // A quiet return and one uninterrupted inquiry. Same samples in the print,
   // paused and moving renderings. Only the live camera changes with input.
@@ -499,7 +537,7 @@ function inquiryLight(view: SpiralView, stage: Stage, sink: SpiralSink, detail: 
 }
 
 export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail = SPIRAL_DETAIL.full) {
-  if (homeExposure(view)) return inquiryLight(view, stage, sink, detail)
+  if (view.inquiry) return inquiryLight(model, view, stage, sink, detail)
   const project = spiralProjector(view, stage), p = scratch.p, q = scratch.q, xy = scratch.xy
   const { lens, t, conditions: c } = view
   const shift = Math.floor(clamp(c.temp, 0, 1) * 3), hue = (n: number) => (n + shift) % 12
@@ -664,13 +702,8 @@ export function renderSpiral(model: SpiralModel, view: SpiralView, stage: Stage,
   }
 
   // The emphasized trajectory: one ember line from the bed to the crown, or, in the Relationships lens, the reading paths.
-  if (lens === 'relationships') for (const path of model.paths) {
-    const chosen = !view.path || view.path === path.id
-    for (let i = 0; i <= 140; i++) { pathAt(view, path, PATH_FROM + (PATH_TO - PATH_FROM) * i / 140, q); project(q[0], q[1], q[2], p); xy[2 * i] = p[0]; xy[2 * i + 1] = p[1] }
-    sink.line(xy, 141, TONE.turn, chosen ? 2.2 : 1, chosen ? .95 : .28)
-    arrowhead(sink, xy[272], xy[273], xy[280], xy[281], TONE.turn, chosen ? 2.2 : 1, chosen ? .95 : .28)
-    if (view.moving && chosen) { pathAt(view, path, PATH_FROM + (PATH_TO - PATH_FROM) * ((t * .05 + model.paths.indexOf(path) * .5) % 1), q); project(q[0], q[1], q[2], p); sink.dot(p[0], p[1], 2.8, TONE.core, .95) }
-  } else if (lens !== 'knowledge') {
+  if (lens === 'relationships') readingPaths(model, view, project, sink)
+  else if (lens !== 'knowledge') {
     sink.line(xy, strandLine(view, t, INQUIRY.s, INQUIRY.from, INQUIRY.to, 150, INQUIRY.lift, project, xy), TONE.turn, 1.5 * (1 + .25 * bold), .82)
     if (view.moving) { const h = (t * .04) % 1 * (INQUIRY.to - INQUIRY.from) + INQUIRY.from; surfaceAt(view, t, h, INQUIRY.s, INQUIRY.lift, q); project(q[0], q[1], q[2], p); sink.dot(p[0], p[1], 2.6, TONE.core, .95) }
   }

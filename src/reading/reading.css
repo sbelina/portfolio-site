@@ -249,6 +249,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 
 /* .case-status lives in design/foundation.css, which every page loads. */
 .reading-case-status { margin: .25rem 0 .5rem; }
+.reading-case-status .case-status { border:0; padding:0; font:inherit; }
+.reading-case-status .case-status-kind { font-size:.9em; font-weight:600; }
+.reading-case-status .case-status-label { color:var(--ink); }
 .reading-case-status-label { font-size: .85rem; color: var(--reading-muted); margin-right: .35rem; }
 .reading-deep-dive { margin: 3rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); }
 .reading-deep-dive h2 { margin-top: 0; }
@@ -391,18 +394,18 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .study-route { margin-block: 1rem; }
 .study-route select { display:block; max-width:100%; width:100%; min-height:44px; padding:.5rem; font:inherit; }
 .pc-int-residents-list [data-traced] { outline:3px solid currentColor; outline-offset:2px; }
-.study-tags, .study-sources {
-  display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; margin-block:2rem;
+.study-sources, .study-tags {
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:.35rem 1.25rem; margin-block:1.25rem;
 }
-.study-tags span, .study-sources span { border:1px solid; padding:.65rem; }
-.study-sources { justify-content:space-between; gap:1rem; }
-.study-sources[data-task=true] { justify-content:center; gap:0; border-left:4px solid var(--signal); }
-.study-tags { font: 540 clamp(1rem,2.6vw,2.4rem)/1.3 var(--font-main); }
-.study-tags[data-joined=false] span:last-child { border-style:dashed; }
-.study-tags[data-joined=true] { gap:0; }
+.study-sources { font-size:1rem; }
+.study-sources[data-task=true] { color:var(--muted); }
+.study-tags { justify-content:space-around; font: 540 clamp(1rem,2.6vw,2.4rem)/1.3 var(--font-main); }
+.study-tags span { display:grid; gap:.35em; padding-top:.45rem; border-top:2px solid var(--study-cyan); min-width:0; }
+.study-tags code { overflow-wrap:anywhere; }
+.study-tags small { font-size:1rem; }
+.study-tags[data-joined=false] span:last-child { border-top:2px dashed var(--muted); }
 .study-tags[data-joined=true] span { border-color:var(--signal); }
 @media (prefers-reduced-motion:no-preference) {
-  .study-sources, .study-tags { transition:gap .42s ease; }
   .pc-study [data-event] { transition:transform .45s ease; }
   .pc-study path { transition:d .45s ease; }
 }
@@ -423,10 +426,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .study-scales span + span { margin-top:.5rem; color:var(--muted); }
 .study-index { display:flex; gap:.4em 1em; flex-wrap:wrap; align-items:baseline; }
 .study-index [aria-current=true] { font-weight:650; font-size:1.25em; text-decoration:underline; color:var(--study-cyan); }
-.study-tags span { display:grid; gap:.5em; text-align:center; }
-.study-tags small { font-size:1rem; }
-.study-tags[data-joined=true] { border-block:2px solid var(--signal); }
-.study-tags[data-joined=true] span { border-color:transparent; }
 .checkpoint-restore { background:transparent; color:inherit; padding:.5rem 0; min-height:44px; border:none; font:inherit; text-decoration:underline; cursor:pointer; }
 .checkpoint-restore:focus-visible { outline:3px solid var(--focus); }
 /* Highlight the relationship in the case's own construction. */
@@ -443,9 +442,6 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .pc-reading :is(.reading-card-areas, .reading-filter)[open] > summary { margin-block-end: .65rem; }
 .pc-reading .reading-card-areas summary { width:fit-content; min-height:44px; padding-block:.65rem; cursor:pointer; }
 .pc-reading .pc-relation { font:500 .88em/1.35 var(--font-main); letter-spacing:0; color:var(--signal); }
-.pc-reading .pc-ba[data-change] .pc-ba-panel { background:transparent; border:0; box-shadow:none; padding-inline:0; }
-.pc-reading .pc-ba[data-change] .pc-ba-pair { font:600 clamp(1.35rem,3vw,2.4rem)/1.1 var(--font-second); letter-spacing:-.04em; }
-.pc-reading .pc-ba[data-change] [data-state="after"] .pc-ba-pair { color:var(--signal); }
 
 /* Let the approved distinction and its structure read as one figure. */
 .pc-reading .reading-breadcrumbs { margin-bottom:1.25rem; }

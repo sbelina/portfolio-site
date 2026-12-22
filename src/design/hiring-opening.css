@@ -77,3 +77,19 @@
 @media print {
   .pc-reading .reading-entry-header:has(.pc-discovery[data-ready]) > :is(hgroup,h1,.reading-kicker) { position:static; width:auto; height:auto; clip-path:none; }
 }
+
+/* At enlarged type, the labels can be wider than the projected map.
+   Keep the same controls in document order, within the existing frame. */
+.hire .pc-spiral-stage[data-stacked][data-oriented] .pc-spiral-points:not([hidden]) {
+  display:flex; flex-direction:column; justify-content:safe center; gap:var(--space-1);
+  overflow-y:auto; padding:var(--space-1); pointer-events:auto;
+}
+.hire [data-stacked] .pc-spiral-group:not([hidden]) {
+  display:flex; flex:none; flex-direction:column; align-items:flex-start;
+  gap:var(--space-1); min-inline-size:0;
+}
+.hire [data-stacked] .pc-spiral-points :is(li,ul) { min-inline-size:0; max-inline-size:100%; }
+.hire [data-stacked] .pc-spiral-points :is(a,.pc-spiral-zone) {
+  position:static; max-inline-size:100%; white-space:normal; overflow-wrap:anywhere;
+  line-height:1.25; padding-inline:var(--space-2);
+}

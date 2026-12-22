@@ -2,6 +2,7 @@ import { CaseRelation, CaseStructure, caseStructures, isTransformation } from '.
 import React, { useEffect, useState } from 'react'
 import type { Blueprint, Investigation, Composition } from '../content/investigation'
 import { Stressed } from '../content/emphasis'
+import { CaseTransition } from './InquiryPlate'
 import { FigureNote } from './FigureNote'
 
 /**
@@ -34,25 +35,17 @@ const methodRows = [
   { key: 'who', title: 'From whom', tag: 'Sample' },
   { key: 'learn', title: 'What it could establish', tag: 'Purpose' },
 ] as const
-const glyphs: Record<(typeof methodRows)[number]['key'], React.ReactNode> = {
-  how: <><circle cx="10" cy="12" r="4"/><path d="M3 26c1-5 4-7 7-7s6 2 7 7"/><rect x="22" y="8" width="14" height="11"/><path d="M29 19v5M25 24h8"/></>,
-  when: <><path d="M3 22H37"/><circle cx="8" cy="22" r="2.5"/><circle cx="20" cy="22" r="2.5"/><circle cx="32" cy="22" r="2.5"/><path d="M8 13h24" strokeDasharray="2 3"/></>,
-  who: <>{[0, 1, 2, 3].flatMap(row => [0, 1, 2, 3, 4].map(col => <circle key={`${row}-${col}`} cx={6 + col * 7} cy={6 + row * 6} r="1.8" className={(row + col) % 3 === 0 ? 'pc-glyph-fill' : undefined}/>))}</>,
-  learn: <><ellipse cx="20" cy="15" rx="7" ry="11" className="pc-legend-check"/><path d="M3 15H37" strokeDasharray="2 3"/></>,
-}
-const isUnknown = (tag: string) => /not (stated|sampled|recorded)|unknown/i.test(tag)
+const isUnknown = (tag: string) => /not (stated|sampled|recorded|systematically dated)|unknown/i.test(tag)
 
-/** How the evidence was gathered, as four decisions, each with its tags and one plain sentence. */
+/** Each account keeps the approved note and its qualifications together. */
 export function MethodProfile({ method }: { method: NonNullable<Investigation['method']> }) {
   return <section className="pc-method" id="method" aria-labelledby="pc-method-title">
     <h2 id="pc-method-title">How the evidence was gathered</h2>
-    <p className="pc-method-lead">Every account rests on four decisions. A decision that was not recorded says so.</p>
     <div className="pc-method-rows">{methodRows.map(row => <section key={row.key} className="pc-method-row" data-row={row.key} aria-labelledby={`pc-method-${row.key}`}>
-      <svg className="pc-method-glyph" viewBox="0 0 40 30" aria-hidden="true" focusable="false">{glyphs[row.key]}</svg>
+      <h3 id={`pc-method-${row.key}`}>{row.title} <span className="pc-method-tag">{row.tag}</span></h3>
       <div className="pc-method-body">
-        <h3 id={`pc-method-${row.key}`}>{row.title} <span className="pc-method-tag">{row.tag}</span></h3>
-        <ul className="pc-method-tags">{method[row.key].tags.map(tag => <li key={tag} data-unknown={isUnknown(tag) || undefined}>{tag}</li>)}</ul>
         <p><Stressed text={method[row.key].note}/></p>
+        <ul className="pc-method-tags" role="list">{method[row.key].tags.map(tag => <li key={tag} data-unknown={isUnknown(tag) || undefined}>{tag}</li>)}</ul>
       </div>
     </section>)}</div>
   </section>
@@ -147,18 +140,18 @@ export function BeforeAfter({ slug, left, right, before, after }: { slug?: strin
     <h2 id="pc-ba-title">Before and after</h2>
     <div className="pc-ba-grid">
       <figure className="pc-ba-panel" data-state="before">
-        <p className="pc-kicker">{change ? 'Before' : 'Before · taken as one'}</p>
-        {!change && <svg viewBox="0 0 240 90" aria-hidden="true" focusable="false"><circle cx="120" cy="45" r="26" className="pc-legend-ink" strokeDasharray="2 4"/><circle cx="124" cy="45" r="26" className="pc-legend-ink" strokeDasharray="2 4"/><circle cx="122" cy="45" r="4" className="pc-ba-dot"/></svg>}
-        <p className="pc-ba-pair">{change ? left : <>{left} <span className="pc-ba-sign" aria-hidden="true">=</span><span className="pc-sr-only">was treated as</span> {right}</>}</p>
+        <p className="pc-kicker">{change ? 'Before' : 'Starting assumption'}</p>
+        <p className={change ? 'pc-ba-pair' : 'pc-ba-pair pc-sr-only'}>
+          {change ? left : <>{left} was treated as {right}</>}
+        </p>
         <figcaption><Stressed text={before}/></figcaption>
       </figure>
+      {slug && <CaseTransition slug={slug}/>}
       <figure className="pc-ba-panel" data-state="after">
-        <p className="pc-kicker">{change ? 'After' : 'After · kept apart'}</p>
-        {!change && <svg viewBox="0 0 240 90" aria-hidden="true" focusable="false"><line x1="62" y1="45" x2="178" y2="45" className="pc-legend-thread"/><circle cx="120" cy="45" r="9" className="pc-legend-turn" strokeDasharray="2 3"/><circle cx="62" cy="45" r="7" className="pc-ba-dot"/><circle cx="178" cy="45" r="7" className="pc-ba-dot pc-ba-dot--turn"/></svg>}
-        <p className="pc-ba-pair">{change ? right : <>{left} <span className="pc-ba-sign" aria-hidden="true">≠</span><span className="pc-sr-only">is not</span> <strong className="pc-turn">{right}</strong></>}</p>
+        <p className="pc-kicker">{change ? 'After' : 'The distinction'}</p>
+        <p className="pc-ba-pair">{change ? right : <>{left} <span className="pc-ba-sign" aria-hidden="true">≠</span><span className="pc-sr-only"> is not </span> <strong className="pc-turn">{right}</strong></>}</p>
         <figcaption><Stressed text={after}/></figcaption>
       </figure>
     </div>
-    <p className="pc-ba-caption">FIG · Before and after · drawn from this case study’s own account</p>
   </section>
 }

@@ -10,7 +10,7 @@ import type { StudyPath } from '../construction/field-studies'
 import { fieldCopy, fieldDestinations, statedMemberships } from '../content/landing-field'
 import { foundationPages } from '../content/site-map'
 import { professionalIdentity } from '../content/recruiter'
-import { compositionCopy, spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
+import { compositionCopy, inquiryLensDetails, spiralCopy, spiralFixtures, spiralHeadline, spiralLensCopy, spiralPlacements, spiralStudyCopy, zoneDescriptions, zoneNames, zoneOrder, type SpiralFixture } from '../content/living-spiral'
 import { Stressed } from '../content/emphasis'
 import { HeroHeadline, HeroLead, OriginationStudy, type HeadlineId, type HeroComposition, type IntroId, type OriginDisplays } from './OriginationStudy'
 import type { SpiralController, SpiralQuality } from './living-spiral-canvas'
@@ -123,7 +123,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
       const box = stageElement.getBoundingClientRect(), width = box.width, height = box.height
       let wide = false
       try { wide = matchMedia(WIDE).matches } catch { /* narrow */ }
-      if (stageElement.hasAttribute('data-expanded')) return {
+      if (!signature && stageElement.hasAttribute('data-expanded')) return {
         // The bed projects below the waist farther than the crown rises above it.
         composition: wide ? 'wide' : 'narrow',
         region: { left: 0, top: wide ? height * .035 : 0, right: width, bottom: wide ? height * .88 : height },
@@ -315,7 +315,8 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
         <img className="pc-spiral-still" src={publicPath(spiralStillPaths.wide)} alt={spiralCopy.still} width={1600} height={900} decoding="async"/>
         </>}
       </picture>
-      {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img" aria-label={spiralCopy.canvas}/> : null}
+      {live ? <canvas className="pc-spiral-canvas" ref={canvas} tabIndex={0} role="img"
+        aria-label={signature ? `Living spiral. ${inquiryLensDetails[lens]} Use the arrow keys to turn the view.` : spiralCopy.canvas}/> : null}
       {live ? <nav hidden={expanded} className="pc-spiral-points" aria-label={spiralCopy.points}>
         {zoneOrder.map(id => <div key={id} className="pc-spiral-group" hidden={onHome && portrait && lens === 'relationships'}>
           <button type="button" className="pc-spiral-zone" aria-pressed={zone === id} aria-label={spiralCopy.zoneHint(zoneNames[id])} {...pointer(zoneKey(id))} onClick={() => chooseZone(zone === id ? null : id)}>{zoneNames[id]}</button>
@@ -375,10 +376,12 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
             {form === 'cone' ? 'Open into a vortex' : 'Return to the cone'}
           </button> : null}
           {lens === 'possibilities' ? <div className="pc-spiral-experiment">
-            <label>{spiralCopy.experiment.label} <input type="range" min={OPENING_RANGE[0] * 100} max={OPENING_RANGE[1] * 100} step={5} value={percent} aria-valuetext={spiralCopy.experiment.value(percent)} onChange={event => tryForm(Number(event.currentTarget.value) / 100)}/></label>
+            <label>{signature ? 'Spiral opening' : spiralCopy.experiment.label} <input type="range" min={OPENING_RANGE[0] * 100} max={OPENING_RANGE[1] * 100} step={5} value={percent} aria-valuetext={spiralCopy.experiment.value(percent)} onChange={event => tryForm(Number(event.currentTarget.value) / 100)}/></label>
             <output>{spiralCopy.experiment.value(percent)}</output>
             <button type="button" disabled={opening === 1} onClick={() => tryForm(1)}>{spiralCopy.experiment.restore}</button>
-            <p aria-live="polite">{opening === 1 ? spiralCopy.experiment.none : spiralCopy.experiment.shown(percent)}</p>
+            <p aria-live="polite">{signature
+              ? opening === 1 ? 'Original opening.' : `${percent}% of the original opening. Steel lines trace the original.`
+              : opening === 1 ? spiralCopy.experiment.none : spiralCopy.experiment.shown(percent)}</p>
           </div> : null}
           {lens === 'relationships' && data.paths.length ? <fieldset className="pc-spiral-set">
             <legend>{spiralCopy.paths}</legend>
@@ -418,13 +421,13 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
           {onHome ? <div className="pc-spiral-tools">
             <details className="pc-view-guide">
               <summary>{spiralLensCopy[lens].label}</summary>
-              <p className="pc-spiral-detail">{spiralLensCopy[lens].detail}</p>
+              <p className="pc-spiral-detail">{signature ? inquiryLensDetails[lens] : spiralLensCopy[lens].detail}</p>
             </details>
             <a href={publicPath(foundationPages.spiral.path + '#spiral-studies')}>Spiral studies</a>
           </div> : null}
         </SpiralOptions>
       </div>
-      {onHome && !(sources && perspectives && !expanded) ? <p className="pc-spiral-hint">
+      {onHome && !(sources && !expanded && (perspectives || (signature && oriented))) ? <p className="pc-spiral-hint">
         {signature && cause === 'frame-budget' && paused && !target && !inspectedZone ? 'Paused for performance. Press Play to resume.'
           : expanded ? 'Drag or use the arrow keys to turn the spiral.'
           : caseOf && pathOf ? spiralCopy.inPath(pathOf.label, pathOf.cases.indexOf(caseOf) + 1, pathOf.cases.length)

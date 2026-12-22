@@ -493,7 +493,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     </aside>
 
     <div className="pc-int-text">
-      {published && slug === 'accessibility-ai' && decision && inv.brief ? <BeforeAfter left={plainText(inv.visual.left)} right={plainText(inv.visual.right)} before={decision.prevailing} after={inv.brief.result}/> : null}
+      {published && slug === 'accessibility-ai' && decision && inv.brief ? <BeforeAfter slug={slug} left={plainText(inv.visual.left)} right={plainText(inv.visual.right)} before={decision.prevailing} after={inv.brief.result}/> : null}
       {chapters.map(chapter => <section key={chapter.id} id={chapter.id} className="pc-int-chapter" aria-labelledby={`${chapter.id}-title`}>
         <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
         {chapter.keys.map(passage)}

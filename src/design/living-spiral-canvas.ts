@@ -92,14 +92,17 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   const studies: SpiralStudies = { ...options.studies }
   const view = spiralRest(options.form, studies)
   view.inquiry = !!stage.closest('.hire-field')
+  // The first reading path is already selected by the Home control on first use.
+  if (view.inquiry) view.path = options.input.paths[0]?.id ?? null
   let coast = 0
   const target = { ...zoneCamera(null), pitch: view.pitch, shape: view.shape, ...studyBlend(studies), opening: 1 }
   let width = 0, height = 0, cap: number = RATIO_CAP, ratio = 1, frame = 0, last = 0, previous = 0, judged = 0
   let paused = options.paused, onScreen = true, destroyed = false, quality: SpiralQuality = 'full', active: string | null = null
   const costs: number[] = [], held = new Map<string, readonly [number, number]>(), sizes = new Map<string, LabelBox>()
   let labels: ReadonlyMap<string, readonly [number, number]> = new Map()
+  const noLabels = new Map<string, readonly [number, number]>()
   const encounter = !!stage.closest('.pc-document--encounter')
-  let constructionOnly = false
+  let constructionOnly = false, stacked = false
   let placement: { composition: 'wide' | 'narrow'; region: Bounds; labelTop?: number } = { composition: 'narrow', region: { left: 0, top: 0, right: 0, bottom: 0 } }
 
   // Dots are batched by colour between other marks, so painter's order holds and a frame fills a few dozen paths.
@@ -157,6 +160,14 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
 
   const shown = (id: string) => { const element = anchors.get(id); return !!element && !element.closest('[hidden]') }
   const measure = () => {
+    // When enlarged text leaves too little room to project names, place the same
+    // controls in reading order. A stacked name has no leader or dock on the map.
+    stacked = !!view.inquiry && stage.clientWidth < 16 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+    stage.toggleAttribute('data-stacked', stacked)
+    if (stacked) {
+      held.clear()
+      for (const element of anchors.values()) { element.style.removeProperty('translate'); delete element.dataset.dock }
+    }
     for (const [id, element] of anchors) sizes.set(id, { width: element.offsetWidth || 90, height: element.offsetHeight || 44 })
     constructionOnly = stage.hasAttribute('data-expanded')
     placement = options.layout()
@@ -246,13 +257,20 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     renderSpiral(model, view, geometry, sink, SPIRAL_DETAIL[quality])
     flush()
     context.globalCompositeOperation = 'source-over'
-    if (constructionOnly) return performance.now() - began
+    // An enlarged study still shows the selected trajectory or source relationships.
+    // Its navigation controls and their leader lines stay hidden until the map returns.
+    const studyingLinks = view.inquiry && (view.lens === 'relationships' || view.lens === 'knowledge')
+    if (constructionOnly && !studyingLinks) return performance.now() - began
     const inset = 8, bounds = { left: region.left + inset, top: Math.max(region.top, placement.labelTop ?? 0) + inset, right: region.right - inset, bottom: region.bottom - inset }
     const overlay = options.overlay
     const positions = overlay ? overlay.positions(model, view, geometry) : spiralPositions(model, view, geometry)
-    labels = layoutLabels(positions, zoneAnchors(model, view, geometry), bounds)
+    const zones = zoneAnchors(model, view, geometry)
+    labels = constructionOnly || stacked ? noLabels : layoutLabels(positions, zones, bounds)
     if (overlay) overlay.render(model, view, geometry, labels, active, sink)
-    else if (!view.inquiry || stage.hasAttribute('data-oriented') || active) renderSpiralPoints(model, view, positions, labels, active, sink, view.lens === 'knowledge' ? zoneAnchors(model, view, geometry) : [])
+    else {
+      const showingMap = !constructionOnly && (!view.inquiry || stage.hasAttribute('data-oriented'))
+      if (showingMap || studyingLinks) renderSpiralPoints(model, view, positions, showingMap ? labels : noLabels, showingMap ? active : null, sink, view.lens === 'knowledge' ? zones : [])
+    }
     flush()
     return performance.now() - began
   }
@@ -369,7 +387,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     destroy() {
       destroyed = true
       if (frame) cancelAnimationFrame(frame)
-      resizer.disconnect(); visibility.disconnect()
+      resizer.disconnect(); visibility.disconnect(); stage.removeAttribute('data-stacked')
       canvas.removeEventListener('pointerdown', onDown); canvas.removeEventListener('pointermove', onMove)
       for (const type of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) canvas.removeEventListener(type, onUp)
       canvas.removeEventListener('keydown', onKey)
