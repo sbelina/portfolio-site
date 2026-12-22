@@ -42,3 +42,9 @@ https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
 /graph-index.json
   X-Robots-Tag: noindex
+
+# The field-only résumé follows the HTML résumé’s indexing policy.
+/resume/Sami-Belina-Resume.pdf
+  Content-Disposition: attachment; filename="Sami-Belina-Resume.pdf"
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex

@@ -1,3 +1,4 @@
+import React from 'react'
 import { CopyButton } from './CopyButton'
 import { careerContexts, careerRecords, education, recognition } from '../content/career'
 import { professionalIdentity, recruiterContact, resumeRequest } from '../content/recruiter'
@@ -34,12 +35,21 @@ export function ExperienceSummary({ resume = false }: { resume?: boolean }) {
   </div>
 }
 
+// Downloadable copy of this public page. The full résumé remains available by request.
+export const publicResumePdf = '/resume/Sami-Belina-Resume.pdf'
+
 export function Resume() {
   return <article className="pc-resume">
     <header>
       <p className="pc-kicker">Résumé · {professionalIdentity}</p>
       <h1>Sami Belina</h1>
       <p className="pc-contact-direct"><a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a> <CopyButton text={recruiterContact.email} label="Copy address"/></p>
+      <a className="pc-resume-download pc-cta-primary" href={publicPath(publicResumePdf)} download>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+          <path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/>
+        </svg>
+        Download résumé (PDF)
+      </a>
       <p>I investigate where work breaks down, test how technology changes it and turn findings into processes and training that teams can use.</p>
     </header>
     <p className="pc-resume-request"><a href={resumeRequest}>Email Sami for the full résumé</a> <a href={publicPath('/contact/?reason=employment')}>Use the employment form</a></p>

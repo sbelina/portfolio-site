@@ -61,9 +61,9 @@ html[data-edition="current"], .pc-site, .pc-material {
 /* Optical accents for the illustrative studies. No analytical scale. */
 .pc-study { --study-cyan: #92d7fd; --study-violet: #ba91ff; }
 
-/* Optical material and foregrounds scoped to the two case instruments.
+/* Optical material and foregrounds shared by the case instruments and their static readings.
    Thread colours distinguish illustrative groups, never size or strength. */
-.pc-instrument {
+.pc-instrument, .inquiry-plate, .case-transition {
   --discovery-muted: #bbc4c9;
   --discovery-ink: #f4f1ec;
   --discovery-turn: #ffa472;

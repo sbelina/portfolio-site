@@ -76,3 +76,18 @@
   .pc-reading .case-front,.pc-reading .case-print,.pc-reading .inquiry-plate { break-inside:avoid; max-width:26rem; }
 }
 
+
+/* The transition is one continuous reading between the two accounts. */
+.pc-reading .case-transition { min-width:0; width:min(100%,38rem); justify-self:center; }
+.pc-reading .case-transition svg {
+  display:block; width:100%; height:auto; max-width:none; margin:0;
+  background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--holds) 9%,transparent),transparent);
+}
+.pc-reading .case-transition svg text {
+  font:540 26px var(--font-main); fill:var(--ink); letter-spacing:-.015em;
+}
+.pc-reading .case-transition .pc-ba-caption { margin:.3rem auto .85rem; font-size:.9rem; }
+@media (forced-colors:active), print {
+  .pc-reading .case-transition svg [stroke] { stroke:CanvasText; }
+  .pc-reading .case-transition svg text { fill:CanvasText; }
+}

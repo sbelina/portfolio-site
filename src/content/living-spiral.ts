@@ -43,6 +43,16 @@ export const spiralLensCopy: Readonly<Record<SpiralLens, { label: string; detail
   possibilities: { label: 'Explore possibilities', detail: 'A bounded experiment in form: change how far the body opens above the waist and compare it with the baseline form, outlined in steel. Only the drawing changes; destinations, links and paths stay as they are.' },
 }
 
+/** Home follows the inquiry thread through the same zones used in the full construction study. */
+export const inquiryLensDetails: Readonly<Record<SpiralLens, string>> = {
+  structure: 'Follow the warm thread from what exists, through how we understand it, toward what else is possible. The cooler thread brings the question back.',
+  relationships: 'Each curved path traces a reading order. Choose a path to bring its cases forward. Straight arrows show stated relationships. Crossings carry no such meaning.',
+  conditions: 'Wind bends the spiral, temperature shifts its colors and humidity changes its optical density. Try one condition at a time to see the effect.',
+  time: 'Silver trails mark where selected threads were 1.4 seconds earlier. Different rates leave different gaps. The elapsed time belongs to the drawing.',
+  knowledge: 'Solid arrows show stated relationships. Dashed lines show where destinations sit for navigation. Focus a name on the map to inspect its source.',
+  possibilities: 'Change the opening or turn the cone into a vortex. Steel lines retain the original opening for comparison. The same destinations and reading paths remain available.',
+}
+
 /**
  * The construction studies (PC-WD-04 §12, S01–S05), as the page names them: namespaced “Spiral · S01” so they are not
  * mistaken for the “Construction · S01” specimens on /system/ (Sami Belina, 14 December 2026). Each choice says what it
@@ -140,7 +150,7 @@ export const spiralCopy = {
   actions: { work: 'See the case studies', contact: 'Contact me' },
   reading: {
     title: 'The environment in ==words==',
-    intro: 'Everything the figure marks, in reading order: the three domains from the bed up, then the destinations, the two reading paths and the one relationship the site states.',
+    intro: 'Start with the three domains, then explore the destinations, the two reading paths and the stated relationship between destinations.',
     domainsTitle: 'The three ==domains==',
     altitude: 'Height in the figure expresses how understanding develops. It does not rank anything, mark completion or order events in time, and it does not sort the site’s sections: an investigation can take part in all three domains, and what becomes possible can become part of what exists, material for the next inquiry. Decided by Sami Belina, 14 December 2026.',
     destinationsTitle: '==Destinations==',
