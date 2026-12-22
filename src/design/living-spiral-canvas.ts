@@ -249,7 +249,10 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     const geometry = spiralStage(width, height, composition, region)
     const background = context.createRadialGradient(geometry.cx, geometry.cy, geometry.scale * .1, geometry.cx, geometry.cy, Math.max(width, height) * .6)
     background.addColorStop(0, lift); background.addColorStop(1, ground)
-    context.fillStyle = background; context.fillRect(0, 0, width, height)
+    // The bitmap rounds to whole device pixels. At a fractional ratio the
+    // last row or column can extend past the stage and retain the old path.
+    context.fillStyle = background
+    context.fillRect(0, 0, canvas.width / ratio, canvas.height / ratio)
     context.lineCap = 'round'; context.lineJoin = 'round'
     view.moving = running()
     // The optical material adds the strands' light together, so crossings brighten; the points and labels drawn after keep ordinary paint.
