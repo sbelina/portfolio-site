@@ -82,6 +82,15 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
         const outside = saved.top >= viewport || saved.top + height <= 0
         const target = outside ? (viewport - height) / 2 : saved.top
         align(node, target)
+        // WebKit may land on the containing article again after restoring
+        // the link. Recheck only this Back entry on the next frame. The
+        // input listeners above cancel it as soon as the reader takes over.
+        const fragment = location.hash
+        if (fragment && document.getElementById(fragment.slice(1))?.contains(node)) {
+          frame = requestAnimationFrame(() => {
+            if (location.hash === fragment && document.activeElement === node) align(node, target)
+          })
+        }
         // On fresh Back, the header can compact and the live hero can settle
         // after focus. Follow those size changes only until the visitor acts.
         if (typeof ResizeObserver === 'undefined') return stop()

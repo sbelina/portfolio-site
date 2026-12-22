@@ -313,3 +313,31 @@ test('Trust retains both answers and its exact source link on return to filtered
   await expect(answers.last()).toHaveAttribute('aria-pressed', 'true')
   await expect(pair).toHaveJSProperty('open', true)
 })
+
+test('a late article fragment on Back preserves the link, then yields to the reader', async ({ page }) => {
+  // Reproduce WebKit's second fragment landing, one frame after the link
+  // has regained focus. A warm cache otherwise makes the race intermittent.
+  await page.addInitScript(() => {
+    if (location.hash !== '#inquiry-civic-service') return
+    const onFocus = (event: FocusEvent) => {
+      if (!(event.target instanceof HTMLAnchorElement) || !history.state?.readingPoint) return
+      const article = event.target.closest('#inquiry-civic-service')
+      if (!article) return
+      document.removeEventListener('focusin', onFocus)
+      requestAnimationFrame(() => {
+        article.scrollIntoView({ block: 'start', behavior: 'instant' })
+        document.documentElement.dataset.lateLanding = 'true'
+      })
+    }
+    document.addEventListener('focusin', onFocus)
+  })
+  await open(page, '/?view=read#inquiry-civic-service')
+  const article = page.locator('#inquiry-civic-service')
+  await expect(page.locator('.hire-stories article:visible')).toHaveCount(1)
+  const link = article.locator('a').first()
+  await visitAndReturn(link, 'Late article landing')
+  await expect(page.locator('html')).toHaveAttribute('data-late-landing', 'true')
+  const restored = await point(link)
+  await page.keyboard.press('PageDown')
+  await expect.poll(async () => (await point(link)).scroll).toBeGreaterThan(restored.scroll + 50)
+})
