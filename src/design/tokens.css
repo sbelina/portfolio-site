@@ -63,7 +63,7 @@ html[data-edition="current"], .pc-site, .pc-material {
 
 /* Optical material and foregrounds shared by the case instruments and their static readings.
    Thread colours distinguish illustrative groups, never size or strength. */
-.pc-instrument, .inquiry-plate, .case-transition {
+.pc-instrument, .inquiry-plate, .case-transition, .decision-study {
   --discovery-muted: #bbc4c9;
   --discovery-ink: #f4f1ec;
   --discovery-turn: #ffa472;

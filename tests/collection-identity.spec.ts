@@ -31,7 +31,7 @@ test('change the reading without losing the underlying subjects or focus', async
     ['knowledge-publishing', '.study-tags code', 2],
     ['operational-friction', '[data-plate] rect[data-field="security"], [data-plate] circle[data-field="choice"]', 5],
     ['knowledge-binder', '.study-sources span', 6],
-    ['brand-research', 'svg circle', 3],
+    ['brand-research', '.trust-map > circle', 4],
     ['accessibility-ai', '.review-scope span', 2],
   ] as const) {
     await page.goto(site + slug + '/')
@@ -43,8 +43,25 @@ test('change the reading without losing the underlying subjects or focus', async
     const original = await marks.elementHandles()
     const content = await marks.allTextContents()
     if (slug === 'brand-research') {
+      // The four possible answer pairs stay fixed. The selected crossing
+      // moves up in the same agreement column when influence changes.
+      const positions = () => marks.evaluateAll(nodes => nodes.map(n => [
+        n.getAttribute('cx'), n.getAttribute('cy'),
+      ]))
+      const grid = await positions()
+      const selection = figure.locator('.trust-map g:has(> circle)')
+      const crossing = () => selection.evaluate(g => {
+        const { e, f } = (g as SVGGElement).getCTM()!
+        return { x: e, y: f }
+      })
+      const before = await crossing()
       await second.press('Space')
       await expect(second).toBeChecked()
+      await expect(figure.getByLabel('Agree', { exact: true })).toBeChecked()
+      expect(await positions()).toEqual(grid)
+      const after = await crossing()
+      expect(after.x).toBeCloseTo(before.x, 2)
+      expect(after.y).toBeLessThan(before.y)
     } else {
       await second.press('Enter')
       await expect(second).toHaveAttribute('aria-pressed', 'true')

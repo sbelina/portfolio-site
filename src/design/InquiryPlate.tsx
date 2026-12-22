@@ -147,26 +147,39 @@ export function CaseTransition({slug}: {slug:string}) {
   </div>
 }
 
-function Weave({ slug, active }: {slug: string; active: boolean}) {
+function Weave({ slug, active, request }: {slug: string; active: boolean; request?: number}) {
   switch (slug) {
     case 'brand-research':
       return <>{[false,true].map(second => <g key={String(second)} transform={second ? 'translate(0 385) scale(1 -1)' : undefined}>
         {strands(43,(t,i) => <path key={i} stroke={'hsl(' + round((second?243:193)+47*t) + ' 95% 74%)'} opacity={i%7 ? .48 : .96}
           d={'M8 '+round(191+82*t)+' C142 '+round(66-78*t)+' 205 '+round(435-222*t)+' 316 190 S500 '+round(16+144*t)+' 592 '+round(212-64*t)}/>)}
       </g>)}{pin(316,192)}</>
-    case 'enterprise-ai':
+    case 'enterprise-ai': {
+      const focus = records.find(r => r.id === request)
+      // Keep the 38 origins and eight destinations fixed as the reader
+      // follows one example. Only the selected thread is brought forward.
+      const order = focus ? [...records.filter(r => r !== focus), focus] : records
       return <>
-        {records.map(({id,g,j}) => {
+        {order.map(({id,g,j}) => {
           const x=32+(id%5)*42, y=34+Math.floor(id/5)*43+(id%5)*3, end=38+44*g
-          return <g key={id} stroke={'var(--discovery-thread-'+g+')'}>
-            <path d={'M'+x+' '+y+' C325 '+(y-j*16)+' 305 '+(end+47-j*22)+' 526 '+end} opacity=".82" strokeWidth="1.55"/>
+          const traced = id === request
+          const path = 'M'+x+' '+y+' C325 '+(y-j*16)+' 305 '+(end+47-j*22)+' 526 '+end
+          return <g key={id} data-request={id} data-traced={traced || undefined}
+            stroke={traced?'var(--signal)':'var(--discovery-thread-'+g+')'}
+            opacity={!focus || traced ? 1 : focus.g===g ? .86 : .22}>
+            {traced && <path d={path} opacity=".22" strokeWidth="14"/>}
+            <path d={path} opacity={traced?1:.82} strokeWidth={traced?4:1.55}/>
             <ellipse cx={x} cy={y} rx="12" ry="6" transform={'rotate('+(id*67%180)+' '+x+' '+y+')'} fill="var(--paper)"/>
+            {traced && <>{pin(x,y)}<circle cx={x} cy={y} r="19" fill="var(--paper)"/>
+              <text x={x} y={y+8} textAnchor="middle" stroke="none">{String(id+1).padStart(2,'0')}</text></>}
           </g>
         })}
         {families.map(([name],i) => <g key={name} transform={'translate(526 '+(38+i*44)+')'}>
-          {halo(50,20)}{pin(0,0,'var(--discovery-thread-'+i+')')}
+          {(!focus || focus.g===i) && halo(50,20)}{pin(0,0,focus?.g===i?'var(--signal)':'var(--discovery-thread-'+i+')')}
+          {focus?.g===i && <><rect x="-117" y="-18" width="94" height="36" fill="var(--paper)"/>{label(-70,8,name)}</>}
         </g>)}
       </>
+    }
     case 'civic-service':
       return <>
         {label(300,46,'Where can I register?')}
@@ -288,11 +301,11 @@ const legends:Record<string,string> = {
   'claims-operations':'An incomplete file could be paid before review. Checking first allows a hold for correction.'
 }
 
-export function InquiryPlate({slug,active=true,caption=true}:{slug:string;active?:boolean;caption?:boolean}) {
+export function InquiryPlate({slug,active=true,caption=true,request}:{slug:string;active?:boolean;caption?:boolean;request?:number}) {
   return <div className="inquiry-plate" data-plate={slug}>
     {slug==='claims-operations'?<CheckpointField view="act" wait={active} missing/>:
       <svg aria-hidden="true" focusable="false" viewBox="0 0 600 390" fill="none">
-        <Weave slug={slug} active={active}/>
+        <Weave slug={slug} active={active} request={request}/>
       </svg>}
     {caption && <p>{legends[slug]}</p>}
   </div>

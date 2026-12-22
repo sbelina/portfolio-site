@@ -1,5 +1,6 @@
 import { useInitialFragment } from '../components/usePublicHeader'
 import { ExternalArrow } from '../design/ExternalArrow'
+import { SelectionProvider, leaveWork } from './discovery/selection'
 import { Discovery } from './discovery/Discovery'
 import { artifacts } from '../content/portfolio'
 import { HiringLinks } from '../components/HiringLinks'
@@ -298,18 +299,19 @@ function TrustPair({ href }: { href: string }) {
   React.useEffect(() => set(history.state?.pair ?? [1, 0]), [])
 
   return <details className="trust-pair"><summary>Try two answers</summary>
-    <p>Imagine a company keeps its promises. Change either answer and hold the other fixed. These examples are illustrative.</p>
-    {pair && ['I agree', 'It shapes my trust'].map((label, i) => <button key={label} aria-pressed={!!pair[i]}
+    <p>“This company keeps its promises.” Try two illustrative answers. Hold one steady as you change the other.</p>
+    {pair && ['Agreement', 'Reported influence'].map((label, i) => <button key={label} aria-pressed={!!pair[i]}
       onClick={e => changeInPlace(e.currentTarget, () => {
         const next = pair.map((v, n) => n === i ? 1 - v : v)
         history.replaceState({ ...history.state, pair: next }, '')
         set(next)
-      })}>{label} · {pair[i] ? 'Yes' : 'No'}</button>)}
+      })}>{label} · {i === 0 ? pair[i] ? 'Agree' : 'Disagree' : pair[i] ? 'Strong' : 'Little'}</button>)}
+    {pair && <p role="status">{pair[0] ? 'I agree.' : 'I disagree.'} {pair[1] ? 'It shapes my trust.' : 'It barely affects my trust.'}</p>}
     <p><a href={href}>Investigate customer trust →</a></p>
   </details>
 }
 
-/** One case card, in the directive's order: setting, title, problem, my part, what changed, practice areas. */
+/** The title opens the full case, the visual opens the decision, and the brief names the contribution first. */
 function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entries'][number]; fixture: boolean; candidate: boolean }) {
   const brief = entry.brief
   const artifact = !fixture && !candidate && entry.slug ? artifacts[entry.slug] : null
@@ -319,12 +321,15 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
     {artifact && entry.slug && <div className="case-print">
-      <InquiryPlate slug={entry.slug}/>
-      <a href={publicPath(entry.path + '#' + artifact.anchor)}>{artifact.label} <ExternalArrow/></a>
+      <a href={publicPath(entry.path + '#' + artifact.anchor)} className="decision-link">
+        <InquiryPlate slug={entry.slug}/>
+        <span className="decision-question">{artifact.question}</span>
+        <span className="decision-kind">{artifact.label} <ExternalArrow/></span>
+      </a>
     </div>}
     {brief ? <dl className="reading-card-brief">
+      <div className="decision-role"><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>The problem</dt><dd><Stressed text={brief.tension}/></dd></div>
-      <div><dt>My part</dt><dd><Stressed text={brief.call}/></dd></div>
       <div><dt>What changed</dt><dd><Stressed text={brief.result}/></dd></div>
     </dl> : <>{entry.stakes ? <p className="reading-card-stakes"><span className="reading-card-label">At stake:</span> <Stressed text={entry.stakes}/></p> : null}<p><Stressed text={entry.summary ?? ''}/></p></>}
 
@@ -485,7 +490,7 @@ function Collection({ projection, fixture, candidate = false }: { projection: Re
         <a href={publicPath('/work-with-me/#' + filter.active)}>How an engagement in this area could begin →</a>
       </div> : null}
       <span id="reading-by-capability-title"/>{/* the earlier by-capability anchor lands on the collection */}
-      {shown.length ? <ul className="reading-cards" ref={cards} data-reading-scope="cards" onClick={rememberReading}>{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
+      {shown.length ? <ul className="reading-cards" ref={cards} data-reading-scope="cards" onClick={leaveWork}>{shown.map(entry => <CaseCard key={entry.id} entry={entry} fixture={fixture} candidate={candidate}/>)}</ul> : investigations.length ? <div className="reading-empty"><p>No case study matches that practice area.</p><p><button type="button" className="reading-filter-reset" onClick={e => changeInPlace(e.currentTarget, () => filter.choose(null))}>Show all work</button></p></div> : <div className="reading-empty"><p>No case study is published in this edition yet. Each awaits source, privacy and publication review.</p><p><a href={publicPath('/practice/')}>Read the inquiry practice</a></p></div>}
       {/* Two curated paths (evidence directive, 9 December; D02): plain anchored links to the canonical cases, read without JavaScript. */}
       {paths.length ? <section className="reading-paths" aria-labelledby="reading-paths-title">
         <h2 id="reading-paths-title">Two paths through the work</h2>
@@ -508,7 +513,7 @@ export function ReadingPage({ page }: { page: ReadingPageData }) {
   let content: ReactNode
   if (page.kind === 'collection') content = <Collection projection={page.projection} fixture={page.fixture} candidate={page.candidate} />
   else if (entry && page.composition === 'integrated' && entry.investigation && entry.slug) content = <IntegratedInvestigation entry={entry} page={page} />
-  else if (entry) content = <EntryView entry={entry} page={page} />
+  else if (entry) content = <SelectionProvider key={entry.id} slug={entry.slug}><EntryView entry={entry} page={page} /></SelectionProvider>
   else content = <section className="reading-not-found"><p className="reading-kicker">404 · Page not found</p><h1 id="reading-title">This reading is not available.</h1><p>The address may have changed, or this page may not be selected for public reading.</p><p><a href={publicPath("/investigations/")}>Browse case studies</a> or <a href={publicPath("/")}>return home</a>.</p></section>
   return (
     <div data-surface={current ? 'observatory' : undefined} className={`reading-page${current ? ' pc-site pc-reading' : ''}`}>

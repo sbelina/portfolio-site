@@ -1,3 +1,4 @@
+import { useSelection, type Pair } from './discovery/selection'
 import { InquiryPlate, sourceTypes } from '../design/InquiryPlate'
 import { artifacts as artifactLinks } from '../content/portfolio'
 import { changeInPlace } from '../components/localSelection'
@@ -22,51 +23,66 @@ function Pair({ title, choices, children }: {
 }
 
 /** Answer combinations are deliberately independent. Nothing is scored. */
-export function TrustStudy() {
-  const [agree, agreement] = useState(true)
-  const [strong, influence] = useState(false)
+export function TrustStudy({ onMeasure }: { onMeasure: (measure: 'agreement' | 'influence') => void }) {
+  const shared = useSelection()
+  const [fallback, setFallback] = useState<Pair>([true, false])
   const [ready, setReady] = useState(false)
   useEffect(() => setReady(true), [])
-  const answer = (label:string, choices:string[], value:boolean, set:(next:boolean)=>void) =>
+  const [agree, strong] = shared?.choice && 'pair' in shared.choice ? shared.choice.pair : fallback
+  const choose = (control: HTMLInputElement, first: boolean, value: boolean) => changeInPlace(control, () => {
+    const pair: Pair = first ? [value,strong] : [agree,value]
+    onMeasure(first ? 'agreement' : 'influence')
+    if (shared) shared.link.choose({pair})
+    else setFallback(pair)
+  })
+  const answer = (label:string, choices:string[], first:boolean) =>
     <fieldset className="case-visual-controls"><legend>{label}</legend>
-      {choices.map((choice,i) => <label key={choice}><input type="radio" name={label} checked={value === !!i} onChange={() => set(!!i)}/>{choice}</label>)}
+      {choices.map((choice,i) => <label key={choice}><input type="radio" name={label}
+        checked={(first ? agree : strong) === !!i}
+        onChange={e => choose(e.currentTarget, first, !!i)}/>{choice}</label>)}
     </fieldset>
-  return <>
-    <div className="pc-study pc-night" data-surface="observatory">
-      <p>Imagine a company keeps its promises.</p>
-      {ready && <>
-        {answer('Agreement', ['Disagree','Agree'], agree, agreement)}
-        {answer('Reported influence on trust', ['Little','Strong'], strong, influence)}
-      </>}
-      <TrustPoint agree={agree} strong={strong}/>
-    </div>
+  return <div className="pc-study pc-night trust-reading" data-surface="observatory">
+    <p className="study-kind">“This company keeps its promises.”</p>
+    <p role="status" aria-atomic="true" className="study-lead">
+      <span>{agree ? 'I agree.' : 'I disagree.'}</span>{' '}
+      <em>{strong ? 'It shapes my trust.' : 'It barely affects my trust.'}</em>
+    </p>
+    <TrustPoint agree={agree} strong={strong}/>
+    {ready && <div className="trust-answers">
+      {answer('Agreement', ['Disagree','Agree'], true)}
+      {answer('Reported influence on trust', ['Little','Strong'], false)}
+    </div>}
+    <p className="trust-key">Across · disagreement to agreement. Up · little to strong reported influence. Neither answer establishes a cause or represents a respondent.</p>
     <details className="response-table"><summary>Compare all four pairs</summary>
       <table><caption>Illustrative responses to one statement</caption>
         <thead><tr><th scope="col">Agreement</th><th scope="col">Reported influence</th></tr></thead>
-        <tbody>{['Agree','Disagree'].flatMap(a => ['Little','Strong'].map(b => <tr key={a+b}><td>{a}</td><td>{b}</td></tr>))}</tbody>
+        <tbody>{['Agree','Disagree'].flatMap(a => ['Little','Strong'].map(b => <tr key={a+b}
+          aria-current={((a === 'Agree') === agree && (b === 'Strong') === strong) || undefined}><td>{a}</td><td>{b}</td></tr>))}</tbody>
       </table>
       <p>Either position can coexist with either degree of reported influence.</p>
     </details>
-  </>
+  </div>
 }
 
+// One crossing in a four-position lattice. Each family bends only on its own axis.
 function TrustPoint({agree,strong}:{agree:boolean;strong:boolean}) {
-      const x = agree ? 334 : 66
-      const y = strong ? 34 : 158
-      return <>
-        <div className="study-ends"><span>Agreement · {agree ? 'yes' : 'no'}</span><span>Influence · {strong ? 'strong' : 'little'}</span></div>
-        <svg viewBox="0 0 400 192" aria-hidden="true" fill="none">
-          <path d="M30 10V178H388" stroke="currentColor"/>
-          {Array.from({ length: 25 }, (_, i) => <path key={i} stroke={`hsl(${192+i*5} 88% 71%)`}
-            d={`M30 ${y} Q${x/2} ${y+(i-12)*5} ${x} ${y} Q${x+(i-12)*5} ${(y+178)/2} ${x} 178`}/>)}
-          <circle cx={x} cy="178" r="6" fill="currentColor"/>
-          <circle cx="30" cy={y} r="6" fill="currentColor"/>
-          <circle cx={x} cy={y} r="9" fill="var(--signal)"/>
-        </svg>
-        <p>Across · disagreement to agreement. Up · little to strong reported influence.</p>
-        <p role="status" aria-atomic="true" className="study-lead">{agree ? 'I agree.' : 'I disagree.'} {strong ? 'It shapes my trust.' : 'It barely affects my trust.'}</p>
-        <p>Imagined answers. Neither answer establishes a cause or represents a respondent.</p>
-      </>
+  const x = agree ? 302 : 98
+  const y = strong ? 51 : 143
+  return <svg viewBox="0 0 400 194" aria-hidden="true" fill="none" className="trust-map">
+    {[98,302].map(u => <path key={u} d={'M'+u+' 8V186'} stroke="currentColor" strokeDasharray="2 6" opacity=".54"/>)}
+    {[51,143].map(v => <path key={v} d={'M4 '+v+'H396'} stroke="currentColor" strokeDasharray="2 6" opacity=".54"/>)}
+    {[98,302].flatMap(u=>[51,143].map(v=><circle key={u+'-'+v} cx={u} cy={v} r="4" stroke="currentColor"/>))}
+    {Array.from({length:37},(_,i) => {
+      const t=(i-18)/18
+      return <g key={i} opacity={i%9 ? .33 : .93} strokeWidth={i%9 ? .8 : 1.3}>
+        <path stroke="var(--discovery-agreement)" d={`M${x+t*41} 2 C${x-62*t} ${y*.5} ${x+56*t} ${y*.7} ${x} ${y} S${x+90*t} ${y+(192-y)*.66} ${x-46*t} 192`}/>
+        <path stroke="var(--discovery-influence)" d={`M4 ${y+32*t} C${x*.45} ${y-58*t} ${x*.7} ${y+58*t} ${x} ${y} S${x+(396-x)*.7} ${y+87*t} 396 ${y-30*t}`}/>
+      </g>
+    })}
+    <g style={{transform:'translate('+x+'px,'+y+'px)'}}>
+      <circle r="14" stroke="var(--signal)" opacity=".86"/><circle r="8" fill="var(--signal)" stroke="var(--paper)" strokeWidth="3"/>
+    </g>
+  </svg>
 }
 
 export function ReviewStudy() {

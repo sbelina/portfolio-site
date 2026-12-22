@@ -68,7 +68,7 @@ test('a browser that asks not to be tracked is told nothing is counted', async (
   await expect(page.locator('#counting').getByRole('button')).toHaveCount(0)
 })
 
-test('About carries the career thread in place of a résumé, with proof links and a résumé request; Contact links to it', async ({ browser, page }) => {
+test('About carries the career thread with proof links and a direct résumé download; Contact links to it', async ({ browser, page }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   try {
     const plain = await context.newPage()
@@ -78,7 +78,9 @@ test('About carries the career thread in place of a résumé, with proof links a
     await expect(thread.locator('.pc-career-eras > li')).toHaveCount(3)
     await expect(thread.locator('.pc-career-next-note')).toHaveCount(1)
     for (const href of await thread.locator('a[href^="/investigations/"]').evaluateAll(links => [...new Set(links.map(link => link.getAttribute('href')!))])) expect((await plain.request.get(`${origin}${href}`)).status(), href).toBe(200)
-    await expect(thread.getByRole('link', { name: 'Email Sami for the full résumé' }).first()).toHaveAttribute('href', /^mailto:[^?]+\?subject=Full%20r%C3%A9sum%C3%A9%20request$/)
+    const download = thread.getByRole('link', { name: 'Download résumé (PDF)' })
+    await expect(download).toHaveAttribute('href', '/resume/Sami-Belina-Resume.pdf')
+    await expect(download).toHaveAttribute('download', '')
     await plain.goto(`${origin}/contact/`)
     await expect(plain.locator('.pc-contact-form')).toBeVisible()
     // career history lives on About; Contact links there instead of repeating it.

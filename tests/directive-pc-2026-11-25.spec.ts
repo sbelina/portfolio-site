@@ -71,15 +71,15 @@ test('Contact asks why, adapts its prompt, says it prepares an email, never clai
   expect(html).not.toMatch(/download the résumé|message (?:was )?sent|successfully sent/i)
 })
 
-test('About gives titles as held, education, and a résumé request, without naming employers', async () => {
+test('About gives titles as held, education, and a downloadable résumé, without naming employers', async () => {
   const about = await readFile('dist/about/index.html', 'utf8')
   // Evidence directive, 9 December: the web role is described by function until its official title is confirmed.
   for (const role of ['Publishing Specialist, sales enablement: a six-month contract loan-in', 'Service Chat Specialist', 'Graphic design and web development', 'Small Business Consultant']) expect(about).toContain(role)
   expect(about).not.toContain('UX Designer')
   expect(about).toContain('BA, Interdisciplinary Design')
   expect(about).toContain('Iowa State University')
-  // The résumé is by request through Contact (owner, 8 December: D5).
-  expect(about).toContain('<a href="/contact/?reason=employment">Request my résumé</a>')
+  expect(about).toContain('href="/resume/Sami-Belina-Resume.pdf"')
+  expect(about).not.toMatch(/request my résumé|full résumé|for names and titles/i)
   // A cohort of 12, never a selection ratio (evidence directive, 9 December). The company's size is not published
   // (G3 revision, 10 December): beside the employer's description it would nearly identify it.
   expect(about).toContain('a cohort of 12 in an enterprise strategic foresight program')

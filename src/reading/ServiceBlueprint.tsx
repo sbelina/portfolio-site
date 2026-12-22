@@ -1,3 +1,4 @@
+import { InquiryPlate } from '../design/InquiryPlate'
 import { publicPath } from '../public-path'
 import React from 'react'
 import type { Blueprint } from '../content/investigation'
@@ -63,22 +64,31 @@ export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: B
     <BlueprintMap blueprint={blueprint}/>
     <details className="blueprint-cells"><summary>Read every cell, as a table</summary>{key}{table}</details>
   </section>
-  return <section className="blueprint" id="blueprint" aria-labelledby="blueprint-title">
-    <p className="blueprint-kicker">Service blueprint · before and after</p>
+  return <section className="blueprint decision-study" id="blueprint" aria-labelledby="blueprint-title">
+    <p className="blueprint-kicker">Claims operations · Service blueprint · before and after</p>
     <h2 id="blueprint-title">{blueprint.title}</h2>
-    <p><strong>Claims operations · Sami Belina</strong> · I traced the exceptions and recommended checking earlier. Leadership changed the release rule.</p>
-    <p><a href="#reading-title">Full case</a> · <a href={publicPath('/investigations/')}>Work</a> · <a href={publicPath('/resume/')}>Résumé</a></p>
+    <div className="rule-reading">
+      <div>
+        <p><strong>Sami Belina</strong> · I traced exceptions across three departments and recommended checking earlier. Leadership changed the release rule.</p>
+        <fieldset className="blueprint-switch"><legend>Show</legend>
+          {blueprint.views.map(view => <label key={view.id}><input type="radio" name="blueprint-view" value={view.id} defaultChecked={view.id === 'after'}/> {view.label}</label>)}
+        </fieldset>
+      </div>
+      <div className="rule-print">
+        {['after','before'].map(order => <div key={order} data-order={order}>
+          <InquiryPlate slug="claims-operations" active={order === 'after'} caption={false}/>
+          <p>{order === 'after' ? 'After · Payment waits for correction.' : 'Before · A missing detail could surface after payment.'}</p>
+        </div>)}
+        <small>Illustrative file · Missing detail, vehicle already picked up.</small>
+      </div>
+    </div>
+    <p className="decision-path"><a href="#checkpoint-title">Try a different file</a> <a href="#how-i-know">Evidence and limits</a></p>
     <p>{blueprint.caption}</p>
     {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
     <p>Retrospective service blueprint. Letters and requests are visible to the customer. Internal review sits below the line of visibility. An empty cell means the record does not specify that handoff.</p>
-    <ul className="blueprint-key" aria-label="Key">
-      <li><span aria-hidden="true" className="blueprint-symbol" data-mark="failure">{markSymbol.failure}</span> Failure point: where a problem could enter or surface</li>
-      <li><span aria-hidden="true" className="blueprint-symbol" data-mark="change">{markSymbol.change}</span> Changed: what is different after</li>
-    </ul>
-    <fieldset className="blueprint-switch"><legend>Show</legend>
-      {blueprint.views.map(view => <label key={view.id}><input type="radio" name="blueprint-view" value={view.id} defaultChecked={view.id === 'after'}/> {view.label}</label>)}
-    </fieldset>
+    {key}
     {[...blueprint.views].reverse().map(view => <View key={view.id} blueprint={blueprint} view={view}/>)}
     <p className="blueprint-provenance">{blueprint.provenance}</p>
+    <p><a href="#reading-title">Full case</a> · <a href={publicPath('/investigations/')}>Work</a> · <a href={publicPath('/resume/')}>Résumé</a></p>
   </section>
 }

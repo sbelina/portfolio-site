@@ -40,11 +40,8 @@ export const homeHeadlineText = `${homeHeadline.lead}${homeHeadline.turn}${homeH
 export const recruiterContact = {
   email: 'hello@sbelina.com',
   linkedin: 'https://www.linkedin.com/in/transplantsam',
-  /**
-   * Owner-supplied, public-safe résumé (e.g. '/media/sami-belina-resume.pdf').
-   * null hides the action: never link a résumé that has not been reviewed for public release.
-   */
-  resumeHref: null as string | null,
+  /** Generated only from the public résumé. The build verifies the checked-in PDF. */
+  resumeHref: '/resume/Sami-Belina-Resume.pdf',
   /** The owner's portrait for About (and Contact): a public-safe, rights-cleared file in public/media. null hides it. */
   portrait: null as null | { src: string; alt: string; width: number; height: number },
 }
@@ -58,8 +55,6 @@ export const engagementPaths = [
   { reason: 'organization', title: 'An organizational challenge', text: 'A problem that keeps coming back, competing explanations, or a measure you no longer trust.' },
   { reason: 'research', title: 'Research, teaching or collaboration', text: 'A question worth investigating together, or a conversation to teach or speak.' },
 ] as const
-
-export const resumeRequest = `mailto:${recruiterContact.email}?subject=${encodeURIComponent('Full résumé request')}`
 
 /** Reasons for contact, with the prompt each one asks (Contact form). */
 export const contactReasons = [

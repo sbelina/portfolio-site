@@ -206,10 +206,12 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .blueprint-switch label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; margin-right: 1.25rem; }
 @supports selector(:has(*)) {
   .blueprint-switch { display: block; }
+  .blueprint:has(input[value="after"]:checked) [data-order="before"],
+  .blueprint:has(input[value="before"]:checked) [data-order="after"],
   .blueprint:has(input[value="after"]:checked) .blueprint-view[data-view="before"],
   .blueprint:has(input[value="before"]:checked) .blueprint-view[data-view="after"] { display: none; }
 }
-@media print { .blueprint-switch { display: none !important; } .blueprint-view { display: block !important; } }
+@media print { .blueprint-switch { display: none !important; } .blueprint-view,.rule-print [data-order] { display: block !important; } }
 .blueprint-view h3 { margin: 1.25rem 0 .25rem; }
 .blueprint-summary { max-width: 65ch; }
 .blueprint-scroll { overflow-x: auto; margin: .75rem 0 1rem; border: 1px solid var(--reading-line); }
@@ -272,23 +274,24 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .investigation-implications li[data-kind="unproven"] .investigation-implication-kind { border-style: dashed; }
 
 /* Case visuals: readable without JavaScript, switchable after hydration. */
-.case-visual { margin: 2rem 0; padding: 1.25rem; border: 1px solid var(--reading-line); border-radius: var(--radius); }
+.case-visual { margin: 2rem 0; }
 .case-visual h2 { margin-top: 0; }
-.case-visual-kicker { margin: 0 0 .25rem; font-size: .75rem; font-weight: 600; color: var(--reading-muted); }
 .case-visual-controls { border: 0; padding: 0; margin: 1rem 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .case-visual-controls legend { padding: 0; font-size: .8rem; color: var(--reading-muted); }
+.trust-answers fieldset:first-child legend { color: var(--discovery-agreement); }
+.trust-answers fieldset + fieldset legend { color: var(--discovery-influence); }
 .case-visual-controls input { accent-color: var(--reading-ink); width: 1.1rem; height: 1.1rem; }
 .case-visual-controls label { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; cursor: pointer; }
 .case-visual-pair { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); margin-top: 1rem; }
 .case-visual-pair > div { min-width: 0; }
 .case-visual-pair h3 { font-size: 1rem; margin: 0 0 .5rem; }
-.case-visual-card { padding: .85rem 1rem; border-left: 4px solid currentColor; background: var(--reading-panel); }
-.case-visual-card[data-question="influence"] { border-left-style: double; }
-.case-visual-wording { font-style: italic; margin: 0 0 .75rem; }
+.case-visual-card { padding: .5rem 0 .5rem 1rem; border-left: 3px solid var(--discovery-agreement); }
+.case-visual-card[data-question="influence"] { border-left: 4px double var(--discovery-influence); }
+.case-visual-wording { font:italic 480 clamp(1.22rem,2vw,1.65rem)/1.3 var(--font-second); margin: 0 0 1em; letter-spacing:-.035em; }
 .case-visual-card dl { margin: 0; display: grid; gap: .5rem; }
 .case-visual-card dt { font-size: .78rem; font-weight: 650; color: var(--reading-muted); }
 .case-visual-card dd { margin: 0; }
-.case-visual-caption { margin: 1rem 0 0; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--reading-muted); }
+
 /* One dot per proposal, as recorded. The areas hold no dots, because how many proposals each holds is not published. */
 .case-dots { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 26rem; }
 .case-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; background: currentColor; }
@@ -367,7 +370,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .pc-reading .investigation-visual svg.investigation-visual__structure circle.pc-legend-turn, .investigation-visual__structure circle.pc-legend-turn { fill: var(--reading-paper); stroke: var(--signal-art); stroke-width: 1.2; }
 
 /* Illustrations keep their optical ground inside either reading surface. */
-.pc-study {
+.pc-study:not(.trust-reading) {
   background: radial-gradient(ellipse at 70% 44%, color-mix(in oklab, var(--paper), var(--study-violet) 13%), var(--paper) 75%);
   color: var(--ink);
   margin-block: 2rem;
@@ -499,7 +502,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .response-table :is(th,td) { text-align:start; padding:.65rem .45rem; border-bottom:1px solid currentColor; }
 .resident-question { display:block; margin-block-end:.4em; }
 .pc-int-residents-switch { flex-wrap:wrap; }
-:is(#blueprint,#resident-journey,#review-map,.case-operation,#proposals-title,#checkpoint-title) { scroll-margin-block-start:5.5rem; overflow-wrap:anywhere; }
+:is(#blueprint,#ask-differently-title,#resident-journey,#review-map,.case-operation,#proposals-title,#checkpoint-title) { scroll-margin-block-start:5.5rem; overflow-wrap:anywhere; }
 @media(max-width:26rem) { .review-lines { grid-template-columns:1fr; } }
 .pc-int-residents[data-arrangement="channel"] .pc-int-residents-list li {
   display:grid; gap:.45rem; padding:1rem .9rem; margin-block:.6rem;

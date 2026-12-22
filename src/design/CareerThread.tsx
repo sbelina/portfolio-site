@@ -2,7 +2,7 @@ import { ExperienceSummary } from './Experience'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, isMethodAnchor, methodAnchor, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
 import { differentiator, stormWorkflow } from '../content/about'
-import { resumeRequest } from '../content/recruiter'
+import { recruiterContact } from '../content/recruiter'
 import { publicPath } from '../public-path'
 
 /**
@@ -149,7 +149,7 @@ function NextNote() {
     <p className="pc-career-turn">{careerNext.turn}</p>
     <p>{careerNext.text} {careerNext.ready}</p>
     <p className="pc-career-ask"><strong>{careerNext.ask}</strong></p>
-    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/work-with-me/')}>How an engagement works</a> <a href={resumeRequest} data-count="resume-request">Email Sami for the full résumé</a></p>
+    <p className="pc-career-actions"><a className="pc-cta-primary" href={publicPath('/contact/')} data-count="career-next-contact">Start a conversation</a> <a href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={publicPath('/work-with-me/')}>How an engagement works</a> <a href={publicPath(recruiterContact.resumeHref)} download>Download résumé (PDF)</a></p>
   </div>
 }
 
@@ -195,7 +195,7 @@ export function CareerThread() {
     <p className="pc-kicker">Career</p>
     <h2 id="about-history-title">From interfaces to the <em className="pc-accent">systems</em> behind them.</h2>
     <p className="pc-positioning-differentiator">{differentiator.lead} <strong>{differentiator.turn}</strong></p>
-    <p className="pc-career-lead">One record of the work, in two views: by time, in the employment each item belongs to, and by method, grouped by the move each shows. Employers are described rather than named. <a href={publicPath('/contact/?reason=employment')}>Request my résumé</a> for names and titles.</p>
+    <p className="pc-career-lead">One record of the work, in two views: by time, in the employment each item belongs to, and by method, grouped by the move each shows. Employers are described rather than named.</p>
     <ExperienceSummary/>
     <p className="pc-career-key"><strong>Upstream</strong> marks an outcome traced back to its conditions; <strong>downstream</strong> marks an existing capability traced forward to a possibility, with how far it got.</p>
     {enhanced ? <div className="pc-career-switch" role="group" aria-label="Show the career">
