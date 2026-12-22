@@ -59,7 +59,9 @@
   },
   "C1-C-003": {
    "file": "src/reading/CaseVisuals.tsx",
-   "text": "I grouped 38 proposals into eight shared challenges. The names, wording, membership and sizes below are invented."
+   "text": "I grouped 38 proposals into eight shared challenges and tested the groupings with the sprint facilitator. The names, wording, membership and sizes below are invented.",
+   "previous_candidate": "I grouped 38 proposals into eight shared challenges. The names, wording, membership and sizes below are invented.",
+   "previous_revision": "6aba975"
   },
   "C1-A-009": {
    "file": "src/design/PracticeArea.tsx",
@@ -89,7 +91,9 @@
   },
   "C1-A-026": {
    "file": "src/content/career.ts",
-   "text": "Described by function; the official title is on the full résumé available by request."
+   "text": "This role is described by function.",
+   "previous_candidate": "Described by function; the official title is on the full résumé available by request.",
+   "previous_revision": "6aba975"
   },
   "C1-A-053": {
    "file": "src/design/FoundationPage.tsx",
