@@ -1,3 +1,4 @@
+import { emitSocialImages } from './social-images'
 import { professionalIdentity } from '../src/content/recruiter'
 import BuildIndex from '../src/BuildIndex'
 import { legacyFragments } from '../src/content/legacy-fragments'
@@ -294,6 +295,7 @@ await writeFile(path.join(output, 'route-manifest.json'), JSON.stringify({ schem
 await writeFile(path.join(output, 'search-index.json'), JSON.stringify(projection.entries.map(({ id, path, title, summary }) => ({ id, path, title: plainText(title), summary: plainText(summary) }))))
 await writeFile(path.join(output, 'graph-index.json'), JSON.stringify({ nodes: projection.entries.map(({ id, path, title, kind }) => ({ id, path, title: plainText(title), kind })), edges: projection.relationships.filter(relationship => !relationship.exploration) }))
 if (indexableRoutes.some(route => !routes.includes(route))) throw new Error('Sitemap route missing from public inventory')
+await emitSocialImages(output)
 await writeFile(path.join(output, 'sitemap.xml'), sitemapXml(indexableRoutes))
 if (indexableRoutes.length) await writeFile(path.join(output, 'llms.txt'), llmsText(projection))
 await mkdir('docs/codex/generated', { recursive: true })

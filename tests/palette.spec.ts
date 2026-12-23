@@ -77,7 +77,7 @@ test('files that cannot read CSS variables mirror the tokens exactly', () => {
   const favicon = read('public/favicon.svg')
   expect(favicon).toContain(`fill="${light.paper}"`); expect(favicon).toContain(`fill="${light.signal}"`)
   const preview = read('public/social-preview.svg')
-  for (const [role, rule] of [['paper', 'fill'], ['ink', 'fill'], ['muted', 'fill'], ['signal', 'fill'], ['line', 'stroke']] as const) expect(preview).toContain(`.${role} { ${rule}: ${light[role]} }`)
+  for (const [role, rule] of [['paper', 'fill'], ['ink', 'fill'], ['signal', 'fill']] as const) expect(preview).toContain(`.${role} { ${rule}: ${palette.dark[role]} }`)
   expect(read('worker/index.ts')).toContain(`color:${light.ink};background:${light.paper}}a{color:${light.signal}}`)
   const notes = read('thoughts/public-page.ts')
   for (const role of ['paper', 'panel', 'ink', 'muted', 'line', 'soft-line', 'signal', 'focus']) expect(notes, `field notes --${role}`).toContain(`--${role}:${light[role]};`)

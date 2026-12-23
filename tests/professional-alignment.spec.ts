@@ -180,9 +180,11 @@ test('the social preview carries the current positioning, not the 6 November lea
   const svg = await readFile('public/social-preview.svg', 'utf8')
   // The visible text, in sentence case like the site's labels.
   const words = svg.replace(/<title[\s\S]*?<\/desc>/, '').replace(/<style[\s\S]*?<\/style>/, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ')
-  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategy', 'I investigate what exists to discover what else is possible.', 'Applied research · Process &amp; service design · Technology assessment · Change enablement', 'Test. Show. Enable.']) expect(words).toContain(text)
+  for (const text of ['Sami Belina', 'Applied Research &amp; Systems Strategy', 'I investigate what exists to discover what else is possible.']) expect(words).toContain(text)
   expect(words).not.toContain('Applied Research &amp; Systems Strategist')
   expect(svg).not.toContain('I investigate situations where')
+  expect(svg).toContain('/art/spiral/inquiry.svg')
+  expect(svg).not.toContain('Increasing understanding, effectiveness,')
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain('content="Producing Curiosity by Sami Belina, Applied Research &amp; Systems Strategy. I investigate what exists to discover what else is possible.')
   const png = await readFile('dist/social-preview.png')
