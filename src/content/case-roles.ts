@@ -15,7 +15,7 @@ export type CaseRole = {
 export const caseRoles: Readonly<Record<string, readonly CaseRole[]>> = {
   'claims-operations': [
     { who: 'Me, in claims operations and administrative support', mine: true,
-      contributed: 'Identified the problem without an assignment, kept the exception log, traced each handoff, brought the evidence to management and recommended verifying before paying. Facilitated the administrator knowledge sessions, and organized and delivered the roadshow.',
+      contributed: 'Identified the problem without an assignment, traced recurring exceptions through claim notes and across handoffs, brought the evidence to management and recommended verifying before paying. Facilitated the administrator knowledge sessions, and organized and delivered the roadshow.',
       decided: 'None: I didn’t own the decision.' },
     { who: 'Management', contributed: 'Received the evidence about payment timing.', decided: 'Chose to verify before paying: the review timing.' },
     { who: 'The local manager', contributed: 'Backed the change and formed a training team.', decided: null },

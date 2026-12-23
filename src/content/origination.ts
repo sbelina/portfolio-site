@@ -39,7 +39,7 @@ type CaseOrigin = { slug: string; entryId: string; revision: number; field: stri
  * work, and an introduction is not invented to fill the gap.
  */
 export const caseOrigins: readonly CaseOrigin[] = [
-  { slug: 'claims-operations', entryId: '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a', revision: 3, field: 'investigation', excerpt: 'I began without an assignment. I kept a log of recurring exceptions', form: 'an action taken without an assignment' },
+  { slug: 'claims-operations', entryId: '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a', revision: 4, field: 'investigation', excerpt: 'I began without an assignment. I traced recurring exceptions through claim notes', form: 'an action taken without an assignment' },
   { slug: 'telematics', entryId: '1bb43e26-f27a-4493-b16f-e68682838023', revision: 1, field: 'summary', excerpt: 'I was asked why participants were leaving a large discount program built around a usage-based insurance app.', form: 'a question Sami Belina was asked' },
   { slug: 'accessibility-ai', entryId: '36e61934-b32a-4b04-a9c2-d6f99b73b5a2', revision: 1, field: 'brief.tension', excerpt: 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?', form: 'the question the case asks' },
   { slug: 'civic-service', entryId: '873dde95-923f-41a0-bd19-55041eb4aae1', revision: 1, field: 'investigation', excerpt: 'We gathered residents’ questions door to door', form: 'an action, with others' },

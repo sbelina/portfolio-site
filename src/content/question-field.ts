@@ -142,7 +142,7 @@ export const fieldInvestigations: readonly FieldInvestigation[] = [
       { id: 'claims-open', kind: 'question', role: 'open', wording: 'claude', approval: 'none', provenance: 'interpretive', focus: 'measurement', label: 'Did moving the check change how much rework there is?', domains: ['understand'], why: 'It asks for a measurement the case says was not made.', sources: [q('differently', 'Then the effect of moving the checkpoint could have been measured instead of estimated.')] },
     ],
     steps: [
-      { from: 'claims-phenomenon', to: 'claims-where', basis: 'documented', source: q('investigation', 'I kept a log of recurring exceptions, then clarified the process') },
+      { from: 'claims-phenomenon', to: 'claims-where', basis: 'documented', source: q('investigation', 'I traced recurring exceptions through claim notes across three departments.') },
       { from: 'claims-assumption', to: 'claims-where', basis: 'reconstructed' },
       { from: 'claims-where', to: 'claims-finished', basis: 'documented', source: q('investigation', 'to see where each one believed the work was finished') },
       { from: 'claims-finished', to: 'claims-discovery', basis: 'reconstructed' },

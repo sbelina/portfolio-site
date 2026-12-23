@@ -50,22 +50,30 @@ const claimsLimitations: Record<string, string> = {
   '22229e3b-c7e6-4193-8855-b09427098bdd': 'Use is not effectiveness.',
 }
 
-// Claims: revision 3 of the reviewed candidate, with the owner's 23 November answers and the decision layer.
+// Revision 4 separates the workload study from the narrower trace through claim notes.
 const claimsInvestigation = claimsCandidate.investigation!
 const claims: Entry = {
   ...claimsCandidate,
-  revision: 3,
+  revision: 4,
   title: '“Complete” now means ==verified==.',
-  editorialState: 'approved', visibility: 'public', authorIds: [owner], updatedAt: reviewed,
-  summary: 'Total-loss claims could be paid *before* anyone confirmed the paperwork was sufficient. I traced where problems surfaced, **leadership moved the check before payment**, and the guide we built from administrators’ knowledge is still in use in all four offices.',
+  editorialState: 'approved', visibility: 'public', authorIds: [owner],
+  contribution: 'I identified the problem without an assignment, traced recurring paperwork exceptions across three departments and recommended checking the contents before payment. Leadership moved the check. I facilitated the administrator sessions behind the guide we built together, wrote the support training deck that trainers adapted and drafted early versions of the customer cover letter.',
+  updatedAt: '2026-12-23T00:00:00Z',
+  summary: 'Total-loss claims could be paid *before* anyone confirmed the paperwork was sufficient. I traced where problems surfaced and recommended checking earlier. **Leadership moved the check before payment.** Training now makes that expectation clearer.',
   evidenceIds: [caseEvidence.claims.id],
   blocks: [],
   internalNotes: undefined,
   investigation: {
     ...claimsInvestigation,
+    investigation: 'I began without an assignment. I traced recurring exceptions through claim notes across three departments. I walked through the process with adjusters, administrative staff and the salvage partner to see where each one believed the work was finished. I brought the resulting evidence about payment timing to management.',
     relationshipDiscovered: '==Delivered ≠ verified.== The status the system reported and the state the next step depended on were *related but not equivalent*. The gap was a question of **when sufficiency was checked**, not who had authority.',
     consequence: '“Complete” now means *verified*: adjusters check the paperwork before paying, and the salvage partner still decides whether it is sufficient, so **problems are found before a claim looks finished** rather than after it closes. The guide, built collectively by the claims processors from administrators’ knowledge, joined new-cohort onboarding within weeks of being shared. More than two years later, supervisors still share it across all four offices.',
-    brief: { ...claimsInvestigation.brief!, result: 'Payment now waits for verification, so problems are found before a claim looks finished. The guide joined new-hire onboarding within weeks and, 2+ years on, supervisors still share it across all four offices.', evidence: 'My four-month exception log, walk-throughs with adjusters, administrative staff and the salvage partner, and administrator knowledge sessions.' },
+    brief: {
+      ...claimsInvestigation.brief!,
+      call: 'I traced exceptions across three departments and recommended verifying before paying. I brought administrators together to compare how they handled exceptions. We built a guide from those conversations.',
+      result: 'Leadership moved verification ahead of payment. Training clarified the change in practice. Four offices used the guide for more than two years. Its effect on rework was not measured.',
+      evidence: 'Claim notes, walk-throughs with adjusters, administrative staff and the salvage partner, and knowledge sessions with administrators.',
+    },
     status: { kind: 'in_use', label: 'In use 2+ years', evidence: 'practitioner_reported' },
     descriptor: 'Claims process evaluation, redesign and change enablement',
     figures: claimsInvestigation.figures!.map(figure => ({
@@ -82,7 +90,7 @@ const claims: Entry = {
         { option: 'Make administrators’ knowledge teachable', status: 'chosen', note: 'A parallel response: a guide, support training and onboarding, so fewer problems start.' },
       ],
       ownership: 'Management made the decision. The salvage partner still decides whether paperwork is sufficient, and adjusters release payment. I built the evidence and made the case, facilitated the knowledge sessions, and originated, organized and delivered the roadshow that took the guide to other teams. The guide itself was a collective effort with fellow claims processors.',
-      implementation: 'Adjusters verify the paperwork before payment. After management endorsed the guide, it joined new-cohort onboarding within weeks. I led the administrative part of onboarding in my office until a reorganization moved that responsibility to my supervisor; I still support it with occasional presentations and answers in person and by chat. Supervisors continue to share the guide across all four offices.',
+      implementation: 'Adjusters verify the paperwork before payment. Training now makes that expectation clearer. After management endorsed the guide, it joined new-cohort onboarding within weeks. I led the administrative part of onboarding in my office until a reorganization moved that responsibility to my supervisor; I still support it with occasional presentations and answers in person and by chat. Supervisors continue to share the guide across all four offices.',
       implications: [
         { kind: 'resource', text: 'The change moved an existing check earlier and turned knowledge staff already had into shared resources.' },
         { kind: 'observed_change', text: 'Problems are found before payment instead of after a claim looks finished.' },
@@ -92,8 +100,8 @@ const claims: Entry = {
     measurement: 'Nothing here was measured in a controlled way. The guide’s views are the document platform’s lifetime count, rounded down, as of December 2026; the years in use are my estimate. Two rework observations exist, but they cover different scopes, so neither is shown and they are never compared.',
     artifacts: claimsArtifacts,
     method: {
-      how: { tags: ['Exception log', 'Walk-throughs', 'Knowledge sessions'], note: 'I logged recurring exceptions, then walked the process with each group the handoff touched.' },
-      when: { tags: ['Four months of logging', 'Before the change'], note: 'The log ran for four months. No baseline was recorded before the change.' },
+      how: { tags: ['Claim notes', 'Walk-throughs', 'Knowledge sessions'], note: 'I traced recurring total-loss exceptions in claim notes and walked through the handoffs with the people involved.' },
+      when: { tags: ['Before the change'], note: 'The four-month study covered workload, interruptions, staffing, shipping and appointments. Tracing total-loss exceptions was a narrower inquiry. No rework baseline was recorded.' },
       who: { tags: ['Adjusters', 'Administrative staff', 'Salvage partner', 'Administrators'], note: 'Everyone who handled the paperwork, from first request to salvage review.' },
       learn: { tags: ['Descriptive', 'Process tracing'], note: 'It could show where and when problems surfaced. It could not measure rework, payment time or cost.' },
     },
@@ -101,7 +109,7 @@ const claims: Entry = {
       ...statement,
       ...(claimsLimitations[statement.id] ? { limitation: claimsLimitations[statement.id] } : {}),
       ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'These four offices are all of the offices in the state. Distribution and continued use, not measured effectiveness.' } : {}),
-      ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I began the work unassigned and kept a log of recurring exceptions over four months.', limitation: 'A working record, not a controlled measure.' } : {}),
+      ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I traced recurring paperwork exceptions through claim notes across three departments.', limitation: 'The four months describe the broader workload study. The individual claims do not establish how often an error occurred.' } : {}),
       evidenceIds: ['direct_observation', 'documented_outcome', 'measured_result'].includes(statement.kind) ? [caseEvidence.claims.id] : [],
     })),
   },

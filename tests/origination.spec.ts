@@ -60,7 +60,7 @@ test('admission fails closed: absent, unknown role or context, unknown or stale 
   expect(admitOriginSelection({ ...claims, authority: 'approved-by-claude' }, registry, 'public')).toEqual({ kind: 'ordinary', reason: 'no-authority' })
   // Only a decision the registry holds adopts a selection, and even then the source must still be current.
   const adopted = originRegistry(approved, new Set(['owner:probe']))
-  expect(admitOriginSelection({ ...claims, authority: 'owner:probe' }, adopted, 'public')).toEqual({ kind: 'origination', text: 'I began without an assignment. I kept a log of recurring exceptions', sourceRef: '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a@3#investigation' })
+  expect(admitOriginSelection({ ...claims, authority: 'owner:probe' }, adopted, 'public')).toEqual({ kind: 'origination', text: 'I began without an assignment. I traced recurring exceptions through claim notes', sourceRef: '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a@4#investigation' })
   expect(admitOriginSelection(withSource({ ...claims, authority: 'owner:probe' }, { revision: 2 }), adopted, 'public').kind).toBe('ordinary')
 })
 
