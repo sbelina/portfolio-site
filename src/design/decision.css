@@ -96,7 +96,7 @@
   }
   .pc-essay + .reading-stop .example-note { margin-inline:auto; }
   .example-note .example-key { font-weight:540; color:var(--signal); margin:0 0 .8rem; font-size:1rem; }
-  .example-note #two-answers { font:540 clamp(1.7rem,3vw,2.65rem)/1.12 var(--font-second); letter-spacing:-.045em; max-width:23ch; margin-block:.5rem 1.5rem; }
+  .example-note #two-answers-title { font:540 clamp(1.7rem,3vw,2.65rem)/1.12 var(--font-second); letter-spacing:-.045em; max-width:23ch; margin-block:.5rem 1.5rem; }
   .example-voices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1.25rem; }
   .example-note .example-voices p {
     margin:0; padding-inline-start:1rem; border-inline-start:2px solid var(--line);

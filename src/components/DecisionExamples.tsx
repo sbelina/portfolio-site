@@ -40,9 +40,9 @@ function TeachingCredit() {
 // stays independent. No form, answer storage, timer or analytics.
 export function TwoAnswers({ essay = false }: { essay?: boolean }) {
   return <ReadingStop name={essay ? 'essay-exercise' : 'trust-exercise'}>
-    <aside className="example-note" aria-labelledby="two-answers">
+    <aside className="example-note" id="two-answers" aria-labelledby="two-answers-title">
       <p className="example-key">New exercise · 1 minute · Invented example</p>
-      {React.createElement(essay ? 'h2' : 'h3', { id: 'two-answers' }, 'Can someone give you two different answers?')}
+      {React.createElement(essay ? 'h2' : 'h3', { id: 'two-answers-title' }, 'Can someone give you two different answers?')}
       <div className="example-voices">
         <p>“Was it easy to request help <em>and</em> get what you needed?”</p>
         <p>“I found the form in seconds. I’m still waiting for a reply.”</p>

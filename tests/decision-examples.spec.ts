@@ -43,6 +43,15 @@ test('a direct reader can use the exercise, compare the groupings, then return t
   await expect.poll(async()=>await go.evaluate(el=>el.getBoundingClientRect().y)).toBeLessThan(before-40)
 })
 
+test('the permanent exercise link arrives with its fictional status in view', async ({page}) => {
+  await page.goto(site+examples.exercise)
+  const exercise=page.locator('#two-answers')
+  await expect(exercise.locator('.example-key')).toHaveText(/New exercise.+Invented example/)
+  await expect(exercise.locator('.example-key')).toBeInViewport({ratio:0.95})
+  await expect(exercise.getByRole('heading')).toBeInViewport()
+  await expect(exercise.locator('details').first()).not.toHaveAttribute('open','')
+})
+
 test('the essay stays independent and its activity returns to a specific survey question', async ({page})=>{
   await page.goto(site+examples.essay)
   await expect(page.locator('#try-it-out')).toBeInViewport()
