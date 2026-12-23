@@ -48,6 +48,11 @@
   }
  },
  "candidateExcerpts": {
+  "C1-A-006": {
+   "file": "content/release/cases.ts",
+   "text": "I traced where problems surfaced and recommended checking earlier. **Leadership moved the check before payment.** Training now makes that expectation clearer.",
+   "previous_revision": "f739e2e"
+  },
   "C1-A-015": {
    "file": "scripts/seo.ts",
    "text": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",

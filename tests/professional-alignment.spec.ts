@@ -35,7 +35,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
       // PC-EMP-01 brings the employment actions and a first example ahead of the spiral.
-      expect(await page.locator('#employment-evidence a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/#blueprint', '/investigations/enterprise-ai/'])
+      expect(await page.locator('#employment-evidence a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/#blueprint', '/investigations/enterprise-ai/#proposals-title'])
       expect(await page.locator('#pc-hero-work a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['View résumé', '/resume/'], ['Experience', '/about/#about-history-title'], ['Email Sami', 'mailto:hello@sbelina.com']])
       await expect(page.locator('.hire-signature')).toHaveAttribute('href', '/about/')
       expect(await page.locator('.pc-spiral-copy a[href*="/lab/"]').count()).toBe(0)

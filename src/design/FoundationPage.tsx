@@ -1,3 +1,4 @@
+import { examples, ReadingStop, TwoAnswers } from '../components/DecisionExamples'
 import { CopyButton } from './CopyButton'
 import { Resume } from './Experience'
 import { changeInPlace, rememberReading, useReadingReturn } from '../components/localSelection'
@@ -92,6 +93,7 @@ function Practice({ example }: { example?: PracticeExample }) {
     {/* Read from the Claims case's approved record (practiceExampleOf), never written here: a copy kept on this page
         once outlived a correction to the case. */}
     <PracticeInMotion showStages example={example ? { ...example, href: publicPath(example.href) } : undefined}/>
+    <ReadingStop name="practice-example"><p className="example-next"><a href={publicPath(examples.exercise)}>Try separating two answers in one survey question</a></p></ReadingStop>
     <nav className="pc-ways" aria-label="Follow the practice">
       <a href="#practice-outputs-title">Trace the six stages</a>
       <a href="#methods-title">Find a method in use</a>
@@ -358,7 +360,7 @@ function Contact() {
         <label>Your name<input name="name" autoComplete="name" maxLength={100} required/></label>
         <label>Your email<input name="email" type="email" autoComplete="email" maxLength={200} required/></label>
         <label><span>Organization <span className="pc-contact-optional">(optional)</span></span><input name="organization" autoComplete="organization" maxLength={150}/></label>
-        {reason === 'employment' && <p id="pc-position-help">You can include a position title or posting URL in your message.</p>}
+        {reason === 'employment' && <p id="pc-position-help">What decision is your team trying to make? A general description is enough. Please leave out confidential details. You can include a position title or posting URL in your message.</p>}
         <label>{current.prompt}<textarea aria-describedby={reason === 'employment' ? 'pc-position-help' : undefined} name="message" rows={6} minLength={10} maxLength={5000} required/></label>
         {/* Left empty by people; bots that fill every field are refused (worker/contact.ts). */}
         <p className="pc-contact-trap" aria-hidden="true"><label>Leave this empty<input name="pc_hold" tabIndex={-1} autoComplete="off"/></label></p>
@@ -527,14 +529,15 @@ function WorkWithMe() {
 /** A Field Notes essay, published word for word from the author's manuscript. */
 function EssayPage({ essay }: { essay: Essay & { path: string } }) {
   const month = (value: string) => new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${value}-01T00:00:00Z`))
-  return <article className="pc-essay" aria-labelledby="essay-title">
+  return <><article className="pc-essay" aria-labelledby="essay-title">
     <p className="pc-kicker"><a href={publicPath('/writing/')}>Field Notes</a> · Essay</p>
     <h1 id="essay-title">{essay.title}</h1>
     <p className="pc-essay-subtitle">{essay.subtitle}</p>
     <p className="pc-essay-byline"><strong>{essay.author}</strong><br/>Originally written <time dateTime={essay.written}>{month(essay.written)}</time> · Revised <time dateTime={essay.revised}>{month(essay.revised)}</time></p>
-    {essay.blocks.map((block, index) => block.kind === 'h2' ? <h2 key={index}>{block.text}</h2> : <p key={index}><Stressed text={block.text}/></p>)}
+    {essay.blocks.map((block, index) => block.kind === 'h2' ? <h2 key={index} id={block.text === 'Try It Out' ? 'try-it-out' : undefined}>{block.text}</h2> : <p key={index}><Stressed text={block.text}/></p>)}
     <p className="pc-essay-back"><a className="pc-text-link" href={publicPath('/writing/')}>More Field Notes</a></p>
   </article>
+  {essay.path === '/writing/conjunction-conjecture/' && <TwoAnswers essay/>}</>
 }
 
 function SystemSpecimen({ enhanced, surface, setSurface }: { enhanced: boolean; surface: 'paper' | 'observatory'; setSurface: (value: 'paper' | 'observatory') => void }) {

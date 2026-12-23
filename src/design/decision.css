@@ -77,3 +77,53 @@
     .decision-path { display:none; }
   }
 }
+
+/* An activity sits beside its source. The two voices are legible in source
+   order, including when the reader is working in a narrow text column. */
+@layer pc-components {
+  .reading-stop { min-width:0; overflow-wrap:anywhere; }
+  .example-links, .example-next { display:flex; flex-wrap:wrap; gap:0 var(--space-5); align-items:baseline; }
+  .example-links { color:var(--muted); font-size:.96rem; }
+  .example-links a, .example-next a, .example-note summary, .experience-examples summary {
+    display:inline-flex; align-items:center; min-height:44px; text-decoration:underline;
+    text-underline-offset:.22em; cursor:pointer;
+  }
+  .example-links a:first-child, .example-next a { color:var(--signal); }
+  .example-note, .experience-examples {
+    border-block-start:1px solid var(--line);
+    max-width:68ch; margin-block:clamp(1.5rem,4vw,3rem); padding-block:var(--space-4);
+    line-height:1.55;
+  }
+  .pc-essay + .reading-stop .example-note { margin-inline:auto; }
+  .example-note .example-key { font-weight:540; color:var(--signal); margin:0 0 .8rem; font-size:1rem; }
+  .example-note #two-answers { font:540 clamp(1.7rem,3vw,2.65rem)/1.12 var(--font-second); letter-spacing:-.045em; max-width:23ch; margin-block:.5rem 1.5rem; }
+  .example-voices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1.25rem; }
+  .example-note .example-voices p {
+    margin:0; padding-inline-start:1rem; border-inline-start:2px solid var(--line);
+    font:475 clamp(1.14rem,1.75vw,1.45rem)/1.36 var(--font-second); letter-spacing:-.025em;
+  }
+  .example-note .example-voices p + p { border-color:var(--signal); }
+  .example-voices strong { display:block; margin-bottom:.5rem; }
+  .example-note dt { color:var(--signal); font-weight:550; }
+  .example-note dd { margin:0 0 .8em; }
+  .example-note summary, .experience-examples summary { color:var(--signal); font-weight:550; }
+  .example-note summary::after, .experience-examples summary::after { content:"+"; margin-inline-start:.75em; }
+  .example-note[open] > summary::after, .example-note details[open] > summary::after, .experience-examples[open] > summary::after { content:"−"; }
+  .example-note .example-credit { font-size:.96rem; color:var(--muted); max-width:60ch; }
+  .example-meeting { margin-block:.75rem; }
+  .trust-reading .study-lead { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:baseline; font-size:clamp(1.12rem,2.5vw,1.85rem); overflow-wrap:anywhere; }
+  .trust-reading .study-lead em { padding-inline-start:.65rem; border-inline-start:1px solid var(--line); }
+  @media screen {
+    .print-address, .print-question { display:none; }
+  }
+  @media print {
+    .example-links a,.example-next a,.example-note summary,.experience-examples summary { min-height:0; }
+    .example-links a { display:none; }
+    .example-links .print-address, .example-links a:has(.print-address) { display:block; color:inherit; }
+    .example-links a span:first-child, .example-note summary::after { display:none; }
+    .example-note,.example-note .example-voices p,.example-note .example-key,.example-note summary,.example-credit { color:inherit; }
+    .example-voices,.example-note dl div,.print-question,.example-links { break-inside:avoid; }
+    .example-note { max-width:none; }
+    .example-note::details-content,.example-note details::details-content,.response-table::details-content { content-visibility:visible; display:block; }
+  }
+}

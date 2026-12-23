@@ -26,8 +26,8 @@ export function changeInPlace(control: HTMLElement, update: () => void, replacem
 }
 
 // Only a same-site link's position and the indices of open disclosures on this
-// history entry. Never retain visitor text, location or a browsing trail.
-export function rememberReading(event: React.MouseEvent<HTMLElement>) {
+// history entry, plus the optional choice of an invented example. No visitor text or browsing trail.
+export function rememberReading(event: React.MouseEvent<HTMLElement>, example?: {pair: [boolean, boolean]} | {request: number}) {
   if (!plainActivation(event)) return
   const link = (event.target as Element).closest('a')
   if (!(link instanceof HTMLAnchorElement) || link.target || link.origin !== location.origin || link.pathname === location.pathname) return
@@ -35,7 +35,7 @@ export function rememberReading(event: React.MouseEvent<HTMLElement>) {
   const open = Array.from(scope.querySelectorAll('details')).flatMap((item, n) => item.open ? [n] : [])
   // A comparison and the featured story can link to the same case.
   const index = Array.from(scope.querySelectorAll('a[href]')).indexOf(link)
-  const readingPoint = { scope: scope.dataset.readingScope, index, href: link.getAttribute('href'), top: top(link), open }
+  const readingPoint = { scope: scope.dataset.readingScope, index, href: link.getAttribute('href'), top: top(link), open, example }
   history.replaceState({ ...history.state, readingPoint }, '')
 }
 
@@ -99,7 +99,7 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
           align(node, target)
         })
         layout = observer
-        document.querySelectorAll('.pc-header, .pc-hero, .hire').forEach(el => observer.observe(el))
+        document.querySelectorAll('.pc-header, .pc-hero, .hire, .reading-entry-header, .pc-discovery, .decision-study').forEach(el => observer.observe(el))
       })
     })
     return stop

@@ -16,7 +16,7 @@ export function HiringOpening({ spiral, reading }: { spiral: SpiralData; reading
         <span className="pc-identity-role">{professionalIdentity}</span>
       </p>
       <p className="hire-place">{location} · <a href={publicPath('/contact/?reason=employment')}>{availability}</a></p>
-      <p className="hire-intro">I investigate why problems persist across people, processes and technology, then help organizations determine what to change.</p>
+      <p className="hire-intro">I investigate whether the information organizations use to make decisions accurately represents the conditions people experience, and develop ways to close the gaps.</p>
       <nav id="pc-hero-work" aria-label="Employment">
         <a href={publicPath('/resume/')}>View résumé</a>
         <a href={publicPath('/about/#about-history-title')}>Experience</a>
@@ -24,9 +24,9 @@ export function HiringOpening({ spiral, reading }: { spiral: SpiralData; reading
       </nav>
       <ul id="employment-evidence" tabIndex={-1}>
         <li id="pc-hero-proof"><a href={publicPath('/investigations/claims-operations/#blueprint')}>Business analysis <span>Service blueprint <ExternalArrow/></span></a>
-          I traced claims paperwork errors across <strong>three departments</strong> and recommended an earlier check. Leadership moved verification ahead of payment.</li>
-        <li><a href={publicPath('/investigations/enterprise-ai/')}>AI strategy and facilitation <span>Enterprise AI <ExternalArrow/></span></a>
-          I identified eight <strong>shared challenges</strong> across 38 AI proposals and coached teams during the innovation sprint.</li>
+          Delivery confirmed arrival. Could we pay? I traced exceptions across <strong>three departments</strong> and recommended checking earlier. Leadership moved verification ahead of payment.</li>
+        <li><a href={publicPath('/investigations/enterprise-ai/#proposals-title')}>AI strategy and facilitation <span>Enterprise AI <ExternalArrow/></span></a>
+          Which teams could work together? I led the synthesis of 38 AI proposals into eight <strong>shared challenges</strong> and coached a combined team.</li>
       </ul>
 
     </div>

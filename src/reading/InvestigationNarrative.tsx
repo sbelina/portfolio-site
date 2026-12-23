@@ -120,8 +120,8 @@ export function CaseGlance({ brief, sources = [], claims }: { claims?: boolean; 
   return <section className="investigation-glance pc-short-read" aria-labelledby="investigation-glance-title">
     <h2 id="investigation-glance-title" className="pc-short-read-title"><span className="pc-short-read-rule" aria-hidden="true"/>The short read</h2>
     {claims && <div className="rule-comparison">
-      <p><strong>Former rule</strong> <span>Delivery</span> → <b>Payment</b> → Verification</p>
-      <p><strong>Adopted rule</strong> <span>Verification</span> + pickup → <b>Payment</b></p>
+      <p><strong>Earlier practice</strong> <span>Delivery</span> → <b>Payment</b> → Verification</p>
+      <p><strong>Revised practice</strong> <span>Verification</span> + pickup → <b>Payment</b></p>
       <div className="rule-links"><a href="#blueprint">Compare the service blueprint</a> · <a href="#checkpoint-title">Move the checkpoint</a></div>
     </div>}
     <ol className="pc-short-read-list">{points.map(([term, detail], index) => <li key={term}>
@@ -208,6 +208,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     {narrative.artifacts?.length ? <CaseArtifacts artifacts={narrative.artifacts}/> : null}
     {narrative.differently ? <section id="differently" className="investigation-question investigation-differently"><h2>What I’d do differently</h2><p><Stressed text={narrative.differently}/></p></section> : null}
     {hasCaveats ? <section id="how-i-know" className="investigation-how-i-know" aria-labelledby="how-i-know-title"><h2 id="how-i-know-title">How I know</h2>
+      {slug === 'civic-service' && <p>My role is a firsthand account. <a href="https://www.valleyweeklyllc.com/ValleyWeekly10022020V7N4.pdf#page=4">The Valley Weekly, 2 October 2020, page 4 (PDF)</a> lists Vote Huntsville for voting information. The <a href="https://cfgreateratlanta.org/2020/10/05/vote-your-voice-second-round/">grant announcement</a> names United Women of Color as the recipient. Neither identifies my individual contribution.</p>}
       {caveats.map(([key, label]) => narrative[key] ? <section key={key}><h3>{label}</h3>{passage(key, label)}</section> : null)}
       {loose.length ? <section className="evidence-list"><h3>Other statements and their limits</h3><ul>{loose.map(statement=><li key={statement.id}>
         <strong>{kindLabels[statement.kind]}</strong><p><Stressed text={statement.text}/></p>

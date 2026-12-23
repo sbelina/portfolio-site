@@ -1,3 +1,4 @@
+import { examples, ReadingStop } from '../components/DecisionExamples'
 import { ExperienceSummary } from './Experience'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, isMethodAnchor, methodAnchor, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
@@ -197,6 +198,12 @@ export function CareerThread() {
     <p className="pc-positioning-differentiator">{differentiator.lead} <strong>{differentiator.turn}</strong></p>
     <p className="pc-career-lead">One record of the work, in two views: by time, in the employment each item belongs to, and by method, grouped by the move each shows. Employers are described rather than named.</p>
     <ExperienceSummary/>
+    <ReadingStop name="experience-examples"><details className="experience-examples">
+      <summary>Teaching, speaking and facilitation in practice</summary>
+      <p>As a guest speaker and mentor, I worked with students balancing personalization, privacy and equity. A related question in <a href={publicPath(examples.trust)}>customer research</a> is what a person’s answer can actually tell us.</p>
+      <p>I spoke about inclusive design, accessibility and innovation. In a separate <a href={publicPath('/investigations/accessibility-ai/#review-map')}>accessibility experiment</a>, a developer identified a distinction that still needed human review.</p>
+      <p>I led proposal synthesis and coached a combined team in an innovation sprint. <a href={publicPath(examples.proposals)}>See how I tested a grouping</a>.</p>
+    </details></ReadingStop>
     <p className="pc-career-key"><strong>Upstream</strong> marks an outcome traced back to its conditions; <strong>downstream</strong> marks an existing capability traced forward to a possibility, with how far it got.</p>
     {enhanced ? <div className="pc-career-switch" role="group" aria-label="Show the career">
       {(['time', 'method'] as const).map(option => <button key={option} type="button" aria-pressed={view === option} onClick={() => choose(option)}>{option === 'time' ? 'By time' : 'By method'}</button>)}

@@ -1,0 +1,87 @@
+import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { readFile } from 'node:fs/promises'
+import { examples } from '../src/components/DecisionExamples'
+
+const site = 'http://127.0.0.1:4175'
+test.use({ viewport:{width:390,height:710}, reducedMotion:'reduce' })
+
+test('the workload timeframe never travels to an exception log', async () => {
+  const published = await readFile('dist/public-content.json','utf8')
+  expect(published).toContain('The four-month study covered workload, interruptions, staffing, shipping and appointments')
+  expect(published).not.toMatch(/four.month exception log|four months of logging|log ran for four months|exceptions over four months|led the change that moved/i)
+  expect(published).toContain('recommended verifying before paying')
+  expect(published).toContain('Its effect on rework was not measured')
+})
+
+test('a direct reader can use the exercise, compare the groupings, then return to the same example', async ({page}) => {
+  await page.goto(site+examples.trust)
+  const study=page.locator('.trust-reading')
+  await study.getByLabel('Disagree',{exact:true}).check()
+  await study.getByLabel('Strong',{exact:true}).check()
+  const start=page.locator('[data-reading-scope="trust-exercise"]')
+  await start.locator('summary').first().press('Enter')
+  await expect(start.getByText('Resolution',{exact:true})).toBeVisible()
+  const go=start.getByText('What if different requests hide the same need?')
+  await go.evaluate(el => el.scrollIntoView({block:'center'}))
+  await go.focus()
+  const before=await go.evaluate(el=>el.getBoundingClientRect().y)
+  await go.press('Enter')
+  await expect(page).toHaveURL(site+examples.proposals)
+  await expect(page.locator('#proposals-title')).toBeInViewport()
+  const example=page.locator('[data-reading-scope="shared-need"]')
+  await example.getByText('Compare the needs').press('Enter')
+  await expect(example.getByText(/restricted routing/)).toBeVisible()
+  await expect(example.getByRole('link')).toHaveAttribute('href', examples.trust)
+  await page.goBack()
+  await expect(go).toBeFocused({timeout:10000})
+  await expect(study.getByLabel('Disagree',{exact:true})).toBeChecked()
+  await expect(study.getByLabel('Strong',{exact:true})).toBeChecked()
+  await expect(start.getByText('Resolution',{exact:true})).toBeVisible()
+  await expect.poll(async()=>Math.abs(await go.evaluate(el=>el.getBoundingClientRect().y)-before)).toBeLessThanOrEqual(1.1)
+  await page.keyboard.press('PageDown')
+  await expect.poll(async()=>await go.evaluate(el=>el.getBoundingClientRect().y)).toBeLessThan(before-40)
+})
+
+test('the essay stays independent and its activity returns to a specific survey question', async ({page})=>{
+  await page.goto(site+examples.essay)
+  await expect(page.locator('#try-it-out')).toBeInViewport()
+  const lesson=page.locator('[data-reading-scope="essay-exercise"]')
+  await expect(lesson).toHaveCount(1)
+  await expect(page.locator('.pc-essay .example-note')).toHaveCount(0)
+  await lesson.locator('summary').press('Enter')
+  await expect(lesson.getByText('Context',{exact:true})).toBeVisible()
+  expect((await new AxeBuilder({page}).include('.example-note').analyze()).violations.map(x=>x.id)).toEqual([])
+  const link=lesson.locator('a[href*="brand-research"]')
+  await link.press('Enter')
+  await expect(page).toHaveURL(site+examples.trust)
+  await expect(page.locator('#ask-differently-title')).toBeInViewport()
+  await page.goBack()
+  await expect(link).toBeFocused({timeout:10000})
+  await expect(lesson.getByText('Resolution',{exact:true})).toBeVisible()
+})
+
+test('the three examples retain contribution, alternatives, permalinks and hiring routes without scripts', async ({browser})=>{
+  const page=await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:568}})
+  try {
+    for (const [item,credit] of [['claims','Leadership moved verification'],['trust','partner fielded'],['proposals','innovation team owned']] as const) {
+      await page.goto(site+examples[item])
+      const section=page.locator('.decision-study')
+      await expect(section).toContainText(credit)
+      await expect(section.locator('.example-links').first().getByText('Permanent link')).toHaveAttribute('href',examples[item])
+      await expect(section.locator('a[href^="mailto:"]').first()).toBeVisible()
+      await expect(section.locator('a[href="/resume/"]').first()).toBeVisible()
+      if(item==='claims'){
+        await section.locator('#decision-memo summary').press('Enter')
+        await expect(section.locator('#decision-memo')).toContainText('Several changes overlapped')
+      }
+      if(item==='trust'){
+        await section.locator('.example-meeting summary').first().press('Enter')
+        await expect(section.locator('.example-meeting')).toContainText('Last minute')
+        await expect(section.locator('a[href*="conjunction-conjecture"]')).toHaveAttribute('href', examples.essay)
+        await expect(section.locator('.response-table tbody tr')).toHaveCount(4)
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    }
+  } finally { await page.close() }
+})
