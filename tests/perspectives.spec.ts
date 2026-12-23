@@ -122,7 +122,7 @@ test('the finding keeps its qualification and an independent relationship open a
   const access = page.locator('.pc-int-access')
   await access.getByText('What the investigation recorded').press('Enter')
   const statement = access.locator('.pc-int-claim').first()
-  await expect(statement.locator('summary')).toContainText('A working record, not a controlled measure.')
+  await expect(statement.locator('summary')).toContainText('The four months describe the broader workload study. The individual claims do not establish how often an error occurred.')
   await statement.locator('summary').press('Enter')
   await expect(statement.locator('.pc-int-source').first()).toBeVisible()
   await access.locator('#question summary').press('Enter')
