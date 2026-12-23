@@ -130,7 +130,7 @@ async function open(browser: Browser, options: BrowserContextOptions = {}) {
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
   return { context, page, errors }
 }
-const route = '/system/living-spiral/'
+const route = '/system/compositions/encounter/'
 const words = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 test('without JavaScript: every surface in three treatments with the same words; only proposals carry the origination role; the band is as published', async ({ browser }) => {
@@ -138,6 +138,7 @@ test('without JavaScript: every surface in three treatments with the same words;
     const { context, page, errors } = await open(browser, { viewport, javaScriptEnabled: false })
     try {
       await page.goto(`${origin}${route}`)
+      await page.locator('details:has(> #origination) > summary').click()
       const study = page.locator('#origination')
       await expect(study.locator('.pc-origination-surface')).toHaveCount(studySurfaces.length)
       for (const surface of studySurfaces) {
@@ -154,7 +155,11 @@ test('without JavaScript: every surface in three treatments with the same words;
         await expect(cells.nth(2).locator('.pc-origin'), surface.id).toHaveCount(0)
         await expect(cells.nth(1).locator('.pc-origin'), surface.id).toHaveCount(1)
       }
-      // The band above shows the published H1 until a reader chooses otherwise.
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      // The dedicated spiral keeps the published H1 without the editorial comparison.
+      await page.goto(`${origin}/system/living-spiral/`)
+      await expect(page.locator('section#origination, .pc-spiral-built, h2#pc-spiral-history, h2#pc-spiral-open')).toHaveCount(0)
+      await expect(page.locator('.pc-spiral-bookmark:visible')).toHaveCount(0)
       await expect(page.locator('#pc-spiral-title .pc-accent')).toHaveText('possible')
       await expect(page.locator('.pc-spiral-band .pc-origin')).toHaveCount(0)
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -170,6 +175,7 @@ test('live: the band shows each treatment of the hero; the ground switches; the 
     // The controls are below the band. Let the header compact before WebKit hit-tests the click.
     await expect(page.locator('.pc-spiral-canvas')).toBeVisible()
     await page.evaluate(async () => { await document.fonts.ready })
+    await page.locator('details:has(> #origination) > summary').click()
     const controls = page.locator('.pc-origination-controls')
     const phrase = controls.getByRole('button', { name: copy.heroOptions['origination-span'] })
     await phrase.evaluate(button => button.scrollIntoView({ block: 'center', behavior: 'instant' }))

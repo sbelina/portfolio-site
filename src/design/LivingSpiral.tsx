@@ -526,11 +526,7 @@ export function SpiralEntrance({ spiral, band, home, introduction, controls, rea
   )
 }
 
-/**
- * The specimen page (/system/living-spiral/, noindex): the band as the homepage entrance could carry it (identity,
- * Sami Belina's headline, the two actions and the spiral), then the reading alternative, how it is built, the origination study
- * (PC-WD-04 Structural Revision v3 §3.3), the decision history and what is still open. Only the study exposes the comparison controls.
- */
+/** The dedicated spiral ends with its accessible reading. Editorial studies belong to the comparison. */
 export function SpiralSpecimen({ data }: { data?: SpiralData }) {
   const spiral = data ?? { caseCount: 0, paths: [] }
   // The band as built unless Specimen A or the origination study composes it otherwise, live.
@@ -551,8 +547,18 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
       <a className="pc-text-link" href="#entanglement">Investigate a crossing from another angle ↓</a>
     </section> : null}
     {spiral.encounter ? <ProjectionStudy/> : null}
-    <SpiralReading data={spiral}/>
-    <ConstructionNotes compact={spiral.encounter}>
+    {spiral.encounter ? <SpiralReading data={spiral}/> : <>
+      <details className="pc-spiral-text">
+        <summary>Read the destinations and paths</summary>
+        <SpiralReading data={spiral}/>
+      </details>
+      {/* Preserve old study bookmarks without including the studies on the spiral page. */}
+      {['origination', 'pc-origination-title', 'pc-spiral-built', 'pc-spiral-history', 'pc-spiral-open'].map(id =>
+        <a key={id} id={id} className="pc-spiral-bookmark" href={publicPath(foundationPages.encounter.path + '#' + id)}>Open this section in the comparison</a>
+      )}
+    </>}
+    {spiral.encounter && <details className="pc-spiral-studies">
+      <summary>Construction, editorial choices and open questions</summary>
       <section className="pc-section" aria-labelledby="pc-spiral-built">
         <h2 id="pc-spiral-built"><Stressed text={spiralCopy.built.title} heading/></h2>
         <dl className="pc-spiral-built">{spiralCopy.built.items.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
@@ -566,15 +572,8 @@ export function SpiralSpecimen({ data }: { data?: SpiralData }) {
         <h2 id="pc-spiral-open"><Stressed text={spiralCopy.open.title} heading/></h2>
         <ul>{spiralCopy.open.items.map(item => <li key={item}>{item}</li>)}</ul>
       </section>
-    </ConstructionNotes>
+    </details>}
   </>
-}
-
-function ConstructionNotes({ compact, children }: { compact?: boolean; children: React.ReactNode }) {
-  return compact ? <details className="pc-spiral-studies">
-    <summary>Construction, editorial choices and open questions</summary>
-    {children}
-  </details> : <>{children}</>
 }
 
 /** The band as a whole (Specimen A): the introduction, how the H1 is set, the figure's material and the labels. */
