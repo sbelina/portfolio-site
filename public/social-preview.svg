@@ -1,27 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
   <title id="title">Producing Curiosity — Sami Belina, Applied Research &amp; Systems Strategy</title>
-  <desc id="description">I investigate what exists to discover what else is possible. Increasing understanding, effectiveness, and adaptability in complex systems. Applied research, process and service design, technology assessment, and change enablement. Test. Show. Enable. Temporary typographic asterisk pending final owner artwork.</desc>
-  <!-- Colours mirror src/design/tokens.css (tests/palette.spec.ts); scripts/render-social-preview.ts renders the PNG with the live tokens and the site's fonts. -->
+  <desc id="description">I investigate what exists to discover what else is possible. A luminous spiral opens out across graphite.</desc>
   <style>
-    .paper { fill: #e6e4e0 } .ink { fill: #15191b } .muted { fill: #50565a } .signal { fill: #a3360e } .line { stroke: #6c7376 }
-    text { font-family: 'Spline Sans', 'Spline Sans Variable', Arial, sans-serif } .head { font-family: 'Montserrat', 'Montserrat Variable', Arial, sans-serif }
+    .paper { fill: #15191b } .ink { fill: #e8e6e1 } .signal { fill: #ff9468 }
+    text { font-family: 'Spline Sans', 'Spline Sans Variable', Arial, sans-serif }
+    .head, .head text { font-family: 'Montserrat', 'Montserrat Variable', Arial, sans-serif }
   </style>
+  <defs>
+    <linearGradient id="veil">
+      <stop offset="46%" stop-color="#15191b"/>
+      <stop offset="69%" stop-color="#15191b" stop-opacity=".97"/>
+      <stop offset="79%" stop-color="#15191b" stop-opacity=".08"/>
+    </linearGradient>
+  </defs>
   <rect class="paper" width="1200" height="630"/>
+  <image href="/art/spiral/inquiry.svg" x="604" y="-8" width="730" height="633"/>
+  <rect width="1200" height="630" fill="url(#veil)"/>
   <g class="ink" transform="translate(310 0)">
-    <text y="74" font-size="34" font-weight="600"><tspan class="signal">*</tspan> Producing Curiosity</text>
-    <text y="117" font-size="22"><tspan class="ink">Sami Belina</tspan><tspan class="muted"> · Applied Research &amp; Systems Strategy</tspan></text>
-    <g class="head" font-size="45" font-weight="500" letter-spacing="-1">
-      <text y="205">I investigate what exists</text>
-      <text y="261">to <tspan class="signal">discover</tspan> what else</text>
-      <text y="317">is possible.</text>
+    <text y="87" font-size="30" font-weight="600"><tspan class="signal">* </tspan>Producing Curiosity</text>
+    <text class="head" y="221" font-size="79" font-weight="600" letter-spacing="-4">Sami Belina</text>
+    <text class="signal" y="276" font-size="31" font-weight="540">Applied Research &amp; Systems Strategy</text>
+    <g class="head" font-size="43" font-weight="475" letter-spacing="-2.4">
+      <text y="390">I investigate <tspan font-style="italic">what exists</tspan></text>
+      <text y="445">to discover</text>
+      <text y="500" font-style="italic">what else is possible.</text>
     </g>
-    <g class="muted" font-size="24">
-      <text y="382">Increasing understanding, effectiveness,</text>
-      <text y="414">and adaptability in complex systems.</text>
-    </g>
-    <path class="line" d="M0 458H580"/>
-    <text class="muted" y="501" font-size="22">Applied research · Process &amp; service design ·</text>
-    <text class="muted" y="532" font-size="22">Technology assessment · Change enablement</text>
-    <text y="588" font-size="24" font-weight="600">Test. Show. Enable.</text>
   </g>
 </svg>

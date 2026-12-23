@@ -38,3 +38,18 @@ test('password-protected and unindexed pages carry no structured data', async ()
     try { expect(graph(await readFile(file, 'utf8'))).toEqual([]) } catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error }
   }
 })
+
+test('Messages gets the current Home PNG under a content-specific URL while old links still work', async () => {
+  const { createHash } = await import('node:crypto')
+  const home = await readFile('dist/index.html', 'utf8')
+  const card = await readFile('public/social-preview.png')
+  const digest = createHash('sha256').update(card).digest('hex').slice(0, 16)
+  const path = '/social/social-preview.' + digest + '.png'
+  expect(meta(home, 'og:image')).toBe('https://producingcuriosity.com' + path)
+  expect(meta(home, 'twitter:image')).toBe(meta(home, 'og:image'))
+  expect(meta(home, 'og:image:alt')).toContain('spiral')
+  expect(meta(home, 'twitter:image:alt')).toBe(meta(home, 'og:image:alt'))
+  for (const address of [path, '/social-preview.png']) {
+    expect((await readFile('dist' + address)).equals(card)).toBe(true)
+  }
+})

@@ -1,3 +1,4 @@
+import { socialImagePath } from './social-images'
 import { hiddenWork } from '../src/experiments/hidden-work/content'
 import { conjunctionConjecture as essay } from '../src/content/essays/conjunction-conjecture'
 import { foundationPages } from '../src/content/site-map'
@@ -15,7 +16,7 @@ export const homeTitle = `Sami Belina — ${professionalIdentity}`
 const homeHeadlineText = plainText(spiralHeadline)
 /** A concise description. Search engines may select another passage. */
 export const homeDescription = 'Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.'
-const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} Test. Show. Enable.`
+const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} A luminous spiral opens out across graphite.`
 // Share the same public strings between the PNG renderer and its text equivalent.
 function card(slug: string, label: string, title: string, line: string) {
   return { path: `/social/${slug}.png`, label, title, line, alt: [siteName, label, title, line, 'Sami Belina'].join(' · ') }
@@ -59,6 +60,7 @@ export type JsonLd = Record<string, unknown>
 
 export function seoHead({ title, description, route, indexable, website = false, jsonLd = [], image }: { title: string; description: string; route?: string; indexable: boolean; website?: boolean; jsonLd?: JsonLd[]; image?: { path: string; alt: string } }) {
   if (route) canonicalUrl(route)
+  const imageUrl = siteOrigin + (image?.path ?? socialImagePath('/social-preview.png'))
   const canonical = route ? siteOrigin + publicPath(route) : undefined
   const meta = (name: string, value: string, property = false) => `<meta ${property ? 'property' : 'name'}="${name}" content="${escapeAttribute(value)}" />`
   const head = [
@@ -66,8 +68,8 @@ export function seoHead({ title, description, route, indexable, website = false,
     meta('robots', indexable && publicBase() === '/' ? 'follow' : 'noindex, follow'),
     ...(canonical ? [`<link rel="canonical" href="${escapeAttribute(canonical)}" />`, meta('og:url', canonical, true)] : []),
     meta('og:type', jsonLd.some(node => node['@type'] === 'Article') ? 'article' : 'website', true), meta('og:site_name', siteName, true), meta('og:title', title, true), meta('og:description', description, true),
-    meta('og:image', `${siteOrigin}${image?.path ?? '/social-preview.png'}`, true), meta('og:image:type', 'image/png', true), meta('og:image:width', '1200', true), meta('og:image:height', '630', true), meta('og:image:alt', image?.alt ?? imageAlt, true),
-    meta('twitter:card', 'summary_large_image'), meta('twitter:title', title), meta('twitter:description', description), meta('twitter:image', `${siteOrigin}${image?.path ?? '/social-preview.png'}`), meta('twitter:image:alt', image?.alt ?? imageAlt),
+    meta('og:image', imageUrl, true), meta('og:image:type', 'image/png', true), meta('og:image:width', '1200', true), meta('og:image:height', '630', true), meta('og:image:alt', image?.alt ?? imageAlt, true),
+    meta('twitter:card', 'summary_large_image'), meta('twitter:title', title), meta('twitter:description', description), meta('twitter:image', imageUrl), meta('twitter:image:alt', image?.alt ?? imageAlt),
   ]
   if (website && indexable && publicBase() === '/') {
     const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
