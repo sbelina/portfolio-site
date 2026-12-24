@@ -30,5 +30,7 @@ test('default production output contains no local fixtures or private drafts', a
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain('I help organizations catch problems <em class="pc-accent">early</em> and fix the real cause.')
   expect(home).toContain('Test. Show. Enable.')
+  expect(home).toContain('<p class="hire-intro">I investigate whether the information organizations use to make decisions accurately represents the conditions people experience, and develop ways to close the gaps.</p>')
+  expect(home).toContain('I investigate <em>what exists</em> to discover <em>what else is possible.</em>')
   expect(home).not.toContain('I swim upstream toward the problem.')
 })

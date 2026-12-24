@@ -55,8 +55,9 @@
   },
   "C1-A-015": {
    "file": "scripts/seo.ts",
-   "text": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",
-   "previous_revision": "3e8228e"
+   "text": "Sami Belina investigates how well the information organizations use for decisions reflects what people experience and develops ways to close the gaps.",
+   "previous_candidate": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",
+   "previous_revision": "06dfff3"
   },
   "C1-A-017": {
    "file": "public/social-preview.svg",

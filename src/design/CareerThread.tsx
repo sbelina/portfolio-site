@@ -23,9 +23,9 @@ const frames: Record<View, string> = {
 }
 
 // These three entries explicitly document what colleagues did with the work.
-// Keep the attribution in the emphasized clause and both readings identical.
+// The guide’s adoption is the final sentence. In the other records it is the second clause.
 function Contribution({ record }: { record: CareerRecord }) {
-  const split = record.text.indexOf('; ')
+  const split = record.id === 'claims-guide' ? record.text.lastIndexOf('. ') : record.text.indexOf('; ')
   if (split < 0 || !['claims-guide', 'operational-automation', 'storm-workflow'].includes(record.id)) return record.text
   return <>{record.text.slice(0, split + 2)}<strong className="pc-record-use">{record.text.slice(split + 2)}</strong></>
 }

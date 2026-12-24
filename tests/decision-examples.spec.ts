@@ -101,3 +101,16 @@ test('the three examples retain contribution, alternatives, permalinks and hirin
     }
   } finally { await page.close() }
 })
+
+test('all registered static readings keep the scope and authority of the Claims evidence', async () => {
+  const { routes } = JSON.parse(await readFile('dist/route-manifest.json','utf8'))
+  const evidence = 'My four-month workload study, examination of recurring documentation exceptions, walkthroughs with adjusters, administrative staff and the salvage partner, and knowledge-sharing sessions with administrators.'
+  for (const route of routes) {
+    const raw = await readFile('dist' + route + 'index.html','utf8')
+    const text = raw.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')
+    expect(text,route).not.toMatch(/four[\s‑-]month (?:exception log|total.loss|documentation investigation)|log ran for four months|exceptions over four months|leadership required verification|led the change that moved verification|I investigate why problems persist across people/i)
+    if (['/', '/investigations/', '/investigations/claims-operations/'].includes(route)) {
+      expect(raw.includes(evidence),route).toBe(true)
+    }
+  }
+})
