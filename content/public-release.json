@@ -4,14 +4,14 @@
   "note": "Prepared for owner review. This approval takes effect only when the owner merges the pull request that adds it to main; an agent never merges it on its own. Any change to an approved record stops the build until a new release is prepared and approved.",
   "manifest": {
     "schemaVersion": 1,
-    "releaseId": "76ba62f3-53ee-430b-af07-ccdf1ea57649",
-    "applicationRevision": "c0e5a9283e7bdf765a4074638b2e99a9d69a6f67",
-    "contentRevision": "c0e5a9283e7bdf765a4074638b2e99a9d69a6f67",
+    "releaseId": "02624c57-3c0b-4f86-a235-df97745525d7",
+    "applicationRevision": "a355c7ef381feeacec63f2fb693fa667e7163119",
+    "contentRevision": "7fa1ba5c187d9447182d8032400b2541494ee135",
     "entries": [
       {
         "id": "6c2f9e3e-23c0-4362-ada4-7d18a6ed998a",
-        "revision": 4,
-        "digest": "be37dc55243af766b9d385082285ec8fbf77d0c589497511d2c47c2e207704ce"
+        "revision": 5,
+        "digest": "1a1eef89cf1467fee7084fad43f7e03a42e02252747096088ef814e83f00fa4e"
       },
       {
         "id": "4c5ececa-e308-4a31-9566-b3cd2fc7a0b2",
@@ -106,8 +106,8 @@
     "aliases": []
   },
   "approval": {
-    "candidateDigest": "0dbdcb924982f45c952906bd430b244ce303d051c7b3b3296b337c73ccf403b5",
+    "candidateDigest": "a933d819addc9ee497c33d8b50365c25cf386b80e6f81643a276ccb710568a88",
     "approvedBy": "Sami Belina, by merging the pull request that adds this release to main",
-    "approvedAt": "2026-12-23T03:17:29.405Z"
+    "approvedAt": "2026-12-24T17:09:38.425Z"
   }
 }
