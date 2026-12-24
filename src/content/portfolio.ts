@@ -8,7 +8,7 @@ export const artifacts: Partial<Record<string, Artifact>> = {
     question: 'When can a missing detail still stop payment?',
     anchor: 'blueprint', label: 'Service blueprint', next: 'accessibility-ai', bridge: 'When could a different kind of review happen?',
     task: 'trace a recurring error across teams and find where an earlier check could catch it',
-    invite: ['I traced exceptions across three departments and recommended an earlier check. Leadership moved verification ahead of payment.', 'See when the check moved'],
+    invite: ['I traced total-loss documentation problems across three departments and recommended an earlier check. Leadership moved verification ahead of payment.', 'See when the check moved'],
   },
   'accessibility-ai': {
     question: 'What still needs a human review?',

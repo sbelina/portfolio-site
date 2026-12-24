@@ -10,7 +10,7 @@ type Study = { slug: string; labels: [string, string]; reading: string; contribu
 const studies: Record<PracticeAreaId, Study> = {
   'process-evaluation': {
     slug: 'claims-operations', labels: ['Verify the file', 'Release payment'],
-    contribution: 'I traced paperwork problems across three departments and recommended checking earlier. Leadership moved verification ahead of payment.',
+    contribution: 'I traced total-loss paperwork problems across three departments and recommended checking earlier. Leadership moved verification ahead of payment.',
     reading: 'The loop traces a recurring problem back to the check that moved ahead of payment.',
   },
   'technology-assessment': {

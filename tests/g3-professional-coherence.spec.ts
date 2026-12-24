@@ -74,7 +74,7 @@ test('the career, Practice, the case roles and search say what the case records 
   const telematics = await html('/investigations/telematics/')
   // Management chose to move the check; the record says I built the evidence and made the case.
   expect(about).not.toContain('moved where verification happens')
-  expect(about).toContain('built the evidence and made the case for verifying before payment, which leadership chose')
+  expect(about).toContain('Initiated a four-month study of administrative workload in claims. Traced total-loss documentation problems across three departments and recommended earlier verification. Leadership moved the check before payment')
   // Two adoption scopes, never merged.
   expect(about).toContain('four peers adopted the purchasing workflow, and they, a supervisor and a manager adopted the text shortcuts')
   // The audio was unreliable, not absent; search titles and descriptions included.

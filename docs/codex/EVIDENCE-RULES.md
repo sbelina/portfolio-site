@@ -110,3 +110,13 @@ From the owner's evidence directive of 9 December ([public record](DEC-09-EVIDEN
 - **Consumer-technology employment:** one continuous employment with assignments listed under it. Don't infer dates of retail work after the last assignment, and don't present the assignments as separate jobs.
 - **Degree:** completed 2016. The start year stays off the site until it has a source.
 - **Enterprise AI:** the owner's 23 November wording (two ideas, one combined team) stands over “led the largest team” until the original record settles it. Never imply leadership of all seven teams or ownership of the program.
+
+## Owner correction for the professional introduction and Claims revision 5
+
+This scoped correction supersedes the four-month exception-log description in the 23 November entry above and earlier Claims shorthand. Keep the historical records unchanged. The owner’s exact employment introduction is `professionalIntroduction` in `src/content/recruiter.ts`. Keep it distinct from the spiral’s statement of purpose.
+
+The four months describe an independently initiated study of claims administrative workload, demand, staffing capacity, appointments, shipping, interruptions and recurring problems. The total-loss documentation trace across three departments was one narrower inquiry. Sami recommended earlier verification. Leadership moved the check before payment. Training clarified the expectation and the change was never formally announced as a new policy.
+
+Administrators compared examples in sessions Sami facilitated. The guide was collective. Sami organized and delivered the cross-department roadshow and trainers adapted Sami’s materials. More than two years of use across four offices establishes adoption. No individual intervention has an isolated, measurable effect on rework in this evidence. The earlier and later rework observations remain incomparable.
+
+The selected public record is in `content/release/cases.ts`. Keep underlying records and identities private. This correction governs content and does not authorize publication.

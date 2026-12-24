@@ -58,7 +58,7 @@ export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: B
   if (composed) return <section className="blueprint" id="blueprint" aria-labelledby="blueprint-title" data-composed="true">
     <p className="blueprint-kicker">Service blueprint · before and after</p>
     <h2 id="blueprint-title">{blueprint.title}</h2>
-    <p><strong>Claims operations · Sami Belina</strong> · I traced the exceptions and recommended checking earlier. Leadership moved verification ahead of payment.</p>
+    <p><strong>Claims operations · Sami Belina</strong> · I traced total-loss documentation problems across three departments and recommended an earlier check. Leadership moved verification ahead of payment.</p>
     <p><a href="#reading-title">Full case</a> · <a href={publicPath('/investigations/')}>Work</a> · <a href={publicPath('/resume/')}>Résumé</a></p>
     <p>{blueprint.caption}</p>
     {blueprint.shift ? <p className="blueprint-shift">{blueprint.shift}</p> : null}
@@ -70,7 +70,7 @@ export function ServiceBlueprint({ blueprint, composed = false }: { blueprint: B
     <h2 id="blueprint-title">{blueprint.title}</h2>
     <div className="rule-reading">
       <div>
-        <p><strong>Sami Belina</strong> · A delivery record could tell us the documents arrived. Could we safely release payment? I traced cases across three departments and recommended checking the contents earlier. Leadership moved verification before payment. Training clarified the change in practice.</p>
+        <p><strong>Sami Belina</strong> · A delivery record could tell us the documents arrived. Could we safely release payment? I traced total-loss documentation problems across three departments and recommended checking earlier. Leadership moved verification before payment. Training now clarifies the expectation. The change was not formally announced as a new policy.</p>
         <ReadingStop name="blueprint-links"><ExampleLinks item="claims"/></ReadingStop>
         <fieldset className="blueprint-switch"><legend>Show</legend>
           {blueprint.views.map(view => <label key={view.id}><input type="radio" name="blueprint-view" value={view.id} defaultChecked={view.id === 'after'}/> {view.label}</label>)}

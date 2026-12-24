@@ -1,5 +1,7 @@
 /** Owner’s C3 positioning, 17 December. Individual project roles remain in their records. */
 export const professionalIdentity = 'Applied Research & Systems Strategy'
+/** Owner's employment introduction. The spiral keeps its separate statement of purpose. */
+export const professionalIntroduction = 'I investigate whether the information organizations use to make decisions accurately represents the conditions people experience, and develop ways to close the gaps.'
 export const aboutIdentity = 'Human Systems Strategist & Applied Polymath'
 /**
  * The four professional functions (directive PC-2026-12-08 §6): communication signals, not a filter, navigation or a

@@ -85,17 +85,17 @@ export function ClaimsMemo() {
   return <ReadingStop name="claims-memo">
     <details className="example-note" id="decision-memo"><summary>Decision memo · When should a team check the paperwork?</summary>
       <p className="example-key">Sami Belina · Firsthand account</p>
-      <p>I followed recurring exceptions through claim notes and across three departments. When did someone still have a chance to catch a missing requirement?</p>
+      <p>I initiated a four-month study of administrative workload in claims. One concern was total-loss documentation. I traced recurring problems in claim notes across three departments. When did someone still have a chance to catch a missing requirement?</p>
       <p>Compare the same incomplete file with vehicle pickup complete. This is a reconstruction.</p>
       <div className="example-voices">
         <p><strong>Earlier practice</strong>The documents arrived. Payment could go out before someone discovered the gap.</p>
         <p><strong>Revised practice</strong>The documents arrive. Someone checks the file before payment and can hold it for correction.</p>
       </div>
       <p>I recommended the earlier check. Leadership moved it. Training now makes the expectation clearer.</p>
-      <p>I brought administrators together to compare how they handled exceptions. We built a guide from those conversations. I organized and delivered a roadshow, and trainers adapted the deck I wrote. Four offices used the guide for more than two years.</p>
+      <p>I brought administrators together to compare how they handled exceptions. We built a guide from those conversations. I organized and delivered a cross-department roadshow, and trainers adapted the deck I wrote. Four offices continued using the guide for more than two years.</p>
       <p>I’d next look at when missing requirements surface, how often customers resubmit paperwork and whether complete files wait longer for payment. Several changes overlapped. I can’t attribute a reduction in rework to one change.</p>
       <p><strong>Try it.</strong> Find a status that can appear on both a complete and an incomplete file. Who can tell the difference? Where might an earlier check move the delay?</p>
-      <p className="example-credit"><time dateTime="2026-12-23">23 December 2026</time> · I’ve separated the four-month workload study from the narrower trace of total-loss exceptions so the duration describes the right work.</p>
+      <p className="example-credit">Based on my workload study, claim notes, walkthroughs with adjusters, administrative staff and the salvage partner, and knowledge-sharing sessions with administrators.</p>
     </details>
   </ReadingStop>
 }

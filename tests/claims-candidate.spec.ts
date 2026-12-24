@@ -62,8 +62,8 @@ test('the preview projection stays local; production publishes only the approved
   await access('dist/investigations/claims-operations/index.html')
   const content = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
   const claims = content.entries.find((entry: { slug: string }) => entry.slug === 'claims-operations')
-  // The prepared release carries the corrected revision 4, never the unapproved candidate's revision or its review scaffolding.
-  expect(claims.revision).toBe(4)
+  // The prepared release carries the corrected revision 5, never the unapproved candidate's revision or its review scaffolding.
+  expect(claims.revision).toBe(5)
   expect(claims.blocks).toEqual([])
   expect(JSON.stringify(content)).not.toContain('CLAIMS_CANDIDATE_UNAPPROVED_16NOV')
   const release = JSON.parse(await readFile('content/public-release.json', 'utf8'))
