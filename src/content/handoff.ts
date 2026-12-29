@@ -3,7 +3,7 @@ export const releaseRule = (verifyFirst: boolean, missing: boolean) => ({
   held: verifyFirst && missing,
   explanation: verifyFirst
     ? missing ? 'The adjuster holds payment while the customer corrects the paperwork.'
-      : 'The partner’s sufficiency requirement is met. The adjuster can release payment.'
+      : 'The paperwork meets the partner’s requirements. With the vehicle picked up and other conditions met, the adjuster can release payment.'
     : missing ? 'The adjuster releases payment. The partner then finds the gap. Administrators follow up with the customer.'
       : 'The adjuster releases payment before the partner confirms sufficiency.',
 })
