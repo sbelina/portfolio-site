@@ -21,7 +21,7 @@ export const caseRoles: Readonly<Record<string, readonly CaseRole[]>> = {
     { who: 'The local manager', contributed: 'Backed the change and formed a training team.', decided: null },
     { who: 'Adjusters', contributed: 'Review photos before payment and consult administrators or the salvage partner when needed.', decided: 'Release payment.' },
     { who: 'The salvage partner', contributed: 'Checks the paperwork when something is uncertain.', decided: 'Decides whether paperwork is sufficient.' },
-    { who: 'Administrators', contributed: 'Their practical knowledge, surfaced in the sessions. The claims processors built the paperwork guide from it, collectively.', decided: null },
+    { who: 'Administrators', contributed: 'Compared exceptions in the sessions I facilitated. We developed the paperwork guide together.', decided: null },
     { who: 'Trainers', contributed: 'Adapted my materials and deliver the training.', decided: null },
     { who: 'A process team', contributed: 'Produced the later national cover letter.', decided: null },
   ],

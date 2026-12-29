@@ -31,9 +31,9 @@ const studies: Record<PracticeAreaId, Study> = {
   },
   'organizational-capacity': {
     slug: 'knowledge-binder', labels: ['Shared reference', 'Team revisions'],
-    contribution: 'I contributed the AutoText resource and integrated research into our shared training binder. Our team keeps it current.',
+    contribution: 'I added reusable text and workload findings to our training binder. The team keeps it current. Seven new hires received it.',
     also: 'enterprise-ai',
-    reading: 'Separate sources meet in a shared reference. A path returns from the people using it, who can revise it themselves.',
+    reading: 'Separate sources meet in a shared reference. The return path shows how the team revises its guidance.',
   },
 }
 

@@ -42,10 +42,33 @@ function Paper({ index }: { index: number }) {
   </svg>
 }
 
+/** The same request is compared across two assignments. The other trace
+ * returns to the customer when a discrepancy sends work back around. */
+function RequestTrace({ item }: { item: Artifact }) {
+  if (!item.steps?.length) return null
+  const routing = item.id === 'shared-routing'
+  const List = routing ? 'ul' : 'ol'
+  return <div className="pc-request">
+    <p className="pc-request-origin">{routing ? 'The same request, two assignments' : 'How a request could come back'}</p>
+    {routing && <svg className="pc-routing-fork" viewBox="0 0 320 38" preserveAspectRatio="none" aria-hidden="true">
+      {[80, 240].map(x => <g key={x}>
+        {[0, 4, 8].map(i => <path key={i} d={`M160 0 C160 ${12+i} ${x} ${18-i} ${x} 38`}/>)}
+      </g>)}
+    </svg>}
+    <List role="list" className={routing ? 'pc-routing' : 'pc-repeat'}>
+      {item.steps.map((step, i) => <li key={step.title}>
+        <strong>{step.title}</strong> {step.text}
+        {!routing && i === 0 && <span className="pc-check-window">Before physical return · photo review</span>}
+      </li>)}
+    </List>
+  </div>
+}
+
 export function ClaimsFieldwork({ artifacts, id }: { artifacts: Investigation['artifacts']; id: string }) {
   const item = artifacts?.find(record => record.id === id)
   if (!item?.table) return null
   const papers = id === 'completion-guidance'
+  const service = id === 'office-exchanges'
   const pairs = <dl>{item.table.rows.map(([term, question, choice], i) => <div key={term}>
     <dt>{papers ? <><Paper index={i}/><span>{term}</span></> : term}</dt>
     <dd>{choice ? <><span className="pc-fieldwork-question">{question}</span> {choice}</> : question}</dd>
@@ -53,8 +76,10 @@ export function ClaimsFieldwork({ artifacts, id }: { artifacts: Investigation['a
   return <section id={'artifact-' + id} className="pc-fieldwork" data-study={id} aria-labelledby={'artifact-' + id + '-title'}>
     <h3 id={'artifact-' + id + '-title'}>{item.title}</h3>
     {item.intro && <p>{item.intro}</p>}
-    {papers ? pairs : <details open={id === 'office-exchanges'}>
+    {item.steps && <RequestTrace item={item}/>}
+    {papers ? pairs : <details open={service}>
       <summary>{prompts[id]}</summary>
+      {service && <p className="pc-support">Claims administrative support</p>}
       {pairs}
     </details>}
     <p className="pc-fieldwork-key">{item.label}</p>

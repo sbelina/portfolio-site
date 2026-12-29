@@ -3,13 +3,13 @@ import { z } from 'zod'
 export const compositionSchema = z.enum(['boundary', 'comparison', 'network', 'revision'])
 export const statementKindSchema = z.enum(['direct_observation', 'measured_result', 'documented_outcome', 'practitioner_interpretation', 'hypothesis', 'conceptual_illustration', 'intended_benefit', 'unverified'])
 export const figureBasisSchema = z.enum(['owner_estimate', 'approximate', 'platform_reported', 'measured'])
-export const contributionLevelSchema = z.enum(['identified', 'influenced', 'designed_or_facilitated', 'implemented', 'observed_use', 'measured_impact'])
+export const contributionLevelSchema = z.enum(['identified', 'influenced', 'designed_or_facilitated', 'implemented', 'contributed', 'documented_distribution', 'asked', 'observed_use', 'measured_impact'])
 const narrativeText = z.string().min(1).max(10000)
 /** no date call-outs in tags or headline figures; durations such as “2+ years” are fine. */
 const datePattern = /\b(?:19|20)\d{2}\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b/i
 export const undated = (max: number) => z.string().min(1).max(max).refine(text => !datePattern.test(text), 'No date call-outs: state a duration or an outcome, not a date')
 /** What became of the work, in one short tag. The kind is a fixed vocabulary; the label is the owner's wording. */
-export const caseStatusKindSchema = z.enum(['in_use', 'adopted', 'recurring', 'follow_on', 'recognized', 'proposal'])
+export const caseStatusKindSchema = z.enum(['in_use', 'distributed', 'adopted', 'recurring', 'follow_on', 'recognized', 'proposal'])
 /**
  * How the status is known, for the compact evidence marker on cards (directive PC-2026-12-08 §4): a record others
  * can check, my own account, or a projection not yet observed.
@@ -122,6 +122,8 @@ export const investigationSchema = z.strictObject({
   statements: z.array(z.strictObject({
     id: z.uuid(), text: narrativeText, kind: statementKindSchema,
     contribution: contributionLevelSchema,
+    /** Specific actor and responsibility where the category alone would conflate roles. */
+    attribution: z.string().trim().min(1).max(240).optional(),
     /** Where the statement sits in the story. Unplaced statements are listed together after it. */
     section: narrativeSectionSchema.optional(),
     evidenceIds: z.array(z.uuid()).refine(ids => new Set(ids).size === ids.length, 'Duplicate evidence reference'),

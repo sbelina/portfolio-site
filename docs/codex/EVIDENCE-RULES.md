@@ -130,3 +130,9 @@ Photo review already existed. Sami strengthened it and recommended earlier verif
 The team’s training binder predates the study. Sami contributed AutoText and integrated research. Keep this separate from the collective paperwork guide, the expanded request reference and the automation case. Support for shared routing does not confer ownership of that decision. Keep proposals separate from implemented changes.
 
 Public wording, disclosure and publication remain under owner review. Verify the private employer list and the protected record separately before release. Never include private source records in the release or its tests.
+
+## Claims revision 7 and training binder revision 3 · local correction
+
+The count of seven describes recipients of the binder. Individual use, time to proficiency and effects on errors are unknown. Keep the seven recipients separate from the team of seven. Distribution has its own status and mark. The four offices and sustained use belong to the separate collective paperwork guide. In the two corrected records, carry the specific actor and action with each statement, including the distinction between recommending a change and deciding it. The office exchanges, repeat work and routing comparison are qualitative reconstructions. They establish no frequency, volume, timeline or effect.
+
+This supersedes the earlier binder status and universal-distribution wording. Keep historical excerpts for traceability. Public release, private access, source clearance and human evaluation remain separate decisions.

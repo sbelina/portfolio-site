@@ -39,14 +39,14 @@ type CaseOrigin = { slug: string; entryId: string; revision: number; field: stri
  * work, and an introduction is not invented to fill the gap.
  */
 export const caseOrigins: readonly CaseOrigin[] = [
-  { slug: 'claims-operations', entryId: '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a', revision: 6, field: 'investigation', excerpt: 'I initiated an investigation into claims administrative workload.', form: 'an action taken without an assignment' },
+  { slug: 'claims-operations', entryId: '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a', revision: 7, field: 'investigation', excerpt: 'I initiated an investigation into claims administrative workload.', form: 'an action taken without an assignment' },
   { slug: 'telematics', entryId: '1bb43e26-f27a-4493-b16f-e68682838023', revision: 1, field: 'summary', excerpt: 'I was asked why participants were leaving a large discount program built around a usage-based insurance app.', form: 'a question Sami Belina was asked' },
   { slug: 'accessibility-ai', entryId: '36e61934-b32a-4b04-a9c2-d6f99b73b5a2', revision: 1, field: 'brief.tension', excerpt: 'Could AI-assisted development keep accessibility intact, and what would automated checks miss?', form: 'the question the case asks' },
   { slug: 'civic-service', entryId: '873dde95-923f-41a0-bd19-55041eb4aae1', revision: 1, field: 'investigation', excerpt: 'We gathered residents’ questions door to door', form: 'an action, with others' },
   { slug: 'brand-research', entryId: '4c5ececa-e308-4a31-9566-b3cd2fc7a0b2', revision: 1, field: 'decision.stakes', excerpt: 'A single favorability score could steer strategy toward what people already accept, rather than what moves their trust.', form: 'what was at stake' },
   { slug: 'enterprise-ai', entryId: '8a218cf2-1ad6-461a-af6e-3f7ccadd9429', revision: 1, field: 'observedCondition', excerpt: 'Nearly forty AI requests arrived without a shared way to compare them.', form: 'an observation' },
   { slug: 'operational-friction', entryId: '4b9bd07b-87ba-4040-a2d6-82f904b9d59a', revision: 1, field: 'observedCondition', excerpt: 'The same details were typed, field by field, many times a day', form: 'an observation of daily work' },
-  { slug: 'knowledge-binder', entryId: '53b25756-4072-4d5d-a495-9b5173474084', revision: 2, field: 'summary', excerpt: 'New administrators learned the job from emails, printouts, training pages, spreadsheets and note templates, each holding part of the answer.', form: 'an observation of how people learned' },
+  { slug: 'knowledge-binder', entryId: '53b25756-4072-4d5d-a495-9b5173474084', revision: 3, field: 'summary', excerpt: 'New administrators learned the job from emails, printouts, training pages, spreadsheets and note templates, each holding part of the answer.', form: 'an observation of how people learned' },
 ]
 /** Works with no proposed introduction, and why. */
 export const noOrigin: Readonly<Record<string, string>> = {

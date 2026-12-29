@@ -129,8 +129,8 @@ test('the public record separates joint knowledge, changes in practice, proposal
   expect(body).toContain('I expanded a reference a colleague had created')
   expect(body).toContain('13-page paperwork guide')
   expect(body).toContain('I could not establish whether every issue was resolved')
-  expect(binder.revision).toBe(2)
-  expect(binder.contribution).toContain('I contributed the AutoText resource and integrated research')
+  expect(binder.revision).toBe(3)
+  expect(binder.contribution).toContain('I contributed the AutoText resource and integrated findings from my workload study')
   expect(JSON.stringify(binder)).not.toMatch(/I (?:originated|designed|built) (?:the |a |one )?(?:shared |digital )*binder/i)
   expect(binder.investigation.response).toContain('before my workload study')
   expect(claims.investigation.blueprint.views[1].stages.map((s: { label: string }) => s.label))
@@ -198,3 +198,49 @@ for (const hash of ['', '#artifact-completion-guidance']) {
     await expect.poll(async () => Math.abs(y - await position())).toBeLessThan(3)
   })
 }
+
+test('the distribution record has the same meaning on every static route', async () => {
+  const { entries } = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
+  const binder = entries.find((e: {slug: string}) => e.slug === 'knowledge-binder')
+  const claims = entries.find((e: {slug: string}) => e.slug === 'claims-operations')
+  expect(binder.investigation.status).toMatchObject({kind: 'distributed', label: 'To seven new hires'})
+  expect(binder.investigation.statements.map((s: {contribution:string}) => s.contribution)).toEqual(['contributed', 'documented_distribution'])
+  expect(claims.investigation.status.kind).toBe('in_use')
+  for (const entry of [binder, claims]) {
+    for (const statement of entry.investigation.statements) expect(statement.attribution).toBeTruthy()
+  }
+  const { routes } = JSON.parse(await readFile('dist/route-manifest.json','utf8'))
+  expect(routes).toHaveLength(38)
+  for (const route of routes) {
+    const html = await readFile('dist' + route + 'index.html', 'utf8')
+    expect(html, route).not.toMatch(/given to every new (?:administrative )?hire|every new administrative hire receives|binder every new administrator receives|binder was already in use/i)
+    const pageText = html.replace(/<script[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')
+    expect(pageText, route).not.toMatch(/In use (?:Given to|To seven)|I observed its use\s*\. Distribution/i)
+  }
+})
+
+test('the binder separates roles from receipt and opens its source in one action', async ({page}) => {
+  await page.goto(site + '/investigations/knowledge-binder/')
+  const main = page.locator('main')
+  await expect(main.locator('.case-status[data-status="distributed"]').first()).toBeVisible()
+  await expect(main.getByText('Seven new hires received the binder.', {exact:true}).first()).toBeVisible()
+  await expect(main.locator('.investigation-narrative details details')).toHaveCount(0)
+  const note = main.locator('.evidence-note').filter({hasText:'What does the count establish?'})
+  await note.locator('summary').press('Enter')
+  await expect(note.getByText(/Receipt alone cannot establish/)).toBeVisible()
+  await expect(note.getByText(/Project records and notes/).first()).toBeVisible()
+  await expect(main.locator('.investigation-narrative')).not.toContainText('I observed its use')
+  expect((await main.locator('.investigation-narrative').innerText()).match(/AutoText/g)?.length ?? 0).toBeLessThanOrEqual(1)
+})
+
+test('the service exchanges, repeated work and routing have text equivalents on narrow screens', async ({page}) => {
+  await page.setViewportSize({width:320,height:640})
+  await page.goto(site + '/investigations/claims-operations/')
+  await expect(page.locator('#artifact-office-exchanges dd')).toHaveCount(5)
+  await expect(page.locator('.pc-support')).toContainText('Claims administrative support')
+  await expect(page.locator('.pc-repeat strong')).toHaveText(['Request','Return','Mismatch','Repeat'])
+  await expect(page.locator('.pc-check-window')).toContainText('photo review')
+  await expect(page.locator('.pc-routing strong')).toHaveText(['Local office','Shared queue'])
+  await expect(page.locator('#artifact-shared-routing')).toContainText('Others introduced shared routing')
+  expect(await page.locator('.pc-fieldwork').evaluateAll(nodes => nodes.every(n => n.scrollWidth <= n.clientWidth + 1))).toBe(true)
+})

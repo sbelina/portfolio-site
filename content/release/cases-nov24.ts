@@ -134,10 +134,10 @@ export const friction: Entry = {
 
 export const binder: Entry = {
   ...base('53b25756-4072-4d5d-a495-9b5173474084', 'knowledge-binder'),
-  revision: 2, updatedAt: '2026-12-29T00:00:00Z',
+  revision: 3, updatedAt: '2026-12-29T00:00:00Z',
   title: 'Six scattered sources became ==one== shared binder.',
-  summary: 'New administrators learned the job from emails, printouts, training pages, spreadsheets and note templates, each holding part of the answer. I contributed the AutoText resource and integrated research into our shared training binder. Our team keeps it current.',
-  contribution: 'I contributed the AutoText resource and integrated research into our shared training binder. The team developed and maintains the binder together.',
+  summary: 'New administrators learned the job from emails, printouts, training pages, spreadsheets and note templates, each holding part of the answer. Our team brought those answers together by task. Seven new hires received the binder.',
+  contribution: 'I contributed the AutoText resource and integrated findings from my workload study into the binder our team developed and maintains.',
   evidenceIds: [newCaseEvidence.binder.id],
   investigation: {
     schemaVersion: 1, composition: 'network',
@@ -146,19 +146,19 @@ export const binder: Entry = {
     workingExplanation: 'My interpretation: new people were not missing information; they were missing **one place to look**, organized the way the work arrives.',
     investigation: 'We brought together information from six kinds of source and sorted it by the tasks it answered rather than where it came from.',
     relationshipDiscovered: '==Available ≠ findable.== The answers existed, but each question sent people to **several places**.',
-    response: 'We maintain a shared digital binder in nine sections that follow the work. I contributed the AutoText resource and integrated research. The binder was already in use before my workload study. The paperwork guide that administrators developed together is a separate resource.',
-    consequence: 'It is **given to every new administrative hire**, and the team keeps it current.',
+    response: 'We maintain a shared digital binder in nine sections that follow the work. It predates my workload study. The administrators’ paperwork guide is a separate resource.',
+    consequence: '**Seven new hires received the binder.** We did not track whether they consulted it or learned the work faster.',
     differently: 'I would date each page and name its owner. If a task now needs approval, a useful reference must tell the reader who can initiate it and who can authorize it. Those decisions belong to the organization.',
-    notOwned: 'The team reviews and improves it; it is a shared resource, not mine alone. The procedures it describes belong to the organization.',
-    measurement: 'Nothing was measured. Seven new hires have received it; whether each used it, or learned faster, is not known.',
+    notOwned: 'The organization sets the procedures. Our team reviews the guidance together.',
+    measurement: 'I counted recipients. We recorded no individual lookups, time to proficiency or change in errors.',
     limitations: 'Providing a resource is not proof it was used. The seven hires are a different group from the current team of seven, and the two are never combined.',
     brief: {
       tension: 'The job’s know-how was spread across emails, printouts, training pages, spreadsheets and templates.',
-      call: 'I contributed the AutoText resource and integrated research into our shared training binder. The team organizes it around the tasks new hires face.',
-      result: 'Every new administrative hire receives it, and the team keeps it current.',
+      call: 'I added reusable text and findings about administrative work to the team’s task index.',
+      result: 'Seven new hires received the shared reference. Its effect on learning is unknown.',
       evidence: 'The sources our team uses, the binder’s structure and the record of who received it.',
     },
-    status: { kind: 'in_use', label: 'Given to every new hire', evidence: 'practitioner_reported' },
+    status: { kind: 'distributed', label: 'To seven new hires', evidence: 'practitioner_reported' },
     decision: {
       stakes: 'Each new person rebuilt the same knowledge from scattered sources, and each version could differ.',
       prevailing: 'The information is out there; new people will pick it up.',
@@ -166,15 +166,15 @@ export const binder: Entry = {
         { option: 'Keep the sources where they were', status: 'not_chosen', note: 'Complete, but each question sent people to several places.' },
         { option: 'One shared digital binder organized by task, maintained by the team', status: 'chosen', note: 'Reviewed with the team and revised together.' },
       ],
-      ownership: 'I contributed the AutoText resource and integrated research into our shared training binder. Our team maintains the binder together. The organization owns the procedures.',
-      implementation: 'Every new administrative hire receives the binder.',
+      ownership: 'We agreed how to arrange the guidance. The organization retained authority over the procedures.',
+      implementation: 'The team reviewed the entries together and grouped them into nine sections.',
       implications: [
         { kind: 'resource', text: 'One shared resource kept once, instead of each person keeping their own.' },
         { kind: 'unproven', text: 'Faster onboarding or fewer errors have not been measured.' },
       ],
     },
     figures: [
-      { id: '26c97d33-c556-4cdd-aa53-8e3a6621b3a5', value: '7', unit: 'new hires have received it', label: 'Given to every new administrative hire', basis: 'owner_estimate', qualifier: 'Counts who received it; use was not measured. A different group from the current team of seven.', evidenceIds: [newCaseEvidence.binder.id] },
+      { id: '26c97d33-c556-4cdd-aa53-8e3a6621b3a5', value: '7', unit: 'new hires have received it', label: 'Distribution at onboarding', basis: 'owner_estimate', qualifier: 'Counts who received it; use was not measured. A different group from the current team of seven.', evidenceIds: [newCaseEvidence.binder.id] },
       { id: '9b500e03-5fe3-462b-9292-f9535cb822ee', value: '9', unit: 'sections', label: 'Organized by the tasks the work brings', basis: 'owner_estimate', qualifier: 'Describes the structure; outcomes were not measured.', evidenceIds: [newCaseEvidence.binder.id] },
     ],
     artifacts: [
@@ -187,7 +187,7 @@ export const binder: Entry = {
           { title: 'One shared digital file, nine sections', text: 'Requests, documents, processes, assignments, supplies, new-hire support, events, office pages, questions.', by: 'shared' },
           { title: 'Reviewed with the team', by: 'shared' },
           { title: 'Revised together, kept current', by: 'shared' },
-          { title: 'Given at onboarding', text: 'To every new administrative hire.', by: 'others' },
+          { title: 'Given at onboarding', text: 'Seven new hires received a copy.', by: 'others' },
         ],
       },
       {
@@ -202,8 +202,8 @@ export const binder: Entry = {
       },
     ],
     statements: [
-      { id: 'd292284a-6f08-4f2c-9af5-4411a8b8479d', section: 'response', kind: 'direct_observation', contribution: 'designed_or_facilitated', evidenceIds: [newCaseEvidence.binder.id], text: 'I contributed the AutoText resource and integrated research into our shared training binder.', limitation: 'A shared resource; content contributions are the team’s too.' },
-      { id: '4c4660b3-ebc7-46f9-a03f-07b48cfb947c', section: 'consequence', kind: 'documented_outcome', contribution: 'observed_use', evidenceIds: [newCaseEvidence.binder.id], text: 'Every new administrative hire receives the binder; seven have so far.', limitation: 'Distribution, not use or effect.' },
+      { id: 'd292284a-6f08-4f2c-9af5-4411a8b8479d', section: 'response', kind: 'direct_observation', contribution: 'contributed', attribution: 'I added reusable text and incorporated my research. The team keeps the reference current.', evidenceIds: [newCaseEvidence.binder.id], text: 'Which parts did I contribute?', limitation: 'The binder existed before the workload inquiry.' },
+      { id: '4c4660b3-ebc7-46f9-a03f-07b48cfb947c', section: 'consequence', kind: 'documented_outcome', contribution: 'documented_distribution', attribution: 'The team distributed the binder to seven new hires.', evidenceIds: [newCaseEvidence.binder.id], text: 'What does the count establish?', limitation: 'Receipt alone cannot establish use or effectiveness.' },
     ],
   },
 }
@@ -348,19 +348,27 @@ export const claimsArtifacts: Artifacts = [
   {
     id: 'office-exchanges', title: 'Work moved in both directions',
     label: 'Service relationships reconstructed from my work in the office. The links show exchanges, not reporting lines or volumes.',
+    intro: 'I handled paperwork and requests alongside office coverage and onboarding. I began tracking how these demands overlapped.',
     table: { columns: ['Who', 'Exchange with administrative support'], rows: [
-      ['Customers', 'Appointments, walk-ins, questions and returned paperwork'],
-      ['Adjusters', 'Requests for documents and follow-up on exceptions'],
-      ['Managed repair and specialized teams', 'Requests and coordination across different parts of the claim'],
-      ['Salvage and auction partners', 'Questions about document sufficiency and corrections'],
-      ['Office colleagues and new hires', 'Office coverage, onboarding and guidance on unfamiliar work'],
+      ['Customers', 'People brought questions and paperwork. I explained what came next.'],
+      ['Adjusters', 'Adjusters requested documents. I followed up on exceptions. Adjusters authorized payment.'],
+      ['Managed repair and specialized teams', 'I coordinated administrative requests across different parts of the claim.'],
+      ['Salvage and auction partners', 'I coordinated with both partners. The salvage partner decided whether the documents were sufficient.'],
+      ['Office colleagues and new hires', 'We shared office coverage. I helped new administrators work through unfamiliar requests.'],
     ] },
     note: 'When a customer raised a concern, I clarified the next step and relayed feedback to a supervisor. I could not establish whether every issue was resolved or how satisfied customers were.',
   },
   {
     id: 'workload-record', title: 'What the completion count missed',
     label: 'My workload observations and process walkthroughs. No rate or staffing estimate can be inferred.',
-    intro: 'A changed requirement could reopen a task that looked finished. A correction meant another exchange with the customer and another round of review.',
+    intro: 'One completed request could produce more work for the same file.',
+    steps: [
+      { title: 'Request', text: 'An adjuster requests paperwork. An administrator prepares and sends it.', by: 'others' },
+      { title: 'Return', text: 'The customer completes the documents and returns them.', by: 'others' },
+      { title: 'Mismatch', text: 'A missing detail can surface in review. The adjuster clarifies the requirement.', by: 'others' },
+      { title: 'Repeat', text: 'An administrator may have to send replacements. The customer completes the paperwork again.', by: 'others' },
+    ],
+    note: 'A chance to intervene. I strengthened photo review so the team could flag a missing detail while the customer still held the original. A correction could still be necessary.',
     table: { columns: ['Question', 'What I tracked'], rows: [
       ['What was left?', 'Work at the start and end of the day, tasks completed and work transferred.'],
       ['What interrupted it?', 'Appointments, cancellations, unexpected visits, shipping activity and errors.'],
@@ -379,11 +387,15 @@ export const claimsArtifacts: Artifacts = [
   },
   {
     id: 'shared-routing', title: 'A shared queue changed who could pick up a request',
-    label: 'My role in the transition from local offices to shared routing.',
-    intro: 'A request that once stayed with a local office could now reach someone unfamiliar with its history. I supported that transition by helping clear backlogs, preparing templates, clarifying expectations and sharing feedback. Others introduced the routing change.',
+    label: 'A comparison of assignments. Walk-ins and appointments still competed with queued work.',
+    intro: 'Others introduced shared routing. I helped clear backlogs, prepared templates and shared feedback so colleagues could understand unfamiliar requests.',
+    steps: [
+      { title: 'Local office', text: 'The request went to the assigned office. A colleague there could know the file’s history.', by: 'others' },
+      { title: 'Shared queue', text: 'An administrator elsewhere could pick it up. The request had to carry enough context on its own.', by: 'others' },
+    ],
     table: { columns: ['Resource', 'Responsibility'], rows: [
       ['Administrative requests', 'I expanded a reference a colleague had created for handling requests.'],
-      ['Training binder', 'The team’s living binder predates my study. I contributed the AutoText resource and integrated research.'],
+      ['Training binder', 'I added reusable text and research findings to the team’s existing training binder.'],
       ['Paperwork guide', 'Administrators pooled examples in the sessions I facilitated. The guide grew out of those examples. Trainers adapted my separate training materials.'],
     ] },
     note: 'I look for ways to limit, reduce, or remove waste. Here that meant asking what people had to repeat. Replacing carbon-copy forms and reusing shipping materials remained proposals.',
@@ -393,7 +405,7 @@ export const claimsArtifacts: Artifacts = [
     label: 'FIG · Retrospective trace · each step marked by who acted · a sequence, not proof of cause',
     steps: [
       { title: 'Exceptions traced case by case', text: 'Including payments already cashed when problems surfaced.', by: 'me' },
-      { title: 'A guide built from administrators’ knowledge', text: 'I facilitated the sessions; the guide was a collective effort with fellow claims processors.', by: 'shared' },
+      { title: 'A guide built from administrators’ knowledge', text: 'I facilitated the sessions. We developed the guide together as administrators.', by: 'shared' },
       { title: 'Management endorsed it', text: 'Managers received it first and asked teams to review it.', by: 'others' },
       { title: 'Posted for everyone', text: 'A colleague posted it to the shared library.', by: 'others' },
       { title: 'The roadshow', text: 'I originated, organized and delivered presentations to other teams, including one a manager over two branches invited.', by: 'me' },

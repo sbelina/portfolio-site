@@ -40,21 +40,28 @@ export const kindLabels: Record<Investigation['statements'][number]['kind'], str
 }
 export const contributionLabels: Record<Investigation['statements'][number]['contribution'], string> = {
   identified: 'I identified it', influenced: 'I influenced it', designed_or_facilitated: 'I designed or facilitated it',
+  contributed: 'I contributed to a team resource', documented_distribution: 'Distribution was recorded', asked: 'A question for follow-up',
   implemented: 'I implemented it', observed_use: 'I observed its use', measured_impact: 'I measured its effect',
 }
 
 type Statement = Investigation['statements'][number]
 
+export function contributionText(statement: Statement) {
+  return statement.attribution ?? contributionLabels[statement.contribution] + '.'
+}
+
 function Sources({ statement, evidence }: { statement: Statement; evidence: PublicEvidence[] }) {
-  return <>{statement.evidenceIds.map(id => { const source = evidence.find(item => item.id === id); return source ? <details key={id}><summary>Inspect source: {source.title}</summary><p>{source.source}. {source.locator}.</p><p>Limitation: {source.limitations}</p></details> : null })}</>
+  return <>{statement.evidenceIds.map(id => { const source = evidence.find(item => item.id === id); if (!source) return null
+    if (statement.attribution) return <p className="evidence-detail" key={id}><strong>{source.title}</strong> · {source.source}. {source.locator}. {source.limitations}</p>
+    return <details key={id}><summary>Inspect source: {source.title}</summary><p>{source.source}. {source.locator}.</p><p>Limitation: {source.limitations}</p></details> })}</>
 }
 
 /** One compact line per statement, threaded under the passage it supports; opening it shows my part and the limits. */
 function EvidenceThread({ statements, evidence, label }: { statements: Statement[]; evidence: PublicEvidence[]; label: string }) {
   return <aside className="evidence-thread" aria-label={`How I know: ${label}`}>
-    {statements.map(statement => <details key={statement.id} className="evidence-note" data-kind={statement.kind}>
+    {statements.map(statement => <details key={statement.id} className="evidence-note" data-attributed={statement.attribution ? true : undefined} data-kind={statement.kind}>
       <summary><span className="evidence-kind">{kindLabels[statement.kind]}</span> <span className="evidence-text"><Stressed text={statement.text}/></span></summary>
-      <p className="evidence-detail"><span>{contributionLabels[statement.contribution]}.</span> {statement.limitation}</p>
+      <p className="evidence-detail"><span>{contributionText(statement)}</span> {statement.limitation}</p>
       <Sources statement={statement} evidence={evidence}/>
     </details>)}
   </aside>
@@ -216,7 +223,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
       {caveats.map(([key, label]) => narrative[key] ? <section key={key}><h3>{label}</h3>{passage(key, label)}</section> : null)}
       {loose.length ? <section className="evidence-list"><h3>Other statements and their limits</h3><ul>{loose.map(statement=><li key={statement.id}>
         <strong>{kindLabels[statement.kind]}</strong><p><Stressed text={statement.text}/></p>
-        <small>{contributionLabels[statement.contribution]}. {statement.limitation}</small>
+        <small>{contributionText(statement)} {statement.limitation}</small>
         <Sources statement={statement} evidence={evidence}/>
       </li>)}</ul></section> : null}
     </section> : null}

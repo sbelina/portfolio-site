@@ -50,7 +50,21 @@ const claimsLimitations: Record<string, string> = {
   '22229e3b-c7e6-4193-8855-b09427098bdd': 'Use is not effectiveness.',
 }
 
-// Owner correction, revision 6. Separate the workload inquiry from the narrower process trace.
+// Keep the responsible actor with the evidence in every reading of the same statement.
+const claimsAttribution: Record<string, string> = {
+  'ed50dcf8-47c0-4ddd-af83-b910c458ad12': 'I traced the gap between delivery and verification through claim notes.',
+  '3fb07550-5e1f-4326-b8dd-b01b62502d25': 'I followed recurring exceptions across three departments.',
+  '2f19d6f6-513f-4e67-a16b-7739f23d0334': 'I compared the records with walkthroughs involving adjusters, administrators and the salvage partner.',
+  'ae635309-53e4-4323-8609-4495f4e57fe1': 'I compared what the delivery record confirmed with what the partner needed to accept the documents.',
+  '9fa22fd6-7311-4b3f-b078-159e33f558a2': 'I recommended the earlier check. Leadership changed the timing. Adjusters retained payment authority.',
+  'df37a6b3-f276-4fc5-81b5-026de7435747': 'Administrators compared examples and developed the guide together.',
+  '41e8eff7-7faa-4350-8ba8-827721641966': 'I facilitated the guide sessions, created training materials and delivered the roadshow.',
+  '22229e3b-c7e6-4193-8855-b09427098bdd': 'Trainers adapted my materials for their sessions.',
+  'f3a8f704-380a-45f6-a9b7-2ced77765186': 'Supervisors continued sharing the collective guide.',
+  'd3279eeb-0fe7-467a-8b6e-47436d8a0f65': 'I would check whether new colleagues can resolve an exception without asking someone else.',
+}
+
+// Owner correction, revision 7. Separate the workload inquiry from the narrower process trace.
 // Keep the older review candidate intact. Only the selected public record carries these facts.
 const workload = 'I initiated an investigation into claims administrative workload. I tracked task volumes, staffing availability, customer appointments, shipping errors and daily interruptions.'
 const intervention = 'I traced recurring total-loss documentation problems across three departments and recommended moving verification before payment. Leadership moved the check. Training now makes that expectation clearer.'
@@ -115,7 +129,7 @@ const claimsBlueprint: typeof original = {
 }
 const claims: Entry = {
   ...claimsCandidate,
-  revision: 6,
+  revision: 7,
   title: '“Complete” now means ==verified==.',
   editorialState: 'approved', visibility: 'public', authorIds: [owner],
   contribution: 'I supported claims administration and onboarding. I independently studied workload, traced paperwork problems and recommended earlier verification. I facilitated knowledge-sharing sessions and took our collective guide to other teams.',
@@ -157,7 +171,7 @@ const claims: Entry = {
         { option: 'Verify the paperwork before payment', status: 'chosen', note: 'I recommended it and leadership moved the check. Adjusters check a photo of the paperwork before paying, and the salvage partner is asked when something is uncertain.' },
         { option: 'Make administrators’ knowledge teachable', status: 'chosen', note: 'A parallel response: a guide, support training and onboarding, to help staff recognize exceptions.' },
       ],
-      ownership: 'Management made the decision. The salvage partner still decides whether paperwork is sufficient, and adjusters release payment. I built the evidence and made the case, facilitated the knowledge sessions, and originated, organized and delivered the roadshow that took the guide to other teams. The guide itself was a collective effort with fellow claims processors.',
+      ownership: 'Management made the decision. The salvage partner still decides whether paperwork is sufficient, and adjusters release payment. I built the evidence and made the case, facilitated the knowledge sessions, and originated, organized and delivered the roadshow that took the guide to other teams. We developed the guide together as administrators.',
       implementation: 'Leadership moved verification before payment. Training now clarifies that expectation. The change was not formally announced as a new policy. After management endorsed the guide, it joined new-cohort onboarding within weeks. I led the administrative part of onboarding in my office until a reorganization moved that responsibility to my supervisor; I still support it with occasional presentations and answers in person and by chat. Supervisors continue to share the guide across all four offices.',
       implications: [
         { kind: 'resource', text: 'The change moved an existing check earlier and turned knowledge staff already had into shared resources.' },
@@ -170,11 +184,13 @@ const claims: Entry = {
     method: {
       how: { tags: ['Workload study', 'Claim notes', 'Walkthroughs', 'Knowledge sessions'], note: 'I compared task volumes with staffing availability, customer appointments, shipping activity, errors and daily interruptions. I used claim notes and walkthroughs to trace total-loss documentation problems.' },
       when: { tags: ['Before the change'], note: 'I studied workload across the office. The review of total-loss documentation was a narrower inquiry. No comparable rework baseline was recorded.' },
-      who: { tags: ['Adjusters', 'Administrative staff', 'Salvage partner', 'Administrators'], note: 'Everyone who handled the paperwork, from first request to salvage review.' },
+      who: { tags: ['Adjusters', 'Administrative staff', 'Salvage partner', 'Administrators'], note: 'I walked through the process with adjusters, administrative staff and the salvage partner.' },
       learn: { tags: ['Descriptive', 'Process tracing'], note: 'Workload records put demand and staffing capacity in context. Process tracing showed when documentation problems surfaced. Neither isolates an effect on rework, payment time or cost.' },
     },
     statements: claimsInvestigation.statements.map(statement => ({
       ...statement,
+      attribution: claimsAttribution[statement.id],
+      ...(statement.kind === 'hypothesis' ? { contribution: 'asked' as const } : {}),
       ...(claimsLimitations[statement.id] ? { limitation: claimsLimitations[statement.id] } : {}),
       ...(statement.id === '3fb07550-5e1f-4326-b8dd-b01b62502d25' ? { text: 'Incomplete or unclear paperwork could lead to another request for a correction.' } : {}),
       ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'These four offices are all of the offices in the state. Distribution and continued use, not measured effectiveness.' } : {}),

@@ -65,8 +65,8 @@
   },
   "C1-C-037": {
    "file": "content/release/cases-nov24.ts",
-   "text": "It is **given to every new administrative hire**, and the team keeps it current.",
-   "previous_revision": "60776e0"
+   "text": "**Seven new hires received the binder.** We did not track whether they consulted it or learned the work faster.",
+   "previous_revision": "a0d1496"
   },
   "C1-A-006": {
    "file": "content/release/cases.ts",
@@ -129,6 +129,16 @@
   "C1-A-053": {
    "file": "src/design/FoundationPage.tsx",
    "text": "<h1>What are you trying to <em className=\"pc-accent\">understand</em>?</h1>"
+  },
+  "C1-B-008": {
+   "file": "src/content/capabilities.ts",
+   "text": "Tracing recurring problems, changing how work gets done and examining what the evidence shows afterward.",
+   "previous_revision": "a0d1496"
+  },
+  "C1-C-033": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "status: { kind: 'distributed', label: 'To seven new hires'",
+   "previous_revision": "a0d1496"
   }
  },
  "items": [
