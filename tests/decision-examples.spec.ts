@@ -8,7 +8,7 @@ test.use({ viewport:{width:390,height:710}, reducedMotion:'reduce' })
 
 test('the workload timeframe never travels to an exception log', async () => {
   const published = await readFile('dist/public-content.json','utf8')
-  expect(published).toContain('I initiated a four-month investigation into claims administrative workload.')
+  expect(published).toContain('I initiated an investigation into claims administrative workload.')
   expect(published).toContain('I tracked task volumes, staffing availability, customer appointments, shipping errors and daily interruptions')
   expect(published).toContain('I traced recurring total-loss documentation problems across three departments')
   expect(published).toContain('Leadership moved verification before payment.')
@@ -104,7 +104,7 @@ test('the three examples retain contribution, alternatives, permalinks and hirin
 
 test('all registered static readings keep the scope and authority of the Claims evidence', async () => {
   const { routes } = JSON.parse(await readFile('dist/route-manifest.json','utf8'))
-  const evidence = 'My four-month workload study, examination of recurring documentation exceptions, walkthroughs with adjusters, administrative staff and the salvage partner, and knowledge-sharing sessions with administrators.'
+  const evidence = 'My workload study, examination of recurring documentation exceptions, walkthroughs with adjusters, administrative staff and the salvage partner, and knowledge-sharing sessions with administrators.'
   for (const route of routes) {
     const raw = await readFile('dist' + route + 'index.html','utf8')
     const text = raw.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')
@@ -113,4 +113,67 @@ test('all registered static readings keep the scope and authority of the Claims 
       expect(raw.includes(evidence),route).toBe(true)
     }
   }
+})
+
+test('the public record separates joint knowledge, changes in practice, proposals and open effects', async () => {
+  const { entries } = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
+  const record = (slug: string) => entries.find((entry: { slug: string }) => entry.slug === slug)
+  const claims = record('claims-operations')
+  const binder = record('knowledge-binder')
+  const body = JSON.stringify(claims)
+  expect(body).not.toMatch(/four.month|versions 1|I redesigned the customer cover letter|I invented photo review/i)
+  expect(body).toContain('I strengthened an existing photo-review practice')
+  expect(body).toContain('The salvage partner decides sufficiency')
+  expect(body).toContain('subject to eligibility, pickup and tracking requirements')
+  expect(body).toContain('remained proposals')
+  expect(body).toContain('I expanded a reference a colleague had created')
+  expect(body).toContain('13-page paperwork guide')
+  expect(body).toContain('I could not establish whether every issue was resolved')
+  expect(binder.revision).toBe(2)
+  expect(binder.contribution).toContain('I contributed the AutoText resource and integrated research')
+  expect(JSON.stringify(binder)).not.toMatch(/I (?:originated|designed|built) (?:the |a |one )?(?:shared |digital )*binder/i)
+  expect(binder.investigation.response).toContain('before my workload study')
+  expect(claims.investigation.blueprint.views[1].stages.map((s: { label: string }) => s.label))
+    .toEqual(['Total loss', 'Photo reviewed', 'Salvage, if uncertain', 'Payment decision'])
+})
+
+test('a phone reader can examine the customer examples and reach the shared binder without scripts', async ({browser}) => {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:320,height:568}, reducedMotion:'reduce'})
+  try {
+    await page.goto(site + '/investigations/claims-operations/')
+    const papers = page.locator('#artifact-completion-guidance')
+    await expect(papers.locator('dt')).toHaveText(['Cover letter', 'Title instructions', 'Highlighted form'])
+    await expect(papers.locator('svg[aria-hidden="true"]')).toHaveCount(3)
+    await expect(papers).toContainText('Fictional illustrations')
+    await expect(papers).toContainText('feedback')
+    await expect(page.locator('#artifact-office-exchanges dd')).toHaveCount(5)
+    const workload = page.locator('#artifact-workload-record')
+    await workload.locator('summary').press('Enter')
+    await expect(workload.locator('dl')).toBeVisible()
+    await expect(workload).toContainText('absences')
+    await expect(page.locator('a[href="/resume/"]').first()).toBeVisible()
+    await expect(page.locator('a[href="/contact/?reason=employment"]').first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    await page.locator('#artifact-shared-routing a[href="/investigations/knowledge-binder/"]').press('Enter')
+    await expect(page.locator('h1')).toContainText('shared binder')
+    await page.locator('a[href$="#artifact-shared-routing"]').press('Enter')
+    await expect(page.locator('#artifact-shared-routing h3')).toBeInViewport()
+  } finally { await page.close() }
+})
+
+test('shared authorship keeps the nine-section task index and contextual evidence operable', async ({page}) => {
+  await page.goto(site + '/investigations/knowledge-binder/')
+  await page.getByText('Organize by task', {exact:true}).first().press('Enter')
+  await expect(page.locator('.study-index')).toContainText('New-hire support', {ignoreCase:true})
+  await expect(page.locator('.study-index > *')).toHaveCount(9)
+  await page.locator('a[href$="#artifact-shared-routing"]').press('Enter')
+  const section = page.locator('#artifact-shared-routing')
+  await expect(section.locator('h3')).toBeInViewport()
+  const button = section.locator('summary')
+  await button.press('Space')
+  await expect(button).toBeFocused()
+  await expect(section.locator('dl')).toBeVisible()
+  expect((await new AxeBuilder({page}).include('.pc-fieldwork').analyze()).violations.map(v => v.id)).toEqual([])
+  await page.goBack()
+  await expect(page).toHaveURL(site + '/investigations/knowledge-binder/')
 })

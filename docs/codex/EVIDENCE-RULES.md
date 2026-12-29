@@ -120,3 +120,13 @@ The four months describe an independently initiated study of claims administrati
 Administrators compared examples in sessions Sami facilitated. The guide was collective. Sami organized and delivered the cross-department roadshow and trainers adapted Sami’s materials. More than two years of use across four offices establishes adoption. No individual intervention has an isolated, measurable effect on rework in this evidence. The earlier and later rework observations remain incomparable.
 
 The selected public record is in `content/release/cases.ts`. Keep underlying records and identities private. This correction governs content and does not authorize publication.
+
+## Claims revision 6 and training binder revision 2 · 29 December candidate
+
+Keep revision 5 and the earlier editorial observations as history. The available records document part of the workload inquiry. Omit its duration from this public candidate pending reconciliation. The work began in administrative support. Completion counts, demands and available capacity frame the narrower total-loss trace. Keep examples qualitative and the guide’s views separate from adoption.
+
+Photo review already existed. Sami strengthened it and recommended earlier verification. Leadership changed the timing in practice. Eligibility, pickup, tracking and existing decision rights still apply. The three document illustrations are invented. Credit the highlighting technique to Sami and leave specific letter and title-sheet authorship open. Neither the illustrations nor continued use establish an effect on cost, rework or comprehension.
+
+The team’s training binder predates the study. Sami contributed AutoText and integrated research. Keep this separate from the collective paperwork guide, the expanded request reference and the automation case. Support for shared routing does not confer ownership of that decision. Keep proposals separate from implemented changes.
+
+Public wording, disclosure and publication remain under owner review. Verify the private employer list and the protected record separately before release. Never include private source records in the release or its tests.

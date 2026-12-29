@@ -43,41 +43,104 @@ const base = (id: string, slug: string, createdAt: string) => ({
 /** Limitations for the inherited Claims statements, now that the owner's account is the attached evidence. */
 const claimsLimitations: Record<string, string> = {
   'ed50dcf8-47c0-4ddd-af83-b910c458ad12': 'Describes the earlier process, not every claim.',
-  '3fb07550-5e1f-4326-b8dd-b01b62502d25': 'A ranking from the error log review, not a measured frequency.',
+  '3fb07550-5e1f-4326-b8dd-b01b62502d25': 'The examples do not establish frequency.',
   '9fa22fd6-7311-4b3f-b078-159e33f558a2': 'Leadership moved the check in practice. The change was not formally announced as a new policy. Decision authority stayed the same.',
   'df37a6b3-f276-4fc5-81b5-026de7435747': 'Taking part is not evidence of learning.',
   '41e8eff7-7faa-4350-8ba8-827721641966': 'The reach of one resource is never combined with another.',
   '22229e3b-c7e6-4193-8855-b09427098bdd': 'Use is not effectiveness.',
 }
 
-// Owner correction, revision 5. The four months describe workload, not the documentation trace.
+// Owner correction, revision 6. Separate the workload inquiry from the narrower process trace.
 // Keep the older review candidate intact. Only the selected public record carries these facts.
-const workload = 'I initiated a four-month investigation into claims administrative workload. I tracked task volumes, staffing availability, customer appointments, shipping errors and daily interruptions to understand what conventional task counts left out. The evidence helped me engage colleagues and leadership in identifying recurring problems and pursuing operational improvements.'
-const intervention = 'I traced recurring total-loss documentation problems across three departments and identified an opportunity to verify paperwork earlier. I recommended moving verification before payment. Once leadership recognized the pattern and the benefit of checking earlier, they moved the check. Training now makes that expectation clearer.'
+const workload = 'I initiated an investigation into claims administrative workload. I tracked task volumes, staffing availability, customer appointments, shipping errors and daily interruptions.'
+const intervention = 'I traced recurring total-loss documentation problems across three departments and recommended moving verification before payment. Leadership moved the check. Training now makes that expectation clearer.'
 const knowledgeTransfer = 'I facilitated sessions where administrators compared examples and shared how they handled exceptions. We developed a collective guide from that knowledge. I organized and delivered a cross-department roadshow, and trainers adapted the materials I created. Four offices continued using the guide for more than two years.'
 const claimsInvestigation = claimsCandidate.investigation!
+// Preserve the comparison's lens and stage identities across the two readings.
+const original = claimsInvestigation.blueprint!
+const claimsBlueprint: typeof original = {
+  ...original,
+  caption: 'Follow the same paperwork from a customer’s hands to a decision. Compare when someone can still ask for a correction.',
+  shift: 'Before, payment could precede verification. Leadership moved verification before payment. The salvage partner still decides sufficiency and the adjuster still releases payment.',
+  views: [
+    {
+      ...original.views[0],
+      stages: [
+        { label: 'Total loss', cells: [
+          { lane: 'customer', text: 'Receives a request for documents.' },
+          { lane: 'frontstage', text: 'A letter explains what to return.' },
+        ] },
+        { label: 'Mailed back', cells: [
+          { lane: 'customer', text: 'Sends the originals back.' },
+          { lane: 'customer', mark: 'failure', text: 'A detail could be missing or unclear.' },
+        ] },
+        { label: 'Paid', note: 'Not yet verified', cells: [
+          { lane: 'team', mark: 'failure', text: 'Delivery is recorded. An adjuster could release payment before the acceptance check.' },
+        ] },
+        { label: 'Salvage review', cells: [
+          { lane: 'partner', text: 'Decides whether the paperwork is sufficient.' },
+          { lane: 'partner', mark: 'failure', text: 'A problem may first surface after payment.' },
+        ] },
+        { label: 'Rework', note: 'Sometimes after closure', cells: [
+          { lane: 'frontstage', text: 'Another request reaches the customer.' },
+          { lane: 'team', text: 'Administrators follow up on the correction.' },
+          { lane: 'customer', text: 'May have to redo paperwork and send it again.' },
+        ] },
+      ],
+    },
+    {
+      ...original.views[1],
+      summary: 'A photo can reveal a problem while the customer still has the original. Payment waits for verification. The check cannot guarantee a faster payment.',
+      stages: [
+        { label: 'Total loss', cells: [
+          { lane: 'customer', text: 'Receives a request for documents.' },
+          { lane: 'frontstage', text: 'The letter sets out the sequence. A process team built the later national version.' },
+        ] },
+        { label: 'Photo reviewed', note: 'An existing practice strengthened', cells: [
+          { lane: 'customer', text: 'Shares a photo and keeps the original for now.' },
+          { lane: 'team', mark: 'change', text: 'An adjuster checks before payment and can ask administrators about corrections.' },
+        ] },
+        { label: 'Salvage, if uncertain', cells: [
+          { lane: 'partner', text: 'Advises on corrections and decides sufficiency.' },
+          { lane: 'frontstage', mark: 'change', text: 'A correction can be requested before physical return.' },
+          { lane: 'customer', text: 'Can correct and resubmit a photo before sending back the original.' },
+        ] },
+        { label: 'Payment decision', note: 'Verification comes first', cells: [
+          { lane: 'team', mark: 'change', text: 'The adjuster can release payment after verification, subject to eligibility, pickup and tracking requirements.' },
+          { lane: 'customer', text: 'May wait for a correction before payment.' },
+        ] },
+      ],
+    },
+  ],
+}
 const claims: Entry = {
   ...claimsCandidate,
-  revision: 5,
+  revision: 6,
   title: '“Complete” now means ==verified==.',
   editorialState: 'approved', visibility: 'public', authorIds: [owner],
-  contribution: 'I initiated the workload study, traced total-loss documentation problems across three departments and recommended earlier verification. Leadership moved the check before payment. I facilitated the sessions behind our collective guide, organized and delivered the cross-department roadshow, wrote the training deck that trainers adapted and drafted early versions of the customer cover letter.',
-  updatedAt: '2026-12-24T00:00:00Z',
-  summary: 'Total-loss claims could be paid *before* anyone confirmed the paperwork was sufficient. I traced where problems surfaced and recommended checking earlier. **Leadership moved the check before payment.** Training now makes that expectation clearer.',
+  contribution: 'I supported claims administration and onboarding. I independently studied workload, traced paperwork problems and recommended earlier verification. I facilitated knowledge-sharing sessions and took our collective guide to other teams.',
+  updatedAt: '2026-12-29T00:00:00Z',
+  summary: 'My claims support role had few clear boundaries. We discussed rental costs often. Shipping and repeat work drew less attention. I began a workload study on my own. Total-loss claims could be paid *before* anyone confirmed the paperwork was sufficient. I traced where problems surfaced and recommended checking earlier. **Leadership moved the check before payment.** Training now makes that expectation clearer.',
   evidenceIds: [caseEvidence.claims.id],
   blocks: [],
   internalNotes: undefined,
   investigation: {
     ...claimsInvestigation,
-    investigation: `${workload} Total-loss documentation was one concern within that broader study. I traced recurring exceptions through claim notes across three departments. I walked through the process with adjusters, administrative staff and the salvage partner to see where each one believed the work was finished. I brought the resulting evidence about payment timing to management.`,
+    observedCondition: 'I supported customers and the people handling claims. The day’s completion count left out the work of switching tasks, handling interruptions and resolving an earlier request. In one part of that work, customers could be asked to correct paperwork after the claim appeared finished.',
+    workingExplanation: 'A completed task could generate another request. I wanted to know what was being counted, what kept coming back and when someone still had a chance to intervene.',
+    differently: 'I would define a common baseline and record where discrepancies surface, including those found before physical return. I would compare repeat requests and time to correction across equivalent claims.',
+    limitations: 'The timing change, guidance and training overlapped. I cannot attribute a reduction in rework to any one change. The study establishes no savings, staffing requirement, faster payment, improved comprehension or customer satisfaction.',
+    blueprint: claimsBlueprint,
+    investigation: `${workload} For total-loss paperwork, I traced recurring exceptions through claim notes across three departments. I walked through the process with adjusters, administrative staff and the salvage partner to see where each one believed the work was finished. I brought the resulting evidence about payment timing to management.`,
     relationshipDiscovered: '==Delivered ≠ verified.== The status the system reported and the state the next step depended on were *related but not equivalent*. The gap was a question of **when sufficiency was checked**, not who had authority.',
-    response: `${intervention} The change was not formally announced as a new policy. Adjusters check a photo of the paperwork and consult the salvage partner when uncertain. The salvage partner still decides sufficiency and adjusters release payment. The local manager backed the change and formed a training team. The paperwork guide, support training deck and administrative onboarding program served different audiences. Administrators’ examples shaped the guide independently of the error categories. I also redesigned the customer cover letter to simplify the decisions customers faced. A process team produced the later national version.`,
-    consequence: `“Complete” now means *verified*. Adjusters can flag missing details before payment. ${knowledgeTransfer} The guide joined new-cohort onboarding within weeks of being shared.`,
+    response: `${intervention} The change was not formally announced as a new policy. I strengthened an existing photo-review practice. A customer can keep the original while an adjuster reviews a photo and asks an administrator or the salvage partner about a correction. The salvage partner decides sufficiency. Adjusters release payment subject to eligibility, pickup and tracking requirements.`,
+    consequence: `“Complete” now means *verified*. Adjusters can flag missing details before payment. ${knowledgeTransfer} The 13-page paperwork guide became part of onboarding. Continued use shows adoption. I cannot isolate a reduction in rework, time or cost from any one change.`,
     brief: {
       ...claimsInvestigation.brief!,
-      call: 'I initiated a four-month workload study. I traced total-loss documentation problems across three departments and recommended verifying before paying. I facilitated sessions where administrators compared examples and we developed a guide together.',
+      tension: 'Completed tasks hid interruptions and repeat work. In total-loss claims, a delivery record could stand in for a check on whether the paperwork was sufficient.',
+      call: 'I initiated a workload study. I traced total-loss documentation problems across three departments and recommended verifying before paying. I facilitated sessions where administrators compared examples and we developed a guide together.',
       result: 'Leadership moved verification ahead of payment. Training now makes that expectation clearer. Four offices continued using the guide for more than two years. Its effect on rework was not measured.',
-      evidence: 'My four-month workload study, examination of recurring documentation exceptions, walkthroughs with adjusters, administrative staff and the salvage partner, and knowledge-sharing sessions with administrators.',
+      evidence: 'My workload study, examination of recurring documentation exceptions, walkthroughs with adjusters, administrative staff and the salvage partner, and knowledge-sharing sessions with administrators.',
     },
     status: { kind: 'in_use', label: 'In use 2+ years', evidence: 'practitioner_reported' },
     descriptor: 'Claims process evaluation, redesign and change enablement',
@@ -92,7 +155,7 @@ const claims: Entry = {
       alternatives: [
         { option: 'Keep the order and correct defects after payment', status: 'not_chosen', note: 'The existing process. Problems surfaced at salvage review, sometimes after the claim had closed.' },
         { option: 'Verify the paperwork before payment', status: 'chosen', note: 'I recommended it and leadership moved the check. Adjusters check a photo of the paperwork before paying, and the salvage partner is asked when something is uncertain.' },
-        { option: 'Make administrators’ knowledge teachable', status: 'chosen', note: 'A parallel response: a guide, support training and onboarding, so fewer problems start.' },
+        { option: 'Make administrators’ knowledge teachable', status: 'chosen', note: 'A parallel response: a guide, support training and onboarding, to help staff recognize exceptions.' },
       ],
       ownership: 'Management made the decision. The salvage partner still decides whether paperwork is sufficient, and adjusters release payment. I built the evidence and made the case, facilitated the knowledge sessions, and originated, organized and delivered the roadshow that took the guide to other teams. The guide itself was a collective effort with fellow claims processors.',
       implementation: 'Leadership moved verification before payment. Training now clarifies that expectation. The change was not formally announced as a new policy. After management endorsed the guide, it joined new-cohort onboarding within weeks. I led the administrative part of onboarding in my office until a reorganization moved that responsibility to my supervisor; I still support it with occasional presentations and answers in person and by chat. Supervisors continue to share the guide across all four offices.',
@@ -106,15 +169,16 @@ const claims: Entry = {
     artifacts: claimsArtifacts,
     method: {
       how: { tags: ['Workload study', 'Claim notes', 'Walkthroughs', 'Knowledge sessions'], note: 'I compared task volumes with staffing availability, customer appointments, shipping activity, errors and daily interruptions. I used claim notes and walkthroughs to trace total-loss documentation problems.' },
-      when: { tags: ['Before the change'], note: 'I studied administrative workload for four months. The review of total-loss documentation was a narrower inquiry. No rework baseline was recorded.' },
+      when: { tags: ['Before the change'], note: 'I studied workload across the office. The review of total-loss documentation was a narrower inquiry. No comparable rework baseline was recorded.' },
       who: { tags: ['Adjusters', 'Administrative staff', 'Salvage partner', 'Administrators'], note: 'Everyone who handled the paperwork, from first request to salvage review.' },
       learn: { tags: ['Descriptive', 'Process tracing'], note: 'Workload records put demand and staffing capacity in context. Process tracing showed when documentation problems surfaced. Neither isolates an effect on rework, payment time or cost.' },
     },
     statements: claimsInvestigation.statements.map(statement => ({
       ...statement,
       ...(claimsLimitations[statement.id] ? { limitation: claimsLimitations[statement.id] } : {}),
+      ...(statement.id === '3fb07550-5e1f-4326-b8dd-b01b62502d25' ? { text: 'Incomplete or unclear paperwork could lead to another request for a correction.' } : {}),
       ...(statement.id === 'f3a8f704-380a-45f6-a9b7-2ced77765186' ? { text: 'Supervisors continue to share the guide across all four offices, more than two years after it was posted.', limitation: 'These four offices are all of the offices in the state. Distribution and continued use, not measured effectiveness.' } : {}),
-      ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I initiated a four-month study of claims administrative workload. Within that broader inquiry, I traced recurring total-loss documentation problems through claim notes across three departments.', limitation: 'The four months describe the broader workload study. The individual claims do not establish how often an error occurred.' } : {}),
+      ...(statement.id === '2f19d6f6-513f-4e67-a16b-7739f23d0334' ? { text: 'I initiated a study of claims administrative workload. Within that broader inquiry, I traced recurring total-loss documentation problems through claim notes across three departments.', limitation: 'The records describe operating conditions. The individual claims do not establish how often an error occurred.' } : {}),
       evidenceIds: ['direct_observation', 'documented_outcome', 'measured_result'].includes(statement.kind) ? [caseEvidence.claims.id] : [],
     })),
   },

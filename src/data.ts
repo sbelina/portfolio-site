@@ -46,11 +46,11 @@ export const projects: Project[] = [
     strapline: 'A handoff can be finished on paper while correction is still ahead.',
     focus: 'Question: when can an error still be corrected?',
     tags: ['systems', 'operations', 'problem-definition', 'measurement', 'upstream', 'transfer'],
-    summary: 'Sami began the investigation unassigned, built an evidence record and led work to place salvage review before payment. The salvage partner determines document sufficiency; adjusters release payment. The full account requires source review.',
+    summary: 'Sami independently studied administrative workload, traced paperwork problems and recommended earlier verification. Leadership moved the check before payment. The salvage partner decides sufficiency. Adjusters release payment.',
     observed: 'Recurring clarification and rework followed paperwork marked complete.',
     diagnosed: 'Working interpretation: the recorded handoff and the later acceptance check described different states.',
     structure: 'Two connected responses: earlier verification, and administrator meetings that surfaced practitioner knowledge for a shared guide and separate training resources.',
-    remains: 'Statewide guide use is owner-reported. Measurement scope and continued use require review; error-log categories did not become the guide structure.',
+    remains: 'Four offices continued using the collective paperwork guide for more than two years. No single intervention can be credited with a measurable reduction in rework.',
     capabilities: ['Process redesign', 'Root-cause analysis', 'Operational measurement', 'Frontline enablement'],
   },
   {

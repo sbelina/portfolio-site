@@ -15,14 +15,14 @@ export type CaseRole = {
 export const caseRoles: Readonly<Record<string, readonly CaseRole[]>> = {
   'claims-operations': [
     { who: 'Me, in claims operations and administrative support', mine: true,
-      contributed: 'Independently studied claims administrative workload for four months. Traced total-loss documentation problems across three departments and recommended earlier verification. Facilitated the administrator sessions, organized and delivered the roadshow and created training materials.',
+      contributed: 'Independently studied claims administrative workload. Traced total-loss documentation problems across three departments and recommended earlier verification. Facilitated the administrator sessions, organized and delivered the roadshow and created training materials.',
       decided: 'None: I didn’t own the decision.' },
     { who: 'Management', contributed: 'Received the evidence about payment timing.', decided: 'Moved the check so adjusters verify before paying.' },
     { who: 'The local manager', contributed: 'Backed the change and formed a training team.', decided: null },
-    { who: 'Adjusters', contributed: 'Verify the paperwork before payment.', decided: 'Release payment.' },
+    { who: 'Adjusters', contributed: 'Review photos before payment and consult administrators or the salvage partner when needed.', decided: 'Release payment.' },
     { who: 'The salvage partner', contributed: 'Checks the paperwork when something is uncertain.', decided: 'Decides whether paperwork is sufficient.' },
     { who: 'Administrators', contributed: 'Their practical knowledge, surfaced in the sessions. The claims processors built the paperwork guide from it, collectively.', decided: null },
     { who: 'Trainers', contributed: 'Adapted my materials and deliver the training.', decided: null },
-    { who: 'A process team', contributed: 'Built the later national cover letter, modelled on my earlier versions.', decided: null },
+    { who: 'A process team', contributed: 'Produced the later national cover letter.', decided: null },
   ],
 }

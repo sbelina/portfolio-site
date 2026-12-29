@@ -1,3 +1,4 @@
+import { ClaimsFieldwork, isFieldwork } from './ClaimsFieldwork'
 import { EvaluationMap, CapacityQuestion } from './EvaluationMap'
 import { InquiryPlate } from '../design/InquiryPlate'
 import { Filaments } from '../design/SelectedInquiries'
@@ -409,7 +410,13 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     const claimsCase = slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint'
     if (key === 'workingExplanation' && slug === 'accessibility-ai') return <EvaluationMap/>
     if (key === 'consequence' && slug === 'accessibility-ai') return <>{inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null}<CapacityQuestion/></>
-    if (key === 'observedCondition' && claimsCase && inv.blueprint) return <ServiceBlueprint blueprint={inv.blueprint}/>
+    const supporting = claimsCase ? inv.artifacts?.filter(item => !isFieldwork(item)) : inv.artifacts
+    if (claimsCase && key === 'observedCondition') return <ClaimsFieldwork artifacts={inv.artifacts} id="office-exchanges"/>
+    if (claimsCase && key === 'workingExplanation') return <ClaimsFieldwork artifacts={inv.artifacts} id="workload-record"/>
+    if (claimsCase && key === 'investigation') return <>
+      {inv.method && <MethodProfile method={inv.method}/>}
+      {inv.blueprint && <ServiceBlueprint blueprint={inv.blueprint}/>}
+    </>
     if (key === 'investigation') return inv.method ? <MethodProfile method={inv.method}/> : null
     if (key === 'relationshipDiscovered') return <>
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
@@ -417,11 +424,16 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
 
     </>
     if (key === 'response') return <>
+      {claimsCase && <ClaimsFieldwork artifacts={inv.artifacts} id="completion-guidance"/>}
       {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}
       {inv.blueprint ? <ProcessDial blueprint={inv.blueprint}/> : null}
       {decision ? <DecisionLayer decision={decision}/> : null}
-      {inv.artifacts?.length ? <Layer title={c.artifacts}><CaseArtifacts artifacts={inv.artifacts}/></Layer> : null}
+      {supporting?.length ? <Layer title={c.artifacts}><CaseArtifacts artifacts={supporting}/></Layer> : null}
       {!claimsCase && inv.blueprint ? <Layer title={c.blueprint}><ServiceBlueprint blueprint={inv.blueprint}/></Layer> : null}
+    </>
+    if (claimsCase && key === 'consequence') return <>
+      {inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null}
+      <ClaimsFieldwork artifacts={inv.artifacts} id="shared-routing"/>
     </>
     if (key === 'consequence') return inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null
     return null

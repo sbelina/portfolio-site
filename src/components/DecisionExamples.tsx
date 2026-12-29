@@ -85,8 +85,8 @@ export function ClaimsMemo() {
   return <ReadingStop name="claims-memo">
     <details className="example-note" id="decision-memo"><summary>Decision memo · When should a team check the paperwork?</summary>
       <p className="example-key">Sami Belina · Firsthand account</p>
-      <p>I initiated a four-month study of administrative workload in claims. One concern was total-loss documentation. I traced recurring problems in claim notes across three departments. When did someone still have a chance to catch a missing requirement?</p>
-      <p>Compare the same incomplete file with vehicle pickup complete. This is a reconstruction.</p>
+      <p>I initiated a study of administrative workload in claims. One concern was total-loss documentation. I traced recurring problems in claim notes across three departments. When did someone still have a chance to catch a missing requirement?</p>
+      <p>Compare the same incomplete file with pickup, tracking and eligibility requirements met. This is a reconstruction.</p>
       <div className="example-voices">
         <p><strong>Earlier practice</strong>The documents arrived. Payment could go out before someone discovered the gap.</p>
         <p><strong>Revised practice</strong>The documents arrive. Someone checks the file before payment and can hold it for correction.</p>

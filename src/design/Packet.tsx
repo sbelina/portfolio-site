@@ -18,7 +18,7 @@ export function Packet() {
     changeInPlace(button, () => set(next))
   }
   return <div className="packet">
-    <p>Illustrative file · Vehicle pickup complete</p>
+    <p>Illustrative file · Vehicle pickup complete. Other payment conditions met.</p>
     <CheckpointField wait={verify} missing={inspect && missing} view={inspect ? 'act' : 'record'}/>
     {ready ? <>
       <div className="packet-actions">

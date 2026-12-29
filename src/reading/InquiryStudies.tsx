@@ -144,7 +144,7 @@ function Shortcut() {
 
 const sources = sourceTypes
 function Binder({ artifacts }: { artifacts: Investigation['artifacts'] }) {
-  const contents = artifacts?.find(a => a.id === 'sources-to-binder')?.steps?.find(step => step.by === 'me' && step.text?.includes('new-hire support'))?.text
+  const contents = artifacts?.find(a => a.id === 'sources-to-binder')?.steps?.find(step => step.title === 'One shared digital file, nine sections')?.text
   return <Pair title="Find support for a new hire" choices={['Search by source', 'Organize by task']}>{task => <>
     <InquiryPlate slug="knowledge-binder" active={task} caption={false}/>
     <div className="study-sources" data-task={task}>{sources.map(source => <span key={source}>{source}</span>)}</div>

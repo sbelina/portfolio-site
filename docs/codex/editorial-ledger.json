@@ -48,6 +48,26 @@
   }
  },
  "candidateExcerpts": {
+  "C1-C-034": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "We brought together information from six kinds of source and sorted it by the tasks it answered rather than where it came from.",
+   "previous_revision": "60776e0"
+  },
+  "C1-C-035": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "['My AutoText resource and research contributions', 'My part in a shared reference', 'Sole authorship of the binder']",
+   "previous_revision": "60776e0"
+  },
+  "C1-C-036": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "We maintain a shared digital binder in nine sections that follow the work.",
+   "previous_revision": "60776e0"
+  },
+  "C1-C-037": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "It is **given to every new administrative hire**, and the team keeps it current.",
+   "previous_revision": "60776e0"
+  },
   "C1-A-006": {
    "file": "content/release/cases.ts",
    "text": "I traced where problems surfaced and recommended checking earlier. **Leadership moved the check before payment.** Training now makes that expectation clearer.",

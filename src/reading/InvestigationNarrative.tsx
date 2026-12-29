@@ -1,3 +1,4 @@
+import { publicPath } from '../public-path'
 import { InquiryStudy } from './InquiryStudies'
 import React from 'react'
 import type { PublicEvidence } from '../content/model'
@@ -121,7 +122,8 @@ export function CaseGlance({ brief, sources = [], claims }: { claims?: boolean; 
     <h2 id="investigation-glance-title" className="pc-short-read-title"><span className="pc-short-read-rule" aria-hidden="true"/>The short read</h2>
     {claims && <div className="rule-comparison">
       <p><strong>Earlier practice</strong> <span>Delivery</span> → <b>Payment</b> → Verification</p>
-      <p><strong>Revised practice</strong> <span>Verification</span> + pickup → <b>Payment</b></p>
+      <p><strong>Revised practice</strong> <span>Verification</span> + pickup → <b>Payment decision</b></p>
+      <p>Adjusters release payment when eligibility and tracking requirements are met. The salvage partner decides whether the documents are sufficient.</p>
       <div className="rule-links"><a href="#blueprint">Compare the service blueprint</a> · <a href="#checkpoint-title">Move the checkpoint</a></div>
     </div>}
     <ol className="pc-short-read-list">{points.map(([term, detail], index) => <li key={term}>
@@ -173,6 +175,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     const lenses = checkpoint && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null
     return <React.Fragment key={key}>
       {center ? <><div className="investigation-center-frame" data-case={slug}><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
+      {slug === 'knowledge-binder' && key === 'response' && <p><a href={publicPath('/investigations/claims-operations/#artifact-shared-routing')}>How shared routing changed the support administrators needed</a></p>}
       {showFinding && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
       {key === 'relationshipDiscovered' && slug && <InquiryStudy slug={slug} narrative={narrative}/>}
