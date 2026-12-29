@@ -39,7 +39,7 @@ export async function loadApprovedProjection(): Promise<PublicProjection> {
 async function prepare() {
   const records = await store()
   const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
-  const contentRevision = execFileSync('git', ['log', '-1', '--format=%H', '--', 'content/release/cases.ts', 'content/candidates/claims-operations.ts'], { encoding: 'utf8' }).trim() || head
+  const contentRevision = execFileSync('git', ['log', '-1', '--format=%H', '--', 'content/release/cases.ts', 'content/release/cases-nov24.ts', 'content/candidates/claims-operations.ts'], { encoding: 'utf8' }).trim() || head
   const refs = <T extends { id: string; revision: number }>(items: T[]) => items.map(item => ({ id: item.id, revision: item.revision, digest: digestRecord(item) }))
   const manifest = manifestSchema.parse({
     schemaVersion: 1, releaseId: randomUUID(), applicationRevision: head, contentRevision,
