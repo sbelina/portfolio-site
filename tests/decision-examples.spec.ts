@@ -229,6 +229,13 @@ test('the binder separates roles from receipt and opens its source in one action
   const note = main.locator('.evidence-note').filter({hasText:'What does the count establish?'})
   await note.locator('summary').press('Enter')
   await expect(note.getByText(/Receipt alone cannot establish/)).toBeVisible()
+  await expect(note.locator('summary')).toBeFocused()
+  const clearance = await note.locator('summary').evaluate(summary => {
+    const style = getComputedStyle(summary)
+    const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset)
+    return summary.nextElementSibling!.getBoundingClientRect().top - summary.getBoundingClientRect().bottom - ring
+  })
+  expect(clearance).toBeGreaterThan(0)
   await expect(note.getByText(/Project records and notes/).first()).toBeVisible()
   expect((await note.innerText()).match(/Employer and partner records are confidential/g)).toHaveLength(1)
   await expect(main.locator('.investigation-narrative')).not.toContainText('I observed its use')
