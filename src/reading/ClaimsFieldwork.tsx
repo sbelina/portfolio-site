@@ -47,7 +47,7 @@ export function ClaimsFieldwork({ artifacts, id }: { artifacts: Investigation['a
   if (!item?.table) return null
   const papers = id === 'completion-guidance'
   const pairs = <dl>{item.table.rows.map(([term, question, choice], i) => <div key={term}>
-    <dt>{papers && <Paper index={i}/>}{term}</dt>
+    <dt>{papers ? <><Paper index={i}/><span>{term}</span></> : term}</dt>
     <dd>{choice ? <><span className="pc-fieldwork-question">{question}</span> {choice}</> : question}</dd>
   </div>)}</dl>
   return <section id={'artifact-' + id} className="pc-fieldwork" data-study={id} aria-labelledby={'artifact-' + id + '-title'}>

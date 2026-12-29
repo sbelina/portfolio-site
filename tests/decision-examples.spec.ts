@@ -142,7 +142,7 @@ test('a phone reader can examine the customer examples and reach the shared bind
   try {
     await page.goto(site + '/investigations/claims-operations/')
     const papers = page.locator('#artifact-completion-guidance')
-    await expect(papers.locator('dt')).toHaveText(['Cover letter', 'Title instructions', 'Highlighted form'])
+    await expect(papers.locator('dt > span')).toHaveText(['Cover letter', 'Title instructions', 'Highlighted form'])
     await expect(papers.locator('svg[aria-hidden="true"]')).toHaveCount(3)
     await expect(papers).toContainText('Fictional illustrations')
     await expect(papers).toContainText('feedback')
@@ -163,7 +163,7 @@ test('a phone reader can examine the customer examples and reach the shared bind
 
 test('shared authorship keeps the nine-section task index and contextual evidence operable', async ({page}) => {
   await page.goto(site + '/investigations/knowledge-binder/')
-  await page.getByText('Organize by task', {exact:true}).first().press('Enter')
+  await page.getByRole('button', {name:'Organize by task', exact:true}).press('Enter')
   await expect(page.locator('.study-index')).toContainText('New-hire support', {ignoreCase:true})
   await expect(page.locator('.study-index > *')).toHaveCount(9)
   await page.locator('a[href$="#artifact-shared-routing"]').press('Enter')
@@ -177,3 +177,24 @@ test('shared authorship keeps the nine-section task index and contextual evidenc
   await page.goBack()
   await expect(page).toHaveURL(site + '/investigations/knowledge-binder/')
 })
+
+for (const hash of ['', '#artifact-completion-guidance']) {
+  test('return from the binder restores the activated resource link and its open context ' + (hash || 'without a fragment'), async ({page}) => {
+    const address = site + '/investigations/claims-operations/' + hash
+    await page.goto(address)
+    await expect(page.locator('.checkpoint-restore')).toBeVisible()
+    const resources = page.locator('#artifact-shared-routing')
+    await resources.locator('summary').press('Enter')
+    const link = resources.locator('a[href="/investigations/knowledge-binder/"]')
+    await link.evaluate(el => el.scrollIntoView({block:'center',behavior:'instant'}))
+    const position = () => link.evaluate(el => el.getBoundingClientRect().top)
+    const y = await position()
+    await link.press('Enter')
+    await expect(page.getByRole('button', {name:'Organize by task'})).toBeVisible()
+    await page.goBack()
+    await expect(page).toHaveURL(address)
+    await expect(resources.locator('dl')).toBeVisible()
+    await expect(link).toBeInViewport()
+    await expect.poll(async () => Math.abs(y - await position())).toBeLessThan(3)
+  })
+}

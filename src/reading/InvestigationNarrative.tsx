@@ -1,3 +1,4 @@
+import { ReadingStop } from '../components/DecisionExamples'
 import { publicPath } from '../public-path'
 import { InquiryStudy } from './InquiryStudies'
 import React from 'react'
@@ -175,7 +176,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     const lenses = checkpoint && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null
     return <React.Fragment key={key}>
       {center ? <><div className="investigation-center-frame" data-case={slug}><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
-      {slug === 'knowledge-binder' && key === 'response' && <p><a href={publicPath('/investigations/claims-operations/#artifact-shared-routing')}>How shared routing changed the support administrators needed</a></p>}
+      {slug === 'knowledge-binder' && key === 'response' && <ReadingStop name="binder-resources"><p><a href={publicPath('/investigations/claims-operations/#artifact-shared-routing')}>How shared routing changed the support administrators needed</a></p></ReadingStop>}
       {showFinding && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
       {key === 'relationshipDiscovered' && slug && <InquiryStudy slug={slug} narrative={narrative}/>}

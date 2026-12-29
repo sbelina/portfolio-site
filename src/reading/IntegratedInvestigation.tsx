@@ -1,3 +1,4 @@
+import { ReadingStop } from '../components/DecisionExamples'
 import { ClaimsFieldwork, isFieldwork } from './ClaimsFieldwork'
 import { EvaluationMap, CapacityQuestion } from './EvaluationMap'
 import { InquiryPlate } from '../design/InquiryPlate'
@@ -433,7 +434,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
     </>
     if (claimsCase && key === 'consequence') return <>
       {inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null}
-      <ClaimsFieldwork artifacts={inv.artifacts} id="shared-routing"/>
+      <ReadingStop name="claims-resources"><ClaimsFieldwork artifacts={inv.artifacts} id="shared-routing"/></ReadingStop>
     </>
     if (key === 'consequence') return inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null
     return null

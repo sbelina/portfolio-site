@@ -82,11 +82,12 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
         const outside = saved.top >= viewport || saved.top + height <= 0
         const target = outside ? (viewport - height) / 2 : saved.top
         align(node, target)
-        // WebKit may land on the containing article again after restoring
-        // the link. Recheck only this Back entry on the next frame. The
-        // input listeners above cancel it as soon as the reader takes over.
+        // WebKit can restore the static document's position after focus.
+        // A reading page can also start at a different fragment than the
+        // outgoing link. Recheck that Back entry while the link has focus.
+        const reading = node.closest('#reading-main')
         const fragment = location.hash
-        if (fragment && document.getElementById(fragment.slice(1))?.contains(node)) {
+        if (reading || (fragment && document.getElementById(fragment.slice(1))?.contains(node))) {
           frame = requestAnimationFrame(() => {
             if (location.hash === fragment && document.activeElement === node) align(node, target)
           })
@@ -99,6 +100,9 @@ export function useReadingReturn(scope: React.RefObject<HTMLElement | null>, rea
           align(node, target)
         })
         layout = observer
+        // Static blueprint alternatives collapse to one interactive view
+        // above the link. Observe that reflow until the first reader input.
+        if (reading) observer.observe(reading)
         document.querySelectorAll('.pc-header, .pc-hero, .hire, .reading-entry-header, .pc-discovery, .decision-study').forEach(el => observer.observe(el))
       })
     })
