@@ -172,11 +172,26 @@ test('both views read without JavaScript with the same words, draw no line betwe
     const byMethod = switcher.getByRole('button', { name: 'By method' })
     await expect(switcher.getByRole('button', { name: 'By time' })).toHaveAttribute('aria-pressed', 'true')
     await byMethod.focus()
+    // Sample when the switch commits. Across several Playwright round trips
+    // the 420 ms translation may already have finished on a slow worker.
+    const transition = await byMethod.evaluateHandle(button => {
+      const sample = { moving: -1 }
+      const observer = new MutationObserver(() => {
+        if (button.getAttribute('aria-pressed') !== 'true') return
+        sample.moving = document.getAnimations().filter(animation =>
+          (animation.effect as KeyframeEffect | null)?.target?.closest?.('[data-record]')
+        ).length
+        observer.disconnect()
+      })
+      observer.observe(button, { attributeFilter: ['aria-pressed'] })
+      return sample
+    })
     await page.keyboard.press('Enter')
     await expect(byMethod).toHaveAttribute('aria-pressed', 'true')
     // Focus stays on the switch; the items moved (or, with reduced motion, simply changed place).
     await expect(byMethod).toBeFocused()
-    const moving = await page.evaluate(() => document.getAnimations().filter(animation => (animation.effect as KeyframeEffect | null)?.target?.closest?.('[data-record]')).length)
+    const moving = await transition.evaluate(sample => sample.moving)
+    expect(moving, 'the method switch committed').toBeGreaterThanOrEqual(0)
     if (reducedMotion === 'reduce') expect(moving, 'no movement with reduced motion').toBe(0)
     else if (width === 1440) expect(moving, 'items move between views').toBeGreaterThan(0)
     await expect(page.locator('[data-view="method"]')).toBeVisible()
