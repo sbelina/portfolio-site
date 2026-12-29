@@ -154,7 +154,9 @@ test('claims credits the guide collectively and gives the real onboarding chrono
   const text = JSON.stringify(claims)
   // No sole authorship of the guide, no ongoing quarterly onboarding, no "~6 new hires a quarter".
   expect(text).not.toMatch(/guides and training I built|new hires (who arrive )?every quarter|each quarter’s new hires|new hires a quarter/)
-  expect(text).toContain('collective effort with fellow claims processors')
+  expect(claims.investigation.decision.ownership).toContain('We developed the guide together as administrators.')
+  expect(claims.investigation.consequence).toContain('I facilitated sessions where administrators compared examples')
+  expect(claims.investigation.consequence).toContain('We developed a collective guide from that knowledge.')
   expect(text).toContain('until a reorganization moved that responsibility to my supervisor')
   expect(text).toContain('Supervisors continue to share the guide across all four offices')
 })

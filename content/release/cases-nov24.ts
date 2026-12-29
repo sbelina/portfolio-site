@@ -147,10 +147,10 @@ export const binder: Entry = {
     investigation: 'We brought together information from six kinds of source and sorted it by the tasks it answered rather than where it came from.',
     relationshipDiscovered: '==Available ≠ findable.== The answers existed, but each question sent people to **several places**.',
     response: 'We maintain a shared digital binder in nine sections that follow the work. It predates my workload study. The administrators’ paperwork guide is a separate resource.',
-    consequence: '**Seven new hires received the binder.** We did not track whether they consulted it or learned the work faster.',
+    consequence: '**Seven new hires received the binder.** Whether they used it or learned the work faster is unknown.',
     differently: 'I would date each page and name its owner. If a task now needs approval, a useful reference must tell the reader who can initiate it and who can authorize it. Those decisions belong to the organization.',
     notOwned: 'The organization sets the procedures. Our team reviews the guidance together.',
-    measurement: 'I counted recipients. We recorded no individual lookups, time to proficiency or change in errors.',
+    measurement: 'The count covers recipients. It gives no measure of individual lookups, time to proficiency or changes in errors.',
     limitations: 'Providing a resource is not proof it was used. The seven hires are a different group from the current team of seven, and the two are never combined.',
     brief: {
       tension: 'The job’s know-how was spread across emails, printouts, training pages, spreadsheets and templates.',

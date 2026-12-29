@@ -52,7 +52,10 @@ export function contributionText(statement: Statement) {
 
 function Sources({ statement, evidence }: { statement: Statement; evidence: PublicEvidence[] }) {
   return <>{statement.evidenceIds.map(id => { const source = evidence.find(item => item.id === id); if (!source) return null
-    if (statement.attribution) return <p className="evidence-detail" key={id}><strong>{source.title}</strong> · {source.source}. {source.locator}. {source.limitations}</p>
+    if (statement.attribution) {
+      const locator = source.locator && !source.limitations.includes(source.locator) ? source.locator + '. ' : ''
+      return <p className="evidence-detail" key={id}><strong>{source.title}</strong> · {source.source}. {locator}{source.limitations}</p>
+    }
     return <details key={id}><summary>Inspect source: {source.title}</summary><p>{source.source}. {source.locator}.</p><p>Limitation: {source.limitations}</p></details> })}</>
 }
 

@@ -229,6 +229,7 @@ test('the binder separates roles from receipt and opens its source in one action
   await note.locator('summary').press('Enter')
   await expect(note.getByText(/Receipt alone cannot establish/)).toBeVisible()
   await expect(note.getByText(/Project records and notes/).first()).toBeVisible()
+  expect((await note.innerText()).match(/Employer and partner records are confidential/g)).toHaveLength(1)
   await expect(main.locator('.investigation-narrative')).not.toContainText('I observed its use')
   expect((await main.locator('.investigation-narrative').innerText()).match(/AutoText/g)?.length ?? 0).toBeLessThanOrEqual(1)
 })
