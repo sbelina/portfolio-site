@@ -4,8 +4,8 @@
   "note": "Prepared for owner review. This approval takes effect only when the owner merges the pull request that adds it to main; an agent never merges it on its own. Any change to an approved record stops the build until a new release is prepared and approved.",
   "manifest": {
     "schemaVersion": 1,
-    "releaseId": "d88a52d5-7917-4858-82d3-0eafaa51a977",
-    "applicationRevision": "1d8ef6b4ea9ee108b008c72b73040aa98b84472b",
+    "releaseId": "f06fbc90-c65a-4d6f-9a8f-c108e0954f48",
+    "applicationRevision": "891c4ce13d827781af6c74165364a0d0b3b63a65",
     "contentRevision": "1d8ef6b4ea9ee108b008c72b73040aa98b84472b",
     "entries": [
       {
@@ -106,8 +106,8 @@
     "aliases": []
   },
   "approval": {
-    "candidateDigest": "a98aee57ca5f3b7835dceb799a68110aea1326dd03ae2ff03f844849d4fd2bfa",
+    "candidateDigest": "961b4294fbc2ed869d831a1fd29f8b9f27ecbf48770b893c315a67a4d7f16a06",
     "approvedBy": "Sami Belina, by merging the pull request that adds this release to main",
-    "approvedAt": "2026-12-29T22:46:33.958Z"
+    "approvedAt": "2026-12-29T22:49:22.360Z"
   }
 }
