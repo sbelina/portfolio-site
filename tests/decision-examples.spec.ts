@@ -231,7 +231,7 @@ test('the binder keeps the source observation distinct from the contribution que
   await expect(observed).toContainText(fact)
   const note = page.locator('.evidence-note').filter({hasText:'Which parts did I contribute?'})
   await note.locator('summary').press('Enter')
-  await expect(note.locator('.evidence-detail')).toContainText('I added reusable text and incorporated my research.')
+  await expect(note.getByText('I added reusable text and incorporated my research.')).toBeVisible()
 })
 
 test('the binder separates roles from receipt and opens its source in one action', async ({page}) => {
