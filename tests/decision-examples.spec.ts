@@ -220,6 +220,20 @@ test('the distribution record has the same meaning on every static route', async
   }
 })
 
+test('the binder keeps the source observation distinct from the contribution question', async ({page}) => {
+  await page.goto(site + '/investigations/knowledge-binder/')
+  const layers = page.locator('.pc-layers')
+  const observed = layers.locator('[data-layer="observed"]')
+  const fact = 'How to do the administrative work lived in six kinds of source'
+  await expect(observed).toContainText(fact)
+  await layers.getByRole('button', {name:'Pull the layers apart'}).press('Enter')
+  await expect(layers).toHaveAttribute('data-open', 'true')
+  await expect(observed).toContainText(fact)
+  const note = page.locator('.evidence-note').filter({hasText:'Which parts did I contribute?'})
+  await note.locator('summary').press('Enter')
+  await expect(note.locator('.evidence-detail')).toContainText('I added reusable text and incorporated my research.')
+})
+
 test('the binder separates roles from receipt and opens its source in one action', async ({page}) => {
   await page.goto(site + '/investigations/knowledge-binder/')
   const main = page.locator('main')

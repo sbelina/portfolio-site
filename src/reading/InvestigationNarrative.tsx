@@ -145,8 +145,11 @@ export function CaseGlance({ brief, sources = [], claims }: { claims?: boolean; 
 }
 
 /** The three layers of How I Know, drawn from the case's own approved statements and decision. */
-function caseLayers(narrative: Investigation) {
-  const observed = narrative.statements.find(statement => statement.kind === 'direct_observation')?.text
+function caseLayers(narrative: Investigation, slug?: string) {
+  // The binder's evidence summary asks about authorship. Its observation is the source inventory.
+  const observed = slug === 'knowledge-binder'
+    ? narrative.observedCondition
+    : narrative.statements.find(statement => statement.kind === 'direct_observation')?.text
   const interpreted = narrative.statements.find(statement => statement.kind === 'practitioner_interpretation')?.text ?? narrative.workingExplanation
   const chosen = narrative.decision?.alternatives.filter(item => item.status === 'chosen' || item.status === 'recommended')[0]
   return observed && interpreted && chosen ? { observed, interpreted, decided: `${chosen.option}. ${chosen.note}` } : null
@@ -202,7 +205,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     </React.Fragment>
   }
   const hasCaveats = caveats.some(([key]) => narrative[key]) || loose.length > 0
-  const layers = narrative.decision ? caseLayers(narrative) : null
+  const layers = narrative.decision ? caseLayers(narrative, slug) : null
   const questionSections = questions.map(question => question.fields.some(key => narrative[key])
     ? <section key={question.id} id={question.id} className="investigation-question"><h2>{question.title}</h2>{question.fields.filter(key => narrative[key]).map(key => passage(key, question.title))}</section>
     : null)
