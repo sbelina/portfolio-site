@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
+import { caseRoles } from '../src/content/case-roles'
 import { caseAreas, practiceAreas } from '../src/content/capabilities'
 import { aboutLead, differentiator, positioningPoints, researchPhilosophy } from '../src/content/about'
 import { alsoInTheCareer, careerRecords, contextOf, methodAnchor, moves, omittedRecords, periodOf, recordsByMove } from '../src/content/career'
@@ -83,10 +84,17 @@ test('the career, Practice, the case roles and search say what the case records 
   // One guide, in all four offices; the reach of one resource is never given to another.
   expect(practice).not.toMatch(/guides built|in use statewide/)
   expect(practice).toContain('the guide built from administrators’ knowledge, still shared across all four offices')
-  // The claims processors built the guide from administrators' knowledge.
-  const roles = await readFile('src/content/case-roles.ts', 'utf8')
-  expect(roles).not.toContain('built the paperwork guide collectively.')
-  expect(roles).toContain('The claims processors built the paperwork guide from it, collectively.')
+  // The guide was developed in the administrator sessions. Timing was management's decision.
+  const roles = caseRoles['claims-operations']
+  expect(roles.find(role => role.who === 'Administrators')).toEqual({
+    who: 'Administrators', contributed: 'Compared exceptions in the sessions I facilitated. We developed the paperwork guide together.', decided: null,
+  })
+  expect(roles.find(role => role.mine)?.contributed).toContain('recommended earlier verification')
+  expect(roles.find(role => role.mine)?.decided).toContain('I didn’t own the decision.')
+  expect(roles.find(role => role.who === 'Management')?.decided).toBe('Moved the check so adjusters verify before paying.')
+  expect(about).toContain('distributed to seven new hires')
+  expect(text(await html('/'))).toContain('The team keeps it current. Seven new hires received it.')
+  expect(text(await html('/investigations/'))).toContain('Seven new hires received the shared reference. Its effect on learning is unknown.')
 })
 
 /** The move each item shows, as proposed in the G3 revision record. Changing one is an editorial decision. */
