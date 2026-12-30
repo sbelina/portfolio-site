@@ -1,3 +1,4 @@
+import { SpiralThread } from './design/SpiralThread'
 import { HiringOpening } from './design/HiringOpening'
 import { rememberReading, useReadingReturn } from './components/localSelection'
 import { useInitialFragment } from './components/usePublicHeader'
@@ -157,10 +158,11 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       {selected.length ? <section className="pc-section pc-selected" id="selected-work" aria-labelledby="pc-selected-title">
         <div className="pc-section-heading"><h2 id="pc-selected-title">Selected investigations</h2></div>
         {spiral?.inquiries?.length && selected.every(entry => spiral.inquiries!.some(item => item.slug === entry.slug))
-          ? <SelectedInquiries items={spiral.inquiries} records={selected}/>
+          ? <SelectedInquiries items={spiral.inquiries} records={selected} thread={!reading}/>
           : <ul className="pc-selected-list">{selected.map(entry => <li key={entry.id}><ProfessionalReading entry={entry}/></li>)}</ul>}
         {selected[0]?.slug === 'enterprise-ai' && <p id="inquiry-civic-service"><a href={publicPath('/investigations/civic-service/')}>Vote Huntsville · civic service design</a></p>}
         <section className="hire-method">
+          {spiral && !reading && <SpiralThread fold="practice"/>}
           <h3>How I work</h3>
           <p><b>Test.</b> Follow a paperwork exception across handoffs. <b>Show.</b> Compare when the check happens. <b>Enable.</b> Help administrators turn the new rule into guidance they can use together.</p>
           <a href={publicPath('/practice/')}>Explore my practice</a>
@@ -178,6 +180,7 @@ export default function BuildIndex({ investigations = [], spiral }: { investigat
       </div>
       {/* 5 · Next steps. */}
       <section id="contact" className="pc-section pc-cta" aria-labelledby="contact-title">
+        {spiral && !reading && <SpiralThread fold="gather"/>}
         <h2 id="contact-title">What would you like me to investigate with your team?</h2>
         <p className="pc-cta-actions"><a className="pc-cta-primary" href={publicPath('/contact/?reason=employment')}>Discuss a role</a> <a href={'mailto:' + recruiterContact.email}>{recruiterContact.email}</a></p>
         <p><a href={publicPath('/about/#about-history-title')}>Experience</a> · <a href={publicPath('/resume/')}>Résumé</a> · <a href={recruiterContact.linkedin}>LinkedIn <ExternalArrow/></a></p>

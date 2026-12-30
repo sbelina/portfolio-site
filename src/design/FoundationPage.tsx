@@ -1,4 +1,6 @@
 import { examples, ReadingStop, TwoAnswers } from '../components/DecisionExamples'
+import { SpiralThread } from './SpiralThread'
+import { watchFigure } from './figure-motion'
 import { CopyButton } from './CopyButton'
 import { Resume } from './Experience'
 import { changeInPlace, rememberReading, useReadingReturn } from '../components/localSelection'
@@ -101,7 +103,7 @@ function Practice({ example }: { example?: PracticeExample }) {
     </nav>
     <p className="pc-practice-scope">I investigate the human, informational, and operational conditions shaping outcomes—helping institutions uncover <strong>overlooked problems</strong>, redesign how their systems work, and strengthen people’s ability to make informed decisions and navigate change.</p>
     {/* Methods and usable outputs first, philosophical depth afterward (directive PC-2026-12-08 §6). */}
-    <section className="pc-section" aria-labelledby="practice-outputs-title"><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
+    <section className="pc-section" aria-labelledby="practice-outputs-title"><SpiralThread fold="practice"/><p className="pc-kicker">Six connected stages</p><h2 id="practice-outputs-title">Decisions, not only findings.</h2>
       <p>The three moves unfold as connected stages, from framing the question to learning what changed. Not every piece of work needs all six; each links to a case study that shows it.</p>
       <dl className="pc-inquiry-list pc-practice-stages">{moves.map(({ move }) => <div key={move} id={'stages-' + move.toLowerCase()}><dt>{move}</dt>{practiceStages.filter(item => item.move === move).map(item => <dd key={item.stage}><strong>{item.stage}.</strong> {item.output} <a href={publicPath(`/investigations/${item.slug}/`)}>{caseNames[item.slug]}: {item.example}</a></dd>)}<AlsoInTheCareer move={move}/></div>)}</dl>
     </section>
@@ -158,7 +160,7 @@ function Patterns() {
     <p className="pc-kicker">Explore connections</p><h1>Related. Not equivalent.</h1>
     <p className="pc-lead">A useful connection preserves the difference between the things it brings together.</p>
     <p className="pc-boundary">These are conceptual starting questions, not universal findings or a map of verified case relationships. Three link to a published case study that shows one instance.</p>
-    <div className="pc-distinction-list">{distinctions.map(item => <section key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study</a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
+    <div className="pc-distinction-list">{distinctions.map(item => <section ref={watchFigure} key={item.title}><h2><Distinction title={item.title}/></h2><p>{item.difference}</p><p className="pc-question">{item.question}</p><details className="pc-layer"><summary>Connection, evidence and limits<span className="pc-sr-only"> for {item.title.replace(' ≠ ', ' is not ')}</span></summary><dl className="pc-distinction-detail"><div><dt>What connects them</dt><dd>{item.connection}</dd></div><div><dt>Evidence status</dt><dd>{item.evidence}{'case' in item ? <> <a href={publicPath(item.case)}>Read the case study</a></> : null}</dd></div><div><dt>Where it stops</dt><dd>{item.limits}</dd></div></dl></details></section>)}</div>
     <section className="pc-section"><h2>What makes a connection useful?</h2><p>Name what is connected, why the distinction matters, what supports the relationship, and where it stops explaining. Keep interpretations and hypotheses visible as such.</p><p>This overview does not generate or approve graph edges between investigations.</p><a className="pc-text-link" href={publicPath('/practice/')}>Read the inquiry practice</a></section>
   </>
 }

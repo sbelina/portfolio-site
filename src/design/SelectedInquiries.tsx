@@ -1,3 +1,5 @@
+import { SpiralThread } from './SpiralThread'
+import { foldFor } from '../construction/reading-thread'
 import { ExternalArrow } from '../design/ExternalArrow'
 import { InquiryPlate } from './InquiryPlate'
 import { Packet } from './Packet'
@@ -77,7 +79,7 @@ export function ProfessionalReading({ entry, inquiry }: { entry: InvestigationSu
 // Native links still handle entry, the overview, modified clicks and no-script reading.
 // Turning between featured cases is local. Keep any existing deep link truthful
 // without navigating to the article or adding a Back stop for every turn.
-export function SelectedInquiries({ items, records }: { items: Inquiry[]; records?: readonly InvestigationSummary[] }) {
+export function SelectedInquiries({ items, records, thread }: { items: Inquiry[]; records?: readonly InvestigationSummary[]; thread?: boolean }) {
   const region = useRef<HTMLElement>(null)
   const [local, select] = useState<string>()
   const [announcement, announce] = useState('')
@@ -128,6 +130,7 @@ export function SelectedInquiries({ items, records }: { items: Inquiry[]; record
   }
   if (!items.length) return null
   if (records) return <section ref={region} className="hire-stories" aria-label="Selected inquiries" data-reading-scope="featured" onClick={rememberReading}>
+    {thread && <SpiralThread fold={foldFor(selected?.slug)}/>}
     <nav aria-label="Choose an inquiry">
       {items.map((item, n) => <a key={item.slug} href={'#inquiry-' + item.slug} onClick={event => choose(event, item, n)}
         aria-current={selected === item ? 'location' : undefined}>{['Claims', 'Vote Huntsville', 'Customer Trust', 'AI accessibility'][n]}</a>)}

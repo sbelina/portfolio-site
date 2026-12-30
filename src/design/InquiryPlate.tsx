@@ -1,3 +1,4 @@
+import { strand, watchFigure } from './figure-motion'
 import React from 'react'
 import { families, records } from '../reading/discovery/examples'
 import { CheckpointField } from './CheckpointField'
@@ -33,8 +34,8 @@ export const sourceTypes = ['Email','Print','Training','Documents','Spreadsheets
 const violet = 'var(--discovery-agreement)'
 const cobalt = 'var(--discovery-influence)'
 function ribbon(color: string, curve: (u:number) => string, count = 21) {
-  return <g stroke={color}>{strands(count, (u,i) =>
-    <path key={i} d={curve(u)} opacity={i%7 ? .34 : .9} strokeWidth={i%7 ? 1 : 1.6}/>
+  return <g data-ribbon="" stroke={color}>{strands(count, (u,i) =>
+    <path key={i} pathLength="1" style={strand(u)} d={curve(u)} opacity={i%7 ? .34 : .9} strokeWidth={i%7 ? 1 : 1.6}/>
   )}</g>
 }
 
@@ -57,7 +58,7 @@ function Transition({slug}: {slug:string}) {
           const x=15+26*(id%3), y=18+id*5.8, end=27+28*g
           return <g key={id} stroke={'var(--discovery-thread-'+g+')'} opacity={g===0?1:.55}>
             <circle cx={x} cy={y} r="4" fill="var(--paper)"/>
-            <path d={'M'+(x+4)+' '+y+' C221 '+y+' 196 '+(end+(2-j)*25)+' 399 '+end} strokeWidth={g===0?2.6:1.3}/>
+            <path style={strand(g/7)} d={'M'+(x+4)+' '+y+' C221 '+y+' 196 '+(end+(2-j)*25)+' 399 '+end} strokeWidth={g===0?2.6:1.3}/>
           </g>
         })}
         {families.map(([name],g)=><g key={name}>
@@ -110,7 +111,7 @@ function Transition({slug}: {slug:string}) {
           <path d="M-14 -23H12M-14 -13H6" stroke={cobalt}/>
         </g>)}
         {binderIndex.map((name,i)=><g key={name} transform={'translate(340 184) rotate('+(-78+10*i)+')'}>
-          <path d="M0 0Q11 -36 93 -123L159 -123Q13 -26 0 0" stroke={name==='New-hire support'?'var(--signal)':violet}
+          <path style={strand(i/8)} d="M0 0Q11 -36 93 -123L159 -123Q13 -26 0 0" stroke={name==='New-hire support'?'var(--signal)':violet}
             strokeWidth={name==='New-hire support'?4:1.6} fill={name==='New-hire support'?'var(--signal)':'var(--paper)'} fillOpacity=".28"/>
         </g>)}
         {pin(340,184)}{label(130,239,'Six source types')}{label(438,239,'Nine sections')}
@@ -139,7 +140,7 @@ const transitionNotes: Record<string,string> = {
 
 export function CaseTransition({slug}: {slug:string}) {
   if (!transitionNotes[slug]) return null
-  return <div className="case-transition" data-transition={slug}>
+  return <div ref={watchFigure} className="case-transition" data-transition={slug}>
     <svg viewBox="0 0 600 252" aria-hidden="true" focusable="false" fill="none"><Transition slug={slug}/></svg>
     <p className="pc-ba-caption">{transitionNotes[slug]}
       {slug==='enterprise-ai' && <span className="pc-sr-only"> Illustrative tasks: {families.map(([name])=>name).join(', ')}.</span>}
@@ -151,7 +152,7 @@ function Weave({ slug, active, request }: {slug: string; active: boolean; reques
   switch (slug) {
     case 'brand-research':
       return <>{[false,true].map(second => <g key={String(second)} transform={second ? 'translate(0 385) scale(1 -1)' : undefined}>
-        {strands(43,(t,i) => <path key={i} stroke={'hsl(' + round((second?243:193)+47*t) + ' 95% 74%)'} opacity={i%7 ? .48 : .96}
+        {strands(43,(t,i) => <path key={i} pathLength="1" style={strand(t)} stroke={'hsl(' + round((second?243:193)+47*t) + ' 95% 74%)'} opacity={i%7 ? .48 : .96}
           d={'M8 '+round(191+82*t)+' C142 '+round(66-78*t)+' 205 '+round(435-222*t)+' 316 190 S500 '+round(16+144*t)+' 592 '+round(212-64*t)}/>)}
       </g>)}{pin(316,192)}</>
     case 'enterprise-ai': {
@@ -168,7 +169,7 @@ function Weave({ slug, active, request }: {slug: string; active: boolean; reques
             stroke={traced?'var(--signal)':'var(--discovery-thread-'+g+')'}
             opacity={!focus || traced ? 1 : focus.g===g ? .86 : .22}>
             {traced && <path d={path} opacity=".22" strokeWidth="14"/>}
-            <path d={path} opacity={traced?1:.82} strokeWidth={traced?4:1.55}/>
+            <path style={strand(g/7)} d={path} opacity={traced?1:.82} strokeWidth={traced?4:1.55}/>
             <ellipse cx={x} cy={y} rx="12" ry="6" transform={'rotate('+(id*67%180)+' '+x+' '+y+')'} fill="var(--paper)"/>
             {traced && <>{pin(x,y)}<circle cx={x} cy={y} r="19" fill="var(--paper)"/>
               <text x={x} y={y+8} textAnchor="middle" stroke="none">{String(id+1).padStart(2,'0')}</text></>}
@@ -302,7 +303,7 @@ const legends:Record<string,string> = {
 }
 
 export function InquiryPlate({slug,active=true,caption=true,request}:{slug:string;active?:boolean;caption?:boolean;request?:number}) {
-  return <div className="inquiry-plate" data-plate={slug}>
+  return <div ref={caption && slug!=='claims-operations' ? watchFigure : undefined} className="inquiry-plate" data-plate={slug}>
     {slug==='claims-operations'?<CheckpointField view="act" wait={active} missing/>:
       <svg aria-hidden="true" focusable="false" viewBox="0 0 600 390" fill="none">
         <Weave slug={slug} active={active} request={request}/>

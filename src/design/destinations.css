@@ -128,7 +128,7 @@
   .pc-home-entrance .pc-spiral-copy .pc-hero-proof { margin-bottom:0; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .pc-traces :is(path,ellipse) { transition:d .55s var(--ease-out), cx .55s var(--ease-out), cy .55s var(--ease-out), rx .55s var(--ease-out), ry .55s var(--ease-out), transform .55s var(--ease-out); }
+  .pc-traces:not([data-form="thread"]) :is(path,ellipse) { transition:d .55s var(--ease-out), cx .55s var(--ease-out), cy .55s var(--ease-out), rx .55s var(--ease-out), ry .55s var(--ease-out), transform .55s var(--ease-out); }
 }
 @media (forced-colors:active) { .pc-traces { display:none; } }
 .pc-main .pc-document--contact { row-gap:1.25rem; }

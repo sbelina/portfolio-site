@@ -1,3 +1,4 @@
+import { strand, watchFigure } from './figure-motion'
 import { rampCss } from '../construction/materials'
 import { alongside, careerContexts, careerEras, careerRecords, education, moves, type Era } from '../content/career'
 import { publicPath } from '../public-path'
@@ -18,7 +19,7 @@ function Thread({ era }: { era: Era }) {
           : era.id === 'information-systems'
             ? `M0 ${seam} C135 ${seam} 120 ${200 + bend * 2} 200 200 S270 ${seam} 400 ${seam}`
             : `M0 ${seam} C85 ${seam} 95 ${200 - offset * 2} 200 200 C305 ${200 + offset * 2} 315 ${seam} 400 ${seam}`
-        return <path key={index} d={d} stroke={rampCss('spectral', .16 + .82 * t)} vectorEffect="non-scaling-stroke"/>
+        return <path key={index} d={d} style={strand(t)} stroke={rampCss('spectral', .16 + .82 * t)} vectorEffect="non-scaling-stroke"/>
       })}</g>
     </svg>
   </div>
@@ -41,7 +42,7 @@ function Concurrent({ era }: { era: Era }) {
 export function CareerOverview() {
   return <section className="pc-section pc-career-brief" aria-labelledby="pc-career-title">
     <h2 id="pc-career-title"><span>The <i>domain</i> changes;</span>{' '}the <em>investigative practice</em> remains.</h2>
-    <ol className="pc-career-brief-list">{[...careerEras].reverse().map(era => {
+    <ol ref={watchFigure} className="pc-career-brief-list">{[...careerEras].reverse().map(era => {
       const present = moves.filter(({ move }) => careerRecords.some(item => era.contexts.includes(item.context) && item.move === move))
       return <li key={era.id} data-era={era.id}>
         <header>

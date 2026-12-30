@@ -1,4 +1,5 @@
 import { examples, ReadingStop } from '../components/DecisionExamples'
+import { watchFigure } from './figure-motion'
 import { ExperienceSummary } from './Experience'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { aiReading, areaLabels, assignmentOf, careerContexts, careerEras, careerNext, careerRecords, contextOf, degreeNote, directionLabel, isMethodAnchor, methodAnchor, omittedRecords, periodOf, recognition, recordsByMove, type CareerRecord, type Context } from '../content/career'
@@ -86,7 +87,7 @@ function ByTime({ heading }: { heading: 'visible' | 'hidden' }) {
     {/* Newest first: the stage that ends latest comes first, as on a résumé. */}
     <ol className="pc-career-eras">{[...careerEras].reverse().map(era => {
       const contexts = era.contexts.map(id => careerContexts.find(context => context.id === id)!)
-      return <li key={era.id} id={`career-era-${era.id}`} aria-labelledby={`career-era-title-${era.id}`}>
+      return <li ref={watchFigure} key={era.id} id={`career-era-${era.id}`} aria-labelledby={`career-era-title-${era.id}`}>
         <div className="pc-era-context">
           <p className="pc-kicker">{era.years}</p>
           <h4 id={`career-era-title-${era.id}`}>{era.title} <span className="pc-career-sub">{era.subtitle}</span></h4>

@@ -304,6 +304,10 @@ export const viewpointPitch = (viewpoint: SpiralStudies['viewpoint'], zone: Zone
  */
 export type SpiralView = {
   inquiry?: boolean
+  /** Extra twist of the Home optical threads at the narrow end, in radians. */
+  winding?: number
+  /** Camera rotation around the viewing axis during the Home approach. */
+  roll?: number
   t: number; yaw: number; pitch: number; zoom: number; focus: number; shape: number; lens: SpiralLens; path: string | null; zone: ZoneId | null; conditions: Conditions; moving: boolean
   crest: number; returns: number; currents: number; local: number; light: number; opening: number
 }
@@ -343,11 +347,14 @@ export const NEAR = .4
 /** The camera, as the living field's (yaw, then pitch, then a gentle perspective), centred on the view's focus height; writes [x, y, depth, scale]. */
 export function spiralProjector(view: SpiralView, stage: Stage) {
   const home = view.inquiry, pitch = home ? view.pitch - .115 : view.pitch
+  const cosR = Math.cos(view.roll ?? 0), sinR = Math.sin(view.roll ?? 0)
   const cosY = Math.cos(view.yaw), sinY = Math.sin(view.yaw), cosP = Math.cos(pitch), sinP = Math.sin(pitch), k = stage.scale * view.zoom * (home ? .958 : 1), fy = BASE_Y - view.focus * HEIGHT
   return (x: number, y: number, z: number, out: Float64Array) => {
     const yy0 = y - fy - (home ? .225 : 0), xx = x * cosY + z * sinY, z0 = -x * sinY + z * cosY
     const yy = yy0 * cosP - z0 * sinP, zz = yy0 * sinP + z0 * cosP, p = DISTANCE / Math.max(NEAR, DISTANCE + zz)
-    out[0] = stage.cx + xx * k * p; out[1] = stage.cy + yy * k * p; out[2] = zz; out[3] = p
+    out[0] = stage.cx + (xx * cosR - yy * sinR) * k * p
+    out[1] = stage.cy + (yy * cosR + xx * sinR) * k * p
+    out[2] = zz; out[3] = p
   }
 }
 type Project = ReturnType<typeof spiralProjector>
@@ -474,6 +481,11 @@ function readingPaths(model: SpiralModel, view: SpiralView, project: Project, si
   }
 }
 
+/** Shared by the warm ruling and the grains travelling along it. The rim stays
+ * registered with the existing camera while the turn builds toward the core. */
+export const LEAD_PHASE = 3.64, LEAD_TURNS = TWIST * .78
+export const windingAt = (view: SpiralView, h: number) => (view.winding ?? 0) * h * h
+
 /** On Home each lens works on the same ruled surface, with the same camera, point radius and axis. */
 function inquiryLight(model: SpiralModel, view: SpiralView, stage: Stage, sink: SpiralSink, detail: SpiralDetail) {
   const project = spiralProjector(view, stage)
@@ -485,7 +497,7 @@ function inquiryLight(model: SpiralModel, view: SpiralView, stage: Stage, sink: 
   // number, placement or strength of the relationships in the other lenses.
   function trace(phase: number, turns: number, spread: number, n: number, sample = view, clock = sample.t * SPIN) {
     for (let j = 0; j <= n; j++) {
-      const h = j / n, theta = phase + turns * h + (spread < 1 ? .72 * Math.sin(h * TAU + phase * .36) : 0) + clock
+      const h = j / n, theta = phase + turns * h + (spread < 1 ? .72 * Math.sin(h * TAU + phase * .36) : 0) + clock + windingAt(sample, h)
       spiralPointAt(sample, h, theta, spread, 0, q)
       project(q[0], q[1], q[2], p)
       xy[2*j] = p[0]; xy[2*j+1] = p[1]
@@ -518,14 +530,14 @@ function inquiryLight(model: SpiralModel, view: SpiralView, stage: Stage, sink: 
     const baseline = { ...view, opening: 1 }
     const back = trace(2.85, -TWIST * .68, .91, detail.samples, baseline)
     sink.line(xy, back, TONE.measure, 1.15 * light, .64)
-    const lead = trace(3.64, TWIST * .78, 1, detail.samples * 2, baseline)
+    const lead = trace(LEAD_PHASE, LEAD_TURNS, 1, detail.samples * 2, baseline)
     sink.line(xy, lead, TONE.measure, 1.6 * light, .84)
   }
   // A quiet return and one uninterrupted inquiry. Same samples in the print,
-  // paused and moving renderings. Only the live camera changes with input.
+  // paused and moving renderings. The Home turn winds both around the same axis.
   const back = trace(2.85, -TWIST * .68, .91, detail.samples)
   sink.line(xy, back, TONE.measure, 1.45 * light, .89)
-  const n = trace(3.64, TWIST * .78, 1, detail.samples * 2)
+  const n = trace(LEAD_PHASE, LEAD_TURNS, 1, detail.samples * 2)
   sink.line(xy, n, TONE.turn, 3.5 * light, .55)
   sink.line(xy, n, TONE.turn, 2.1 * light, 1)
   sink.line(xy, n, TONE.core, .7 * light, .84)
@@ -850,9 +862,11 @@ const n1 = (x: number) => (Math.round(x * 10) / 10).toString()
 /**
  * The rest frame as a standalone SVG, coloured with the build's token values (an image cannot read CSS variables).
  * `over` lets another figure built on the spiral (the question field) draw its own marks in place of the registered
- * points, in the lens it chooses.
+ * points, in the lens it chooses. Home supplies the same camera as its first live frame.
  */
-export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId, over?: { lens: SpiralLens; draw: (view: SpiralView, stage: Stage, sink: SpiralSink) => void }, inquiry = false): string {
+export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still: SpiralStillId,
+  over?: { lens: SpiralLens; draw: (view: SpiralView, stage: Stage, sink: SpiralSink) => void },
+  inquiry?: (view: SpiralView, stage: Stage) => SpiralView): string {
   const frame = inquiry ? {width: 600, height: 520, composition: 'narrow' as const, region: undefined} : SPIRAL_STILLS[still], { width, height } = frame, stage = spiralStage(width, height, frame.composition, frame.region)
   const fill = palette.tones.map(hex), defs: string[] = [], shapes: string[] = [], dots = new Map<string, string[]>()
   const flush = () => { for (const [style, parts] of dots) shapes.push(`<path ${style} d="${parts.join('')}"/>`); dots.clear() }
@@ -881,8 +895,8 @@ export function spiralStillSvg(model: SpiralModel, palette: SpiralPalette, still
     },
     ring(x, y, r, tone, w, alpha) { flush(); shapes.push(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="none" stroke="${fill[tone]}" stroke-width="${n1(w)}" stroke-opacity="${alpha.toFixed(2)}"/>`) },
   }
-  const view = over ? { ...spiralRest(), lens: over.lens } : spiralRest()
-  view.inquiry = inquiry
+  const view = inquiry ? inquiry({ ...spiralRest(), inquiry: true }, stage)
+    : over ? { ...spiralRest(), lens: over.lens } : spiralRest()
   renderSpiral(model, view, stage, sink, SPIRAL_DETAIL.still)
   flush()
   if (over) over.draw(view, stage, sink); else if (!inquiry) renderSpiralPoints(model, view, spiralPositions(model, view, stage), new Map(), null, sink)

@@ -1,3 +1,4 @@
+import { watchFigure } from './figure-motion'
 import React from 'react'
 import { publicPath } from '../public-path'
 import { A, B, C, D, centre, constructionSteps, freehandPath, measures, radius, rightAngleMarker } from './lens-geometry'
@@ -30,7 +31,7 @@ export function LensInterlude() {
         </details>
       </div>
       <figure className="pc-interlude-figure">
-        <div className="pc-interlude-drawing" aria-hidden="true">
+        <div ref={watchFigure} className="pc-interlude-drawing" aria-hidden="true">
           <svg viewBox="0 0 320 260" focusable="false">
             <g className="pc-construction">
               <circle cx={centre.x} cy={centre.y} r={radius}/>
