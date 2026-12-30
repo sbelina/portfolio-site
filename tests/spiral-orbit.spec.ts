@@ -64,6 +64,11 @@ test('the camera follows at the same rate across refresh rates and unwinds witho
 test('Home has particles before scrolling, preserves native travel and stops changing the drawing on Pause', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  // Frame capture on a busy runner can trip the slow-device stop before
+  // the click. Pace the lead-in, then check manual Pause in real time.
+  const start = Date.now()
+  await page.clock.install({ time: start })
+  await page.clock.pauseAt(start + 5000)
   // Count the points drawn in the most recent frame, without exposing test state in the renderer.
   await page.addInitScript(() => {
     const proto = CanvasRenderingContext2D.prototype
@@ -82,12 +87,16 @@ test('Home has particles before scrolling, preserves native travel and stops cha
   const drawing = page.locator('.hire canvas')
   await expect(drawing).toBeVisible()
   await page.evaluate(() => document.fonts.ready)
+  await page.clock.runFor(80)
   await expect.poll(() => drawing.evaluate(c => Number(c.dataset.points))).toBeGreaterThan(500)
   expect(await page.evaluate(() => scrollY)).toBe(0)
   await page.evaluate(() => scrollTo({ top: 140, behavior: 'instant' }))
+  await page.clock.runFor(160)
   await expect.poll(() => drawing.evaluate(c => Number(c.dataset.points))).toBeGreaterThan(500)
   expect(await page.evaluate(() => scrollY)).toBe(140)
   await page.locator('.hire').getByRole('button', { name: 'Pause', exact: true }).click()
+  await expect(page.locator('.hire').getByRole('button', { name: 'Play', exact: true })).toBeVisible()
+  await page.clock.resume()
   const still = await frame(page)
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
   expect(await apart(page, still, await frame(page))).toBeLessThanOrEqual(SAME)
