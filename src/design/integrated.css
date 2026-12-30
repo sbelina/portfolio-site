@@ -339,7 +339,7 @@
   .pc-repeat { position: relative; }
   .pc-repeat::before {
     content: ''; position: absolute; inset: -.65rem .25rem .65rem .25rem;
-    border: 1.5px solid var(--signal); border-left: 0; border-radius: 0 1.5rem 1.5rem 0;
+    border: 1.5px solid var(--signal); border-left: 0; border-radius: var(--radius);
     pointer-events: none;
   }
   .pc-repeat::after {

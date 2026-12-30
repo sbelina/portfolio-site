@@ -25,7 +25,9 @@ for (const route of ['/', '/practice/']) {
     await expect(study.locator('.pc-trial')).toContainText('correction notice')
     await moves.last().check()
     await expect(study.getByLabel('On verification')).toBeChecked()
-    await expect(study.getByRole('status')).toContainText('confirms sufficiency')
+    // In the second inquiry pickup is complete and the check still precedes payment.
+    await expect(study.getByRole('status')).toContainText('The paperwork meets the partner’s requirements. With the vehicle picked up and other conditions met, the adjuster can release payment.')
+    await expect(study.getByRole('status')).not.toContainText('before the partner confirms sufficiency')
     await study.getByRole('button', { name: 'Clear earlier trial' }).press('Enter')
     await expect(moves.last()).toBeFocused()
     await expect(study.locator('.pc-trial')).toHaveCount(0)
