@@ -203,6 +203,10 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
   }
   const hasCaveats = caveats.some(([key]) => narrative[key]) || loose.length > 0
   const layers = narrative.decision ? caseLayers(narrative) : null
+  // The binder's evidence summary asks about authorship. Its observation is the source inventory.
+  if (layers && slug === 'knowledge-binder' && narrative.observedCondition) {
+    layers.observed = narrative.observedCondition
+  }
   const questionSections = questions.map(question => question.fields.some(key => narrative[key])
     ? <section key={question.id} id={question.id} className="investigation-question"><h2>{question.title}</h2>{question.fields.filter(key => narrative[key]).map(key => passage(key, question.title))}</section>
     : null)
@@ -211,8 +215,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     {/* Claims shows its change in the pinned before-and-after figure; the other cases get the same idea up front. */}
     {!narrative.blueprint && narrative.decision && narrative.brief ? <BeforeAfter slug={slug} left={plainText(narrative.visual.left)} right={plainText(narrative.visual.right)} before={narrative.decision.prevailing} after={narrative.brief.result}/> : null}
     {narrative.decision ? <DecisionLayer decision={narrative.decision} composed={c3}/> : null}
-    {/* The binder's evidence summary asks about authorship. Its observation is the source inventory. */}
-    {layers ? <LayerStack {...layers} observed={slug === 'knowledge-binder' ? narrative.observedCondition : layers.observed}/> : null}
+    {layers ? <LayerStack {...layers}/> : null}
     {narrative.method ? <MethodProfile method={narrative.method}/> : null}
     {narrative.figures?.length ? <FigureStrip figures={narrative.figures}/> : null}
     {narrative.blueprint ? <ProcessDial blueprint={narrative.blueprint} noted={c3}/> : null}
