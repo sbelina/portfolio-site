@@ -285,7 +285,7 @@ export function LivingSpiral({ data, material = 'instrument', homeActions, signa
       changeFrame(expandButton.current)
       expandButton.current.focus()
     }
-  }} data-mode={live ? 'live' : 'still'} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
+  }} data-mode={live ? 'live' : 'still'} data-paused={paused || undefined} data-cause={cause ?? undefined} data-lens={lens} data-zone={zone ?? 'whole'}>
     {!signature && <a className="pc-spiral-bypass" href={onHome ? '#selected-work' : '#spiral-reading'}>{spiralCopy.bypass}</a>}
     {!data.encounter ? <nav id="spiral-studies" className="pc-study-index" aria-label="Living spiral studies">
       <a href={publicPath('/lab/')}>Experiments</a>

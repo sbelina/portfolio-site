@@ -1,3 +1,5 @@
+import { SpiralThread } from '../design/SpiralThread'
+import { foldFor } from '../construction/reading-thread'
 import { useInitialFragment } from '../components/usePublicHeader'
 import { ExternalArrow } from '../design/ExternalArrow'
 import { SelectionProvider, leaveWork } from './discovery/selection'
@@ -224,7 +226,7 @@ function EntryView({ entry, page }: { entry: PublicEntry; page: ReadingPageData 
         </section> : null}
       </header>
       {/* The short read comes first: a reader gets the result, the problem, my part and the evidence before the contents list. */}
-      {entry.investigation?.brief ? <CaseGlance claims={entry.slug === 'claims-operations' && !!entry.investigation.blueprint && !page.composition} brief={entry.investigation.brief} sources={page.projection.evidence}/> : null}
+      {entry.investigation?.brief ? <CaseGlance subject={!page.fixture && !page.candidate ? entry.slug : undefined} claims={entry.slug === 'claims-operations' && !!entry.investigation.blueprint && !page.composition} brief={entry.investigation.brief} sources={page.projection.evidence}/> : null}
       {!fragment || entry.blocks.length > 1 ? <nav className="reading-contents" aria-label="On this page">
         <h2>In this reading</h2>
         <ol>
@@ -318,6 +320,7 @@ function CaseCard({ entry, fixture, candidate }: { entry: ReadingContext['entrie
   const areas = fixture ? [] : areasOf(entry.slug)
   return <li className={artifact ? "work-edition" : undefined} data-areas={areas.map(area => area.id).join(' ')}>
 
+    {artifact && <SpiralThread fold={foldFor(entry.slug)}/>}
     <p className="reading-kicker">{caseLabel(entry.slug) ?? 'Case study'}{candidate ? ' · unapproved candidate' : ''}</p>
     <h2 style={entry.slug && !fixture ? { viewTransitionName: `case-${entry.slug}` } as React.CSSProperties : undefined}><a href={publicPath(entry.path)}><CaseTitle title={entry.title} slug={entry.slug}/></a></h2>
     {artifact && entry.slug && <div className="case-print">

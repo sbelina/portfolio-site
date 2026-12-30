@@ -1,3 +1,4 @@
+import { strand, watchFigure } from './figure-motion'
 import { changeInPlace } from '../components/localSelection'
 import { useEffect, useState } from 'react'
 import { orthographic } from '../construction/helix'
@@ -22,7 +23,7 @@ function project(angle: number) {
 // overlapping strokes optically. Only the heavy chain represents the selected view.
 const envelope = Array.from({ length: 31 }, (_, i) => {
   const d = project(i * 3).map(({ x, y }) => x.toFixed(2) + ',' + y.toFixed(2)).join(' ')
-  return <path key={i} d={'M' + d} stroke={rampCss('spectral', .14 + i * .027)} fill="none" strokeWidth=".48" opacity=".78"/>
+  return <path key={i} style={strand(i/30)} d={'M' + d} stroke={rampCss('spectral', .14 + i * .027)} fill="none" strokeWidth=".48" opacity=".78"/>
 })
 
 function View({ angle, multiple = false }: { angle: number; multiple?: boolean }) {
@@ -69,7 +70,7 @@ export function ProjectionStudy({ layered = false }: { layered?: boolean }) {
       {multiple ? <p>Fine lines show the same chain every 3° from the front to the side. The heavy line marks your view. Colour separates the strands.</p> : null}
     </div>
     <figure className="pc-projection">
-      {layered ? <div className="pc-angle-views" data-comparing={held !== null}>
+      {layered ? <div ref={watchFigure} className="pc-angle-views" data-comparing={held !== null}>
         {held !== null && <div><View angle={held} multiple={multiple}/><p>Held at {held}° · {description(held)}</p></div>}
         <div><View angle={angle} multiple={multiple}/>
           <p>At {angle}° · {description(angle)}</p>

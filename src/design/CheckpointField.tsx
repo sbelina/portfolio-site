@@ -1,3 +1,4 @@
+import { watchFigure } from './figure-motion'
 import React from 'react'
 
 /** One handoff. Order is ordinal, never elapsed time. The fan is optical material.
@@ -14,7 +15,7 @@ export function CheckpointField({ wait, missing, view = 'act', everyday = false 
     { id: 'check', x: review, label: 'Review', lit: view !== 'record' },
     { id: 'act', x: action, label: everyday ? 'Proceed' : 'Payment', lit: visible && !(wait && missing) },
   ]
-  return <svg className="pc-tse-svg" style={{ width: '100%', display: 'block', fill: 'none' }} viewBox="0 0 480 270" aria-hidden="true" focusable="false">
+  return <svg ref={watchFigure} className="pc-tse-svg" style={{ width: '100%', display: 'block', fill: 'none' }} viewBox="0 0 480 270" aria-hidden="true" focusable="false">
     <g opacity={view==='record' ? 1 : .38} style={{transform:'translateX('+(view==='record'?76:review)+'px)'}}>
       {Array.from({length:24},(_,i)=><ellipse key={i} cy="114" rx={14+i} ry={58+i*.8}
         stroke={'hsl('+(175+i*5)+' 93% 76%)'} opacity=".58" transform={'rotate('+(i*2-23)+' 0 114)'}/>)}
@@ -24,7 +25,7 @@ export function CheckpointField({ wait, missing, view = 'act', everyday = false 
         const t = (i - 14) / 14
         const height = 94 * t
         const end = missing ? 212 + 40 * t : 114
-        return <path key={i} stroke={`hsl(${178 + 143 * i / 28} 93% 71%)`} opacity={view === 'record' ? .45 : .8}
+        return <path key={i} pathLength="1" stroke={`hsl(${178 + 143 * i / 28} 93% 71%)`} opacity={view === 'record' ? .45 : .8}
           d={`M 0 ${114 + 62*t} Q 42 114 76 114 C 128 ${114-height} ${turn-60} ${114-height} ${turn} 114 C ${turn+56} ${114+height/2} ${missing ? turn : 454} ${end} ${missing ? 76 : 480} ${end}`}/>
       })}
       <path d="M76 114 H404" stroke="currentColor" strokeWidth="2" strokeDasharray="5 6"/>

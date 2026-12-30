@@ -10,6 +10,8 @@
  * and its label follows it. A label whose point leaves the frame docks at the frame's top or bottom edge, in the
  * direction of its point, so nothing a visitor could follow disappears when the view changes.
  */
+import { followScroll } from '../construction/follow-scroll'
+import { drawOrbit, frameOrbit, heroTravel, orbitProgress, orbitView } from '../construction/spiral-orbit'
 import { conditionsFrom, placeLabels, type Bounds, type LabelBox, type Observation } from '../construction/living-field'
 import { OPENING_RANGE, SPIRAL_DETAIL, SPIRAL_HAZE, SPIRAL_PITCH_LIMIT, SPIRAL_TONES, TONE, renderSpiral, renderSpiralPoints, spiralModel, spiralPalette, spiralPositions, spiralRest, spiralStage, spiralSubject, studyBlend, viewpointPitch, zoneAnchors, zoneCamera, type Form, type SpiralInput, type SpiralLens, type SpiralModel, type SpiralSink, type SpiralStudies, type SpiralMaterial, type SpiralStudyId, type SpiralView, type ZoneId } from '../construction/living-spiral'
 import type { Stage } from '../construction/living-field'
@@ -94,6 +96,7 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
   view.inquiry = !!stage.closest('.hire-field')
   // The first reading path is already selected by the Home control on first use.
   if (view.inquiry) view.path = options.input.paths[0]?.id ?? null
+  const orbit = view.inquiry ? { progress: heroTravel(0, 0), speed: 0, trails: new Float64Array(4 * Math.ceil(SPIRAL_DETAIL.full.bed / 3)) } : null
   let coast = 0
   const target = { ...zoneCamera(null), pitch: view.pitch, shape: view.shape, ...studyBlend(studies), opening: 1 }
   let width = 0, height = 0, cap: number = RATIO_CAP, ratio = 1, frame = 0, last = 0, previous = 0, judged = 0
@@ -243,10 +246,16 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     return leaders
   }
 
+  const browsingMap = () => view.zone || view.lens !== 'structure' || stage.hasAttribute('data-oriented')
   const draw = () => {
     if (destroyed || !width || !height) return 0
     const began = performance.now(), { composition, region } = placement
     const geometry = spiralStage(width, height, composition, region)
+    if (orbit) {
+      // A paused visitor can still switch to the map in a single frame.
+      if (paused && browsingMap()) { orbit.progress = 0; orbit.speed = 0 }
+      frameOrbit(geometry, orbit.progress)
+    }
     const background = context.createRadialGradient(geometry.cx, geometry.cy, geometry.scale * .1, geometry.cx, geometry.cy, Math.max(width, height) * .6)
     background.addColorStop(0, lift); background.addColorStop(1, ground)
     // The bitmap rounds to whole device pixels. At a fractional ratio the
@@ -255,25 +264,26 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     context.fillRect(0, 0, canvas.width / ratio, canvas.height / ratio)
     context.lineCap = 'round'; context.lineJoin = 'round'
     view.moving = running()
+    const camera = orbit ? orbitView(view, orbit) : view
     // The optical material adds the strands' light together, so crossings brighten; the points and labels drawn after keep ordinary paint.
     context.globalCompositeOperation = material === 'optical' ? 'lighter' : 'source-over'
-    renderSpiral(model, view, geometry, sink, SPIRAL_DETAIL[quality])
+    if (orbit) drawOrbit(model, camera, geometry, sink, SPIRAL_DETAIL[quality], orbit, orbit.trails)
+    renderSpiral(model, camera, geometry, sink, SPIRAL_DETAIL[quality])
     flush()
     context.globalCompositeOperation = 'source-over'
     // An enlarged study still shows the selected trajectory or source relationships.
     // Its navigation controls and their leader lines stay hidden until the map returns.
     const studyingLinks = view.inquiry && (view.lens === 'relationships' || view.lens === 'knowledge')
-    if (constructionOnly && !studyingLinks) return performance.now() - began
+    // Hidden map labels need no collision pass or DOM writes during the orbit.
+    const showingMap = !constructionOnly && (!view.inquiry || stage.hasAttribute('data-oriented'))
+    if (!showingMap && !studyingLinks) return performance.now() - began
     const inset = 8, bounds = { left: region.left + inset, top: Math.max(region.top, placement.labelTop ?? 0) + inset, right: region.right - inset, bottom: region.bottom - inset }
     const overlay = options.overlay
-    const positions = overlay ? overlay.positions(model, view, geometry) : spiralPositions(model, view, geometry)
-    const zones = zoneAnchors(model, view, geometry)
-    labels = constructionOnly || stacked ? noLabels : layoutLabels(positions, zones, bounds)
-    if (overlay) overlay.render(model, view, geometry, labels, active, sink)
-    else {
-      const showingMap = !constructionOnly && (!view.inquiry || stage.hasAttribute('data-oriented'))
-      if (showingMap || studyingLinks) renderSpiralPoints(model, view, positions, showingMap ? labels : noLabels, showingMap ? active : null, sink, view.lens === 'knowledge' ? zones : [])
-    }
+    const positions = overlay ? overlay.positions(model, camera, geometry) : spiralPositions(model, camera, geometry)
+    const zones = zoneAnchors(model, camera, geometry)
+    labels = !showingMap || stacked ? noLabels : layoutLabels(positions, zones, bounds)
+    if (overlay) overlay.render(model, camera, geometry, labels, active, sink)
+    else renderSpiralPoints(model, camera, positions, labels, showingMap ? active : null, sink, view.lens === 'knowledge' ? zones : [])
     flush()
     return performance.now() - began
   }
@@ -315,6 +325,11 @@ export function mountLivingSpiral(options: SpiralMountOptions): SpiralController
     if (!running()) return
     const dt = last ? Math.min(.05, (now - last) / 1000) : 0
     last = now; view.t += dt; glide(dt)
+    if (orbit) {
+      // Settle back to the navigable map when the visitor asks for labels.
+      const progress = browsingMap() ? 0 : heroTravel(orbitProgress(stage.getBoundingClientRect().top, height, innerHeight, scrollY), view.t)
+      followScroll(orbit, progress, dt)
+    }
     const began = performance.now(), took = draw()
     if (took > FIELD_BUDGET.stallMs) stepDown()
     else {

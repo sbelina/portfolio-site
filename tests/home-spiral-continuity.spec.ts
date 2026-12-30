@@ -1,3 +1,4 @@
+import { drawOrbit, orbitView } from '../src/construction/spiral-orbit'
 import { apart, frame as capture, SAME } from './spiral-rendering'
 import { expect, test } from '@playwright/test'
 import { conditionsFrom } from '../src/construction/living-field'
@@ -107,4 +108,30 @@ test('a destination still explains its sources after the perspective controls cl
   await destination.focus()
   await expect(destination).toBeFocused()
   await expect(page.locator('.hire .pc-spiral-evidence')).toBeVisible()
+})
+
+test('scroll winds the lead into the core without spending more particles or moving a destination', () => {
+  const orbit = { progress: 1, speed: 0 }
+  const camera = orbitView(home, orbit)
+  const untwisted = { ...camera, winding: 0 }
+  expect(spiralPositions(model, camera, stage)).toEqual(spiralPositions(model, untwisted, stage))
+  const lead = (v: SpiralView) => frame(v).lines.find(l => l.tone === TONE.turn)!.points
+  expect(lead(camera).slice(0, 2)).toEqual(lead(untwisted).slice(0, 2))
+  expect(lead(camera).slice(-2)).not.toEqual(lead(untwisted).slice(-2))
+  expect(orbitView({ ...home, lens: 'relationships' }, orbit).winding).toBe(0)
+  for (const detail of [SPIRAL_DETAIL.full, SPIRAL_DETAIL.light]) {
+    const particles = (v: SpiralView) => {
+      const distances: number[] = []
+      const sink: SpiralSink = {
+        dot(x, y) { distances.push(Math.hypot(x - stage.cx, y - stage.cy)) },
+        line() {}, haze() {}, marks() {}, ring() {},
+      }
+      drawOrbit(model, v, stage, sink, detail, orbit, new Float64Array(4 * Math.ceil(detail.bed / 3)))
+      return distances
+    }
+    const before = particles(untwisted), after = particles(camera)
+    expect(after.length).toBe(before.length)
+    const inner = (distance: number) => distance < stage.scale * .45
+    expect(after.filter(inner).length).toBeGreaterThan(before.filter(inner).length + after.length * .18)
+  }
 })

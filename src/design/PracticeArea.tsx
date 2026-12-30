@@ -1,3 +1,4 @@
+import { strand, watchFigure } from './figure-motion'
 import { rampCss } from '../construction/materials'
 import { type demonstratedAreas, type PracticeAreaId, methodHref, methodsOf, workHref } from '../content/capabilities'
 import { areaStartingPoints } from '../content/engagement'
@@ -42,7 +43,7 @@ function Drawing({ id }: { id: PracticeAreaId }) {
   const strands = (count: number, curve: (i: number) => string) =>
     Array.from({ length: count }, (_, i) => {
       const t = i / (count - 1)
-      return <path key={i} d={curve(i)} stroke={rampCss('spectral', .17 + .8 * t)}/>
+      return <path key={i} style={strand(t)} pathLength="1" d={curve(i)} stroke={rampCss('spectral', .17 + .8 * t)}/>
     })
   switch (id) {
     case 'process-evaluation':
@@ -54,7 +55,7 @@ function Drawing({ id }: { id: PracticeAreaId }) {
       </>
     case 'technology-assessment':
       return <>
-        {Array.from({ length: 30 }, (_, i) => <ellipse key={i} cx={101 + i * 5} cy="100"
+        {Array.from({ length: 30 }, (_, i) => <ellipse key={i} style={strand(i/29)} cx={101 + i * 5} cy="100"
           rx="87" ry={46 + 1.6 * i} transform={`rotate(${i * 3 - 45} ${101 + i * 5} 100)`}
           stroke={rampCss('spectral', .18 + i / 38)}/>)}
         <path d="M358 14V186" stroke="var(--muted)" strokeDasharray="3 7"/>
@@ -106,7 +107,7 @@ export function PracticeArea({ area, engagement = false }: { area: Area; engagem
       {engagement && <p className="pc-area-when"><span className="pc-sr-only">When to bring me in. </span>{point.when}</p>}
     </header>
     {example && <figure>
-      <svg viewBox="0 0 600 200" fill="none" role="img" aria-label={`Illustration for ${caseNames[example]}. ${study.reading}`}>
+      <svg ref={watchFigure} data-practice={id} viewBox="0 0 600 200" fill="none" role="img" aria-label={`Illustration for ${caseNames[example]}. ${study.reading}`}>
         <Drawing id={id}/>
       </svg>
       <figcaption><span>{study.labels[0]}</span><span>{study.labels[1]}</span></figcaption>
