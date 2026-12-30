@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFile } from 'node:fs/promises'
+import { caseRoles } from '../src/content/case-roles'
 import { caseAreas, practiceAreas } from '../src/content/capabilities'
 import { aboutLead, differentiator, positioningPoints, researchPhilosophy } from '../src/content/about'
 import { alsoInTheCareer, careerRecords, contextOf, methodAnchor, moves, omittedRecords, periodOf, recordsByMove } from '../src/content/career'
@@ -74,7 +75,7 @@ test('the career, Practice, the case roles and search say what the case records 
   const telematics = await html('/investigations/telematics/')
   // Management chose to move the check; the record says I built the evidence and made the case.
   expect(about).not.toContain('moved where verification happens')
-  expect(about).toContain('built the evidence and made the case for verifying before payment, which leadership chose')
+  expect(about).toContain('Initiated a study of administrative workload in claims. Traced total-loss documentation problems across three departments and recommended earlier verification. Leadership moved the check before payment')
   // Two adoption scopes, never merged.
   expect(about).toContain('four peers adopted the purchasing workflow, and they, a supervisor and a manager adopted the text shortcuts')
   // The audio was unreliable, not absent; search titles and descriptions included.
@@ -83,10 +84,17 @@ test('the career, Practice, the case roles and search say what the case records 
   // One guide, in all four offices; the reach of one resource is never given to another.
   expect(practice).not.toMatch(/guides built|in use statewide/)
   expect(practice).toContain('the guide built from administrators’ knowledge, still shared across all four offices')
-  // The claims processors built the guide from administrators' knowledge.
-  const roles = await readFile('src/content/case-roles.ts', 'utf8')
-  expect(roles).not.toContain('built the paperwork guide collectively.')
-  expect(roles).toContain('The claims processors built the paperwork guide from it, collectively.')
+  // The guide was developed in the administrator sessions. Timing was management's decision.
+  const roles = caseRoles['claims-operations']
+  expect(roles.find(role => role.who === 'Administrators')).toEqual({
+    who: 'Administrators', contributed: 'Compared exceptions in the sessions I facilitated. We developed the paperwork guide together.', decided: null,
+  })
+  expect(roles.find(role => role.mine)?.contributed).toContain('recommended earlier verification')
+  expect(roles.find(role => role.mine)?.decided).toContain('I didn’t own the decision.')
+  expect(roles.find(role => role.who === 'Management')?.decided).toBe('Moved the check so adjusters verify before paying.')
+  expect(about).toContain('distributed to seven new hires')
+  expect(text(await html('/'))).toContain('The team keeps it current. Seven new hires received it.')
+  expect(text(await html('/investigations/'))).toContain('Seven new hires received the shared reference. Its effect on learning is unknown.')
 })
 
 /** The move each item shows, as proposed in the G3 revision record. Changing one is an editorial decision. */
@@ -172,11 +180,26 @@ test('both views read without JavaScript with the same words, draw no line betwe
     const byMethod = switcher.getByRole('button', { name: 'By method' })
     await expect(switcher.getByRole('button', { name: 'By time' })).toHaveAttribute('aria-pressed', 'true')
     await byMethod.focus()
+    // Sample when the switch commits. Across several Playwright round trips
+    // the 420 ms translation may already have finished on a slow worker.
+    const transition = await byMethod.evaluateHandle(button => {
+      const sample = { moving: -1 }
+      const observer = new MutationObserver(() => {
+        if (button.getAttribute('aria-pressed') !== 'true') return
+        sample.moving = document.getAnimations().filter(animation =>
+          (animation.effect as KeyframeEffect | null)?.target?.closest?.('[data-record]')
+        ).length
+        observer.disconnect()
+      })
+      observer.observe(button, { attributeFilter: ['aria-pressed'] })
+      return sample
+    })
     await page.keyboard.press('Enter')
     await expect(byMethod).toHaveAttribute('aria-pressed', 'true')
     // Focus stays on the switch; the items moved (or, with reduced motion, simply changed place).
     await expect(byMethod).toBeFocused()
-    const moving = await page.evaluate(() => document.getAnimations().filter(animation => (animation.effect as KeyframeEffect | null)?.target?.closest?.('[data-record]')).length)
+    const moving = await transition.evaluate(sample => sample.moving)
+    expect(moving, 'the method switch committed').toBeGreaterThanOrEqual(0)
     if (reducedMotion === 'reduce') expect(moving, 'no movement with reduced motion').toBe(0)
     else if (width === 1440) expect(moving, 'items move between views').toBeGreaterThan(0)
     await expect(page.locator('[data-view="method"]')).toBeVisible()

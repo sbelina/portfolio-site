@@ -1,4 +1,5 @@
 /** Keep archived documents inside their own URL namespace. External/hash links stay native. */
+export const siteOrigin = 'https://producingcuriosity.com'
 let serverBase: string | undefined
 
 export function setPublicBase(base: string) {

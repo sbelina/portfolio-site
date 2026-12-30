@@ -28,6 +28,8 @@ test('production configuration keeps deep dives closed and private-by-default', 
 test('the wall refuses without a valid session, rejects wrong passwords and never redirects off-site', async ({ request }) => {
   const anonymous = await request.get(`${wall}${fixture}`)
   expect(anonymous.status()).toBe(401)
+  expect(anonymous.headers()['cache-control']).toBe('private, no-store')
+  expect(anonymous.headers()['x-robots-tag']).toContain('noindex')
   const body = await anonymous.text()
   expect(body).toContain('Open the deep dive')
   expect(body).not.toContain('[Placeholder]')
@@ -50,6 +52,10 @@ test('one password opens every deep dive: hub, spreads in the deck grammar, and 
   await page.getByLabel('Password').fill(password)
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(`${wall}${fixture}`)
+  const authorized = await page.request.get(wall + fixture)
+  expect(authorized.status()).toBe(200)
+  expect(authorized.headers()['cache-control']).toBe('private, no-store')
+  expect(authorized.headers()['x-robots-tag']).toContain('noarchive')
   // Claims: three spreads, each with kicker, accent headline, the label, evidence, figure, role, change and trade-off.
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Claims operations: when “complete” still generated work')
   const spreads = page.locator('.deep-dive-spread')

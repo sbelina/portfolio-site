@@ -14,11 +14,15 @@ test('identity is consistent across the homepage, title and description', async 
   expect(tagline).toBe('Increasing understanding, effectiveness, and adaptability in complex systems.')
   expect(professionalFunctions).toEqual(['Applied research', 'Process & service design', 'Technology assessment', 'Change enablement'])
   expect(homeTitle).toBe(`Sami Belina — ${professionalIdentity}`)
-  expect(homeDescription).toBe('Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.')
+  expect(homeDescription).toBe('Sami Belina investigates how well the information organizations use for decisions reflects what people experience and develops ways to close the gaps.')
   expect(homeDescription.length).toBeLessThanOrEqual(155)
   const home = await readFile('dist/index.html', 'utf8')
   expect(home).toContain(`<title>${homeTitle.replaceAll('&', '&amp;')}</title>`)
   expect(home).toContain(tagline)
+  expect(home).not.toContain('I investigate why problems persist across people, processes and technology, then help organizations determine what to change.')
+  for (const property of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    expect(home).toContain(`<meta ${property} content="${homeDescription}"`)
+  }
 })
 
 test('the first screen names Sami, the capability, the H1 and the evidence path', async ({ browser }) => {
@@ -35,7 +39,7 @@ test('the first screen names Sami, the capability, the H1 and the evidence path'
         expect(box.y + box.height, `${viewport.width}px`).toBeLessThanOrEqual(viewport.height)
       }
       // PC-EMP-01 brings the employment actions and a first example ahead of the spiral.
-      expect(await page.locator('#employment-evidence a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/#blueprint', '/investigations/enterprise-ai/'])
+      expect(await page.locator('#employment-evidence a').evaluateAll(links => links.map(link => link.getAttribute('href')))).toEqual(['/investigations/claims-operations/#blueprint', '/investigations/enterprise-ai/#proposals-title'])
       expect(await page.locator('#pc-hero-work a').evaluateAll(links => links.map(link => [link.textContent, link.getAttribute('href')]))).toEqual([['View résumé', '/resume/'], ['Experience', '/about/#about-history-title'], ['Email Sami', 'mailto:hello@sbelina.com']])
       await expect(page.locator('.hire-signature')).toHaveAttribute('href', '/about/')
       expect(await page.locator('.pc-spiral-copy a[href*="/lab/"]').count()).toBe(0)
@@ -236,4 +240,27 @@ test('the interlude drawing is a real Euclidean construction, and its stated num
   expect(text).toContain(measures.AC.toFixed(1))
   expect(text).toContain(`= ${Math.round(measures.ABsquared).toLocaleString('en-US')} = AB²`)
   expect(B.x - A.x).toBe(2 * radius)
+})
+
+test('the hiring introduction and spiral statement stay distinct at each reading width', async ({page}) => {
+  const introduction = 'I investigate whether the information organizations use to make decisions accurately represents the conditions people experience, and develop ways to close the gaps.'
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(origin + '/')
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 840 })
+    const intro = page.locator('.hire-intro')
+    await expect(intro).toBeVisible()
+    expect(await intro.textContent()).toBe(introduction)
+    await expect(page.locator('#index-title')).toHaveText('I investigate what exists to discover what else is possible.')
+    await expect(page.locator('.hire-place')).toHaveText('Madison, WI · Open to new roles')
+    expect(await page.locator('#pc-hero-work a').evaluateAll(items => items.map(a => a.getAttribute('href'))))
+      .toEqual(['/resume/', '/about/#about-history-title', 'mailto:' + recruiterContact.email])
+    expect(await intro.evaluate(el => {
+      const box = el.getBoundingClientRect()
+      return el.scrollHeight <= el.clientHeight + 1 && el.scrollWidth <= el.clientWidth + 1
+        && box.left >= 0 && box.right <= innerWidth && box.bottom <= document.querySelector('#pc-hero-work')!.getBoundingClientRect().top
+        && document.documentElement.scrollWidth <= innerWidth
+    }), String(width)).toBe(true)
+  }
 })

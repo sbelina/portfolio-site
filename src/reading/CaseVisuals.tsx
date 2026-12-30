@@ -1,3 +1,5 @@
+import { publicPath } from '../public-path'
+import { examples, ExampleLinks, ReadingStop, SharedNeed, TwoAnswers } from '../components/DecisionExamples'
 import { InquiryPlate } from '../design/InquiryPlate'
 import { changeInPlace } from '../components/localSelection'
 import { useSelection } from './discovery/selection'
@@ -29,9 +31,9 @@ const questions = {
 } as const
 type QuestionKey = keyof typeof questions
 
-function QuestionCard({ id }: { id: QuestionKey }) {
+function QuestionCard({ id, print }: { id: QuestionKey; print?: boolean }) {
   const question = questions[id]
-  return <div className="case-visual-card" data-question={id}>
+  return <div className={print ? 'print-question' : 'case-visual-card'} data-question={print ? undefined : id}>
     <p className="case-visual-wording">{question.wording}</p>
     <dl>
       <div><dt>What it measures</dt><dd>{question.measures}</dd></div>
@@ -48,7 +50,8 @@ export function AskItDifferently() {
   useEffect(() => setEnhanced(true), [])
   return <section className="case-visual decision-study" aria-labelledby="ask-differently-title">
     <h2 id="ask-differently-title">Ask the question <em>differently</em></h2>
-    <p className="study-scope">I co-designed questions that separated agreement from reported influence. Illustration · example wording, not the survey instrument. The answers are invented.</p>
+    <p className="study-scope"><strong>Sami Belina</strong> · I proposed the survey and co-designed questions that let people report agreement and influence on trust separately. Our research partner fielded the survey. Illustration · example wording, not the survey instrument. The answers are invented.</p>
+    <ReadingStop name="trust-links"><ExampleLinks item="trust"/></ReadingStop>
     <div className="trust-comparison">
       <TrustStudy onMeasure={setCurrent}/>
       <div className="trust-questions">
@@ -62,9 +65,12 @@ export function AskItDifferently() {
             </label>)}
           </fieldset>
           <div aria-live="polite"><QuestionCard id={current}/></div>
+          <QuestionCard print id={current === 'agreement' ? 'influence' : 'agreement'}/>
         </> : <div className="case-visual-pair"><QuestionCard id="agreement"/><QuestionCard id="influence"/></div>}
       </div>
     </div>
+    <p className="thread-test"><strong>What could you defend from agreement alone?</strong> Hold agreement constant and change the reported influence. Which recommendation survives both answers?</p>
+    <TwoAnswers/>
     <p className="decision-path"><a href="#reading-title">Return to the two answers</a> <a href="#how-i-know">Survey evidence and limits</a></p>
   </section>
 }
@@ -79,7 +85,8 @@ export function ProposalsToProblems() {
   const [,purpose,why] = families[current.g]
   return <section className="case-visual decision-study" aria-labelledby="proposals-title">
     <h2 id="proposals-title">What makes two requests <em>belong together?</em></h2>
-    <p className="study-scope">I grouped 38 proposals into eight shared challenges and tested the groupings with the sprint facilitator. The names, wording, membership and sizes below are invented.</p>
+    <p className="study-scope"><strong>Sami Belina</strong> · Which teams could work together? I grouped 38 proposals into eight shared challenges and tested the groupings with the sprint facilitator. The names, wording, membership and sizes below are invented.</p>
+    <ReadingStop name="proposal-links"><p>I led the synthesis and coached a combined team. The innovation team owned the program. <a href={publicPath(examples.experience)}>Explore my facilitation and teaching</a></p><ExampleLinks item="proposals"/></ReadingStop>
     <div className="thread-reading">
       <InquiryPlate slug="enterprise-ai" request={current.id} caption={false}/>
       <div aria-live="polite" aria-atomic="true">
@@ -91,6 +98,7 @@ export function ProposalsToProblems() {
     </div>
     <p className="thread-test"><strong>Would {contrasts[current.g][0]} belong?</strong> {contrasts[current.g][1]}</p>
     <p className="decision-path"><a href="#reading-title">Return to the requests</a> <a href="#decision">How the sprint decisions were made</a> <a href="#how-i-know">Evidence and limits</a></p>
+    <SharedNeed/>
     <ol className="case-interpretations">
       {families.map(([key,task,reason],i) => <li key={key}>
         <details><summary>{task}{i === current.g && <span className="thread-index"> · {current.word}</span>}</summary>

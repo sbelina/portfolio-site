@@ -1,3 +1,5 @@
+import { ReadingStop } from '../components/DecisionExamples'
+import { publicPath } from '../public-path'
 import { InquiryStudy } from './InquiryStudies'
 import React from 'react'
 import type { PublicEvidence } from '../content/model'
@@ -38,21 +40,31 @@ export const kindLabels: Record<Investigation['statements'][number]['kind'], str
 }
 export const contributionLabels: Record<Investigation['statements'][number]['contribution'], string> = {
   identified: 'I identified it', influenced: 'I influenced it', designed_or_facilitated: 'I designed or facilitated it',
+  contributed: 'I contributed to a team resource', documented_distribution: 'Distribution was recorded', asked: 'A question for follow-up',
   implemented: 'I implemented it', observed_use: 'I observed its use', measured_impact: 'I measured its effect',
 }
 
 type Statement = Investigation['statements'][number]
 
+export function contributionText(statement: Statement) {
+  return statement.attribution ?? contributionLabels[statement.contribution] + '.'
+}
+
 function Sources({ statement, evidence }: { statement: Statement; evidence: PublicEvidence[] }) {
-  return <>{statement.evidenceIds.map(id => { const source = evidence.find(item => item.id === id); return source ? <details key={id}><summary>Inspect source: {source.title}</summary><p>{source.source}. {source.locator}.</p><p>Limitation: {source.limitations}</p></details> : null })}</>
+  return <>{statement.evidenceIds.map(id => { const source = evidence.find(item => item.id === id); if (!source) return null
+    if (statement.attribution) {
+      const locator = source.locator && !source.limitations.includes(source.locator) ? source.locator + '. ' : ''
+      return <p className="evidence-detail" key={id}><strong>{source.title}</strong> · {source.source}. {locator}{source.limitations}</p>
+    }
+    return <details key={id}><summary>Inspect source: {source.title}</summary><p>{source.source}. {source.locator}.</p><p>Limitation: {source.limitations}</p></details> })}</>
 }
 
 /** One compact line per statement, threaded under the passage it supports; opening it shows my part and the limits. */
 function EvidenceThread({ statements, evidence, label }: { statements: Statement[]; evidence: PublicEvidence[]; label: string }) {
   return <aside className="evidence-thread" aria-label={`How I know: ${label}`}>
-    {statements.map(statement => <details key={statement.id} className="evidence-note" data-kind={statement.kind}>
+    {statements.map(statement => <details key={statement.id} className="evidence-note" data-attributed={statement.attribution ? true : undefined} data-kind={statement.kind}>
       <summary><span className="evidence-kind">{kindLabels[statement.kind]}</span> <span className="evidence-text"><Stressed text={statement.text}/></span></summary>
-      <p className="evidence-detail"><span>{contributionLabels[statement.contribution]}.</span> {statement.limitation}</p>
+      <p className="evidence-detail"><span>{contributionText(statement)}</span> {statement.limitation}</p>
       <Sources statement={statement} evidence={evidence}/>
     </details>)}
   </aside>
@@ -120,8 +132,9 @@ export function CaseGlance({ brief, sources = [], claims }: { claims?: boolean; 
   return <section className="investigation-glance pc-short-read" aria-labelledby="investigation-glance-title">
     <h2 id="investigation-glance-title" className="pc-short-read-title"><span className="pc-short-read-rule" aria-hidden="true"/>The short read</h2>
     {claims && <div className="rule-comparison">
-      <p><strong>Former rule</strong> <span>Delivery</span> → <b>Payment</b> → Verification</p>
-      <p><strong>Adopted rule</strong> <span>Verification</span> + pickup → <b>Payment</b></p>
+      <p><strong>Earlier practice</strong> <span>Delivery</span> → <b>Payment</b> → Verification</p>
+      <p><strong>Revised practice</strong> <span>Verification</span> + pickup → <b>Payment decision</b></p>
+      <p>Adjusters release payment when eligibility and tracking requirements are met. The salvage partner decides whether the documents are sufficient.</p>
       <div className="rule-links"><a href="#blueprint">Compare the service blueprint</a> · <a href="#checkpoint-title">Move the checkpoint</a></div>
     </div>}
     <ol className="pc-short-read-list">{points.map(([term, detail], index) => <li key={term}>
@@ -173,6 +186,7 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     const lenses = checkpoint && narrative.blueprint ? <CaseLenses blueprint={narrative.blueprint} set={claimsLenses}/> : null
     return <React.Fragment key={key}>
       {center ? <><div className="investigation-center-frame" data-case={slug}><p className="investigation-center"><CenterStatement text={center[1]}/></p></div>{center[2] ? <p><Stressed text={center[2]}/></p> : null}</> : <p><Stressed text={narrative[key]!}/></p>}
+      {slug === 'knowledge-binder' && key === 'response' && <ReadingStop name="binder-resources"><p><a href={publicPath('/investigations/claims-operations/#artifact-shared-routing')}>How shared routing changed the support administrators needed</a></p></ReadingStop>}
       {showFinding && key === 'consequence' && unproven.length ? <aside className="investigation-margin" aria-label={implicationLabels.unproven}>{unproven.map(item => <p key={item.text}><span className="investigation-margin-kind">{implicationLabels.unproven}</span> <Stressed text={item.text}/></p>)}</aside> : null}
       {threaded.length ? <EvidenceThread statements={threaded} evidence={evidence} label={label}/> : null}
       {key === 'relationshipDiscovered' && slug && <InquiryStudy slug={slug} narrative={narrative}/>}
@@ -189,6 +203,10 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
   }
   const hasCaveats = caveats.some(([key]) => narrative[key]) || loose.length > 0
   const layers = narrative.decision ? caseLayers(narrative) : null
+  // The binder's evidence summary asks about authorship. Its observation is the source inventory.
+  if (layers && slug === 'knowledge-binder' && narrative.observedCondition) {
+    layers.observed = narrative.observedCondition
+  }
   const questionSections = questions.map(question => question.fields.some(key => narrative[key])
     ? <section key={question.id} id={question.id} className="investigation-question"><h2>{question.title}</h2>{question.fields.filter(key => narrative[key]).map(key => passage(key, question.title))}</section>
     : null)
@@ -208,10 +226,11 @@ export function InvestigationNarrative({ narrative, evidence, composition, slug 
     {narrative.artifacts?.length ? <CaseArtifacts artifacts={narrative.artifacts}/> : null}
     {narrative.differently ? <section id="differently" className="investigation-question investigation-differently"><h2>What I’d do differently</h2><p><Stressed text={narrative.differently}/></p></section> : null}
     {hasCaveats ? <section id="how-i-know" className="investigation-how-i-know" aria-labelledby="how-i-know-title"><h2 id="how-i-know-title">How I know</h2>
+      {slug === 'civic-service' && <p>My role is a firsthand account. <a href="https://www.valleyweeklyllc.com/ValleyWeekly10022020V7N4.pdf#page=4">The Valley Weekly, 2 October 2020, page 4 (PDF)</a> lists Vote Huntsville for voting information. The <a href="https://cfgreateratlanta.org/2020/10/05/vote-your-voice-second-round/">grant announcement</a> names United Women of Color as the recipient. Neither identifies my individual contribution.</p>}
       {caveats.map(([key, label]) => narrative[key] ? <section key={key}><h3>{label}</h3>{passage(key, label)}</section> : null)}
       {loose.length ? <section className="evidence-list"><h3>Other statements and their limits</h3><ul>{loose.map(statement=><li key={statement.id}>
         <strong>{kindLabels[statement.kind]}</strong><p><Stressed text={statement.text}/></p>
-        <small>{contributionLabels[statement.contribution]}. {statement.limitation}</small>
+        <small>{contributionText(statement)} {statement.limitation}</small>
         <Sources statement={statement} evidence={evidence}/>
       </li>)}</ul></section> : null}
     </section> : null}

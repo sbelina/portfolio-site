@@ -274,6 +274,9 @@ test('without JavaScript: the band reads complete, the still fits the screen, an
       await expect(page.locator('canvas')).toHaveCount(0)
       await expect(page.locator('.pc-spiral-console')).toHaveCount(0)
       const reading = page.locator('#spiral-reading')
+      await expect(reading).toBeHidden()
+      await page.locator('.pc-spiral-text > summary').click()
+      await expect(reading).toBeVisible()
       // The domains are described, with what height means, and hold no destination (ruled 14 December 2026).
       await expect(reading).toContainText(spiralCopy.reading.altitude)
       for (const id of zoneOrder) {
@@ -345,7 +348,9 @@ test('375px: the phone composition: the zone names are the way in, and a chosen 
       const shown = (await expectPlaced(page, id)).map(box => box.id).filter(item => !item.startsWith('zone-'))
       expect(shown.sort(), id).toEqual(destinations.filter(destination => spiralPlacements[destination.id] === id).map(destination => destination.id).sort())
     }
-    // Every destination is still one tap away after the figure.
+    // Keep the alternative reading available on demand.
+    await expect(page.locator('#spiral-reading')).toBeHidden()
+    await page.locator('.pc-spiral-text > summary').click()
     await expect(page.locator('#spiral-reading').getByRole('link')).toHaveCount(destinations.length + paths.reduce((sum, path) => sum + path.cases.length, 0))
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     expect(errors).toEqual([])
@@ -545,6 +550,7 @@ test('if the renderer cannot load or draw, the still and the reading alternative
       await expect(spiral(page)).toHaveAttribute('data-mode', 'still')
       await expect(page.locator('.pc-spiral-still')).toBeVisible()
       await expect(page.locator('canvas')).toHaveCount(0)
+      await page.locator('.pc-spiral-text > summary').click()
       await expect(page.locator('#spiral-reading').getByRole('link')).toHaveCount(destinations.length + paths.reduce((sum, path) => sum + path.cases.length, 0))
       expect(errors.filter(error => !/Failed to load resource|net::ERR_FAILED|dynamically imported module|Importing a module script failed/.test(error)), failure).toEqual([])
     } finally { await context.close() }

@@ -11,13 +11,18 @@ const text = (source: string) => source.replace(/<script[\s\S]*?<\/script>/g, ' 
 
 test('Conjunction Conjecture is published word for word, with its headings, italics and closing bold', async () => {
   const page = await html('/writing/conjunction-conjecture/')
-  const body = text(page)
+  // The separately credited teaching exercise follows the manuscript and
+  // has its own emphasis. Count and check every emphasis in the article.
+  const manuscript = page.match(/<article class="pc-essay"[^>]*>[\s\S]*?<\/article>/)?.[0] ?? ''
+  expect(manuscript).not.toContain('example-note')
+  expect(manuscript.match(/<em>/g)).toHaveLength(13)
+  const body = text(manuscript)
   for (const block of conjunctionConjecture.blocks) expect(body, block.text.slice(0, 40)).toContain(block.text.replace(/\*+/g, ''))
-  expect(page.match(/<h2[ >]/g)?.length).toBeGreaterThanOrEqual(6)
+  expect(manuscript.match(/<h2[ >]/g)?.length).toBeGreaterThanOrEqual(6)
   const italics = conjunctionConjecture.blocks.flatMap(block => [...block.text.replace(/\*\*[^*]+\*\*/g, '').matchAll(/\*([^*]+)\*/g)].map(match => `<em>${match[1]}</em>`))
   expect(italics.length).toBe(13)
-  for (const italic of new Set(italics)) expect(page.split(italic).length - 1, italic).toBe(italics.filter(item => item === italic).length)
-  expect(page).toContain('<strong>Sometimes the smallest change in a question creates space for a much larger understanding.</strong>')
+  for (const italic of new Set(italics)) expect(manuscript.split(italic).length - 1, italic).toBe(italics.filter(item => item === italic).length)
+  expect(manuscript).toContain('<strong>Sometimes the smallest change in a question creates space for a much larger understanding.</strong>')
   expect(page).toContain('"@type":"Article"')
   expect(page).toContain('"dateCreated":"2024-12"')
   expect(await readFile('dist/sitemap.xml', 'utf8')).toContain('https://producingcuriosity.com/writing/conjunction-conjecture/')

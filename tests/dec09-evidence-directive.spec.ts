@@ -103,7 +103,7 @@ test('attribution and scope corrections hold on every surface that repeats them'
   expect(trust).toContain('In the survey I proposed and co-designed')
   expect(about).toContain('the research partner’s fieldwork reached more than 800 responses in nine days')
   // Claims: the decision is leadership's.
-  expect(about).toContain('made the case for verifying before payment, which leadership chose')
+  expect(about).toContain('Initiated a study of administrative workload in claims. Traced total-loss documentation problems across three departments and recommended earlier verification. Leadership moved the check before payment')
 })
 
 test('Practice describes six connected stages under the three moves, each linked to a case', async () => {

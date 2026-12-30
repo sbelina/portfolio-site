@@ -10,7 +10,7 @@ type Study = { slug: string; labels: [string, string]; reading: string; contribu
 const studies: Record<PracticeAreaId, Study> = {
   'process-evaluation': {
     slug: 'claims-operations', labels: ['Verify the file', 'Release payment'],
-    contribution: 'I traced paperwork problems across three departments and recommended checking earlier. Leadership moved verification ahead of payment.',
+    contribution: 'I traced total-loss paperwork problems across three departments and recommended checking earlier. Leadership moved verification ahead of payment.',
     reading: 'The loop traces a recurring problem back to the check that moved ahead of payment.',
   },
   'technology-assessment': {
@@ -31,9 +31,9 @@ const studies: Record<PracticeAreaId, Study> = {
   },
   'organizational-capacity': {
     slug: 'knowledge-binder', labels: ['Shared reference', 'Team revisions'],
-    contribution: 'I built a shared guide around the tasks new hires face. The team revised it with me and keeps it current.',
+    contribution: 'I added reusable text and workload findings to our training binder. The team keeps it current. Seven new hires received it.',
     also: 'enterprise-ai',
-    reading: 'Separate sources meet in a shared reference. A path returns from the people using it, who can revise it themselves.',
+    reading: 'Separate sources meet in a shared reference. The return path shows how the team revises its guidance.',
   },
 }
 

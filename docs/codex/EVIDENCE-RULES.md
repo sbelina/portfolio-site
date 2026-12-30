@@ -110,3 +110,29 @@ From the owner's evidence directive of 9 December ([public record](DEC-09-EVIDEN
 - **Consumer-technology employment:** one continuous employment with assignments listed under it. Don't infer dates of retail work after the last assignment, and don't present the assignments as separate jobs.
 - **Degree:** completed 2016. The start year stays off the site until it has a source.
 - **Enterprise AI:** the owner's 23 November wording (two ideas, one combined team) stands over “led the largest team” until the original record settles it. Never imply leadership of all seven teams or ownership of the program.
+
+## Owner correction for the professional introduction and Claims revision 5
+
+This scoped correction supersedes the four-month exception-log description in the 23 November entry above and earlier Claims shorthand. Keep the historical records unchanged. The owner’s exact employment introduction is `professionalIntroduction` in `src/content/recruiter.ts`. Keep it distinct from the spiral’s statement of purpose.
+
+The four months describe an independently initiated study of claims administrative workload, demand, staffing capacity, appointments, shipping, interruptions and recurring problems. The total-loss documentation trace across three departments was one narrower inquiry. Sami recommended earlier verification. Leadership moved the check before payment. Training clarified the expectation and the change was never formally announced as a new policy.
+
+Administrators compared examples in sessions Sami facilitated. The guide was collective. Sami organized and delivered the cross-department roadshow and trainers adapted Sami’s materials. More than two years of use across four offices establishes adoption. No individual intervention has an isolated, measurable effect on rework in this evidence. The earlier and later rework observations remain incomparable.
+
+The selected public record is in `content/release/cases.ts`. Keep underlying records and identities private. This correction governs content and does not authorize publication.
+
+## Claims revision 6 and training binder revision 2 · 29 December candidate
+
+Keep revision 5 and the earlier editorial observations as history. The available records document part of the workload inquiry. Omit its duration from this public candidate pending reconciliation. The work began in administrative support. Completion counts, demands and available capacity frame the narrower total-loss trace. Keep examples qualitative and the guide’s views separate from adoption.
+
+Photo review already existed. Sami strengthened it and recommended earlier verification. Leadership changed the timing in practice. Eligibility, pickup, tracking and existing decision rights still apply. The three document illustrations are invented. Credit the highlighting technique to Sami and leave specific letter and title-sheet authorship open. Neither the illustrations nor continued use establish an effect on cost, rework or comprehension.
+
+The team’s training binder predates the study. Sami contributed AutoText and integrated research. Keep this separate from the collective paperwork guide, the expanded request reference and the automation case. Support for shared routing does not confer ownership of that decision. Keep proposals separate from implemented changes.
+
+Public wording, disclosure and publication remain under owner review. Verify the private employer list and the protected record separately before release. Never include private source records in the release or its tests.
+
+## Claims revision 7 and training binder revision 3 · local correction
+
+The count of seven describes recipients of the binder. Individual use, time to proficiency and effects on errors are unknown. Keep the seven recipients separate from the team of seven. Distribution has its own status and mark. The four offices and sustained use belong to the separate collective paperwork guide. In the two corrected records, carry the specific actor and action with each statement, including the distinction between recommending a change and deciding it. The office exchanges, repeat work and routing comparison are qualitative reconstructions. They establish no frequency, volume, timeline or effect.
+
+This supersedes the earlier binder status and universal-distribution wording. Keep historical excerpts for traceability. Public release, private access, source clearance and human evaluation remain separate decisions.

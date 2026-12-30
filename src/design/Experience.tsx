@@ -59,7 +59,7 @@ export function Resume() {
     <p>Employers are described by field. Claims operations describes my function.</p>
     <ExperienceSummary resume/>
     <h2>Methods and tools</h2>
-    <p>Survey design, workflow analysis, synthesis and facilitation. Exception logs, metadata spreadsheets, text shortcuts and human review of AI-generated work. <a href={publicPath('/practice/')}>Methods in practice</a></p>
+    <p>Survey design, workflow analysis, synthesis and facilitation. Claim notes, metadata spreadsheets, text shortcuts and human review of AI-generated work. <a href={publicPath('/practice/')}>Methods in practice</a></p>
     <h2>Education</h2>
     <p>{education.degree} · {education.school}, {education.completed}. {education.minors}.</p>
     <p className="pc-resume-end"><a href={publicPath('/about/#about-history-title')}>Full career history</a> · <a href={publicPath('/investigations/')}>All investigations</a></p>

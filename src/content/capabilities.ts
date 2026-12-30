@@ -74,7 +74,7 @@ export const workHref = (id?: string) => id ? `/investigations/?area=${id}` : '/
  */
 export const workPaths = [
   { id: 'research-design-strategy', label: 'Research & design strategy', question: 'Framing an unclear question, designing the research, and turning findings and opportunities into options people can decide on.', slugs: ['brand-research', 'civic-service', 'telematics', 'enterprise-ai', 'accessibility-ai'] },
-  { id: 'process-transformation', label: 'Business process & transformation', question: 'Tracing a recurring problem to its cause, then putting a change in place that people keep using.', slugs: ['claims-operations', 'operational-friction', 'knowledge-binder', 'knowledge-publishing'] },
+  { id: 'process-transformation', label: 'Business process & transformation', question: 'Tracing recurring problems, changing how work gets done and examining what the evidence shows afterward.', slugs: ['claims-operations', 'operational-friction', 'knowledge-binder', 'knowledge-publishing'] },
 ] as const
 
 /** The paths with only the given published slugs, in path order; a path with no published case is left out. */

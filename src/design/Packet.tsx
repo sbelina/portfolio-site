@@ -18,7 +18,7 @@ export function Packet() {
     changeInPlace(button, () => set(next))
   }
   return <div className="packet">
-    <p>Illustrative file · Vehicle pickup complete</p>
+    <p>Illustrative file · Vehicle pickup complete. Other payment conditions met.</p>
     <CheckpointField wait={verify} missing={inspect && missing} view={inspect ? 'act' : 'record'}/>
     {ready ? <>
       <div className="packet-actions">
@@ -31,6 +31,6 @@ export function Packet() {
           <p>{decision.explanation}</p></> : <strong>Receipt recorded. Check what arrived.</strong>}
       </div>
     </> : <p>A missing requirement could surface after payment. Checking first holds an incomplete file for correction. A complete file can proceed under either rule.</p>}
-    <p>Leadership adopted verification before payment.</p>
+    <p>Leadership moved verification ahead of payment.</p>
   </div>
 }

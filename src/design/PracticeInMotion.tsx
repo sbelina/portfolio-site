@@ -22,7 +22,7 @@ function reading(step: Step, missing: boolean, inspect: boolean, wait: boolean) 
 
 function question(wait: boolean, missing: boolean) {
   if (wait) return missing ? 'How will the customer know what to correct while payment waits?' : 'How long does a complete file wait for review?'
-  return missing ? 'Could a different release rule catch the gap before payment?' : 'Would the same rule work with an incomplete file?'
+  return missing ? 'Could an earlier check catch the gap before payment?' : 'Would the same timing work with an incomplete file?'
 }
 
 function followUp(wait: boolean, missing: boolean) {
@@ -96,7 +96,7 @@ export function PracticeInMotion({ example, showStages = false }: { example?: Pr
   const operations = [
     ['Test the same delivery status', ['Complete file', 'Missing detail'], missing, setMissing],
     ['What can you establish?', ['Read delivery status', 'Inspect the file'], inspect, setInspect],
-    ['Choose the adjuster’s release rule', ['On delivery', 'On verification'], wait, setWait],
+    ['When can the adjuster release payment?', ['On delivery', 'On verification'], wait, setWait],
   ] as const
   const [prompt, options, value, update] = operations[step]
   return <div className="pc-tse" data-step={step}>

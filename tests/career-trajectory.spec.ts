@@ -46,6 +46,7 @@ test('each period lands on its dated evidence, with the same attributed contribu
   for (const name of ['By time', 'By method']) {
     await page.getByRole('button', { name, exact: true }).click()
     await expect(page.locator('.pc-record-use')).toHaveCount(3)
+    await expect(page.locator('[data-record="claims-guide"] .pc-record-use')).toHaveText('Four offices used the guide for more than two years')
     await expect(page.locator('[data-record="storm-workflow"] .pc-record-use')).toHaveText(/^by my account,/)
   }
 })

@@ -4,18 +4,18 @@ import { conjunctionConjecture as essay } from '../src/content/essays/conjunctio
 import { foundationPages } from '../src/content/site-map'
 import { spiralHeadline } from '../src/content/living-spiral'
 import { plainText } from '../src/content/emphasis'
-import { publicPath, publicBase } from '../src/public-path'
+import { publicPath, publicBase, siteOrigin } from '../src/public-path'
 import { professionalFunctions, professionalIdentity, recruiterContact, tagline } from '../src/content/recruiter'
 import { differentiator } from '../src/content/about'
 import { practiceAreas } from '../src/content/capabilities'
 /** Build-only metadata for the same public documents visitors can read. */
-export const siteOrigin = 'https://producingcuriosity.com'
+export { siteOrigin }
 export const siteName = 'Producing Curiosity'
 export const homeTitle = `Sami Belina — ${professionalIdentity}`
 // The entrance and social card share the owner’s governing line.
 const homeHeadlineText = plainText(spiralHeadline)
 /** A concise description. Search engines may select another passage. */
-export const homeDescription = 'Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.'
+export const homeDescription = 'Sami Belina investigates how well the information organizations use for decisions reflects what people experience and develops ways to close the gaps.'
 const imageAlt = `Producing Curiosity by Sami Belina, ${professionalIdentity}. ${homeHeadlineText} A luminous spiral opens out across graphite.`
 // Share the same public strings between the PNG renderer and its text equivalent.
 function card(slug: string, label: string, title: string, line: string) {

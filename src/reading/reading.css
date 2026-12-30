@@ -152,6 +152,9 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--reading-focus)
 .evidence-note[open] summary::before { content: '−'; }
 .evidence-kind { flex: 0 1 auto; font-size: .72rem; font-weight: 600; color: var(--reading-muted); }
 .evidence-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.evidence-note[data-attributed] > summary { flex-wrap: wrap; }
+.evidence-note[data-attributed][open] > summary { margin-block-end: .75rem; }
+.evidence-note[data-attributed] .evidence-text { flex: 1 1 14rem; white-space: normal; overflow: visible; }
 .evidence-note[open] .evidence-text { white-space: normal; overflow: visible; }
 .evidence-detail { margin: 0 0 .6rem 1.5rem; font-size: .88rem; color: var(--reading-muted); }
 .evidence-detail span { color: inherit; font-weight: 600; }

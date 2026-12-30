@@ -63,7 +63,17 @@ export function SelectionProvider({ slug, children }: {slug?: string | null; chi
     },
   }))
   useEffect(() => {
-    if (slug !== 'brand-research' || link.current) return
+    if (link.current) return
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    if (navigation?.type === 'back_forward') {
+      const saved = history.state?.readingPoint?.example
+      if (slug === 'brand-research' && Array.isArray(saved?.pair) && saved.pair.length === 2 &&
+          saved.pair.every((v: unknown) => typeof v === 'boolean')) link.choose({pair: saved.pair})
+      if (slug === 'enterprise-ai' && Number.isInteger(saved?.request) && saved.request >= 0 && saved.request < 38)
+        link.choose({request: saved.request})
+      return
+    }
+    if (slug !== 'brand-research') return
     const pair = fromWork()
     if (pair) link.choose({pair})
   }, [slug, link])

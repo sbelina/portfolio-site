@@ -1,3 +1,5 @@
+import { ReadingStop } from '../components/DecisionExamples'
+import { ClaimsFieldwork, isFieldwork } from './ClaimsFieldwork'
 import { EvaluationMap, CapacityQuestion } from './EvaluationMap'
 import { InquiryPlate } from '../design/InquiryPlate'
 import { Filaments } from '../design/SelectedInquiries'
@@ -13,7 +15,7 @@ import { fieldInvestigations, questionFieldCopy as qcopy, type FieldElement } fr
 import { integratedCopy as c } from '../content/integrated'
 import { KindMark } from '../design/KindMark'
 import { attribution, leadsFrom } from '../design/RevelationStudies'
-import { caseQuestions, CenterStatement, contributionLabels, DecisionLayer, FigureStrip, implicationLabels, kindLabels } from './InvestigationNarrative'
+import { caseQuestions, CenterStatement, contributionText, DecisionLayer, FigureStrip, implicationLabels, kindLabels } from './InvestigationNarrative'
 import { BeforeAfter, ProcessDial } from '../design/CaseFigures'
 import { DecisionFork } from './BlueprintMap'
 import { MethodProfile } from '../design/CaseFigures'
@@ -81,7 +83,7 @@ function Claims({ statements, evidence, showLimits = false }: { showLimits?: boo
         {showLimits ? <span className="pc-int-muted">{statement.limitation}</span> : null}
       </summary>
       <div className="pc-int-claim-body">
-        <p><strong>{contributionLabels[statement.contribution]}.</strong> {!showLimits ? <><span className="pc-int-label">{c.limit}</span> {statement.limitation}</> : null}</p>
+        <p><strong>{contributionText(statement)}</strong> {!showLimits ? <><span className="pc-int-label">{c.limit}</span> {statement.limitation}</> : null}</p>
         <Sources ids={statement.evidenceIds} evidence={evidence}/>
       </div>
     </details>)}
@@ -368,6 +370,7 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
   const questions = elements.filter(element => element.kind === 'question')
   const inCaseWords = questions.filter(element => element.wording === 'case').length
 
+  const claimsCase = slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint'
   const contextual = (key: Key) => {
     if (published) return publishedContext(key)
     if (key === 'investigation') return <>
@@ -406,10 +409,15 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
 
   // The published page keeps what the case already shows, placed at the moment it bears on (owner, 15 December: go live).
   const publishedContext = (key: Key) => {
-    const claimsCase = slug === 'claims-operations' && inv.interactive === 'move-the-checkpoint'
     if (key === 'workingExplanation' && slug === 'accessibility-ai') return <EvaluationMap/>
     if (key === 'consequence' && slug === 'accessibility-ai') return <>{inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null}<CapacityQuestion/></>
-    if (key === 'observedCondition' && claimsCase && inv.blueprint) return <ServiceBlueprint blueprint={inv.blueprint}/>
+    const supporting = claimsCase ? inv.artifacts?.filter(item => !isFieldwork(item)) : inv.artifacts
+    if (claimsCase && key === 'observedCondition') return <ClaimsFieldwork artifacts={inv.artifacts} id="office-exchanges"/>
+    if (claimsCase && key === 'workingExplanation') return <ClaimsFieldwork artifacts={inv.artifacts} id="workload-record"/>
+    if (claimsCase && key === 'investigation') return <>
+      {inv.method && <MethodProfile method={inv.method}/>}
+      {inv.blueprint && <ServiceBlueprint blueprint={inv.blueprint}/>}
+    </>
     if (key === 'investigation') return inv.method ? <MethodProfile method={inv.method}/> : null
     if (key === 'relationshipDiscovered') return <>
       {claimsCase && inv.blueprint ? <CaseLenses blueprint={inv.blueprint} set={claimsLenses}/> : null}
@@ -417,23 +425,26 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
 
     </>
     if (key === 'response') return <>
+      {claimsCase && <ClaimsFieldwork artifacts={inv.artifacts} id="completion-guidance"/>}
       {residents ? <AroundResidents artifact={residents} visual={inv.visual} reached={reached === null ? null : reached >= at('response')}/> : null}
       {inv.blueprint ? <ProcessDial blueprint={inv.blueprint}/> : null}
       {decision ? <DecisionLayer decision={decision}/> : null}
-      {inv.artifacts?.length ? <Layer title={c.artifacts}><CaseArtifacts artifacts={inv.artifacts}/></Layer> : null}
+      {supporting?.length ? <Layer title={claimsCase ? 'How did the guide reach other teams?' : c.artifacts}><CaseArtifacts artifacts={supporting}/></Layer> : null}
       {!claimsCase && inv.blueprint ? <Layer title={c.blueprint}><ServiceBlueprint blueprint={inv.blueprint}/></Layer> : null}
+    </>
+    if (claimsCase && key === 'consequence') return <>
+      {inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null}
+      <ReadingStop name="claims-resources"><ClaimsFieldwork artifacts={inv.artifacts} id="shared-routing"/></ReadingStop>
     </>
     if (key === 'consequence') return inv.figures?.length ? <FigureStrip figures={inv.figures}/> : null
     return null
   }
 
-  // Reuse the investigation's own observations at the discovery. A statement
-  // remains attached to its original passage too. Never borrow an outcome
-  // as the basis of an interpretation.
+  // Place the published Claims observations once, next to the discovery they support.
   const observations = inv.statements.filter(item => item.section === 'investigation')
   const passage = (key: Key) => {
     const text = inv[key]!
-    const statements = inv.statements.filter(statement => statement.section === key)
+    const statements = published && claimsCase && key === 'investigation' ? [] : inv.statements.filter(statement => statement.section === key)
     const notes = elements.filter(element => place(element) === key && (element.kind === 'question' || element.kind === 'assumption'))
     const annotations = notes.map(element => <ElementNote key={element.id} element={element}/>)
     const center = key === 'relationshipDiscovered' ? text.match(/^==(.+?)==\s*([\s\S]*)$/) : null
@@ -448,7 +459,10 @@ export function IntegratedBody({ entry, page, published = false, section }: { en
           <div className="pc-int-access">
             {statements.length ? <Claims statements={statements} evidence={evidence} showLimits/> : null}
             {notes.length ? <Layer title={c.thread.title}>{annotations}</Layer> : null}
-            {observations.length ? <Layer title={slug === 'civic-service' ? 'How residents’ questions were gathered' : 'What the investigation recorded'}>
+            {claimsCase && observations.length ? <>
+              <h3 className="pc-int-label">What the investigation recorded</h3>
+              <Claims statements={observations} evidence={evidence} showLimits/>
+            </> : observations.length ? <Layer title={slug === 'civic-service' ? 'How residents’ questions were gathered' : 'What the investigation recorded'}>
               <Claims statements={observations} evidence={evidence} showLimits/>
             </Layer> : null}
             <QuestionBranch slug={slug} related={related} field={false}/>

@@ -144,7 +144,7 @@ function Shortcut() {
 
 const sources = sourceTypes
 function Binder({ artifacts }: { artifacts: Investigation['artifacts'] }) {
-  const contents = artifacts?.find(a => a.id === 'sources-to-binder')?.steps?.find(step => step.by === 'me' && step.text?.includes('new-hire support'))?.text
+  const contents = artifacts?.find(a => a.id === 'sources-to-binder')?.steps?.find(step => step.title === 'One shared digital file, nine sections')?.text
   return <Pair title="Find support for a new hire" choices={['Search by source', 'Organize by task']}>{task => <>
     <InquiryPlate slug="knowledge-binder" active={task} caption={false}/>
     <div className="study-sources" data-task={task}>{sources.map(source => <span key={source}>{source}</span>)}</div>
@@ -153,9 +153,9 @@ function Binder({ artifacts }: { artifacts: Investigation['artifacts'] }) {
     <p className="study-lead">{task ? 'New hire support' : 'Where was that answer?'}</p>
     <p>{task ? 'One of nine sections in a shared binder. Who would you ask to check whether the instructions still hold?' : 'Six kinds of source. Which would you search if you knew the task but had never seen the instructions?'}</p>
     <details><summary>Who keeps the answer current?</summary>
-      <p>Illustrative lookup · Begin with the task of helping a new hire. Instead of remembering which colleague sent an email, open the new-hire section. The team maintains the binder and gives it to each new administrative hire. Time to proficiency was not measured.</p>
+      <p>Illustrative lookup · Begin with the task of helping a new hire. Instead of remembering which colleague sent an email, open the new-hire section. The team reviews the guidance together. The organization decides who can authorize the work.</p>
     </details>
-    <p>Conceptual regrouping. The record establishes provision, without tracking use or the origin of each answer.</p>
+    <p>Conceptual regrouping. These views show two ways to look for an answer. No individual searches were tracked.</p>
   </>}</Pair>
 }
 

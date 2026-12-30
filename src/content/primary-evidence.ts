@@ -5,7 +5,7 @@ import { plainText } from './emphasis'
 export const claimsInvestigationId = '6c2f9e3e-23c0-4362-ada4-7d18a6ed998a'
 
 export type CaseBrief = { tension: string; call: string; result: string; evidence: string }
-export type CaseStatusSummary = { kind: 'in_use' | 'adopted' | 'recurring' | 'follow_on' | 'recognized' | 'proposal'; label: string; evidence?: 'documented' | 'practitioner_reported' | 'projected' }
+export type CaseStatusSummary = { kind: 'in_use' | 'distributed' | 'adopted' | 'recurring' | 'follow_on' | 'recognized' | 'proposal'; label: string; evidence?: 'documented' | 'practitioner_reported' | 'projected' }
 export type HeadlineFigure = { id: string; value: string; unit: string; label: string; basis: 'owner_estimate' | 'approximate' | 'platform_reported' | 'measured'; qualifier: string }
 export type InvestigationSummary = {
   id: string; path: string; title: string; summary: string

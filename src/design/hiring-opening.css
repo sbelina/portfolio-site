@@ -10,7 +10,7 @@
 
 .hire .hire-copy .hire-place { font-size:.95rem; color:var(--muted); margin-top:.32rem; }
 .hire a, .hire-stories a, .hire-footer a { color:inherit; text-underline-offset:.22em; text-decoration-thickness:1px; }
-.hire .hire-copy .hire-intro { margin-block:clamp(.8rem,1.4vw,1.45rem); font-size:clamp(1.05rem,1.48vw,1.45rem); max-width:48ch; text-wrap:pretty; }
+.hire .hire-copy .hire-intro { margin-block:clamp(.75rem,1.4vw,1.4rem); font-size:clamp(1.05rem,1.46vw,1.4rem); line-height:1.46; max-width:52ch; text-wrap:pretty; }
 .hire #pc-hero-work, .hire-footer { display:flex; align-items:center; gap:.2rem clamp(.85rem,2.5vw,2rem); flex-wrap:wrap; }
 .hire #pc-hero-work { font-size:clamp(.95rem,1.25vw,1.12rem); font-weight:550; margin-bottom:.8rem; justify-content:space-between; max-width:28rem; }
 .hire #pc-hero-work a,.hire-skip,.hire-footer a,.hire .pc-home-actions a,.hire-signature { display:inline-flex; align-items:center; min-height:44px; }

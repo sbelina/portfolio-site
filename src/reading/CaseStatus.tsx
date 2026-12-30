@@ -7,18 +7,20 @@ export type OutcomeKind = CaseStatusValue['kind']
 /** The kind, in words, so the tag never relies on colour. Ordered for the key: what still holds, then what happened. */
 export const statusKindLabels: Record<OutcomeKind, string> = {
   in_use: 'In use', recurring: 'Recurring', adopted: 'Adopted', follow_on: 'Led to further work', recognized: 'Recognized', proposal: 'Proposal',
+  distributed: 'Distributed',
 }
 /** Outcomes that still hold (teal); the others happened and are finished, or were only proposed. */
 export const holdingOutcomes: readonly OutcomeKind[] = ['in_use', 'recurring']
 
 /**
  * One shape per outcome kind, shared by the status tags, "Where to go next" and the homepage field (owner
- * direction, 30 November): a dot, a ring, a square, an arrow, a diamond, a dashed ring. Drawn in currentColor
+ * direction, 30 November): a dot, a ring, a square, an arrow, a diamond, a dashed ring and a distribution fork. Drawn in currentColor
  * on a 14-unit square centred on 0, so each place sets the colour and the size.
  */
 export function OutcomeShape({ kind }: { kind: OutcomeKind }) {
   switch (kind) {
     case 'in_use': return <circle r="5" fill="currentColor"/>
+    case 'distributed': return <path d="M-5 0H0V-4H5M0 0V4H5" stroke="currentColor" strokeWidth="2" fill="none"/>
     case 'recurring': return <circle r="4.5" fill="none" stroke="currentColor" strokeWidth="2"/>
     case 'adopted': return <rect x="-4.5" y="-4.5" width="9" height="9" fill="currentColor"/>
     case 'follow_on': return <path d="M-4 -5.5 L5.5 0 L-4 5.5 Z" fill="currentColor"/>

@@ -48,10 +48,36 @@
   }
  },
  "candidateExcerpts": {
+  "C1-C-034": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "We brought together information from six kinds of source and sorted it by the tasks it answered rather than where it came from.",
+   "previous_revision": "60776e0"
+  },
+  "C1-C-035": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "['My AutoText resource and research contributions', 'My part in a shared reference', 'Sole authorship of the binder']",
+   "previous_revision": "60776e0"
+  },
+  "C1-C-036": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "We maintain a shared digital binder in nine sections that follow the work.",
+   "previous_revision": "60776e0"
+  },
+  "C1-C-037": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "**Seven new hires received the binder.** Whether they used it or learned the work faster is unknown.",
+   "previous_revision": "a0d1496"
+  },
+  "C1-A-006": {
+   "file": "content/release/cases.ts",
+   "text": "I traced where problems surfaced and recommended checking earlier. **Leadership moved the check before payment.** Training now makes that expectation clearer.",
+   "previous_revision": "f739e2e"
+  },
   "C1-A-015": {
    "file": "scripts/seo.ts",
-   "text": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",
-   "previous_revision": "3e8228e"
+   "text": "Sami Belina investigates how well the information organizations use for decisions reflects what people experience and develops ways to close the gaps.",
+   "previous_candidate": "Sami Belina traced a claims issue across three departments and identified eight shared challenges in 38 AI proposals. Explore her research and experience.",
+   "previous_revision": "06dfff3"
   },
   "C1-A-017": {
    "file": "public/social-preview.svg",
@@ -103,6 +129,16 @@
   "C1-A-053": {
    "file": "src/design/FoundationPage.tsx",
    "text": "<h1>What are you trying to <em className=\"pc-accent\">understand</em>?</h1>"
+  },
+  "C1-B-008": {
+   "file": "src/content/capabilities.ts",
+   "text": "Tracing recurring problems, changing how work gets done and examining what the evidence shows afterward.",
+   "previous_revision": "a0d1496"
+  },
+  "C1-C-033": {
+   "file": "content/release/cases-nov24.ts",
+   "text": "status: { kind: 'distributed', label: 'To seven new hires'",
+   "previous_revision": "a0d1496"
   }
  },
  "items": [

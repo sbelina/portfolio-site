@@ -62,8 +62,8 @@ test('the preview projection stays local; production publishes only the approved
   await access('dist/investigations/claims-operations/index.html')
   const content = JSON.parse(await readFile('dist/public-content.json', 'utf8'))
   const claims = content.entries.find((entry: { slug: string }) => entry.slug === 'claims-operations')
-  // The approved release carries revision 3, never the unapproved candidate's revision or its review scaffolding.
-  expect(claims.revision).toBe(3)
+  // The prepared release carries the corrected revision 7, never the unapproved candidate's revision or its review scaffolding.
+  expect(claims.revision).toBe(7)
   expect(claims.blocks).toEqual([])
   expect(JSON.stringify(content)).not.toContain('CLAIMS_CANDIDATE_UNAPPROVED_16NOV')
   const release = JSON.parse(await readFile('content/public-release.json', 'utf8'))
@@ -154,7 +154,9 @@ test('claims credits the guide collectively and gives the real onboarding chrono
   const text = JSON.stringify(claims)
   // No sole authorship of the guide, no ongoing quarterly onboarding, no "~6 new hires a quarter".
   expect(text).not.toMatch(/guides and training I built|new hires (who arrive )?every quarter|each quarter’s new hires|new hires a quarter/)
-  expect(text).toContain('collective effort with fellow claims processors')
+  expect(claims.investigation.decision.ownership).toContain('We developed the guide together as administrators.')
+  expect(claims.investigation.consequence).toContain('I facilitated sessions where administrators compared examples')
+  expect(claims.investigation.consequence).toContain('We developed a collective guide from that knowledge.')
   expect(text).toContain('until a reorganization moved that responsibility to my supervisor')
   expect(text).toContain('Supervisors continue to share the guide across all four offices')
 })
